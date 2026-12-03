@@ -1,18 +1,22 @@
 name: Build native apps
 
-# Runs on every push to main (download installers from the run's "Artifacts")
-# and on version tags like v1.0.0 (also publishes a GitHub Release with all installers).
+# Builds Android, iOS, Windows, macOS and Linux apps on every push to main and publishes them
+# as a GitHub Release (repo page -> Releases -> Latest), same as the DevTube repo.
 on:
   push:
     branches: [main]
-    tags: ['v*']
   workflow_dispatch:
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
 
 env:
   NODE_VERSION: '24'
+  VERSION: 1.0.${{ github.run_number }}
 
 jobs:
   android:
@@ -50,13 +54,13 @@ jobs:
           echo "$KS_B64" | base64 -d > release.keystore
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           $BT/zipalign -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-          $BT/apksigner sign --ks release.keystore --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out nk-Suite-android.apk aligned.apk
-          $BT/apksigner verify nk-Suite-android.apk
+          $BT/apksigner sign --ks release.keystore --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out nk-Suite-Android-$VERSION.apk aligned.apk
+          $BT/apksigner verify nk-Suite-Android-$VERSION.apk
           rm release.keystore
       - name: Collect APK
         run: |
           mkdir -p out
-          if [ -f nk-Suite-android.apk ]; then mv nk-Suite-android.apk out/; else cp android/app/build/outputs/apk/debug/app-debug.apk out/nk-Suite-android-debug.apk; fi
+          if ls nk-Suite-Android-*.apk >/dev/null 2>&1; then mv nk-Suite-Android-*.apk out/; else cp android/app/build/outputs/apk/debug/app-debug.apk "out/nk-Suite-Android-$VERSION-test.apk"; fi
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out/*.apk }
 
@@ -82,7 +86,7 @@ jobs:
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p Payload out
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qr out/nk-Suite-ios-unsigned.ipa Payload
+          zip -qr out/nk-Suite-iOS-$VERSION-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with: { name: ios, path: out/*.ipa }
 
@@ -98,6 +102,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
       - run: npm ci
+      - run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+        shell: bash
       - run: npm run dist
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
@@ -111,13 +117,34 @@ jobs:
 
   release:
     name: GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
     needs: [android, ios, desktop]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
-        with: { path: artifacts, merge-multiple: true }
+        with: { path: dist, merge-multiple: true }
+      - name: Release notes
+        run: |
+          cat > notes.md <<NOTES
+          ## nk Suite $VERSION
+          Today, Ledger, Prod Diary, Wealth OS and Storefront admin in one app.
+
+          | Device | File | How to install |
+          |---|---|---|
+          | Android | nk-Suite-Android-$VERSION.apk | Open it on your phone, allow "Install unknown apps", then Install. |
+          | Windows | nk-Suite-Setup-$VERSION.exe | Run it. If SmartScreen appears: More info, then Run anyway. |
+          | Windows (no install) | nk-Suite-Portable-$VERSION.exe | Double-click to run. |
+          | Mac (M1-M4) | nk-Suite-$VERSION-mac-arm64.dmg | Drag to Applications. First launch: right-click, Open. |
+          | Mac (Intel) | nk-Suite-$VERSION-mac-x64.dmg | Same as above. |
+          | iPhone / iPad | nk-Suite-iOS-$VERSION-unsigned.ipa | Install from a PC with Sideloadly or AltStore using your Apple ID. |
+          | Linux | nk-Suite-$VERSION.AppImage | chmod +x and run. |
+
+          Web versions: https://nitesh123-nits.github.io/AppRepo/
+          NOTES
       - uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/*
-          generate_release_notes: true
+          tag_name: apps-v${{ env.VERSION }}
+          name: nk Suite apps ${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          body_path: notes.md
+          files: dist/*
+          make_latest: true

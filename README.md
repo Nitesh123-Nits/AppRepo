@@ -1,5 +1,9 @@
 # nk Suite: native apps for Android, iOS, Windows and macOS
 
+## Download
+**[Releases -> Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: Android APK, Windows EXE, Mac DMG, iPhone IPA, Linux AppImage.
+Web versions: https://nitesh123-nits.github.io/AppRepo/
+
 One native app that bundles all five of your daily apps:
 **Today** (home), **Ledger**, **Prod Diary**, **Wealth OS** and **Storefront admin**.
 
