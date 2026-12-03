@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>System Design Library</title>
-<meta name="description" content="System Design Interview Masterbook and System Design Playbook: read offline, with chapters, search and resume.">
+<meta name="description" content="Your engineering library: system design, architecture, Java backend, DSA and interview books. Read chapter by chapter, offline.">
 <meta name="theme-color" content="#0a0c11">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="read.css">
 <style>
 :root{--acc:#6366f1;--acc2:#14b8a6}
 body.reading{padding-bottom:0;overflow:hidden}
 body.reading header.top,body.reading main.app,body.reading::before{display:none}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:6px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px;margin-top:6px}
+.book .t{font-size:14px}
+@media(min-width:700px){.shelf{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}
 .book{cursor:pointer;transition:transform .2s}
 .book:hover{transform:translateY(-4px)}
 .cover{position:relative;border-radius:4px 10px 10px 4px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 5px 0 0 rgba(0,0,0,.18);aspect-ratio:var(--ar,0.707)}
@@ -63,7 +66,7 @@ body.reading #reader{display:flex}
   <div id="continueBox"></div>
   <h2 class="sec">Your books</h2>
   <div class="shelf" id="shelf"></div>
-  <p class="muted small" style="margin-top:26px;text-align:center">Pages are rendered from the original PDFs, so the books look exactly as published.</p>
+  <p class="muted small" style="margin-top:26px;text-align:center">Tap a book to read it chapter by chapter. The original printed pages are one tap away on each book.</p>
 </main>
 
 <section id="reader" aria-label="Reader">
@@ -83,6 +86,37 @@ body.reading #reader{display:flex}
   </div>
 </section>
 
+<section id="bookHome" class="screen" aria-label="Book">
+  <div class="sbar">
+    <button class="icon-btn" id="bhBack" title="Library">←</button>
+    <div class="ttl"><b id="bhTitle"></b><small>Chapters</small></div>
+    <button class="icon-btn" id="bhSearch" title="Search this book">🔍</button>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<section id="chapter" class="screen" aria-label="Chapter">
+  <div class="sbar">
+    <button class="icon-btn" id="chBack" title="Chapters">←</button>
+    <div class="ttl"><b id="chName"></b><small id="chBook"></small></div>
+    <button class="icon-btn" id="chSearch" title="Search">🔍</button>
+    <button class="icon-btn" id="chAa" title="Reading settings" style="font-weight:800;font-size:15px">Aa</button>
+    <button class="icon-btn" id="chToc" title="Contents">☰</button>
+    <div class="chap-progress"><i id="chProg"></i></div>
+  </div>
+  <div class="scroll"></div>
+  <div class="rnav">
+    <button id="chPrev">‹ Prev</button>
+    <div class="mid" id="chMid"></div>
+    <button id="chNext">Next ›</button>
+  </div>
+</section>
+
+<div id="imgView"><button aria-label="Close">✕</button><img alt=""></div>
+
+<script src="lib/marked.js"></script>
+<script src="lib/purify.js"></script>
+<script src="lib/highlight.js"></script>
 <script src="core.js"></script>
 <script type="module" src="app.js"></script>
 </body>
