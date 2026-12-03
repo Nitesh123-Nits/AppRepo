@@ -5,6 +5,15 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./lib/pdf.worker.min.js', impo
 const BOOKS = [
   { id: 'masterbook', title: 'System Design Interview Masterbook', sub: 'Top 20 problems · decisions, algorithms & trade-offs', file: 'books/masterbook.pdf' },
   { id: 'playbook', title: 'System Design Playbook', sub: 'How real systems work · 7 parts, 26 chapters', file: 'books/playbook.pdf' },
+  { id: 'a-vs-b', title: 'System Design: A vs B', sub: 'High-yield comparison handbook · Parts I–II', file: 'books/a-vs-b.pdf' },
+  { id: 'architecture', title: 'The Complete Software Architecture Handbook', sub: 'Styles, patterns, distributed systems & HLD case studies', file: 'books/architecture.pdf' },
+  { id: 'papers', title: 'The Papers That Built Modern Backends', sub: '14 landmark distributed-systems papers, decoded', file: 'books/papers.pdf' },
+  { id: 'database-notes', title: 'Database Interview Notes', sub: 'SQL, indexing, transactions, storage & beyond', file: 'books/database-notes.pdf' },
+  { id: 'java-interview-notes', title: 'Java Backend Interview Notes', sub: 'Core Java, concurrency, Spring Boot, data & systems', file: 'books/java-interview-notes.pdf' },
+  { id: 'java-cheatsheet', title: 'The Ultimate Java Backend Developer Cheatsheet', sub: 'JVM · Spring Boot · microservices · Kafka · Redis · K8s', file: 'books/java-cheatsheet.pdf' },
+  { id: 'dsa-patterns', title: 'The Ultimate DSA Patterns Handbook', sub: '107 patterns in Java · 30/60-day plans', file: 'books/dsa-patterns.pdf' },
+  { id: 'ai-glossary', title: 'Artificial Intelligence: An Illustrated Glossary', sub: 'ML, neural networks & LLM terms', file: 'books/ai-glossary.pdf' },
+  { id: 'behavioral', title: 'Behavioral Interview Playbook', sub: 'STAR method, Amazon LPs & smart questions to ask', file: 'books/behavioral.pdf' },
 ];
 const store = makeStore('sdLibrary.v1', { progress: {}, zoom: {} });
 let S = store.load();
@@ -47,18 +56,17 @@ async function renderLibrary() {
     <div style="flex:1;min-width:0"><div class="muted tiny bold" style="text-transform:uppercase;letter-spacing:.08em">Continue reading</div><div class="bold" style="margin:2px 0">${esc(lb.title)}</div>
     <div class="muted small">${esc(last[1].chapter || '')} · page ${last[1].page} of ${last[1].total}</div><div class="prog"><i style="width:${Math.round(last[1].page / last[1].total * 100)}%"></i></div></div>
     <button class="btn primary sm">Resume</button></div>` : '';
+  // Covers are pre-rendered JPEGs (books/covers/<id>.jpg) so the shelf never downloads whole PDFs.
   for (const b of BOOKS) {
-    try {
-      const d = await loadDoc(b.id), page = await d.pdf.getPage(1), vp = page.getViewport({ scale: 1 });
-      for (const sel of ['#cv-' + b.id, '#cvm-' + b.id]) {
-        const host = $(sel); if (!host) continue;
-        host.style.setProperty('--ar', vp.width / vp.height);
-        const w = sel.startsWith('#cvm') ? 120 : 440, v = page.getViewport({ scale: w / vp.width });
-        const c = document.createElement('canvas'); c.width = v.width; c.height = v.height;
-        await page.render({ canvas: c, viewport: v }).promise;
-        host.querySelector('.ld')?.remove(); host.prepend(c);
-      }
-    } catch (e) { const h = $('#cv-' + b.id + ' .ld'); if (h) h.textContent = 'Could not load'; console.error(e); }
+    for (const sel of ['#cv-' + b.id, '#cvm-' + b.id]) {
+      const host = $(sel); if (!host) continue;
+      const img = new Image();
+      img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
+      img.onload = () => { host.style.setProperty('--ar', img.naturalWidth / img.naturalHeight); host.querySelector('.ld')?.remove(); };
+      img.onerror = () => { const h = host.querySelector('.ld'); if (h) h.textContent = b.title; };
+      img.src = 'books/covers/' + b.id + '.jpg';
+      host.prepend(img);
+    }
   }
 }
 

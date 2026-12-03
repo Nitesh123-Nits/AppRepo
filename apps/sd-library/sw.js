@@ -1,7 +1,9 @@
 /* System Design Library service worker — books and reader cached for offline reading */
 const PREFIX = 'sd-library-';
-const CACHE = PREFIX + 'v1';
-const ASSETS = ["./", "index.html", "app.js", "core.css", "core.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "lib/pdf.min.js", "lib/pdf.worker.min.js", "books/masterbook.pdf", "books/playbook.pdf"];
+const CACHE = PREFIX + 'v2';
+const ASSETS = ["./", "index.html", "app.js", "core.css", "core.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "lib/pdf.min.js", "lib/pdf.worker.min.js",
+  "books/covers/masterbook.jpg", "books/covers/playbook.jpg", "books/covers/a-vs-b.jpg", "books/covers/architecture.jpg", "books/covers/papers.jpg", "books/covers/database-notes.jpg", "books/covers/java-interview-notes.jpg", "books/covers/java-cheatsheet.jpg", "books/covers/dsa-patterns.jpg", "books/covers/ai-glossary.jpg", "books/covers/behavioral.jpg"];
+// PDFs are cached the first time each book is opened, then read offline.
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(x => x.startsWith(PREFIX) && x !== CACHE).map(x => caches.delete(x)))));
