@@ -345,7 +345,22 @@ function renderChapterHTML(md, id, title) {
     const n = f.nextElementSibling;
     if (n && n.tagName === 'P' && !n.querySelector('code,a') && n.textContent.length > 30 && !/[.,;:!?]/.test(n.textContent)) n.remove();
   });
+  // A "header" row that is really the first data row (e.g. FOLLOW-UP | Q…, repeated below) → move it into the body
+  $$('table', box).forEach(t => {
+    const th = $$('thead th', t), firstCol = $$('tbody tr', t).map(r => r.cells[0]?.textContent.trim());
+    if (th.length && firstCol.length && firstCol.includes(th[0].textContent.trim())) {
+      const tr = document.createElement('tr'); th.forEach(h => { const td = document.createElement('td'); td.innerHTML = h.innerHTML; tr.append(td); });
+      t.tBodies[0].prepend(tr); t.tHead.remove();
+    }
+  });
   $$('table', box).forEach(t => { const w = document.createElement('div'); w.className = 'table-wrap'; t.replaceWith(w); w.append(t); });
+  // Listings printed with line numbers ("  1  public class…") → strip them so code reads and copies cleanly
+  $$('pre code', box).forEach(c => {
+    const ls = c.textContent.replace(/\n$/, '').split('\n'), ms = ls.map(l => l.match(/^\s*(\d+)( *)(.*)$/));
+    if (ls.length < 3 || !ms.every(Boolean) || !ms.every((m, i) => +m[1] === +ms[0][1] + i)) return;
+    const gap = Math.min(...ms.filter(m => m[3]).map(m => m[2].length));      // separator after the number
+    c.textContent = ms.map(m => m[3] ? ' '.repeat(Math.max(0, m[2].length - gap)) + m[3] : '').join('\n');
+  });
   $$('pre code', box).forEach(c => { try { const r = hljs.highlightAuto(c.textContent, LANGS); if (r.relevance > 4) { c.innerHTML = r.value; c.classList.add('hljs'); } } catch (e) { } });
   $$('a[href^="http"]', box).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
   $$('p', box).forEach(p => { const t = p.textContent.trim(); if ((!t && !p.querySelector('img')) || /^(no\.?\s*)?\d{1,3}$/i.test(t)) p.remove(); });

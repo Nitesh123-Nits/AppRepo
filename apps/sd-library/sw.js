@@ -1,6 +1,6 @@
 /* System Design Library service worker — books and reader cached for offline reading */
 const PREFIX = 'sd-library-';
-const CACHE = PREFIX + 'v3';
+const CACHE = PREFIX + 'v4';
 const ASSETS = ["./", "index.html", "app.js", "core.css", "core.js", "read.css", "lib/marked.js", "lib/purify.js", "lib/highlight.js",
   "fonts/inter.woff2", "fonts/serif.woff2", "fonts/serif-italic.woff2", "fonts/jbmono.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png", "lib/pdf.min.js", "lib/pdf.worker.min.js",
   "books/covers/masterbook.jpg", "books/covers/playbook.jpg", "books/covers/a-vs-b.jpg", "books/covers/architecture.jpg", "books/covers/papers.jpg", "books/covers/database-notes.jpg", "books/covers/java-interview-notes.jpg", "books/covers/java-cheatsheet.jpg", "books/covers/dsa-patterns.jpg", "books/covers/ai-glossary.jpg", "books/covers/behavioral.jpg"];

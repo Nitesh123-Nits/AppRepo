@@ -116,10 +116,84 @@ def merge_markdown(md):
                 continue
         out.append(ln)
         i += 1
-    md = '\n'.join(out)
+    md = fix_emphasis(normalize_tables('\n'.join(out)))
     md = re.sub(r'<br>', ' ', md)
     md = re.sub(r'\n{3,}', '\n\n', md)
     return md.strip() + '\n'
+
+def normalize_tables(md):
+    """Make every pipe table valid Markdown.
+
+    The layout model sometimes emits stray '|' inside a cell, so rows end up with more cells than the
+    header/separator, and a markdown parser then rejects the whole table (it shows as raw text).
+    The separator row decides the column count: extra cells are folded into the last column, short
+    rows are padded, and wrapped continuation rows (first cell empty) are merged into the row above.
+    Tables with no separator row get one. Idempotent: safe to run on already-converted chapters.
+    """
+    lines = md.split('\n')
+    out, i = [], 0
+    while i < len(lines):
+        if not lines[i].lstrip().startswith('|'):
+            out.append(lines[i]); i += 1; continue
+        block = []
+        while i < len(lines) and lines[i].lstrip().startswith('|'):
+            block.append(lines[i].strip()); i += 1
+        sep_idx = next((k for k, l in enumerate(block) if SEP_ROW.match(l)), None)
+        rows = [split_row(l) for k, l in enumerate(block) if k != sep_idx]
+        if not rows:
+            continue
+        if sep_idx is not None:
+            n = len(split_row(block[sep_idx]))
+        else:
+            from collections import Counter
+            n = Counter(len(r) for r in rows).most_common(1)[0][0]
+        n = max(n, 1)
+        fixed = []
+        for r in rows:
+            if len(r) > n:
+                r = r[:n - 1] + [' '.join(c for c in r[n - 1:] if c)]
+            r = r + [''] * (n - len(r))
+            if fixed and not r[0] and any(r[1:]):       # wrapped continuation of the previous row
+                fixed[-1] = [(a + ' ' + b).strip() if b else a for a, b in zip(fixed[-1], r)]
+            elif any(r):
+                fixed.append(r)
+        if not fixed:
+            continue
+        cell = lambda c: c.replace('|', '/')
+        out.append('| ' + ' | '.join(map(cell, fixed[0])) + ' |')
+        out.append('|' + '---|' * n)
+        out += ['| ' + ' | '.join(map(cell, r)) + ' |' for r in fixed[1:]]
+    return '\n'.join(out)
+
+
+def _fix_bold_line(line):
+    # pair ** markers left to right; a closing marker glued to a word gets a space after it
+    idx = [m.start() for m in re.finditer(r'\*\*', line)]
+    if len(idx) < 2:
+        return line
+    out, last = [], 0
+    for k in range(1, len(idx), 2):
+        close = idx[k] + 2
+        out.append(line[last:close])
+        if close < len(line) and re.match(r'[A-Za-z0-9(]', line[close]):
+            out.append(' ')
+        last = close
+    out.append(line[last:])
+    return ''.join(out)
+
+
+def fix_emphasis(md):
+    """'**Q: Why?**Do this' -> '**Q: Why?** Do this' (a closing ** glued to a word isn't parsed as bold). Skips code."""
+    parts = re.split(r'(```[\s\S]*?```)', md)
+    for k in range(0, len(parts), 2):
+        lines = parts[k].split('\n')
+        for n, ln in enumerate(lines):
+            seg = re.split(r'(`[^`\n]*`)', ln)
+            if len(seg) == 1:
+                lines[n] = _fix_bold_line(ln)
+        parts[k] = '\n'.join(lines)
+    return ''.join(parts)
+
 
 PAGE_NUM = re.compile(r'^\s*\**\s*\d{1,4}\s*\**\s*$')
 
@@ -221,6 +295,23 @@ def convert(book_id):
     print(f'[{book_id}] {len(chapters)} chapters, {sum(c["w"] for c in chapters)} words, {total_img} images', flush=True)
 
 
+def fix_existing(book_id):
+    """Re-run only the text clean-up (tables) on already-converted chapters; no PDF re-conversion."""
+    folder = os.path.join(ROOT, 'content', book_id)
+    changed = 0
+    for f in sorted(glob.glob(os.path.join(folder, 'c*.md'))):
+        old = open(f).read()
+        new = re.sub(r'\n{3,}', '\n\n', fix_emphasis(normalize_tables(old))).strip() + '\n'
+        if new != old:
+            open(f, 'w').write(new); changed += 1
+    print(f'[{book_id}] tables normalised in {changed} chapter(s)')
+
+
 if __name__ == '__main__':
-    for b in (sys.argv[1:] or BOOKS):
-        convert(b)
+    args = sys.argv[1:]
+    if args and args[0] == '--fix-only':
+        for b in (args[1:] or BOOKS):
+            fix_existing(b)
+    else:
+        for b in (args or BOOKS):
+            convert(b)
