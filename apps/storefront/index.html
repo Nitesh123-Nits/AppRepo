@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Engineering Books by Nitesh Kumar Sah — System Design, DSA, Architecture</title>
+<meta name="description" content="Practical PDF books on system design, DSA patterns in Java, software architecture, AI for backend engineers and production debugging.">
+<meta property="og:title" content="Engineering Books by Nitesh Kumar Sah">
+<meta property="og:description" content="System design, DSA, architecture and production engineering — practical PDF books by a working backend engineer.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="core.css">
+<style>
+:root{--acc:#eab308;--acc2:#f97316}
+body{padding-bottom:0}
+.nav{display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
+.nav a.lnk{color:var(--muted);font-weight:600;font-size:14px;margin-left:16px}
+.wrapx{max-width:1080px;margin:0 auto;padding:0 20px}
+.heroS{padding:48px 0 30px;text-align:center}
+.heroS h1{font-size:clamp(32px,6vw,56px);line-height:1.05;letter-spacing:-.035em;font-weight:900;max-width:820px;margin:0 auto}
+.heroS h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroS p{color:var(--muted);font-size:17px;max-width:620px;margin:18px auto 26px}
+.heroS .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.trust{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:13px;font-weight:600}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:8px}
+.bk{cursor:pointer;transition:transform .2s}
+.bk:hover{transform:translateY(-4px)}
+.cover{aspect-ratio:3/4.2;border-radius:6px 14px 14px 6px;padding:22px 20px 18px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 6px 0 0 rgba(0,0,0,.25),inset 8px 0 0 rgba(255,255,255,.06)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 40%,rgba(0,0,0,.25))}
+.cover .cat{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.75}
+.cover .ct{font-size:23px;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-top:auto;color:#fff}
+.cover .cs{font-size:11.5px;line-height:1.35;opacity:.8;margin-top:8px;color:#fff}
+.cover .ca{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-top:16px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25);opacity:.85;color:#fff}
+.cover .rule{width:36px;height:4px;background:var(--acc);border-radius:3px;margin-top:14px}
+.cover .badge{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--acc);color:#111;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:4px 40px;z-index:2}
+.bk .meta{margin-top:12px}
+.bk .meta .t{font-weight:800;line-height:1.3}
+.price{font-weight:900;font-size:18px}
+.mrp{color:var(--muted);text-decoration:line-through;font-size:13px;margin-left:6px}
+.off{color:#4ade80;font-size:12px;font-weight:800;margin-left:6px}
+.section{padding:44px 0 8px}
+.section h2{font-size:28px;letter-spacing:-.02em;font-weight:900;margin-bottom:6px}
+.section .lead{color:var(--muted);margin-bottom:22px}
+.bundles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.bundle{border-radius:20px;padding:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.bundle.feat{background:radial-gradient(130% 130% at 0 0,color-mix(in srgb,var(--acc) 22%,var(--card)),var(--card) 65%);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.bundle ul{list-style:none;margin:14px 0 18px;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.bundle ul li::before{content:"✓ ";color:var(--acc)}
+.bundle .btn{margin-top:auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none}
+.faq summary::after{content:"+";float:right;color:var(--muted);font-size:18px}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:8px}
+.sub-card{border-radius:22px;padding:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 18%,var(--card)),var(--card));border:1px solid var(--line);text-align:center}
+.sub-card form{display:flex;gap:8px;max-width:440px;margin:16px auto 0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;text-align:center}
+.dcover{width:160px;flex:none}.dcover .badge{display:none}
+@media(max-width:560px){.nav a.lnk{display:none}.books{grid-template-columns:1fr 1fr;gap:14px}.cover .ct{font-size:16px}.cover{padding:16px 14px 14px}.cover .cs{display:none}.dcover{width:120px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="brand"><div class="logo">📚</div><span id="brand">nk.books</span></div>
+  <div class="spacer"></div>
+  <a class="lnk" href="#books">Books</a><a class="lnk" href="#bundles">Bundles</a><a class="lnk" href="#faq">FAQ</a>
+</nav>
+
+<main>
+  <section class="wrapx heroS">
+    <div class="chip acc" style="margin-bottom:18px">✍️ Written by a working backend engineer</div>
+    <h1>Level up as a <em>backend engineer</em>, one book at a time.</h1>
+    <p id="tagline"></p>
+    <div class="cta"><a class="btn primary" href="#books">Browse the books</a><a class="btn" href="#bundles">See bundles →</a></div>
+    <div class="trust"><span>📄 Instant PDF download</span><span>📱 Reads well on phone</span><span>☕ Java &amp; Spring Boot focused</span><span>🔄 Free updates on early access</span></div>
+  </section>
+
+  <section class="wrapx section" id="books">
+    <h2>The library</h2>
+    <p class="lead">Practical, visual and to the point. Tap a book for details.</p>
+    <div class="chips scroll" id="cats" style="margin-bottom:22px"></div>
+    <div class="books" id="grid"></div>
+  </section>
+
+  <section class="wrapx section" id="bundles">
+    <h2>Bundles</h2>
+    <p class="lead">Buy together and save.</p>
+    <div class="bundles" id="bundleGrid"></div>
+  </section>
+
+  <section class="wrapx section" id="about">
+    <div class="card row" style="gap:18px;align-items:center;padding:22px">
+      <div class="logo" style="width:64px;height:64px;font-size:30px;border-radius:20px;flex:none">👨‍💻</div>
+      <div><div class="bold" style="font-size:18px" id="author"></div><div class="muted" id="bio"></div>
+      <div class="row" style="margin-top:10px;gap:14px"><a id="lnkPortfolio" href="#">Portfolio ↗</a><a id="lnkGithub" href="#" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+    </div>
+  </section>
+
+  <section class="wrapx section">
+    <div class="sub-card">
+      <h2 style="font-size:24px">Get new books and chapters first</h2>
+      <p class="muted">One email when a new book or early-access chapter ships. No spam.</p>
+      <form id="subForm"><input type="email" name="email" required placeholder="you@example.com"><button class="btn primary">Notify me</button></form>
+    </div>
+  </section>
+
+  <section class="wrapx section faq" id="faq">
+    <h2>FAQ</h2><p class="lead">&nbsp;</p>
+    <div id="faqList"></div>
+  </section>
+</main>
+
+<footer>
+  <div>© <span id="yr"></span> <span id="fAuthor"></span> · <a id="fMail" href="#"></a></div>
+</footer>
+
+<script src="core.js"></script>
+<script src="store.js"></script>
+</body>
+</html>

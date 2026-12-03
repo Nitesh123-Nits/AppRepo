@@ -1,0 +1,10 @@
+{
+  "appId": "com.nitesh.nksuite",
+  "appName": "nk Suite",
+  "webDir": "www",
+  "backgroundColor": "#0a0c11",
+  "appendUserAgent": "nkSuite",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "scrollEnabled": true }
+}

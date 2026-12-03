@@ -1,0 +1,43 @@
+{
+  "name": "nk-suite",
+  "version": "1.0.0",
+  "description": "nk Suite — Today, Ledger, Prod Diary, Wealth OS and Storefront as native apps for Android, iOS, Windows and macOS",
+  "author": "Nitesh Kumar Sah <sahnitesh54@gmail.com>",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "assemble": "node scripts/assemble.mjs",
+    "desktop": "npm run assemble && electron .",
+    "dist": "npm run assemble && electron-builder --publish never",
+    "android:sync": "npm run assemble && npx cap sync android",
+    "ios:sync": "npm run assemble && npx cap sync ios"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.nitesh.nksuite",
+    "productName": "nk Suite",
+    "copyright": "© Nitesh Kumar Sah",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["electron/**", "package.json"],
+    "extraResources": [{ "from": "www", "to": "www" }],
+    "afterPack": "electron/after-pack.js",
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "nk-Suite-Setup-${version}.${ext}" },
+    "portable": { "artifactName": "nk-Suite-Portable-${version}.${ext}" },
+    "mac": { "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }], "category": "public.app-category.productivity", "identity": null, "artifactName": "nk-Suite-${version}-mac-${arch}.${ext}" },
+    "linux": { "target": ["AppImage"], "category": "Office", "artifactName": "nk-Suite-${version}.${ext}" }
+  }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Storefront Admin</title>
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="core.css">
+<style>
+:root{--acc:#eab308;--acc2:#f97316}
+.hbar{display:grid;grid-template-columns:1fr 2fr 70px;gap:10px;align-items:center;font-size:13px;margin-bottom:9px}
+.sw{width:14px;height:20px;border-radius:3px;flex:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><div class="logo">📊</div><div>Storefront Admin<div class="sub">Private · data stays on this device</div></div></div>
+  <div class="spacer"></div>
+  <a class="icon-btn" href="index.html" title="View store">🛍️</a>
+  <button class="icon-btn" id="btnBackup" title="Backup">⚙️</button>
+</div></header>
+
+<main class="app">
+  <section class="view" id="view-dash">
+    <div class="card hero"><div class="row between wrap">
+      <div class="stat"><div class="k">Total revenue</div><div class="v big" id="rTotal">₹0</div></div>
+      <div class="stat" style="text-align:right"><div class="k">This month</div><div class="v" id="rMonth">₹0</div><div class="small" id="rDelta"></div></div>
+    </div></div>
+    <div class="grid g3">
+      <div class="card stat"><div class="k">Orders</div><div class="v" id="rOrders">0</div></div>
+      <div class="card stat"><div class="k">Avg order</div><div class="v" id="rAov">—</div></div>
+      <div class="card stat"><div class="k">Subscribers</div><div class="v" id="rSubs">0</div></div>
+    </div>
+    <h2 class="sec">Revenue by month</h2>
+    <div class="card" id="rChart"></div>
+    <h2 class="sec">By product</h2>
+    <div class="card" id="rByBook"></div>
+    <h2 class="sec">By channel</h2>
+    <div class="card" id="rByCh"></div>
+  </section>
+
+  <section class="view" id="view-sales">
+    <div class="card small muted">Log each sale from your Razorpay / Gumroad / UPI notifications, or import a CSV export (columns: date, product, amount, channel, email).</div>
+    <button class="btn block" id="btnImportCsv" style="margin-bottom:12px">⬆️ Import sales CSV</button>
+    <div id="salesList"></div>
+  </section>
+
+  <section class="view" id="view-subs">
+    <div class="row" style="margin-bottom:12px"><button class="btn" style="flex:1" id="btnPaste">📋 Paste emails</button><button class="btn" style="flex:1" id="btnSubExp">⬇️ Export CSV</button></div>
+    <input class="search" id="qs" placeholder="Search subscribers…">
+    <div class="card" id="subsList" style="padding:6px 14px"></div>
+  </section>
+
+  <section class="view" id="view-catalog">
+    <div class="card"><div class="bold">How publishing works</div><div class="muted small" style="margin-top:4px">Edit books, prices and payment links here, then <b>Export books.json</b> and commit it to the repo (replace the old file). The live store updates on the next deploy.</div>
+      <div class="row wrap" style="margin-top:12px"><button class="btn primary sm" id="btnExportCat">⬇️ Export books.json</button><button class="btn sm" id="btnStoreSet">🏪 Store settings</button><button class="btn sm" id="btnReloadCat">↺ Reload from live file</button></div></div>
+    <div id="catList"></div>
+  </section>
+</main>
+
+<button class="fab" id="fab" aria-label="Add">+</button>
+<nav class="tabs"><div class="in">
+  <button data-tab="dash"><span class="i">📊</span>Dashboard</button>
+  <button data-tab="sales"><span class="i">🧾</span>Sales</button>
+  <button data-tab="subs"><span class="i">✉️</span>Subscribers</button>
+  <button data-tab="catalog"><span class="i">📚</span>Catalog</button>
+</div></nav>
+
+<script src="core.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
