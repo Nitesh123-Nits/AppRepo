@@ -1,9 +1,9 @@
 node_modules/
 www/
 dist/
+out/
 android/
 ios/
-*.keystore
-*.jks
-signing/
+assets/
+capacitor.config.json
 .DS_Store

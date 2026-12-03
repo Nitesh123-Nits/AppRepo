@@ -1,7 +1,7 @@
 /* Today — daily command center */
 const GH = 'https://nitesh123-nits.github.io/';
 const DEFAULT_LINKS = [
-  ['Ledger', '📒', '../ledger/index.html'], ['Prod Diary', '🔥', '../prod-diary/index.html'], ['Wealth OS', '💎', '../wealth-os/index.html'], ['Storefront', '📚', '../storefront/admin.html'],
+  ['Ledger', '📒', GH + 'AppRepo/ledger/'], ['Prod Diary', '🔥', GH + 'AppRepo/prod-diary/'], ['Wealth OS', '💎', GH + 'AppRepo/wealth-os/'], ['nk.books', '📚', GH + 'AppRepo/storefront/admin.html'],
   ['Daily Task', '✅', GH + 'DailytaskApp/'], ['DevAscent', '🧗', GH + 'devascent/'], ['JobHub', '💼', GH + 'Job-Hub/'], ['Devstop', '📰', GH + 'Devstop/'],
   ['DevTube', '🎓', GH + 'DevTube/'], ['FunTube', '🎉', GH + 'FunTube/'], ['Bhakti Tube', '🪔', GH + 'Bhaktitube/'], ['Portfolio', '🧑‍💻', GH + 'Nitesh-kumar-sah/'],
   ['LeetCode', '🧩', 'https://leetcode.com/problemset/'], ['GitHub', '🐙', 'https://github.com/Nitesh123-Nits'],

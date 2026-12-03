@@ -1,0 +1,17 @@
+// Copies one web app into ./www (the folder bundled into that app's native build).
+// Usage: node scripts/prepare-web.mjs <app-id>
+import { cpSync, rmSync, readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs';
+const id = process.argv[2];
+const app = JSON.parse(readFileSync('native/apps.json', 'utf8')).find(a => a.id === id);
+if (!app) throw new Error(`Unknown app "${id}". See native/apps.json`);
+rmSync('www', { recursive: true, force: true });
+cpSync(`apps/${id}`, 'www', { recursive: true, filter: s => !/README\.md$/.test(s) });
+if (app.start && app.start !== 'index.html') {
+  // Make the start page the app's index (e.g. nk.books opens the admin dashboard; public store stays as store.html).
+  renameSync('www/index.html', 'www/store.html');
+  renameSync(`www/${app.start}`, 'www/index.html');
+  writeFileSync('www/index.html', readFileSync('www/index.html', 'utf8').replace(/href="index\.html"/g, 'href="store.html"'));
+}
+writeFileSync('www/native-app.json', JSON.stringify(app, null, 2));
+if (!existsSync('www/index.html')) throw new Error('www/index.html missing');
+console.log(`www/ ready for ${app.name}`);

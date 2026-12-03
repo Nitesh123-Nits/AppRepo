@@ -138,29 +138,18 @@ function lineChart(points, h = 140, color = 'var(--acc2)') {
 }
 const PALETTE = ['#8b5cf6', '#22d3ee', '#f59e0b', '#10b981', '#ef4444', '#ec4899', '#3b82f6', '#84cc16', '#f97316', '#14b8a6', '#a855f7', '#eab308'];
 
-/* Native shell (nk Suite on Android/iOS/Windows/macOS) — detected via user agent suffix */
-const IS_SUITE = /nkSuite/.test(navigator.userAgent);
-function suiteChrome() {
-  if (!IS_SUITE) return;
-  document.documentElement.classList.add('suite');
-  const inToday = /\/today\//.test(location.pathname);
-  const bar = $('header.top .in') || $('nav.nav');
-  if (bar && !inToday) {
-    const a = document.createElement('a'); a.className = 'icon-btn'; a.href = '../today/index.html'; a.title = 'Home'; a.textContent = '⌂'; a.style.color = 'inherit'; a.style.fontSize = '20px';
-    bar.prepend(a);
-  }
+/* Native app (Android / iOS / Windows / macOS) — detected via user agent suffix */
+const IS_NATIVE = /nkApp/.test(navigator.userAgent);
+document.addEventListener('DOMContentLoaded', () => {
   const App = window.Capacitor?.Plugins?.App;
   if (App) App.addListener('backButton', ({ canGoBack }) => {
     if ($('.sheet.on')) return closeSheet();
-    if (canGoBack) history.back();
-    else if (!inToday) location.href = '../today/index.html';
-    else App.exitApp();
+    if (canGoBack) history.back(); else App.exitApp();
   });
-}
-document.addEventListener('DOMContentLoaded', suiteChrome);
+});
 
 function registerSW() {
-  if (IS_SUITE) return; // files are bundled inside the native app
+  if (IS_NATIVE) return; // files are bundled inside the native app
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
 }

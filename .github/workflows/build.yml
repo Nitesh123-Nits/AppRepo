@@ -1,94 +1,64 @@
 name: Build native apps
 
-# Builds Android, iOS, Windows, macOS and Linux apps on every push to main and publishes them
-# as a GitHub Release (repo page -> Releases -> Latest), same as the DevTube repo.
+# Builds separate Android, iOS, Windows, macOS and Linux apps for Ledger, Prod Diary, Wealth OS and Today
+# (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
     branches: [main]
+    paths: ['apps/**', 'native/**', 'scripts/**', 'package*.json', '.github/workflows/build.yml']
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
   group: apps-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: write
-
 env:
-  NODE_VERSION: '24'
   VERSION: 1.0.${{ github.run_number }}
+  VERSION_CODE: ${{ github.run_number }}
 
 jobs:
   android:
-    name: Android (APK)
+    name: Android APKs
     runs-on: ubuntu-latest
-    env:
-      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24', cache: npm }
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
       - run: npm ci
-      - run: npm run assemble
-      - name: Create Android project
-        run: |
-          npx cap add android
-          npx capacitor-assets generate --android --iconBackgroundColor '#0a0c11' --iconBackgroundColorDark '#0a0c11' --splashBackgroundColor '#0a0c11' --splashBackgroundColorDark '#0a0c11'
-          npx cap sync android
-          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
-      - name: Build
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          if [ "$HAS_KEY" = "true" ]; then ./gradlew assembleRelease --no-daemon; else ./gradlew assembleDebug --no-daemon; fi
-      - name: Sign release APK
-        if: ${{ env.HAS_KEY == 'true' }}
+      - name: Signing key (from repo secrets)
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"; echo "KS_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV";
+          else echo "::warning::ANDROID_* secrets not set: building -test debug APKs (they won't update in place)."; fi
+      - name: Build APKs
+        env:
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          echo "$KS_B64" | base64 -d > release.keystore
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $BT/zipalign -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-          $BT/apksigner sign --ks release.keystore --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out nk-Suite-Android-$VERSION.apk aligned.apk
-          $BT/apksigner verify nk-Suite-Android-$VERSION.apk
-          rm release.keystore
-      - name: Collect APK
-        run: |
-          mkdir -p out
-          if ls nk-Suite-Android-*.apk >/dev/null 2>&1; then mv nk-Suite-Android-*.apk out/; else cp android/app/build/outputs/apk/debug/app-debug.apk "out/nk-Suite-Android-$VERSION-test.apk"; fi
+        run: bash scripts/build-mobile.sh android
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: out/*.apk }
+        with: { name: android, path: out/*.apk, if-no-files-found: error, retention-days: 14 }
 
   ios:
-    name: iOS (unsigned IPA)
+    name: iOS IPAs (unsigned)
     runs-on: macos-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24', cache: npm }
       - run: npm ci
-      - run: npm run assemble
-      - name: Create iOS project
-        run: |
-          npx cap add ios
-          npx capacitor-assets generate --ios --iconBackgroundColor '#0a0c11' --splashBackgroundColor '#0a0c11' --splashBackgroundColorDark '#0a0c11'
-          npx cap sync ios
-          sed -i '' "s/CURRENT_PROJECT_VERSION = 1;/CURRENT_PROJECT_VERSION = ${{ github.run_number }};/g" ios/App/App.xcodeproj/project.pbxproj
-      - name: Build unsigned app
-        run: |
-          if [ -d ios/App/App.xcworkspace ]; then SRC="-workspace ios/App/App.xcworkspace"; else SRC="-project ios/App/App.xcodeproj"; fi
-          xcodebuild $SRC -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
-          mkdir -p Payload out
-          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qr out/nk-Suite-iOS-$VERSION-unsigned.ipa Payload
+      - run: bash scripts/build-mobile.sh ios
       - uses: actions/upload-artifact@v4
-        with: { name: ios, path: out/*.ipa }
+        with: { name: ios, path: out/*.ipa, if-no-files-found: error, retention-days: 14 }
 
   desktop:
     name: Desktop (${{ matrix.os }})
@@ -97,19 +67,20 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24', cache: npm }
       - run: npm ci
-      - run: npm version "$VERSION" --no-git-tag-version --allow-same-version
-        shell: bash
-      - run: npm run dist
+      - run: node scripts/build-desktop.mjs
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.os }}
+          if-no-files-found: error
+          retention-days: 14
           path: |
             dist/*.exe
             dist/*.dmg
@@ -124,26 +95,30 @@ jobs:
         with: { path: dist, merge-multiple: true }
       - name: Release notes
         run: |
-          cat > notes.md <<NOTES
-          ## nk Suite $VERSION
-          Today, Ledger, Prod Diary, Wealth OS and Storefront admin in one app.
-
-          | Device | File | How to install |
-          |---|---|---|
-          | Android | nk-Suite-Android-$VERSION.apk | Open it on your phone, allow "Install unknown apps", then Install. |
-          | Windows | nk-Suite-Setup-$VERSION.exe | Run it. If SmartScreen appears: More info, then Run anyway. |
-          | Windows (no install) | nk-Suite-Portable-$VERSION.exe | Double-click to run. |
-          | Mac (M1-M4) | nk-Suite-$VERSION-mac-arm64.dmg | Drag to Applications. First launch: right-click, Open. |
-          | Mac (Intel) | nk-Suite-$VERSION-mac-x64.dmg | Same as above. |
-          | iPhone / iPad | nk-Suite-iOS-$VERSION-unsigned.ipa | Install from a PC with Sideloadly or AltStore using your Apple ID. |
-          | Linux | nk-Suite-$VERSION.AppImage | chmod +x and run. |
-
-          Web versions: https://nitesh123-nits.github.io/AppRepo/
-          NOTES
+          {
+          echo "## Ledger · Prod Diary · Wealth OS · Today: $VERSION"
+          echo "Four separate apps. Pick the file for your device:"
+          echo
+          echo "| App | 📱 Android | 💻 Windows | 🍎 Mac (M1–M4 / Intel) | 🍏 iPhone | 🐧 Linux |"
+          echo "|---|---|---|---|---|---|"
+          for f in Ledger Prod-Diary Wealth-OS Today; do
+            echo "| **${f//-/ }** | \`$f-Android-$VERSION.apk\` | \`$f-Setup-$VERSION.exe\` | \`$f-$VERSION-mac-arm64.dmg\` / \`-x64.dmg\` | \`$f-iOS-$VERSION-unsigned.ipa\` | \`$f-$VERSION.AppImage\` |"
+          done
+          echo
+          echo "**Install**"
+          echo "- **Android:** open the APK on your phone → allow \"Install unknown apps\" → Install. Later versions install over it and keep your data."
+          echo "- **Windows:** run the Setup .exe (or the Portable .exe, no install). If SmartScreen appears: **More info → Run anyway** (not code-signed)."
+          echo "- **Mac:** open the DMG and drag the app to Applications. First launch: right-click → **Open**. If macOS says it's damaged: \`xattr -cr \"/Applications/<App>.app\"\`"
+          echo "- **iPhone:** install the IPA from a PC with **Sideloadly** or **AltStore** using your Apple ID (re-sign every 7 days on a free account)."
+          echo "- **Linux:** \`chmod +x\` the AppImage and run it."
+          echo
+          echo "Web versions: https://nitesh123-nits.github.io/AppRepo/"
+          } > notes.md
+          ls -la dist
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: nk Suite apps ${{ env.VERSION }}
+          name: Ledger · Prod Diary · Wealth OS · Today ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*
