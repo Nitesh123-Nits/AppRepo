@@ -5,6 +5,7 @@
 import { h, mount, sheet, toast, showError, field, pickFile, confirmDialog, shareOrDownload } from './dom.js';
 import { t } from './i18n.js';
 import { store, setSetting } from './store.js';
+import { confirmCritical } from './pin.js';
 import { migrateMethods, resolvePayment, validateMethod, describeChoice, isValidUpiId } from '../core/payments.js';
 
 export function paymentMethods() {
@@ -120,7 +121,7 @@ export function paymentMethodsCard() {
         if (!r) return;
         const next = [...list];
         if (r === 'delete') {
-          if (!(await confirmDialog({ title: `${t('remove')} ${m.label}?`, okText: t('remove'), danger: true }))) return;
+          if (!(await confirmDialog({ title: `${t('remove')} ${m.label}?`, okText: t('remove'), danger: true })) || !(await confirmCritical(`${t('remove')} ${m.label}`))) return;
           next.splice(i, 1);
           if (store.settings.sharePayment?.methodId === m.id) await setSetting('sharePayment', null);
         } else next[i] = r;

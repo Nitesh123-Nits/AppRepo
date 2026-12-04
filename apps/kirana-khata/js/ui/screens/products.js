@@ -1,5 +1,6 @@
 // Products: list, add/edit, deactivate (soft delete), CSV import, price history.
 
+import { confirmCritical } from '../pin.js';
 import { h, mount, sheet, toast, showError, field, debounce, chips, pickFile, downloadBlob, confirmDialog, moneyHint } from '../dom.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
@@ -104,6 +105,7 @@ export async function productForm(existing, preset = {}) {
       existing ? h('button', { type: 'button', class: `btn block ${existing.active ? 'danger' : ''}`, style: 'margin-top:10px', onclick: async () => {
         const deactivate = existing.active;
         if (deactivate && !(await confirmDialog({ title: t('deactivateQ'), message: t('deactivateText'), okText: t('deactivate'), danger: true }))) return;
+        if (deactivate && !(await confirmCritical(t('deactivate')))) return;
         await setActive(existing.id, !deactivate);
         await refresh();
         close(existing.id);

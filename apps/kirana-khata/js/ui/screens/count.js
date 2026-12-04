@@ -1,5 +1,6 @@
 // Stock count: enter what's physically on the shelf, review differences, confirm adjustments.
 
+import { confirmCritical } from '../pin.js';
 import { h, mount, toast, showError, confirmDialog, debounce, chips } from '../dom.js';
 import { t } from '../i18n.js';
 import { store, refresh } from '../store.js';
@@ -33,7 +34,7 @@ export async function render(root, { go }) {
       const p = store.byId.get(r.productId);
       return `${pname(p)}: ${qtyOf(p, store.stock.get(p.id) ?? 0)} → ${qtyOf(p, r.counted)} (${r.diff > 0 ? '+' : ''}${qtyOf(p, r.diff)})`;
     }).join('\n');
-    if (!(await confirmDialog({ title: t('applyCountQ'), message: lines, okText: t('apply') }))) return;
+    if (!(await confirmDialog({ title: t('applyCountQ'), message: lines, okText: t('apply') })) || !(await confirmCritical(t('applyCountQ')))) return;
     try {
       const { changed } = await applyCount(ch.map(({ productId, counted: c }) => ({ productId, counted: c })));
       counted.clear();

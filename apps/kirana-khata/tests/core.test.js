@@ -1,3 +1,4 @@
+import { penaltyMs } from '../js/core/pin-policy.js';
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -438,5 +439,18 @@ describe('comma decimals from Android keyboards', async () => {
     assert.ok(Number.isNaN(toPaise('12,34567')));
     assert.ok(Number.isNaN(parseQty('1,2,3', 'kg')));
     assert.equal(normalizeNumberText(''), null);
+  });
+});
+
+describe('PIN wrong-try slowdown', () => {
+
+  test('first 4 misses are free, then 30s, doubling, capped at 15 min', () => {
+    assert.equal(penaltyMs(1), 0);
+    assert.equal(penaltyMs(4), 0);
+    assert.equal(penaltyMs(5), 30000);
+    assert.equal(penaltyMs(6), 0);
+    assert.equal(penaltyMs(10), 60000);
+    assert.equal(penaltyMs(15), 120000);
+    assert.equal(penaltyMs(50), 15 * 60000);
   });
 });

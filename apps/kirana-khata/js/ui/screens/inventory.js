@@ -1,5 +1,6 @@
 // Inventory: stock, value, margin, filters, product detail, manual adjustments.
 
+import { confirmCritical } from '../pin.js';
 import { h, mount, sheet, toast, showError, field, debounce } from '../dom.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
@@ -73,6 +74,7 @@ export async function adjustFlow(product, { batch } = {}) {
   const q = await qtyKeypad(product, { qty: batch && res.direction < 0 ? batch.remaining : undefined });
   if (!q) return false;
   if (res.direction < 0 && q.qty > Math.max(0, stock)) { toast(`${t('onlyInStock')} ${qtyOf(product, Math.max(0, stock))}`, 'error'); return false; }
+  if (!(await confirmCritical(`${t('adjustStock')} · ${pname(product)}`))) return false;
   try {
     await adjustStock({ productId: product.id, delta: res.direction * q.qty, reason: res.reason, note: res.note, batchId: batch?.id });
     await refresh();

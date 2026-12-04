@@ -2,7 +2,7 @@
 import { h, mount } from '../dom.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
-import { pinEnabled } from '../pin.js';
+import { pinEnabled, appLockOn, lockNow } from '../pin.js';
 
 export function render(root, { go }) {
   const item = (route, ic, label, sub, locked) => h('button', { onclick: () => go(route) },
@@ -18,5 +18,6 @@ export function render(root, { go }) {
     item('count', 'count', 'stockCount', 'stockCountSub'),
     item('backup', 'backup', 'backup', 'backupSub'),
     item('settings', 'settings', 'settings', 'settingsSub', true)),
+  appLockOn() ? h('button', { class: 'btn soft block', style: 'margin-top:14px', html: icon.lock, onclick: () => lockNow() }, h('span', {}, t('lockNow'))) : null,
   h('p', { class: 'tiny muted', style: 'text-align:center;margin-top:24px' }, `${t('appName')} · ${t('offlineNote')}`));
 }

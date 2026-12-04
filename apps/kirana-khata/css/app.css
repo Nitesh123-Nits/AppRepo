@@ -310,3 +310,12 @@ textarea.input { min-height: 80px; }
 .check { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; color: var(--primary-ink); }
 .check.on { background: var(--primary); border-color: var(--primary); }
 .item[aria-pressed='true'] { background: var(--primary-soft); }
+
+/* App lock */
+.lock-screen { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: calc(16px + var(--safe-t, 0px)) 16px calc(16px + var(--safe-b, 0px)); overflow-y: auto; }
+.lock-box { width: 100%; max-width: 360px; }
+.lock-logo { font-size: 40px; text-align: center; }
+.lock-shop { text-align: center; font-weight: 800; font-size: 22px; margin: 4px 0 6px; }
+.keypad.disabled { opacity: .4; pointer-events: none; }
+.pin-dots.shake { animation: pinshake .35s; }
+@keyframes pinshake { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }

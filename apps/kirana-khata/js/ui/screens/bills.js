@@ -10,7 +10,7 @@ import { paymentChoiceRow } from '../payment-details.js';
 import { recentBills, billProfit } from '../../app/reports.js';
 import { canUndo, undoSale, setSaleCustomer } from '../../app/sales.js';
 import { pickCustomer } from './udhaar.js';
-import { requirePin } from '../pin.js';
+import { requirePin, confirmCritical } from '../pin.js';
 import * as repo from '../../data/repos.js';
 import { formatDateTime, dayKey } from '../../core/dates.js';
 import { perUnitLabel } from '../../core/units.js';
@@ -54,7 +54,7 @@ async function billSheet(sale, reload) {
       h('div', { class: 'grid2', style: 'margin-top:8px' },
         h('button', { class: 'btn', html: icon.print, onclick: () => printBill(sale, shop, customer) }, h('span', {}, t('print'))),
         canUndo(sale) ? h('button', { class: 'btn danger', html: icon.undo, onclick: async () => {
-          if (!(await confirmDialog({ title: t('undoQ'), message: t('undoText'), okText: t('undo'), danger: true }))) return;
+          if (!(await confirmDialog({ title: t('undoQ'), message: t('undoText'), okText: t('undo'), danger: true })) || !(await confirmCritical(t('undoBill')))) return;
           try { await undoSale(sale.id); await setSetting('lastSale', null); await refresh(); toast(t('saleUndone'), 'ok'); close(); reload(); } catch (e) { showError(e); }
         } }, h('span', {}, t('undo'))) : h('button', { class: 'btn soft', onclick: () => close() }, t('close'))));
   });

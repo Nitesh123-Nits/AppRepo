@@ -2,7 +2,7 @@
 import { h, mount, toast, field, seg } from '../dom.js';
 import { t, setLang, getLang } from '../i18n.js';
 import { store, setSetting } from '../store.js';
-import { pinEnabled, setNewPin, removePin } from '../pin.js';
+import { pinEnabled, setNewPin, removePin, changePin, confirmCritical } from '../pin.js';
 import { paymentMethodsCard } from '../payment-details.js';
 
 export async function render(root, { go }) {
@@ -14,13 +14,36 @@ export async function render(root, { go }) {
   const markup = h('input', { class: 'input', inputmode: 'decimal', value: s.defaultMarkupPct ?? 10 });
   const pinBox = h('div');
 
+  const toggle = (key, label, sub, { critical } = {}) => {
+    const box = h('input', { type: 'checkbox', checked: store.settings[key] !== false, onchange: async (e) => {
+      const on = e.target.checked;
+      // switching a protection OFF is itself protected
+      if (!on && critical && !(await confirmCritical(label))) { e.target.checked = true; return; }
+      await setSetting(key, on);
+      drawPin();
+    } });
+    return h('label', { class: 'row', style: 'min-height:52px;align-items:flex-start;gap:12px' }, box,
+      h('span', { class: 'grow' }, h('b', {}, label), h('div', { class: 'small muted' }, sub)));
+  };
   const drawPin = () => mount(pinBox, pinEnabled()
-    ? h('button', { class: 'btn block', onclick: async () => { if (await removePin()) { toast(t('pinRemoved'), 'ok'); drawPin(); } } }, t('removePin'))
-    : h('button', { class: 'btn block', onclick: async () => {
-      const r = await setNewPin();
-      if (r === null) toast(t('pinMismatch'), 'error');
-      else if (r) { toast(t('pinSet'), 'ok'); drawPin(); }
-    } }, t('setPin')));
+    ? h('div', {},
+      h('div', { class: 'banner ok', style: 'margin-bottom:8px' }, `🔒 ${t('pinIsOn')}`),
+      toggle('appLock', t('lockApp'), t('lockAppSub'), { critical: true }),
+      store.settings.appLock !== false ? h('div', { class: 'field' }, h('span', {}, t('lockAgainAfter')),
+        seg([[0, t('immediately')], [1, '1 min'], [5, '5 min'], [15, '15 min']], store.settings.lockAfterMin ?? 1, (v) => setSetting('lockAfterMin', v))) : null,
+      toggle('protectActions', t('pinForCritical'), t('pinForCriticalSub'), { critical: true }),
+      h('div', { class: 'grid2', style: 'margin-top:8px' },
+        h('button', { class: 'btn', onclick: async () => { if (await changePin()) toast(t('pinChanged'), 'ok'); } }, t('changePin')),
+        h('button', { class: 'btn', style: 'color:var(--danger)', onclick: async () => { if (await removePin()) { toast(t('pinRemoved'), 'ok'); drawPin(); } } }, t('removePin'))),
+      h('p', { class: 'tiny muted' }, t('pinBackupNote')))
+    : h('div', {},
+      h('button', { class: 'btn primary block', onclick: async () => {
+        if (await setNewPin()) {
+          await setSetting('appLock', true); await setSetting('protectActions', true);
+          toast(t('pinSet'), 'ok'); drawPin();
+        }
+      } }, `🔒 ${t('setPin')}`),
+      h('p', { class: 'tiny muted' }, t('pinBackupNote'))));
   drawPin();
 
   async function save() {

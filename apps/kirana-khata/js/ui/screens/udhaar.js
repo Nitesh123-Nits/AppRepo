@@ -1,5 +1,6 @@
 // Udhaar: customers, balances, statements, payments and WhatsApp reminders.
 
+import { confirmCritical } from '../pin.js';
 import { h, mount, sheet, toast, showError, field, debounce } from '../dom.js';
 import { t, getLang } from '../i18n.js';
 import { icon } from '../icons.js';
@@ -181,7 +182,7 @@ export async function priceListSheet(customer) {
           h('button', { class: 'btn block', onclick: () => c('edit') }, t('changePrice')),
           h('button', { class: 'btn danger block', onclick: () => c('remove') }, t('useNormalPrice')))));
       if (a === 'edit') await edit(r.product, r.price);
-      if (a === 'remove') { await removeCustomerPrice(customer.id, r.productId); toast(t('normalPricesRestored'), 'ok'); await reload(); }
+      if (a === 'remove' && await confirmCritical(t('useNormalPrice'))) { await removeCustomerPrice(customer.id, r.productId); toast(t('normalPricesRestored'), 'ok'); await reload(); }
     };
     const draw = () => mount(body,
       h('h3', {}, `⭐ ${t('specialPrices')} · ${customer.name}`),

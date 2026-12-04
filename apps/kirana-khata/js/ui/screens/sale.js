@@ -12,7 +12,7 @@ import { pdfButtons } from '../invoice-actions.js';
 import { pickCustomer, statement } from './udhaar.js';
 import { shopDetailsSheet, hasShopName } from '../shop-details.js';
 import { paymentChoiceRow } from '../payment-details.js';
-import { requirePin, pinEnabled } from '../pin.js';
+import { requirePin, pinEnabled, confirmCritical } from '../pin.js';
 import { searchProducts } from '../../core/search.js';
 import { computeBill, isBelowCost } from '../../core/billing.js';
 import { unitFactor, isLoose, amountFor } from '../../core/units.js';
@@ -403,7 +403,7 @@ export async function render(root, { go }) {
   }
 
   async function doUndo(saleId) {
-    if (!(await confirmDialog({ title: t('undoQ'), message: t('undoText'), okText: t('undo'), danger: true }))) return;
+    if (!(await confirmDialog({ title: t('undoQ'), message: t('undoText'), okText: t('undo'), danger: true })) || !(await confirmCritical(t('undoBill')))) return;
     try {
       await undoSale(saleId);
       await setSetting('lastSale', null);

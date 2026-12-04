@@ -1,5 +1,6 @@
 // Backup & data: automatic and manual backups (phone folder / Google Drive), history, restore,
 // CSV exports, demo data, reset.
+import { confirmCritical } from '../pin.js';
 import { h, mount, toast, showError, confirmDialog, shareOrDownload, pickFile, sheet, field, downloadBlob, seg, IS_NATIVE } from '../dom.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
@@ -72,6 +73,7 @@ export async function render(root, { params, go }) {
           h('p', { class: 'small muted' }, t('driveFolderText')),
           h('button', { class: 'btn soft block', onclick: async () => {
             if (!(await confirmDialog({ title: t('disconnectDriveQ'), message: t('disconnectDriveText'), okText: t('disconnect') }))) return;
+            if (!(await confirmCritical(t('disconnect')))) return;
             await disconnectDrive(); drawDrive(); drawAuto(); drawStatus();
           } }, t('disconnect')))
         : h('div', {},
@@ -126,7 +128,7 @@ export async function render(root, { params, go }) {
       message: `${t('backupFrom')} ${summary.exportedAt ? formatDateTime(summary.exportedAt) : '?'}\n${summary.products} ${t('products')} · ${summary.sales} ${t('bills')} · ${summary.customers} ${t('customers')}\n\n${t('restoreWarning')}`,
       okText: t('restore'), danger: true,
     });
-    if (!ok) return;
+    if (!ok || !(await confirmCritical(t('restore')))) return;
     try {
       await restore(data);
       await loadSettings();
@@ -187,6 +189,7 @@ export async function render(root, { params, go }) {
 
   async function clearDemo() {
     if (!(await confirmDialog({ title: t('clearDemoQ'), message: t('clearDemoText'), okText: t('clearDemo'), danger: true }))) return;
+    if (!(await confirmCritical(t('clearDemo')))) return;
     await resetBusinessData();
     await loadSettings();
     await refresh();
@@ -197,6 +200,7 @@ export async function render(root, { params, go }) {
   async function resetAll() {
     if (!(await confirmDialog({ title: t('resetQ'), message: t('resetText'), okText: t('resetAll'), danger: true }))) return;
     if (!(await confirmDialog({ title: t('areYouSure'), message: t('cannotUndo'), okText: t('resetAll'), danger: true }))) return;
+    if (!(await confirmCritical(t('resetAll')))) return;
     await resetBusinessData();
     await loadSettings();
     await refresh();
@@ -206,6 +210,7 @@ export async function render(root, { params, go }) {
 
   async function loadDemo() {
     if (store.products.length && !(await confirmDialog({ title: t('loadDemoQ'), message: t('loadDemoText'), okText: t('loadDemo') }))) return;
+    if (store.products.length && !(await confirmCritical(t('loadDemo')))) return;
     const progress = h('div', { class: 'big-number', style: 'text-align:center' }, '0%');
     let closeIt;
     const p = sheet((c) => { closeIt = c; return h('div', { style: 'text-align:center' }, h('h3', {}, t('loadingDemo')), progress); }, { dismissible: false });

@@ -15,6 +15,8 @@ const DEVICE_KEYS = new Set([
   'lastSale', 'draftCart',
   // backup setup belongs to this phone: never overwritten by restoring an older backup
   'backupLog', 'lastAutoBackupAt', 'autoBackup', 'backupKeep', 'driveConnected', 'driveFolderId', 'driveEmail',
+  // PIN and lock belong to this phone: a restored backup never brings an old or unknown PIN
+  'pinHash', 'pinSalt', 'pinFails', 'pinLockedUntil', 'appLock', 'lockAfterMin', 'protectActions',
 ]);
 /** Business tables cleared on reset. Preferences in settings survive a reset. */
 const BUSINESS_TABLES = TABLES.filter((t) => t !== 'settings');

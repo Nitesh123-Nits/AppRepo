@@ -4,7 +4,7 @@ import { h, mount, toast, showError, sheet, confirmDialog, IS_NATIVE, hasOpenShe
 import { t, setLang, getLang } from './i18n.js';
 import { icon } from './icons.js';
 import { store, loadSettings, setSetting, refresh } from './store.js';
-import { requirePin, pinEnabled } from './pin.js';
+import { requirePin, pinEnabled, startAppLock, isLocked, whenUnlocked } from './pin.js';
 import { db } from '../data/db.js';
 import { seedDemo } from '../app/seed.js';
 import { shopDetailsSheet } from './shop-details.js';
@@ -92,6 +92,8 @@ async function render() {
   const token = ++renderToken;
   const [name] = (location.hash.replace(/^#\/?/, '') || 'sale').split('?');
   const route = routes[name] ?? routes.sale;
+  await whenUnlocked(); // the lock screen already asked for the PIN
+  if (token !== renderToken) return;
   if (route.pin && pinEnabled() && !(await requirePin())) {
     if (token === renderToken) go('more');
     return;
@@ -181,12 +183,20 @@ export async function start() {
   await loadSettings();
   setLang(store.settings.lang ?? 'en');
   applyTheme();
+  // With the app lock on, start on Quick Sale rather than a PIN-protected screen (no double PIN).
+  if (pinEnabled() && store.settings.appLock !== false) {
+    const [r] = location.hash.replace(/^#\/?/, '').split('?');
+    if (routes[r]?.pin) history.replaceState(history.state, '', `${location.pathname}${location.search}#/sale`);
+  }
+  startAppLock(); // covers the screen right away when the app lock is on
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   document.body.prepend(header(), view, nav);
   renderNav('sale');
   window.addEventListener('hashchange', render);
   // Android app: hardware back closes a sheet, then goes back a screen, then exits from Quick Sale.
   window.Capacitor?.Plugins?.App?.addListener('backButton', ({ canGoBack }) => {
+    const A = window.Capacitor.Plugins.App;
+    if (isLocked()) { (A.minimizeApp ?? A.exitApp).call(A); return; }
     if (hasOpenSheet() || (canGoBack && !/^#\/?(sale)?$/.test(location.hash))) history.back();
     else window.Capacitor.Plugins.App.exitApp();
   });
