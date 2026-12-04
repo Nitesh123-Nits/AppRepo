@@ -6,6 +6,7 @@ import { inr, qtyOf, lineQty, lineRate } from './format.js';
 import { formatDateTime } from '../core/dates.js';
 import { perUnitLabel } from '../core/units.js';
 import { whatsappLink } from '../core/ledgers.js';
+import { currentPayment, loadImage } from './payment-details.js';
 
 const lineName = (l) => (getLang() === 'hi' && l.hindiName ? l.hindiName : l.name);
 const modeLabel = (m) => ({ CASH: t('cash'), UPI: 'UPI', UDHAAR: t('udhaar') }[m] ?? m);
@@ -26,7 +27,9 @@ export function billText(sale, shop, customer) {
   if (sale.lineDiscounts + sale.billDiscount > 0) out.push(`${t('discount')}: -${inr(sale.lineDiscounts + sale.billDiscount)}`);
   if (sale.roundOff) out.push(`${t('roundOff')}: ${sale.roundOff > 0 ? '+' : ''}${inr(sale.roundOff)}`);
   out.push(`*${t('total')}: ${inr(sale.total)}*  (${modeLabel(sale.paymentMode)})`);
-  if (shop.upiId && sale.paymentMode !== 'CASH') out.push(`UPI: ${shop.upiId}`);
+  const pay = currentPayment(); // only when the shopkeeper chose to share payment details
+  if (pay?.upiId) out.push(`${t('payTo')} (${pay.label}): UPI ${pay.upiId}`);
+  if (pay?.qr && !pay.upiId) out.push(t('qrInImagePdf'));
   out.push(t('thankYou'));
   return out.join('\n');
 }
@@ -57,10 +60,13 @@ export async function billImage(sale, shop, customer) {
   if (sale.roundOff) push(t('roundOff'), `${sale.roundOff > 0 ? '+' : ''}${inr(sale.roundOff)}`);
   push(t('total'), inr(sale.total), 'total');
   push(modeLabel(sale.paymentMode), '', 'muted');
-  if (shop.upiId) push(`UPI: ${shop.upiId}`, '', 'muted');
+  const pay = currentPayment();
+  if (pay?.upiId) push(`${t('payTo')} (${pay.label}): UPI ${pay.upiId}`, '', 'muted');
+  if (pay?.qr) push('', '', 'qr');
   push(t('thankYou'), '', 'center');
 
-  const heights = { title: 34, rule: 14, total: 34, item: 24, muted: 20, normal: 22, center: 30 };
+  const qrImg = pay?.qr ? await loadImage(pay.qr) : null;
+  const heights = { title: 34, rule: 14, total: 34, item: 24, muted: 20, normal: 22, center: 30, qr: 250 };
   const H = 24 + rows.reduce((s, r) => s + heights[r.style], 0);
   const canvas = document.createElement('canvas');
   canvas.width = W * scale;
@@ -76,6 +82,16 @@ export async function billImage(sale, shop, customer) {
     y += hgt;
     c.fillStyle = r.style === 'muted' ? '#666' : '#111';
     c.font = { title: `800 22px ${font}`, total: `800 22px ${font}`, item: `600 16px ${font}`, muted: `13px ${font}`, normal: `15px ${font}`, center: `600 15px ${font}` }[r.style] ?? `15px ${font}`;
+    if (r.style === 'qr') {
+      if (qrImg) {
+        const size = 220;
+        const ratio = qrImg.naturalWidth / qrImg.naturalHeight || 1;
+        const w = ratio >= 1 ? size : size * ratio;
+        const hh = ratio >= 1 ? size / ratio : size;
+        c.drawImage(qrImg, (W - w) / 2, y - hgt + 12, w, hh);
+      }
+      continue;
+    }
     if (r.style === 'rule') {
       c.strokeStyle = '#bbb';
       c.setLineDash([4, 3]);

@@ -9,6 +9,7 @@ import { perUnitLabel } from '../core/units.js';
 import { amountInWords } from '../core/money.js';
 import { gstBreakup } from '../core/billing.js';
 import { buildImagePdf } from '../core/pdf.js';
+import { currentPayment, loadImage } from './payment-details.js';
 
 // A4 at 150 dpi
 export const W = 1240;
@@ -119,7 +120,7 @@ function drawHeader(c, sale, shop, customer, compact) {
   text(c, shop.shopName || t('appName'), M, compact ? 70 : 88, { size: compact ? 38 : 50, weight: 800, color: C.bandInk, max: W - 2 * M - 360 });
   if (!compact) {
     const line1 = [shop.shopAddress, shop.shopPhone ? `${t('phone')}: ${shop.shopPhone}` : ''].filter(Boolean).join('   ·   ');
-    const line2 = [shop.gstin ? `GSTIN: ${shop.gstin}` : '', shop.upiId ? `UPI: ${shop.upiId}` : ''].filter(Boolean).join('   ·   ');
+    const line2 = shop.gstin ? `GSTIN: ${shop.gstin}` : ''; // UPI/QR only when chosen, in the payment box
     text(c, line1, M, 140, { size: 24, color: C.bandInk, max: W - 2 * M - 300 });
     text(c, line2, M, 176, { size: 24, color: C.bandInk, max: W - 2 * M - 300 });
   }
@@ -158,13 +159,37 @@ function drawVoidStamp(c) {
 }
 
 /** Height the totals block needs, so it moves to a new page instead of overflowing. */
-function totalsHeight(sale) {
+function totalsHeight(sale, pay) {
   const gst = gstBreakup(sale);
   const rows = 2 + (sale.lineDiscounts + sale.billDiscount > 0 ? 1 : 0) + (sale.roundOff ? 1 : 0);
-  return rows * 42 + 90 + 120 + (gst.length ? 70 + gst.length * 40 : 0) + 80;
+  const gstH = gst.length ? 70 + gst.length * 40 : 0;
+  const payH = pay ? 46 + (pay.upiId ? 38 : 0) + (pay.img ? PAY_QR + 54 : 0) + 44 : 0;
+  return Math.max(rows * 42 + 210, payH) + gstH + 80;
 }
 
-function drawTotals(c, sale, shop, y) {
+const PAY_QR = 260;
+
+/** Payment box on the left of the totals: "Pay to PhonePe", UPI ID, QR code. Only when chosen. */
+export function drawPaymentBox(c, pay, x, y, maxW = W / 2 - M - 20) {
+  if (!pay) return y;
+  y += 46;
+  text(c, `${t('payTo')}: ${pay.label}`, x, y, { size: 22, weight: 800, color: C.muted, max: maxW });
+  if (pay.upiId) { y += 38; text(c, `UPI: ${pay.upiId}`, x, y, { size: 24, weight: 700, color: C.band, max: maxW }); }
+  if (pay.img) {
+    const ratio = pay.img.naturalWidth / pay.img.naturalHeight || 1;
+    const w = ratio >= 1 ? PAY_QR : PAY_QR * ratio;
+    const hh = ratio >= 1 ? PAY_QR / ratio : PAY_QR;
+    y += 18;
+    c.drawImage(pay.img, x, y, w, hh);
+    y += hh;
+    text(c, t('scanToPay'), x + w / 2, y + 28, { size: 20, color: C.muted, align: 'center' });
+    y += 36;
+  }
+  return y;
+}
+
+function drawTotals(c, sale, shop, y, pay) {
+  const payEnd = drawPaymentBox(c, pay, M, y);
   const x1 = W / 2 + 40;
   const x2 = W - M;
   const kv = (k, v, opts = {}) => {
@@ -187,6 +212,7 @@ function drawTotals(c, sale, shop, y) {
   words.forEach((w, i) => text(c, w, x2, y + i * 32, { size: 22, color: C.muted, align: 'right' }));
   y += words.length * 32 + 30;
 
+  y = Math.max(y, pay ? payEnd + 44 : y); // GST table goes below the payment box, never under it
   const gst = gstBreakup(sale);
   if (gst.length) {
     text(c, t('gstIncluded'), M, y, { size: 21, weight: 700, color: C.muted });
@@ -207,12 +233,13 @@ function drawTotals(c, sale, shop, y) {
     text(c, t('addedToUdhaar'), M, y, { size: 22, weight: 700, color: C.accent });
     y += 40;
   }
+  y = Math.max(y, payEnd);
   text(c, t('thankYou'), W / 2, y + 30, { size: 26, weight: 600, align: 'center' });
   return y + 60;
 }
 
 /** Render one bill to one or more A4 canvases. */
-export function renderInvoice(sale, shop, customer) {
+export function renderInvoice(sale, shop, customer, pay = null) {
   const pages = [];
   const cols = columns(sale);
   const limit = H - FOOT;
@@ -239,8 +266,8 @@ export function renderInvoice(sale, shop, customer) {
     y += ROW;
   });
 
-  if (y + totalsHeight(sale) > limit) nextPage();
-  drawTotals(c, sale, shop, y);
+  if (y + totalsHeight(sale, pay) > limit) nextPage();
+  drawTotals(c, sale, shop, y, pay);
 
   pages.forEach((p, i) => {
     const ctx = p.getContext('2d');
@@ -261,10 +288,18 @@ export async function canvasToJpeg(canvas) {
  * @param {object} shop settings
  * @param {Map<number, object>} customers id -> customer
  */
+/** The chosen payment details with the QR picture loaded (null = share none). */
+export async function paymentForPdf() {
+  const pay = currentPayment();
+  if (!pay) return null;
+  return { ...pay, img: pay.qr ? await loadImage(pay.qr) : null };
+}
+
 export async function invoicePdf(sales, shop, customers = new Map()) {
   const pages = [];
+  const pay = await paymentForPdf();
   for (const s of sales) {
-    for (const canvas of renderInvoice(s, shop, customers.get(s.customerId))) {
+    for (const canvas of renderInvoice(s, shop, customers.get(s.customerId), pay)) {
       pages.push(await canvasToJpeg(canvas));
       canvas.width = canvas.height = 0; // free memory on low-end phones
     }

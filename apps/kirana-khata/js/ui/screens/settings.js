@@ -3,13 +3,13 @@ import { h, mount, toast, field, seg } from '../dom.js';
 import { t, setLang, getLang } from '../i18n.js';
 import { store, setSetting } from '../store.js';
 import { pinEnabled, setNewPin, removePin } from '../pin.js';
+import { paymentMethodsCard } from '../payment-details.js';
 
 export async function render(root, { go }) {
   const s = store.settings;
   const shopName = h('input', { class: 'input', value: s.shopName ?? '', placeholder: 'Sharma Kirana Store' });
   const shopPhone = h('input', { class: 'input', type: 'tel', value: s.shopPhone ?? '' });
   const shopAddress = h('input', { class: 'input', value: s.shopAddress ?? '' });
-  const upiId = h('input', { class: 'input', value: s.upiId ?? '', placeholder: 'shop@upi', autocapitalize: 'off' });
   const gstin = h('input', { class: 'input', value: s.gstin ?? '', placeholder: '22AAAAA0000A1Z5', autocapitalize: 'characters', maxlength: 15 });
   const markup = h('input', { class: 'input', inputmode: 'decimal', value: s.defaultMarkupPct ?? 10 });
   const pinBox = h('div');
@@ -32,7 +32,6 @@ export async function render(root, { go }) {
     await setSetting('shopName', shopName.value.trim());
     await setSetting('shopPhone', shopPhone.value.trim());
     await setSetting('shopAddress', shopAddress.value.trim());
-    await setSetting('upiId', upiId.value.trim());
     await setSetting('defaultMarkupPct', m);
     toast(t('saved'), 'ok');
   }
@@ -43,10 +42,10 @@ export async function render(root, { go }) {
       field(t('shopName'), shopName),
       field(t('phone'), shopPhone),
       field(t('address'), shopAddress),
-      field(t('upiId'), upiId, { hint: t('upiHint') }),
       field(t('gstinOptional'), gstin, { hint: t('gstinHint') }),
       field(t('defaultMarkup'), markup, { hint: t('defaultMarkupHint') }),
       h('button', { class: 'btn primary block', onclick: save }, t('save'))),
+    paymentMethodsCard(),
     h('div', { class: 'card' },
       h('h2', {}, t('appearance')),
       h('div', { class: 'field' }, h('span', {}, t('language')), seg([['en', 'English'], ['hi', 'हिन्दी']], getLang(), async (v) => { setLang(v); await setSetting('lang', v); location.reload(); })),

@@ -8,7 +8,7 @@ import { perUnitLabel } from '../core/units.js';
 import { amountInWords } from '../core/money.js';
 import { productSummary } from '../core/statement.js';
 import { buildImagePdf } from '../core/pdf.js';
-import { W, H, M, FOOT, C, newPage, text, hline, drawFooter, canvasToJpeg, lineName, modeLabel } from './invoice.js';
+import { W, H, M, FOOT, C, newPage, text, hline, drawFooter, canvasToJpeg, lineName, modeLabel, drawPaymentBox, paymentForPdf } from './invoice.js';
 
 const ENTRY_LABEL = () => ({
   OPENING: t('openingEntry'), PAYMENT: t('paymentReceived'), RETURN_CREDIT: t('returnCredit'),
@@ -24,7 +24,7 @@ function band(c, shop, compact) {
   text(c, shop.shopName || t('appName'), M, compact ? 70 : 86, { size: compact ? 38 : 48, weight: 800, color: C.bandInk, max: W - 2 * M - 420 });
   if (!compact) {
     const line1 = [shop.shopAddress, shop.shopPhone ? `${t('phone')}: ${shop.shopPhone}` : ''].filter(Boolean).join('   ·   ');
-    const line2 = [shop.gstin ? `GSTIN: ${shop.gstin}` : '', shop.upiId ? `UPI: ${shop.upiId}` : ''].filter(Boolean).join('   ·   ');
+    const line2 = shop.gstin ? `GSTIN: ${shop.gstin}` : '';
     text(c, line1, M, 136, { size: 23, color: C.bandInk, max: W - 2 * M - 300 });
     text(c, line2, M, 170, { size: 23, color: C.bandInk, max: W - 2 * M - 300 });
   }
@@ -33,7 +33,7 @@ function band(c, shop, compact) {
 }
 
 /** Render the statement to A4 canvases. data comes from customerStatementData(). */
-export function renderStatement(data, shop) {
+export function renderStatement(data, shop, pay = null) {
   const { customer, from, to, opening, closing, entries, totals } = data;
   const pages = [];
   const limit = H - FOOT;
@@ -160,14 +160,15 @@ export function renderStatement(data, shop) {
     }
     y += 10;
   }
-  ensure(170);
+  ensure(pay ? Math.max(170, (pay.img ? 380 : 0) + 120) : 170);
+  const payTop = y;
   hline(c, y, C.ink, W / 2, W - M, 2);
   y += 52;
   text(c, closing >= 0 ? t('pendingAmount') : t('advanceWithShop'), W / 2, y, { size: 30, weight: 800 });
   text(c, inr(Math.abs(closing)), W - M, y, { size: 40, weight: 900, color: closing > 0 ? C.red : C.band, align: 'right' });
   y += 44;
   text(c, amountInWords(Math.abs(closing)), W - M, y, { size: 21, color: C.muted, align: 'right', max: W / 2 + 100 });
-  if (closing > 0 && shop.upiId) { y += 40; text(c, `${t('payViaUpi')}: ${shop.upiId}`, W - M, y, { size: 22, weight: 700, color: C.band, align: 'right' }); }
+  drawPaymentBox(c, pay, M, payTop - 30); // only when the shopkeeper chose to share payment details
 
   pages.forEach((p, i) => drawFooter(p.getContext('2d'), shop, i + 1, pages.length, t('computerGeneratedStatement')));
   return pages;
@@ -175,7 +176,8 @@ export function renderStatement(data, shop) {
 
 export async function statementPdf(data, shop) {
   const pages = [];
-  for (const canvas of renderStatement(data, shop)) {
+  const pay = await paymentForPdf();
+  for (const canvas of renderStatement(data, shop, pay)) {
     pages.push(await canvasToJpeg(canvas));
     canvas.width = canvas.height = 0;
   }

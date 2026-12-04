@@ -381,6 +381,41 @@ describe('validation and pricing', () => {
   });
 });
 
+describe('payment details on bills', async () => {
+  const { isValidUpiId, validateMethod, migrateMethods, resolvePayment, describeChoice } = await import('../js/core/payments.js');
+  const methods = [
+    { id: 'pp', label: 'PhonePe', upiId: 'sharma@ybl', qr: 'data:image/png;base64,AAAA' },
+    { id: 'gp', label: 'GPay', upiId: 'sharma@okhdfcbank', qr: null },
+  ];
+  test('UPI ID format', () => {
+    assert.ok(isValidUpiId('sharma.kirana@okhdfcbank'));
+    assert.ok(isValidUpiId('9876543210@ybl'));
+    assert.ok(!isValidUpiId('sharma'));
+    assert.ok(!isValidUpiId('sharma@'));
+    assert.ok(!isValidUpiId('@ybl'));
+  });
+  test('a method needs a name and a UPI ID or QR', () => {
+    assert.equal(validateMethod(methods[0]), '');
+    assert.ok(validateMethod({ label: '', upiId: 'a@b' }));
+    assert.ok(validateMethod({ label: 'X' }));
+    assert.ok(validateMethod({ label: 'X', upiId: 'bad' }));
+    assert.equal(validateMethod({ label: 'QR only', qr: 'data:image/jpeg;base64,AA' }), '');
+  });
+  test('old single UPI ID moves into the list once', () => {
+    assert.deepEqual(migrateMethods({ upiId: 'old@upi' }).methods.map((m) => m.upiId), ['old@upi']);
+    assert.equal(migrateMethods({ upiId: 'old@upi', paymentMethods: methods }).migrated, false);
+    assert.deepEqual(migrateMethods({}).methods, []);
+  });
+  test('nothing is shared unless chosen; UPI and QR separately', () => {
+    assert.equal(resolvePayment(methods, null), null);
+    assert.equal(resolvePayment(methods, { methodId: 'gone' }), null);
+    assert.deepEqual(resolvePayment(methods, { methodId: 'pp', upi: true, qr: true }), { label: 'PhonePe', upiId: 'sharma@ybl', qr: 'data:image/png;base64,AAAA' });
+    assert.deepEqual(resolvePayment(methods, { methodId: 'pp', upi: false, qr: true }).upiId, null);
+    assert.equal(resolvePayment(methods, { methodId: 'gp', upi: false, qr: true }), null, 'GPay has no QR, and UPI was turned off');
+    assert.equal(describeChoice(resolvePayment(methods, { methodId: 'pp' })), 'UPI + QR');
+  });
+});
+
 describe('comma decimals from Android keyboards', async () => {
   const { normalizeNumberText } = await import('../js/core/numtext.js');
   test('a comma followed by 1-2 digits is the decimal point', () => {

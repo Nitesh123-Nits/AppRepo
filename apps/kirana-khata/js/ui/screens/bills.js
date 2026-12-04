@@ -6,6 +6,7 @@ import { store, refresh, setSetting } from '../store.js';
 import { inr, qtyOf, pct, lineQty, lineRate } from '../format.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
 import { pdfButtons } from '../invoice-actions.js';
+import { paymentChoiceRow } from '../payment-details.js';
 import { recentBills, billProfit } from '../../app/reports.js';
 import { canUndo, undoSale, setSaleCustomer } from '../../app/sales.js';
 import { pickCustomer } from './udhaar.js';
@@ -45,6 +46,7 @@ async function billSheet(sale, reload) {
           mount(profitBox, h('div', { class: 'kv' }, h('span', {}, t('costOfGoods')), h('span', { class: 'v' }, inr(p.cogs))),
             h('div', { class: 'kv' }, h('span', {}, t('profit')), h('span', { class: `v ${p.profit < 0 ? 'neg' : 'pos'}` }, `${inr(p.profit)} (${pct(p.marginPct)})`)));
         } }, t('showProfit'))),
+      paymentChoiceRow(),
       h('div', { class: 'grid2' },
         h('button', { class: 'btn', html: icon.whatsapp, onclick: () => shareBillWhatsApp(sale, shop, customer) }, h('span', {}, 'WhatsApp')),
         h('button', { class: 'btn', html: icon.share, onclick: () => shareBillImage(sale, shop, customer).catch(showError) }, h('span', {}, t('image')))),
@@ -81,6 +83,7 @@ export async function render(root) {
     const today = dayKey(Date.now());
     const yesterday = dayKey(Date.now() - 86400000);
     mount(toolbar,
+      paymentChoiceRow(),
       h('div', { class: 'row between' }, h('b', {}, t('selectBills')), h('button', { class: 'btn ghost sm', onclick: () => { selecting = false; selected.clear(); draw(); } }, t('cancel'))),
       h('div', { class: 'chips' },
         h('button', { class: 'chip', onclick: () => pick((x) => dayKey(x.at) === today) }, t('today')),

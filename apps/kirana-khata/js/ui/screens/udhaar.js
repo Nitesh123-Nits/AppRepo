@@ -8,6 +8,7 @@ import { inr, qtyOf, lineQty } from '../format.js';
 import { amountKeypad } from '../keypad.js';
 import { addCustomer, receivePayment, customersWithBalance, customerStatement, customerStatementData } from '../../app/credit.js';
 import { shareStatementPdf, downloadStatementPdf } from '../statement-pdf.js';
+import { currentPayment, paymentChoiceRow, shareQr } from '../payment-details.js';
 import { customerPriceList, setCustomerPrice, removeCustomerPrice } from '../../app/pricing.js';
 import { pickProduct } from './stockin.js';
 import { priceLabel, pname } from '../format.js';
@@ -90,7 +91,7 @@ async function paymentFlow(customer, balance) {
 
 function remind(customer, balance) {
   const s = store.settings;
-  const text = reminderText({ shopName: s.shopName || t('appName'), customerName: customer.name, balance, upiId: s.upiId, lang: getLang() });
+  const text = reminderText({ shopName: s.shopName || t('appName'), customerName: customer.name, balance, upiId: currentPayment()?.upiId ?? null, lang: getLang() });
   window.open(whatsappLink(customer.phone, text), '_blank', 'noopener');
 }
 
@@ -129,7 +130,9 @@ export async function statement(customerId, refreshList = () => {}) {
           h('div', { class: 'stat' }, h('div', { class: 'label' }, t('totalPurchases')), h('div', { class: 'value' }, inr(data.totals.purchased)), h('div', { class: 'tiny muted' }, `${data.totals.bills} ${t('bills')}`)),
           h('div', { class: 'stat' }, h('div', { class: 'label' }, t('totalPaid')), h('div', { class: 'value pos' }, inr(data.totals.totalPaid))),
           h('div', { class: `stat ${data.closing > 0 ? 'alert' : ''}` }, h('div', { class: 'label' }, t('pendingAmount')), h('div', { class: 'value' }, inr(Math.max(0, data.closing))))),
+        paymentChoiceRow(() => draw()),
         statementButtons(() => data),
+        currentPayment()?.qr ? h('button', { class: 'btn soft block', style: 'margin-top:8px', onclick: () => shareQr(currentPayment()).catch(showError) }, `📷 ${t('shareQr')}`) : null,
         h('div', { class: 'list', style: 'margin-top:10px' },
           data.entries.length ? [...data.entries].reverse().map((e) => e.kind === 'BILL'
             ? h('div', { class: 'item', style: 'align-items:flex-start' },

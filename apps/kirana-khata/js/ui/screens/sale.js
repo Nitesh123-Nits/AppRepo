@@ -11,6 +11,7 @@ import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
 import { pdfButtons } from '../invoice-actions.js';
 import { pickCustomer, statement } from './udhaar.js';
 import { shopDetailsSheet, hasShopName } from '../shop-details.js';
+import { paymentChoiceRow } from '../payment-details.js';
 import { requirePin, pinEnabled } from '../pin.js';
 import { searchProducts } from '../../core/search.js';
 import { computeBill, isBelowCost } from '../../core/billing.js';
@@ -377,6 +378,7 @@ export async function render(root, { go }) {
       } }, `🏪 ${t('addShopNameForBills')}`) : null,
       sale.warnings?.length ? h('div', { class: 'banner warn' }, `⚠ ${t('soldBeyondStock')}: ${sale.warnings.map((w) => w.name).join(', ')}`) : null,
       sale.paymentMode === 'CASH' ? changeCalc(sale.total) : null,
+      paymentChoiceRow(),
       h('div', { class: 'grid2', style: 'margin-top:8px' },
         h('button', { class: 'btn', html: icon.whatsapp, onclick: () => shareBillWhatsApp(sale, shop, customer) }, h('span', {}, 'WhatsApp')),
         h('button', { class: 'btn', html: icon.share, onclick: () => shareBillImage(sale, shop, customer).catch(showError) }, h('span', {}, t('image')))),
