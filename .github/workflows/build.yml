@@ -6,7 +6,7 @@ name: Build native apps
 on:
   push:
     branches: [main]
-    paths: ['apps/**', 'native/**', 'scripts/**', 'package*.json', '.github/workflows/build.yml']
+    paths: ['apps/**', 'native/**', 'scripts/**', '!scripts/market/**', 'package*.json', '.github/workflows/build.yml']
   workflow_dispatch:
 
 permissions:

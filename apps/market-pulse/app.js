@@ -170,16 +170,30 @@ function viewWorld() {
   <p class="tiny dim" style="margin-top:16px">Quotes: Yahoo Finance (may be delayed up to 15 min). 1-month sparklines.</p>`;
 }
 
+// "2026-12-02 → 2026-12-04" → status + friendly dates; open issues first
+function ipoStatus(i) {
+  const ds = String(i.dates || '').match(/\d{4}-\d{2}-\d{2}/g) || [];
+  const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const nice = d => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  const [o, c] = ds, lst = (String(i.listing || '').match(/\d{4}-\d{2}-\d{2}/) || [])[0];
+  if (!o) return { rank: 3, label: i.dates || '', state: '' };
+  const range = c ? `${nice(o)} → ${nice(c)}` : nice(o);
+  if (today < o) return { rank: 1, label: range, state: `Opens ${nice(o)}`, cls: 'flat' };
+  if (!c || today <= c) return { rank: 0, label: range, state: 'Open now', cls: 'up' };
+  return { rank: 2, label: range, state: lst ? (today < lst ? `Lists ${nice(lst)}` : `Listed ${nice(lst)}`) : 'Closed', cls: 'dim' };
+}
+
 function viewIpo() {
-  const all = D.ipos || [];
+  const all = (D.ipos || []).map(i => ({ ...i, st: ipoStatus(i) })).sort((a, b) => a.st.rank - b.st.rank);
   const list = all.filter(i => ipoFilter === 'all' || (ipoFilter === 'sme' ? /sme/i.test(i.type) : !/sme/i.test(i.type)));
   return `<div class="seg" id="ipoSeg">${[['all', 'All'], ['main', 'Mainboard'], ['sme', 'SME']].map(([k, l]) => `<button data-f="${k}" class="${ipoFilter === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-  <div class="sec"><h2>${list.length} IPOs · grey market</h2><span class="tiny muted">${esc(all[0]?.source || '')}</span></div>
+  <div class="sec"><h2>${list.length} IPOs</h2><span class="tiny muted">${esc(all[0]?.source || '')}${all.some(i => i.gmpSource) ? ' · GMP ' + esc(all.find(i => i.gmpSource).gmpSource) : ''}</span></div>
+  ${all.length && !all.some(i => i.gmp != null) ? '<div class="card small muted" style="margin-bottom:10px">No grey-market premium is being quoted for these issues yet. GMP usually appears a few days before an IPO opens, and verdicts update automatically when it does.</div>' : ''}
   ${list.length ? list.map(i => `<div class="card ipo"><div class="h"><b>${esc(i.name)}</b><span class="verdict ${i.tone}">${esc(i.verdict)}</span></div>
-    <div style="margin-top:6px"><span class="tag">${esc(/sme/i.test(i.type) ? 'SME' : 'MAINBOARD')}</span>${i.dates ? `<span class="tiny muted">${esc(i.dates)}</span>` : ''}</div>
+    <div style="margin-top:6px"><span class="tag">${esc(/sme/i.test(i.type) ? 'SME' : 'MAINBOARD')}</span>${i.st.state ? `<span class="tag" style="background:transparent;border:1px solid var(--line2);color:var(--${i.st.cls === "up" ? "up2" : i.st.cls === "flat" ? "flat" : "muted"})">${esc(i.st.state)}</span>` : ''}<span class="tiny muted">${esc(i.st.label)}</span></div>
     <div class="kv"><div><small>Price</small><b class="num">${i.price ? '₹' + fmt(i.price, 0) : '—'}</b></div><div><small>GMP</small><b class="num ${cls(i.gmp)}">${i.gmp != null ? '₹' + fmt(i.gmp, 0) : '—'}</b></div>
       <div><small>Est. gain</small><b class="num ${cls(i.gmpPct)}">${i.gmpPct != null ? fmtP(i.gmpPct) : '—'}</b></div></div>
-    <p>${esc(i.reason)}${i.listing ? ` <span class="muted">Listing: ${esc(i.listing)}.</span>` : ''}</p></div>`).join('')
+    <p>${esc(i.reason)}</p></div>`).join('')
     : `<div class="empty">No IPO data on the last run.<br><span class="small">The free GMP sources may be blocking automated requests; it retries every 20 minutes.</span></div>`}
   <div class="card small muted" style="margin-top:14px;line-height:1.6"><b style="color:var(--text)">How verdicts work</b><br>Mainboard: GMP ≥ 25% Strong Apply · 10–25% Apply · 3–10% Neutral · &lt; 3% Avoid. SME (riskier, big lots): ≥ 40% Apply (high risk) · 15–40% Neutral · &lt; 15% Avoid. Weak subscription (&lt; 1x) downgrades a call. GMP is unofficial and changes daily — check the company's financials before applying.</div>`;
 }
