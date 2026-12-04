@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd60a">
+<meta name="description" content="Chuckle & Chisel — endless memes, timeless wisdom, daily motivation and bite-sized code.">
+<title>Chuckle &amp; Chisel</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, loud, confident — a comic zine that also carries a philosophy notebook.
+   IDEA: a sticker-bombed laptop lid: bold yellow, black ink, punchy blue stickers.
+   PICTURE: the live feed itself; hero is a stacked "sticker" of today's dose.
+   COLOUR/TYPE: lemon #ffd60a dominant, ink #111, electric blue #2b59ff accent; Unbounded titles, Manrope body, Fraunces italic for quotes, JetBrains Mono for code.
+   LAYOUT: sticky bar + tabs; centred feed column for memes, cards grid for wisdom/code, full-screen snap for motivation. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf5,#0f0f10);--card:light-dark(#ffffff,#1a1a1d);--ink:light-dark(#111111,#f4f1e8);--mute:light-dark(#5d5a52,#a8a49a);
+--line:light-dark(#111111,#3a3a40);--y:#ffd60a;--b:#2b59ff;--r:#ff4f3b;--soft:light-dark(#fff3b0,#2a2614);--shadow:light-dark(#111,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--y);color:#111;border-bottom:3px solid #111;padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:auto;padding:10px max(4vw,14px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#111;font-family:Unbounded,system-ui,sans-serif;font-weight:800;font-size:clamp(16px,2.6vw,22px);letter-spacing:-.02em;margin-right:auto}
+.logo svg{width:36px;height:36px;flex:none}
+.ib{width:44px;height:44px;border-radius:12px;border:2.5px solid #111;background:#fff;display:grid;place-items:center;box-shadow:3px 3px 0 #111;transition:transform .12s}
+.ib:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+.ib[aria-pressed=true]{background:#111;color:var(--y)}
+.ib svg{width:20px;height:20px}
+.streak{font:700 14px Manrope,system-ui,sans-serif;background:#111;color:var(--y);border-radius:999px;padding:8px 12px;white-space:nowrap}
+.tabs{display:flex;gap:6px;max-width:1240px;margin:auto;padding:0 max(4vw,14px) 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:2.5px solid #111;background:transparent;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;min-height:44px;color:#111}
+.tab[aria-current=page]{background:#111;color:var(--y)}
+</style>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#today" aria-label="Chuckle and Chisel home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#111"/><circle cx="14" cy="16" r="3" fill="#ffd60a"/><circle cx="26" cy="16" r="3" fill="#ffd60a"/><path d="M11 24c3 5 15 5 18 0" stroke="#ffd60a" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M30 6l4 4-8 8-4-4z" fill="#2b59ff"/></svg>
+      <span>Chuckle&nbsp;&amp;&nbsp;Chisel</span>
+    </a>
+    <span class="streak" id="streak" title="Daily streak">🔥 1</span>
+    <button class="ib" id="focusBtn" aria-pressed="false" title="Focus mode: hide memes" aria-label="Focus mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></button>
+    <button class="ib" id="themeBtn" title="Switch theme" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab" data-t="today">Today</button>
+    <button class="tab" data-t="memes">Memes</button>
+    <button class="tab" data-t="code">Code</button>
+    <button class="tab" data-t="wisdom">Wisdom</button>
+    <button class="tab" data-t="motivation">Motivation</button>
+    <button class="tab" data-t="saved">Saved</button>
+  </nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 80px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.head h2{font-size:clamp(26px,4.4vw,44px);letter-spacing:-.02em}
+.head p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:7px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:20px;box-shadow:5px 5px 0 var(--shadow);overflow:hidden;position:relative}
+.meta{display:flex;align-items:center;gap:8px;padding:12px 14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.meta b{color:var(--ink)}
+.acts{display:flex;gap:8px;padding:10px 14px 14px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.act svg{width:18px;height:18px}
+.act.on{background:var(--r);border-color:var(--r);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.note{font-size:13px;color:var(--mute)}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;min-height:40px;padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:var(--card)}
+.toggle[aria-pressed=true]{background:#111;color:var(--y);border-color:#111}
+.sent{height:2px}
+.skel{height:420px;border-radius:20px;border:2.5px solid var(--line);background:linear-gradient(100deg,var(--card) 30%,var(--soft) 50%,var(--card) 70%) 0/300% 100%;animation:sh 1.3s linear infinite;margin-bottom:22px}
+@keyframes sh{to{background-position:-300% 0}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;background:#111;color:var(--y);padding:12px 18px;border-radius:14px;font-weight:700;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<main id="main">
+
+<!-- TODAY -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:stretch}
+.hero h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.03em}
+.hero .intro p{font-size:17px;color:var(--mute);max-width:46ch}
+.dose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.dose .card{padding:18px}
+.dose h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.qcard-hero{background:var(--b);color:#fff;border-color:#111;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+.qcard-hero blockquote{margin:0;font:italic 500 clamp(22px,3vw,32px)/1.25 Fraunces,Georgia,serif}
+.qcard-hero cite{display:block;margin-top:14px;font:700 15px Manrope,system-ui,sans-serif;font-style:normal;opacity:.9}
+.qcard-hero .acts{padding:16px 0 0}.qcard-hero .act{border-color:#fff;color:#fff}
+.dmeme img{width:100%;max-height:340px;object-fit:contain;background:#000;border-radius:12px;display:block}
+.ch{font:700 18px/1.35 Manrope,system-ui,sans-serif}
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.dose{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-today" class="view">
+  <div class="hero">
+    <div class="intro">
+      <h1>Laugh hard. Think deep. Build better.</h1>
+      <p>Your daily dose: one meme, one line of wisdom, one code byte and one small challenge. It refreshes every morning.</p>
+      <p class="note" style="margin-top:14px">How are you feeling? The Wisdom feed will tune itself to your answer.</p>
+      <div class="moods" id="moodPick"></div>
+    </div>
+    <div class="card qcard-hero" id="heroQuote"></div>
+  </div>
+  <div class="dose">
+    <div class="card dmeme"><h3>😂 Meme of the day</h3><div id="dMeme"><div class="skel" style="height:260px;margin:0"></div></div></div>
+    <div class="card"><h3>⚡ Today's challenge</h3><p class="ch" id="dChallenge"></p><div class="acts" style="padding:8px 0 0"><button class="act" id="doneBtn">Mark done</button></div></div>
+    <div class="card" id="dByte"></div>
+    <div class="card"><h3>🔥 Power line</h3><p class="ch" id="dPower"></p><p class="note">Written for Chuckle &amp; Chisel.</p></div>
+  </div>
+</section>
+
+<!-- MEMES -->
+<style>
+.feed{max-width:600px;margin:auto}
+.meme{margin-bottom:22px}
+.meme h3{font:700 17px/1.35 Manrope,system-ui,sans-serif;padding:0 14px 10px}
+.meme .img{background:#000;display:block;width:100%;border:0;padding:0}
+.meme img{width:100%;display:block;max-height:80vh;object-fit:contain;opacity:0;transition:opacity .3s}
+.meme img.ld{opacity:1}
+.tcard{padding:22px 18px 6px}
+.tcard p{font:700 20px/1.4 Manrope,system-ui,sans-serif;margin:0}
+.tcard .pun{color:var(--b);margin-top:10px}
+.err{text-align:center;padding:26px;border:2.5px dashed var(--line);border-radius:20px;margin-bottom:22px}
+</style>
+<section id="v-memes" class="view hide">
+  <div class="head"><div><h2>Endless memes</h2><p>Fresh from the best meme communities. Pick a vibe, then keep scrolling.</p></div>
+    <button class="toggle" id="strictBtn" aria-pressed="false">🛡️ Wholesome only</button></div>
+  <div class="chips" id="memeChips"></div>
+  <div class="feed" id="memeFeed"></div>
+  <div class="sent" id="memeSent"></div>
+</section>
+
+<!-- CODE -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;align-items:start}
+.byte{padding:18px}
+.byte h3{font-size:18px;margin:10px 0 8px}
+.byte p{margin:0 0 12px;color:var(--mute)}
+pre{overflow-x:auto;margin:0;background:#111;color:#f4f1e8;border-radius:12px;padding:14px;font:13.5px/1.55 "JetBrains Mono",monospace}
+.k{color:#ff7ab6}.s{color:#b8f27c}.c{color:#8a8f98;font-style:italic}.n{color:#ffd60a}
+.joke{padding:18px;background:var(--soft)}
+.joke p{margin:0;font:700 17px/1.45 Manrope,system-ui,sans-serif}
+.joke .pun{color:var(--b);margin-top:8px}
+</style>
+<section id="v-code" class="view hide">
+  <div class="head"><div><h2>Code &amp; giggles</h2><p>Short Java, Spring and system-design lessons, mixed in with dev jokes and programmer memes.</p></div></div>
+  <div class="chips" id="codeChips"></div>
+  <div class="grid" id="codeFeed"></div>
+  <div class="sent" id="codeSent"></div>
+</section>
+
+<!-- WISDOM -->
+<style>
+.quote{padding:22px 20px 6px}
+.quote blockquote{margin:0;font:italic 500 21px/1.35 Fraunces,Georgia,serif}
+.quote cite{display:block;margin-top:12px;font:700 14px Manrope,system-ui,sans-serif;font-style:normal}
+.quote .who{color:var(--mute);font-weight:500}
+.quote:nth-child(5n+2){background:var(--y);color:#111}.quote:nth-child(5n+2) .who,.quote:nth-child(5n+2) .act{color:#111;border-color:#111}
+.quote:nth-child(7n+4){background:var(--b);color:#fff}.quote:nth-child(7n+4) .who,.quote:nth-child(7n+4) .act{color:#fff;border-color:#fff}
+</style>
+<section id="v-wisdom" class="view hide">
+  <div class="head"><div><h2>Wisdom wall</h2><p>Stoics, the Gita, Zen masters, scientists and builders. Filter by mood or by school of thought.</p></div></div>
+  <div class="chips" id="wisChips"></div>
+  <div class="grid" id="wisFeed"></div>
+  <div class="sent" id="wisSent"></div>
+</section>
+
+<!-- MOTIVATION -->
+<style>
+#v-motivation{margin:calc(-1*clamp(18px,3vw,36px)) calc(-1*max(4vw,14px)) -80px}
+.reel{height:calc(100dvh - 124px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.slide{height:100%;scroll-snap-align:start;display:grid;place-items:center;padding:28px max(6vw,20px);text-align:center;position:relative}
+.slide:nth-child(4n+1){background:#111;color:#fff}.slide:nth-child(4n+2){background:var(--y);color:#111}
+.slide:nth-child(4n+3){background:var(--b);color:#fff}.slide:nth-child(4n+4){background:var(--r);color:#111}
+.slide .in{max-width:760px}
+.slide h2{font-size:clamp(30px,6vw,58px);letter-spacing:-.02em}
+.slide .chal{margin:26px auto 0;display:inline-block;border:2.5px solid currentColor;border-radius:16px;padding:12px 18px;font-weight:700;max-width:520px}
+.slide .hint{position:absolute;bottom:18px;left:0;right:0;font-size:13px;opacity:.7}
+</style>
+<section id="v-motivation" class="view hide">
+  <div class="reel" id="reel" aria-label="Motivation reel. Scroll for more."></div>
+</section>
+
+<!-- SAVED -->
+<section id="v-saved" class="view hide">
+  <div class="head"><div><h2>Your collection</h2><p>Everything you've hearted. It's stored on this device only.</p></div><button class="act" id="clearSaved">Clear all</button></div>
+  <div class="grid" id="savedGrid"></div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ================= DATA ================= */
+const QUOTES=[
+// [text, author, school, moods]
+["The happiness of your life depends upon the quality of your thoughts.","Marcus Aurelius","Stoic","calm focus"],
+["Waste no more time arguing about what a good man should be. Be one.","Marcus Aurelius","Stoic","discipline courage"],
+["The impediment to action advances action. What stands in the way becomes the way.","Marcus Aurelius","Stoic","courage"],
+["If it is not right, do not do it; if it is not true, do not say it.","Marcus Aurelius","Stoic","discipline"],
+["Very little is needed to make a happy life; it is all within yourself, in your way of thinking.","Marcus Aurelius","Stoic","calm"],
+["We suffer more often in imagination than in reality.","Seneca","Stoic","calm courage"],
+["Difficulties strengthen the mind, as labor does the body.","Seneca","Stoic","courage discipline"],
+["It is not that we have a short time to live, but that we waste a lot of it.","Seneca","Stoic","focus"],
+["While we wait for life, life passes.","Seneca","Stoic","focus"],
+["Wealth consists not in having great possessions, but in having few wants.","Epictetus","Stoic","calm"],
+["First say to yourself what you would be; and then do what you have to do.","Epictetus","Stoic","discipline focus"],
+["No man is free who is not master of himself.","Epictetus","Stoic","discipline"],
+["You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions.","Bhagavad Gita 2.47","Indian","calm discipline"],
+["Arise, awake, and stop not till the goal is reached.","Swami Vivekananda","Indian","courage discipline"],
+["Take up one idea. Make that one idea your life — think of it, dream of it, live on that idea.","Swami Vivekananda","Indian","focus"],
+["If you want to shine like a sun, first burn like a sun.","A. P. J. Abdul Kalam","Indian","discipline courage"],
+["Strength does not come from physical capacity. It comes from an indomitable will.","Mahatma Gandhi","Indian","courage"],
+["You can't cross the sea merely by standing and staring at the water.","Rabindranath Tagore","Indian","courage"],
+["A journey of a thousand miles begins with a single step.","Lao Tzu","Eastern","courage"],
+["He who knows others is wise; he who knows himself is enlightened.","Lao Tzu","Eastern","calm"],
+["It does not matter how slowly you go as long as you do not stop.","Confucius","Eastern","discipline"],
+["Real knowledge is to know the extent of one's ignorance.","Confucius","Eastern","wonder"],
+["Better than a thousand hollow words is one word that brings peace.","The Buddha (Dhammapada)","Eastern","calm"],
+["Health is the greatest gift, contentment the greatest wealth, faithfulness the best relationship.","The Buddha (Dhammapada)","Eastern","calm"],
+["The unexamined life is not worth living.","Socrates","Greek","wonder"],
+["The beginning is the most important part of the work.","Plato","Greek","courage"],
+["Pleasure in the job puts perfection in the work.","Aristotle","Greek","craft"],
+["No man ever steps in the same river twice, for it's not the same river and he's not the same man.","Heraclitus","Greek","wonder"],
+["He who has a why to live can bear almost any how.","Friedrich Nietzsche","Modern","courage grief"],
+["That which does not kill us makes us stronger.","Friedrich Nietzsche","Modern","courage"],
+["One must still have chaos in oneself to be able to give birth to a dancing star.","Friedrich Nietzsche","Modern","wonder"],
+["Life can only be understood backwards; but it must be lived forwards.","Søren Kierkegaard","Modern","grief calm"],
+["All of humanity's problems stem from man's inability to sit quietly in a room alone.","Blaise Pascal","Modern","calm focus"],
+["All things excellent are as difficult as they are rare.","Baruch Spinoza","Modern","craft discipline"],
+["Talent hits a target no one else can hit; genius hits a target no one else can see.","Arthur Schopenhauer","Modern","wonder craft"],
+["The best is the enemy of the good.","Voltaire","Modern","craft"],
+["In the midst of winter, I found there was, within me, an invincible summer.","Albert Camus","Modern","grief courage"],
+["When we are no longer able to change a situation, we are challenged to change ourselves.","Viktor Frankl","Modern","grief courage"],
+["Our life is frittered away by detail. Simplify, simplify.","Henry David Thoreau","Modern","calm focus"],
+["Nothing great was ever achieved without enthusiasm.","Ralph Waldo Emerson","Modern","courage"],
+["What we have once enjoyed we can never lose; all that we love deeply becomes a part of us.","Helen Keller","Modern","grief"],
+["You will face many defeats in life, but never let yourself be defeated.","Maya Angelou","Modern","courage grief"],
+["Life is like riding a bicycle. To keep your balance you must keep moving.","Albert Einstein","Science","courage"],
+["Imagination is more important than knowledge.","Albert Einstein","Science","wonder"],
+["The first principle is that you must not fool yourself — and you are the easiest person to fool.","Richard Feynman","Science","focus craft"],
+["Nothing in life is to be feared, it is only to be understood.","Marie Curie","Science","courage wonder"],
+["If I have seen further it is by standing on the shoulders of Giants.","Isaac Newton","Science","wonder"],
+["Premature optimization is the root of all evil.","Donald Knuth","Builders","craft"],
+["Any fool can write code that a computer can understand. Good programmers write code that humans can understand.","Martin Fowler","Builders","craft"],
+["Make it work, make it right, make it fast.","Kent Beck","Builders","craft discipline"],
+["Talk is cheap. Show me the code.","Linus Torvalds","Builders","craft"],
+["Adding manpower to a late software project makes it later.","Fred Brooks","Builders","craft"],
+["Simplicity is prerequisite for reliability.","Edsger W. Dijkstra","Builders","craft"],
+["Program testing can be used to show the presence of bugs, but never to show their absence.","Edsger W. Dijkstra","Builders","craft"],
+["There are only two hard things in Computer Science: cache invalidation and naming things.","Phil Karlton","Builders","craft"],
+["Programs must be written for people to read, and only incidentally for machines to execute.","Abelson & Sussman","Builders","craft"],
+["Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.","Antoine de Saint-Exupéry","Builders","craft calm"],
+["The best way to predict the future is to invent it.","Alan Kay","Builders","courage wonder"],
+["Everything fails, all the time.","Werner Vogels","Builders","craft calm"],
+["A distributed system is one in which the failure of a computer you didn't even know existed can render your own computer unusable.","Leslie Lamport","Builders","craft"],
+["We are stubborn on vision. We are flexible on details.","Jeff Bezos","Builders","focus"],
+["Play long-term games with long-term people.","Naval Ravikant","Builders","focus calm"],
+["Stay hungry, stay foolish.","Steve Jobs","Builders","courage"],
+["Discipline is the bridge between goals and accomplishment.","Jim Rohn","Builders","discipline"],
+["Do what you can, with what you have, where you are.","Theodore Roosevelt","Modern","courage"],
+["Start where you are. Use what you have. Do what you can.","Arthur Ashe","Modern","courage discipline"],
+["I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times.","Bruce Lee","Modern","discipline craft"]
+];
+const MOODS=[["all","Anything"],["calm","Calm"],["courage","Courage"],["focus","Focus"],["discipline","Discipline"],["grief","Healing"],["wonder","Wonder"],["craft","Craft"]];
+const SCHOOLS=["Stoic","Indian","Eastern","Greek","Modern","Science","Builders"];
+
+const POWER=[
+"Small daily wins beat rare heroic sprints. Show up today.",
+"Your future self is watching. Give them something to thank you for.",
+"Motivation gets you started. Systems keep you going.",
+"Do the hard thing first while your willpower is fresh.",
+"You don't need more time. You need fewer distractions.",
+"Comfort is a lovely place to rest and a terrible place to live.",
+"Done and shipped beats perfect and imagined.",
+"Every expert was once confused by the exact thing you're stuck on.",
+"Consistency is quietly unbeatable.",
+"Be the engineer who leaves the codebase better than they found it.",
+"One focused hour beats a distracted day.",
+"Read the error message. Then read it again. The answer is usually there.",
+"Fear says 'what if it fails?' Curiosity says 'what if it works?'",
+"Your pace is fine. Stopping is the only real failure.",
+"Rest is part of the work, not a reward for finishing it.",
+"Learn in public. Someone a step behind you needs your notes.",
+"Ask the question. Five seconds of awkwardness can save five hours.",
+"Clarity comes from doing, not from thinking about doing.",
+"Protect your mornings. That's where your best work lives.",
+"Be patient with results and impatient with action.",
+"You are one decision away from a very different year.",
+"Growth hides in the tasks you keep postponing.",
+"Compare yourself with who you were yesterday, not with someone's highlight reel.",
+"Write it down. A plan you can see is a plan you can follow."
+];
+const CHALLENGES=[
+"Do the one task you've been avoiding — set a 25-minute timer and start.",
+"Solve one DSA problem without looking at hints for 20 minutes.",
+"Write one unit test for code that doesn't have any.",
+"Walk 15 minutes with no phone. Let your mind wander.",
+"Read one engineering blog post and write a 3-line summary.",
+"Message someone who helped you and thank them, specifically.",
+"Refactor one ugly method into smaller, well-named ones.",
+"Drink 8 glasses of water today. Track it.",
+"Explain a concept you know (Kafka, Redis, CAP) out loud in 2 minutes.",
+"Delete or archive 20 old emails, files or notes.",
+"Sleep 30 minutes earlier tonight.",
+"Draw a system design for one app you use daily, in 10 minutes.",
+"Go one hour with notifications fully off.",
+"Do 20 push-ups or squats — split into sets is fine.",
+"Write down three things that went well today.",
+"Read the docs of one library method you use but never fully understood.",
+"Spend 10 minutes learning one shortcut in your IDE.",
+"Review one of your old pull requests. What would you do differently?",
+"Cook or eat one meal without screens.",
+"Teach someone one thing you learned this week."
+];
+
+const BYTES=[
+{t:"Java",h:"Records: immutable data in one line",p:"Records generate the constructor, accessors, equals, hashCode and toString for you.",c:`<span class="k">public record</span> Money(<span class="k">long</span> paise, String currency) {
+  <span class="k">public</span> Money {   <span class="c">// compact constructor</span>
+    <span class="k">if</span> (paise &lt; <span class="n">0</span>) <span class="k">throw new</span> IllegalArgumentException(<span class="s">"negative"</span>);
+  }
+}`},
+{t:"Java",h:"Pattern matching for switch",p:"From Java 21 a switch can match on type and deconstruct records, and the compiler checks it's exhaustive.",c:`<span class="k">sealed interface</span> Shape <span class="k">permits</span> Circle, Square {}
+<span class="k">record</span> Circle(<span class="k">double</span> r) <span class="k">implements</span> Shape {}
+<span class="k">record</span> Square(<span class="k">double</span> s) <span class="k">implements</span> Shape {}
+
+<span class="k">double</span> area(Shape sh) {
+  <span class="k">return switch</span> (sh) {
+    <span class="k">case</span> Circle(<span class="k">var</span> r) -&gt; Math.PI * r * r;
+    <span class="k">case</span> Square(<span class="k">var</span> s) -&gt; s * s;
+  };
+}`},
+{t:"Java",h:"Virtual threads for blocking I/O",p:"Java 21 virtual threads make thread-per-request cheap. Use them for I/O-bound work, not CPU-bound work.",c:`<span class="k">try</span> (<span class="k">var</span> exec = Executors.newVirtualThreadPerTaskExecutor()) {
+  List&lt;Future&lt;String&gt;&gt; fs = urls.stream()
+      .map(u -&gt; exec.submit(() -&gt; http.get(u)))
+      .toList();
+}  <span class="c">// close() waits for all tasks</span>`},
+{t:"Java",h:"Never compare Integers with ==",p:"The Integer cache only covers -128 to 127, so == on boxed values breaks silently outside that range.",c:`Integer a = <span class="n">1000</span>, b = <span class="n">1000</span>;
+a == b;        <span class="c">// false!</span>
+a.equals(b);   <span class="c">// true</span>
+Objects.equals(a, b); <span class="c">// null-safe</span>`},
+{t:"Java",h:"ConcurrentHashMap.computeIfAbsent",p:"Get-or-create, atomically. Keep the mapping function short and side-effect free, because it runs while a lock is held.",c:`Map&lt;String, LongAdder&gt; hits = <span class="k">new</span> ConcurrentHashMap&lt;&gt;();
+hits.computeIfAbsent(path, k -&gt; <span class="k">new</span> LongAdder()).increment();`},
+{t:"Java",h:"Optional is for return types",p:"Use Optional to signal 'maybe absent' in return types. Avoid it in fields and parameters.",c:`Optional&lt;User&gt; findByEmail(String email);
+
+repo.findByEmail(e)
+    .map(User::name)
+    .orElseThrow(() -&gt; <span class="k">new</span> NotFoundException(e));`},
+{t:"Java",h:"try-with-resources",p:"Anything AutoCloseable is closed in reverse order, even when an exception is thrown. Suppressed exceptions are kept too.",c:`<span class="k">try</span> (<span class="k">var</span> in = Files.newBufferedReader(p);
+     <span class="k">var</span> out = Files.newBufferedWriter(q)) {
+  in.transferTo(out);
+}`},
+{t:"Spring",h:"Constructor injection, always",p:"It allows final fields and easy testing, and makes dependencies explicit. A single constructor needs no @Autowired.",c:`@Service
+<span class="k">public class</span> OrderService {
+  <span class="k">private final</span> OrderRepository repo;
+  <span class="k">private final</span> PaymentClient payments;
+
+  OrderService(OrderRepository repo, PaymentClient payments) {
+    <span class="k">this</span>.repo = repo; <span class="k">this</span>.payments = payments;
+  }
+}`},
+{t:"Spring",h:"@Transactional self-invocation trap",p:"Calling a @Transactional method from the same class bypasses the proxy, so no transaction starts. Move it into another bean.",c:`<span class="k">public void</span> placeAll(List&lt;Order&gt; os) {
+  os.forEach(<span class="k">this</span>::place); <span class="c">// ❌ no tx: proxy bypassed</span>
+}
+@Transactional
+<span class="k">public void</span> place(Order o) { ... }`},
+{t:"Spring",h:"Global error handling",p:"Use @RestControllerAdvice with ProblemDetail (RFC 7807, supported since Spring 6) for consistent error bodies.",c:`@RestControllerAdvice
+<span class="k">class</span> ApiErrors {
+  @ExceptionHandler(NotFoundException.<span class="k">class</span>)
+  ProblemDetail notFound(NotFoundException ex) {
+    <span class="k">return</span> ProblemDetail.forStatusAndDetail(
+        HttpStatus.NOT_FOUND, ex.getMessage());
+  }
+}`},
+{t:"Spring",h:"Validate at the edge",p:"Put Bean Validation on the DTO and @Valid in the controller. Invalid input never reaches your service.",c:`<span class="k">record</span> CreateUser(@NotBlank String name,
+                  @Email String email,
+                  @Min(<span class="n">18</span>) <span class="k">int</span> age) {}
+
+@PostMapping(<span class="s">"/users"</span>)
+User create(@Valid @RequestBody CreateUser req) { ... }`},
+{t:"Spring",h:"Type-safe config",p:"Bind config into an immutable record with @ConfigurationProperties instead of scattering @Value.",c:`@ConfigurationProperties(<span class="s">"payments"</span>)
+<span class="k">record</span> PaymentProps(URI baseUrl, Duration timeout, <span class="k">int</span> retries) {}
+
+<span class="c">// enable with @ConfigurationPropertiesScan</span>`},
+{t:"Spring",h:"Kill N+1 queries",p:"Lazy collections loaded in a loop fire one query per row. Fetch-join or use an @EntityGraph instead.",c:`@EntityGraph(attributePaths = <span class="s">"items"</span>)
+List&lt;Order&gt; findByCustomerId(Long id);
+
+<span class="c">// or: select o from Order o join fetch o.items where ...</span>`},
+{t:"System Design",h:"Idempotency keys",p:"Retries are inevitable, so make writes safe to repeat: store the key with the result and return the stored result on a replay.",c:`POST /payments
+Idempotency-Key: 7f3c-...-a91
+
+<span class="c">// server: INSERT key UNIQUE → on conflict
+// return previously stored response</span>`},
+{t:"System Design",h:"Retries need backoff + jitter",p:"Synchronised retries hammer a recovering service (the thundering herd). Add exponential backoff, random jitter and a cap.",c:`sleep = random(<span class="n">0</span>, min(cap, base * <span class="n">2</span>^attempt))
+<span class="c">// "full jitter"; also cap total attempts</span>`},
+{t:"System Design",h:"Transactional outbox",p:"Write the business row and an outbox event in one DB transaction. A relay then publishes to Kafka, which avoids the dual-write problem.",c:`BEGIN;
+  INSERT INTO orders ...;
+  INSERT INTO outbox(topic, payload) ...;
+COMMIT;
+<span class="c">-- relay / Debezium CDC → Kafka</span>`},
+{t:"System Design",h:"Cache-aside basics",p:"Read: check cache, on miss load from DB, then set with a TTL. Write: update the DB, then delete the key instead of updating it.",c:`v = redis.get(k)
+<span class="k">if</span> v == null:
+    v = db.load(id)
+    redis.set(k, v, ttl=<span class="n">300</span>)
+<span class="c">// on write: db.update(); redis.del(k)</span>`},
+{t:"System Design",h:"Kafka ordering",p:"Order is guaranteed only within a partition. Key messages by entity id so all events for one order land on the same partition.",c:`producer.send(<span class="k">new</span> ProducerRecord&lt;&gt;(
+    <span class="s">"orders"</span>, order.id(), event));  <span class="c">// key = order id</span>`},
+{t:"System Design",h:"Circuit breaker",p:"Fail fast when a dependency is down, so threads aren't held hostage. Resilience4j handles the states for you.",c:`@CircuitBreaker(name = <span class="s">"payments"</span>, fallbackMethod = <span class="s">"queue"</span>)
+Receipt charge(Order o) { ... }
+
+Receipt queue(Order o, Throwable t) { ... }`},
+{t:"System Design",h:"Rate limiting: token bucket",p:"Tokens refill at rate r up to capacity b, and each request spends one. Bursts up to b are allowed. A Redis + Lua script keeps it atomic.",c:`tokens = min(b, tokens + (now - last) * r)
+<span class="k">if</span> tokens &gt;= <span class="n">1</span>: tokens -= <span class="n">1</span>; allow()
+<span class="k">else</span>: reject(<span class="n">429</span>)`},
+{t:"Git",h:"Undo the last commit, keep changes",p:"Safe before you push. After a push, prefer git revert.",c:`git reset --soft HEAD~<span class="n">1</span>   <span class="c"># keep staged</span>
+git revert &lt;sha&gt;        <span class="c"># public history</span>`},
+{t:"Git",h:"Find the commit that broke it",p:"git bisect binary-searches your history. You mark good and bad, and it narrows the range.",c:`git bisect start
+git bisect bad            <span class="c"># current is broken</span>
+git bisect good v1.4.0
+git bisect run ./test.sh  <span class="c"># fully automatic</span>`}
+];
+const BYTE_TAGS=["All","Java","Spring","System Design","Git","Jokes"];
+
+const DEVJOKES=[
+["Why do Java developers wear glasses?","Because they don't C#."],
+["How many programmers does it take to change a light bulb?","None. It's a hardware problem."],
+["I told my manager the bug was a feature.","Now I own the feature roadmap."],
+["A SQL query walks into a bar, walks up to two tables and asks…","'Can I join you?'"],
+["Why did the microservice break up with the monolith?","It needed more space and less coupling."],
+["My code works and I don't know why.","My code doesn't work and I don't know why. Same energy."],
+["Kafka consumer at 3 AM:","'I'll just process this message one more time… and again… and again.'"],
+["There are 10 kinds of people in the world:","Those who understand binary and those who don't."],
+["Why was the developer broke?","He used up all his cache."],
+["Me: writes 1 line of code.","Also me: 47 unit tests, 3 PR reviews and a design doc."],
+["Recruiter: 'Need 5 years of experience with this framework.'","The framework: released 2 years ago."],
+["It works on my machine.","Then we'll ship your machine."],
+["Why do programmers prefer dark mode?","Because light attracts bugs."],
+["'Quick five-minute fix.'","— famous last words, 4 hours ago."],
+["Distributed systems engineer's favorite answer:","'It depends.'"]
+];
+
+const MEME_CATS={
+ all:{n:"🔥 All",s:["memes","dankmemes","me_irl","wholesomememes","ProgrammerHumor","IndianDankMemes","HistoryMemes","sciencememes"]},
+ wholesome:{n:"🌈 Wholesome",s:["wholesomememes","MadeMeSmile"],safe:1},
+ programmer:{n:"💻 Programmer",s:["ProgrammerHumor","programmingmemes","codingmemes"],safe:1},
+ desi:{n:"🇮🇳 Desi",s:["IndianDankMemes","indiameme","dankinindia"]},
+ dank:{n:"😈 Dank",s:["dankmemes","memes","me_irl"]},
+ animals:{n:"🐶 Animals",s:["AnimalMemes","rarepuppers","aww"],safe:1},
+ science:{n:"🔬 Science & Maths",s:["sciencememes","mathmemes","physicsmemes"],safe:1},
+ history:{n:"🏛️ History",s:["HistoryMemes"],safe:1}
+};
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("cc_"+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("cc_"+k,JSON.stringify(v))}catch{}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const daySeed=()=>{let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))>>>0;return h};
+const toastEl=$("#toast");let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("show"),1800)};
+const ICON={
+ heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.3h2C13.8 6.1 15.2 5 17.2 5c3.5 0 5.7 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',
+ img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>',
+ ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>'
+};
+
+/* ================= SAVED ================= */
+let saved=store.get("saved",[]);
+const isSaved=id=>saved.some(x=>x.id===id);
+const ITEMS=new Map(); // id -> item for action lookups
+function toggleSave(id,btn){
+  if(isSaved(id)){saved=saved.filter(x=>x.id!==id);toast("Removed from collection")}
+  else{const it=ITEMS.get(id);if(!it)return;saved.unshift(it);toast("Saved ❤️")}
+  store.set("saved",saved);
+  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b=>b.classList.toggle("on",isSaved(id)));
+  if(cur==="saved")renderSaved();
+}
+const heartBtn=id=>`<button class="act${isSaved(id)?" on":""}" data-save="${esc(id)}" aria-label="Save">${ICON.heart}</button>`;
+
+/* ================= RENDERERS ================= */
+function memeHTML(m){
+  const id="m:"+m.url;ITEMS.set(id,{id,type:"meme",d:m});
+  const pv=(m.preview&&m.preview.length)?m.preview[Math.min(3,m.preview.length-1)]:m.url;
+  return `<article class="card meme">
+    <div class="meta"><span class="tag">r/${esc(m.subreddit)}</span><span>▲ <b>${Number(m.ups)||0}</b></span><span>u/${esc(m.author)}</span></div>
+    <h3>${esc(m.title)}</h3>
+    <a class="img" href="${esc(m.postLink)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(pv)}" alt="${esc(m.title)}" onload="this.classList.add('ld')" onerror="this.closest('.meme').remove()"></a>
+    <div class="acts">${heartBtn(id)}<a class="act" href="${esc(m.postLink)}" target="_blank" rel="noopener">${ICON.ext} Source</a><button class="act" data-copy="${esc(m.url)}">${ICON.copy} Link</button></div>
+  </article>`;
+}
+function jokeHTML(j,cls="tcard"){
+  const id="j:"+j[0]+j[1];ITEMS.set(id,{id,type:"joke",d:j});
+  return cls==="tcard"
+   ?`<article class="card meme"><div class="tcard"><span class="tag">Dev joke</span><p style="margin-top:12px">${esc(j[0])}</p><p class="pun">${esc(j[1])}</p></div><div class="acts">${heartBtn(id)}<button class="act" data-copy="${esc(j[0]+" — "+j[1])}">${ICON.copy} Copy</button></div></article>`
+   :`<article class="card joke"><span class="tag">😂 Joke</span><p style="margin-top:10px">${esc(j[0])}</p>${j[1]?`<p class="pun">${esc(j[1])}</p>`:""}<div class="acts" style="padding:12px 0 0">${heartBtn(id)}</div></article>`;
+}
+function quoteHTML(q){
+  const id="q:"+q[0];ITEMS.set(id,{id,type:"quote",d:q});
+  return `<article class="card quote"><blockquote>“${esc(q[0])}”</blockquote><cite>${esc(q[1])} <span class="who">· ${esc(q[2])}</span></cite>
+   <div class="acts" style="padding:14px 0">${heartBtn(id)}<button class="act" data-copy="${esc("“"+q[0]+"” — "+q[1])}">${ICON.copy}</button><button class="act" data-card="${esc(id)}">${ICON.img} Image</button></div></article>`;
+}
+function byteHTML(b){
+  const id="b:"+b.h;ITEMS.set(id,{id,type:"byte",d:b});
+  return `<article class="card byte"><span class="tag">${esc(b.t)}</span><h3>${esc(b.h)}</h3><p>${esc(b.p)}</p><pre><code>${b.c}</code></pre><div class="acts" style="padding:12px 0 0">${heartBtn(id)}<button class="act" data-copyel>${ICON.copy} Copy code</button></div></article>`;
+}
+
+/* ================= INFINITE FEED ENGINE ================= */
+function makeFeed(el,sent,loader,{skel=2}={}){
+  let busy=false,fails=0,alive=true,gen=0;
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting)more()},{rootMargin:"1200px 0px"});
+  async function more(){
+    if(busy||!alive)return;busy=true;const g=gen;
+    const sk=Array.from({length:skel},()=>{const d=document.createElement("div");d.className="skel";el.appendChild(d);return d});
+    let html="";
+    try{html=await loader();fails=0}catch(e){fails++;html=loader.fallback?loader.fallback(fails):""}
+    sk.forEach(d=>d.remove());
+    if(g!==gen){busy=false;return}
+    el.insertAdjacentHTML("beforeend",html);
+    busy=false;
+    // keep filling if sentinel still visible
+    requestAnimationFrame(()=>{const r=sent.getBoundingClientRect();if(alive&&r.top<innerHeight+600&&!el.closest(".hide"))more()});
+  }
+  return{start(){io.observe(sent);more()},reset(){gen++;busy=false;el.innerHTML="";more()},pause(){alive=false},resume(){if(!alive){alive=true;more()}}};
+}
+
+/* ================= MEMES ================= */
+let strict=store.get("strict",false),memeCat="all";
+const seenMemes=new Set();
+async function fetchMemes(subs,n=12){
+  const sub=pick(subs);
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);
+  const r=await fetch(`https://meme-api.com/gimme/${encodeURIComponent(sub)}/${n}`,{signal:ctl.signal});
+  clearTimeout(to);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();
+  return (j.memes||[]).filter(m=>m&&!m.nsfw&&!m.spoiler&&/\.(jpe?g|png|gif|webp)$/i.test(m.url||"")&&!seenMemes.has(m.url)&&seenMemes.add(m.url));
+}
+function memeSubs(){
+  const c=MEME_CATS[memeCat];
+  if(!strict)return c.s;
+  if(c.safe)return c.s;
+  return Object.values(MEME_CATS).filter(x=>x.safe).flatMap(x=>x.s);
+}
+let jokeIdx=0;
+const memeLoader=async()=>{
+  const ms=await fetchMemes(memeSubs());
+  let out="";ms.forEach((m,i)=>{out+=memeHTML(m);if(i===5)out+=jokeHTML(DEVJOKES[jokeIdx++%DEVJOKES.length])});
+  return out||jokeHTML(DEVJOKES[jokeIdx++%DEVJOKES.length]);
+};
+memeLoader.fallback=f=>{
+  let o=f===1?`<div class="err"><b>Live memes couldn't load.</b><p class="note">You may be offline, or the page isn't hosted yet. Here are some offline laughs while it retries.</p><button class="act" data-retry>Retry</button></div>`:"";
+  for(let i=0;i<4;i++)o+=jokeHTML(DEVJOKES[jokeIdx++%DEVJOKES.length]);
+  return o;
+};
+const memeFeed=makeFeed($("#memeFeed"),$("#memeSent"),memeLoader);
+$("#memeChips").innerHTML=Object.entries(MEME_CATS).map(([k,v])=>`<button class="chip" data-mc="${k}" aria-pressed="${k===memeCat}">${v.n}</button>`).join("");
+$("#strictBtn").setAttribute("aria-pressed",strict);
+
+/* ================= CODE ================= */
+let codeTag="All",codeQueue=[],codeMemeOK=true;
+async function fetchJokes(){
+  const r=await fetch("https://v2.jokeapi.dev/joke/Programming?safe-mode&amount=5");
+  if(!r.ok)throw 0;const j=await r.json();
+  return (j.jokes||[]).map(x=>x.type==="single"?[x.joke,""]:[x.setup,x.delivery]);
+}
+const codeLoader=async()=>{
+  let out="";
+  if(codeTag==="Jokes"){
+    let js=[];try{js=await fetchJokes()}catch{js=shuffle(DEVJOKES).slice(0,5)}
+    js.forEach(j=>out+=jokeHTML(j,"joke"));return out;
+  }
+  const pool=BYTES.filter(b=>codeTag==="All"||b.t===codeTag);
+  if(codeQueue.length<4)codeQueue.push(...shuffle(pool));
+  const batch=codeQueue.splice(0,4);
+  batch.forEach(b=>out+=byteHTML(b));
+  out+=jokeHTML(DEVJOKES[jokeIdx++%DEVJOKES.length],"joke");
+  if(codeTag==="All"&&codeMemeOK){
+    try{const ms=await fetchMemes(MEME_CATS.programmer.s,3);ms.forEach(m=>out+=memeHTML(m))}catch{codeMemeOK=false}
+  }
+  return out;
+};
+const codeFeed=makeFeed($("#codeFeed"),$("#codeSent"),codeLoader,{skel:1});
+$("#codeChips").innerHTML=BYTE_TAGS.map(t=>`<button class="chip" data-cc="${t}" aria-pressed="${t===codeTag}">${t}</button>`).join("");
+
+/* ================= WISDOM ================= */
+let wisFilter=store.get("mood","all"),wisQueue=[];
+const wisPool=()=>QUOTES.filter(q=>wisFilter==="all"||q[3].split(" ").includes(wisFilter)||q[2]===wisFilter);
+const wisLoader=async()=>{
+  const pool=wisPool();if(!pool.length)return"";
+  if(wisQueue.length<9)wisQueue.push(...shuffle(pool));
+  return wisQueue.splice(0,9).map(quoteHTML).join("");
+};
+const wisFeed=makeFeed($("#wisFeed"),$("#wisSent"),wisLoader,{skel:1});
+function renderWisChips(){
+  $("#wisChips").innerHTML=MOODS.map(([k,n])=>`<button class="chip" data-wc="${k}" aria-pressed="${k===wisFilter}">${n}</button>`).join("")+
+   SCHOOLS.map(s=>`<button class="chip" data-wc="${s}" aria-pressed="${s===wisFilter}">${s}</button>`).join("");
+  $("#moodPick").innerHTML=MOODS.slice(1).map(([k,n])=>`<button class="chip" data-mood="${k}" aria-pressed="${k===wisFilter}">${n}</button>`).join("");
+}
+renderWisChips();
+
+/* ================= MOTIVATION REEL ================= */
+const reel=$("#reel");let reelQ=[],reelN=0;
+function addSlides(n=6){
+  let h="";
+  for(let i=0;i<n;i++){
+    if(!reelQ.length)reelQ=shuffle(POWER.map((p,k)=>[p,CHALLENGES[k%CHALLENGES.length]]));
+    const [p,c]=reelQ.pop();
+    h+=`<div class="slide"><div class="in"><h2>${esc(p)}</h2><div class="chal">⚡ ${esc(c)}</div></div>${reelN++===0?'<div class="hint">Swipe up for more ↓</div>':""}</div>`;
+  }
+  reel.insertAdjacentHTML("beforeend",h);
+}
+reel.addEventListener("scroll",()=>{if(reel.scrollTop+reel.clientHeight*3>reel.scrollHeight)addSlides()},{passive:true});
+addSlides(8);
+
+/* ================= TODAY ================= */
+function renderToday(){
+  const s=daySeed();
+  const q=QUOTES[s%QUOTES.length];const qid="q:"+q[0];ITEMS.set(qid,{id:qid,type:"quote",d:q});
+  $("#heroQuote").innerHTML=`<span class="tag" style="background:#ffd60a;color:#111;align-self:flex-start">Quote of the day</span>
+   <div><blockquote>“${esc(q[0])}”</blockquote><cite>— ${esc(q[1])}</cite></div>
+   <div class="acts">${heartBtn(qid)}<button class="act" data-card="${esc(qid)}">${ICON.img} Share as image</button></div>`;
+  $("#dChallenge").textContent=CHALLENGES[(s>>3)%CHALLENGES.length];
+  $("#dPower").textContent=POWER[(s>>5)%POWER.length];
+  const b=BYTES[(s>>7)%BYTES.length];
+  $("#dByte").innerHTML=`<h3 style="font-size:15px;margin-bottom:6px">🧠 Code byte</h3>`+byteHTML(b).replace('class="card byte"','class="byte" style="padding:0"');
+  const done=store.get("done","")===today();
+  $("#doneBtn").textContent=done?"✅ Done today":"Mark done";$("#doneBtn").classList.toggle("on",done);
+  if(focus){$("#dMeme").closest(".card").classList.add("hide");return}
+  $("#dMeme").closest(".card").classList.remove("hide");
+  fetchMemes(MEME_CATS.wholesome.s.concat(MEME_CATS.programmer.s),10).then(ms=>{
+    const m=ms.sort((a,b)=>b.ups-a.ups)[0];if(!m)throw 0;
+    const id="m:"+m.url;ITEMS.set(id,{id,type:"meme",d:m});
+    $("#dMeme").innerHTML=`<img src="${esc(m.url)}" alt="${esc(m.title)}"><p style="font-weight:700;margin:10px 0 0">${esc(m.title)}</p><div class="acts" style="padding:10px 0 0">${heartBtn(id)}<a class="act" href="#memes">More memes →</a></div>`;
+  }).catch(()=>{const j=DEVJOKES[s%DEVJOKES.length];$("#dMeme").innerHTML=`<p class="ch">${esc(j[0])}</p><p class="ch" style="color:var(--b)">${esc(j[1])}</p><p class="note">Offline joke. Live memes show up once the page is online.</p>`});
+}
+$("#doneBtn").onclick=()=>{store.set("done",today());renderToday();toast("Nice! Challenge crushed 💪")};
+
+/* streak */
+(function(){const t=today(),last=store.get("last",null);let st=store.get("streak",0);
+ const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+ if(last!==t){st=last===ys?st+1:1;store.set("streak",st);store.set("last",t)}
+ $("#streak").textContent="🔥 "+st+(st===1?" day":" days")})();
+
+/* ================= SAVED VIEW ================= */
+function renderSaved(){
+  $("#savedGrid").innerHTML=saved.length?saved.map(it=>it.type==="meme"?memeHTML(it.d):it.type==="quote"?quoteHTML(it.d):it.type==="byte"?byteHTML(it.d):jokeHTML(it.d,"joke")).join("")
+   :`<div class="err" style="grid-column:1/-1"><b>Nothing saved yet.</b><p class="note">Tap the heart on any meme, quote or code byte to keep it here.</p></div>`;
+}
+$("#clearSaved").onclick=()=>{if(!saved.length)return;const b=$("#clearSaved");if(b.dataset.c){saved=[];store.set("saved",saved);renderSaved();b.textContent="Clear all";delete b.dataset.c;toast("Collection cleared")}else{b.dataset.c=1;b.textContent="Tap again to confirm";setTimeout(()=>{b.textContent="Clear all";delete b.dataset.c},3000)}};
+
+/* ================= SHARE AS IMAGE ================= */
+function wrap(ctx,text,maxW){const w=text.split(" "),lines=[];let l="";for(const x of w){const t=l?l+" "+x:x;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=x}else l=t}lines.push(l);return lines}
+async function quoteCard(q){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const pal=pick([["#ffd60a","#111"],["#2b59ff","#fff"],["#111","#ffd60a"],["#ff4f3b","#111"]]);
+  x.fillStyle=pal[0];x.fillRect(0,0,W,H);
+  x.fillStyle=pal[1];x.globalAlpha=.12;x.font="700 520px Fraunces, Georgia, serif";x.fillText("“",40,520);x.globalAlpha=1;
+  try{await document.fonts.load('italic 500 64px Fraunces')}catch{}
+  let fs=72;x.font=`italic 500 ${fs}px Fraunces, Georgia, serif`;let lines=wrap(x,q[0],W-200);
+  while(lines.length*fs*1.25>760&&fs>40){fs-=4;x.font=`italic 500 ${fs}px Fraunces, Georgia, serif`;lines=wrap(x,q[0],W-200)}
+  const top=(H-lines.length*fs*1.25)/2-40;
+  lines.forEach((l,i)=>x.fillText(l,100,top+i*fs*1.25+fs));
+  x.font="700 40px Manrope, sans-serif";x.fillText("— "+q[1],100,top+lines.length*fs*1.25+fs+60);
+  x.font="800 30px Unbounded, sans-serif";x.globalAlpha=.75;x.fillText("Chuckle & Chisel",100,H-90);x.globalAlpha=1;
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  const cap=window.Capacitor;
+  if(cap?.isNativePlatform?.()&&cap.Plugins?.Filesystem&&cap.Plugins?.Share){
+    // Android app: the WebView can't download, so write to cache and open the share sheet
+    const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+    const {uri}=await cap.Plugins.Filesystem.writeFile({path:"chuckle-chisel-quote.png",data:b64,directory:"CACHE"});
+    try{await cap.Plugins.Share.share({title:"Quote",url:uri,dialogTitle:"Share quote"})}catch{}
+    return;
+  }
+  const file=new File([blob],"quote.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Quote"});return}catch(e){if(e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="chuckle-chisel-quote.png";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Quote image downloaded");
+}
+
+/* ================= GLOBAL EVENTS ================= */
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button,a");if(!t)return;
+  if(t.dataset.save){toggleSave(t.dataset.save,t);return}
+  if(t.dataset.copy!=null||t.hasAttribute("data-copyel")){
+    const txt=t.dataset.copy??t.closest(".byte").querySelector("code").innerText;
+    try{await navigator.clipboard.writeText(txt);toast("Copied")}catch{toast("Copy not allowed here")}return}
+  if(t.dataset.card){const it=ITEMS.get(t.dataset.card);if(it)quoteCard(it.d);return}
+  if(t.hasAttribute("data-retry")){t.closest(".err").remove();memeFeed.reset();return}
+  if(t.dataset.mc){memeCat=t.dataset.mc;document.querySelectorAll("[data-mc]").forEach(b=>b.setAttribute("aria-pressed",b===t));memeFeed.reset();return}
+  if(t.dataset.cc){codeTag=t.dataset.cc;codeQueue=[];document.querySelectorAll("[data-cc]").forEach(b=>b.setAttribute("aria-pressed",b===t));codeFeed.reset();return}
+  if(t.dataset.wc||t.dataset.mood){wisFilter=t.dataset.wc||t.dataset.mood;store.set("mood",wisFilter);wisQueue=[];renderWisChips();wisFeed.reset();if(t.dataset.mood){location.hash="wisdom"}return}
+  if(t.dataset.t){location.hash=t.dataset.t;return}
+});
+$("#strictBtn").onclick=e=>{strict=!strict;store.set("strict",strict);e.currentTarget.setAttribute("aria-pressed",strict);memeFeed.reset();toast(strict?"Wholesome only: on":"Full meme mode")};
+
+/* focus mode */
+let focus=store.get("focus",false);
+function applyFocus(){$("#focusBtn").setAttribute("aria-pressed",focus);document.querySelector('[data-t="memes"]').classList.toggle("hide",focus);if(focus&&cur==="memes")location.hash="wisdom";renderToday()}
+$("#focusBtn").onclick=()=>{focus=!focus;store.set("focus",focus);applyFocus();toast(focus?"Focus mode on: memes hidden":"Focus mode off")};
+
+/* theme */
+const root=document.documentElement;let theme=store.get("theme","");
+const applyTheme=()=>{if(theme)root.dataset.theme=theme;else delete root.dataset.theme};applyTheme();
+$("#themeBtn").onclick=()=>{const dark=theme?theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;theme=dark?"light":"dark";store.set("theme",theme);applyTheme()};
+
+/* ================= ROUTER ================= */
+const VIEWS=["today","memes","code","wisdom","motivation","saved"];
+let cur=null;const started={};
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v="today";if(focus&&v==="memes")v="wisdom";
+  cur=v;
+  VIEWS.forEach(x=>$("#v-"+x).classList.toggle("hide",x!==v));
+  document.querySelectorAll(".tab").forEach(b=>b.dataset.t===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  const feeds={memes:memeFeed,code:codeFeed,wisdom:wisFeed};
+  if(feeds[v]&&!started[v]){started[v]=1;feeds[v].start()}
+  if(v==="saved")renderSaved();
+  scrollTo({top:0});
+}
+addEventListener("hashchange",route);
+applyFocus();route();
+
+/* Android app (Capacitor adds "nkApp" to the user agent): files are bundled, so no service worker */
+const IS_NATIVE=/nkApp/.test(navigator.userAgent);
+if(!IS_NATIVE&&"serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+/* hardware back: go back a tab, then exit from Today */
+window.Capacitor?.Plugins?.App?.addListener("backButton",({canGoBack})=>{
+  const A=window.Capacitor.Plugins.App;
+  if(canGoBack&&cur!=="today")history.back();
+  else if(cur!=="today")location.hash="today";
+  else A.exitApp();
+});
+}
+</script>
+</body>
+</html>

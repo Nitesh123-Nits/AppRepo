@@ -13,6 +13,7 @@ A new release is published automatically on every push that changes an app.
 | 💎 **Wealth OS** | Personal finance: net worth, budgets, bills, SIPs, IPO tracker, goals, privacy blur |
 | ☀️ **Today** | Daily command center: top-3 priorities, habits, check-in, DSA of the day, focus timer, app launcher |
 | 🛒 **Kirana Khata** | Billing, stock and udhaar for a kirana shop: quick sale with barcode scan, FIFO profit, stock in, expiry alerts, WhatsApp bills, Hindi/English. Android + web |
+| 😂 **Chuckle & Chisel** | Endless memes (8 categories, NSFW filtered), wisdom wall of attributed quotes by mood, swipe-up motivation reel, Java/Spring/system-design code bytes, daily dose + streak. Android + web |
 | 📐 **System Design Library** | *System Design Interview Masterbook* + *System Design Playbook*, rendered exactly from the original PDFs: chapters, full-text search, zoom, resume where you left off, works offline |
 
 ## 🌐 Web versions (PWA)
@@ -23,6 +24,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/wealth-os/
 - https://nitesh123-nits.github.io/AppRepo/sd-library/
 - https://nitesh123-nits.github.io/AppRepo/kirana-khata/
+- https://nitesh123-nits.github.io/AppRepo/chuckle-chisel/
 
 ## Installing
 - **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
