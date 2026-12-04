@@ -108,8 +108,14 @@ async function render() {
     window.scrollTo(0, 0);
     cleanup = await mod.render(view, { params: currentParams(), go, setTitle: (s) => { titleEl.textContent = s; } });
   } catch (e) {
-    showError(e);
+    // A screen module that fails to load means mixed app versions in the cache: repair, don't just toast.
+    if (isModuleLoadError(e) && window.__kkRepair) window.__kkRepair(e);
+    else showError(e);
   }
+}
+
+function isModuleLoadError(e) {
+  return e instanceof SyntaxError || /dynamically imported module|does not provide an export|Importing a module script failed|error loading dynamically/i.test(String(e?.message ?? e));
 }
 
 async function onboarding() {
@@ -137,6 +143,10 @@ async function onboarding() {
 async function registerSW() {
   if (IS_NATIVE || !('serviceWorker' in navigator) || location.protocol === 'file:') return; // native app bundles its files
   try {
+    // Reload only when a new version replaces a running one. On the very first visit the worker
+    // claims the page too, and reloading then would wipe whatever the user is typing.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
     const reg = await navigator.serviceWorker.register('./sw.js');
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
@@ -146,12 +156,9 @@ async function registerSW() {
             nw.postMessage('skipWaiting');
           }
         }
+        if (nw.state === 'activated' && hadController && !reloaded) { reloaded = true; location.reload(); }
       });
     });
-    // Reload only when a new version replaces a running one. On the very first visit the worker
-    // claims the page too, and reloading then would wipe whatever the user is typing.
-    const hadController = !!navigator.serviceWorker.controller;
-    let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
   } catch (e) {
     console.warn('SW registration failed', e);
@@ -185,6 +192,7 @@ export async function start() {
   if (!store.settings.onboarded && (await db.products.count()) === 0) await onboarding();
   await refresh();
   await render();
+  if (/[?&]repaired=/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.hash);
   registerSW();
   requestPersistence();
   window.addEventListener('unhandledrejection', (e) => showError(e.reason));

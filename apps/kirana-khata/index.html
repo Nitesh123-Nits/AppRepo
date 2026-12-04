@@ -22,9 +22,26 @@
 <body>
   <noscript>Please enable JavaScript to use Kirana Khata.</noscript>
   <div id="print-area" aria-hidden="true"></div>
+  <script>
+    // Self-repair: if the offline cache ever holds a mix of old and new app files, a module fails to
+    // load. Then clear the cache, drop the service worker and reload once with fresh files.
+    // Business data lives in IndexedDB and is not touched.
+    window.__kkRepair = async function (err) {
+      console.error('App files out of date, repairing', err);
+      if (/[?&]repaired=/.test(location.search)) {
+        document.body.insertAdjacentHTML('beforeend', '<p style="padding:24px;font:17px system-ui">Could not load the app. Please check your internet once and reopen it. Your data is safe.</p>');
+        return;
+      }
+      try {
+        if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+        const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+        if (reg) await reg.unregister();
+      } catch (e) { /* reload anyway */ }
+      location.replace(location.pathname + '?repaired=' + Date.now() + location.hash);
+    };
+  </script>
   <script type="module">
-    import { start } from './js/ui/app.js';
-    start();
+    import('./js/ui/app.js').then((m) => m.start()).catch((e) => window.__kkRepair(e));
   </script>
 </body>
 </html>

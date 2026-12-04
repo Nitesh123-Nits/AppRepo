@@ -1,6 +1,6 @@
 // Service worker: precache the whole app so it opens and works with no internet.
 // Bump VERSION on every deploy so phones pick up the new files.
-const VERSION = 'kirana-v1.4.1';
+const VERSION = 'kirana-v1.4.2';
 
 const ASSETS = [
   './',
@@ -69,7 +69,9 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)));
+  // cache: 'reload' skips the browser's HTTP cache. Without it, files fetched in the last few minutes
+  // (GitHub Pages allows 10) come back stale, and the new version's cache mixes old and new modules.
+  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (event) => {
