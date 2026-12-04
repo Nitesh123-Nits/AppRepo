@@ -199,6 +199,10 @@ const D = {
   restoreFromFile: ['Restore from a file', 'फ़ाइल से वापस लाएँ'], restoreFromFileHint: ['Use this on a new phone or after reinstalling: pick a backup from Documents/KiranaKhata/Backups, Downloads or Google Drive.', 'नए फ़ोन या दोबारा इंस्टॉल के बाद: Documents/KiranaKhata/Backups, Downloads या Google Drive से बैकअप चुनें।'],
   scannerDownloading: ['Getting the barcode scanner ready (one time)…', 'बारकोड स्कैनर तैयार हो रहा है (एक बार)…'],
   scannerDownloadSlow: ['Scanner download is taking long. Check internet and try again.', 'स्कैनर डाउनलोड में देर हो रही है। इंटरनेट देखें।'], scannerDownloadFailed: ['Could not get the scanner. Using the camera view.', 'स्कैनर नहीं मिला। कैमरा व्यू से स्कैन करें।'],
+  // price sanity
+  priceLooksOffQ: ['Is this price right?', 'क्या यह दाम सही है?'], higher: ['higher', 'ज़्यादा'], lower: ['lower', 'कम'],
+  priceLooksOffText: ['Check the decimal point and whether the price is per pack or per piece.', 'दशमलव (.) और दाम पैक का है या एक नग का — जाँच लें।'],
+  yesSave: ['Yes, save', 'हाँ, सेव करें'], fixPrice: ['Fix price', 'दाम ठीक करें'],
   // onboarding & app
   welcome: ['Welcome to Kirana Khata', 'किराना खाता में स्वागत है'], welcomeText: ['Billing, stock and udhaar for your shop. Works without internet. Your data stays on this phone.', 'आपकी दुकान का बिल, स्टॉक और उधार। बिना इंटरनेट चलता है। डेटा इसी फ़ोन में रहता है।'],
   tryDemo: ['Try with demo shop (30 items)', 'डेमो दुकान से देखें (30 सामान)'], startFresh: ['Start my shop (empty)', 'अपनी दुकान शुरू करें (खाली)'],

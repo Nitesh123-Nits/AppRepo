@@ -1,4 +1,6 @@
 // Quantities are integers in the base unit: grams, millilitres or pieces.
+
+import { normalizeNumberText } from './numtext.js';
 // Prices are paise per *sell unit* (e.g. ₹48 per kg = 4800 with factor 1000).
 
 export const UNIT_TYPES = {
@@ -47,8 +49,8 @@ export function formatQty(qty, unitType, sellUnit) {
  * Returns NaN on invalid input. Pieces must be whole numbers.
  */
 export function parseQty(text, inputUnit) {
-  const s = String(text ?? '').trim();
-  if (!/^\d*\.?\d*$/.test(s) || s === '' || s === '.') return NaN;
+  const s = normalizeNumberText(text); // "1,5" kg → 1.5 kg
+  if (s == null) return NaN;
   const n = Number(s);
   const f = unitFactor(inputUnit);
   const base = Math.round(n * f);

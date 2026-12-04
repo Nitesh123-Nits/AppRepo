@@ -1,6 +1,6 @@
 // Stock In: record a purchase with several items, see last buy price, get a suggested sale price.
 
-import { h, mount, sheet, toast, showError, field, debounce, confirmDialog } from '../dom.js';
+import { h, mount, sheet, toast, showError, field, debounce, confirmDialog, moneyHint } from '../dom.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { store, refresh } from '../store.js';
@@ -161,7 +161,8 @@ function lineSheet(p, line = {}) {
           : field(pk ? `${t('numberOf')} ${pk.label}` : `${t('quantity')} (${unit})`, count),
         qtyInfo,
         priceSeg,
-        field(pk && priceMode === 'pack' ? `${t('buyPrice')} ₹ / ${pk.label}` : `${t('buyPrice')} ₹ / ${unit}`, price),
+        field(pk && priceMode === 'pack' ? `${t('buyPrice')} ₹ / ${pk.label}` : `${t('buyPrice')} ₹ / ${unit}`, price,
+          { hint: moneyHint(price, { parse: toPaise, format: inr, suffix: () => (pk && priceMode === 'pack' ? ` / ${pk.label}` : `/${unit}`), invalidText: t('amountInvalid') }) }),
         field(t('lineTotalOptional'), total, { hint: t('lineTotalHint') }));
     };
 
@@ -178,7 +179,7 @@ function lineSheet(p, line = {}) {
     if (line.lineTotal == null) prefillPrice();
     recalc(lastFrom);
 
-    return h('form', { onsubmit: (e) => {
+    return h('form', { onsubmit: async (e) => {
       e.preventDefault();
       const pk = pack();
       const { count: n, base, weights: ws } = amounts();
@@ -187,6 +188,19 @@ function lineSheet(p, line = {}) {
       if (!(base > 0)) { err.textContent = t('qtyPositive'); return; }
       if (!m || !Number.isFinite(m.unitCost) || m.unitCost < 0) { err.textContent = t('priceInvalid'); return; }
       if (!Number.isFinite(sp)) { err.textContent = t('priceInvalid'); return; }
+      // A price far from last time is usually a typing slip (decimal point, per-pack vs per-piece).
+      if (lastBuy > 0 && m.lineTotal > 0) {
+        const ratio = (m.lineTotal * f) / base / lastBuy; // exact cost, not rounded to paise
+        if (ratio >= 5 || ratio <= 0.2) {
+          const times = ratio >= 1 ? Math.round(ratio) : Math.round(1 / ratio);
+          const sure = await confirmDialog({
+            title: t('priceLooksOffQ'),
+            message: `${t('costWorksOut')} ${inr(m.unitCost)}/${unit}\n${t('lastBuyPrice')}: ${inr(lastBuy)}/${unit}\n(${times}× ${ratio >= 1 ? t('higher') : t('lower')})\n\n${t('priceLooksOffText')}`,
+            okText: t('yesSave'), cancelText: t('fixPrice'),
+          });
+          if (!sure) return;
+        }
+      }
       if (sp < m.unitCost) toast(t('salePriceBelowCost'), 'error');
       close({
         productId: p.id, qty: base, unitCost: m.unitCost, lineTotal: m.lineTotal,
@@ -199,7 +213,7 @@ function lineSheet(p, line = {}) {
     unitBox,
     fields,
     h('div', { class: 'grid2' }, field(t('expiryOptional'), expiry), field(t('batchOptional'), batchNo)),
-    field(`${t('salePrice')} ₹/${unit}`, sale),
+    field(`${t('salePrice')} ₹/${unit}`, sale, { hint: moneyHint(sale, { parse: toPaise, format: inr, suffix: () => `/${unit}`, invalidText: t('amountInvalid') }) }),
     suggestBox,
     err,
     h('div', { class: 'actions' },

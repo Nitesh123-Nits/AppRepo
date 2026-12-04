@@ -380,3 +380,28 @@ describe('validation and pricing', () => {
     assert.equal(suggestSalePrice({ newBuyPrice: 1000, defaultMarkupPct: 10 }).price, 1100);
   });
 });
+
+describe('comma decimals from Android keyboards', async () => {
+  const { normalizeNumberText } = await import('../js/core/numtext.js');
+  test('a comma followed by 1-2 digits is the decimal point', () => {
+    assert.equal(toPaise('4,5'), 450);
+    assert.equal(toPaise('4,50'), 450);
+    assert.equal(toPaise(',5'), 50);
+    assert.equal(parseQty('1,5', 'kg'), 1500);
+    assert.equal(parseQty('0,25', 'L'), 250);
+  });
+  test('thousands separators still work (international and Indian)', () => {
+    assert.equal(toPaise('1,250'), 125000);
+    assert.equal(toPaise('1,25,000'), 12500000);
+    assert.equal(toPaise('12,500.75'), 1250075);
+    assert.equal(toPaise('₹ 1,250'), 125000);
+    assert.equal(parseQty('1,000', 'pcs'), 1000);
+  });
+  test('ambiguous or broken numbers are rejected, not guessed', () => {
+    assert.ok(Number.isNaN(toPaise('4,5,6')));
+    assert.ok(Number.isNaN(toPaise('1.250,50')));
+    assert.ok(Number.isNaN(toPaise('12,34567')));
+    assert.ok(Number.isNaN(parseQty('1,2,3', 'kg')));
+    assert.equal(normalizeNumberText(''), null);
+  });
+});

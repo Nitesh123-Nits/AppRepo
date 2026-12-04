@@ -1,6 +1,6 @@
 // Products: list, add/edit, deactivate (soft delete), CSV import, price history.
 
-import { h, mount, sheet, toast, showError, field, debounce, chips, pickFile, downloadBlob, confirmDialog } from '../dom.js';
+import { h, mount, sheet, toast, showError, field, debounce, chips, pickFile, downloadBlob, confirmDialog, moneyHint } from '../dom.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { store, refresh } from '../store.js';
@@ -39,6 +39,8 @@ export async function productForm(existing, preset = {}) {
     const opening = h('input', { class: 'input', inputmode: 'decimal', placeholder: '0' });
     const barcode = h('input', { class: 'input', value: p.barcode ?? '', inputmode: 'numeric' });
     const unitLabels = h('span');
+    const hints = [];
+    const hintFor = (input) => { const el = moneyHint(input, { parse: toPaise, format: inr, suffix: () => `/${perUnitLabel(sellUnit)}`, invalidText: t('amountInvalid') }); hints.push(el); return el; };
     const lockedUnits = !!existing && (store.stock.has(existing.id));
     const packs = (p.packs ?? []).map((x) => ({ ...x }));
     const packEd = packsEditor(() => ({ unitType, sellUnit }), packs);
@@ -51,6 +53,7 @@ export async function productForm(existing, preset = {}) {
         lockedUnits ? null : h('div', { class: 'field' }, h('span', {}, t('priceUnit')),
           h('div', { class: 'seg' }, UNIT_TYPES[unitType].sellUnits.map((su) => h('button', { type: 'button', 'aria-pressed': String(su === sellUnit), onclick: () => { sellUnit = su; drawUnits(); } }, `${t('per')} ${perUnitLabel(su)}`)))));
       unitLabels.textContent = perUnitLabel(sellUnit);
+      hints.forEach((x) => x.refresh());
       for (const [el, base] of [[sale, t('salePrice')], [mrp, t('mrp')], [buy, t('buyPrice')]]) el.closest('label')?.querySelector('span') && (el.closest('label').querySelector('span').textContent = `${base} ₹/${perUnitLabel(sellUnit)}`);
       for (const [el, base] of [[low, t('lowStockAt')], [opening, t('openingStock')]]) el.closest('label')?.querySelector('span') && (el.closest('label').querySelector('span').textContent = `${base} (${perUnitLabel(sellUnit)})`);
     };
@@ -88,8 +91,8 @@ export async function productForm(existing, preset = {}) {
       field(t('searchWords'), keywords, { hint: t('searchWordsHint') }),
       field(t('category'), category), catList,
       unitBox,
-      h('div', { class: 'grid2' }, field(t('salePrice'), sale), field(t('mrp'), mrp)),
-      h('div', { class: 'grid2' }, field(t('buyPrice'), buy), field(t('gstPct'), gst)),
+      h('div', { class: 'grid2' }, field(t('salePrice'), sale, { hint: hintFor(sale) }), field(t('mrp'), mrp, { hint: hintFor(mrp) })),
+      h('div', { class: 'grid2' }, field(t('buyPrice'), buy, { hint: hintFor(buy) }), field(t('gstPct'), gst)),
       h('div', { class: 'grid2' }, field(t('lowStockAt'), low), existing ? h('div') : field(t('openingStock'), opening)),
       packEd.el,
       field(t('barcode'), h('div', { class: 'row' }, h('div', { class: 'grow' }, barcode),

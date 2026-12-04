@@ -1,5 +1,7 @@
 // Money is always an integer number of paise. Never store rupees as floats.
 
+import { normalizeNumberText } from './numtext.js';
+
 const inrFmt = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const inrFmt2 = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -21,7 +23,8 @@ export function mulDivRound(a, b, c) {
 export function toPaise(input) {
   if (typeof input === 'number') return Number.isFinite(input) ? roundHalfUp(input * 100) : NaN;
   if (input == null) return NaN;
-  const s = String(input).replace(/[₹,\s]/g, '');
+  const s = normalizeNumberText(input); // "4,5" → "4.5" (comma decimal key), "1,250" → "1250"
+  if (s == null) return NaN;
   if (!/^\d+(\.\d{0,2})?$/.test(s) && !/^\.\d{1,2}$/.test(s)) return NaN;
   const [rupees, frac = ''] = s.split('.');
   return Number(rupees || '0') * 100 + Number((frac + '00').slice(0, 2));

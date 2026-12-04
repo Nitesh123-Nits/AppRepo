@@ -150,10 +150,29 @@ export function confirmDialog({ title, message, okText = t('yes'), cancelText = 
   )).then((v) => v === true);
 }
 
+/**
+ * Live "= ₹4.50/pcs" line under a money input, so a misread number (comma vs point) is seen at once.
+ * suffix: () => string such as "/pcs"; parse: text -> paise (NaN when invalid).
+ */
+export function moneyHint(input, { parse, format, suffix = () => '', invalidText }) {
+  const el = h('div', { class: 'hint bold', 'aria-live': 'polite' });
+  const update = () => {
+    const v = input.value.trim();
+    if (!v) { el.textContent = ''; return; }
+    const p = parse(v);
+    el.textContent = Number.isFinite(p) ? `= ${format(p)}${suffix()}` : `⚠ ${invalidText}`;
+    el.classList.toggle('neg', !Number.isFinite(p));
+  };
+  input.addEventListener('input', update);
+  update();
+  el.refresh = update;
+  return el;
+}
+
 export function field(label, input, { error, hint } = {}) {
   return h('label', { class: 'field' }, h('span', {}, label), input,
     error ? h('div', { class: 'err' }, error) : null,
-    hint ? h('div', { class: 'hint' }, hint) : null);
+    hint ? (hint instanceof Node ? hint : h('div', { class: 'hint' }, hint)) : null);
 }
 
 export function seg(options, value, onChange) {
