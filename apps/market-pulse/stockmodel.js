@@ -55,6 +55,7 @@ export function parseScreener(html) {
     ratios: parseTable(firstTable(section(html, 'ratios'))),
     shareholding: parseTable(firstTable(section(html, 'shareholding'))),
     growth, industryPE: num(peers),
+    companyId: (html.match(/data-company-id="(\d+)"/i) || [])[1] || null,
     bseCode: (html.match(/bseindia\.com\/[^"']*?\/(\d{6})\//i) || [])[1] || null,
     nseSymbol: (html.match(/nseindia\.com\/get-quotes\/equity\?symbol=([A-Z0-9&\-]+)/i) || [])[1] || null,
   };
@@ -81,6 +82,15 @@ export function fundamentals(s) {
     fii: last(fii), dii: last(dii), public: last(pub),
     lastProfit: last(np), profitTrend: np && np.length >= 4 ? last(np) - np[np.length - 4] : null, lastSales: last(sales),
   };
+}
+
+/** Screener chart API → { t: [ms], c: [close], v: [volume] }  (fallback when Yahoo is rate-limited) */
+export function parseScreenerChart(j) {
+  const ds = j?.datasets || [], price = ds.find(d => /price/i.test(d.metric)), vol = ds.find(d => /volume/i.test(d.metric));
+  if (!price) return null;
+  const vmap = new Map((vol?.values || []).map(v => [v[0], +v[1]]));
+  const vals = price.values.filter(v => v[1] != null);
+  return { t: vals.map(v => Date.parse(v[0])), c: vals.map(v => +v[1]), v: vals.map(v => vmap.get(v[0]) ?? null), source: 'Screener' };
 }
 
 /* ------------------------------------------------------------------ technical indicators */
