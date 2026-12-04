@@ -1,5 +1,6 @@
 // Market Pulse — app. Data: market-data branch (refreshed by GitHub Actions) + live Yahoo quotes on Android.
 import { computeOutlook, DISCLAIMER } from './model.js';
+import { viewStocks, wireStocks } from './stock.js';
 
 const DATA_URLS = [
   'https://raw.githubusercontent.com/Nitesh123-Nits/AppRepo/market-data/latest.json',
@@ -206,9 +207,10 @@ function viewNews() {
 }
 
 function render(keepScroll = false) {
+  if (tab === 'stocks' && !$('#stockQ')) { $('#view').innerHTML = viewStocks(); wireStocks($('#view')); }
   if (!D) return;
   const y = scrollY;
-  $('#view').innerHTML = { today: viewToday, world: viewWorld, ipo: viewIpo, news: viewNews }[tab]();
+  if (tab !== 'stocks') $('#view').innerHTML = { today: viewToday, world: viewWorld, ipo: viewIpo, news: viewNews }[tab]();
   $('#status').innerHTML = live ? `<span class="live">LIVE</span> · data ${ago(Date.parse(D.generatedAt))}` : `Updated ${ago(Date.parse(D.generatedAt))} · ${esc(D.session?.label || '')}`;
   if (keepScroll) scrollTo(0, y);
 }
