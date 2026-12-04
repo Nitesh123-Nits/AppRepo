@@ -126,30 +126,89 @@ async function giftNifty() {
 }
 
 /* ------------------------------------------------------------------ FII / DII (NSE) */
+/* FII/DII cash-market activity: gross buy, gross sell and net for both, plus the last few sessions.
+   NSE blocks cloud IPs, so we read the same exchange-published numbers from broker pages that render
+   them server-side, try several and keep whichever has the most recent date. */
+const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function parseFlowDate(str) {
+  let m = String(str).match(/(\d{1,2})[-\s/]([A-Za-z]{3})[A-Za-z]*[-\s/,]+(\d{4})/);
+  if (m && MON[m[2].toLowerCase()] != null) return Date.UTC(+m[3], MON[m[2].toLowerCase()], +m[1]);
+  m = String(str).match(/([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2}),?\s+(\d{4})/);
+  if (m && MON[m[1].toLowerCase()] != null) return Date.UTC(+m[3], MON[m[1].toLowerCase()], +m[2]);
+  m = String(str).match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  return null;
+}
+const fmtFlowDate = t => new Date(t).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(/ /g, '-');
+const NUMRE = '(-?\\(?[\\d,]+(?:\\.\\d+)?\\)?)';
+const flowNum = x => { const neg = /^\(|^-/.test(x); const n = toNum(String(x).replace(/[()]/g, '')); return n == null ? null : neg && n > 0 ? -n : n; };
+/** Text rows: date then 6 numbers (FII buy, sell, net, DII buy, sell, net). Rejects rows whose nets don't add up. */
+function parseFlowRows(text) {
+  const rows = [], re = new RegExp(`(\\d{1,2}[-\\s/][A-Za-z]{3,9}[-\\s/,]+\\d{4}|[A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4})\\s*(?:\\|\\s*)?` + Array(6).fill(NUMRE).join('\\s*(?:\\|\\s*)?'), 'g');
+  for (const m of text.matchAll(re)) {
+    const t = parseFlowDate(m[1]); if (!t) continue;
+    const [fb, fs, fn, db, ds, dn] = m.slice(2, 8).map(flowNum);
+    if ([fb, fs, fn, db, ds, dn].some(x => x == null)) continue;
+    if (Math.abs(fb - fs - fn) > Math.max(5, Math.abs(fn) * 0.02) || Math.abs(db - ds - dn) > Math.max(5, Math.abs(dn) * 0.02)) continue;
+    if (!rows.some(r => r.t === t)) rows.push({ t, fiiBuy: fb, fiiSell: fs, fii: fn, diiBuy: db, diiSell: ds, dii: dn });
+  }
+  return rows.sort((a, b) => b.t - a.t);
+}
+/** JSON (e.g. Next.js __NEXT_DATA__): walk for objects that carry a date plus FII/DII buy & sell fields. */
+function parseFlowJson(obj) {
+  const rows = [], pick = (o, re) => { const k = Object.keys(o).find(k => re.test(k)); return k != null ? flowNum(o[k]) : null; };
+  const walk = o => {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o)) return o.forEach(walk);
+    const keys = Object.keys(o).join(' ');
+    if (/date/i.test(keys) && /fii|fpi/i.test(keys) && /dii/i.test(keys)) {
+      const t = parseFlowDate(o[Object.keys(o).find(k => /date/i.test(k))]);
+      const r = { t, fiiBuy: pick(o, /^(fii|fpi).*(buy|purchase)/i), fiiSell: pick(o, /^(fii|fpi).*(sell|sale)/i), fii: pick(o, /^(fii|fpi).*net/i),
+        diiBuy: pick(o, /^dii.*(buy|purchase)/i), diiSell: pick(o, /^dii.*(sell|sale)/i), dii: pick(o, /^dii.*net/i) };
+      if (r.fii == null && r.fiiBuy != null && r.fiiSell != null) r.fii = +(r.fiiBuy - r.fiiSell).toFixed(2);
+      if (r.dii == null && r.diiBuy != null && r.diiSell != null) r.dii = +(r.diiBuy - r.diiSell).toFixed(2);
+      if (t && r.fii != null && r.dii != null) rows.push(r);
+    }
+    Object.values(o).forEach(walk);
+  };
+  walk(obj);
+  return rows.filter((r, i, a) => a.findIndex(x => x.t === r.t) === i).sort((a, b) => b.t - a.t);
+}
+const htmlText = h => h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<\/t[dh]>/gi, ' | ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/₹/g, '').replace(/\s+/g, ' ');
+const FLOW_PAGES = [
+  ['Kotak Neo', 'https://www.kotakneo.com/share-market-today/fii-dii-data/'],
+  ['Groww', 'https://groww.in/fii-dii-data'],
+  ['Upstox', 'https://upstox.com/fii-dii-data/'],
+  ['Angel One', 'https://www.angelone.in/fii-dii-data'],
+  ['Research360', 'https://www.research360.in/fii-dii-data'],
+  ['Moneycontrol', 'https://www.moneycontrol.com/stocks/marketstats/fii_dii_activity/index.php'],
+];
 async function fiiDii() {
-  try {
-    const r = await fetch('https://www.nseindia.com/', { headers: { 'User-Agent': UA, Accept: 'text/html' } });
-    const cookie = (r.headers.getSetCookie?.() || []).map(c => c.split(';')[0]).join('; ');
-    await sleep(600);
-    const j = await get('https://www.nseindia.com/api/fiidiiTradeReact', { type: 'json', headers: { Referer: 'https://www.nseindia.com/reports/fii-dii', Cookie: cookie } });
-    const f = j.find(x => /FII|FPI/i.test(x.category)), d = j.find(x => /DII/i.test(x.category));
-    const out = { date: f?.date || d?.date, fii: toNum(f?.netValue), dii: toNum(d?.netValue) };
-    if (out.fii == null) throw new Error('no FII row');
-    note('FII/DII flows', true, `NSE · ${out.date}`);
-    return out;
-  } catch (e) { console.log(`  FII/DII via NSE: ${e.message}`); }
-  try {
-    const h = await get('https://www.moneycontrol.com/stocks/marketstats/fii_dii_activity/index.php');
-    const t = h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
-    const i = t.search(/\d{1,2}-[A-Za-z]{3}-\d{4}/); dbg('moneycontrol fii', t.slice(Math.max(0, i - 200), i + 400));
-    const rj = h.search(/fii[_ ]?net|netPurchase|fiiNet|FII.{0,20}Net/i); dbg('moneycontrol fii raw', rj >= 0 ? h.slice(rj - 300, rj + 500) : 'no fii-net marker; tables=' + (h.match(/<table/gi) || []).length);
-    // row: date, FII gross buy, gross sell, net, DII gross buy, gross sell, net
-    const m = t.slice(i).match(/^(\d{1,2}-[A-Za-z]{3}-\d{4})\s+([\d,.]+)\s+([\d,.]+)\s+(-?[\d,.]+)\s+([\d,.]+)\s+([\d,.]+)\s+(-?[\d,.]+)/);
-    if (!m) throw new Error('row not found');
-    const out = { date: m[1], fii: toNum(m[4]), dii: toNum(m[7]) };
-    note('FII/DII flows', true, `Moneycontrol · ${out.date}`);
-    return out;
-  } catch (e) { note('FII/DII flows', false, 'NSE blocked, Moneycontrol: ' + e.message); return null; }
+  const results = await Promise.all(FLOW_PAGES.map(async ([name, url]) => {
+    try {
+      const h = await get(url, { timeout: 15000, headers: { Accept: 'text/html' } });
+      let rows = parseFlowRows(htmlText(h));
+      const nd = h.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i);
+      if (!rows.length && nd) { try { rows = parseFlowJson(JSON.parse(nd[1])); } catch (e) { } }
+      if (!rows.length) for (const blob of h.match(/<script[^>]*>\s*(?:self\.__next_f\.push|window\.__\w+__\s*=)[\s\S]*?<\/script>/gi) || []) {
+        const t = htmlText(blob.replace(/\\"/g, '"').replace(/<\/?script[^>]*>/g, ''));
+        rows = parseFlowRows(t); if (rows.length) break;
+      }
+      if (!rows.length) { const t = htmlText(h), k = t.search(/gross\s*purchase|net\s*purchase|FII/i); dbg(`flows ${name} (${h.length}b, next=${!!nd})`, k >= 0 ? t.slice(k, k + 600) : t.slice(0, 300)); }
+      console.log(`  FII/DII ${name}: ${rows.length ? rows.length + ' rows, latest ' + fmtFlowDate(rows[0].t) : 'no rows'}`);
+      return rows.length ? { name, rows } : null;
+    } catch (e) { console.log(`  FII/DII ${name}: ${e.message}`); return null; }
+  }));
+  const ok = results.filter(Boolean).sort((a, b) => b.rows[0].t - a.rows[0].t || b.rows.length - a.rows.length);
+  if (!ok.length) { note('FII/DII flows', false, 'no source returned rows'); return null; }
+  const best = ok[0], r = best.rows[0];
+  const agree = ok.filter(x => x.rows[0].t === r.t && Math.abs(x.rows[0].fii - r.fii) < 1).length;
+  const out = {
+    date: fmtFlowDate(r.t), source: best.name, confirmedBy: agree,
+    fii: r.fii, fiiBuy: r.fiiBuy, fiiSell: r.fiiSell, dii: r.dii, diiBuy: r.diiBuy, diiSell: r.diiSell,
+    history: best.rows.slice(0, 10).map(x => ({ date: fmtFlowDate(x.t), fii: x.fii, dii: x.dii, fiiBuy: x.fiiBuy, fiiSell: x.fiiSell, diiBuy: x.diiBuy, diiSell: x.diiSell })),
+  };
+  note('FII/DII flows', true, `${best.name} · ${out.date} · FII ${out.fii} / DII ${out.dii}${agree > 1 ? ` · matches ${agree} sources` : ''}`);
+  return out;
 }
 
 /* ------------------------------------------------------------------ IPOs + GMP */

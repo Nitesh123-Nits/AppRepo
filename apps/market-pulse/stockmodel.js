@@ -159,3 +159,58 @@ export function stockVerdict(f, t) {
   const toPct = v => (v == null ? null : Math.round((v + 1) * 50));
   return { score, verdict, trend, note, scores: { fundamentals: toPct(fund), valuation: toPct(val), technicals: toPct(tech) }, factors };
 }
+
+/* ------------------------------------------------------------------ multibagger screen */
+/**
+ * Multibagger-potential score (0–100) from Screener fundamentals. A multibagger needs three things at once:
+ * room to grow (small/mid size), a proven compounding engine (fast sales + profit growth at high ROCE/ROE),
+ * and the ability to fund it safely (low debt, committed promoters) — bought at a price that isn't already
+ * pricing it all in (PEG). Hard gates drop loss-makers, leveraged balance sheets and stretched valuations.
+ * Returns null when the stock fails a gate.
+ */
+export function multibaggerScore(f, sc = {}) {
+  const v = x => (x == null || !isFinite(x) ? null : x);
+  const mcap = v(f.marketCap), pe = v(f.pe), roce = v(f.roce), roe = v(f.roe), de = v(f.debtToEquity);
+  const sg3 = v(f.salesGrowth3y), sg5 = v(f.salesGrowth5y), pg3 = v(f.profitGrowth3y), pg5 = v(f.profitGrowth5y);
+  const growth = pg3 ?? pg5, peg = pe != null && growth > 0 ? pe / growth : null;
+  const gates = [
+    [mcap != null && mcap >= 300 && mcap <= 60000, 'market cap ₹300–60,000 Cr'],
+    [pe != null && pe > 0 && pe <= 80, 'profitable, P/E ≤ 80'],
+    [roce != null && roce >= 15, 'ROCE ≥ 15%'],
+    [de == null || de <= 0.8, 'debt/equity ≤ 0.8'],
+    [(sg3 ?? sg5) != null && (sg3 ?? sg5) >= 12, 'sales growth ≥ 12%'],
+    [growth != null && growth >= 12, 'profit growth ≥ 12%'],
+  ];
+  const failed = gates.filter(g => !g[0]).map(g => g[1]);
+  if (failed.length) return { pass: false, failed };
+
+  const band = (x, lo, hi) => (x == null ? 0 : Math.max(0, Math.min(1, (x - lo) / (hi - lo))));
+  const parts = {
+    growth: 35 * (0.3 * band(sg5 ?? sg3, 8, 30) + 0.2 * band(sg3 ?? sg5, 8, 35) + 0.3 * band(pg5 ?? pg3, 10, 40) + 0.2 * band(pg3 ?? pg5, 10, 45)),
+    quality: 25 * (0.6 * band(roce, 15, 40) + 0.4 * band(roe, 12, 35)),
+    balance: 12 * (de == null ? 0.7 : 1 - band(de, 0, 0.8)),
+    owners: 10 * (0.7 * band(f.promoter, 30, 70) + 0.3 * (f.promoterChg == null ? 0.5 : band(f.promoterChg, -3, 1))),
+    value: 12 * (peg == null ? 0 : 1 - band(peg, 0.6, 2.5)),
+    runway: 6 * (1 - band(mcap, 2000, 60000)),
+  };
+  const score = Math.round(Object.values(parts).reduce((s, x) => s + x, 0));
+  const why = [], risks = [];
+  if ((sg5 ?? sg3) >= 20) why.push(`Sales compounding ${(sg5 ?? sg3).toFixed(0)}%/yr`);
+  if ((pg5 ?? pg3) >= 25) why.push(`Profit compounding ${(pg5 ?? pg3).toFixed(0)}%/yr`);
+  if (roce >= 25) why.push(`High ROCE ${roce.toFixed(0)}%`);
+  if (de != null && de <= 0.1) why.push('Almost debt-free');
+  if (f.promoter >= 55) why.push(`Promoters own ${f.promoter.toFixed(0)}%`);
+  if (peg != null && peg <= 1) why.push(`PEG ${peg.toFixed(2)} — growth not fully priced`);
+  if (mcap <= 5000) why.push('Small cap — long runway');
+  if (peg != null && peg > 1.8) risks.push(`Rich valuation (PEG ${peg.toFixed(1)})`);
+  if (f.promoterChg != null && f.promoterChg <= -2) risks.push(`Promoters cut stake ${Math.abs(f.promoterChg).toFixed(1)}% in a year`);
+  if (de != null && de > 0.5) risks.push(`Debt/equity ${de.toFixed(2)}`);
+  if (mcap < 1000) risks.push('Micro/small cap — volatile, thinly traded');
+  if (f.profitTrend != null && f.profitTrend < 0) risks.push('Profit lower than 3 years of results ago');
+  (sc.cons || []).slice(0, 2).forEach(c => risks.push(c));
+  return {
+    pass: true, score, peg: peg != null ? +peg.toFixed(2) : null,
+    potential: score >= 70 ? 'High' : score >= 55 ? 'Good' : 'Watch',
+    parts: Object.fromEntries(Object.entries(parts).map(([k, x]) => [k, Math.round(x)])), why, risks: risks.slice(0, 4),
+  };
+}
