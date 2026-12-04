@@ -1,0 +1,25 @@
+name: Kirana Khata tests
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/kirana-khata/**', '.github/workflows/kirana-tests.yml']
+  pull_request:
+    paths: ['apps/kirana-khata/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/kirana-khata
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24', cache: npm, cache-dependency-path: apps/kirana-khata/package-lock.json }
+      - run: npm ci
+      - run: npm test

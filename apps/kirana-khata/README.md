@@ -1,0 +1,103 @@
+# Kirana Khata — billing, stock & udhaar for a kirana shop
+
+An installable, fully offline PWA for a small Indian grocery shop. It is built for one-handed use on an Android phone at the counter. It has no backend and no login. All data stays on the phone in IndexedDB.
+
+**Screens:** Quick Sale (home) · Stock In · Inventory + Stock Count · Udhaar · Products · Returns · Suppliers · Bills · Reports · Backup · Settings. Labels switch between English and Hindi, and there are light and dark themes.
+
+---
+
+## Setup
+
+You don't need a build step: the app is plain ES modules plus a vendored copy of Dexie.js.
+
+```bash
+# Run locally (any static server works)
+python3 -m http.server 8080
+# then open http://localhost:8080
+```
+
+Tests use Node 20 or later:
+
+```bash
+npm install        # dev-only: dexie + fake-indexeddb for tests
+npm test           # 56 tests: core logic, IndexedDB integration, PWA checks
+```
+
+The service worker and camera only work on `https://` or `localhost`.
+
+## Where it lives (AppRepo)
+
+This app is `apps/kirana-khata/` in [AppRepo](https://github.com/Nitesh123-Nits/AppRepo). Every push to `main` that touches it:
+
+- **Web / PWA:** `pages.yml` publishes it to **https://nitesh123-nits.github.io/AppRepo/kirana-khata/**. Open it in Chrome on the phone, then **⋮ → Install app**.
+- **Android APK:** `build.yml` builds `Kirana-Khata-Android-<version>.apk` into **Releases → Latest**. The entry is in `native/apps.json`, with `"platforms": ["android"]` and `"camera": true` for barcode scanning.
+- **Tests:** `kirana-tests.yml` runs `npm test`.
+
+**When you change any file, bump `VERSION` in `sw.js`.** That is how installed web versions pick up new files. The APK bundles its files and doesn't use the service worker. If you add a new JS or CSS file, add it to `ASSETS` in `sw.js` too; `npm test` fails if you forget.
+
+Inside the Android app, backups, CSV exports and bill images open the share sheet. The phone's Back button closes a sheet first, then goes back a screen. Thermal printing works from the web version (Chrome's print dialog), not from inside the APK.
+
+## Backup (important)
+
+Everything lives only on this phone. If the phone is lost, reset, or Chrome's site data is cleared, the data is gone unless you have a backup.
+
+- **More → Backup → Backup now** saves `kirana-backup-YYYY-MM-DD.json`. On Android the share sheet opens, so you can send it to yourself on WhatsApp or save it to Google Drive.
+- The home screen reminds you if you haven't backed up for 7 days.
+- **Restore from backup** replaces all data on the phone with the file. It runs as one step, so a damaged file changes nothing.
+- **Export sales / purchases / inventory** gives CSV files that open in Excel or Google Sheets.
+- The app asks Chrome for persistent storage so the browser doesn't clear data on its own. Even so, take backups.
+
+## First run
+
+You choose **Try with demo shop** or **Start my shop (empty)**:
+
+- The demo has 30 items, 3 suppliers, 4 udhaar customers and 3 weeks of bills, built through the real billing code.
+- **Clear demo** (a banner on the home screen) erases it in one tap. Shop name, language and theme stay.
+
+---
+
+## Architecture
+
+```
+js/core/   Pure functions: no DOM, no storage. All business rules live here.
+  money.js      paise helpers, round-to-rupee, proportional split
+  units.js      base units (g/ml/pcs), kg↔g, "₹50 worth" → grams
+  dates.js      Asia/Kolkata day boundaries, report ranges
+  fifo.js       FIFO allocation, deficit settlement (negative-stock reconciliation)
+  stock.js      ledger → stock, ledger/batch invariant, valuation, expiry
+  billing.js    bill totals, line + bill discounts, round-off, profit
+  ledgers.js    udhaar and supplier balances, WhatsApp text/link
+  reports.js    summaries, top/slow products, wastage, daily series
+  search.js     fuzzy search (English, Hindi script, Hinglish keywords, typos)
+  csv.js        CSV parse/serialise, product import
+  validation.js input rules, suggested sale price
+js/data/   Dexie schema (db.js) and thin repositories (repos.js)
+js/app/    Use cases: each runs in one IndexedDB transaction
+           sales, purchases, inventory, catalog, credit (udhaar + returns), reports, backup, seed
+js/ui/     Screens and widgets (vanilla DOM, no framework)
+```
+
+```mermaid
+flowchart LR
+  UI[UI screens] --> UC[Use cases<br/>js/app]
+  UC --> CORE[Pure rules<br/>js/core]
+  UC --> REPO[Repositories<br/>js/data]
+  REPO --> IDB[(IndexedDB<br/>Dexie)]
+```
+
+### Data rules
+
+- **Money** is stored as integer paise. **Quantity** is an integer in the base unit (grams, ml, pieces). Prices are paise per *sell unit*, for example ₹48/kg = `4800`, with a factor of 1000.
+- **The StockMovement ledger is append-only** and is the source of truth for stock: `stock = Σ movement.qty`. Corrections are new entries. An undone sale gets `RETURN` entries, and the sale is marked `VOIDED`, not deleted.
+- **Batches** are the FIFO cost layers. Every sale records which batches it consumed and at what cost, so profit per bill is exact.
+- **Negative stock is allowed for sales.** The shortfall becomes a *deficit* with a provisional cost (the latest buy price). The next stock that arrives settles the deficit first and posts a cost adjustment against that sale. The invariant `ledger stock == Σ batch.remaining − Σ open deficits` is checked in tests after every scenario.
+- **Prices on bills are frozen** at the time of sale. Price changes are kept in `priceHistory`.
+- Bill discount and round-off are spread over the bill's lines with the largest-remainder method. This makes product-level profit add up exactly to bill profit.
+- Products are never deleted: **Deactivate** hides an item from sale and keeps its history.
+- Udhaar and supplier balances are always worked out from their ledger entries, never stored as one editable number.
+
+### Known limits / next steps
+
+- Barcode scanning uses Chrome's built-in `BarcodeDetector`, which works on Android Chrome. Elsewhere you can type the code, and USB/Bluetooth scanners that act as a keyboard work in the search box.
+- 58mm printing goes through the system print dialog. With a Bluetooth thermal printer, use a print-service app such as RawBT.
+- Stock is worked out from the full ledger each time. That's fast for years of normal kirana volume. If it ever slows down, add a daily snapshot table.

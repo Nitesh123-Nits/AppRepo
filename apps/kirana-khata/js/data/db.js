@@ -1,0 +1,46 @@
+// IndexedDB schema via Dexie. All business data lives here, never in Web Storage.
+//
+// Mutability rules:
+//  - movements, priceHistory, customerTxns, supplierTxns, costAdjustments, returns: append-only.
+//  - sales, purchases: immutable once written, except sale.status may go DONE -> VOIDED (undo).
+//  - batches.remaining and deficits.settledQty are derived cost-layer caches updated in the
+//    same transaction as the ledger entry that moves them.
+//  - products: editable master data; never hard-deleted (active=false).
+
+import Dexie from '../../vendor/dexie.mjs';
+
+export const DB_NAME = 'kirana-khata';
+export const SCHEMA_VERSION = 1;
+
+export function openDb(name = DB_NAME) {
+  const db = new Dexie(name);
+  db.version(SCHEMA_VERSION).stores({
+    products: '++id, name, category, barcode, active',
+    suppliers: '++id, name',
+    customers: '++id, name, phone',
+    purchases: '++id, supplierId, at',
+    batches: '++id, productId, purchaseId, expiry',
+    deficits: '++id, productId, saleId, status',
+    sales: '++id, at, customerId, status',
+    costAdjustments: '++id, saleId, at',
+    movements: '++id, productId, type, at',
+    priceHistory: '++id, productId, at',
+    customerTxns: '++id, customerId, at, type',
+    supplierTxns: '++id, supplierId, at, type',
+    returns: '++id, kind, at, productId',
+    settings: 'key',
+  });
+  return db;
+}
+
+export const TABLES = [
+  'products', 'suppliers', 'customers', 'purchases', 'batches', 'deficits', 'sales', 'costAdjustments',
+  'movements', 'priceHistory', 'customerTxns', 'supplierTxns', 'returns', 'settings',
+];
+
+export let db = openDb();
+
+/** Tests swap in an isolated database. */
+export function useDb(instance) {
+  db = instance;
+}

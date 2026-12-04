@@ -12,6 +12,7 @@ A new release is published automatically on every push that changes an app.
 | 🔥 **Prod Diary** | Incident & runbook vault: root causes, fixes, commands, MTTR insights, postmortem export |
 | 💎 **Wealth OS** | Personal finance: net worth, budgets, bills, SIPs, IPO tracker, goals, privacy blur |
 | ☀️ **Today** | Daily command center: top-3 priorities, habits, check-in, DSA of the day, focus timer, app launcher |
+| 🛒 **Kirana Khata** | Billing, stock and udhaar for a kirana shop: quick sale with barcode scan, FIFO profit, stock in, expiry alerts, WhatsApp bills, Hindi/English. Android + web |
 | 📐 **System Design Library** | *System Design Interview Masterbook* + *System Design Playbook*, rendered exactly from the original PDFs: chapters, full-text search, zoom, resume where you left off, works offline |
 
 ## 🌐 Web versions (PWA)
@@ -21,6 +22,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/prod-diary/
 - https://nitesh123-nits.github.io/AppRepo/wealth-os/
 - https://nitesh123-nits.github.io/AppRepo/sd-library/
+- https://nitesh123-nits.github.io/AppRepo/kirana-khata/
 
 ## Installing
 - **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -43,6 +45,7 @@ native/electron/       desktop shell (sandboxed, serves the bundled app from app
 scripts/               prepare-web, build-mobile (Capacitor 9), build-desktop (Electron)
 .github/workflows/     build.yml → all installers + Release · pages.yml → web versions
 ```
+`apps/kirana-khata` has its own unit and IndexedDB tests (`cd apps/kirana-khata && npm ci && npm test`), run in CI by `kirana-tests.yml`.
 `apps/storefront` (nk.books) is web-only for now and is not built as a native app.
 
 **Updating a book:** replace the PDF in `apps/sd-library/books/` (same file name), bump `CACHE` in `apps/sd-library/sw.js`, push. Every platform rebuilds.

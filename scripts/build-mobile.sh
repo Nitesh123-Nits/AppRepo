@@ -14,6 +14,8 @@ for ID in $IDS; do
   APPID=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').appId")
   # "nativeHttp": true → Capacitor native HTTP, so the app can call APIs without browser CORS (Market Pulse live quotes)
   HTTP=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').nativeHttp ? 'true' : 'false'")
+  # "camera": true → CAMERA permission so the WebView can scan barcodes (Kirana Khata)
+  CAMERA=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').camera ? 'true' : 'false'")
   echo "::group::$NAME ($PLATFORM)"
   node scripts/prepare-web.mjs "$ID"
   cat > capacitor.config.json <<JSON
@@ -26,6 +28,7 @@ JSON
   if [ "$PLATFORM" = android ]; then
     npx capacitor-assets generate --android --iconBackgroundColor '#0a0c11' --iconBackgroundColorDark '#0a0c11' --splashBackgroundColor '#0a0c11' --splashBackgroundColorDark '#0a0c11'
     npx cap sync android
+    if [ "$CAMERA" = true ]; then sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' android/app/src/main/AndroidManifest.xml; fi
     sed -i "s/versionCode 1$/versionCode $CODE/; s/versionName \"1.0\"/versionName \"$VERSION\"/" android/app/build.gradle
     (cd android && chmod +x gradlew && if [ -n "${KS_PATH:-}" ]; then ./gradlew assembleRelease --no-daemon -q; else ./gradlew assembleDebug --no-daemon -q; fi)
     if [ -n "${KS_PATH:-}" ]; then

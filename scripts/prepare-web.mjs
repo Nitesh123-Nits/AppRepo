@@ -5,7 +5,7 @@ const id = process.argv[2];
 const app = JSON.parse(readFileSync('native/apps.json', 'utf8')).find(a => a.id === id);
 if (!app) throw new Error(`Unknown app "${id}". See native/apps.json`);
 rmSync('www', { recursive: true, force: true });
-cpSync(`apps/${id}`, 'www', { recursive: true, filter: s => !/README\.md$/.test(s) });
+cpSync(`apps/${id}`, 'www', { recursive: true, filter: s => !/README\.md$|[\\/](tests|node_modules)([\\/]|$)|package(-lock)?\.json$/.test(s) });
 if (app.start && app.start !== 'index.html') {
   // Make the start page the app's index (e.g. nk.books opens the admin dashboard; public store stays as store.html).
   renameSync('www/index.html', 'www/store.html');
