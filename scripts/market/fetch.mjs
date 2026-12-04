@@ -206,7 +206,7 @@ async function ipos() {
       const j = await get('https://groww.in/v1/api/stocks_primary_market_data/v2/ipo/all', { type: 'json', headers: { Referer: 'https://groww.in/ipo' } });
       dbg('groww keys', Object.keys(j)); dbg('groww body', j);
       const m = j.ipoCompanyListingOrderMap || j.ipoList || {}; dbg('groww groups', Object.fromEntries(Object.entries(m).map(([k, v]) => [k, (v || []).length])));
-      const arr = [...(m.ACTIVE || m.OPEN || []), ...(m.UPCOMING || []), ...(m.CLOSED || m.LISTING_SOON || []).slice(0, 6)];
+      const arr = [...(m.ACTIVE || m.OPEN || []), ...(m.PRE_APPLY || []), ...(m.CLOSED || m.LISTING_SOON || []).slice(0, 6), ...(m.UPCOMING || []).slice(0, 14)];
       return arr.map(x => ({ name: x.growwShortName || x.companyName || x.searchId, status: x.status || (x.additionalTxt || ''), price: toNum(x.maxPrice ?? x.issuePrice ?? x.minPrice), gmp: null, gmpPct: null, type: x.isSme ? 'SME' : 'Mainboard',
         dates: [x.biddingStartDate, x.biddingEndDate].filter(Boolean).join(' → '), listing: x.listingDate || '', subscription: toNum(x.subscriptionRate ?? x.totalSubscription), source: 'Groww' }));
     }],
@@ -221,6 +221,7 @@ async function ipos() {
   for (const [name, fn] of tries) { try { const r = await fn(); dbg(name + ' rows', r.length); if (r.length) results[name] = r; } catch (e) { console.log(`  IPO via ${name}: ${e.message}`); } }
   for (const [name, url] of gmpSites) {
     try { const h = await get(url); dbg(name + ' tables', (h.match(/<table/gi) || []).length + ' · ' + ((h.match(/<table[\s\S]*?<\/tr>/i) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 160)));
+      if (name === 'IPOji') { const tb = h.match(/<table[\s\S]*?<\/table>/i)?.[0] || ''; dbg('IPOji trs', (tb.match(/<tr/gi) || []).length + ' · row2: ' + ((tb.match(/<tr[\s\S]*?<\/tr>/gi) || [])[1] || '').slice(0, 500)); const js = h.search(/"gmp"|gmp_?val|"GMP"/i); dbg('IPOji json', js >= 0 ? h.slice(js - 300, js + 400) : 'none'); }
       const r = parseIpoTables(h, name); if (r.length) results[name] = r; } catch (e) { console.log(`  GMP via ${name}: ${e.message}`); }
   }
   const key = n => String(n || '').toLowerCase().replace(/\b(ltd|limited|ipo|sme|nse|bse|india|industries|the)\b/g, '').replace(/[^a-z0-9]/g, '').slice(0, 10);
