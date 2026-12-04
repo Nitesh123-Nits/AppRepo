@@ -5,5 +5,5 @@
   {"id": "today", "name": "Today", "file": "Today", "appId": "io.github.nitesh123nits.today", "glyph": "T", "c1": "#f59e0b", "c2": "#ec4899"},
   {"id": "sd-library", "name": "System Design Library", "file": "System-Design-Library", "appId": "io.github.nitesh123nits.sdlibrary", "glyph": "SD", "c1": "#6366f1", "c2": "#14b8a6"},
   {"id": "market-pulse", "name": "Market Pulse", "file": "Market-Pulse", "appId": "io.github.nitesh123nits.marketpulse", "glyph": "MP", "c1": "#10b981", "c2": "#22d3ee", "platforms": ["android"], "nativeHttp": true},
-  {"id": "kirana-khata", "name": "Kirana Khata", "file": "Kirana-Khata", "appId": "io.github.nitesh123nits.kiranakhata", "glyph": "KK", "c1": "#0e7a4b", "c2": "#e8860c", "platforms": ["android"], "camera": true}
+  {"id": "kirana-khata", "name": "Kirana Khata", "file": "Kirana-Khata", "appId": "io.github.nitesh123nits.kiranakhata", "glyph": "KK", "c1": "#0e7a4b", "c2": "#e8860c", "platforms": ["android"], "camera": true, "storage": true}
 ]

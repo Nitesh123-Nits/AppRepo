@@ -55,13 +55,34 @@ Inside the Android app, backups, CSV exports and bill images open the share shee
 
 ## Backup (important)
 
-Everything lives only on this phone. If the phone is lost, reset, or Chrome's site data is cleared, the data is gone unless you have a backup.
+Data lives on the phone, so the app keeps backups for you. Everything is under **More → Backup**:
 
-- **More → Backup → Backup now** saves `kirana-backup-YYYY-MM-DD.json`. On Android the share sheet opens, so you can send it to yourself on WhatsApp or save it to Google Drive.
-- The home screen reminds you if you haven't backed up for 7 days.
-- **Restore from backup** replaces all data on the phone with the file. It runs as one step, so a damaged file changes nothing.
+- **Backup now** saves one file named by date and time, e.g. `KiranaKhata_Backup_2026-12-04_22-15-08.json`.
+  - **Android app:** saved in the app's own folder, **`Documents/KiranaKhata/Backups/`**, which the app creates itself. Files there survive uninstalling the app.
+  - **Web version:** saved to Downloads.
+  - Both: also uploaded to **Google Drive** when connected.
+- **Automatic backup** (Daily / Weekly / Off, default Daily) runs by itself when the app is opened or brought back and a backup is due. Older automatic backups beyond the chosen number (7 / 30 / 90) are cleaned up. Manual backups are never deleted.
+- **Backup history** lists every backup: date and time, file name, size, contents (products / bills / customers), and where it was saved (📱 phone folder, ☁️ Drive, ⬇️ downloaded). Tap one to **restore** it or share or save the file.
+- **Restore from a file**: on a new phone or after reinstalling, pick a backup from `Documents/KiranaKhata/Backups`, Downloads or Google Drive. Android only lets a reinstalled app open older files through this picker.
+- Restoring replaces shop data but keeps this phone's backup history and Drive connection.
 - **Export sales / purchases / inventory** gives CSV files that open in Excel or Google Sheets.
-- The app asks Chrome for persistent storage so the browser doesn't clear data on its own. Even so, take backups.
+
+### Google Drive setup (one time, developer)
+
+Drive backup uses only the `drive.file` permission: the app can see just the "Kirana Khata Backups" folder and files it creates. It stays hidden until a client ID is set.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable the **Google Drive API**.
+2. Set up the **OAuth consent screen** (External, app name "Kirana Khata", support email, scope `.../auth/drive.file`). While it is in Testing, add the Google accounts that may use it as test users, then publish it for everyone.
+3. Go to **Credentials → Create credentials → OAuth client ID → Web application**, and add the authorized JavaScript origin `https://nitesh123-nits.github.io`.
+4. Put the client ID in `js/config.js` (`GOOGLE_CLIENT_ID`), bump `VERSION` in `sw.js`, and push.
+
+In the Android app, the Drive card saves the latest backup to Drive through the share sheet. Automatic Drive upload inside the APK needs native Google sign-in, which needs a fixed signing key (see the AppRepo README `ANDROID_*` secrets) plus an Android OAuth client with that key's SHA-1.
+
+## Barcode scanning
+
+- **Android app:** Google ML Kit's native scanner (`@capacitor-mlkit/barcode-scanning`). It is fast, works in poor light and needs no camera permission (Google Play services shows the camera). The scanner module downloads once on first use.
+- **Web version:** the browser's camera view.
+- Both: USB / Bluetooth scanners that type into the search box work too.
 
 ## First run
 

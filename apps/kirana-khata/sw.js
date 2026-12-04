@@ -1,6 +1,6 @@
 // Service worker: precache the whole app so it opens and works with no internet.
 // Bump VERSION on every deploy so phones pick up the new files.
-const VERSION = 'kirana-v1.5.0';
+const VERSION = 'kirana-v1.6.0';
 
 const ASSETS = [
   './',
@@ -13,8 +13,10 @@ const ASSETS = [
   './icons/icon-maskable-512.png',
   './vendor/dexie.mjs',
   './js/app/backup.js',
+  './js/app/backups.js',
   './js/app/catalog.js',
   './js/app/credit.js',
+  './js/app/drive.js',
   './js/app/inventory.js',
   './js/app/pricing.js',
   './js/app/purchases.js',
@@ -22,6 +24,7 @@ const ASSETS = [
   './js/app/sales.js',
   './js/app/seed.js',
   './js/app/stockOps.js',
+  './js/core/backup-plan.js',
   './js/core/billing.js',
   './js/core/csv.js',
   './js/core/dates.js',
@@ -37,13 +40,17 @@ const ASSETS = [
   './js/core/stock.js',
   './js/core/units.js',
   './js/core/validation.js',
+  './js/config.js',
   './js/data/db.js',
   './js/data/repos.js',
   './js/ui/app.js',
+  './js/ui/auto-backup.js',
   './js/ui/bill.js',
   './js/ui/charts.js',
+  './js/ui/device-storage.js',
   './js/ui/dom.js',
   './js/ui/format.js',
+  './js/ui/google-drive.js',
   './js/ui/i18n.js',
   './js/ui/icons.js',
   './js/ui/invoice.js',

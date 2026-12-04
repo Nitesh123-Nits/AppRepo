@@ -16,6 +16,8 @@ for ID in $IDS; do
   HTTP=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').nativeHttp ? 'true' : 'false'")
   # "camera": true → CAMERA permission so the WebView can scan barcodes (Kirana Khata)
   CAMERA=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').camera ? 'true' : 'false'")
+  # "storage": true → backups in public Documents: Android 10 and older need storage permission + legacy storage
+  STORAGE=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').storage ? 'true' : 'false'")
   echo "::group::$NAME ($PLATFORM)"
   node scripts/prepare-web.mjs "$ID"
   cat > capacitor.config.json <<JSON
@@ -29,6 +31,10 @@ JSON
     npx capacitor-assets generate --android --iconBackgroundColor '#0a0c11' --iconBackgroundColorDark '#0a0c11' --splashBackgroundColor '#0a0c11' --splashBackgroundColorDark '#0a0c11'
     npx cap sync android
     if [ "$CAMERA" = true ]; then sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' android/app/src/main/AndroidManifest.xml; fi
+    if [ "$STORAGE" = true ]; then
+      sed -i 's#</manifest>#    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
+      sed -i 's#<application#<application android:requestLegacyExternalStorage="true"#' android/app/src/main/AndroidManifest.xml
+    fi
     sed -i "s/versionCode 1$/versionCode $CODE/; s/versionName \"1.0\"/versionName \"$VERSION\"/" android/app/build.gradle
     (cd android && chmod +x gradlew && if [ -n "${KS_PATH:-}" ]; then ./gradlew assembleRelease --no-daemon -q; else ./gradlew assembleDebug --no-daemon -q; fi)
     if [ -n "${KS_PATH:-}" ]; then

@@ -11,7 +11,11 @@ import { inventoryRows } from './inventory.js';
 
 const APP_ID = 'kirana-khata';
 /** Settings that describe this phone, not the shop: kept out of backups. */
-const DEVICE_KEYS = new Set(['lastSale', 'draftCart']);
+const DEVICE_KEYS = new Set([
+  'lastSale', 'draftCart',
+  // backup setup belongs to this phone: never overwritten by restoring an older backup
+  'backupLog', 'lastAutoBackupAt', 'autoBackup', 'backupKeep', 'driveConnected', 'driveFolderId', 'driveEmail',
+]);
 /** Business tables cleared on reset. Preferences in settings survive a reset. */
 const BUSINESS_TABLES = TABLES.filter((t) => t !== 'settings');
 
@@ -49,13 +53,15 @@ export function validateBackup(data) {
   };
 }
 
-/** Replace everything on this phone with the backup, atomically. */
+/** Replace everything on this phone with the backup, atomically. This phone's backup setup is kept. */
 export async function importAll(data) {
   validateBackup(data);
   await db.transaction('rw', TABLES.map((t) => db[t]), async () => {
+    const keep = (await db.settings.toArray()).filter((r) => DEVICE_KEYS.has(r.key) && r.key !== 'lastSale' && r.key !== 'draftCart');
     for (const t of TABLES) {
       await db[t].clear();
-      const rows = data.tables[t] ?? [];
+      let rows = data.tables[t] ?? [];
+      if (t === 'settings') rows = rows.filter((r) => !DEVICE_KEYS.has(r.key)).concat(keep);
       if (rows.length) await db[t].bulkAdd(rows);
     }
   });

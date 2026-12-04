@@ -8,6 +8,7 @@ import { requirePin, pinEnabled } from './pin.js';
 import { db } from '../data/db.js';
 import { seedDemo } from '../app/seed.js';
 import { shopDetailsSheet } from './shop-details.js';
+import { startAutoBackup } from './auto-backup.js';
 
 const routes = {
   sale: { tab: 'sale', load: () => import('./screens/sale.js'), title: 'quickSale' },
@@ -195,6 +196,7 @@ export async function start() {
   if (/[?&]repaired=/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.hash);
   registerSW();
   requestPersistence();
+  startAutoBackup();
   window.addEventListener('unhandledrejection', (e) => showError(e.reason));
 }
 
