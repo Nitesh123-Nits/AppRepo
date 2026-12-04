@@ -16,6 +16,7 @@ export const store = {
   stock: new Map(),
   cost: new Map(), // productId -> latest buy price per sell unit
   popularity: new Map(),
+  customerNames: new Map(),
 };
 
 const listeners = new Set();
@@ -33,9 +34,10 @@ export async function setSetting(key, value) {
 }
 
 export async function refresh() {
-  const [products, movements, batches, pop] = await Promise.all([
-    repo.products.all(), repo.movements.all(), repo.batches.all(), popularity(30),
+  const [products, movements, batches, pop, customers] = await Promise.all([
+    repo.products.all(), repo.movements.all(), repo.batches.all(), popularity(30), repo.customers.all(),
   ]);
+  store.customerNames = new Map(customers.map((c) => [c.id, c.name]));
   store.products = products;
   store.byId = new Map(products.map((p) => [p.id, p]));
   store.index = products.filter((p) => p.active).map(indexProduct);

@@ -154,6 +154,16 @@ const D = {
   shopNameRequired: ['Shop name is required', 'दुकान का नाम ज़रूरी है'], addressPlaceholder: ['Shop no., market, area, city', 'दुकान नं., बाज़ार, इलाका, शहर'], later: ['Later', 'बाद में'], add: ['Add', 'जोड़ें'],
   addShopNameBanner: ['Add your shop name — it prints on every bill.', 'दुकान का नाम जोड़ें — हर बिल पर छपेगा।'], addShopNameForBills: ['Add shop name for bills', 'बिल के लिए दुकान का नाम जोड़ें'],
   addCustomerToBill: ['Add customer to this bill', 'इस बिल में ग्राहक जोड़ें'], customerAdded: ['Customer added to bill', 'बिल में ग्राहक जोड़ा'],
+  // customer prices
+  specialPrice: ['Special price', 'ख़ास दाम'], specialPrices: ['Special prices', 'ख़ास दाम'], customerPrice: ['Customer price', 'ग्राहक दाम'],
+  normal: ['normal', 'सामान्य'], normalPrice: ['Normal price', 'सामान्य दाम'], priceChanged: ['Price changed', 'दाम बदला'],
+  pricesAppliedFor: ['Special prices applied for', 'ख़ास दाम लगे:'], normalPricesRestored: ['Normal prices restored', 'सामान्य दाम वापस'],
+  checkTotalTapAgain: ['check the total and tap Udhaar again', 'कुल देखें और फिर उधार दबाएँ'],
+  rememberPriceQ: ['Remember this price for', 'यह दाम याद रखें:'], rememberPriceText: ['Next time this customer is on the bill, this price is used automatically.', 'अगली बार इस ग्राहक के बिल में यही दाम अपने आप लगेगा।'],
+  rememberPrice: ['Remember', 'याद रखें'], onlyThisBill: ['Only this bill', 'सिर्फ़ इस बिल में'], specialPriceSaved: ['Special price saved', 'ख़ास दाम सेव हुआ'],
+  addSpecialPrice: ['Add special price', 'ख़ास दाम जोड़ें'], noSpecialPrices: ['No special prices. This customer pays normal prices.', 'कोई ख़ास दाम नहीं। यह ग्राहक सामान्य दाम देता है।'],
+  specialPricesHelp: ['Used automatically when this customer is added to a bill. Old bills keep the price they were sold at.', 'बिल में यह ग्राहक जोड़ते ही अपने आप लगेगा। पुराने बिल के दाम नहीं बदलते।'],
+  useNormalPrice: ['Use normal price', 'सामान्य दाम लगाएँ'],
   // onboarding & app
   welcome: ['Welcome to Kirana Khata', 'किराना खाता में स्वागत है'], welcomeText: ['Billing, stock and udhaar for your shop. Works without internet. Your data stays on this phone.', 'आपकी दुकान का बिल, स्टॉक और उधार। बिना इंटरनेट चलता है। डेटा इसी फ़ोन में रहता है।'],
   tryDemo: ['Try with demo shop (30 items)', 'डेमो दुकान से देखें (30 सामान)'], startFresh: ['Start my shop (empty)', 'अपनी दुकान शुरू करें (खाली)'],

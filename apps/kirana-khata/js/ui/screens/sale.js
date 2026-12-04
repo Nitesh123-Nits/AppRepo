@@ -16,6 +16,8 @@ import { searchProducts } from '../../core/search.js';
 import { computeBill, isBelowCost } from '../../core/billing.js';
 import { unitFactor, isLoose, amountFor } from '../../core/units.js';
 import { checkout, undoSale, canUndo, UNDO_WINDOW_MS, setSaleCustomer } from '../../app/sales.js';
+import { customerPriceMap, setCustomerPrice } from '../../app/pricing.js';
+import { effectivePrice, repriceLines } from '../../core/pricing.js';
 import { dashboard } from '../../app/reports.js';
 import { backupDue } from '../../app/backup.js';
 import * as repo from '../../data/repos.js';
@@ -24,6 +26,7 @@ import * as repo from '../../data/repos.js';
 let cart = { lines: [], billDiscount: 0, customer: null };
 let draftLoaded = false;
 let lineSeq = 1;
+let specialMap = new Map(); // the bill customer's special prices: productId -> paise
 const saveDraft = debounce(() => setSetting('draftCart', cart).catch(() => {}), 400);
 
 function cartQty(productId, exceptKey) {
@@ -39,6 +42,7 @@ export async function render(root, { go }) {
     }
     draftLoaded = true;
   }
+  specialMap = await customerPriceMap(cart.customer?.id);
 
   const banners = h('div');
   const stats = h('div', { class: 'stats' });
@@ -72,7 +76,7 @@ export async function render(root, { go }) {
         h('div', { class: 'grow' },
           h('div', { class: 'title ellipsis' }, pname(p)),
           h('div', { class: 'sub ellipsis' }, [altName(p), `${t('stock')}: ${qtyOf(p, stock)}`].filter(Boolean).join(' · '))),
-        h('div', { class: 'end' }, h('div', { class: 'result-price' }, priceLabel(p)),
+        h('div', { class: 'end' }, h('div', { class: 'result-price' }, shownPrice(p)),
           stock <= 0 ? h('span', { class: `badge ${stock < 0 ? 'danger' : 'warn'}` }, stock < 0 ? t('negative') : t('out')) : null));
     }));
   }
@@ -118,15 +122,34 @@ export async function render(root, { go }) {
       return;
     }
     const stock = (store.stock.get(p.id) ?? 0) - cartQty(p.id);
-    const r = await qtyKeypad(p, { stock });
+    const base = newLine(p, 0);
+    const r = await qtyKeypad(p, { stock, unitPrice: base.unitPrice });
     if (!r) return;
-    cart.lines.push({ ...newLine(p, r.qty), amountOverride: r.amountOverride });
+    cart.lines.push({ ...base, qty: r.qty, amountOverride: r.amountOverride });
     afterChange();
     warnIfShort(p);
   }
 
+  /** Price label for search results and tiles: the bill customer's special price, starred. */
+  function shownPrice(p) {
+    const e = effectivePrice(p, specialMap);
+    return e.special ? `⭐ ${priceLabel(p, e.price)}` : priceLabel(p);
+  }
+
   function newLine(p, qty) {
-    return { key: lineSeq++, productId: p.id, qty, unitPrice: p.salePrice, factor: unitFactor(p.sellUnit), amountOverride: null, discount: 0 };
+    const { price, special } = effectivePrice(p, specialMap);
+    return { key: lineSeq++, productId: p.id, qty, unitPrice: price, specialPrice: special, factor: unitFactor(p.sellUnit), amountOverride: null, discount: 0 };
+  }
+
+  /** Attach / change / remove the bill's customer and re-price lines to their special prices. */
+  async function setCustomer(c) {
+    cart.customer = c ? { id: c.id, name: c.name, phone: c.phone ?? '' } : null;
+    specialMap = await customerPriceMap(cart.customer?.id);
+    const r = repriceLines(cart.lines, store.byId, specialMap);
+    cart.lines = r.lines;
+    afterChange();
+    if (r.changed) toast(c ? `${t('pricesAppliedFor')} ${c.name} (${r.changed})` : t('normalPricesRestored'), 'ok');
+    return r.changed;
   }
 
   function warnIfShort(p) {
@@ -164,9 +187,26 @@ export async function render(root, { go }) {
       const r = await qtyKeypad(p, { qty: line.qty, amountOverride: line.amountOverride, unitPrice: line.unitPrice, stock });
       if (r) { line.qty = r.qty; line.amountOverride = r.amountOverride; line.discount = Math.min(line.discount, gross(line)); }
     } else if (action === 'price') {
-      const v = await amountKeypad(`${t('pricePer')} ${p.sellUnit}`, { initial: line.unitPrice, allowZero: true });
+      const normal = effectivePrice(p, specialMap);
+      const v = await amountKeypad(`${t('pricePer')} ${p.sellUnit}`, { initial: line.unitPrice, allowZero: true,
+        hint: `${t('normalPrice')}: ${priceLabel(p)}${normal.special ? ` · ${cart.customer.name}: ${priceLabel(p, normal.price)}` : ''}` });
       if (v != null) {
         line.unitPrice = v;
+        line.manualPrice = v !== normal.price;
+        line.specialPrice = false;
+        if (cart.customer && v !== normal.price && await confirmDialog({
+          title: `${t('rememberPriceQ')} ${cart.customer.name}?`,
+          message: `${pname(p)}: ${priceLabel(p, v)} (${t('normalPrice')} ${priceLabel(p)})\n${t('rememberPriceText')}`,
+          okText: t('rememberPrice'), cancelText: t('onlyThisBill'),
+        })) {
+          try {
+            await setCustomerPrice(cart.customer.id, p.id, v);
+            specialMap = await customerPriceMap(cart.customer.id);
+            line.manualPrice = false;
+            line.specialPrice = true;
+            toast(t('specialPriceSaved'), 'ok');
+          } catch (e) { showError(e); }
+        }
         if (line.amountOverride != null) { line.qty = Math.max(1, Math.round((line.amountOverride * line.factor) / Math.max(1, v))); }
         const cost = store.cost.get(p.id);
         if (isBelowCost(v, cost)) toast(`${t('belowCost')} (${inr(cost)})`, 'error');
@@ -217,7 +257,9 @@ export async function render(root, { go }) {
             h('div', { class: 'title ellipsis bold' }, pname(p)),
             h('div', { class: 'sub muted small' }, `${qtyOf(p, l.qty)} × ${priceLabel(p, l.unitPrice)}${l.discount ? ` −${inr(l.discount)}` : ''}`),
             short ? h('div', { class: 'warnline' }, `⚠ ${t('stock')}: ${qtyOf(p, avail)}`) : null,
-            below ? h('div', { class: 'warnline' }, `⚠ ${t('belowCost')}`) : null),
+            below ? h('div', { class: 'warnline' }, `⚠ ${t('belowCost')}`) : null,
+            l.specialPrice ? h('div', { class: 'tiny pos bold' }, `⭐ ${t('specialPrice')} · ${t('normal')} ${priceLabel(p)}`)
+              : l.manualPrice ? h('div', { class: 'tiny muted' }, `✎ ${t('priceChanged')} · ${t('normal')} ${priceLabel(p)}`) : null),
           !isLoose(p) && l.amountOverride == null
             ? h('div', { class: 'stepper' },
               h('button', { 'aria-label': t('less'), onclick: () => step(l, -1) }, '−'),
@@ -237,7 +279,7 @@ export async function render(root, { go }) {
         h('div', { class: 'row', style: 'gap:2px;min-width:0' },
           h('button', { class: 'btn ghost sm', onclick: billDiscount }, discountTotal ? `${t('discount')} −${inr(discountTotal)}` : `+ ${t('discount')}`),
           cart.customer
-            ? h('button', { class: 'btn soft sm ellipsis', style: 'max-width:150px', 'aria-label': t('removeCustomer'), onclick: () => { cart.customer = null; afterChange(); } }, `👤 ${cart.customer.name} ✕`)
+            ? h('button', { class: 'btn soft sm ellipsis', style: 'max-width:150px', 'aria-label': t('removeCustomer'), onclick: () => setCustomer(null) }, `👤 ${cart.customer.name} ✕`)
             : h('button', { class: 'btn ghost sm', onclick: chooseCustomer }, `+ ${t('customer')}`)),
         h('div', { class: 'right' },
           bill.roundOff ? h('div', { class: 'tiny muted' }, `${t('roundOff')} ${bill.roundOff > 0 ? '+' : ''}${inr(bill.roundOff)}`) : null,
@@ -259,15 +301,13 @@ export async function render(root, { go }) {
       const stock = store.stock.get(p.id) ?? 0;
       return h('button', { class: `tile ${stock < 0 ? 'short' : ''}`, onclick: () => pick(p) },
         h('span', { class: 'tname' }, pname(p)),
-        h('span', { class: 'tprice' }, priceLabel(p)));
+        h('span', { class: 'tprice' }, shownPrice(p)));
     })));
   }
 
   async function chooseCustomer() {
     const c = await pickCustomer();
-    if (!c) return;
-    cart.customer = { id: c.id, name: c.name, phone: c.phone ?? '' };
-    afterChange();
+    if (c) await setCustomer(c);
   }
 
   async function billDiscount() {
@@ -282,6 +322,7 @@ export async function render(root, { go }) {
   async function clearCart() {
     if (!(await confirmDialog({ title: t('clearCartQ'), okText: t('clearCart'), danger: true }))) return;
     cart = { lines: [], billDiscount: 0, customer: null };
+    specialMap = new Map();
     afterChange();
   }
 
@@ -290,15 +331,18 @@ export async function render(root, { go }) {
     if (paying) return;
     let customer = cart.customer;
     if (mode === 'UDHAAR' && !customer) {
-      customer = await pickCustomer();
-      if (!customer) return;
+      const c = await pickCustomer();
+      if (!c) return;
+      if (await setCustomer(c)) { toast(`${t('pricesAppliedFor')} ${c.name} — ${t('checkTotalTapAgain')}`, 'ok'); return; }
+      customer = cart.customer;
     }
     const customerId = customer?.id ?? null;
     paying = true;
     try {
-      const lines = cart.lines.map(({ key, ...l }) => l);
+      const lines = cart.lines.map(({ key, manualPrice, specialPrice, ...l }) => l);
       const sale = await checkout({ lines, billDiscount: cart.billDiscount, paymentMode: mode, customerId });
       cart = { lines: [], billDiscount: 0, customer: null };
+      specialMap = new Map();
       await setSetting('draftCart', null);
       await setSetting('lastSale', { id: sale.id, at: sale.at });
       navigator.vibrate?.([20, 40, 20]);

@@ -8,6 +8,10 @@ import { inr, qtyOf } from '../format.js';
 import { amountKeypad } from '../keypad.js';
 import { addCustomer, receivePayment, customersWithBalance, customerStatement, customerStatementData } from '../../app/credit.js';
 import { shareStatementPdf, downloadStatementPdf } from '../statement-pdf.js';
+import { customerPriceList, setCustomerPrice, removeCustomerPrice } from '../../app/pricing.js';
+import { pickProduct } from './stockin.js';
+import { priceLabel, pname } from '../format.js';
+import { perUnitLabel } from '../../core/units.js';
 import { reminderText, whatsappLink, normalizeIndianPhone } from '../../core/ledgers.js';
 import { formatDateTime, formatDate, rangeFor } from '../../core/dates.js';
 import { toPaise } from '../../core/money.js';
@@ -118,6 +122,7 @@ export async function statement(customerId, refreshList = () => {}) {
         h('div', { class: 'grid2' },
           h('button', { class: 'btn primary', onclick: async () => { if (await paymentFlow(customer, balance)) { await reload(); refreshList(); } } }, t('receivePayment')),
           h('button', { class: 'btn', html: icon.whatsapp, disabled: balance <= 0, onclick: () => remind(customer, balance) }, h('span', {}, t('remind')))),
+        h('button', { class: 'btn soft block', style: 'margin-top:8px', onclick: async () => { await priceListSheet(customer); } }, `⭐ ${t('specialPrices')}`),
         h('div', { class: 'section-title' }, t('statement')),
         h('div', { class: 'chips' }, PERIODS.map(([v, l]) => h('button', { class: 'chip', 'aria-pressed': String(v === period), onclick: async () => { period = v; await reload(); } }, t(l)))),
         h('div', { class: 'stats' },
@@ -146,6 +151,50 @@ export async function statement(customerId, refreshList = () => {}) {
             : h('div', { class: 'empty' }, t('noActivityInPeriod'))),
         h('button', { class: 'btn soft block', onclick: () => close() }, t('close')));
     };
+    draw();
+    return body;
+  });
+}
+
+/** A customer's special prices: add, change, remove. */
+export async function priceListSheet(customer) {
+  let rows = await customerPriceList(customer.id);
+  await sheet((close) => {
+    const body = h('div');
+    const reload = async () => { rows = await customerPriceList(customer.id); draw(); };
+    const edit = async (product, current) => {
+      const v = await amountKeypad(`${pname(product)} · ${customer.name}`, {
+        initial: current ?? product.salePrice, allowZero: true,
+        hint: `${t('normalPrice')}: ${priceLabel(product)} · ${t('pricePer')} ${perUnitLabel(product.sellUnit)}`,
+      });
+      if (v == null) return;
+      try { await setCustomerPrice(customer.id, product.id, v); toast(t('specialPriceSaved'), 'ok'); await reload(); } catch (e) { showError(e); }
+    };
+    const rowActions = async (r) => {
+      const a = await sheet((c) => h('div', {},
+        h('h3', {}, pname(r.product)),
+        h('p', { class: 'muted' }, `${customer.name}: ${priceLabel(r.product, r.price)} · ${t('normalPrice')} ${priceLabel(r.product)}`),
+        h('div', { class: 'stack' },
+          h('button', { class: 'btn block', onclick: () => c('edit') }, t('changePrice')),
+          h('button', { class: 'btn danger block', onclick: () => c('remove') }, t('useNormalPrice')))));
+      if (a === 'edit') await edit(r.product, r.price);
+      if (a === 'remove') { await removeCustomerPrice(customer.id, r.productId); toast(t('normalPricesRestored'), 'ok'); await reload(); }
+    };
+    const draw = () => mount(body,
+      h('h3', {}, `⭐ ${t('specialPrices')} · ${customer.name}`),
+      h('p', { class: 'muted small' }, t('specialPricesHelp')),
+      h('button', { class: 'btn primary block', html: icon.plus, onclick: async () => {
+        const product = await pickProduct(t('chooseProduct'));
+        if (product) await edit(product, rows.find((r) => r.productId === product.id)?.price);
+      } }, h('span', {}, t('addSpecialPrice'))),
+      h('div', { class: 'list', style: 'margin-top:10px' }, rows.length ? rows.map((r) => {
+        const diff = r.price - r.product.salePrice;
+        return h('button', { class: 'item', onclick: () => rowActions(r) },
+          h('div', { class: 'grow' }, h('div', { class: 'title' }, pname(r.product)), h('div', { class: 'sub' }, `${t('normal')} ${priceLabel(r.product)}`)),
+          h('div', { class: 'end' }, h('div', { class: 'bold' }, priceLabel(r.product, r.price)),
+            h('div', { class: `tiny ${diff < 0 ? 'pos' : diff > 0 ? 'neg' : 'muted'}` }, diff === 0 ? '=' : `${diff > 0 ? '+' : '−'}${inr(Math.abs(diff))}`)));
+      }) : h('div', { class: 'empty' }, t('noSpecialPrices'))),
+      h('button', { class: 'btn soft block', onclick: () => close() }, t('close')));
     draw();
     return body;
   });

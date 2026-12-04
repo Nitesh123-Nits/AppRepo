@@ -6,6 +6,8 @@ An installable, fully offline PWA for a small Indian grocery shop. It is built f
 
 **Shop name and customer on bills:** when you start an empty shop, the app asks for the shop name, phone, address and UPI ID, which print on every bill. A reminder stays on the home screen until a name is set. Forgot to add the customer before checkout? Use **Add customer to this bill** on the success screen or on any Cash/UPI bill in **Bills**. This only labels the bill; money, stock and udhaar don't change.
 
+**Customer-specific prices:** a customer can have their own price for any product (**Udhaar → customer → ⭐ Special prices**). Adding them to a bill applies their prices automatically: lines are marked ⭐, and search results and tiles show their price. Removing the customer restores normal prices. If you change a price by hand on a customer's bill, the app asks whether to **Remember** it for that customer or use it **Only this bill**. Old bills keep the price they were sold at. Every change is recorded in the product's price history.
+
 **Customer statements:** add a customer to any bill (Cash, UPI or Udhaar) with **+ Customer** on the sale screen. Then **Udhaar → tap a customer** shows totals for This month / Last 3 months / All time: everything they bought, item by item, what they paid and what is pending. **Share statement** sends the A4 statement PDF to any app through the share sheet; **Save PDF** saves it to the phone. The PDF lists every bill with its items, payments received, the running pending balance, a product summary and the UPI ID to pay.
 
 **Screens:** Quick Sale (home) · Stock In · Inventory + Stock Count · Udhaar · Products · Returns · Suppliers · Bills · Reports · Backup · Settings. Labels switch between English and Hindi, and there are light and dark themes.
@@ -73,6 +75,7 @@ js/core/   Pure functions: no DOM, no storage. All business rules live here.
   stock.js      ledger → stock, ledger/batch invariant, valuation, expiry
   billing.js    bill totals, line + bill discounts, round-off, profit, GST breakup
   statement.js  customer statement: bills with items, paid vs udhaar, running pending
+  pricing.js    customer special price vs normal price, cart re-pricing
   pdf.js        minimal PDF writer (one JPEG page image per page, no library)
   ledgers.js    udhaar and supplier balances, WhatsApp text/link
   reports.js    summaries, top/slow products, wastage, daily series

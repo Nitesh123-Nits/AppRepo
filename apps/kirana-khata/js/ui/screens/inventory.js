@@ -111,7 +111,7 @@ export async function detailSheet(productId, { go } = {}) {
         })) : h('div', { class: 'card empty' }, t('noBatches')),
         h('div', { class: 'section-title' }, t('priceHistory')),
         d.prices.length ? h('div', { class: 'list' }, d.prices.slice(0, 15).map((ph) => h('div', { class: 'item' },
-          h('div', { class: 'grow' }, h('div', { class: 'title' }, ph.kind === 'BUY' ? t('buyPrice') : t('salePrice')), h('div', { class: 'sub' }, formatDateTime(ph.at))),
+          h('div', { class: 'grow' }, h('div', { class: 'title' }, ph.kind === 'BUY' ? t('buyPrice') : ph.kind === 'CUSTOMER' ? `⭐ ${t('customerPrice')}${ph.customerId && store.customerNames?.get(ph.customerId) ? ` · ${store.customerNames.get(ph.customerId)}` : ''}` : t('salePrice')), h('div', { class: 'sub' }, formatDateTime(ph.at))),
           h('div', { class: 'end' }, h('div', { class: 'bold' }, `${inr(ph.price)}/${perUnitLabel(p.sellUnit)}`), ph.prev != null ? h('div', { class: 'tiny muted' }, `${t('was')} ${inr(ph.prev)}`) : null)))) : h('div', { class: 'empty' }, '—'),
         h('div', { class: 'section-title' }, t('stockLedger')),
         h('div', { class: 'list' }, d.movements.slice(0, 40).map((m) => h('div', { class: 'item' },

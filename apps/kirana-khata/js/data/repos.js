@@ -95,6 +95,14 @@ export const returns = {
   recent: (n = 20) => db.returns.orderBy('at').reverse().limit(n).toArray(),
 };
 
+export const customerPrices = {
+  forCustomer: (customerId) => db.customerPrices.where('customerId').equals(customerId).toArray(),
+  forProduct: (productId) => db.customerPrices.where('productId').equals(productId).toArray(),
+  get: (customerId, productId) => db.customerPrices.where('[customerId+productId]').equals([customerId, productId]).first(),
+  put: (row) => db.customerPrices.put(row),
+  delete: (id) => db.customerPrices.delete(id),
+};
+
 export const settings = {
   async get(key, fallback = null) {
     const row = await db.settings.get(key);
