@@ -221,11 +221,12 @@ async function ipos() {
   for (const [name, fn] of tries) { try { const r = await fn(); dbg(name + ' rows', r.length); if (r.length) results[name] = r; } catch (e) { console.log(`  IPO via ${name}: ${e.message}`); } }
   for (const [name, url] of gmpSites) {
     try { const h = await get(url); dbg(name + ' tables', (h.match(/<table/gi) || []).length + ' · ' + ((h.match(/<table[\s\S]*?<\/tr>/i) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 160)));
-      if (name === 'IPOji') { const tb = h.match(/<table[\s\S]*?<\/table>/i)?.[0] || ''; dbg('IPOji trs', (tb.match(/<tr/gi) || []).length + ' · row2: ' + ((tb.match(/<tr[\s\S]*?<\/tr>/gi) || [])[1] || '').slice(0, 500)); const js = h.search(/"gmp"|gmp_?val|"GMP"/i); dbg('IPOji json', js >= 0 ? h.slice(js - 300, js + 400) : 'none'); }
+      if (name === 'IPOji') dbg('IPOji rows with GMP', (h.match(/data-hasgmp="true"/g) || []).length + ' of ' + (h.match(/data-hasgmp=/g) || []).length);
       const r = parseIpoTables(h, name); if (r.length) results[name] = r; } catch (e) { console.log(`  GMP via ${name}: ${e.message}`); }
   }
   const key = n => String(n || '').toLowerCase().replace(/\b(ltd|limited|ipo|sme|nse|bse|india|industries|the)\b/g, '').replace(/[^a-z0-9]/g, '').slice(0, 10);
-  const gmpSrc = Object.entries(results).find(([k, v]) => k !== 'Groww (no GMP)' && v.some(x => x.gmp != null));
+  const gmpSites_ = Object.entries(results).filter(([k]) => k !== 'Groww (no GMP)');
+  const gmpSrc = gmpSites_.find(([, v]) => v.some(x => x.gmp != null)) || gmpSites_[0];
   const base = results['Groww (no GMP)'] || (gmpSrc ? gmpSrc[1] : []);
   if (!base.length) { note('IPO GMP', false, 'no free source answered'); return []; }
   const gmpMap = new Map((gmpSrc ? gmpSrc[1] : []).map(x => [key(x.name), x]));
@@ -239,7 +240,7 @@ async function ipos() {
   list.forEach(i => Object.assign(i, ipoVerdict(i)));
   const withGmp = list.filter(i => i.gmp != null).length;
   note('IPOs', true, `${base === results['Groww (no GMP)'] ? 'Groww calendar' : gmpSrc[0]}: ${list.length} IPOs`);
-  note('IPO GMP', withGmp > 0, withGmp ? `${gmpSrc[0]}: GMP for ${withGmp}` : 'no GMP source answered — verdicts show "Watch"');
+  note('IPO GMP', withGmp > 0, withGmp ? `${gmpSrc[0]}: GMP for ${withGmp} IPOs` : gmpSrc ? `${gmpSrc[0]} answered, but no grey-market price is quoted yet` : 'no GMP source answered — verdicts show "Watch"');
   return list;
 }
 
