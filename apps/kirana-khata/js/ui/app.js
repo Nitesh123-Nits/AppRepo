@@ -1,6 +1,6 @@
 // App shell: header, bottom navigation, hash router, onboarding, service worker.
 
-import { h, mount, toast, showError, sheet, confirmDialog, IS_NATIVE, hasOpenSheet } from './dom.js';
+import { h, mount, toast, showError, sheet, confirmDialog, IS_NATIVE, hasOpenSheet, whenSettled } from './dom.js';
 import { t, setLang, getLang } from './i18n.js';
 import { icon } from './icons.js';
 import { store, loadSettings, setSetting, refresh } from './store.js';
@@ -41,8 +41,12 @@ let renderToken = 0;
 
 export function go(route, params = '') {
   const target = `#/${route}${params ? `?${params}` : ''}`;
-  if (location.hash === target) render();
-  else location.hash = target;
+  // A sheet that just closed may still have a history.back() in flight; navigating before it lands
+  // would let that back undo the navigation (the "Edit does nothing" bug). Wait for it first.
+  whenSettled(() => {
+    if (location.hash === target) render();
+    else location.hash = target;
+  });
 }
 
 export function currentParams() {

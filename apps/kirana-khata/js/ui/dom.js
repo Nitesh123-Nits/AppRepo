@@ -78,7 +78,8 @@ function goBack(n = 1) {
     if (pendingBacks > 0 && Date.now() - lastBackAt >= 1500) { pendingBacks = 0; flushWaiters(); }
   }, 1500);
 }
-function whenSettled(fn) {
+/** Run fn once every pending history.back() from closing sheets has landed. */
+export function whenSettled(fn) {
   if (pendingBacks > 0) waiters.push(fn); else fn();
 }
 
