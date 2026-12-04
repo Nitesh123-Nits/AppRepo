@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/market/**', 'apps/market-pulse/model.js', '.github/workflows/market-data.yml']
+    paths: ['scripts/market/**', 'apps/market-pulse/model.js', 'apps/market-pulse/stockmodel.js', '.github/workflows/market-data.yml']
 
 permissions:
   contents: write
@@ -38,6 +38,10 @@ jobs:
         run: node scripts/market/fetch.mjs out
         env:
           MARKET_DEBUG: ${{ vars.MARKET_DEBUG }}   # set repo variable MARKET_DEBUG=1 to log raw source responses
+      - name: Self-test stock screen parser (on code changes only)
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        run: node scripts/market/stock-check.mjs RELIANCE TCS IRCTC
       - name: Publish to market-data branch
         run: |
           cd out
