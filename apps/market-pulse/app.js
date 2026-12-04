@@ -226,6 +226,13 @@ $('#view').addEventListener('click', e => {
   const f = e.target.closest('#ipoSeg [data-f]'); if (f) { ipoFilter = f.dataset.f; render(true); }
 });
 $('#btnRefresh').onclick = () => loadData(true);
+function setTheme(t, save) {
+  document.documentElement.dataset.theme = t;
+  $('meta[name=theme-color]').content = t === 'light' ? '#f3f5f9' : '#07090d';
+  if (save) localStorage.setItem('mp.theme', t);
+}
+$('#btnTheme').onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; setTheme(t, true); toast(t === 'light' ? 'Light mode' : 'Dark mode'); };
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => { if (!localStorage.getItem('mp.theme')) setTheme(e.matches ? 'light' : 'dark'); });
 $('#btnInfo').onclick = () => {
   if (!D) return;
   $('#sheetBody').innerHTML = `<h3 style="margin:0 0 4px">Data sources</h3><div class="small muted" style="margin-bottom:8px">Last run ${new Date(D.generatedAt).toLocaleString('en-IN')} · refreshed by GitHub Actions every 20 min on weekdays (6:30 AM–4:30 PM IST), every ~3 h otherwise.${isNative() ? ' On Android, prices also refresh live every minute while the app is open.' : ''}</div>

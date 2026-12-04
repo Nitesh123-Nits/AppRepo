@@ -130,7 +130,7 @@ function drawChart() {
   const base = d.prev ?? d.c[0], up = d.c[d.c.length - 1] >= base, col = up ? 'var(--up)' : 'var(--down)';
   const line = arr => arr.map((v, i) => v == null ? null : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(' ');
   const vmax = Math.max(...d.v.filter(Boolean), 1);
-  const bars = d.v.map((v, i) => v ? `<rect x="${(X(i) - 0.6).toFixed(1)}" y="${(H + VH - v / vmax * VH).toFixed(1)}" width="1.2" height="${(v / vmax * VH).toFixed(1)}" fill="rgba(139,149,165,.28)"/>` : '').join('');
+  const bars = d.v.map((v, i) => v ? `<rect x="${(X(i) - 0.6).toFixed(1)}" y="${(H + VH - v / vmax * VH).toFixed(1)}" width="1.2" height="${(v / vmax * VH).toFixed(1)}" fill="rgba(139,149,165,.35)" stroke="none"/>` : '').join('');
   const chg = (d.c[d.c.length - 1] / base - 1) * 100;
   host.innerHTML = `<svg viewBox="0 0 ${W} ${H + VH}" preserveAspectRatio="none" style="width:100%;height:${H + VH}px" id="stSvg">
     <defs><linearGradient id="stg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${up ? '#22c55e' : '#ef4444'}" stop-opacity=".28"/><stop offset="1" stop-color="${up ? '#22c55e' : '#ef4444'}" stop-opacity="0"/></linearGradient></defs>
@@ -185,7 +185,7 @@ function renderStock() {
     <div class="card" style="padding:10px 8px 8px;margin-top:10px"><div id="stChart"></div></div>
 
     <div class="sec"><h2>Verdict</h2><span class="tiny muted">score ${v.score}/100</span></div>
-    <div class="card hero-lite ${tone}"><div style="display:flex;align-items:center;gap:12px"><div class="vring num">${v.score}</div><div><b style="font-size:19px">${esc(v.verdict)}</b> <span class="muted small">· ${esc(v.trend)}</span><div class="small" style="color:#cfd6e1;margin-top:2px">${esc(v.note)}</div></div></div>
+    <div class="card hero-lite ${tone}"><div style="display:flex;align-items:center;gap:12px"><div class="vring num">${v.score}</div><div><b style="font-size:19px">${esc(v.verdict)}</b> <span class="muted small">· ${esc(v.trend)}</span><div class="small" style="color:var(--text2);margin-top:2px">${esc(v.note)}</div></div></div>
       <div class="mini-scores">${sc3('fundamentals', 'Business')}${sc3('valuation', 'Valuation')}${sc3('technicals', 'Chart')}</div>
       <div class="factors">${v.factors.map(x => `<div class="fac"><span class="${x.ok > 0 ? 'up' : x.ok < 0 ? 'down' : 'flat'}">${x.ok > 0 ? '✓' : x.ok < 0 ? '✗' : '•'}</span><span>${esc(x.label)}</span><span class="num muted">${esc(x.detail)}</span></div>`).join('')}</div>
       <div class="disc">Rule-based signal from public data, for education — not investment advice.</div></div>
@@ -215,7 +215,7 @@ function renderStock() {
     ${sc.pros.length || sc.cons.length ? `<div class="sec"><h2>Pros &amp; cons</h2><span class="tiny muted">Screener</span></div><div class="card">
       ${sc.pros.map(p => `<div class="pc"><span class="up">＋</span>${esc(p)}</div>`).join('')}${sc.cons.map(p => `<div class="pc"><span class="down">－</span>${esc(p)}</div>`).join('')}</div>` : ''}
 
-    ${sc.about ? `<div class="sec"><h2>About</h2></div><div class="card small" style="color:#c5ccd8;line-height:1.6">${esc(sc.about)}</div>` : ''}
+    ${sc.about ? `<div class="sec"><h2>About</h2></div><div class="card small" style="color:var(--text3);line-height:1.6">${esc(sc.about)}</div>` : ''}
     <a class="ext" href="https://www.screener.in${esc(S.url)}" target="_blank" rel="noopener">Open full report on Screener.in ↗</a>
     <p class="tiny dim" style="margin:10px 2px 0">Fundamentals: Screener.in · Prices: ${esc(S.daily?.source || '—')} (may be delayed). Educational analysis, not investment advice.</p>`;
   drawChart();
