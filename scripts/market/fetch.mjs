@@ -12,6 +12,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const sources = [];
 const note = (name, ok, detail = '') => { sources.push({ name, ok, detail }); console.log(`${ok ? '✓' : '✗'} ${name}${detail ? ' — ' + detail : ''}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dbg = (label, x) => { if (process.env.MARKET_DEBUG) console.log(`  [debug] ${label}: ${String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 700)}`); };
 
 async function get(url, { headers = {}, timeout = 20000, type = 'text' } = {}) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeout);
@@ -85,7 +86,7 @@ async function giftNifty() {
   const tries = [
     ['Moneycontrol global indices', async () => {
       const j = await get('https://priceapi.moneycontrol.com/technicalCompanyData/globalMarket/getGlobalIndicesListingData?view=overview&deviceType=W', { type: 'json', headers: { Referer: 'https://www.moneycontrol.com/' } });
-      const rows = JSON.stringify(j).match(/\{[^{}]*GIFT[^{}]*\}/i);
+      const rows = JSON.stringify(j).match(/\{[^{}]*GIFT[^{}]*\}/i); dbg('moneycontrol', rows ? rows[0] : JSON.stringify(j).slice(0, 500));
       if (!rows) throw new Error('GIFT not listed');
       const o = JSON.parse(rows[0]);
       const price = toNum(o.lastprice ?? o.last_price ?? o.ltp ?? o.price), chg = toNum(o.change ?? o.chg), pct = toNum(o.percentchange ?? o.per_change ?? o.pchange);
@@ -94,7 +95,7 @@ async function giftNifty() {
     }],
     ['Angel One', async () => {
       const h = await get('https://www.angelone.in/indices/gift-nifty');
-      const t = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      const t = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); dbg('angelone', t.slice(Math.max(0, t.search(/Gift Nifty\s+[\d,]{5}/i) - 50), t.search(/Gift Nifty\s+[\d,]{5}/i) + 300) || t.slice(0, 400));
       const m = t.match(/Gift Nifty\s+([\d,]{5,}(?:\.\d+)?)\s*([+\-−][\d,]+(?:\.\d+)?)\s*\(\s*([\d.]+)%\s*\)/i);
       if (!m) throw new Error('price not found');
       const chg = toNum(m[2]), price = toNum(m[1]);
@@ -170,6 +171,7 @@ async function ipos() {
       for (const path of [`cloud/new/report/data-read/331/1/${mon}/${yr}/${fy}/0/all`, `cloud/report/data-read/331/1/${mon}/${yr}/${fy}/0/all`]) {
         try {
           const j = await get(`https://webnodejs.investorgain.com/${path}?search=&v=${Date.now() % 1e5}`, { type: 'json', headers: { Referer: 'https://www.investorgain.com/', Origin: 'https://www.investorgain.com' } });
+          dbg('investorgain keys', Object.keys(j)); dbg('investorgain body', j);
           const rows = j.reportTableData || j.data || [];
           const out = rows.map(r => {
             const strip = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -185,8 +187,8 @@ async function ipos() {
       }
       throw new Error('no rows');
     }],
-    ['IPO Watch', async () => parseIpoTables(await get('https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/'), 'IPO Watch')],
-    ['Chittorgarh', async () => parseIpoTables(await get('https://www.chittorgarh.com/report/ipo-grey-market-premium-latest-mainboard-sme-ipo-gmp/56/'), 'Chittorgarh')],
+    ['IPO Watch', async () => { const h = await get('https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/'); dbg('ipowatch tables', (h.match(/<table/gi) || []).length); return parseIpoTables(h, 'IPO Watch'); }],
+    ['Chittorgarh', async () => { const h = await get('https://www.chittorgarh.com/report/ipo-grey-market-premium-latest-mainboard-sme-ipo-gmp/56/'); dbg('chittorgarh tables', (h.match(/<table/gi) || []).length + ' | ' + (h.match(/<tr[\s\S]*?<\/tr>/i) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')); dbg('chittorgarh api hints', [...new Set(h.match(/https?:\/\/[\w.\/-]*(?:api|webnode)[\w.\/?=&-]*/gi) || [])].slice(0, 10)); return parseIpoTables(h, 'Chittorgarh'); }],
   ];
   for (const [name, fn] of tries) {
     try {

@@ -36,6 +36,8 @@ jobs:
           git fetch --depth=1 origin market-data 2>/dev/null && git show origin/market-data:history.json > out/history.json 2>/dev/null || echo "first run"
       - name: Fetch markets + run model
         run: node scripts/market/fetch.mjs out
+        env:
+          MARKET_DEBUG: ${{ vars.MARKET_DEBUG || '1' }}
       - name: Publish to market-data branch
         run: |
           cd out
