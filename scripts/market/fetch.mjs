@@ -187,6 +187,7 @@ async function ipos() {
       if (!tbl) throw new Error('table not found');
       const cellText = c => c.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ').trim();
       const rows = (tbl.match(/<tr[\s\S]*?<\/tr>/gi) || []).map(r => (r.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/gi) || []).map(cellText));
+      (tbl.match(/<tr[\s\S]*?<\/tr>/gi) || []).slice(0, 3).forEach((r, i) => console.log(`  [ig-row ${i}] ${r.replace(/\s+/g, ' ').slice(0, 900)}`));
       const head = rows[0].map(x => x.toLowerCase());
       const ix = re => head.findIndex(x => re.test(x));
       const c = { name: ix(/^name|ipo/), gmp: ix(/^gmp/), sub: ix(/^sub/), price: ix(/^price/), size: ix(/size/), lot: ix(/^lot/), open: ix(/^open/), close: ix(/^close/), listing: ix(/^listing/), updated: ix(/updated/), rating: ix(/rating/) };
