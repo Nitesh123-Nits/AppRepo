@@ -4,6 +4,8 @@ An installable, fully offline PWA for a small Indian grocery shop. It is built f
 
 **PDF invoices:** every bill can be shared as an A4 PDF through the phone's share sheet (WhatsApp, Gmail, Drive, Telegram…) or saved to the phone. The PDF has shop details, optional GSTIN, item table, discounts, round-off, amount in words and a GST breakup. In **Bills → Select bills**, pick bills (or Today / Yesterday / All) to get them as one PDF. Undone bills are stamped CANCELLED.
 
+**Customer statements:** add a customer to any bill (Cash, UPI or Udhaar) with **+ Customer** on the sale screen. Then **Udhaar → tap a customer** shows totals for This month / Last 3 months / All time: everything they bought, item by item, what they paid and what is pending. **Share statement** sends the A4 statement PDF to any app through the share sheet; **Save PDF** saves it to the phone. The PDF lists every bill with its items, payments received, the running pending balance, a product summary and the UPI ID to pay.
+
 **Screens:** Quick Sale (home) · Stock In · Inventory + Stock Count · Udhaar · Products · Returns · Suppliers · Bills · Reports · Backup · Settings. Labels switch between English and Hindi, and there are light and dark themes.
 
 ---
@@ -68,6 +70,7 @@ js/core/   Pure functions: no DOM, no storage. All business rules live here.
   fifo.js       FIFO allocation, deficit settlement (negative-stock reconciliation)
   stock.js      ledger → stock, ledger/batch invariant, valuation, expiry
   billing.js    bill totals, line + bill discounts, round-off, profit, GST breakup
+  statement.js  customer statement: bills with items, paid vs udhaar, running pending
   pdf.js        minimal PDF writer (one JPEG page image per page, no library)
   ledgers.js    udhaar and supplier balances, WhatsApp text/link
   reports.js    summaries, top/slow products, wastage, daily series

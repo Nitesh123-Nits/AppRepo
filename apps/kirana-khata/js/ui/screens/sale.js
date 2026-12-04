@@ -9,7 +9,7 @@ import { qtyKeypad, amountKeypad } from '../keypad.js';
 import { scanBarcode } from '../scanner.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
 import { pdfButtons } from '../invoice-actions.js';
-import { pickCustomer } from './udhaar.js';
+import { pickCustomer, statement } from './udhaar.js';
 import { requirePin, pinEnabled } from '../pin.js';
 import { searchProducts } from '../../core/search.js';
 import { computeBill, isBelowCost } from '../../core/billing.js';
@@ -20,7 +20,7 @@ import { backupDue } from '../../app/backup.js';
 import * as repo from '../../data/repos.js';
 
 // Cart survives screen changes; a draft is also saved to IndexedDB in case the app is closed.
-let cart = { lines: [], billDiscount: 0 };
+let cart = { lines: [], billDiscount: 0, customer: null };
 let draftLoaded = false;
 let lineSeq = 1;
 const saveDraft = debounce(() => setSetting('draftCart', cart).catch(() => {}), 400);
@@ -33,7 +33,7 @@ export async function render(root, { go }) {
   if (!draftLoaded) {
     const draft = store.settings.draftCart;
     if (draft?.lines?.length) {
-      cart = { lines: draft.lines.filter((l) => store.byId.get(l.productId)), billDiscount: draft.billDiscount ?? 0 };
+      cart = { lines: draft.lines.filter((l) => store.byId.get(l.productId)), billDiscount: draft.billDiscount ?? 0, customer: draft.customer ?? null };
       lineSeq = Math.max(1, ...cart.lines.map((l) => l.key + 1));
     }
     draftLoaded = true;
@@ -233,7 +233,11 @@ export async function render(root, { go }) {
     const discountTotal = bill.lineDiscounts + bill.billDiscount;
     mount(checkoutBar, h('div', { class: 'inner' },
       h('div', { class: 'totalrow' },
-        h('button', { class: 'btn ghost sm', onclick: billDiscount }, discountTotal ? `${t('discount')} −${inr(discountTotal)}` : `+ ${t('discount')}`),
+        h('div', { class: 'row', style: 'gap:2px;min-width:0' },
+          h('button', { class: 'btn ghost sm', onclick: billDiscount }, discountTotal ? `${t('discount')} −${inr(discountTotal)}` : `+ ${t('discount')}`),
+          cart.customer
+            ? h('button', { class: 'btn soft sm ellipsis', style: 'max-width:150px', 'aria-label': t('removeCustomer'), onclick: () => { cart.customer = null; afterChange(); } }, `👤 ${cart.customer.name} ✕`)
+            : h('button', { class: 'btn ghost sm', onclick: chooseCustomer }, `+ ${t('customer')}`)),
         h('div', { class: 'right' },
           bill.roundOff ? h('div', { class: 'tiny muted' }, `${t('roundOff')} ${bill.roundOff > 0 ? '+' : ''}${inr(bill.roundOff)}`) : null,
           h('div', { class: 'total' }, inr(bill.total)))),
@@ -258,6 +262,13 @@ export async function render(root, { go }) {
     })));
   }
 
+  async function chooseCustomer() {
+    const c = await pickCustomer();
+    if (!c) return;
+    cart.customer = { id: c.id, name: c.name, phone: c.phone ?? '' };
+    afterChange();
+  }
+
   async function billDiscount() {
     const bill = computeBill(cart.lines, 0);
     const v = await amountKeypad(t('billDiscount'), { initial: cart.billDiscount || null, allowZero: true, hint: `${t('max')} ${inr(bill.rawTotal)}` });
@@ -269,25 +280,24 @@ export async function render(root, { go }) {
 
   async function clearCart() {
     if (!(await confirmDialog({ title: t('clearCartQ'), okText: t('clearCart'), danger: true }))) return;
-    cart = { lines: [], billDiscount: 0 };
+    cart = { lines: [], billDiscount: 0, customer: null };
     afterChange();
   }
 
   let paying = false;
   async function pay(mode) {
     if (paying) return;
-    let customerId = null;
-    let customer = null;
-    if (mode === 'UDHAAR') {
+    let customer = cart.customer;
+    if (mode === 'UDHAAR' && !customer) {
       customer = await pickCustomer();
       if (!customer) return;
-      customerId = customer.id;
     }
+    const customerId = customer?.id ?? null;
     paying = true;
     try {
       const lines = cart.lines.map(({ key, ...l }) => l);
       const sale = await checkout({ lines, billDiscount: cart.billDiscount, paymentMode: mode, customerId });
-      cart = { lines: [], billDiscount: 0 };
+      cart = { lines: [], billDiscount: 0, customer: null };
       await setSetting('draftCart', null);
       await setSetting('lastSale', { id: sale.id, at: sale.at });
       navigator.vibrate?.([20, 40, 20]);
@@ -314,6 +324,7 @@ export async function render(root, { go }) {
         h('button', { class: 'btn', html: icon.whatsapp, onclick: () => shareBillWhatsApp(sale, shop, customer) }, h('span', {}, 'WhatsApp')),
         h('button', { class: 'btn', html: icon.share, onclick: () => shareBillImage(sale, shop, customer).catch(showError) }, h('span', {}, t('image')))),
       pdfButtons([sale], shop, customer),
+      customer ? h('button', { class: 'btn soft block', style: 'margin-top:8px', onclick: async () => { close(); await statement(customer.id); } }, `📄 ${t('customerStatement')}: ${customer.name}`) : null,
       h('div', { class: 'grid2', style: 'margin-top:8px' },
         h('button', { class: 'btn', html: icon.print, onclick: () => printBill(sale, shop, customer) }, h('span', {}, t('print'))),
         h('button', { class: 'btn', html: icon.undo, onclick: async () => { close(); await doUndo(sale.id); } }, h('span', {}, t('undo')))),

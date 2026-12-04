@@ -92,10 +92,10 @@ export async function seedDemo({ now = Date.now(), days = 21, onProgress = () =>
   const supplierFor = (p) => (['Dairy', 'Bakery'].includes(p.category) ? sup[2] : ['Atta & Flour', 'Rice', 'Dal & Pulses', 'Staples', 'Spices', 'Oil & Ghee'].includes(p.category) && p.unitType !== 'piece' ? sup[0] : sup[1]);
 
   const customers = [
-    await addCustomer({ name: 'Ramesh Yadav', phone: '9876511111' }),
-    await addCustomer({ name: 'Sunita Devi', phone: '9876522222', openingBalance: R(350) }),
-    await addCustomer({ name: 'Mohd. Salim', phone: '9876533333' }),
-    await addCustomer({ name: 'Pooja Verma', phone: '9876544444' }),
+    await addCustomer({ name: 'Ramesh Yadav', phone: '9876511111', at: start - 3600000 }),
+    await addCustomer({ name: 'Sunita Devi', phone: '9876522222', openingBalance: R(350), at: start - 3600000 }),
+    await addCustomer({ name: 'Mohd. Salim', phone: '9876533333', at: start - 3600000 }),
+    await addCustomer({ name: 'Pooja Verma', phone: '9876544444', at: start - 3600000 }),
   ];
 
   // Build a timeline of events and replay it in order so FIFO sees the real sequence.

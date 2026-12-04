@@ -4,11 +4,12 @@ import { h, mount, sheet, toast, showError, field, debounce } from '../dom.js';
 import { t, getLang } from '../i18n.js';
 import { icon } from '../icons.js';
 import { store } from '../store.js';
-import { inr } from '../format.js';
+import { inr, qtyOf } from '../format.js';
 import { amountKeypad } from '../keypad.js';
-import { addCustomer, receivePayment, customersWithBalance, customerStatement } from '../../app/credit.js';
+import { addCustomer, receivePayment, customersWithBalance, customerStatement, customerStatementData } from '../../app/credit.js';
+import { shareStatementPdf, downloadStatementPdf } from '../statement-pdf.js';
 import { reminderText, whatsappLink, normalizeIndianPhone } from '../../core/ledgers.js';
-import { formatDateTime, formatDate } from '../../core/dates.js';
+import { formatDateTime, formatDate, rangeFor } from '../../core/dates.js';
 import { toPaise } from '../../core/money.js';
 import { normalize } from '../../core/search.js';
 
@@ -89,35 +90,80 @@ function remind(customer, balance) {
   window.open(whatsappLink(customer.phone, text), '_blank', 'noopener');
 }
 
-async function statement(customerId, refreshList) {
-  let data = await customerStatement(customerId);
+const PERIODS = [['month', 'thisMonth'], ['last3', 'last3Months'], ['all', 'allTime']];
+function periodRange(p) {
+  if (p === 'month') return rangeFor('month');
+  if (p === 'last3') { const to = rangeFor('today').to; return { from: to - 90 * 86400000, to }; }
+  return { from: 0, to: rangeFor('today').to };
+}
+
+/** Statement sheet: summary, every bill with its items, payments, running pending, PDF share/save. */
+export async function statement(customerId, refreshList = () => {}) {
+  let period = 'all';
+  let data = await customerStatementData(customerId, periodRange(period));
+  let full = await customerStatement(customerId); // current balance regardless of period
   await sheet((close) => {
     const body = h('div');
+    const reload = async () => { data = await customerStatementData(customerId, periodRange(period)); full = await customerStatement(customerId); draw(); };
     const draw = () => {
-      const { customer, balance, rows } = data;
+      const { customer } = data;
+      const balance = full.balance;
       const labels = TXN_LABEL();
       mount(body,
         h('h3', {}, customer.name),
         h('div', { class: 'card' },
-          h('div', { class: 'muted small' }, t('outstanding')),
-          h('div', { class: `big-number ${balance > 0 ? 'neg' : 'pos'}` }, inr(balance)),
+          h('div', { class: 'muted small' }, balance >= 0 ? t('outstanding') : t('advanceWithShop')),
+          h('div', { class: `big-number ${balance > 0 ? 'neg' : 'pos'}` }, inr(Math.abs(balance))),
           customer.phone ? h('a', { href: `tel:${customer.phone}`, class: 'small' }, customer.phone) : null),
         h('div', { class: 'grid2' },
-          h('button', { class: 'btn primary', onclick: async () => { if (await paymentFlow(customer, balance)) { data = await customerStatement(customerId); draw(); refreshList(); } } }, t('receivePayment')),
+          h('button', { class: 'btn primary', onclick: async () => { if (await paymentFlow(customer, balance)) { await reload(); refreshList(); } } }, t('receivePayment')),
           h('button', { class: 'btn', html: icon.whatsapp, disabled: balance <= 0, onclick: () => remind(customer, balance) }, h('span', {}, t('remind')))),
-        h('div', { class: 'section-title' }, t('history')),
-        h('div', { class: 'list' }, rows.length ? rows.map((r) => h('div', { class: 'item' },
-          h('div', { class: 'grow' },
-            h('div', { class: 'title' }, labels[r.type] ?? r.type, r.mode ? h('span', { class: 'badge', style: 'margin-left:6px' }, r.mode) : null),
-            h('div', { class: 'sub' }, [formatDateTime(r.at), r.note].filter(Boolean).join(' · '))),
-          h('div', { class: 'end' },
-            h('div', { class: `bold num ${r.signedAmount > 0 ? 'neg' : 'pos'}` }, `${r.signedAmount > 0 ? '+' : '−'}${inr(Math.abs(r.signedAmount))}`),
-            h('div', { class: 'tiny muted num' }, `${t('bal')} ${inr(r.balance)}`)))) : h('div', { class: 'empty' }, t('noEntries'))),
+        h('div', { class: 'section-title' }, t('statement')),
+        h('div', { class: 'chips' }, PERIODS.map(([v, l]) => h('button', { class: 'chip', 'aria-pressed': String(v === period), onclick: async () => { period = v; await reload(); } }, t(l)))),
+        h('div', { class: 'stats' },
+          h('div', { class: 'stat' }, h('div', { class: 'label' }, t('totalPurchases')), h('div', { class: 'value' }, inr(data.totals.purchased)), h('div', { class: 'tiny muted' }, `${data.totals.bills} ${t('bills')}`)),
+          h('div', { class: 'stat' }, h('div', { class: 'label' }, t('totalPaid')), h('div', { class: 'value pos' }, inr(data.totals.totalPaid))),
+          h('div', { class: `stat ${data.closing > 0 ? 'alert' : ''}` }, h('div', { class: 'label' }, t('pendingAmount')), h('div', { class: 'value' }, inr(Math.max(0, data.closing))))),
+        statementButtons(() => data),
+        h('div', { class: 'list', style: 'margin-top:10px' },
+          data.entries.length ? [...data.entries].reverse().map((e) => e.kind === 'BILL'
+            ? h('div', { class: 'item', style: 'align-items:flex-start' },
+              h('div', { class: 'grow' },
+                h('div', { class: 'title' }, `${t('billNo')} #${e.sale.id}`, h('span', { class: `badge ${e.udhaar ? 'accent' : 'ok'}`, style: 'margin-left:6px' }, e.mode === 'UDHAAR' ? t('udhaar') : e.mode === 'CASH' ? t('cash') : 'UPI')),
+                h('div', { class: 'sub' }, formatDateTime(e.at)),
+                h('div', { class: 'small', style: 'margin-top:4px' }, e.sale.lines.map((l) => h('div', { class: 'muted' }, `• ${l.name} — ${qtyOf(l, l.qty)} · ${inr(l.net)}`)))),
+              h('div', { class: 'end' },
+                h('div', { class: 'bold num' }, inr(e.amount)),
+                h('div', { class: `tiny ${e.udhaar ? 'neg' : 'pos'}` }, e.udhaar ? `${t('udhaar')} +${inr(e.udhaar)}` : `${t('paid')} ${inr(e.paid)}`),
+                h('div', { class: 'tiny muted num' }, `${t('bal')} ${inr(e.balance)}`)))
+            : h('div', { class: 'item' },
+              h('div', { class: 'grow' },
+                h('div', { class: 'title' }, labels[e.kind] ?? e.kind, e.mode ? h('span', { class: 'badge', style: 'margin-left:6px' }, e.mode) : null),
+                h('div', { class: 'sub' }, [formatDateTime(e.at), e.kind === 'PAYMENT' ? '' : e.note].filter(Boolean).join(' · '))),
+              h('div', { class: 'end' },
+                h('div', { class: `bold num ${e.change > 0 ? 'neg' : 'pos'}` }, `${e.change > 0 ? '+' : '−'}${inr(Math.abs(e.change))}`),
+                h('div', { class: 'tiny muted num' }, `${t('bal')} ${inr(e.balance)}`))))
+            : h('div', { class: 'empty' }, t('noActivityInPeriod'))),
         h('button', { class: 'btn soft block', onclick: () => close() }, t('close')));
     };
     draw();
     return body;
   });
+}
+
+function statementButtons(getData) {
+  const run = (btn, fn) => async () => {
+    const span = btn.querySelector('span');
+    const label = span.textContent;
+    btn.disabled = true;
+    span.textContent = t('makingPdf');
+    try { await fn(getData(), store.settings); } catch (e) { showError(e); } finally { btn.disabled = false; span.textContent = label; }
+  };
+  const share = h('button', { class: 'btn primary', html: icon.share }, h('span', {}, t('shareStatement')));
+  const save = h('button', { class: 'btn', html: icon.backup }, h('span', {}, t('downloadPdf')));
+  share.addEventListener('click', run(share, shareStatementPdf));
+  save.addEventListener('click', run(save, downloadStatementPdf));
+  return h('div', { class: 'grid2' }, share, save);
 }
 
 export async function render(root) {

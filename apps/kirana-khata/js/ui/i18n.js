@@ -141,6 +141,14 @@ const D = {
   selectBillsForPdf: ['Select bills → one PDF', 'बिल चुनें → एक PDF'], selectBills: ['Select bills', 'बिल चुनें'], allShown: ['All', 'सभी'],
   billsSelected: ['bills selected', 'बिल चुने'], largePdfNote: ['Large PDF — may take a few seconds', 'बड़ी PDF — कुछ सेकंड लगेंगे'],
   gstinOptional: ['GSTIN (optional)', 'GSTIN (ज़रूरी नहीं)'], gstinHint: ['Printed on PDF invoices', 'PDF बिल पर छपेगा'], gstinInvalid: ['GSTIN should be 15 characters', 'GSTIN 15 अक्षर का होना चाहिए'],
+  // customer statement
+  statement: ['Statement', 'हिसाब'], customerStatement: ['Customer statement', 'ग्राहक का हिसाब'], shareStatement: ['Share statement', 'हिसाब भेजें'],
+  period: ['Period', 'अवधि'], beginning: ['Beginning', 'शुरू से'], generatedOn: ['Generated', 'बनाया'], last3Months: ['Last 3 months', 'पिछले 3 महीने'], allTime: ['All time', 'शुरू से अब तक'],
+  totalPurchases: ['Total purchases', 'कुल ख़रीद'], totalPaid: ['Total paid', 'कुल भुगतान'], pendingAmount: ['Pending', 'बकाया'],
+  paidAtCounter: ['Paid at counter', 'काउंटर पर दिया'], udhaarAdded: ['Udhaar added', 'उधार जुड़ा'], paymentsReceived: ['Payments received', 'मिले भुगतान'],
+  advanceWithShop: ['Advance with shop', 'दुकान पर जमा'], detailsCol: ['Details', 'विवरण'], pendingCol: ['Pending', 'बकाया'],
+  noActivityInPeriod: ['No purchases or payments in this period', 'इस अवधि में कोई ख़रीद या भुगतान नहीं'], productsBought: ['Products bought', 'ख़रीदा गया सामान'],
+  billSingular: ['bill', 'बिल'], billsPlural: ['bills', 'बिल'], computerGeneratedStatement: ['Computer-generated statement · Kirana Khata', 'कंप्यूटर से बना हिसाब · किराना खाता'], payViaUpi: ['Pay via UPI', 'UPI से भुगतान करें'], removeCustomer: ['Remove customer', 'ग्राहक हटाएँ'],
   // onboarding & app
   welcome: ['Welcome to Kirana Khata', 'किराना खाता में स्वागत है'], welcomeText: ['Billing, stock and udhaar for your shop. Works without internet. Your data stays on this phone.', 'आपकी दुकान का बिल, स्टॉक और उधार। बिना इंटरनेट चलता है। डेटा इसी फ़ोन में रहता है।'],
   tryDemo: ['Try with demo shop (30 items)', 'डेमो दुकान से देखें (30 सामान)'], startFresh: ['Start my shop (empty)', 'अपनी दुकान शुरू करें (खाली)'],

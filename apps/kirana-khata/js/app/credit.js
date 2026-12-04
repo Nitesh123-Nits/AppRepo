@@ -6,13 +6,14 @@ import { CUSTOMER_TXN, SUPPLIER_TXN, customerBalances, customerBalance, withRunn
 import { validatePayment, hasErrors } from '../core/validation.js';
 import { MOVEMENT } from '../core/stock.js';
 import { costOf } from '../core/fifo.js';
+import { buildStatement } from '../core/statement.js';
 
-export async function addCustomer({ name, phone = '', openingBalance = 0, note = '' }) {
+export async function addCustomer({ name, phone = '', openingBalance = 0, note = '', at = Date.now() }) {
   if (!name?.trim()) throw new AppError('INVALID', 'Customer name is required');
   return tx(async () => {
-    const id = await repo.customers.add({ name: name.trim(), phone: phone.trim(), note, createdAt: Date.now() });
+    const id = await repo.customers.add({ name: name.trim(), phone: phone.trim(), note, createdAt: at });
     if (openingBalance > 0) {
-      await repo.customerTxns.add({ customerId: id, type: CUSTOMER_TXN.OPENING, amount: openingBalance, at: Date.now(), note: 'Opening balance' });
+      await repo.customerTxns.add({ customerId: id, type: CUSTOMER_TXN.OPENING, amount: openingBalance, at, note: 'Opening balance' });
     }
     return id;
   });
@@ -86,3 +87,12 @@ export async function supplierReturn({ supplierId, productId, qty, amount, note 
   });
 }
 
+
+/** Everything needed for a customer statement over [from, to). */
+export async function customerStatementData(customerId, { from = 0, to = Date.now() + 1 } = {}) {
+  const [customer, txns, sales] = await Promise.all([
+    repo.customers.get(customerId), repo.customerTxns.forCustomer(customerId), repo.sales.forCustomer(customerId),
+  ]);
+  if (!customer) throw new AppError('NOT_FOUND', 'Customer not found');
+  return { customer, from, to, ...buildStatement({ sales, txns, from, to }) };
+}

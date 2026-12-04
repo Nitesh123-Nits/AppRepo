@@ -11,18 +11,18 @@ import { gstBreakup } from '../core/billing.js';
 import { buildImagePdf } from '../core/pdf.js';
 
 // A4 at 150 dpi
-const W = 1240;
-const H = 1754;
-const M = 70; // margin
+export const W = 1240;
+export const H = 1754;
+export const M = 70; // margin
 const ROW = 50;
-const FOOT = 110; // reserved at the bottom of every page
+export const FOOT = 110; // reserved at the bottom of every page
 const FONT = '"Noto Sans", "Noto Sans Devanagari", "Segoe UI", Roboto, system-ui, sans-serif';
-const C = { ink: '#1c1b18', muted: '#6b675e', line: '#d9d4c8', band: '#0e7a4b', bandInk: '#ffffff', soft: '#eef6f1', accent: '#e8860c', red: '#c62828' };
+export const C = { ink: '#1c1b18', muted: '#6b675e', line: '#d9d4c8', band: '#0e7a4b', bandInk: '#ffffff', soft: '#eef6f1', accent: '#e8860c', red: '#c62828' };
 
-const modeLabel = (m) => ({ CASH: t('cash'), UPI: 'UPI', UDHAAR: t('udhaar') }[m] ?? m);
-const lineName = (l) => (getLang() === 'hi' && l.hindiName ? l.hindiName : l.name);
+export const modeLabel = (m) => ({ CASH: t('cash'), UPI: 'UPI', UDHAAR: t('udhaar') }[m] ?? m);
+export const lineName = (l) => (getLang() === 'hi' && l.hindiName ? l.hindiName : l.name);
 
-function fit(c, text, maxWidth) {
+export function fit(c, text, maxWidth) {
   let s = String(text ?? '');
   if (c.measureText(s).width <= maxWidth) return s;
   while (s.length > 1 && c.measureText(`${s}…`).width > maxWidth) s = s.slice(0, -1);
@@ -30,7 +30,7 @@ function fit(c, text, maxWidth) {
 }
 
 /** Wrap text into lines that fit maxWidth (at most maxLines). */
-function wrap(c, text, maxWidth, maxLines = 3) {
+export function wrap(c, text, maxWidth, maxLines = 3) {
   const words = String(text ?? '').split(/\s+/).filter(Boolean);
   const lines = [];
   let cur = '';
@@ -44,7 +44,7 @@ function wrap(c, text, maxWidth, maxLines = 3) {
   return lines;
 }
 
-function newPage() {
+export function newPage() {
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
@@ -55,14 +55,14 @@ function newPage() {
   return { canvas, c };
 }
 
-function text(c, s, x, y, { size = 24, weight = 400, color = C.ink, align = 'left', max } = {}) {
+export function text(c, s, x, y, { size = 24, weight = 400, color = C.ink, align = 'left', max } = {}) {
   c.font = `${weight} ${size}px ${FONT}`;
   c.fillStyle = color;
   c.textAlign = align;
   c.fillText(max ? fit(c, s, max) : s, x, y);
 }
 
-function hline(c, y, color = C.line, x1 = M, x2 = W - M, width = 1.5) {
+export function hline(c, y, color = C.line, x1 = M, x2 = W - M, width = 1.5) {
   c.strokeStyle = color;
   c.lineWidth = width;
   c.beginPath();
@@ -142,9 +142,9 @@ function drawHeader(c, sale, shop, customer, compact) {
   return y + 40;
 }
 
-function drawFooter(c, shop, pageNo, pageCount) {
+export function drawFooter(c, shop, pageNo, pageCount, label = t('computerGenerated')) {
   hline(c, H - FOOT + 20);
-  text(c, t('computerGenerated'), M, H - FOOT + 60, { size: 20, color: C.muted, max: W - 2 * M - 200 });
+  text(c, label, M, H - FOOT + 60, { size: 20, color: C.muted, max: W - 2 * M - 200 });
   text(c, `${t('page')} ${pageNo} / ${pageCount}`, W - M, H - FOOT + 60, { size: 20, color: C.muted, align: 'right' });
 }
 
@@ -250,7 +250,7 @@ export function renderInvoice(sale, shop, customer) {
   return pages;
 }
 
-async function canvasToJpeg(canvas) {
+export async function canvasToJpeg(canvas) {
   const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.88));
   return { jpeg: new Uint8Array(await blob.arrayBuffer()), width: canvas.width, height: canvas.height };
 }
