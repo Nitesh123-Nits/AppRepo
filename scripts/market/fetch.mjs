@@ -180,25 +180,36 @@ function parseIpoTables(html, source) {
 async function ipos() {
   const y = istNow(), mon = y.getUTCMonth() + 1, yr = y.getUTCFullYear(), fy = mon >= 4 ? `${yr}-${String(yr + 1).slice(2)}` : `${yr - 1}-${String(yr).slice(2)}`;
   const tries = [
+    // InvestorGain live GMP report (static HTML table): Name | GMP | Rating | Sub | Price | IPO Size | Lot | Open | Close | BoA Dt | Listing | Updated-On
     ['InvestorGain', async () => {
-      for (const path of [`cloud/new/report/data-read/331/1/${mon}/${yr}/${fy}/0/all/0`, `cloud/report/data-read/331/1/${mon}/${yr}/${fy}/0/all/0`, `cloud/new/report/data-read/331/1/${mon}/${yr}/${fy}/0/all`]) {
-        try {
-          const j = await get(`https://webnodejs.investorgain.com/${path}?search=&v=${Date.now() % 1e5}`, { type: 'json', headers: { Referer: 'https://www.investorgain.com/', Origin: 'https://www.investorgain.com' } });
-          dbg('investorgain keys', Object.keys(j)); dbg('investorgain body', j);
-          const rows = j.reportTableData || j.data || [];
-          const out = rows.map(r => {
-            const strip = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-            const name = strip(r.Name || r['IPO'] || r.name).replace(/\b(IPO|GMP|SME|BSE|NSE|[UOC])\b\s*$/g, '').trim();
-            const price = toNum(strip(r.Price || r['Price (₹)'] || r.price));
-            const gmpRaw = strip(r.GMP || r['GMP(₹)'] || r.gmp);
-            const gmp = toNum(gmpRaw.split('(')[0]);
-            const gmpPct = toNum((gmpRaw.match(/\(([-\d.]+)%\)/) || [])[1]) ?? (gmp != null && price ? gmp / price * 100 : null);
-            return { name, price, gmp, gmpPct, type: /sme/i.test(JSON.stringify(r)) ? 'SME' : 'Mainboard', dates: [strip(r.Open), strip(r.Close)].filter(Boolean).join(' → '), listing: strip(r.Listing || r['Listing']), subscription: toNum(strip(r.Sub || r.Subscription || r['Sub'])), source: 'InvestorGain' };
-          }).filter(x => x.name);
-          if (out.length) return out;
-        } catch (e) { console.log(`  InvestorGain ${path}: ${e.message}`); }
+      const h = await get('https://www.investorgain.com/report/ipo-gmp-live/331/', { headers: { Referer: 'https://www.investorgain.com/' } });
+      const tbl = (h.match(/<table[\s\S]*?<\/table>/gi) || []).find(t => /GMP/i.test(t) && /Price/i.test(t));
+      if (!tbl) throw new Error('table not found');
+      const cellText = c => c.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ').trim();
+      const rows = (tbl.match(/<tr[\s\S]*?<\/tr>/gi) || []).map(r => (r.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/gi) || []).map(cellText));
+      const head = rows[0].map(x => x.toLowerCase());
+      const ix = re => head.findIndex(x => re.test(x));
+      const c = { name: ix(/^name|ipo/), gmp: ix(/^gmp/), sub: ix(/^sub/), price: ix(/^price/), size: ix(/size/), lot: ix(/^lot/), open: ix(/^open/), close: ix(/^close/), listing: ix(/^listing/), updated: ix(/updated/), rating: ix(/rating/) };
+      dbg('investorgain head', head);
+      const now = istNow(), yr = now.getUTCFullYear(), mo = now.getUTCMonth();
+      const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+      const iso = s => { const m = String(s || '').match(/(\d{1,2})[-\s]([A-Za-z]{3})/); if (!m) return ''; const mm = MON[m[2].toLowerCase()]; if (mm == null) return '';
+        let y = yr; if (mm - mo > 6) y--; else if (mo - mm > 6) y++; return `${y}-${String(mm + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`; };
+      const out = [];
+      for (const r of rows.slice(1)) {
+        if (!r[c.name] || r.length < 5) continue;
+        const raw = r[c.name];
+        const sme = /\bSME/i.test(raw);
+        const name = raw.replace(/\b(NSE|BSE)\s*SME\b/gi, ' ').replace(/\b(IPO|SME)[A-Z]?\b/g, ' ').replace(/\s+/g, ' ').trim().replace(/\s+[UOC]$/, '');
+        const g = r[c.gmp] || '', gmp = /^\s*-?\d/.test(g) ? toNum(g.split('(')[0]) : null;
+        const pct = toNum((g.match(/\((-?[\d.]+)%\)/) || [])[1]);
+        const price = toNum(r[c.price]), sub = c.sub >= 0 ? toNum((r[c.sub] || '').replace(/x$/i, '')) : null;
+        const o = iso(r[c.open]), cl = iso(r[c.close]);
+        out.push({ name, type: sme ? 'SME' : 'Mainboard', price, gmp, gmpPct: gmp == null ? null : (pct ?? (price ? gmp / price * 100 : null)),
+          subscription: sub, size: c.size >= 0 ? r[c.size] : '', lot: c.lot >= 0 ? r[c.lot] : '', rating: c.rating >= 0 ? r[c.rating] : '',
+          dates: [o, cl].filter(Boolean).join(' → '), listing: iso(r[c.listing]), gmpUpdated: c.updated >= 0 ? r[c.updated] : '', source: 'InvestorGain' });
       }
-      throw new Error('no rows');
+      return out;
     }],
     ['IPO Watch', async () => { const h = await get('https://ipowatch.in/IPO-grey-market-premium-latest-IPO-gmp/'); dbg('ipowatch tables', (h.match(/<table/gi) || []).length); return parseIpoTables(h, 'IPO Watch'); }],
     ['Chittorgarh', async () => { const h = await get('https://www.chittorgarh.com/report/ipo-grey-market-premium-latest-mainboard-sme-ipo-gmp/56/'); dbg('chittorgarh tables', (h.match(/<table/gi) || []).length + ' | ' + (h.match(/<tr[\s\S]*?<\/tr>/i) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')); dbg('chittorgarh api hints', [...new Set(h.match(/https?:\/\/[\w.\/-]*(?:api|webnode)[\w.\/?=&-]*/gi) || [])].slice(0, 10)); return parseIpoTables(h, 'Chittorgarh'); }],
@@ -227,20 +238,20 @@ async function ipos() {
   const key = n => String(n || '').toLowerCase().replace(/\b(ltd|limited|ipo|sme|nse|bse|india|industries|the)\b/g, '').replace(/[^a-z0-9]/g, '').slice(0, 10);
   const gmpSites_ = Object.entries(results).filter(([k]) => k !== 'Groww (no GMP)');
   const gmpSrc = gmpSites_.find(([, v]) => v.some(x => x.gmp != null)) || gmpSites_[0];
-  const base = results['Groww (no GMP)'] || (gmpSrc ? gmpSrc[1] : []);
+  const base = results['InvestorGain'] || results['Groww (no GMP)'] || (gmpSrc ? gmpSrc[1] : []);
   if (!base.length) { note('IPO GMP', false, 'no free source answered'); return []; }
   const gmpMap = new Map((gmpSrc ? gmpSrc[1] : []).map(x => [key(x.name), x]));
-  const list = base.slice(0, 30).map(x => {
-    const g = gmpMap.get(key(x.name));
+  const list = base.slice(0, 40).map(x => {
+    const g = x.source === 'InvestorGain' ? null : gmpMap.get(key(x.name));
     const gmp = g?.gmp ?? x.gmp ?? null, price = x.price ?? g?.price ?? null;
-    return { ...x, gmp, price, gmpPct: g?.gmpPct ?? x.gmpPct ?? (gmp != null && price ? gmp / price * 100 : null), subscription: x.subscription ?? g?.subscription ?? null, gmpSource: g ? gmpSrc[0] : null };
+    return { ...x, gmp, price, gmpPct: g?.gmpPct ?? x.gmpPct ?? (gmp != null && price ? gmp / price * 100 : null), subscription: x.subscription ?? g?.subscription ?? null, gmpSource: g ? gmpSrc[0] : (x.source === 'InvestorGain' && x.gmp != null ? 'InvestorGain' : null) };
   });
   // GMP-only IPOs the calendar doesn't list yet
-  if (gmpSrc) for (const g of gmpSrc[1]) if (!list.some(x => key(x.name) === key(g.name)) && list.length < 40) list.push({ ...g, gmpSource: gmpSrc[0] });
+  if (gmpSrc && base !== results['InvestorGain']) for (const g of gmpSrc[1]) if (!list.some(x => key(x.name) === key(g.name)) && list.length < 40) list.push({ ...g, gmpSource: gmpSrc[0] });
   list.forEach(i => Object.assign(i, ipoVerdict(i)));
-  const withGmp = list.filter(i => i.gmp != null).length;
-  note('IPOs', true, `${base === results['Groww (no GMP)'] ? 'Groww calendar' : gmpSrc[0]}: ${list.length} IPOs`);
-  note('IPO GMP', withGmp > 0, withGmp ? `${gmpSrc[0]}: GMP for ${withGmp} IPOs` : gmpSrc ? `${gmpSrc[0]} answered, but no grey-market price is quoted yet` : 'no GMP source answered — verdicts show "Watch"');
+  const withGmp = list.filter(i => i.gmp != null).length; const gmpFrom = base === results['InvestorGain'] ? 'InvestorGain' : gmpSrc?.[0];
+  note('IPOs', true, `${base === results['InvestorGain'] ? 'InvestorGain' : base === results['Groww (no GMP)'] ? 'Groww calendar' : gmpSrc[0]}: ${list.length} IPOs`);
+  note('IPO GMP', withGmp > 0, withGmp ? `${gmpFrom}: GMP for ${withGmp} IPOs` : gmpSrc ? `${gmpSrc[0]} answered, but no grey-market price is quoted yet` : 'no GMP source answered — verdicts show "Watch"');
   return list;
 }
 

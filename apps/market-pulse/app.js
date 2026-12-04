@@ -193,7 +193,8 @@ function viewIpo() {
     <div style="margin-top:6px"><span class="tag">${esc(/sme/i.test(i.type) ? 'SME' : 'MAINBOARD')}</span>${i.st.state ? `<span class="tag" style="background:transparent;border:1px solid var(--line2);color:var(--${i.st.cls === "up" ? "up2" : i.st.cls === "flat" ? "flat" : "muted"})">${esc(i.st.state)}</span>` : ''}<span class="tiny muted">${esc(i.st.label)}</span></div>
     <div class="kv"><div><small>Price</small><b class="num">${i.price ? '₹' + fmt(i.price, 0) : '—'}</b></div><div><small>GMP</small><b class="num ${cls(i.gmp)}">${i.gmp != null ? '₹' + fmt(i.gmp, 0) : '—'}</b></div>
       <div><small>Est. gain</small><b class="num ${cls(i.gmpPct)}">${i.gmpPct != null ? fmtP(i.gmpPct) : '—'}</b></div></div>
-    <p>${esc(i.reason)}</p></div>`).join('')
+    ${i.subscription != null || i.size || i.lot ? `<div class="tiny muted" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px">${i.subscription != null ? `<span>Subscribed <b style="color:var(--text)">${fmt(i.subscription, 2)}x</b></span>` : ''}${i.size ? `<span>Size <b style="color:var(--text)">${esc(i.size)}</b></span>` : ''}${i.lot ? `<span>Lot <b style="color:var(--text)">${esc(i.lot)}</b></span>` : ''}</div>` : ''}
+    <p>${esc(i.reason)}${i.gmpUpdated ? ` <span class="muted">GMP updated ${esc(i.gmpUpdated)}.</span>` : ''}</p></div>`).join('')
     : `<div class="empty">No IPO data on the last run.<br><span class="small">The free GMP sources may be blocking automated requests; it retries every 20 minutes.</span></div>`}
   <div class="card small muted" style="margin-top:14px;line-height:1.6"><b style="color:var(--text)">How verdicts work</b><br>Mainboard: GMP ≥ 25% Strong Apply · 10–25% Apply · 3–10% Neutral · &lt; 3% Avoid. SME (riskier, big lots): ≥ 40% Apply (high risk) · 15–40% Neutral · &lt; 15% Avoid. Weak subscription (&lt; 1x) downgrades a call. GMP is unofficial and changes daily — check the company's financials before applying.</div>`;
 }
