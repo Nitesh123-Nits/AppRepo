@@ -7,7 +7,8 @@ import { inr, qtyOf, pct } from '../format.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
 import { pdfButtons } from '../invoice-actions.js';
 import { recentBills, billProfit } from '../../app/reports.js';
-import { canUndo, undoSale } from '../../app/sales.js';
+import { canUndo, undoSale, setSaleCustomer } from '../../app/sales.js';
+import { pickCustomer } from './udhaar.js';
 import { requirePin } from '../pin.js';
 import * as repo from '../../data/repos.js';
 import { formatDateTime, dayKey } from '../../core/dates.js';
@@ -16,6 +17,7 @@ import { perUnitLabel } from '../../core/units.js';
 const MODE_BADGE = { CASH: 'ok', UPI: 'upi', UDHAAR: 'accent' };
 
 async function billSheet(sale, reload) {
+  let reopen = false;
   const customer = sale.customerId ? await repo.customers.get(sale.customerId) : null;
   const shop = store.settings;
   await sheet((close) => {
@@ -23,6 +25,11 @@ async function billSheet(sale, reload) {
     return h('div', {},
       h('h3', {}, `${t('billNo')} ${sale.id} · ${inr(sale.total)}`),
       h('div', { class: 'small muted' }, `${formatDateTime(sale.at)} · ${sale.paymentMode}${customer ? ` · ${customer.name}` : ''}`),
+      !customer && sale.paymentMode !== 'UDHAAR' && sale.status === 'DONE' ? h('button', { class: 'btn soft block', style: 'margin-top:8px', onclick: async () => {
+        const c = await pickCustomer();
+        if (!c) return;
+        try { await setSaleCustomer(sale.id, c.id); toast(t('customerAdded'), 'ok'); reopen = true; close(); } catch (e) { showError(e); }
+      } }, `👤 ${t('addCustomerToBill')}`) : null,
       sale.status === 'VOIDED' ? h('div', { class: 'banner warn', style: 'margin-top:8px' }, t('billVoided')) : null,
       h('div', { class: 'list', style: 'margin-top:10px' }, sale.lines.map((l) => h('div', { class: 'item' },
         h('div', { class: 'grow' }, h('div', { class: 'title' }, l.name), h('div', { class: 'sub' }, `${qtyOf(l, l.qty)} × ${inr(l.unitPrice)}/${perUnitLabel(l.sellUnit)}${l.discount ? ` −${inr(l.discount)}` : ''}`)),
@@ -49,6 +56,7 @@ async function billSheet(sale, reload) {
           try { await undoSale(sale.id); await setSetting('lastSale', null); await refresh(); toast(t('saleUndone'), 'ok'); close(); reload(); } catch (e) { showError(e); }
         } }, h('span', {}, t('undo'))) : h('button', { class: 'btn soft', onclick: () => close() }, t('close'))));
   });
+  if (reopen) { const fresh = await repo.sales.get(sale.id); reload(); await billSheet(fresh, reload); }
 }
 
 export async function render(root) {

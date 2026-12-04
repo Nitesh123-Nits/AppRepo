@@ -78,3 +78,26 @@ describe('customer statement end to end', () => {
     assert.equal(bal, 10000 + 13500 - 5000 - 4500);
   });
 });
+
+describe('adding a customer to a bill after checkout', () => {
+  let n = 0;
+  beforeEach(async () => { useDb(openDb(`sc-${++n}`)); await db.open(); });
+  test('labels a cash bill only; udhaar and already-labelled bills are refused', async () => {
+    const { setSaleCustomer } = await import('../js/app/sales.js');
+    const p = await createProduct({ name: 'Lux', unitType: 'piece', sellUnit: 'pcs', salePrice: 4500 });
+    const a = await addCustomer({ name: 'A' });
+    const b = await addCustomer({ name: 'B' });
+    const l = [{ productId: p, qty: 1, unitPrice: 4500, factor: 1, discount: 0 }];
+    const cash = await checkout({ lines: l, paymentMode: 'CASH', at: 5 });
+    const txBefore = await db.customerTxns.count();
+    await setSaleCustomer(cash.id, a);
+    assert.equal((await db.sales.get(cash.id)).customerId, a);
+    assert.equal(await db.customerTxns.count(), txBefore, 'no udhaar entry is created');
+    await assert.rejects(setSaleCustomer(cash.id, b), { code: 'INVALID' });
+    const ud = await checkout({ lines: l, paymentMode: 'UDHAAR', customerId: a, at: 6 });
+    await assert.rejects(setSaleCustomer(ud.id, b), { code: 'INVALID' });
+    const st = await customerStatementData(a, { from: 0, to: 10 });
+    assert.equal(st.totals.bills, 2);
+    assert.equal(st.totals.paidAtCounter, 4500);
+  });
+});

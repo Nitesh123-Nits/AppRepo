@@ -149,6 +149,11 @@ const D = {
   advanceWithShop: ['Advance with shop', 'दुकान पर जमा'], detailsCol: ['Details', 'विवरण'], pendingCol: ['Pending', 'बकाया'],
   noActivityInPeriod: ['No purchases or payments in this period', 'इस अवधि में कोई ख़रीद या भुगतान नहीं'], productsBought: ['Products bought', 'ख़रीदा गया सामान'],
   billSingular: ['bill', 'बिल'], billsPlural: ['bills', 'बिल'], computerGeneratedStatement: ['Computer-generated statement · Kirana Khata', 'कंप्यूटर से बना हिसाब · किराना खाता'], payViaUpi: ['Pay via UPI', 'UPI से भुगतान करें'], removeCustomer: ['Remove customer', 'ग्राहक हटाएँ'],
+  // shop details & customer on bill
+  shopDetailsTitle: ['Your shop details', 'आपकी दुकान की जानकारी'], shopDetailsIntro: ['Printed on every bill, PDF invoice and customer statement. You can change it later in Settings.', 'हर बिल, PDF और ग्राहक हिसाब पर छपेगा। बाद में सेटिंग में बदल सकते हैं।'],
+  shopNameRequired: ['Shop name is required', 'दुकान का नाम ज़रूरी है'], addressPlaceholder: ['Shop no., market, area, city', 'दुकान नं., बाज़ार, इलाका, शहर'], later: ['Later', 'बाद में'], add: ['Add', 'जोड़ें'],
+  addShopNameBanner: ['Add your shop name — it prints on every bill.', 'दुकान का नाम जोड़ें — हर बिल पर छपेगा।'], addShopNameForBills: ['Add shop name for bills', 'बिल के लिए दुकान का नाम जोड़ें'],
+  addCustomerToBill: ['Add customer to this bill', 'इस बिल में ग्राहक जोड़ें'], customerAdded: ['Customer added to bill', 'बिल में ग्राहक जोड़ा'],
   // onboarding & app
   welcome: ['Welcome to Kirana Khata', 'किराना खाता में स्वागत है'], welcomeText: ['Billing, stock and udhaar for your shop. Works without internet. Your data stays on this phone.', 'आपकी दुकान का बिल, स्टॉक और उधार। बिना इंटरनेट चलता है। डेटा इसी फ़ोन में रहता है।'],
   tryDemo: ['Try with demo shop (30 items)', 'डेमो दुकान से देखें (30 सामान)'], startFresh: ['Start my shop (empty)', 'अपनी दुकान शुरू करें (खाली)'],

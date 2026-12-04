@@ -136,3 +136,21 @@ export async function undoSale(saleId, now = Date.now()) {
     return { ...sale, status: 'VOIDED' };
   });
 }
+
+/**
+ * Attach a customer to a Cash/UPI bill after checkout so the name prints on the bill and the bill
+ * shows on their statement. This labels the bill only: no money, stock or udhaar entry changes,
+ * so it is allowed on a saved sale. Udhaar bills already have a customer and are never changed,
+ * and an existing customer is never replaced.
+ */
+export async function setSaleCustomer(saleId, customerId) {
+  return tx(async () => {
+    const sale = await repo.sales.get(saleId);
+    if (!sale) throw new AppError('NOT_FOUND', 'Bill not found');
+    if (sale.paymentMode === 'UDHAAR') throw new AppError('INVALID', 'Udhaar bills already belong to a customer');
+    if (sale.customerId) throw new AppError('INVALID', 'This bill already has a customer');
+    if (!(await repo.customers.get(customerId))) throw new AppError('NOT_FOUND', 'Customer not found');
+    await repo.sales.update(saleId, { customerId, customerAddedAt: Date.now() });
+    return { ...sale, customerId };
+  });
+}

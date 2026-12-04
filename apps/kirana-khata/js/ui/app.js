@@ -7,6 +7,7 @@ import { store, loadSettings, setSetting, refresh } from './store.js';
 import { requirePin, pinEnabled } from './pin.js';
 import { db } from '../data/db.js';
 import { seedDemo } from '../app/seed.js';
+import { shopDetailsSheet } from './shop-details.js';
 
 const routes = {
   sale: { tab: 'sale', load: () => import('./screens/sale.js'), title: 'quickSale' },
@@ -125,6 +126,7 @@ async function onboarding() {
     closeProgress();
     await done;
   }
+  if (choice === 'fresh') await shopDetailsSheet();
   await setSetting('onboarded', true);
 }
 

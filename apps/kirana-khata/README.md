@@ -4,6 +4,8 @@ An installable, fully offline PWA for a small Indian grocery shop. It is built f
 
 **PDF invoices:** every bill can be shared as an A4 PDF through the phone's share sheet (WhatsApp, Gmail, Drive, Telegram…) or saved to the phone. The PDF has shop details, optional GSTIN, item table, discounts, round-off, amount in words and a GST breakup. In **Bills → Select bills**, pick bills (or Today / Yesterday / All) to get them as one PDF. Undone bills are stamped CANCELLED.
 
+**Shop name and customer on bills:** when you start an empty shop, the app asks for the shop name, phone, address and UPI ID, which print on every bill. A reminder stays on the home screen until a name is set. Forgot to add the customer before checkout? Use **Add customer to this bill** on the success screen or on any Cash/UPI bill in **Bills**. This only labels the bill; money, stock and udhaar don't change.
+
 **Customer statements:** add a customer to any bill (Cash, UPI or Udhaar) with **+ Customer** on the sale screen. Then **Udhaar → tap a customer** shows totals for This month / Last 3 months / All time: everything they bought, item by item, what they paid and what is pending. **Share statement** sends the A4 statement PDF to any app through the share sheet; **Save PDF** saves it to the phone. The PDF lists every bill with its items, payments received, the running pending balance, a product summary and the UPI ID to pay.
 
 **Screens:** Quick Sale (home) · Stock In · Inventory + Stock Count · Udhaar · Products · Returns · Suppliers · Bills · Reports · Backup · Settings. Labels switch between English and Hindi, and there are light and dark themes.

@@ -10,11 +10,12 @@ import { scanBarcode } from '../scanner.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
 import { pdfButtons } from '../invoice-actions.js';
 import { pickCustomer, statement } from './udhaar.js';
+import { shopDetailsSheet, hasShopName } from '../shop-details.js';
 import { requirePin, pinEnabled } from '../pin.js';
 import { searchProducts } from '../../core/search.js';
 import { computeBill, isBelowCost } from '../../core/billing.js';
 import { unitFactor, isLoose, amountFor } from '../../core/units.js';
-import { checkout, undoSale, canUndo, UNDO_WINDOW_MS } from '../../app/sales.js';
+import { checkout, undoSale, canUndo, UNDO_WINDOW_MS, setSaleCustomer } from '../../app/sales.js';
 import { dashboard } from '../../app/reports.js';
 import { backupDue } from '../../app/backup.js';
 import * as repo from '../../data/repos.js';
@@ -314,10 +315,19 @@ export async function render(root, { go }) {
 
   async function afterSale(sale, customer) {
     const shop = store.settings;
+    let next = null; // re-open the sheet after adding a customer or shop name
     await sheet((close) => h('div', { style: 'text-align:center' },
       h('div', { style: 'font-size:48px;line-height:1' }, '✅'),
       h('h3', {}, `${inr(sale.total)} · ${{ CASH: t('cash'), UPI: 'UPI', UDHAAR: t('udhaar') }[sale.paymentMode]}`),
       h('p', { class: 'muted small' }, `${t('billNo')} ${sale.id}${customer ? ` · ${customer.name}` : ''}`),
+      !customer && sale.paymentMode !== 'UDHAAR' ? h('button', { class: 'btn soft block', style: 'margin-bottom:8px', onclick: async () => {
+        const c = await pickCustomer();
+        if (!c) return;
+        try { const updated = await setSaleCustomer(sale.id, c.id); next = () => afterSale(updated, c); close(); } catch (e) { showError(e); }
+      } }, `👤 ${t('addCustomerToBill')}`) : null,
+      !hasShopName() ? h('button', { class: 'btn soft block', style: 'margin-bottom:8px', onclick: async () => {
+        if (await shopDetailsSheet({ intro: false })) { next = () => afterSale(sale, customer); close(); renderTop(); }
+      } }, `🏪 ${t('addShopNameForBills')}`) : null,
       sale.warnings?.length ? h('div', { class: 'banner warn' }, `⚠ ${t('soldBeyondStock')}: ${sale.warnings.map((w) => w.name).join(', ')}`) : null,
       sale.paymentMode === 'CASH' ? changeCalc(sale.total) : null,
       h('div', { class: 'grid2', style: 'margin-top:8px' },
@@ -329,6 +339,7 @@ export async function render(root, { go }) {
         h('button', { class: 'btn', html: icon.print, onclick: () => printBill(sale, shop, customer) }, h('span', {}, t('print'))),
         h('button', { class: 'btn', html: icon.undo, onclick: async () => { close(); await doUndo(sale.id); } }, h('span', {}, t('undo')))),
       h('button', { class: 'btn primary block', style: 'margin-top:12px', autofocus: true, onclick: () => close() }, t('newBill'))));
+    if (next) await next();
   }
 
   function changeCalc(total) {
@@ -366,6 +377,9 @@ export async function render(root, { go }) {
       h('button', { class: `stat ${d.lowStock ? 'alert' : ''}`, onclick: () => go('inventory', 'filter=low') }, h('div', { class: 'label' }, t('lowStock')), h('div', { class: 'value' }, String(d.lowStock))));
 
     const items = [];
+    if (!hasShopName()) {
+      items.push(h('div', { class: 'banner warn' }, h('span', {}, t('addShopNameBanner')), h('button', { class: 'btn sm soft', onclick: async () => { if (await shopDetailsSheet({ intro: false })) renderTop(); } }, t('add'))));
+    }
     if (store.settings.demo) {
       items.push(h('div', { class: 'banner info' }, h('span', {}, t('demoBanner')), h('button', { class: 'btn sm soft', onclick: () => go('backup', 'clearDemo=1') }, t('clearDemo'))));
     }
