@@ -185,9 +185,8 @@ async function ipos() {
       const h = await get('https://www.investorgain.com/report/ipo-gmp-live/331/', { headers: { Referer: 'https://www.investorgain.com/' } });
       const tbl = (h.match(/<table[\s\S]*?<\/table>/gi) || []).find(t => /GMP/i.test(t) && /Price/i.test(t));
       if (!tbl) throw new Error('table not found');
-      const cellText = c => c.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ').trim();
+      const cellText = c => c.replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
       const rows = (tbl.match(/<tr[\s\S]*?<\/tr>/gi) || []).map(r => (r.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/gi) || []).map(cellText));
-      (tbl.match(/<tr[\s\S]*?<\/tr>/gi) || []).slice(0, 3).forEach((r, i) => console.log(`  [ig-row ${i}] ${r.replace(/\s+/g, ' ').slice(0, 900)}`));
       const head = rows[0].map(x => x.toLowerCase());
       const ix = re => head.findIndex(x => re.test(x));
       const c = { name: ix(/^name|ipo/), gmp: ix(/^gmp/), sub: ix(/^sub/), price: ix(/^price/), size: ix(/size/), lot: ix(/^lot/), open: ix(/^open/), close: ix(/^close/), listing: ix(/^listing/), updated: ix(/updated/), rating: ix(/rating/) };
@@ -202,7 +201,7 @@ async function ipos() {
         const raw = r[c.name];
         const sme = /\bSME/i.test(raw);
         const name = raw.replace(/\b(NSE|BSE)\s*SME\b/gi, ' ').replace(/\b(IPO|SME)[A-Z]?\b/g, ' ').replace(/\s+/g, ' ').trim().replace(/\s+[UOC]$/, '');
-        const g = r[c.gmp] || '', gmp = /^\s*-?\d/.test(g) ? toNum(g.split('(')[0]) : null;
+        const g = (r[c.gmp] || '').replace(/₹/g, '').trim(), gmp = /^\s*-?\d/.test(g) ? toNum(g.split('(')[0]) : null;
         const pct = toNum((g.match(/\((-?[\d.]+)%\)/) || [])[1]);
         const price = toNum(r[c.price]), sub = c.sub >= 0 ? toNum((r[c.sub] || '').replace(/x$/i, '')) : null;
         const o = iso(r[c.open]), cl = iso(r[c.close]);
