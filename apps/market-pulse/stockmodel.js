@@ -172,7 +172,7 @@ export function multibaggerScore(f, sc = {}) {
   const v = x => (x == null || !isFinite(x) ? null : x);
   const mcap = v(f.marketCap), pe = v(f.pe), roce = v(f.roce), roe = v(f.roe), de = v(f.debtToEquity);
   const sg3 = v(f.salesGrowth3y), sg5 = v(f.salesGrowth5y), pg3 = v(f.profitGrowth3y), pg5 = v(f.profitGrowth5y);
-  const growth = pg3 ?? pg5, peg = pe != null && growth > 0 ? pe / growth : null;
+  const growth = pg3 ?? pg5, peg = pe != null && growth > 0 ? pe / Math.min(growth, 50) : null;   // cap: base-effect growth would make any P/E look cheap
   const gates = [
     [mcap != null && mcap >= 300 && mcap <= 60000, 'market cap ₹300–60,000 Cr'],
     [pe != null && pe > 0 && pe <= 80, 'profitable, P/E ≤ 80'],
@@ -205,6 +205,7 @@ export function multibaggerScore(f, sc = {}) {
   if (peg != null && peg > 1.8) risks.push(`Rich valuation (PEG ${peg.toFixed(1)})`);
   if (f.promoterChg != null && f.promoterChg <= -2) risks.push(`Promoters cut stake ${Math.abs(f.promoterChg).toFixed(1)}% in a year`);
   if (de != null && de > 0.5) risks.push(`Debt/equity ${de.toFixed(2)}`);
+  if ((pg3 ?? 0) > 80 || (pg5 ?? 0) > 80) risks.push('Profit growth flattered by a low base');
   if (mcap < 1000) risks.push('Micro/small cap — volatile, thinly traded');
   if (f.profitTrend != null && f.profitTrend < 0) risks.push('Profit lower than 3 years of results ago');
   (sc.cons || []).slice(0, 2).forEach(c => risks.push(c));

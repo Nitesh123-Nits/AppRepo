@@ -30,3 +30,16 @@ Search by name or symbol (Screener.in search). Each stock opens a full screen wi
 - ★ Watchlist and recently viewed, saved on the phone
 
 All requests go straight from the phone (Capacitor native HTTP), with no keys and no server. It works in the Android app only, because browsers block these sites with CORS. The verdict is a rule-based, educational signal, not investment advice.
+
+## FII / DII activity
+
+The Today tab shows the latest session's FII/FPI and DII **gross buy, gross sell and net** (₹ crore, cash market), the combined flow and the net for recent sessions. `scripts/market/fetch.mjs` reads the exchange-published provisional numbers from several broker pages (NSE blocks cloud IPs). It keeps the source with the most recent date and checks that buy − sell = net on every row.
+
+## 💎 Multibagger ideas (Stocks tab)
+
+`scripts/market/multibagger.mjs` runs once a day in the market-data workflow. It re-scores about 110 quality small/mid caps on live Screener fundamentals with `multibaggerScore()` (stockmodel.js):
+
+- **Gates:** profitable, market cap ₹300–60,000 Cr, ROCE ≥ 15%, debt/equity ≤ 0.8, sales and profit growth ≥ 12%, P/E ≤ 80.
+- **Score:** growth 35, ROCE/ROE 25, balance sheet 12, promoter holding and its trend 10, PEG 12, size runway 6. High is 70 or more; Good is 55 or more.
+
+The app lists the top 20 with why each qualifies and its main risk. Tap a pick for its full stock screen. This is an educational screen, not investment advice.

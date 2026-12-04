@@ -14,7 +14,27 @@ const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)
 const POPULAR = ['Reliance', 'TCS', 'HDFC Bank', 'Infosys', 'ICICI Bank', 'SBI', 'ITC', 'Larsen', 'Bharti Airtel', 'Tata Motors', 'Bajaj Finance', 'HAL'];
 const RANGES = [['1D', '1d', '5m'], ['1W', '5d', '30m'], ['1M', null, 21], ['6M', null, 126], ['1Y', null, 252], ['5Y', '5y', '1wk']];
 
-let S = null;            // current stock state
+let S = null;
+const MB_URL = 'https://raw.githubusercontent.com/Nitesh123-Nits/AppRepo/market-data/multibagger.json';
+const MB = { data: store.get('mp.mb', null), open: false, loading: false };
+async function loadMB() {
+  if (MB.loading) return; MB.loading = true;
+  try { const r = await fetch(MB_URL + '?t=' + Math.floor(Date.now() / 600000)); if (r.ok) { MB.data = await r.json(); store.set('mp.mb', MB.data); } } catch (e) { }
+  MB.loading = false; const b = $('#mbBox'); if (b) b.innerHTML = mbHTML();
+}
+function mbHTML() {
+  const d = MB.data;
+  if (!d || !d.picks?.length) return `<div class="card small muted">${MB.loading || !d ? 'Loading today\'s screen…' : 'No stock passed the screen today.'}</div>`;
+  const list = MB.open ? d.picks : d.picks.slice(0, 5);
+  const pct = x => x == null ? '—' : Math.round(x) + '%';
+  return `<div class="card mb-intro small" style="line-height:1.55;margin-bottom:10px">Screened <b>${d.screened}</b> small &amp; mid caps on live fundamentals; <b>${d.qualified}</b> pass every gate. Ranked by multibagger potential: fast growth at high returns on capital, low debt, committed promoters and a fair price. <span class="muted">Updated ${new Date(d.generatedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.</span></div>
+  <div class="card" style="padding:6px 14px">${list.map((p, i) => `<button class="mb" data-open-stock="${esc(p.url)}" data-name="${esc(p.name)}">
+    <div class="mb-h"><div class="mb-rank num">${i + 1}</div><div class="nm"><b>${esc(p.name)}</b><small>${esc(p.symbol)} · ₹${fmt(p.price, 0)} · ${crore(p.marketCap)}</small></div>
+      <div class="mb-score"><b class="num pot-${p.potential}">${p.score}</b><small class="pot-${p.potential}">${p.potential.toUpperCase()}</small></div></div>
+    <div class="mb-stats"><div><small>Sales 5y</small><b class="num">${pct(p.salesGrowth5y ?? p.salesGrowth3y)}</b></div><div><small>Profit 5y</small><b class="num">${pct(p.profitGrowth5y ?? p.profitGrowth3y)}</b></div><div><small>ROCE</small><b class="num">${pct(p.roce)}</b></div><div><small>PEG</small><b class="num">${p.peg ?? '—'}</b></div></div>
+    <div class="mb-why">${p.why.slice(0, 3).map(w => `<span>${esc(w)}</span>`).join('')}${p.risks.slice(0, 1).map(w => `<span class="r">${esc(w.length > 48 ? w.slice(0, 46) + '…' : w)}</span>`).join('')}</div></button>`).join('')}</div>
+  <p class="tiny dim" style="margin:8px 2px 0;line-height:1.5">${esc(d.method || '')} High past growth doesn't guarantee future returns; small caps can fall 50%+. Educational screen, not investment advice — research each company before buying.</p>`;
+}            // current stock state
 let searchTimer = null, searchToken = 0;
 
 async function getJSON(u) { const r = await fetch(u, { headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
@@ -29,6 +49,8 @@ export function viewStocks() {
     <div id="stockResults"></div>
     ${watch.length ? `<div class="sec"><h2>★ Watchlist</h2></div><div class="chips">${watch.map(chip).join('')}</div>` : ''}
     ${recent.length ? `<div class="sec"><h2>Recently viewed</h2></div><div class="chips">${recent.map(chip).join('')}</div>` : ''}
+    <div class="sec"><h2>💎 Multibagger ideas</h2><button class="tiny muted" id="mbMore" style="font-weight:700">${MB.open ? 'Show less' : 'Show all'}</button></div>
+    <div id="mbBox">${mbHTML()}</div>
     <div class="sec"><h2>Popular</h2></div><div class="chips">${POPULAR.map(p => `<button class="chip-btn" data-q="${esc(p)}">${esc(p)}</button>`).join('')}</div>
     <div class="card small muted" style="margin-top:16px;line-height:1.6">Search any NSE/BSE company for its chart, key ratios, quarterly results, growth, shareholding, technicals and a <b style="color:var(--text)">Buy / Accumulate / Neutral / Avoid</b> verdict that shows every reason. Data: Screener.in and Yahoo Finance (fetched live on your phone).</div>`;
 }
@@ -36,6 +58,8 @@ export function viewStocks() {
 export function wireStocks(root) {
   const q = $('#stockQ', root); if (!q) return;
   q.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => runSearch(q.value.trim()), 280); });
+  loadMB();
+  const more = $('#mbMore', root); if (more) more.onclick = () => { MB.open = !MB.open; more.textContent = MB.open ? 'Show less' : 'Show all'; $('#mbBox').innerHTML = mbHTML(); };
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = $('#stockResults [data-open-stock]', root); if (first) first.click(); } });
 }
 

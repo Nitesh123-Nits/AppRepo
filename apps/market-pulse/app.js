@@ -81,6 +81,27 @@ function gauge(score) {
     <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="6" fill="${col}" stroke="none"/></svg>`;
 }
 
+/* ---------------- FII / DII ---------------- */
+function flowsCard(f) {
+  if (!f) return '';
+  const sgn = x => (x >= 0 ? '+' : '−') + '₹' + fmt(Math.abs(x), 0);
+  const side = (label, buy, sell, net) => {
+    const tot = (buy || 0) + (sell || 0), bp = tot ? buy / tot * 100 : 50;
+    return `<div class="flow"><div class="flow-h"><b>${label}</b><span class="num ${cls(net)}">${net == null ? '—' : sgn(net) + ' cr'}</span></div>
+      ${buy != null && sell != null ? `<div class="flow-bar"><i class="b" style="width:${bp.toFixed(1)}%"></i><i class="s" style="width:${(100 - bp).toFixed(1)}%"></i></div>
+      <div class="flow-k"><span><i class="b"></i>Bought <b class="num">₹${fmt(buy, 0)} cr</b></span><span><i class="s"></i>Sold <b class="num">₹${fmt(sell, 0)} cr</b></span></div>` : ''}
+      <div class="tiny muted" style="margin-top:4px">${net == null ? '' : net >= 0 ? 'Net buyers' : 'Net sellers'}</div></div>`;
+  };
+  const hist = (f.history || []).slice(0, 7).reverse(), mx = Math.max(1, ...hist.flatMap(h => [Math.abs(h.fii), Math.abs(h.dii)]));
+  const hb = x => `<i class="${x >= 0 ? 'up' : 'down'}" style="height:${Math.max(2, Math.abs(x) / mx * 26)}px;${x >= 0 ? 'margin-bottom:28px' : 'margin-top:28px'}"></i>`;
+  return `<div class="sec"><h2>FII &amp; DII activity</h2><span class="tiny muted">${esc(f.date || '')} · cash market</span></div>
+  <div class="card">${side('FII / FPI', f.fiiBuy, f.fiiSell, f.fii)}<div style="height:14px"></div>${side('DII', f.diiBuy, f.diiSell, f.dii)}
+    ${f.fii != null && f.dii != null ? `<div class="flow-sum small">Combined institutional flow <b class="num ${cls(f.fii + f.dii)}">${sgn(f.fii + f.dii)} cr</b></div>` : ''}
+    ${hist.length > 1 ? `<div class="flow-hist">${hist.map(h => `<div class="fh"><div class="fh-bars">${hb(h.fii)}${hb(h.dii)}</div><small>${esc(String(h.date).slice(0, 6).replace('-', ' '))}</small></div>`).join('')}</div>
+    <div class="flow-leg tiny muted"><span><i style="background:var(--acc)"></i>FII</span><span><i style="background:#a78bfa"></i>DII</span> net, last ${hist.length} sessions</div>` : ''}
+    <div class="tiny dim" style="margin-top:8px">Provisional exchange data${f.source ? ' via ' + esc(f.source) : ''}. Published after ~6 PM IST each trading day.</div></div>`;
+}
+
 /* ---------------- views ---------------- */
 function tile(sym, label) {
   const q = D.quotes[sym]; if (!q) return '';
@@ -144,9 +165,7 @@ function viewToday() {
   <div class="sec"><h2>India</h2>${live ? '<span class="tiny live">LIVE</span>' : `<span class="tiny muted">updated ${ago(Date.parse(D.generatedAt))}</span>`}</div>
   <div class="grid2">${D.symbols.india.map(([s, nm]) => tile(s, nm)).join('')}</div>
 
-  ${D.fiiDii ? `<div class="sec"><h2>Institutional flows</h2><span class="tiny muted">${esc(D.fiiDii.date || '')} · cash market</span></div>
-  <div class="grid2"><div class="tile"><div class="n">FII / FPI net</div><div class="p num ${cls(D.fiiDii.fii)}">${D.fiiDii.fii >= 0 ? '+' : ''}₹${fmt(D.fiiDii.fii, 0)} cr</div></div>
-    <div class="tile"><div class="n">DII net</div><div class="p num ${cls(D.fiiDii.dii)}">${D.fiiDii.dii >= 0 ? '+' : ''}₹${fmt(D.fiiDii.dii, 0)} cr</div></div></div>` : ''}
+  ${flowsCard(D.fiiDii)}
 
   <div class="sec"><h2>Why this call</h2><span class="tiny muted">contribution to score</span></div>
   <div class="card" style="padding:4px 14px">${drivers}</div>

@@ -220,3 +220,31 @@ body.in-stock { overflow: hidden; } body.in-stock .tabs { display: none; }
 .ib.theme .sun { display: none; } :root[data-theme="light"] .ib.theme .sun { display: block; } :root[data-theme="light"] .ib.theme .moon { display: none; }
 :root[data-theme="light"] .sheet { background: rgba(15,23,42,.35); }
 :root[data-theme="light"] .ladder .now { box-shadow: 0 0 0 4px rgba(8,145,178,.18), 0 1px 3px rgba(0,0,0,.2); }
+
+/* ---------------- FII / DII ---------------- */
+.flow-h { display: flex; justify-content: space-between; align-items: baseline; } .flow-h b { font-size: 14.5px; } .flow-h span { font-weight: 850; font-size: 17px; }
+.flow-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; gap: 2px; margin-top: 8px; }
+.flow-bar i.b, .flow-k i.b { background: var(--up); } .flow-bar i.s, .flow-k i.s { background: var(--down); }
+.flow-k { display: flex; justify-content: space-between; margin-top: 7px; font-size: 12.5px; color: var(--muted); }
+.flow-k i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; } .flow-k b { color: var(--text); }
+.flow-sum { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); }
+.flow-hist { display: flex; gap: 6px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.fh { flex: 1; text-align: center; } .fh small { font-size: 9.5px; color: var(--dim); white-space: nowrap; }
+.fh-bars { display: flex; justify-content: center; align-items: center; gap: 3px; height: 58px; border-bottom: 0; background: linear-gradient(var(--line2), var(--line2)) center / 100% 1px no-repeat; }
+.fh-bars i { width: 7px; border-radius: 2px; } .fh-bars i:first-child { background: var(--acc); } .fh-bars i:last-child { background: #a78bfa; }
+.flow-leg { display: flex; gap: 12px; margin-top: 6px; } .flow-leg i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+
+/* ---------------- multibagger ---------------- */
+.mb { display: block; width: 100%; text-align: left; padding: 14px 0; border-top: 1px solid var(--line); color: inherit; }
+.mb:first-child { border-top: 0; padding-top: 4px; }
+.mb-h { display: flex; align-items: center; gap: 11px; }
+.mb-rank { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; font-weight: 850; font-size: 14px; background: var(--card2); }
+.mb-h .nm { flex: 1; min-width: 0; } .mb-h .nm b { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mb-h .nm small { color: var(--muted); font-size: 11.5px; }
+.mb-score { text-align: right; } .mb-score b { display: block; font-size: 19px; font-weight: 850; } .mb-score small { font-size: 10.5px; font-weight: 800; }
+.pot-High { color: var(--up2); } .pot-Good { color: var(--acc); } .pot-Watch { color: var(--flat); }
+.mb-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.mb-stats div { background: var(--soft); border-radius: 9px; padding: 6px 7px; min-width: 0; } .mb-stats small { display: block; font-size: 9.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; } .mb-stats b { font-size: 13px; white-space: nowrap; }
+.mb-why { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; } .mb-why span { font-size: 11px; font-weight: 650; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--up) 14%, transparent); color: var(--up2); }
+.mb-why span.r { background: color-mix(in srgb, var(--down) 12%, transparent); color: var(--down2); }
+.mb-intro { background: linear-gradient(135deg, color-mix(in srgb, var(--acc2) 16%, var(--card)), var(--card) 60%); }
+.brand > div { min-width: 0; flex: 1; }
