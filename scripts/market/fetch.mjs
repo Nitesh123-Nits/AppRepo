@@ -142,6 +142,7 @@ async function fiiDii() {
     const h = await get('https://www.moneycontrol.com/stocks/marketstats/fii_dii_activity/index.php');
     const t = h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
     const i = t.search(/\d{1,2}-[A-Za-z]{3}-\d{4}/); dbg('moneycontrol fii', t.slice(Math.max(0, i - 200), i + 400));
+    const rj = h.search(/fii[_ ]?net|netPurchase|fiiNet|FII.{0,20}Net/i); dbg('moneycontrol fii raw', rj >= 0 ? h.slice(rj - 300, rj + 500) : 'no fii-net marker; tables=' + (h.match(/<table/gi) || []).length);
     // row: date, FII gross buy, gross sell, net, DII gross buy, gross sell, net
     const m = t.slice(i).match(/^(\d{1,2}-[A-Za-z]{3}-\d{4})\s+([\d,.]+)\s+([\d,.]+)\s+(-?[\d,.]+)\s+([\d,.]+)\s+([\d,.]+)\s+(-?[\d,.]+)/);
     if (!m) throw new Error('row not found');
@@ -204,22 +205,41 @@ async function ipos() {
     ['Groww (no GMP)', async () => {
       const j = await get('https://groww.in/v1/api/stocks_primary_market_data/v2/ipo/all', { type: 'json', headers: { Referer: 'https://groww.in/ipo' } });
       dbg('groww keys', Object.keys(j)); dbg('groww body', j);
-      const arr = [...(j.ipoList?.ACTIVE || j.active || []), ...(j.ipoList?.UPCOMING || j.upcoming || [])];
-      return arr.map(x => ({ name: x.companyName || x.searchId, price: toNum(x.maxPrice ?? x.issuePrice), gmp: null, gmpPct: null, type: x.isSme ? 'SME' : 'Mainboard',
+      const m = j.ipoCompanyListingOrderMap || j.ipoList || {}; dbg('groww groups', Object.fromEntries(Object.entries(m).map(([k, v]) => [k, (v || []).length])));
+      const arr = [...(m.ACTIVE || m.OPEN || []), ...(m.UPCOMING || []), ...(m.CLOSED || m.LISTING_SOON || []).slice(0, 6)];
+      return arr.map(x => ({ name: x.growwShortName || x.companyName || x.searchId, status: x.status || (x.additionalTxt || ''), price: toNum(x.maxPrice ?? x.issuePrice ?? x.minPrice), gmp: null, gmpPct: null, type: x.isSme ? 'SME' : 'Mainboard',
         dates: [x.biddingStartDate, x.biddingEndDate].filter(Boolean).join(' → '), listing: x.listingDate || '', subscription: toNum(x.subscriptionRate ?? x.totalSubscription), source: 'Groww' }));
     }],
   ];
-  for (const [name, fn] of tries) {
-    try {
-      const list = (await fn()).slice(0, 30);
-      if (!list.length) throw new Error('empty');
-      list.forEach(i => Object.assign(i, ipoVerdict(i)));
-      note('IPO GMP', true, `${name}: ${list.length} IPOs`);
-      return list;
-    } catch (e) { console.log(`  IPO via ${name}: ${e.message}`); }
+  const gmpSites = [
+    ['IPO Premium', 'https://ipopremium.in/'],
+    ['IPO Central', 'https://ipocentral.in/ipo-discussion/ipo-gmp/'],
+    ['IPOji', 'https://www.ipoji.com/ipo-gmp/'],
+    ['IPO Watch home', 'https://ipowatch.in/'],
+  ];
+  const results = {};
+  for (const [name, fn] of tries) { try { const r = await fn(); dbg(name + ' rows', r.length); if (r.length) results[name] = r; } catch (e) { console.log(`  IPO via ${name}: ${e.message}`); } }
+  for (const [name, url] of gmpSites) {
+    try { const h = await get(url); dbg(name + ' tables', (h.match(/<table/gi) || []).length + ' · ' + ((h.match(/<table[\s\S]*?<\/tr>/i) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 160)));
+      const r = parseIpoTables(h, name); if (r.length) results[name] = r; } catch (e) { console.log(`  GMP via ${name}: ${e.message}`); }
   }
-  note('IPO GMP', false, 'no free source answered');
-  return [];
+  const key = n => String(n || '').toLowerCase().replace(/\b(ltd|limited|ipo|sme|nse|bse|india|industries|the)\b/g, '').replace(/[^a-z0-9]/g, '').slice(0, 10);
+  const gmpSrc = Object.entries(results).find(([k, v]) => k !== 'Groww (no GMP)' && v.some(x => x.gmp != null));
+  const base = results['Groww (no GMP)'] || (gmpSrc ? gmpSrc[1] : []);
+  if (!base.length) { note('IPO GMP', false, 'no free source answered'); return []; }
+  const gmpMap = new Map((gmpSrc ? gmpSrc[1] : []).map(x => [key(x.name), x]));
+  const list = base.slice(0, 30).map(x => {
+    const g = gmpMap.get(key(x.name));
+    const gmp = g?.gmp ?? x.gmp ?? null, price = x.price ?? g?.price ?? null;
+    return { ...x, gmp, price, gmpPct: g?.gmpPct ?? x.gmpPct ?? (gmp != null && price ? gmp / price * 100 : null), subscription: x.subscription ?? g?.subscription ?? null, gmpSource: g ? gmpSrc[0] : null };
+  });
+  // GMP-only IPOs the calendar doesn't list yet
+  if (gmpSrc) for (const g of gmpSrc[1]) if (!list.some(x => key(x.name) === key(g.name)) && list.length < 40) list.push({ ...g, gmpSource: gmpSrc[0] });
+  list.forEach(i => Object.assign(i, ipoVerdict(i)));
+  const withGmp = list.filter(i => i.gmp != null).length;
+  note('IPOs', true, `${base === results['Groww (no GMP)'] ? 'Groww calendar' : gmpSrc[0]}: ${list.length} IPOs`);
+  note('IPO GMP', withGmp > 0, withGmp ? `${gmpSrc[0]}: GMP for ${withGmp}` : 'no GMP source answered — verdicts show "Watch"');
+  return list;
 }
 
 /* ------------------------------------------------------------------ news (RSS) */
