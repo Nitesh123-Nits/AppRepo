@@ -5,17 +5,21 @@
 set -euo pipefail
 PLATFORM=$1; shift || true
 VERSION=${VERSION:-1.0.0}; CODE=${VERSION_CODE:-1}
-IDS=${*:-$(node -p "require('./native/apps.json').map(a=>a.id).join(' ')")}
+# apps can limit their platforms in native/apps.json ("platforms": ["android"]); default = all
+IDS=${*:-$(node -p "require('./native/apps.json').filter(a=>!a.platforms||a.platforms.includes('$PLATFORM')).map(a=>a.id).join(' ')")}
 mkdir -p out
 for ID in $IDS; do
   NAME=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').name")
   FILE=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').file")
   APPID=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').appId")
+  # "nativeHttp": true → Capacitor native HTTP, so the app can call APIs without browser CORS (Market Pulse live quotes)
+  HTTP=$(node -p "require('./native/apps.json').find(a=>a.id==='$ID').nativeHttp ? 'true' : 'false'")
   echo "::group::$NAME ($PLATFORM)"
   node scripts/prepare-web.mjs "$ID"
   cat > capacitor.config.json <<JSON
 { "appId": "$APPID", "appName": "$NAME", "webDir": "www", "backgroundColor": "#0a0c11", "appendUserAgent": "nkApp",
-  "server": { "androidScheme": "https" }, "android": { "allowMixedContent": false }, "ios": { "contentInset": "never" } }
+  "server": { "androidScheme": "https" }, "android": { "allowMixedContent": false }, "ios": { "contentInset": "never" },
+  "plugins": { "CapacitorHttp": { "enabled": $HTTP } } }
 JSON
   rm -rf android ios assets && mkdir -p assets && cp native/icons/$ID/{icon-only,icon-foreground,icon-background,splash,splash-dark}.png assets/
   npx cap add "$PLATFORM"

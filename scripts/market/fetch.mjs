@@ -1,0 +1,287 @@
+#!/usr/bin/env node
+// Market Pulse data job: gathers free public market data, runs the shared model, writes JSON for the app.
+//   node scripts/market/fetch.mjs <out-dir>        → <out-dir>/latest.json, <out-dir>/history.json
+// Runs on a schedule in .github/workflows/market-data.yml and publishes to the `market-data` branch.
+// Every source is optional: failures are recorded in `sources` and the app labels missing data.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { computeOutlook, ipoVerdict } from '../../apps/market-pulse/model.js';
+
+const OUT = process.argv[2] || 'market-out';
+mkdirSync(OUT, { recursive: true });
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+const sources = [];
+const note = (name, ok, detail = '') => { sources.push({ name, ok, detail }); console.log(`${ok ? '✓' : '✗'} ${name}${detail ? ' — ' + detail : ''}`); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function get(url, { headers = {}, timeout = 20000, type = 'text' } = {}) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en-IN,en;q=0.9', Accept: type === 'json' ? 'application/json,text/plain,*/*' : '*/*', ...headers }, signal: ctl.signal, redirect: 'follow' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return type === 'json' ? await r.json() : await r.text();
+  } finally { clearTimeout(t); }
+}
+const toNum = s => { if (s == null) return null; const n = parseFloat(String(s).replace(/[₹,\s%]/g, '').replace(/[−–]/g, '-')); return isFinite(n) ? n : null; };
+const istNow = () => new Date(Date.now() + 5.5 * 3600e3);                  // wall-clock IST as a UTC Date
+const istDate = (d = istNow()) => d.toISOString().slice(0, 10);
+
+/* ------------------------------------------------------------------ symbols */
+export const SYMBOLS = {
+  india: [['^NSEI', 'Nifty 50'], ['^BSESN', 'Sensex'], ['^NSEBANK', 'Bank Nifty'], ['^CNXIT', 'Nifty IT'], ['NIFTY_FIN_SERVICE.NS', 'Fin Nifty'], ['^NSMIDCP', 'Nifty Next 50'], ['^INDIAVIX', 'India VIX']],
+  us: [['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['^DJI', 'Dow Jones'], ['^VIX', 'CBOE VIX']],
+  futures: [['ES=F', 'S&P 500 Fut'], ['NQ=F', 'Nasdaq Fut'], ['YM=F', 'Dow Fut']],
+  europe: [['^FTSE', 'FTSE 100'], ['^GDAXI', 'DAX'], ['^FCHI', 'CAC 40'], ['^STOXX50E', 'Euro Stoxx 50']],
+  asia: [['^N225', 'Nikkei 225'], ['^HSI', 'Hang Seng'], ['000001.SS', 'Shanghai'], ['^KS11', 'KOSPI'], ['^TWII', 'Taiwan'], ['^STI', 'Singapore STI'], ['^AXJO', 'ASX 200']],
+  macro: [['BZ=F', 'Brent Crude'], ['CL=F', 'WTI Crude'], ['GC=F', 'Gold'], ['SI=F', 'Silver'], ['INR=X', 'USD/INR'], ['DX-Y.NYB', 'Dollar Index'], ['^TNX', 'US 10Y Yield'], ['BTC-USD', 'Bitcoin']],
+};
+
+/* ------------------------------------------------------------------ Yahoo quotes */
+async function yahoo(sym) {
+  const e = encodeURIComponent(sym);
+  const hosts = ['query1', 'query2'];
+  for (const h of hosts) {
+    try {
+      const [d1, dm] = await Promise.all([
+        get(`https://${h}.finance.yahoo.com/v8/finance/chart/${e}?range=1d&interval=5m&includePrePost=false`, { type: 'json' }),
+        get(`https://${h}.finance.yahoo.com/v8/finance/chart/${e}?range=1mo&interval=1d`, { type: 'json' }),
+      ]);
+      const m = d1.chart.result[0].meta, r1 = d1.chart.result[0], rm = dm.chart.result[0];
+      const price = m.regularMarketPrice, prev = m.chartPreviousClose ?? m.previousClose;
+      const now = Date.now() / 1000, reg = m.currentTradingPeriod?.regular;
+      const marketOpen = !!(reg && now >= reg.start && now <= reg.end);
+      const ts = rm.timestamp || [], q = rm.indicators.quote[0];
+      const bars = ts.map((t, i) => ({ t, o: q.open[i], h: q.high[i], l: q.low[i], c: q.close[i] })).filter(b => b.c != null);
+      // last *completed* daily bar: today's bar is still forming while the market is open
+      const lastTradeDay = new Date((m.regularMarketTime || now) * 1000).toISOString().slice(0, 10);
+      const done = marketOpen ? bars.filter(b => new Date(b.t * 1000).toISOString().slice(0, 10) !== lastTradeDay) : bars;
+      const pb = done[done.length - 1] || {};
+      const intra = (r1.indicators.quote[0].close || []).filter(x => x != null);
+      return {
+        sym, price, prevClose: prev, chg: price - prev, chgPct: prev ? (price / prev - 1) * 100 : null,
+        high: m.regularMarketDayHigh, low: m.regularMarketDayLow, open: bars.length ? bars[bars.length - 1].o : null,
+        prevHigh: pb.h, prevLow: pb.l, prevDayClose: pb.c,
+        closes: bars.map(b => +b.c.toFixed(2)), spark: intra.filter((_, i) => i % 3 === 0).map(x => +x.toFixed(2)),
+        currency: m.currency, time: m.regularMarketTime, marketOpen, exchange: m.exchangeName,
+      };
+    } catch (err) { if (h === hosts[hosts.length - 1]) throw err; await sleep(400); }
+  }
+}
+
+async function allQuotes() {
+  const list = Object.values(SYMBOLS).flat();
+  const out = {}; let ok = 0;
+  for (let i = 0; i < list.length; i += 4) {
+    await Promise.all(list.slice(i, i + 4).map(async ([sym, name]) => {
+      try { out[sym] = { ...(await yahoo(sym)), name }; ok++; } catch (e) { console.log(`  quote ${sym}: ${e.message}`); }
+    }));
+    await sleep(250);
+  }
+  note('Yahoo Finance quotes', ok > 0, `${ok}/${list.length} symbols`);
+  return out;
+}
+
+/* ------------------------------------------------------------------ GIFT Nifty (tries several free sources) */
+async function giftNifty() {
+  const tries = [
+    ['Moneycontrol global indices', async () => {
+      const j = await get('https://priceapi.moneycontrol.com/technicalCompanyData/globalMarket/getGlobalIndicesListingData?view=overview&deviceType=W', { type: 'json', headers: { Referer: 'https://www.moneycontrol.com/' } });
+      const rows = JSON.stringify(j).match(/\{[^{}]*GIFT[^{}]*\}/i);
+      if (!rows) throw new Error('GIFT not listed');
+      const o = JSON.parse(rows[0]);
+      const price = toNum(o.lastprice ?? o.last_price ?? o.ltp ?? o.price), chg = toNum(o.change ?? o.chg), pct = toNum(o.percentchange ?? o.per_change ?? o.pchange);
+      if (price == null || pct == null) throw new Error('unparsed');
+      return { price, chg, chgPct: pct, asOf: o.lastupdated || o.time || null };
+    }],
+    ['Angel One', async () => {
+      const h = await get('https://www.angelone.in/indices/gift-nifty');
+      const t = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      const m = t.match(/Gift Nifty\s+([\d,]{5,}(?:\.\d+)?)\s*([+\-−][\d,]+(?:\.\d+)?)\s*\(\s*([\d.]+)%\s*\)/i);
+      if (!m) throw new Error('price not found');
+      const chg = toNum(m[2]), price = toNum(m[1]);
+      const at = t.match(/Price as of\s+([\d]{1,2} \w{3,9} \d{4} [\d:]{4,5})/i);
+      return { price, chg, chgPct: Math.sign(chg) * toNum(m[3]), asOf: at ? at[1] + ' IST' : null };
+    }],
+    ['NiftyTrader', async () => {
+      const h = await get('https://www.niftytrader.in/gift-nifty-live');
+      const t = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      const m = t.match(/GIFT Nifty[^\d]{0,60}?([\d,]{5,}\.\d+)\s*([+\-−][\d.]+)\s*\(?\s*([+\-−]?[\d.]+)%/i);
+      if (!m) throw new Error('price not found');
+      return { price: toNum(m[1]), chg: toNum(m[2]), chgPct: toNum(m[3]) ?? null, asOf: null };
+    }],
+  ];
+  for (const [name, fn] of tries) {
+    try {
+      const g = await fn();
+      if (g.price < 10000 || g.price > 60000) throw new Error('implausible price ' + g.price);
+      let stale = false;
+      if (g.asOf) { const t = Date.parse(g.asOf.replace(' IST', ' GMT+0530')); if (isFinite(t) && Date.now() - t > 20 * 3600e3) stale = true; }
+      note('GIFT Nifty', true, name + (stale ? ' (stale)' : ''));
+      return { ...g, stale, source: name };
+    } catch (e) { console.log(`  GIFT via ${name}: ${e.message}`); }
+  }
+  note('GIFT Nifty', false, 'no free source answered — opening estimate uses global cues');
+  return null;
+}
+
+/* ------------------------------------------------------------------ FII / DII (NSE) */
+async function fiiDii() {
+  try {
+    const r = await fetch('https://www.nseindia.com/', { headers: { 'User-Agent': UA, Accept: 'text/html' } });
+    const cookie = (r.headers.getSetCookie?.() || []).map(c => c.split(';')[0]).join('; ');
+    await sleep(600);
+    const j = await get('https://www.nseindia.com/api/fiidiiTradeReact', { type: 'json', headers: { Referer: 'https://www.nseindia.com/reports/fii-dii', Cookie: cookie } });
+    const f = j.find(x => /FII|FPI/i.test(x.category)), d = j.find(x => /DII/i.test(x.category));
+    const out = { date: f?.date || d?.date, fii: toNum(f?.netValue), dii: toNum(d?.netValue) };
+    if (out.fii == null) throw new Error('no FII row');
+    note('FII/DII flows (NSE)', true, out.date);
+    return out;
+  } catch (e) { note('FII/DII flows (NSE)', false, e.message); return null; }
+}
+
+/* ------------------------------------------------------------------ IPOs + GMP */
+function parseIpoTables(html, source) {
+  const out = [];
+  for (const tbl of html.match(/<table[\s\S]*?<\/table>/gi) || []) {
+    const rows = (tbl.match(/<tr[\s\S]*?<\/tr>/gi) || []).map(r => (r.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/gi) || []).map(c => c.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ').trim()));
+    if (rows.length < 2) continue;
+    const head = rows[0].map(h => h.toLowerCase());
+    const col = re => head.findIndex(h => re.test(h));
+    const iName = col(/ipo|name|company/), iGmp = col(/gmp|premium/), iPrice = col(/price|band/);
+    if (iName < 0 || iGmp < 0) continue;
+    const iGain = col(/gain|listing %|est/), iType = col(/type|segment|board/), iDate = col(/date|open|close/), iSub = col(/sub/);
+    for (const r of rows.slice(1)) {
+      const name = (r[iName] || '').replace(/\b(IPO|GMP)\b/gi, '').replace(/\s+/g, ' ').trim();
+      if (!name || name.length < 3) continue;
+      const price = toNum((r[iPrice] || '').split(/[-–to]+/).pop());
+      const gmp = toNum(r[iGmp]);
+      let gmpPct = toNum((r[iGain] || '').match(/[-\d.]+\s*%/)?.[0]);
+      if (gmpPct == null && gmp != null && price) gmpPct = gmp / price * 100;
+      out.push({ name, price, gmp, gmpPct, type: /sme/i.test(r.join(' ')) ? 'SME' : (r[iType] || 'Mainboard'), dates: iDate >= 0 ? r[iDate] : '', subscription: iSub >= 0 ? toNum(r[iSub]) : null, source });
+    }
+    if (out.length) break;
+  }
+  return out;
+}
+
+async function ipos() {
+  const y = istNow(), mon = y.getUTCMonth() + 1, yr = y.getUTCFullYear(), fy = mon >= 4 ? `${yr}-${String(yr + 1).slice(2)}` : `${yr - 1}-${String(yr).slice(2)}`;
+  const tries = [
+    ['InvestorGain', async () => {
+      for (const path of [`cloud/new/report/data-read/331/1/${mon}/${yr}/${fy}/0/all`, `cloud/report/data-read/331/1/${mon}/${yr}/${fy}/0/all`]) {
+        try {
+          const j = await get(`https://webnodejs.investorgain.com/${path}?search=&v=${Date.now() % 1e5}`, { type: 'json', headers: { Referer: 'https://www.investorgain.com/', Origin: 'https://www.investorgain.com' } });
+          const rows = j.reportTableData || j.data || [];
+          const out = rows.map(r => {
+            const strip = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            const name = strip(r.Name || r['IPO'] || r.name).replace(/\b(IPO|GMP|SME|BSE|NSE|[UOC])\b\s*$/g, '').trim();
+            const price = toNum(strip(r.Price || r['Price (₹)'] || r.price));
+            const gmpRaw = strip(r.GMP || r['GMP(₹)'] || r.gmp);
+            const gmp = toNum(gmpRaw.split('(')[0]);
+            const gmpPct = toNum((gmpRaw.match(/\(([-\d.]+)%\)/) || [])[1]) ?? (gmp != null && price ? gmp / price * 100 : null);
+            return { name, price, gmp, gmpPct, type: /sme/i.test(JSON.stringify(r)) ? 'SME' : 'Mainboard', dates: [strip(r.Open), strip(r.Close)].filter(Boolean).join(' → '), listing: strip(r.Listing || r['Listing']), subscription: toNum(strip(r.Sub || r.Subscription || r['Sub'])), source: 'InvestorGain' };
+          }).filter(x => x.name);
+          if (out.length) return out;
+        } catch (e) { console.log(`  InvestorGain ${path}: ${e.message}`); }
+      }
+      throw new Error('no rows');
+    }],
+    ['IPO Watch', async () => parseIpoTables(await get('https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/'), 'IPO Watch')],
+    ['Chittorgarh', async () => parseIpoTables(await get('https://www.chittorgarh.com/report/ipo-grey-market-premium-latest-mainboard-sme-ipo-gmp/56/'), 'Chittorgarh')],
+  ];
+  for (const [name, fn] of tries) {
+    try {
+      const list = (await fn()).slice(0, 30);
+      if (!list.length) throw new Error('empty');
+      list.forEach(i => Object.assign(i, ipoVerdict(i)));
+      note('IPO GMP', true, `${name}: ${list.length} IPOs`);
+      return list;
+    } catch (e) { console.log(`  IPO via ${name}: ${e.message}`); }
+  }
+  note('IPO GMP', false, 'no free source answered');
+  return [];
+}
+
+/* ------------------------------------------------------------------ news (RSS) */
+async function news() {
+  const feeds = [
+    ['Economic Times', 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms'],
+    ['Moneycontrol', 'https://www.moneycontrol.com/rss/marketreports.xml'],
+    ['LiveMint', 'https://www.livemint.com/rss/markets'],
+    ['Business Standard', 'https://www.business-standard.com/rss/markets-106.rss'],
+  ];
+  const items = []; let ok = 0;
+  await Promise.all(feeds.map(async ([src, url]) => {
+    try {
+      const x = await get(url);
+      for (const it of (x.match(/<item[\s\S]*?<\/item>/gi) || []).slice(0, 12)) {
+        const tag = t => { const m = it.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)<\\/${t}>`, 'i')); return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').trim() : ''; };
+        const title = tag('title'), link = tag('link'), t = Date.parse(tag('pubDate'));
+        if (title && link) items.push({ title, link, source: src, time: isFinite(t) ? t : null });
+      }
+      ok++;
+    } catch (e) { console.log(`  news ${src}: ${e.message}`); }
+  }));
+  note('News headlines (RSS)', ok > 0, `${ok}/${feeds.length} feeds`);
+  const seen = new Set();
+  return items.sort((a, b) => (b.time || 0) - (a.time || 0)).filter(i => { const k = i.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 40);
+}
+
+/* ------------------------------------------------------------------ global fear & greed (CNN) */
+async function fearGreed() {
+  try {
+    const j = await get('https://production.dataviz.cnn.io/index/fearandgreed/graphdata', { type: 'json', headers: { Referer: 'https://edition.cnn.com/', Origin: 'https://edition.cnn.com' } });
+    const f = j.fear_and_greed; note('US Fear & Greed (CNN)', true);
+    return { score: Math.round(f.score), rating: f.rating, prev: Math.round(f.previous_close) };
+  } catch (e) { note('US Fear & Greed (CNN)', false, e.message); return null; }
+}
+
+/* ------------------------------------------------------------------ session + track record */
+function session() {
+  const n = istNow(), dow = n.getUTCDay(), mins = n.getUTCHours() * 60 + n.getUTCMinutes();
+  if (dow === 0 || dow === 6) return { phase: 'weekend', label: 'Weekend · market closed' };
+  if (mins < 9 * 60) return { phase: 'pre', label: 'Pre-market' };
+  if (mins < 9 * 60 + 15) return { phase: 'preopen', label: 'Pre-open session' };
+  if (mins < 15 * 60 + 30) return { phase: 'open', label: 'Market open' };
+  return { phase: 'closed', label: 'Market closed for the day' };
+}
+
+function updateHistory(prev, d, outlook, ses) {
+  const h = prev && prev.days ? prev : { days: {} };
+  const today = istDate(), n = d.quotes['^NSEI'];
+  if (n && ses.phase !== 'weekend') {
+    const day = h.days[today] ||= {};
+    if (ses.phase === 'pre' || ses.phase === 'preopen' || !day.pred) {   // freeze the last pre-open call
+      if (ses.phase === 'pre' || ses.phase === 'preopen' || !day.pred) day.pred = { score: outlook.score, bias: outlook.bias, openPct: outlook.open?.pct ?? null, at: Date.now(), late: !(ses.phase === 'pre' || ses.phase === 'preopen') };
+    }
+    const tradedToday = n.time && istDate(new Date(n.time * 1000 + 5.5 * 3600e3)) === today;
+    if (tradedToday && n.prevClose) {
+      day.actual = { openPct: n.open ? +((n.open / n.prevClose - 1) * 100).toFixed(2) : null, closePct: +n.chgPct.toFixed(2), final: ses.phase === 'closed' };
+    }
+  }
+  const keys = Object.keys(h.days).sort().slice(-60); h.days = Object.fromEntries(keys.map(k => [k, h.days[k]]));
+  const graded = keys.map(k => h.days[k]).filter(x => x.pred && !x.pred.late && x.actual?.final && Math.abs(x.pred.score) >= 12);
+  const hits = graded.filter(x => Math.sign(x.pred.score) === Math.sign(x.actual.closePct)).length;
+  h.accuracy = { graded: graded.length, hits, rate: graded.length ? Math.round(hits / graded.length * 100) : null };
+  return h;
+}
+
+/* ------------------------------------------------------------------ main */
+const started = Date.now();
+const [quotes, gift, flows, ipoList, headlines, fg] = await Promise.all([allQuotes(), giftNifty(), fiiDii(), ipos(), news(), fearGreed()]);
+const data = { quotes, gift, fiiDii: flows };
+const outlook = computeOutlook(data);
+const ses = session();
+let history = null;
+try { history = JSON.parse(readFileSync(`${OUT}/history.json`, 'utf8')); } catch (e) { }
+history = updateHistory(history, data, outlook, ses);
+
+const latest = {
+  generatedAt: new Date().toISOString(), session: ses, symbols: SYMBOLS,
+  quotes, gift, fiiDii: flows, ipos: ipoList, news: headlines, fearGreed: fg, outlook,
+  accuracy: history.accuracy, sources, tookMs: Date.now() - started,
+};
+writeFileSync(`${OUT}/latest.json`, JSON.stringify(latest));
+writeFileSync(`${OUT}/history.json`, JSON.stringify(history));
+console.log(`\nOutlook: ${outlook.bias} (${outlook.score}) · confidence ${outlook.confidence}% · ${outlook.gapWord} ${outlook.open ? outlook.open.pts + ' pts via ' + outlook.open.basis : ''}`);
+console.log(`Wrote ${OUT}/latest.json (${(JSON.stringify(latest).length / 1024).toFixed(0)} KB) in ${latest.tookMs} ms`);
+if (!Object.keys(quotes).length) { console.error('No quotes at all — failing so the previous data stays published.'); process.exit(1); }

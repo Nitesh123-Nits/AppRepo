@@ -3,5 +3,6 @@
   {"id": "prod-diary", "name": "Prod Diary", "file": "Prod-Diary", "appId": "io.github.nitesh123nits.proddiary", "glyph": "P", "c1": "#f97316", "c2": "#f43f5e"},
   {"id": "wealth-os", "name": "Wealth OS", "file": "Wealth-OS", "appId": "io.github.nitesh123nits.wealthos", "glyph": "W", "c1": "#10b981", "c2": "#22d3ee"},
   {"id": "today", "name": "Today", "file": "Today", "appId": "io.github.nitesh123nits.today", "glyph": "T", "c1": "#f59e0b", "c2": "#ec4899"},
-  {"id": "sd-library", "name": "System Design Library", "file": "System-Design-Library", "appId": "io.github.nitesh123nits.sdlibrary", "glyph": "SD", "c1": "#6366f1", "c2": "#14b8a6"}
+  {"id": "sd-library", "name": "System Design Library", "file": "System-Design-Library", "appId": "io.github.nitesh123nits.sdlibrary", "glyph": "SD", "c1": "#6366f1", "c2": "#14b8a6"},
+  {"id": "market-pulse", "name": "Market Pulse", "file": "Market-Pulse", "appId": "io.github.nitesh123nits.marketpulse", "glyph": "MP", "c1": "#10b981", "c2": "#22d3ee", "platforms": ["android"], "nativeHttp": true}
 ]

@@ -1,6 +1,7 @@
 name: Build native apps
 
-# Builds separate Android, iOS, Windows, macOS and Linux apps for Ledger, Prod Diary, Wealth OS, Today and System Design Library
+# Builds separate Android, iOS, Windows, macOS and Linux apps for Ledger, Prod Diary, Wealth OS, Today and System Design Library,
+# plus Market Pulse (Android only)
 # (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
@@ -96,14 +97,15 @@ jobs:
       - name: Release notes
         run: |
           {
-          echo "## Ledger · Prod Diary · Wealth OS · Today · System Design Library: $VERSION"
-          echo "Five separate apps. Pick the file for your device:"
+          echo "## Ledger · Prod Diary · Wealth OS · Today · System Design Library · Market Pulse: $VERSION"
+          echo "Six separate apps (Market Pulse is Android only). Pick the file for your device:"
           echo
           echo "| App | 📱 Android | 💻 Windows | 🍎 Mac (M1–M4 / Intel) | 🍏 iPhone | 🐧 Linux |"
           echo "|---|---|---|---|---|---|"
           for f in Ledger Prod-Diary Wealth-OS Today System-Design-Library; do
             echo "| **${f//-/ }** | \`$f-Android-$VERSION.apk\` | \`$f-Setup-$VERSION.exe\` | \`$f-$VERSION-mac-arm64.dmg\` / \`-x64.dmg\` | \`$f-iOS-$VERSION-unsigned.ipa\` | \`$f-$VERSION.AppImage\` |"
           done
+          echo "| **Market Pulse** | \`Market-Pulse-Android-$VERSION.apk\` | — | — | — | — |"
           echo
           echo "**Install**"
           echo "- **Android:** open the APK on your phone → allow \"Install unknown apps\" → Install. Later versions install over it and keep your data."
@@ -118,7 +120,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: Ledger · Prod Diary · Wealth OS · Today · SD Library ${{ env.VERSION }}
+          name: Ledger · Prod Diary · Wealth OS · Today · SD Library · Market Pulse ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*

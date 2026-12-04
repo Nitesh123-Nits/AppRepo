@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>Market Pulse</title>
+<meta name="description" content="Daily market briefing: today's call for Nifty, GIFT Nifty, world indices, India VIX, IPO GMP verdicts and news.">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M2 13h4l2.5-6 4 12 3-8 1.8 2H22"/></svg></span>
+    <div><b>Market Pulse</b><small id="status">Loading…</small></div></div>
+  <button class="ib" id="btnRefresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+  <button class="ib" id="btnInfo" aria-label="Data sources"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="today" class="on"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 7h6v6"/></svg>Today</button>
+  <button data-tab="world"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>World</button>
+  <button data-tab="ipo"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .8-4.5 4.3 1 6.2L12 16.4 6.5 19.3l1-6.2L3 8.8 9 8z"/></svg>IPOs</button>
+  <button data-tab="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</button>
+</nav>
+
+<div id="sheet" class="sheet" hidden><div class="sheet-card"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

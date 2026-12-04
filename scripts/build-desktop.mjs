@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const builder = require('electron-builder');
-const apps = JSON.parse(readFileSync('native/apps.json', 'utf8')).filter(a => process.argv.length < 3 || process.argv.slice(2).includes(a.id));
+const apps = JSON.parse(readFileSync('native/apps.json', 'utf8')).filter(a => !a.platforms || a.platforms.includes('desktop'))
+  .filter(a => process.argv.length < 3 || process.argv.slice(2).includes(a.id));
 const version = process.env.VERSION || '1.0.0';
 for (const a of apps) {
   execSync(`node scripts/prepare-web.mjs ${a.id}`, { stdio: 'inherit' });
