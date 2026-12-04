@@ -1,6 +1,7 @@
 // Input validation. Each function returns an object of field -> message; empty = valid.
 
 import { isValidSellUnit, UNIT_TYPES } from './units.js';
+import { validatePacks } from './packs.js';
 
 const isMoney = (v) => Number.isInteger(v) && v >= 0;
 
@@ -16,6 +17,10 @@ export function validateProduct(p) {
   if (p.gstPct != null && !(Number.isFinite(p.gstPct) && p.gstPct >= 0 && p.gstPct <= 28)) e.gstPct = 'GST must be between 0 and 28';
   if (p.lowStock != null && !(Number.isInteger(p.lowStock) && p.lowStock >= 0)) e.lowStock = 'Low-stock level must be 0 or more';
   if (p.barcode != null && p.barcode !== '' && !/^[0-9A-Za-z\-]{4,32}$/.test(String(p.barcode))) e.barcode = 'Barcode looks invalid';
+  if (p.packs != null) {
+    if (!Array.isArray(p.packs)) e.packs = 'Packs must be a list';
+    else if (UNIT_TYPES[p.unitType]) { const pe = validatePacks(p.packs, p.unitType); if (pe.length) e.packs = pe[0]; }
+  }
   return e;
 }
 

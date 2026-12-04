@@ -23,6 +23,14 @@ export function priceLabel(p, price = p.salePrice) {
 
 export const qtyOf = (p, qty) => formatQty(qty, p.unitType, p.sellUnit);
 
+/** Rate text for a bill line: "₹450/Carton" when a pack rate was charged, else "₹10/pkt". */
+export const lineRate = (l) => (l.pack && l.amountOverride != null
+  ? `${formatINR(Math.round(l.amountOverride / l.pack.count))}/${l.pack.label}`
+  : `${formatINR(l.unitPrice)}/${perUnitLabel(l.sellUnit)}`);
+
+/** Quantity text for a bill line: "2 Carton (96 pkt)" when sold as packs, else "1.5 kg". */
+export const lineQty = (l) => (l.pack ? `${l.pack.count} ${l.pack.label} (${qtyOf(l, l.qty)})` : qtyOf(l, l.qty));
+
 /** Quantity in the product's sell unit as a plain number string ("2.5" kg). */
 export function inSellUnit(p, qty) {
   return String(Math.round((qty / unitFactor(p.sellUnit)) * 1000) / 1000);

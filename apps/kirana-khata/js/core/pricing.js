@@ -21,6 +21,7 @@ export function repriceLines(lines, productsById, special) {
     if (price === l.unitPrice) return { ...l, specialPrice: isSpecial };
     changed++;
     const next = { ...l, unitPrice: price, specialPrice: isSpecial };
+    if (l.pack) return next; // packs keep their contents (and carton rate, if one was used)
     if (l.amountOverride != null && price > 0) next.qty = Math.max(1, Math.round((l.amountOverride * l.factor) / price));
     return next;
   });

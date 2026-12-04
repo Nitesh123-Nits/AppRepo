@@ -164,6 +164,18 @@ const D = {
   addSpecialPrice: ['Add special price', 'ख़ास दाम जोड़ें'], noSpecialPrices: ['No special prices. This customer pays normal prices.', 'कोई ख़ास दाम नहीं। यह ग्राहक सामान्य दाम देता है।'],
   specialPricesHelp: ['Used automatically when this customer is added to a bill. Old bills keep the price they were sold at.', 'बिल में यह ग्राहक जोड़ते ही अपने आप लगेगा। पुराने बिल के दाम नहीं बदलते।'],
   useNormalPrice: ['Use normal price', 'सामान्य दाम लगाएँ'],
+  // packing units
+  dozen: ['Dozen', 'दर्जन'], packingUnits: ['Packing (bag, carton, tin…)', 'पैकिंग (बोरी, कार्टन, टिन…)'],
+  packingHintPiece: ['Dozen is always available. Add cartons, boxes or packs with how many pieces each holds.', 'दर्जन हमेशा मिलता है। कार्टन/डिब्बा जोड़ें और बताएँ कितने नग आते हैं।'],
+  packingHintLoose: ['Add bags (e.g. 50 kg) or tins (e.g. 15 L) to buy and sell by the bag or tin.', 'बोरी (जैसे 50 किलो) या टिन (जैसे 15 लीटर) जोड़ें, फिर बोरी/टिन में ख़रीदें-बेचें।'],
+  addPack: ['Add packing', 'पैकिंग जोड़ें'], editPack: ['Edit packing', 'पैकिंग बदलें'], packType: ['Type', 'प्रकार'], packName: ['Name', 'नाम'],
+  packNameHint: ['Shown on bills, e.g. "Bag", "Carton 48"', 'बिल पर दिखेगा, जैसे "बोरी", "कार्टन 48"'], piecesInPack: ['Pieces in one pack', 'एक पैक में कितने नग'],
+  contents: ['Contents', 'मात्रा'], weightVaries: ['Weight differs per bag (weigh when buying/selling)', 'हर बोरी का वज़न अलग (ख़रीद/बिक्री पर तौलें)'],
+  weightVariesShort: ['weight varies', 'वज़न अलग-अलग'], packSalePrice: ['Price for whole pack', 'पूरे पैक का दाम'],
+  packSalePriceHint: ['Optional, e.g. carton rate ₹450. Blank = pieces × unit price.', 'ज़रूरी नहीं, जैसे कार्टन रेट ₹450। खाली = नग × दाम।'], packRate: ['pack rate', 'पैक रेट'],
+  boughtIn: ['Bought in', 'किसमें आया'], numberOf: ['Number of', 'कितने'], nominal: ['Nominal', 'लिखा'], each: ['each', 'हर एक'],
+  eachBagWeight: ['Weight of each bag', 'हर बोरी का वज़न'], eachBagWeightHint: ['Type each bag\'s real weight, e.g. 51, 52, 50.5 — or leave blank to use the nominal weight.', 'हर बोरी का असली वज़न लिखें, जैसे 51, 52, 50.5 — या खाली छोड़ें।'],
+  weighed: ['weighed', 'तौला'], costWorksOut: ['Cost works out to', 'लागत आई'], actualWeight: ['actual weight', 'असली वज़न'], weighNext: ['weigh next', 'आगे तौलें'],
   // onboarding & app
   welcome: ['Welcome to Kirana Khata', 'किराना खाता में स्वागत है'], welcomeText: ['Billing, stock and udhaar for your shop. Works without internet. Your data stays on this phone.', 'आपकी दुकान का बिल, स्टॉक और उधार। बिना इंटरनेट चलता है। डेटा इसी फ़ोन में रहता है।'],
   tryDemo: ['Try with demo shop (30 items)', 'डेमो दुकान से देखें (30 सामान)'], startFresh: ['Start my shop (empty)', 'अपनी दुकान शुरू करें (खाली)'],

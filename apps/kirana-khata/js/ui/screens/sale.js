@@ -4,7 +4,7 @@ import { h, mount, sheet, toast, showError, debounce, field, confirmDialog } fro
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { store, refresh, frequentProducts, setSetting } from '../store.js';
-import { inr, pname, altName, priceLabel, qtyOf } from '../format.js';
+import { inr, pname, altName, priceLabel, qtyOf, lineQty } from '../format.js';
 import { qtyKeypad, amountKeypad } from '../keypad.js';
 import { scanBarcode } from '../scanner.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
@@ -113,7 +113,7 @@ export async function render(root, { go }) {
     showResults();
     input.blur();
     if (!isLoose(p)) {
-      const existing = cart.lines.find((l) => l.productId === p.id && l.amountOverride == null);
+      const existing = cart.lines.find((l) => l.productId === p.id && l.amountOverride == null && !l.pack);
       if (existing) existing.qty += 1;
       else cart.lines.push(newLine(p, 1));
       navigator.vibrate?.(15);
@@ -125,7 +125,7 @@ export async function render(root, { go }) {
     const base = newLine(p, 0);
     const r = await qtyKeypad(p, { stock, unitPrice: base.unitPrice });
     if (!r) return;
-    cart.lines.push({ ...base, qty: r.qty, amountOverride: r.amountOverride });
+    cart.lines.push({ ...base, qty: r.qty, amountOverride: r.amountOverride, pack: r.pack ?? null });
     afterChange();
     warnIfShort(p);
   }
@@ -171,7 +171,7 @@ export async function render(root, { go }) {
       return h('div', {},
         h('h3', {}, pname(p)),
         h('div', { class: 'card' },
-          h('div', { class: 'kv' }, h('span', {}, t('quantity')), h('span', { class: 'v' }, qtyOf(p, line.qty))),
+          h('div', { class: 'kv' }, h('span', {}, t('quantity')), h('span', { class: 'v' }, lineQty({ ...line, unitType: p.unitType, sellUnit: p.sellUnit }))),
           h('div', { class: 'kv' }, h('span', {}, t('pricePer')), h('span', { class: 'v' }, priceLabel(p, line.unitPrice))),
           line.discount ? h('div', { class: 'kv' }, h('span', {}, t('discount')), h('span', { class: 'v' }, `-${inr(line.discount)}`)) : null,
           h('div', { class: 'kv' }, h('span', {}, t('amount')), h('span', { class: 'v' }, inr(gross - line.discount))),
@@ -184,8 +184,8 @@ export async function render(root, { go }) {
     });
     if (action === 'qty') {
       const stock = (store.stock.get(p.id) ?? 0) - cartQty(p.id, line.key);
-      const r = await qtyKeypad(p, { qty: line.qty, amountOverride: line.amountOverride, unitPrice: line.unitPrice, stock });
-      if (r) { line.qty = r.qty; line.amountOverride = r.amountOverride; line.discount = Math.min(line.discount, gross(line)); }
+      const r = await qtyKeypad(p, { qty: line.qty, amountOverride: line.amountOverride, unitPrice: line.unitPrice, stock, pack: line.pack });
+      if (r) { line.qty = r.qty; line.amountOverride = r.amountOverride; line.pack = r.pack ?? null; line.discount = Math.min(line.discount, gross(line)); }
     } else if (action === 'price') {
       const normal = effectivePrice(p, specialMap);
       const v = await amountKeypad(`${t('pricePer')} ${p.sellUnit}`, { initial: line.unitPrice, allowZero: true,
@@ -207,7 +207,8 @@ export async function render(root, { go }) {
             toast(t('specialPriceSaved'), 'ok');
           } catch (e) { showError(e); }
         }
-        if (line.amountOverride != null) { line.qty = Math.max(1, Math.round((line.amountOverride * line.factor) / Math.max(1, v))); }
+        if (line.pack) line.amountOverride = null; // a typed unit price replaces the pack rate; contents stay
+        else if (line.amountOverride != null) { line.qty = Math.max(1, Math.round((line.amountOverride * line.factor) / Math.max(1, v))); }
         const cost = store.cost.get(p.id);
         if (isBelowCost(v, cost)) toast(`${t('belowCost')} (${inr(cost)})`, 'error');
       }
@@ -255,12 +256,14 @@ export async function render(root, { go }) {
         return h('div', { class: 'cartline' },
           h('button', { class: 'info', onclick: () => editLine(l) },
             h('div', { class: 'title ellipsis bold' }, pname(p)),
-            h('div', { class: 'sub muted small' }, `${qtyOf(p, l.qty)} × ${priceLabel(p, l.unitPrice)}${l.discount ? ` −${inr(l.discount)}` : ''}`),
+            h('div', { class: 'sub muted small' }, l.pack
+              ? `📦 ${l.pack.count} ${l.pack.label} (${qtyOf(p, l.qty)})${l.amountOverride != null ? ` · ${t('packRate')}` : ` × ${priceLabel(p, l.unitPrice)}`}${l.discount ? ` −${inr(l.discount)}` : ''}`
+              : `${qtyOf(p, l.qty)} × ${priceLabel(p, l.unitPrice)}${l.discount ? ` −${inr(l.discount)}` : ''}`),
             short ? h('div', { class: 'warnline' }, `⚠ ${t('stock')}: ${qtyOf(p, avail)}`) : null,
             below ? h('div', { class: 'warnline' }, `⚠ ${t('belowCost')}`) : null,
             l.specialPrice ? h('div', { class: 'tiny pos bold' }, `⭐ ${t('specialPrice')} · ${t('normal')} ${priceLabel(p)}`)
               : l.manualPrice ? h('div', { class: 'tiny muted' }, `✎ ${t('priceChanged')} · ${t('normal')} ${priceLabel(p)}`) : null),
-          !isLoose(p) && l.amountOverride == null
+          !isLoose(p) && l.amountOverride == null && !l.pack
             ? h('div', { class: 'stepper' },
               h('button', { 'aria-label': t('less'), onclick: () => step(l, -1) }, '−'),
               h('button', { 'aria-label': t('more'), onclick: () => step(l, 1) }, '+'))

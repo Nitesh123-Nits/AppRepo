@@ -73,6 +73,7 @@ export async function checkout({ lines, billDiscount = 0, paymentMode, customerI
         cogs,
         allocations: alloc.allocations,
         shortfall: alloc.shortfall,
+        pack: l.pack ? { id: l.pack.id, label: l.pack.label, count: l.pack.count } : null,
       });
     }
     const sale = {

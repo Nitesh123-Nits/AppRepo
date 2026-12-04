@@ -3,7 +3,7 @@
 
 import { shareOrDownload, downloadBlob, toast, IS_NATIVE } from './dom.js';
 import { t, getLang } from './i18n.js';
-import { inr, qtyOf } from './format.js';
+import { inr, qtyOf, lineQty, lineRate } from './format.js';
 import { formatDateTime, dayKey } from '../core/dates.js';
 import { perUnitLabel } from '../core/units.js';
 import { amountInWords } from '../core/money.js';
@@ -83,7 +83,7 @@ function columns(sale) {
   if (hasDisc) add('disc', 130, t('discount'));
   if (hasGst) add('gst', 100, 'GST%');
   add('rate', 190, t('rate'));
-  add('qty', 170, t('quantity'));
+  add('qty', sale.lines.some((l) => l.pack) ? 290 : 170, t('quantity')); // "1 Carton (48 pkt)" needs room
   cols.unshift({ key: 'item', label: t('itemCol'), align: 'left', x1: M + 60, x2: x - 16 });
   cols.unshift({ key: 'no', label: '#', align: 'left', x1: M + 10, x2: M + 60 });
   return cols;
@@ -102,8 +102,8 @@ function cell(l, key, i) {
   switch (key) {
     case 'no': return String(i + 1);
     case 'item': return lineName(l);
-    case 'qty': return qtyOf(l, l.qty);
-    case 'rate': return `${inr(l.unitPrice)}/${perUnitLabel(l.sellUnit)}`;
+    case 'qty': return lineQty(l);
+    case 'rate': return lineRate(l);
     case 'gst': return Number(l.gstPct) > 0 ? `${l.gstPct}%` : '—';
     case 'disc': return l.discount ? `−${inr(l.discount)}` : '—';
     case 'amount': return inr(l.net);

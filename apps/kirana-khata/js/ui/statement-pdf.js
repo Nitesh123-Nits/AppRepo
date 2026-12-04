@@ -2,7 +2,7 @@
 
 import { shareOrDownload, downloadBlob, toast, IS_NATIVE } from './dom.js';
 import { t, getLang } from './i18n.js';
-import { inr, qtyOf } from './format.js';
+import { inr, qtyOf, lineQty, lineRate } from './format.js';
 import { formatDate, formatDateTime, dayKey } from '../core/dates.js';
 import { perUnitLabel } from '../core/units.js';
 import { amountInWords } from '../core/money.js';
@@ -117,7 +117,7 @@ export function renderStatement(data, shop) {
       for (const l of s.lines) {
         ensure(34);
         text(c, `• ${lineName(l)}`, M + 40, y, { size: 21, max: 470 });
-        text(c, `${qtyOf(l, l.qty)} × ${inr(l.unitPrice)}/${perUnitLabel(l.sellUnit)}`, M + 560, y, { size: 21, color: C.muted, max: 300 });
+        text(c, `${lineQty(l)} × ${lineRate(l)}`, M + 560, y, { size: 21, color: C.muted, max: 300 });
         text(c, inr(l.net), AMT_X, y, { size: 21, align: 'right', color: C.muted });
         y += 32;
       }

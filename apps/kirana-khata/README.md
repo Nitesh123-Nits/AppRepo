@@ -6,6 +6,14 @@ An installable, fully offline PWA for a small Indian grocery shop. It is built f
 
 **Shop name and customer on bills:** when you start an empty shop, the app asks for the shop name, phone, address and UPI ID, which print on every bill. A reminder stays on the home screen until a name is set. Forgot to add the customer before checkout? Use **Add customer to this bill** on the success screen or on any Cash/UPI bill in **Bills**. This only labels the bill; money, stock and udhaar don't change.
 
+**Packing units (bag, carton, dozen, tin…):** stock is always counted in kg / L / pieces underneath, and each product can add packs in **Products → edit → Packing**:
+- **Bag**, e.g. 50 kg. Bags whose weight differs can be weighed: at Stock In, type each bag's real weight (51, 52, 50.5) and the stock gets the exact total. When a bag is sold, the app asks for its actual weight.
+- **Carton / box / pack** with pieces per pack, entered as pieces or dozens (e.g. 6 dozen = 72). An optional carton rate (e.g. ₹450) is used when selling a whole carton.
+- **Tin / can**, e.g. 15 L or 15 kg.
+- **Dozen** is built into every piece item.
+
+At Stock In, pick **Bought in: Bag / Carton / kg**, then enter the count, price per pack or per kg, or the bill total; the cost per kg or per piece is worked out. When selling, the keypad has 📦 pack buttons. Bills, PDFs and statements show lines like "1 Carton (48 pkt) × ₹450/Carton" or "1 Bag 50kg (51 kg)". Stock shows "2 Carton + 4 pkt" or "≈ 4.4 Bag".
+
 **Customer-specific prices:** a customer can have their own price for any product (**Udhaar → customer → ⭐ Special prices**). Adding them to a bill applies their prices automatically: lines are marked ⭐, and search results and tiles show their price. Removing the customer restores normal prices. If you change a price by hand on a customer's bill, the app asks whether to **Remember** it for that customer or use it **Only this bill**. Old bills keep the price they were sold at. Every change is recorded in the product's price history.
 
 **Customer statements:** add a customer to any bill (Cash, UPI or Udhaar) with **+ Customer** on the sale screen. Then **Udhaar → tap a customer** shows totals for This month / Last 3 months / All time: everything they bought, item by item, what they paid and what is pending. **Share statement** sends the A4 statement PDF to any app through the share sheet; **Save PDF** saves it to the phone. The PDF lists every bill with its items, payments received, the running pending balance, a product summary and the UPI ID to pay.
@@ -75,6 +83,7 @@ js/core/   Pure functions: no DOM, no storage. All business rules live here.
   stock.js      ledger → stock, ledger/batch invariant, valuation, expiry
   billing.js    bill totals, line + bill discounts, round-off, profit, GST breakup
   statement.js  customer statement: bills with items, paid vs udhaar, running pending
+  packs.js      packing units: bags (variable weight), cartons, dozen, tins
   pricing.js    customer special price vs normal price, cart re-pricing
   pdf.js        minimal PDF writer (one JPEG page image per page, no library)
   ledgers.js    udhaar and supplier balances, WhatsApp text/link

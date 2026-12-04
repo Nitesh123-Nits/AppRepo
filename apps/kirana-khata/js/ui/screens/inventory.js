@@ -7,6 +7,7 @@ import { store, refresh } from '../store.js';
 import { inr, pname, altName, priceLabel, qtyOf, pct } from '../format.js';
 import { qtyKeypad } from '../keypad.js';
 import { productForm } from './products.js';
+import { describeInPacks } from '../../core/packs.js';
 import { inventoryRows, productDetail, adjustStock } from '../../app/inventory.js';
 import { searchProducts, indexProduct } from '../../core/search.js';
 import { formatDateTime, formatDate, daysUntil } from '../../core/dates.js';
@@ -93,7 +94,8 @@ export async function detailSheet(productId, { go } = {}) {
         h('h3', {}, pname(p), p.active ? null : h('span', { class: 'badge', style: 'margin-left:8px' }, t('inactive'))),
         h('div', { class: 'card' },
           h('div', { class: 'row between' },
-            h('div', {}, h('div', { class: 'muted small' }, t('inStock')), h('div', { class: `big-number ${d.qty < 0 ? 'neg' : ''}` }, qtyOf(p, d.qty))),
+            h('div', {}, h('div', { class: 'muted small' }, t('inStock')), h('div', { class: `big-number ${d.qty < 0 ? 'neg' : ''}` }, qtyOf(p, d.qty)),
+              d.qty > 0 && describeInPacks(p, d.qty, (q) => qtyOf(p, q)) ? h('div', { class: 'small muted' }, describeInPacks(p, d.qty, (q) => qtyOf(p, q))) : null),
             h('div', { class: 'right' }, h('div', { class: 'muted small' }, t('salePrice')), h('div', { class: 'bold' }, priceLabel(p)),
               store.cost.get(p.id) ? h('div', { class: 'small muted' }, `${t('buy')} ${priceLabel(p, store.cost.get(p.id))}`) : null)),
           d.owed ? h('div', { class: 'banner warn', style: 'margin-top:10px' }, `${t('owedExplain')} ${qtyOf(p, d.owed)}`) : null),
@@ -169,6 +171,7 @@ export async function render(root, { params, go }) {
           h('div', { class: 'sub ellipsis' }, [`${inr(r.costValue)} ${t('atCost')}`, `${t('margin')} ${pct(r.marginPct)}`, r.nextExpiry ? `${t('exp')} ${r.nextExpiry}` : null].filter(Boolean).join(' · '))),
         h('div', { class: 'end' },
           h('div', { class: `bold num ${r.qty < 0 ? 'neg' : ''}` }, qtyOf(p, r.qty)),
+          r.qty > 0 && describeInPacks(p, r.qty, (q) => qtyOf(p, q)) ? h('div', { class: 'tiny muted' }, describeInPacks(p, r.qty, (q) => qtyOf(p, q))) : null,
           r.status !== 'ok' ? h('span', { class: `badge ${STATUS_BADGE[r.status]}` }, t(`status_${r.status}`))
             : r.expiryDays != null && r.expiryDays <= 7 ? h('span', { class: 'badge warn' }, r.expiryDays < 0 ? t('expired') : `${t('exp')} ${r.expiryDays}d`)
               : r.dead ? h('span', { class: 'badge' }, t('deadStock')) : null));

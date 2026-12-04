@@ -7,6 +7,7 @@ import { store, refresh } from '../store.js';
 import { inr, pname, altName, priceLabel, qtyOf, inSellUnit } from '../format.js';
 import { scanBarcode } from '../scanner.js';
 import { detailSheet } from './inventory.js';
+import { packsEditor } from '../packs-ui.js';
 import { createProduct, updateProduct, setActive, importProducts, categories } from '../../app/catalog.js';
 import { addOpeningStock } from '../../app/inventory.js';
 import { parseProductCsv, productCsvTemplate } from '../../core/csv.js';
@@ -39,12 +40,14 @@ export async function productForm(existing, preset = {}) {
     const barcode = h('input', { class: 'input', value: p.barcode ?? '', inputmode: 'numeric' });
     const unitLabels = h('span');
     const lockedUnits = !!existing && (store.stock.has(existing.id));
+    const packs = (p.packs ?? []).map((x) => ({ ...x }));
+    const packEd = packsEditor(() => ({ unitType, sellUnit }), packs);
 
     const drawUnits = () => {
       mount(unitBox,
         h('div', { class: 'field' }, h('span', {}, t('soldAs')),
           lockedUnits ? h('div', { class: 'muted' }, `${t(`ut_${unitType}`)} · ${sellUnit} (${t('unitLocked')})`)
-            : h('div', { class: 'seg' }, Object.keys(UNIT_TYPES).map((u) => h('button', { type: 'button', 'aria-pressed': String(u === unitType), onclick: () => { unitType = u; sellUnit = UNIT_TYPES[u].sellUnits[0]; drawUnits(); } }, t(`ut_${u}`))))),
+            : h('div', { class: 'seg' }, Object.keys(UNIT_TYPES).map((u) => h('button', { type: 'button', 'aria-pressed': String(u === unitType), onclick: () => { unitType = u; sellUnit = UNIT_TYPES[u].sellUnits[0]; drawUnits(); packEd.clearIncompatible(); } }, t(`ut_${u}`))))),
         lockedUnits ? null : h('div', { class: 'field' }, h('span', {}, t('priceUnit')),
           h('div', { class: 'seg' }, UNIT_TYPES[unitType].sellUnits.map((su) => h('button', { type: 'button', 'aria-pressed': String(su === sellUnit), onclick: () => { sellUnit = su; drawUnits(); } }, `${t('per')} ${perUnitLabel(su)}`)))));
       unitLabels.textContent = perUnitLabel(sellUnit);
@@ -61,6 +64,7 @@ export async function productForm(existing, preset = {}) {
         gstPct: gst.value.trim() === '' ? null : Number(gst.value),
         lowStock: low.value.trim() === '' ? 0 : parseQty(low.value, sellUnit),
         barcode: barcode.value.trim() || null,
+        packs,
       };
       if (draft.salePrice == null) { errors.textContent = t('salePriceRequired'); return; }
       if ([draft.salePrice, draft.mrp, draft.lastBuyPrice].some((v) => Number.isNaN(v)) || Number.isNaN(draft.lowStock)) { errors.textContent = t('checkNumbers'); return; }
@@ -87,6 +91,7 @@ export async function productForm(existing, preset = {}) {
       h('div', { class: 'grid2' }, field(t('salePrice'), sale), field(t('mrp'), mrp)),
       h('div', { class: 'grid2' }, field(t('buyPrice'), buy), field(t('gstPct'), gst)),
       h('div', { class: 'grid2' }, field(t('lowStockAt'), low), existing ? h('div') : field(t('openingStock'), opening)),
+      packEd.el,
       field(t('barcode'), h('div', { class: 'row' }, h('div', { class: 'grow' }, barcode),
         h('button', { type: 'button', class: 'btn soft', html: icon.scan, 'aria-label': t('scan'), onclick: async () => { const c = await scanBarcode(); if (c) barcode.value = c; } }))),
       errors,

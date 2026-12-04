@@ -27,7 +27,8 @@ export async function recordPurchase(input) {
       const factor = unitFactor(product.sellUnit);
       stored.push({
         productId: product.id, name: product.name, qty: l.qty, unitCost: l.unitCost, factor,
-        lineTotal: costOf(l.qty, l.unitCost, factor), expiry: l.expiry || null, batchNo: l.batchNo || '',
+        lineTotal: Number.isInteger(l.lineTotal) && l.lineTotal >= 0 ? l.lineTotal : costOf(l.qty, l.unitCost, factor), expiry: l.expiry || null, batchNo: l.batchNo || '',
+        pack: l.pack ? { id: l.pack.id, label: l.pack.label, count: l.pack.count, ...(l.pack.weights ? { weights: l.pack.weights } : {}) } : null,
       });
     }
     const total = stored.reduce((s, l) => s + l.lineTotal, 0);

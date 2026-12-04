@@ -4,7 +4,7 @@ import { h, mount, sheet, toast, showError, field, debounce } from '../dom.js';
 import { t, getLang } from '../i18n.js';
 import { icon } from '../icons.js';
 import { store } from '../store.js';
-import { inr, qtyOf } from '../format.js';
+import { inr, qtyOf, lineQty } from '../format.js';
 import { amountKeypad } from '../keypad.js';
 import { addCustomer, receivePayment, customersWithBalance, customerStatement, customerStatementData } from '../../app/credit.js';
 import { shareStatementPdf, downloadStatementPdf } from '../statement-pdf.js';
@@ -136,7 +136,7 @@ export async function statement(customerId, refreshList = () => {}) {
               h('div', { class: 'grow' },
                 h('div', { class: 'title' }, `${t('billNo')} #${e.sale.id}`, h('span', { class: `badge ${e.udhaar ? 'accent' : 'ok'}`, style: 'margin-left:6px' }, e.mode === 'UDHAAR' ? t('udhaar') : e.mode === 'CASH' ? t('cash') : 'UPI')),
                 h('div', { class: 'sub' }, formatDateTime(e.at)),
-                h('div', { class: 'small', style: 'margin-top:4px' }, e.sale.lines.map((l) => h('div', { class: 'muted' }, `• ${l.name} — ${qtyOf(l, l.qty)} · ${inr(l.net)}`)))),
+                h('div', { class: 'small', style: 'margin-top:4px' }, e.sale.lines.map((l) => h('div', { class: 'muted' }, `• ${l.name} — ${lineQty(l)} · ${inr(l.net)}`)))),
               h('div', { class: 'end' },
                 h('div', { class: 'bold num' }, inr(e.amount)),
                 h('div', { class: `tiny ${e.udhaar ? 'neg' : 'pos'}` }, e.udhaar ? `${t('udhaar')} +${inr(e.udhaar)}` : `${t('paid')} ${inr(e.paid)}`),

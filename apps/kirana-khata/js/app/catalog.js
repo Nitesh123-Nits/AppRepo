@@ -8,7 +8,7 @@ import { MOVEMENT } from '../core/stock.js';
 
 const DEFAULTS = {
   hindiName: '', category: 'General', barcode: null, mrp: null, gstPct: null, lowStock: 0, keywords: '',
-  active: true, lastBuyPrice: null,
+  active: true, lastBuyPrice: null, packs: [],
 };
 
 function clean(p) {
@@ -17,6 +17,7 @@ function clean(p) {
   out.hindiName = String(out.hindiName ?? '').trim();
   out.category = String(out.category || 'General').trim();
   out.barcode = out.barcode ? String(out.barcode).trim() : null;
+  out.packs = Array.isArray(out.packs) ? out.packs.map((p) => ({ ...p, label: String(p.label ?? '').trim() })) : [];
   return out;
 }
 

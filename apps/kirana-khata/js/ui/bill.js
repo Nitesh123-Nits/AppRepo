@@ -2,7 +2,7 @@
 
 import { h, shareOrDownload, toast } from './dom.js';
 import { t, getLang } from './i18n.js';
-import { inr, qtyOf } from './format.js';
+import { inr, qtyOf, lineQty, lineRate } from './format.js';
 import { formatDateTime } from '../core/dates.js';
 import { perUnitLabel } from '../core/units.js';
 import { whatsappLink } from '../core/ledgers.js';
@@ -18,9 +18,9 @@ export function billText(sale, shop, customer) {
   if (customer) out.push(`${t('customer')}: ${customer.name}`);
   out.push('------------------------');
   for (const l of sale.lines) {
-    const qty = qtyOf(l, l.qty);
+    const qty = lineQty(l);
     out.push(`${lineName(l)}`);
-    out.push(`  ${qty} × ${inr(l.unitPrice)}/${perUnitLabel(l.sellUnit)} = ${inr(l.gross)}${l.discount ? ` (-${inr(l.discount)})` : ''}`);
+    out.push(`  ${qty} × ${lineRate(l)} = ${inr(l.gross)}${l.discount ? ` (-${inr(l.discount)})` : ''}`);
   }
   out.push('------------------------');
   if (sale.lineDiscounts + sale.billDiscount > 0) out.push(`${t('discount')}: -${inr(sale.lineDiscounts + sale.billDiscount)}`);
@@ -49,7 +49,7 @@ export async function billImage(sale, shop, customer) {
   push('', '', 'rule');
   for (const l of sale.lines) {
     push(lineName(l), inr(l.gross), 'item');
-    push(`${qtyOf(l, l.qty)} × ${inr(l.unitPrice)}/${perUnitLabel(l.sellUnit)}${l.discount ? `  −${inr(l.discount)}` : ''}`, '', 'muted');
+    push(`${lineQty(l)} × ${lineRate(l)}${l.discount ? `  −${inr(l.discount)}` : ''}`, '', 'muted');
   }
   push('', '', 'rule');
   push(t('subtotal'), inr(sale.subtotal));
@@ -117,7 +117,7 @@ export function printBill(sale, shop, customer) {
   lines.push('-'.repeat(W));
   for (const l of sale.lines) {
     lines.push(l.name.slice(0, W));
-    lines.push(pad(`  ${qtyOf(l, l.qty)} x ${inr(l.unitPrice)}`, inr(l.net)));
+    lines.push(pad(`  ${lineQty(l)} x ${lineRate(l)}`, inr(l.net)));
   }
   lines.push('-'.repeat(W));
   if (sale.lineDiscounts + sale.billDiscount) lines.push(pad('Discount', `-${inr(sale.lineDiscounts + sale.billDiscount)}`));

@@ -71,13 +71,24 @@ export async function seedDemo({ now = Date.now(), days = 21, onProgress = () =>
   const start = addDays(today, -days);
   const at = (dayOffset, hour, minute = 0) => start + dayOffset * 86400000 + (hour * 60 + minute) * 60000;
 
+  // Packing units for the demo (bags vary in weight; cartons have a carton rate)
+const BAG50 = { id: 'bag50', kind: 'bag', label: 'Bag 50kg', qty: 50000, variable: true, salePrice: null };
+const DEMO_PACKS = {
+  'Loose Chakki Atta': [BAG50], 'Sona Masoori Rice': [BAG50], 'Basmati Rice': [{ ...BAG50, id: 'bag25', label: 'Bag 25kg', qty: 25000 }], Sugar: [BAG50],
+  'Parle-G 80g': [{ id: 'ctn', kind: 'carton', label: 'Carton', qty: 48, variable: false, salePrice: R(450) }],
+  'Maggi Noodles 70g': [{ id: 'ctn', kind: 'carton', label: 'Carton', qty: 96, variable: false, salePrice: R(1380) }],
+  'Britannia Good Day': [{ id: 'ctn', kind: 'carton', label: 'Carton', qty: 24, variable: false, salePrice: null }],
+  Eggs: [{ id: 'tray', kind: 'crate', label: 'Tray', qty: 30, variable: false, salePrice: R(200) }],
+  'Kachi Ghani Mustard Oil (loose)': [{ id: 'tin15', kind: 'tin', label: 'Tin 15L', qty: 15000, variable: false, salePrice: R(2450) }],
+};
+
   const ids = [];
   for (const it of ITEMS) {
     const [name, hindiName, category, unitType, sellUnit, sale, mrp, buy, low, keywords, gst] = it;
     const f = unitFactor(sellUnit);
     ids.push(await createProduct({
       name, hindiName, category, unitType, sellUnit, salePrice: R(sale), mrp: mrp == null ? null : R(mrp),
-      lastBuyPrice: null, gstPct: gst, lowStock: low * f, keywords, active: true,
+      lastBuyPrice: null, gstPct: gst, lowStock: low * f, keywords, active: true, packs: DEMO_PACKS[name] ?? [],
       barcode: unitType === 'piece' ? `89000000${String(ids.length + 1).padStart(5, '0')}` : null,
     }, start - 3600000));
   }

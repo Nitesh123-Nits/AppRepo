@@ -10,6 +10,7 @@ import { recordPurchase, suppliersWithDues, addSupplier } from '../../app/purcha
 import { purchases as purchaseRepo } from '../../data/repos.js';
 import { searchProducts } from '../../core/search.js';
 import { suggestSalePrice } from '../../core/validation.js';
+import { packsFor, packToBase, sumWeights, unitCostFromTotal } from '../../core/packs.js';
 import { toPaise, paiseToInput } from '../../core/money.js';
 import { parseQty, unitFactor, amountFor, perUnitLabel } from '../../core/units.js';
 import { dayKey, dayStart, formatDateTime } from '../../core/dates.js';
@@ -44,54 +45,159 @@ export async function pickProduct(title = t('chooseProduct')) {
 }
 
 /** Edit one purchase line: qty in sell units, buy price per unit (or line total), expiry, new sale price. */
+/** Parse "51, 52 50.5" into base units (grams for kg items). */
+function parseWeights(text, unit) {
+  return String(text ?? '').split(/[\s,;+]+/).filter(Boolean).map((w) => parseQty(w, unit));
+}
+
+/**
+ * Edit one purchase line. Buy in the sell unit (kg / pkt) or in a pack (Bag, Carton, Tin…);
+ * bags whose weight varies take each bag's actual weight. Price per pack or per unit, or line total.
+ */
 function lineSheet(p, line = {}) {
   const f = unitFactor(p.sellUnit);
   const unit = perUnitLabel(p.sellUnit);
   const lastBuy = store.cost.get(p.id);
+  const packs = packsFor(p);
+  const own = Array.isArray(p.packs) ? p.packs : [];
+  let buyUnit = line.pack?.id ?? (line.productId ? 'base' : own[0]?.id ?? 'base');
+  let priceMode = buyUnit !== 'base' ? 'pack' : 'unit';
+  const pack = () => (buyUnit === 'base' ? null : packs.find((x) => x.id === buyUnit));
+
   return sheet((close) => {
-    const qty = h('input', { class: 'input', inputmode: 'decimal', value: line.qty ? inSellUnit(p, line.qty) : '', autofocus: true });
-    const price = h('input', { class: 'input', inputmode: 'decimal', value: line.unitCost != null ? paiseToInput(line.unitCost) : lastBuy ? paiseToInput(lastBuy) : '' });
-    const total = h('input', { class: 'input', inputmode: 'decimal' });
+    const count = h('input', { class: 'input', inputmode: 'decimal', autofocus: true,
+      value: line.pack ? String(line.pack.count) : line.qty ? inSellUnit(p, line.qty) : '' });
+    const weights = h('input', { class: 'input', inputmode: 'decimal', placeholder: '51, 52, 50.5',
+      value: line.pack?.weights ? line.pack.weights.map((w) => inSellUnit(p, w)).join(', ') : '' });
+    const price = h('input', { class: 'input', inputmode: 'decimal' });
+    const total = h('input', { class: 'input', inputmode: 'decimal', value: line.lineTotal != null ? paiseToInput(line.lineTotal) : '' });
     const expiry = h('input', { class: 'input', type: 'date', value: line.expiry ?? '' });
     const batchNo = h('input', { class: 'input', value: line.batchNo ?? '' });
     const sale = h('input', { class: 'input', inputmode: 'decimal', value: paiseToInput(line.newSalePrice ?? p.salePrice) });
     const suggestBox = h('div', { class: 'hint' });
+    const qtyInfo = h('div', { class: 'hint bold' });
     const err = h('div', { class: 'err' });
+    const unitBox = h('div');
+    const fields = h('div');
 
-    const parsed = () => ({ q: parseQty(qty.value, p.sellUnit), c: toPaise(price.value) });
-    const recalc = (from) => {
-      const { q, c } = parsed();
+    /** {count, base, weights} from the inputs; base is in base units. */
+    const amounts = () => {
+      const pk = pack();
+      if (!pk) { const q = parseQty(count.value, p.sellUnit); return { count: q, base: q, weights: null }; }
+      const ws = pk.variable ? parseWeights(weights.value, p.sellUnit) : [];
+      if (ws.length) {
+        if (ws.some((w) => !Number.isFinite(w) || w <= 0)) return { count: NaN, base: NaN, weights: null };
+        return { count: ws.length, base: sumWeights(ws), weights: ws };
+      }
+      const n = Number(count.value);
+      if (!Number.isInteger(n) || n <= 0) return { count: NaN, base: NaN, weights: null };
+      return { count: n, base: packToBase(pk, n), weights: null };
+    };
+    /** {unitCost per sell unit, lineTotal} from price/total inputs. */
+    const money = (from) => {
+      const { count: n, base } = amounts();
+      if (!(base > 0)) return null;
       if (from === 'total') {
         const tot = toPaise(total.value);
-        if (Number.isFinite(q) && q > 0 && Number.isFinite(tot)) price.value = paiseToInput(Math.round((tot * f) / q));
-      } else if (Number.isFinite(q) && Number.isFinite(c)) total.value = paiseToInput(amountFor(q, c, f));
-      const cc = toPaise(price.value);
+        if (!Number.isFinite(tot)) return null;
+        return { unitCost: unitCostFromTotal(tot, base, f), lineTotal: tot };
+      }
+      const pr = toPaise(price.value);
+      if (!Number.isFinite(pr)) return null;
+      if (priceMode === 'pack' && pack()) return { unitCost: unitCostFromTotal(pr * n, base, f), lineTotal: pr * n };
+      return { unitCost: pr, lineTotal: amountFor(base, pr, f) };
+    };
+    let lastFrom = line.lineTotal != null ? 'total' : 'price';
+
+    const prefillPrice = () => {
+      const pk = pack();
+      const perUnit = line.unitCost ?? lastBuy;
+      if (perUnit == null) { price.value = ''; return; }
+      price.value = priceMode === 'pack' && pk ? paiseToInput(Math.round((perUnit * pk.qty) / f)) : paiseToInput(perUnit);
+    };
+
+    const recalc = (from = lastFrom) => {
+      lastFrom = from;
+      const pk = pack();
+      const { count: n, base, weights: ws } = amounts();
+      qtyInfo.textContent = base > 0
+        ? (pk ? `= ${qtyOf(p, base)}${ws ? ` (${n} ${pk.label}, ${t('weighed')})` : ` (${n} × ${qtyOf(p, pk.qty)})`}` : `= ${qtyOf(p, base)}`)
+        : '';
+      const m = money(from);
+      if (m) {
+        if (from === 'total') price.value = priceMode === 'pack' && pk ? paiseToInput(Math.round(m.lineTotal / n)) : paiseToInput(m.unitCost);
+        else total.value = paiseToInput(m.lineTotal);
+      }
+      const cc = m?.unitCost;
       if (Number.isFinite(cc) && cc > 0) {
         const sug = suggestSalePrice({ newBuyPrice: cc, lastBuyPrice: lastBuy, currentSalePrice: p.salePrice, mrp: p.mrp, defaultMarkupPct: store.settings.defaultMarkupPct ?? 10 });
-        suggestBox.replaceChildren(`${t('suggested')}: `, h('button', { type: 'button', class: 'btn sm soft', onclick: () => { sale.value = paiseToInput(sug.price); } }, `${inr(sug.price)}/${unit}`), ` (${sug.markupPct}% ${t('markup')})`);
+        suggestBox.replaceChildren(`${t('costWorksOut')} ${inr(cc)}/${unit} · ${t('suggested')}: `, h('button', { type: 'button', class: 'btn sm soft', onclick: () => { sale.value = paiseToInput(sug.price); } }, `${inr(sug.price)}/${unit}`), ` (${sug.markupPct}% ${t('markup')})`);
       } else suggestBox.replaceChildren();
     };
-    qty.addEventListener('input', () => recalc('qty'));
+
+    const drawUnits = () => {
+      if (!packs.length) { mount(unitBox); return; }
+      mount(unitBox, h('div', { class: 'field' }, h('span', {}, t('boughtIn')),
+        h('div', { class: 'chips', style: 'flex-wrap:wrap' },
+          [['base', unit], ...packs.map((pk) => [pk.id, `${pk.label} · ${qtyOf(p, pk.qty)}`])].map(([v, l]) =>
+            h('button', { type: 'button', class: 'chip', 'aria-pressed': String(v === buyUnit), onclick: () => {
+              buyUnit = v;
+              priceMode = v === 'base' ? 'unit' : 'pack';
+              count.value = '';
+              weights.value = '';
+              total.value = '';
+              drawUnits(); drawFields(); prefillPrice(); recalc('price');
+            } }, l)))));
+    };
+    const drawFields = () => {
+      const pk = pack();
+      const priceSeg = pk ? h('div', { class: 'seg', style: 'margin-bottom:8px' }, [['pack', `₹ / ${pk.label}`], ['unit', `₹ / ${unit}`]].map(([v, l]) =>
+        h('button', { type: 'button', 'aria-pressed': String(v === priceMode), onclick: () => { priceMode = v; prefillPrice(); drawFields(); recalc('price'); } }, l))) : null;
+      mount(fields,
+        pk?.variable
+          ? h('div', {},
+            field(`${t('numberOf')} ${pk.label}`, count, { hint: `${t('nominal')} ${qtyOf(p, pk.qty)} ${t('each')}` }),
+            field(`${t('eachBagWeight')} (${unit})`, weights, { hint: t('eachBagWeightHint') }))
+          : field(pk ? `${t('numberOf')} ${pk.label}` : `${t('quantity')} (${unit})`, count),
+        qtyInfo,
+        priceSeg,
+        field(pk && priceMode === 'pack' ? `${t('buyPrice')} ₹ / ${pk.label}` : `${t('buyPrice')} ₹ / ${unit}`, price),
+        field(t('lineTotalOptional'), total, { hint: t('lineTotalHint') }));
+    };
+
+    count.addEventListener('input', () => recalc());
+    weights.addEventListener('input', () => {
+      const ws = parseWeights(weights.value, p.sellUnit).filter((w) => w > 0);
+      if (ws.length) count.value = String(ws.length);
+      recalc();
+    });
     price.addEventListener('input', () => recalc('price'));
     total.addEventListener('input', () => recalc('total'));
-    recalc('qty');
+    drawUnits();
+    drawFields();
+    if (line.lineTotal == null) prefillPrice();
+    recalc(lastFrom);
 
     return h('form', { onsubmit: (e) => {
       e.preventDefault();
-      const { q, c } = parsed();
+      const pk = pack();
+      const { count: n, base, weights: ws } = amounts();
+      const m = money(lastFrom);
       const sp = toPaise(sale.value);
-      if (!Number.isFinite(q) || q <= 0) { err.textContent = t('qtyPositive'); return; }
-      if (!Number.isFinite(c)) { err.textContent = t('priceInvalid'); return; }
+      if (!(base > 0)) { err.textContent = t('qtyPositive'); return; }
+      if (!m || !Number.isFinite(m.unitCost) || m.unitCost < 0) { err.textContent = t('priceInvalid'); return; }
       if (!Number.isFinite(sp)) { err.textContent = t('priceInvalid'); return; }
-      if (sp < c) toast(t('salePriceBelowCost'), 'error');
-      close({ productId: p.id, qty: q, unitCost: c, expiry: expiry.value || null, batchNo: batchNo.value.trim(), newSalePrice: sp });
+      if (sp < m.unitCost) toast(t('salePriceBelowCost'), 'error');
+      close({
+        productId: p.id, qty: base, unitCost: m.unitCost, lineTotal: m.lineTotal,
+        pack: pk ? { id: pk.id, label: pk.label, count: n, ...(ws ? { weights: ws } : {}) } : null,
+        expiry: expiry.value || null, batchNo: batchNo.value.trim(), newSalePrice: sp,
+      });
     } },
     h('h3', {}, pname(p)),
     lastBuy ? h('div', { class: 'banner info' }, `${t('lastBuyPrice')}: ${inr(lastBuy)}/${unit} · ${t('salePrice')}: ${inr(p.salePrice)}/${unit}`) : null,
-    h('div', { class: 'grid2' },
-      field(`${t('quantity')} (${unit})`, qty),
-      field(`${t('buyPrice')} ₹/${unit}`, price)),
-    field(t('lineTotalOptional'), total, { hint: t('lineTotalHint') }),
+    unitBox,
+    fields,
     h('div', { class: 'grid2' }, field(t('expiryOptional'), expiry), field(t('batchOptional'), batchNo)),
     field(`${t('salePrice')} ₹/${unit}`, sale),
     suggestBox,
@@ -155,7 +261,7 @@ export async function render(root) {
   }
 
   function total() {
-    return draft.lines.reduce((s, l) => s + amountFor(l.qty, l.unitCost, unitFactor(store.byId.get(l.productId).sellUnit)), 0);
+    return draft.lines.reduce((s, l) => s + (l.lineTotal ?? amountFor(l.qty, l.unitCost, unitFactor(store.byId.get(l.productId).sellUnit))), 0);
   }
 
   async function save() {
@@ -201,9 +307,9 @@ export async function render(root) {
         return h('button', { class: 'item', onclick: () => editItem(i) },
           h('div', { class: 'grow' },
             h('div', { class: 'title' }, pname(p)),
-            h('div', { class: 'sub' }, `${qtyOf(p, l.qty)} × ${inr(l.unitCost)}/${perUnitLabel(p.sellUnit)}${l.expiry ? ` · ${t('exp')} ${l.expiry}` : ''}`),
+            h('div', { class: 'sub' }, `${l.pack ? `${l.pack.count} ${l.pack.label} = ${qtyOf(p, l.qty)}` : qtyOf(p, l.qty)} · ${inr(l.unitCost)}/${perUnitLabel(p.sellUnit)}${l.expiry ? ` · ${t('exp')} ${l.expiry}` : ''}`),
             l.newSalePrice !== p.salePrice ? h('div', { class: 'small pos' }, `${t('newSalePrice')} ${inr(l.newSalePrice)}`) : null),
-          h('div', { class: 'end bold num' }, inr(amountFor(l.qty, l.unitCost, f))));
+          h('div', { class: 'end bold num' }, inr(l.lineTotal ?? amountFor(l.qty, l.unitCost, f))));
       })) : h('div', { class: 'card empty' }, t('noItemsYet')),
       h('button', { class: 'btn block', html: icon.plus, onclick: addItem }, h('span', {}, t('addItem'))),
       draft.lines.length ? h('div', { class: 'card', style: 'margin-top:12px' },

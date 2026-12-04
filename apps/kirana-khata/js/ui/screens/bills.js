@@ -3,7 +3,7 @@ import { h, mount, sheet, showError, toast, confirmDialog } from '../dom.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { store, refresh, setSetting } from '../store.js';
-import { inr, qtyOf, pct } from '../format.js';
+import { inr, qtyOf, pct, lineQty, lineRate } from '../format.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
 import { pdfButtons } from '../invoice-actions.js';
 import { recentBills, billProfit } from '../../app/reports.js';
@@ -32,7 +32,7 @@ async function billSheet(sale, reload) {
       } }, `👤 ${t('addCustomerToBill')}`) : null,
       sale.status === 'VOIDED' ? h('div', { class: 'banner warn', style: 'margin-top:8px' }, t('billVoided')) : null,
       h('div', { class: 'list', style: 'margin-top:10px' }, sale.lines.map((l) => h('div', { class: 'item' },
-        h('div', { class: 'grow' }, h('div', { class: 'title' }, l.name), h('div', { class: 'sub' }, `${qtyOf(l, l.qty)} × ${inr(l.unitPrice)}/${perUnitLabel(l.sellUnit)}${l.discount ? ` −${inr(l.discount)}` : ''}`)),
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, l.name), h('div', { class: 'sub' }, `${lineQty(l)} × ${lineRate(l)}${l.discount ? ` −${inr(l.discount)}` : ''}`)),
         h('div', { class: 'end bold num' }, inr(l.net))))),
       h('div', { class: 'card' },
         sale.billDiscount ? h('div', { class: 'kv' }, h('span', {}, t('billDiscount')), h('span', { class: 'v' }, `−${inr(sale.billDiscount)}`)) : null,
