@@ -81,3 +81,26 @@ export function saleProfit(sale, costAdjustments = []) {
 export function isBelowCost(unitPrice, unitCost) {
   return unitCost != null && unitCost > 0 && unitPrice < unitCost;
 }
+
+/**
+ * GST included in a stored sale, grouped by rate. Shop prices are GST-inclusive, so for each line
+ * taxable = value × 100 / (100 + rate). The bill discount is spread over lines first; round-off
+ * is not taxed. Lines without a GST rate are left out.
+ * @returns {{rate:number, value:number, taxable:number, tax:number}[]} sorted by rate
+ */
+export function gstBreakup(sale) {
+  const shares = allocateProportionally(sale.billDiscount ?? 0, sale.lines.map((l) => l.net));
+  const byRate = new Map();
+  sale.lines.forEach((l, i) => {
+    const rate = Number(l.gstPct);
+    if (!Number.isFinite(rate) || rate <= 0) return;
+    const value = l.net - shares[i];
+    const taxable = Math.round((value * 100) / (100 + rate));
+    const row = byRate.get(rate) ?? { rate, value: 0, taxable: 0, tax: 0 };
+    row.value += value;
+    row.taxable += taxable;
+    row.tax += value - taxable;
+    byRate.set(rate, row);
+  });
+  return [...byRate.values()].sort((a, b) => a.rate - b.rate);
+}

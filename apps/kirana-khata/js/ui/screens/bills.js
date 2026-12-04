@@ -5,11 +5,12 @@ import { icon } from '../icons.js';
 import { store, refresh, setSetting } from '../store.js';
 import { inr, qtyOf, pct } from '../format.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
+import { pdfButtons } from '../invoice-actions.js';
 import { recentBills, billProfit } from '../../app/reports.js';
 import { canUndo, undoSale } from '../../app/sales.js';
 import { requirePin } from '../pin.js';
 import * as repo from '../../data/repos.js';
-import { formatDateTime } from '../../core/dates.js';
+import { formatDateTime, dayKey } from '../../core/dates.js';
 import { perUnitLabel } from '../../core/units.js';
 
 const MODE_BADGE = { CASH: 'ok', UPI: 'upi', UDHAAR: 'accent' };
@@ -40,6 +41,7 @@ async function billSheet(sale, reload) {
       h('div', { class: 'grid2' },
         h('button', { class: 'btn', html: icon.whatsapp, onclick: () => shareBillWhatsApp(sale, shop, customer) }, h('span', {}, 'WhatsApp')),
         h('button', { class: 'btn', html: icon.share, onclick: () => shareBillImage(sale, shop, customer).catch(showError) }, h('span', {}, t('image')))),
+      pdfButtons([sale], shop, customer),
       h('div', { class: 'grid2', style: 'margin-top:8px' },
         h('button', { class: 'btn', html: icon.print, onclick: () => printBill(sale, shop, customer) }, h('span', {}, t('print'))),
         canUndo(sale) ? h('button', { class: 'btn danger', html: icon.undo, onclick: async () => {
@@ -51,16 +53,75 @@ async function billSheet(sale, reload) {
 
 export async function render(root) {
   const box = h('div');
-  async function load() {
-    const [list, customers] = await Promise.all([recentBills(100), repo.customers.all()]);
-    const names = new Map(customers.map((c) => [c.id, c.name]));
-    mount(box, list.length ? h('div', { class: 'list' }, list.map((s) => h('button', { class: 'item', onclick: () => billSheet(s, load) },
+  const toolbar = h('div');
+  const bar = h('div', { class: 'checkout hidden' });
+  let list = [];
+  let names = new Map();
+  let customers = new Map();
+  let selecting = false;
+  const selected = new Set();
+
+  const done = (x) => x.status !== 'PENDING';
+  const pick = (pred) => { list.filter(pred).forEach((x) => selected.add(x.id)); draw(); };
+
+  function drawToolbar() {
+    if (!selecting) {
+      mount(toolbar, h('button', { class: 'btn soft block', html: icon.receipt, style: 'margin-bottom:10px', onclick: () => { selecting = true; draw(); } },
+        h('span', {}, t('selectBillsForPdf'))));
+      return;
+    }
+    const today = dayKey(Date.now());
+    const yesterday = dayKey(Date.now() - 86400000);
+    mount(toolbar,
+      h('div', { class: 'row between' }, h('b', {}, t('selectBills')), h('button', { class: 'btn ghost sm', onclick: () => { selecting = false; selected.clear(); draw(); } }, t('cancel'))),
+      h('div', { class: 'chips' },
+        h('button', { class: 'chip', onclick: () => pick((x) => dayKey(x.at) === today) }, t('today')),
+        h('button', { class: 'chip', onclick: () => pick((x) => dayKey(x.at) === yesterday) }, t('yesterday')),
+        h('button', { class: 'chip', onclick: () => pick((x) => x.status === 'DONE') }, t('allShown')),
+        h('button', { class: 'chip', onclick: () => { selected.clear(); draw(); } }, t('clear'))));
+  }
+
+  function drawBar() {
+    if (!selecting) { bar.classList.add('hidden'); root.classList.remove('has-checkout'); return; }
+    root.classList.add('has-checkout');
+    bar.classList.remove('hidden');
+    const chosen = () => list.filter((x) => selected.has(x.id)).sort((a, b) => a.at - b.at);
+    const total = chosen().filter((x) => x.status === 'DONE').reduce((s, x) => s + x.total, 0);
+    const btns = pdfButtons(async () => chosen(), store.settings, customers);
+    if (!selected.size) btns.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    mount(bar, h('div', { class: 'inner' },
+      h('div', { class: 'row between', style: 'margin-bottom:4px' }, h('span', { class: 'bold' }, `${selected.size} ${t('billsSelected')}`), h('span', { class: 'bold num' }, inr(total))),
+      selected.size > 60 ? h('div', { class: 'tiny muted' }, t('largePdfNote')) : null,
+      btns));
+  }
+
+  function draw() {
+    drawToolbar();
+    drawBar();
+    mount(box, list.length ? h('div', { class: 'list' }, list.map((s) => {
+      const on = selected.has(s.id);
+      return h('button', { class: 'item', 'aria-pressed': selecting ? String(on) : null, onclick: () => {
+        if (!selecting) { billSheet(s, load); return; }
+        if (on) selected.delete(s.id); else selected.add(s.id);
+        draw();
+      } },
+      selecting ? h('span', { class: `check ${on ? 'on' : ''}`, 'aria-hidden': 'true' }, on ? '✓' : '') : null,
       h('div', { class: 'grow' },
         h('div', { class: 'title' }, `#${s.id} · ${s.lines.length} ${t(s.lines.length === 1 ? 'item' : 'items')}`, s.status === 'VOIDED' ? h('span', { class: 'badge danger', style: 'margin-left:6px' }, t('voided')) : null),
         h('div', { class: 'sub' }, [formatDateTime(s.at), names.get(s.customerId)].filter(Boolean).join(' · '))),
       h('div', { class: 'end' }, h('div', { class: `bold num ${s.status === 'VOIDED' ? 'muted' : ''}`, style: s.status === 'VOIDED' ? 'text-decoration:line-through' : '' }, inr(s.total)),
-        h('span', { class: `badge ${MODE_BADGE[s.paymentMode]}` }, s.paymentMode))))) : h('div', { class: 'card empty' }, t('noBills')));
+        h('span', { class: `badge ${MODE_BADGE[s.paymentMode]}` }, s.paymentMode)));
+    })) : h('div', { class: 'card empty' }, t('noBills')));
   }
-  mount(root, box);
+
+  async function load() {
+    const [bills, cs] = await Promise.all([recentBills(200), repo.customers.all()]);
+    list = bills.filter(done);
+    customers = new Map(cs.map((c) => [c.id, c]));
+    names = new Map(cs.map((c) => [c.id, c.name]));
+    draw();
+  }
+  mount(root, toolbar, box, bar);
   await load();
+  return () => root.classList.remove('has-checkout');
 }

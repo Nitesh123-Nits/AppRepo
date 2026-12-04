@@ -2,6 +2,8 @@
 
 An installable, fully offline PWA for a small Indian grocery shop. It is built for one-handed use on an Android phone at the counter. It has no backend and no login. All data stays on the phone in IndexedDB.
 
+**PDF invoices:** every bill can be shared as an A4 PDF through the phone's share sheet (WhatsApp, Gmail, Drive, Telegram…) or saved to the phone. The PDF has shop details, optional GSTIN, item table, discounts, round-off, amount in words and a GST breakup. In **Bills → Select bills**, pick bills (or Today / Yesterday / All) to get them as one PDF. Undone bills are stamped CANCELLED.
+
 **Screens:** Quick Sale (home) · Stock In · Inventory + Stock Count · Udhaar · Products · Returns · Suppliers · Bills · Reports · Backup · Settings. Labels switch between English and Hindi, and there are light and dark themes.
 
 ---
@@ -65,7 +67,8 @@ js/core/   Pure functions: no DOM, no storage. All business rules live here.
   dates.js      Asia/Kolkata day boundaries, report ranges
   fifo.js       FIFO allocation, deficit settlement (negative-stock reconciliation)
   stock.js      ledger → stock, ledger/batch invariant, valuation, expiry
-  billing.js    bill totals, line + bill discounts, round-off, profit
+  billing.js    bill totals, line + bill discounts, round-off, profit, GST breakup
+  pdf.js        minimal PDF writer (one JPEG page image per page, no library)
   ledgers.js    udhaar and supplier balances, WhatsApp text/link
   reports.js    summaries, top/slow products, wastage, daily series
   search.js     fuzzy search (English, Hindi script, Hinglish keywords, typos)

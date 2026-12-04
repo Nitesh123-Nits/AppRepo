@@ -120,6 +120,7 @@ async function onboarding() {
     const done = sheet((close) => { closeProgress = close; return h('div', { style: 'text-align:center' }, h('h3', {}, t('loadingDemo')), progress); }, { dismissible: false });
     try {
       await seedDemo({ onProgress: (p) => { progress.textContent = `${p}%`; } });
+      await loadSettings();
     } catch (e) { showError(e); }
     closeProgress();
     await done;
@@ -141,8 +142,11 @@ async function registerSW() {
         }
       });
     });
+    // Reload only when a new version replaces a running one. On the very first visit the worker
+    // claims the page too, and reloading then would wipe whatever the user is typing.
+    const hadController = !!navigator.serviceWorker.controller;
     let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
   } catch (e) {
     console.warn('SW registration failed', e);
   }

@@ -79,3 +79,38 @@ export function marginPct(revenue, cost) {
   if (!revenue) return 0;
   return Math.round(((revenue - cost) / revenue) * 1000) / 10;
 }
+
+const ONES = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve',
+  'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+function below1000(n) {
+  const out = [];
+  if (n >= 100) { out.push(`${ONES[Math.floor(n / 100)]} Hundred`); n %= 100; }
+  if (n >= 20) { out.push(TENS[Math.floor(n / 10)] + (n % 10 ? ` ${ONES[n % 10]}` : '')); } else if (n > 0) out.push(ONES[n]);
+  return out.join(' ');
+}
+
+/** Whole number in the Indian system: 1,23,45,678 -> "One Crore Twenty Three Lakh Forty Five Thousand Six Hundred Seventy Eight" */
+export function numberToIndianWords(n) {
+  if (!Number.isInteger(n) || n < 0) throw new Error('Expected a non-negative integer');
+  if (n === 0) return 'Zero';
+  const parts = [];
+  const crore = Math.floor(n / 1e7);
+  n %= 1e7;
+  if (crore) parts.push(`${numberToIndianWords(crore)} Crore`);
+  const lakh = Math.floor(n / 1e5); n %= 1e5;
+  if (lakh) parts.push(`${below1000(lakh)} Lakh`);
+  const thousand = Math.floor(n / 1000); n %= 1000;
+  if (thousand) parts.push(`${below1000(thousand)} Thousand`);
+  if (n) parts.push(below1000(n));
+  return parts.join(' ');
+}
+
+/** Paise to invoice words: 34150 -> "Rupees Three Hundred Forty One and Fifty Paise Only" */
+export function amountInWords(paise) {
+  if (!Number.isInteger(paise) || paise < 0) throw new Error('Expected non-negative paise');
+  const r = Math.floor(paise / 100);
+  const p = paise % 100;
+  return `Rupees ${numberToIndianWords(r)}${p ? ` and ${numberToIndianWords(p)} Paise` : ''} Only`;
+}

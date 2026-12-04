@@ -1,6 +1,6 @@
 // Service worker: precache the whole app so it opens and works with no internet.
 // Bump VERSION on every deploy so phones pick up the new files.
-const VERSION = 'kirana-v1.0.0';
+const VERSION = 'kirana-v1.1.0';
 
 const ASSETS = [
   './',
@@ -27,6 +27,7 @@ const ASSETS = [
   './js/core/fifo.js',
   './js/core/ledgers.js',
   './js/core/money.js',
+  './js/core/pdf.js',
   './js/core/reports.js',
   './js/core/search.js',
   './js/core/stock.js',
@@ -41,6 +42,8 @@ const ASSETS = [
   './js/ui/format.js',
   './js/ui/i18n.js',
   './js/ui/icons.js',
+  './js/ui/invoice.js',
+  './js/ui/invoice-actions.js',
   './js/ui/keypad.js',
   './js/ui/pin.js',
   './js/ui/scanner.js',

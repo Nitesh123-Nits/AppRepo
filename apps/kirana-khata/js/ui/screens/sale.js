@@ -8,6 +8,7 @@ import { inr, pname, altName, priceLabel, qtyOf } from '../format.js';
 import { qtyKeypad, amountKeypad } from '../keypad.js';
 import { scanBarcode } from '../scanner.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
+import { pdfButtons } from '../invoice-actions.js';
 import { pickCustomer } from './udhaar.js';
 import { requirePin, pinEnabled } from '../pin.js';
 import { searchProducts } from '../../core/search.js';
@@ -312,6 +313,7 @@ export async function render(root, { go }) {
       h('div', { class: 'grid2', style: 'margin-top:8px' },
         h('button', { class: 'btn', html: icon.whatsapp, onclick: () => shareBillWhatsApp(sale, shop, customer) }, h('span', {}, 'WhatsApp')),
         h('button', { class: 'btn', html: icon.share, onclick: () => shareBillImage(sale, shop, customer).catch(showError) }, h('span', {}, t('image')))),
+      pdfButtons([sale], shop, customer),
       h('div', { class: 'grid2', style: 'margin-top:8px' },
         h('button', { class: 'btn', html: icon.print, onclick: () => printBill(sale, shop, customer) }, h('span', {}, t('print'))),
         h('button', { class: 'btn', html: icon.undo, onclick: async () => { close(); await doUndo(sale.id); } }, h('span', {}, t('undo')))),
