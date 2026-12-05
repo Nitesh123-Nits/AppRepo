@@ -190,7 +190,7 @@ pre{overflow-x:auto;margin:0;background:#111;color:#f4f1e8;border-radius:12px;pa
 <!-- MOTIVATION -->
 <style>
 #v-motivation{margin:calc(-1*clamp(18px,3vw,36px)) calc(-1*max(4vw,14px)) -80px}
-.reel{height:calc(100dvh - 124px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.reel{height:calc(100dvh - var(--hh,124px));overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .slide{height:100%;scroll-snap-align:start;display:grid;place-items:center;padding:28px max(6vw,20px);text-align:center;position:relative}
 .slide:nth-child(4n+1){background:#111;color:#fff}.slide:nth-child(4n+2){background:var(--y);color:#111}
@@ -730,6 +730,9 @@ const root=document.documentElement;let theme=store.get("theme","");
 const applyTheme=()=>{if(theme)root.dataset.theme=theme;else delete root.dataset.theme};applyTheme();
 $("#themeBtn").onclick=()=>{const dark=theme?theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;theme=dark?"light":"dark";store.set("theme",theme);applyTheme()};
 
+/* header height drives the motivation reel's height */
+const setHH=()=>root.style.setProperty("--hh",document.querySelector(".top").offsetHeight+"px");
+setHH();addEventListener("resize",setHH);
 /* ================= ROUTER ================= */
 const VIEWS=["today","memes","code","wisdom","motivation","saved"];
 let cur=null;const started={};
@@ -758,5 +761,39 @@ window.Capacitor?.Plugins?.App?.addListener("backButton",({canGoBack})=>{
 });
 }
 </script>
+
+<style>
+/* Phones: headings ~75%, everything else ~80% of the desktop sizes */
+@media (max-width:600px){
+body{font-size:13.5px}
+.bar{gap:8px;padding:7px 12px}.logo{font-size:14px;gap:7px}.logo svg{width:28px;height:28px}
+.ib{width:36px;height:36px;border-radius:10px;box-shadow:2px 2px 0 #111}.ib svg{width:17px;height:17px}
+.streak{font-size:11.5px;padding:6px 9px}
+.tabs{gap:5px;padding:0 12px 8px}.tab{font-size:12.5px;min-height:34px;padding:5px 12px;border-width:2px}
+main{padding:14px 12px 60px}
+.head{margin-bottom:12px}.head h2{font-size:22px}.head p{font-size:13px;margin-top:4px}
+.hero h1{font-size:26px}.hero .intro p{font-size:14px}.moods{gap:6px;margin-top:12px}
+.chips{gap:6px;padding:2px 2px 8px}.chip{font-size:12px;min-height:32px;padding:5px 11px}
+.toggle{font-size:12px;min-height:32px;padding:5px 10px}
+.card{border-radius:16px;border-width:2px;box-shadow:3px 3px 0 var(--shadow)}
+.meta{font-size:11.5px;padding:9px 11px;gap:6px}.tag{font-size:10.5px;padding:2px 8px}
+.acts{gap:6px;padding:8px 11px 11px}.act{font-size:12px;min-height:34px;padding:4px 10px;border-radius:10px}.act svg{width:15px;height:15px}
+.note{font-size:11.5px}
+.qcard-hero{min-height:0;padding:18px}.qcard-hero blockquote{font-size:18px}.qcard-hero cite{font-size:12.5px;margin-top:10px}
+.dose{gap:12px;margin-top:18px}.dose .card{padding:14px}.dose h3{font-size:12.5px;margin-bottom:8px}.ch{font-size:14.5px}
+.meme{margin-bottom:16px}.meme h3{font-size:14px;padding:0 11px 8px}
+.tcard{padding:16px 14px 4px}.tcard p{font-size:16px}
+.grid{gap:14px;grid-template-columns:minmax(0,1fr)}
+.byte{padding:14px}.byte h3{font-size:15px;margin:8px 0 6px}.byte p{font-size:13px;margin-bottom:10px}
+pre{font-size:11.5px;padding:11px;border-radius:10px}
+.joke{padding:14px}.joke p{font-size:14px}
+.quote{padding:16px 15px 4px}.quote blockquote{font-size:17px}.quote cite{font-size:12px;margin-top:9px}
+#v-motivation{margin:-14px -12px -60px}
+.slide h2{font-size:24px}.slide .chal{font-size:13px;margin-top:18px;padding:9px 14px;border-radius:12px}.slide .hint{font-size:11.5px}
+.err{padding:18px;border-radius:16px}
+.skel{height:300px;border-radius:16px}
+.toast{font-size:13px;padding:10px 14px}
+}
+</style>
 </body>
 </html>
