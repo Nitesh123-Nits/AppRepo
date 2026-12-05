@@ -1,7 +1,7 @@
 {
   "name": "nk-apps",
   "version": "1.0.0",
-  "description": "Ledger, Prod Diary, Wealth OS, nk.books and Today: web apps plus separate Android, iOS, Windows, macOS and Linux apps",
+  "description": "Market Pulse, Kirana Khata, Chuckle & Chisel and nk.books: web apps plus Android apps",
   "author": "Nitesh Kumar Sah <sahnitesh54@gmail.com>",
   "license": "UNLICENSED",
   "private": true,

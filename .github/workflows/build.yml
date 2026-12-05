@@ -1,7 +1,6 @@
 name: Build native apps
 
-# Builds separate Android, iOS, Windows, macOS and Linux apps for Ledger, Prod Diary, Wealth OS, Today and System Design Library,
-# plus Market Pulse, Kirana Khata and Chuckle & Chisel (Android only)
+# Builds the Android apps for Market Pulse, Kirana Khata and Chuckle & Chisel
 # (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
@@ -48,48 +47,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out/*.apk, if-no-files-found: error, retention-days: 14 }
 
-  ios:
-    name: iOS IPAs (unsigned)
-    runs-on: macos-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: '24', cache: npm }
-      - run: npm ci
-      - run: bash scripts/build-mobile.sh ios
-      - uses: actions/upload-artifact@v4
-        with: { name: ios, path: out/*.ipa, if-no-files-found: error, retention-days: 14 }
-
-  desktop:
-    name: Desktop (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: '24', cache: npm }
-      - run: npm ci
-      - run: node scripts/build-desktop.mjs
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: desktop-${{ matrix.os }}
-          if-no-files-found: error
-          retention-days: 14
-          path: |
-            dist/*.exe
-            dist/*.dmg
-            dist/*.AppImage
-
   release:
     name: GitHub Release
-    needs: [android, ios, desktop]
+    needs: [android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -97,24 +57,17 @@ jobs:
       - name: Release notes
         run: |
           {
-          echo "## Ledger · Prod Diary · Wealth OS · Today · System Design Library · Market Pulse · Kirana Khata · Chuckle & Chisel: $VERSION"
-          echo "Eight separate apps (Market Pulse, Kirana Khata and Chuckle & Chisel are Android only). Pick the file for your device:"
+          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel: $VERSION"
+          echo "Three Android apps. Pick the APK:"
           echo
-          echo "| App | 📱 Android | 💻 Windows | 🍎 Mac (M1–M4 / Intel) | 🍏 iPhone | 🐧 Linux |"
-          echo "|---|---|---|---|---|---|"
-          for f in Ledger Prod-Diary Wealth-OS Today System-Design-Library; do
-            echo "| **${f//-/ }** | \`$f-Android-$VERSION.apk\` | \`$f-Setup-$VERSION.exe\` | \`$f-$VERSION-mac-arm64.dmg\` / \`-x64.dmg\` | \`$f-iOS-$VERSION-unsigned.ipa\` | \`$f-$VERSION.AppImage\` |"
-          done
-          echo "| **Market Pulse** | \`Market-Pulse-Android-$VERSION.apk\` | — | — | — | — |"
-          echo "| **Kirana Khata** | \`Kirana-Khata-Android-$VERSION.apk\` | — | — | — | — |"
-          echo "| **Chuckle & Chisel** | \`Chuckle-Chisel-Android-$VERSION.apk\` | — | — | — | — |"
+          echo "| App | 📱 Android |"
+          echo "|---|---|"
+          echo "| **Market Pulse** | \`Market-Pulse-Android-$VERSION.apk\` |"
+          echo "| **Kirana Khata** | \`Kirana-Khata-Android-$VERSION.apk\` |"
+          echo "| **Chuckle & Chisel** | \`Chuckle-Chisel-Android-$VERSION.apk\` |"
           echo
           echo "**Install**"
           echo "- **Android:** open the APK on your phone → allow \"Install unknown apps\" → Install. Later versions install over it and keep your data."
-          echo "- **Windows:** run the Setup .exe (or the Portable .exe, no install). If SmartScreen appears: **More info → Run anyway** (not code-signed)."
-          echo "- **Mac:** open the DMG and drag the app to Applications. First launch: right-click → **Open**. If macOS says it's damaged: \`xattr -cr \"/Applications/<App>.app\"\`"
-          echo "- **iPhone:** install the IPA from a PC with **Sideloadly** or **AltStore** using your Apple ID (re-sign every 7 days on a free account)."
-          echo "- **Linux:** \`chmod +x\` the AppImage and run it."
           echo
           echo "Web versions: https://nitesh123-nits.github.io/AppRepo/"
           } > notes.md
@@ -122,7 +75,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: Ledger · Prod Diary · Wealth OS · Today · SD Library · Market Pulse · Kirana Khata · Chuckle & Chisel ${{ env.VERSION }}
+          name: Market Pulse · Kirana Khata · Chuckle & Chisel ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*
