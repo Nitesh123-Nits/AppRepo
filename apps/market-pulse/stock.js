@@ -2,6 +2,7 @@
 // Data (fetched on the phone via Capacitor native HTTP, no API keys):
 //   Screener.in search + company page (ratios, results, growth, shareholding, pros/cons)
 //   Yahoo Finance chart API (prices); Screener chart API as fallback.
+import { viewScreener } from './screener.js';
 import { parseScreener, parseScreenerChart, fundamentals, technicals, stockVerdict, sma } from './stockmodel.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -41,7 +42,12 @@ async function getJSON(u) { const r = await fetch(u, { headers: { Accept: 'appli
 async function getText(u) { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }
 
 /* ---------------- search tab ---------------- */
+let SEG = store.get('mp.stockseg', 'search');
 export function viewStocks() {
+  return `<div id="stocksRoot"><div class="seg" id="stSeg" style="margin-bottom:12px"><button data-seg="search" class="${SEG === 'search' ? 'on' : ''}">🔎 Search</button><button data-seg="screener" class="${SEG === 'screener' ? 'on' : ''}">🧮 Screener</button></div>
+    <div id="stSegBody">${SEG === 'screener' ? viewScreener() : viewSearch()}</div></div>`;
+}
+function viewSearch() {
   const watch = store.get('mp.watch', []), recent = store.get('mp.recent', []);
   const chip = x => `<button class="chip-btn" data-open-stock="${esc(x.url)}" data-name="${esc(x.name)}">${esc(x.name)}</button>`;
   return `<div class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -57,6 +63,7 @@ export function viewStocks() {
 
 export function wireStocks(root) {
   const q = $('#stockQ', root); if (!q) return;
+  q.dataset.wired = '1';
   q.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => runSearch(q.value.trim()), 280); });
   loadMB();
   const more = $('#mbMore', root); if (more) more.onclick = () => { MB.open = !MB.open; more.textContent = MB.open ? 'Show less' : 'Show all'; $('#mbBox').innerHTML = mbHTML(); };
@@ -263,13 +270,15 @@ export function closeStock(fromPop = false) {
   const scr = $('#stockScreen'); if (scr.hidden) return false;
   scr.hidden = true; document.body.classList.remove('in-stock'); S = null;
   const q = $('#stockQ');
-  if (q) { const v = q.value, view = q.closest('main'); view.innerHTML = viewStocks(); wireStocks(view); if (v) { $('#stockQ').value = v; runSearch(v); } }
+  if (q && SEG === 'search') { const v = q.value, body = $('#stSegBody'); body.innerHTML = viewSearch(); wireStocks(body); if (v) { $('#stockQ').value = v; runSearch(v); } }
   if (!fromPop && history.state?.stock) history.back();
   return true;
 }
 
 /* ---------------- wiring (once) ---------------- */
 document.addEventListener('click', e => {
+  const sg = e.target.closest('#stSeg [data-seg]');
+  if (sg) { SEG = sg.dataset.seg; store.set('mp.stockseg', SEG); document.querySelectorAll('#stSeg button').forEach(b => b.classList.toggle('on', b === sg)); $('#stSegBody').innerHTML = SEG === 'screener' ? viewScreener() : viewSearch(); if (SEG === 'search') wireStocks($('#stSegBody')); return; }
   const o = e.target.closest('[data-open-stock]'); if (o) { openStock(o.dataset.openStock, o.dataset.name); return; }
   const qb = e.target.closest('[data-q]'); if (qb) { const q = $('#stockQ'); q.value = qb.dataset.q; runSearch(qb.dataset.q); q.focus(); return; }
   const fb = e.target.closest('#stFin [data-fin]');

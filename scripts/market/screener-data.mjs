@@ -66,12 +66,15 @@ console.log(`Fundamentals: ${fundQueue.length} stale`);
 for (const r of fundQueue) {
   if (Date.now() - t0 > FUND_BUDGET) break;
   try {
-    let page;
-    try { page = await get(`https://www.screener.in/company/${encodeURIComponent(r.s)}/consolidated/`); }
-    catch (e) { page = await get(`https://www.screener.in/company/${encodeURIComponent(r.s)}/`); }
-    const sc = parseScreener(page.body), f = fundamentals(sc);
-    if (f.marketCap == null && f.price == null) throw new Error('empty page');
-    // Consolidated pages for companies without subsidiaries are blank — fall back to standalone.
+    // Consolidated first; companies without subsidiaries have a blank consolidated page → standalone.
+    let page, sc, f;
+    for (const path of [`/company/${encodeURIComponent(r.s)}/consolidated/`, `/company/${encodeURIComponent(r.s)}/`]) {
+      try { page = await get('https://www.screener.in' + path); } catch (e) { continue; }
+      sc = parseScreener(page.body); f = fundamentals(sc);
+      if (f.roce != null || f.pe != null || sc.profitLoss) break;
+      f = null; await sleep(500);
+    }
+    if (!f) throw new Error('no data on consolidated or standalone page');
     const g = f.pe != null ? Math.min(f.profitGrowth3y ?? f.profitGrowth5y ?? 0, 50) : 0;
     Object.assign(r, {
       n: sc.name || r.n, u: new URL(page.url).pathname, tf: Date.now(),

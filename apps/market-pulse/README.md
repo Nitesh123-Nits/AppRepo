@@ -43,3 +43,17 @@ The Today tab shows the latest session's FII/FPI and DII **gross buy, gross sell
 - **Score:** growth 35, ROCE/ROE 25, balance sheet 12, promoter holding and its trend 10, PEG 12, size runway 6. High is 70 or more; Good is 55 or more.
 
 The app lists the top 20 with why each qualifies and its main risk. Tap a pick for its full stock screen. This is an educational screen, not investment advice.
+
+## 🧮 Screener (Stocks tab → Screener)
+
+There are 12 preset screens, grouped by horizon:
+
+- **Long term:** Multibagger potential, Quality compounders, Value picks, Dividend income, Debt-free & cash rich
+- **Medium term:** High growth, Promoters buying
+- **Swing and short term:** pullback in uptrend, short-term momentum, 52-week high breakout, oversold quality
+- **Intraday:** next-session watchlist
+
+Tapping a screen shows its query, which you can edit, and runs it. You can change the sort, insert fields from the field picker, and save your own screens on the phone. Tap any result to open the full stock screen.
+
+- **Query language** (`query.js`), Screener.in style: `ROCE > 20 AND (PEG < 1 OR Debt to equity < 0.1)`, `Current price > 1.02 * DMA 20`. It supports AND / OR, parentheses, `+ - * /` and `> < >= <= = !=`. There are 35 fields covering price, returns, RSI, DMAs, volume ratio, ATR %, valuation, quality, growth and ownership.
+- **Data:** `scripts/market/screener-data.mjs` builds `screener.json` on the `market-data` branch for the Nifty 500, with fundamentals from Screener.in and daily technicals from Yahoo. It refreshes incrementally: fundamentals daily and technicals every few hours, each run within a time budget. Queries run on the phone, so they work offline once the dataset is cached.

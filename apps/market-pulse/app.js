@@ -226,7 +226,7 @@ function viewNews() {
 }
 
 function render(keepScroll = false) {
-  if (tab === 'stocks' && !$('#stockQ')) { $('#view').innerHTML = viewStocks(); wireStocks($('#view')); }
+  if (tab === 'stocks' && !$('#stocksRoot')) { $('#view').innerHTML = viewStocks(); wireStocks($('#view')); }
   if (!D) return;
   const y = scrollY;
   if (tab !== 'stocks') $('#view').innerHTML = { today: viewToday, world: viewWorld, ipo: viewIpo, news: viewNews }[tab]();
@@ -245,6 +245,7 @@ $('#view').addEventListener('click', e => {
   const f = e.target.closest('#ipoSeg [data-f]'); if (f) { ipoFilter = f.dataset.f; render(true); }
 });
 $('#btnRefresh').onclick = () => loadData(true);
+addEventListener('mp-toast', e => toast(e.detail));
 function setTheme(t, save) {
   document.documentElement.dataset.theme = t;
   $('meta[name=theme-color]').content = t === 'light' ? '#f3f5f9' : '#07090d';
