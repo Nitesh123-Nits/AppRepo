@@ -25,7 +25,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -35,6 +35,7 @@ jobs:
           mkdir -p out
           git fetch --depth=1 origin market-data 2>/dev/null && git show origin/market-data:history.json > out/history.json 2>/dev/null || echo "first run"
           git show origin/market-data:multibagger.json > out/multibagger.json 2>/dev/null || true
+          git show origin/market-data:screener.json > out/screener.json 2>/dev/null || true
       - name: Fetch markets + run model
         run: node scripts/market/fetch.mjs out
         env:
@@ -47,6 +48,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: node scripts/market/multibagger.mjs out ${{ github.event_name == 'push' && '--force' || '' }}
+      - name: Screener dataset (incremental, Nifty 500)
+        continue-on-error: true
+        timeout-minutes: 18
+        run: node scripts/market/screener-data.mjs out
       - name: Publish to market-data branch
         run: |
           cd out
