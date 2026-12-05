@@ -3,6 +3,7 @@
 
 import * as repo from '../data/repos.js';
 import { createProduct } from './catalog.js';
+import { parseSize } from '../core/variants.js';
 import { addSupplier, recordPurchase, paySupplier } from './purchases.js';
 import { checkout } from './sales.js';
 import { addCustomer, receivePayment, customerReturn } from './credit.js';
@@ -27,10 +28,17 @@ const ITEMS = [
   ['Sugar', 'चीनी', 'Staples', 'weight', 'kg', 46, null, 41, 10, 'chini shakkar', null, 50, 365],
   ['Poha', 'पोहा', 'Staples', 'weight', 'kg', 60, null, 50, 3, 'chivda flattened rice', null, 10, 120],
   ['Tata Salt 1kg', 'टाटा नमक', 'Staples', 'piece', 'packet', 28, 28, 24, 10, 'namak salt', null, 40, 500],
-  ['Fortune Soyabean Oil 1L', 'फॉर्च्यून सोयाबीन तेल', 'Oil & Ghee', 'piece', 'pcs', 140, 155, 128, 6, 'tel oil refined', 5, 24, 270],
+  ['Fortune Soyabean Oil 500 ml', 'फॉर्च्यून सोयाबीन तेल 500 ml', 'Oil & Ghee', 'piece', 'pcs', 75, 82, 68, 6, 'tel oil refined', 5, 24, 270],
+  ['Fortune Soyabean Oil 1 L', 'फॉर्च्यून सोयाबीन तेल 1 L', 'Oil & Ghee', 'piece', 'pcs', 140, 155, 128, 6, 'tel oil refined', 5, 24, 270],
+  ['Fortune Soyabean Oil 5 L', 'फॉर्च्यून सोयाबीन तेल 5 L', 'Oil & Ghee', 'piece', 'pcs', 660, 725, 615, 2, 'tel oil refined', 5, 6, 270],
   ['Kachi Ghani Mustard Oil (loose)', 'सरसों तेल (खुला)', 'Oil & Ghee', 'volume', 'L', 170, null, 150, 5, 'sarson tel mustard', null, 30, 180],
-  ['Amul Ghee 500ml', 'अमूल घी', 'Oil & Ghee', 'piece', 'pcs', 330, 340, 305, 3, 'ghee desi', 12, 24, 25],
-  ['Amul Taaza Milk 500ml', 'अमूल ताज़ा दूध', 'Dairy', 'piece', 'packet', 28, 28, 26, 10, 'doodh milk', null, 6, 2],
+  ['Amul Ghee 200 ml', 'अमूल घी 200 ml', 'Oil & Ghee', 'piece', 'pcs', 140, 145, 129, 3, 'ghee desi', 12, 12, 270],
+  ['Amul Ghee 500 ml', 'अमूल घी 500 ml', 'Oil & Ghee', 'piece', 'pcs', 330, 340, 305, 3, 'ghee desi', 12, 24, 270],
+  ['Amul Ghee 1 L', 'अमूल घी 1 L', 'Oil & Ghee', 'piece', 'pcs', 650, 675, 605, 2, 'ghee desi', 12, 6, 270],
+  ['Dabur Honey 250 g', 'डाबर शहद 250 g', 'Staples', 'piece', 'pcs', 115, 125, 100, 3, 'shahad madhu honey', 5, 10, 540],
+  ['Dabur Honey 500 g', 'डाबर शहद 500 g', 'Staples', 'piece', 'pcs', 215, 235, 190, 2, 'shahad madhu honey', 5, 6, 540],
+  ['Amul Taaza Milk 500 ml', 'अमूल ताज़ा दूध 500 ml', 'Dairy', 'piece', 'pcs', 28, 28, 26, 10, 'doodh milk', null, 6, 2],
+  ['Amul Taaza Milk 1 L', 'अमूल ताज़ा दूध 1 L', 'Dairy', 'piece', 'pcs', 56, 56, 52, 6, 'doodh milk', null, 4, 2],
   ['Eggs', 'अंडे', 'Dairy', 'piece', 'pcs', 7, null, 5.8, 30, 'anda egg', null, 60, 14],
   ['Bread', 'ब्रेड', 'Bakery', 'piece', 'packet', 45, 45, 38, 5, 'double roti pav', null, 8, 4],
   ['Parle-G 80g', 'पारले-जी', 'Biscuits', 'piece', 'packet', 10, 10, 8.5, 24, 'biscuit glucose', 18, 96, 180],
@@ -86,7 +94,10 @@ const DEMO_PACKS = {
   for (const it of ITEMS) {
     const [name, hindiName, category, unitType, sellUnit, sale, mrp, buy, low, keywords, gst] = it;
     const f = unitFactor(sellUnit);
-    ids.push(await createProduct({
+    // "Amul Ghee 500 ml" → family "Amul Ghee", size 500 ml (demo items sold in several sizes)
+    const sm = name.match(/^(Fortune Soyabean Oil|Amul Ghee|Dabur Honey|Amul Taaza Milk) (\S+ \S+)$/);
+    const fam = sm ? { family: sm[1], familyHindi: hindiName.replace(/ \S+ \S+$/, ''), size: parseSize(sm[2]) } : {};
+    ids.push(await createProduct({ ...fam,
       name, hindiName, category, unitType, sellUnit, salePrice: R(sale), mrp: mrp == null ? null : R(mrp),
       lastBuyPrice: null, gstPct: gst, lowStock: low * f, keywords, active: true, packs: DEMO_PACKS[name] ?? [],
       barcode: unitType === 'piece' ? `89000000${String(ids.length + 1).padStart(5, '0')}` : null,
@@ -144,10 +155,10 @@ const DEMO_PACKS = {
     [byName('Parle-G'), 96, 8.5, 180], [byName('Sona Masoori'), 50, 54, 365], [byName('Lifebuoy'), 24, 33, 730],
   ], 0.5, 'INV-R1');
   // Maggi runs out and is sold into negative, then this restock reconciles the cost
-  purchase(days - 3, 9, [[byName('Maggi'), 48, 13.2, 270], [byName('Fortune'), 24, 131, 270]], 0, 'INV-R2');
+  purchase(days - 3, 9, [[byName('Maggi'), 48, 13.2, 270], [byName('Fortune Soyabean Oil 1 L'), 24, 131, 270]], 0, 'INV-R2');
 
   // Daily sales
-  const weights = products.map((p) => (['Amul Taaza Milk 500ml', 'Bread', 'Eggs', 'Parle-G 80g', 'Sugar', 'Loose Chakki Atta', 'Maggi Noodles 70g'].includes(p.name) ? 5 : p.category === 'Spices' ? 1 : 2));
+  const weights = products.map((p) => (p.name === 'Maggi Noodles 70g' ? 8 : ['Amul Taaza Milk 500 ml', 'Bread', 'Eggs', 'Parle-G 80g', 'Sugar', 'Loose Chakki Atta'].includes(p.name) ? 5 : p.category === 'Spices' || p.family ? 1 : 2));
   const totalW = weights.reduce((a, b) => a + b, 0);
   const weightedPick = () => {
     let r = rand() * totalW;

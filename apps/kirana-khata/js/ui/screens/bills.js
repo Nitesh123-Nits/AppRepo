@@ -3,7 +3,7 @@ import { h, mount, sheet, showError, toast, confirmDialog } from '../dom.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { store, refresh, setSetting } from '../store.js';
-import { inr, qtyOf, pct, lineQty, lineRate } from '../format.js';
+import { inr, qtyOf, pct, lineQty, lineRate, payLabel } from '../format.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
 import { pdfButtons } from '../invoice-actions.js';
 import { paymentChoiceRow } from '../payment-details.js';
@@ -14,8 +14,9 @@ import { requirePin, confirmCritical } from '../pin.js';
 import * as repo from '../../data/repos.js';
 import { formatDateTime, dayKey } from '../../core/dates.js';
 import { perUnitLabel } from '../../core/units.js';
+import { udhaarOf } from '../../core/billing.js';
 
-const MODE_BADGE = { CASH: 'ok', UPI: 'upi', UDHAAR: 'accent' };
+const MODE_BADGE = { CASH: 'ok', UPI: 'upi', UDHAAR: 'accent', SPLIT: 'warn' };
 
 async function billSheet(sale, reload) {
   let reopen = false;
@@ -25,8 +26,8 @@ async function billSheet(sale, reload) {
     const profitBox = h('div');
     return h('div', {},
       h('h3', {}, `${t('billNo')} ${sale.id} · ${inr(sale.total)}`),
-      h('div', { class: 'small muted' }, `${formatDateTime(sale.at)} · ${sale.paymentMode}${customer ? ` · ${customer.name}` : ''}`),
-      !customer && sale.paymentMode !== 'UDHAAR' && sale.status === 'DONE' ? h('button', { class: 'btn soft block', style: 'margin-top:8px', onclick: async () => {
+      h('div', { class: 'small muted' }, `${formatDateTime(sale.at)} · ${payLabel(sale)}${customer ? ` · ${customer.name}` : ''}`),
+      !customer && !udhaarOf(sale) && sale.status === 'DONE' ? h('button', { class: 'btn soft block', style: 'margin-top:8px', onclick: async () => {
         const c = await pickCustomer();
         if (!c) return;
         try { await setSaleCustomer(sale.id, c.id); toast(t('customerAdded'), 'ok'); reopen = true; close(); } catch (e) { showError(e); }
@@ -121,7 +122,7 @@ export async function render(root) {
         h('div', { class: 'title' }, `#${s.id} · ${s.lines.length} ${t(s.lines.length === 1 ? 'item' : 'items')}`, s.status === 'VOIDED' ? h('span', { class: 'badge danger', style: 'margin-left:6px' }, t('voided')) : null),
         h('div', { class: 'sub' }, [formatDateTime(s.at), names.get(s.customerId)].filter(Boolean).join(' · '))),
       h('div', { class: 'end' }, h('div', { class: `bold num ${s.status === 'VOIDED' ? 'muted' : ''}`, style: s.status === 'VOIDED' ? 'text-decoration:line-through' : '' }, inr(s.total)),
-        h('span', { class: `badge ${MODE_BADGE[s.paymentMode]}` }, s.paymentMode)));
+        h('span', { class: `badge ${MODE_BADGE[s.paymentMode]}` }, s.paymentMode === 'SPLIT' ? t('split') : s.paymentMode)));
     })) : h('div', { class: 'card empty' }, t('noBills')));
   }
 

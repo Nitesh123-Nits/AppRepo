@@ -3,7 +3,8 @@
 
 import { shareOrDownload, downloadBlob, toast, IS_NATIVE } from './dom.js';
 import { t, getLang } from './i18n.js';
-import { inr, qtyOf, lineQty, lineRate } from './format.js';
+import { inr, qtyOf, lineQty, lineRate, payLabel } from './format.js';
+import { mrpSavings, udhaarOf } from '../core/billing.js';
 import { formatDateTime, dayKey } from '../core/dates.js';
 import { perUnitLabel } from '../core/units.js';
 import { amountInWords } from '../core/money.js';
@@ -139,7 +140,7 @@ function drawHeader(c, sale, shop, customer, compact) {
   if (customer?.phone) text(c, customer.phone, M, y, { size: 24, color: C.muted });
   text(c, `${t('date')}: ${formatDateTime(sale.at)}`, W / 2 + 40, y, { size: 24 });
   y += 36;
-  text(c, `${t('paymentMode')}: ${modeLabel(sale.paymentMode)}`, W / 2 + 40, y, { size: 24 });
+  text(c, `${t('paymentMode')}: ${payLabel(sale)}`, W / 2 + 40, y, { size: 24 });
   return y + 40;
 }
 
@@ -211,6 +212,11 @@ function drawTotals(c, sale, shop, y, pay) {
   const words = wrap(c, amountInWords(sale.total), W - 2 * M, 2);
   words.forEach((w, i) => text(c, w, x2, y + i * 32, { size: 22, color: C.muted, align: 'right' }));
   y += words.length * 32 + 30;
+  const saved = mrpSavings(sale.lines);
+  if (saved > 0) {
+    text(c, `🎉 ${t('youSaved')} ${inr(saved)} (${t('vsMrp')})`, x2, y, { size: 24, weight: 700, color: C.band, align: 'right' });
+    y += 44;
+  }
 
   y = Math.max(y, pay ? payEnd + 44 : y); // GST table goes below the payment box, never under it
   const gst = gstBreakup(sale);
@@ -229,8 +235,8 @@ function drawTotals(c, sale, shop, y, pay) {
     }
     y += 10;
   }
-  if (sale.paymentMode === 'UDHAAR') {
-    text(c, t('addedToUdhaar'), M, y, { size: 22, weight: 700, color: C.accent });
+  if (udhaarOf(sale) > 0) {
+    text(c, sale.paymentMode === 'SPLIT' ? `${t('addedToUdhaar')}: ${inr(udhaarOf(sale))}` : t('addedToUdhaar'), M, y, { size: 22, weight: 700, color: C.accent });
     y += 40;
   }
   y = Math.max(y, payEnd);

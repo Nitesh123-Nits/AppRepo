@@ -5,10 +5,11 @@ import { tx, AppError, receiveStock } from './stockOps.js';
 import { validateProduct, hasErrors } from '../core/validation.js';
 import { unitFactor } from '../core/units.js';
 import { MOVEMENT } from '../core/stock.js';
+import { variantName, validateFamily, sizeLabel, familyKey } from '../core/variants.js';
 
 const DEFAULTS = {
   hindiName: '', category: 'General', barcode: null, mrp: null, gstPct: null, lowStock: 0, keywords: '',
-  active: true, lastBuyPrice: null, packs: [],
+  active: true, lastBuyPrice: null, packs: [], family: null, familyHindi: '', size: null,
 };
 
 function clean(p) {
@@ -17,6 +18,8 @@ function clean(p) {
   out.hindiName = String(out.hindiName ?? '').trim();
   out.category = String(out.category || 'General').trim();
   out.barcode = out.barcode ? String(out.barcode).trim() : null;
+  out.family = out.family ? String(out.family).trim() : null;
+  if (!out.family) out.size = null;
   out.packs = Array.isArray(out.packs) ? out.packs.map((p) => ({ ...p, label: String(p.label ?? '').trim() })) : [];
   return out;
 }
@@ -99,4 +102,62 @@ export async function importProducts(items, at = Date.now()) {
 export async function categories() {
   const all = await repo.products.all();
   return [...new Set(all.map((p) => p.category).filter(Boolean))].sort();
+}
+
+/**
+ * Create several sizes of one item at once ("Fortune Sunflower Oil": 500 ml, 1 L, 5 L). Each size becomes
+ * its own piece-counted product, so it has its own price, MRP, barcode, stock and cost. Adding sizes to an
+ * existing family passes the same family name; sizes it already has are rejected.
+ *   shared: { family, familyHindi, category, keywords, gstPct }
+ *   rows:   [{ size: {value, unit}, salePrice, mrp, lastBuyPrice, barcode, lowStock, openingStock }]
+ * Returns the new product ids.
+ */
+export async function createFamily(shared, rows, at = Date.now()) {
+  const family = String(shared.family ?? '').trim();
+  return tx(async () => {
+    const all = await repo.products.all();
+    const existing = all.filter((p) => familyKey(p) === family.toLowerCase());
+    const err = validateFamily(family, rows, existing.filter((p) => p.active !== false).map((p) => p.size).filter(Boolean));
+    if (err) throw new AppError('INVALID', err);
+    const ids = [];
+    for (const r of rows) {
+      const p = clean({
+        name: variantName(family, r.size),
+        hindiName: shared.familyHindi ? `${String(shared.familyHindi).trim()} ${sizeLabel(r.size)}` : '',
+        category: shared.category || existing[0]?.category || 'General',
+        keywords: shared.keywords ?? existing[0]?.keywords ?? '',
+        gstPct: shared.gstPct ?? existing[0]?.gstPct ?? null,
+        unitType: 'piece', sellUnit: 'pcs',
+        salePrice: r.salePrice, mrp: r.mrp ?? null, lastBuyPrice: r.lastBuyPrice ?? null,
+        barcode: r.barcode || null, lowStock: r.lowStock ?? 0,
+        family, familyHindi: String(shared.familyHindi ?? existing[0]?.familyHindi ?? '').trim(), size: r.size,
+      });
+      const errs = validateProduct(p);
+      if (hasErrors(errs)) throw new AppError('INVALID', `${sizeLabel(r.size)}: ${Object.values(errs)[0]}`, errs);
+      if (r.openingStock > 0 && !Number.isInteger(p.lastBuyPrice)) throw new AppError('INVALID', `${sizeLabel(r.size)}: buyPriceForOpening`);
+      await assertBarcodeFree(p.barcode);
+      const id = await repo.products.add({ ...p, createdAt: at, updatedAt: at });
+      await repo.priceHistory.add({ productId: id, kind: 'SELL', price: p.salePrice, prev: null, at });
+      if (Number.isInteger(p.lastBuyPrice)) await repo.priceHistory.add({ productId: id, kind: 'BUY', price: p.lastBuyPrice, prev: null, at });
+      if (r.openingStock > 0) {
+        await receiveStock({
+          product: { ...p, id }, qty: r.openingStock, unitCost: p.lastBuyPrice, factor: 1,
+          type: MOVEMENT.MANUAL_ADJUSTMENT, reason: 'OPENING_STOCK', ref: { kind: 'ADJUSTMENT', reason: 'OPENING_STOCK' }, at,
+        });
+      }
+      ids.push(id);
+    }
+    return ids;
+  });
+}
+
+/**
+ * Put an existing piece product into a family (or change its size), e.g. turn "Amul Ghee 500g" into the
+ * 500 g size of "Amul Ghee". Renames it to "<family> <size>" unless keepName is set.
+ */
+export async function setFamily(id, family, size, { keepName = false } = {}, at = Date.now()) {
+  const p = await repo.products.get(id);
+  if (!p) throw new AppError('NOT_FOUND', 'Product not found');
+  const changes = family ? { family, size, ...(keepName ? {} : { name: variantName(family, size) }) } : { family: null, size: null };
+  return updateProduct(id, changes, at);
 }

@@ -2,6 +2,7 @@
 // Pure: the caller loads the customer's sales and udhaar ledger entries.
 
 import { customerEntryAmount } from './ledgers.js';
+import { udhaarOf } from './billing.js';
 
 /**
  * @param {{sales: object[], txns: object[], from: number, to: number}} input
@@ -21,7 +22,7 @@ export function buildStatement({ sales, txns, from, to }) {
   const entries = [];
   for (const s of sales) {
     if (s.status !== 'DONE' || s.at < from || s.at >= to) continue;
-    const udhaar = s.paymentMode === 'UDHAAR' ? s.total : 0;
+    const udhaar = udhaarOf(s);
     entries.push({
       kind: 'BILL', at: s.at, id: s.id, sale: s, amount: s.total,
       paid: s.total - udhaar, udhaar, mode: s.paymentMode, change: udhaar,

@@ -192,7 +192,7 @@ describe('backup and demo data', () => {
   test('demo seed is internally consistent and survives a backup round trip', async () => {
     const now = Date.UTC(2026, 11, 4, 9, 30);
     await seedDemo({ now, days: 21 });
-    assert.equal(await db.products.count(), 30);
+    assert.equal(await db.products.count(), 37);
     await assertLedgerReconciles();
     const before = await loadReport(rangeFor('month', now));
     assert.ok(before.summary.billCount > 20);

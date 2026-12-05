@@ -2,7 +2,7 @@
 
 import { shareOrDownload, downloadBlob, toast, IS_NATIVE } from './dom.js';
 import { t, getLang } from './i18n.js';
-import { inr, qtyOf, lineQty, lineRate } from './format.js';
+import { inr, qtyOf, lineQty, lineRate, payLabel } from './format.js';
 import { formatDate, formatDateTime, dayKey } from '../core/dates.js';
 import { perUnitLabel } from '../core/units.js';
 import { amountInWords } from '../core/money.js';
@@ -110,7 +110,7 @@ export function renderStatement(data, shop, pay = null) {
     if (e.kind === 'BILL') {
       const s = e.sale;
       ensure(80 + Math.min(s.lines.length, 4) * 34);
-      text(c, `${formatDateTime(s.at)}  ·  ${t('billNo')} #${s.id}  ·  ${modeLabel(s.paymentMode)}`, M + 14, y, { size: 23, weight: 700, max: AMT_X - M - 260 });
+      text(c, `${formatDateTime(s.at)}  ·  ${t('billNo')} #${s.id}  ·  ${payLabel(s)}`, M + 14, y, { size: 23, weight: 700, max: AMT_X - M - 260 });
       text(c, inr(s.total), AMT_X, y, { size: 23, weight: 700, align: 'right' });
       text(c, inr(e.balance), BAL_X - 10, y, { size: 23, weight: 700, align: 'right', color: e.balance > 0 ? C.red : C.ink });
       y += 36;

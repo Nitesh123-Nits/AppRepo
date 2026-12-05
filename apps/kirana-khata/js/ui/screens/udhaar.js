@@ -7,7 +7,7 @@ import { icon } from '../icons.js';
 import { store } from '../store.js';
 import { inr, qtyOf, lineQty } from '../format.js';
 import { amountKeypad } from '../keypad.js';
-import { addCustomer, receivePayment, customersWithBalance, customerStatement, customerStatementData } from '../../app/credit.js';
+import { addCustomer, updateCustomer, receivePayment, customersWithBalance, customerStatement, customerStatementData } from '../../app/credit.js';
 import { shareStatementPdf, downloadStatementPdf } from '../statement-pdf.js';
 import { currentPayment, paymentChoiceRow, shareQr } from '../payment-details.js';
 import { customerPriceList, setCustomerPrice, removeCustomerPrice } from '../../app/pricing.js';
@@ -124,7 +124,17 @@ export async function statement(customerId, refreshList = () => {}) {
         h('div', { class: 'grid2' },
           h('button', { class: 'btn primary', onclick: async () => { if (await paymentFlow(customer, balance)) { await reload(); refreshList(); } } }, t('receivePayment')),
           h('button', { class: 'btn', html: icon.whatsapp, disabled: balance <= 0, onclick: () => remind(customer, balance) }, h('span', {}, t('remind')))),
-        h('button', { class: 'btn soft block', style: 'margin-top:8px', onclick: async () => { await priceListSheet(customer); } }, `⭐ ${t('specialPrices')}`),
+        h('div', { class: 'grid2', style: 'margin-top:8px' },
+          h('button', { class: 'btn soft', onclick: async () => { await priceListSheet(customer); } }, `⭐ ${t('specialPrices')}`),
+          h('button', { class: 'btn soft', onclick: async () => {
+            const v = await amountKeypad(`${t('creditLimit')} · ${customer.name}`, { initial: customer.creditLimit || null, allowZero: true, hint: t('creditLimitHint') });
+            if (v == null) return;
+            await updateCustomer(customer.id, { creditLimit: v || null });
+            customer.creditLimit = v || null;
+            toast(v ? `${t('creditLimit')}: ${inr(v)}` : t('creditLimitRemoved'), 'ok');
+            draw();
+          } }, customer.creditLimit ? `🚦 ${t('limit')} ${inr(customer.creditLimit)}` : `🚦 ${t('setCreditLimit')}`)),
+        customer.creditLimit && balance > customer.creditLimit ? h('div', { class: 'banner warn', style: 'display:block;margin-top:8px' }, `⚠ ${t('overCreditLimit')} (${inr(balance - customer.creditLimit)})`) : null,
         h('div', { class: 'section-title' }, t('statement')),
         h('div', { class: 'chips' }, PERIODS.map(([v, l]) => h('button', { class: 'chip', 'aria-pressed': String(v === period), onclick: async () => { period = v; await reload(); } }, t(l)))),
         h('div', { class: 'stats' },

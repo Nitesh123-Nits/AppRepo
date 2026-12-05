@@ -1,6 +1,7 @@
 // Loads rows for a date range and runs the pure report functions over them.
 
 import * as repo from '../data/repos.js';
+import { expenseSummary } from '../core/expenses.js';
 import { salesSummary, udhaarCollected, moneyIn, productPerformance, topSelling, mostProfitable, slowMovers, purchasesBySupplier, wastageLoss, dailySeries, hourlySeries } from '../core/reports.js';
 import { deriveStock, valuation, stockStatus } from '../core/stock.js';
 import { saleProfit } from '../core/billing.js';
@@ -30,7 +31,7 @@ export async function stockValue() {
 }
 
 export async function loadReport({ from, to }) {
-  const [{ sales, adj }, purchases, returns, movements, ctx, suppliers, sv] = await Promise.all([
+  const [{ sales, adj }, purchases, returns, movements, ctx, suppliers, sv, exp] = await Promise.all([
     salesWithAdjustments(from, to),
     repo.purchases.between(from, to),
     repo.returns.between(from, to),
@@ -38,6 +39,7 @@ export async function loadReport({ from, to }) {
     repo.customerTxns.between(from, to),
     repo.suppliers.all(),
     stockValue(),
+    repo.expenses.between(from, to),
   ]);
   const customerReturns = returns.filter((r) => r.kind === 'CUSTOMER');
   const summary = salesSummary(sales, adj, customerReturns);
@@ -61,6 +63,8 @@ export async function loadReport({ from, to }) {
     series: to - from <= 92 * DAY_MS ? dailySeries(sales, adj, from, to) : null,
     hourly: hourlySeries(sales),
     stockValue: { cost: sv.cost, sale: sv.sale },
+    expenses: expenseSummary(exp),
+    netProfit: summary.profit - exp.reduce((s, e) => s + e.amount, 0),
   };
 }
 

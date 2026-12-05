@@ -13,6 +13,8 @@ export function render(root, { go }) {
     item('reports', 'chart', 'reports', 'reportsSub', true),
     item('products', 'tag', 'products', 'productsSub'),
     item('bills', 'receipt', 'bills', 'billsSub'),
+    item('expenses', 'wallet', 'expenses', 'expensesSub'),
+    item('reorder', 'list', 'orderList', 'orderListSub'),
     item('returns', 'returns', 'returns', 'returnsSub'),
     item('suppliers', 'truck', 'suppliers', 'suppliersSub'),
     item('count', 'count', 'stockCount', 'stockCountSub'),

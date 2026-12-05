@@ -1,25 +1,30 @@
 // Quick Sale: the home screen. Search / scan / tap → quantity → one-tap Cash, UPI or Udhaar.
 
 import { h, mount, sheet, toast, showError, debounce, field, confirmDialog } from '../dom.js';
-import { t } from '../i18n.js';
+import { t, getLang } from '../i18n.js';
+const getLangHi = () => getLang() === 'hi';
 import { icon } from '../icons.js';
 import { store, refresh, frequentProducts, setSetting } from '../store.js';
-import { inr, pname, altName, priceLabel, qtyOf, lineQty } from '../format.js';
+import { inr, pname, altName, priceLabel, qtyOf, lineQty, payLabel } from '../format.js';
 import { qtyKeypad, amountKeypad } from '../keypad.js';
 import { scanBarcode } from '../scanner.js';
 import { shareBillWhatsApp, shareBillImage, printBill } from '../bill.js';
 import { pdfButtons } from '../invoice-actions.js';
 import { pickCustomer, statement } from './udhaar.js';
+import { customerStatement } from '../../app/credit.js';
+import { toPaise, paiseToInput } from '../../core/money.js';
 import { shopDetailsSheet, hasShopName } from '../shop-details.js';
 import { paymentChoiceRow } from '../payment-details.js';
 import { requirePin, pinEnabled, confirmCritical } from '../pin.js';
 import { searchProducts } from '../../core/search.js';
-import { computeBill, isBelowCost } from '../../core/billing.js';
+import { computeBill, isBelowCost, udhaarOf, mrpSavings } from '../../core/billing.js';
 import { unitFactor, isLoose, amountFor } from '../../core/units.js';
 import { checkout, undoSale, canUndo, UNDO_WINDOW_MS, setSaleCustomer } from '../../app/sales.js';
 import { customerPriceMap, setCustomerPrice } from '../../app/pricing.js';
 import { effectivePrice, repriceLines } from '../../core/pricing.js';
 import { dashboard } from '../../app/reports.js';
+import { groupByFamily, siblings, sizeLabel, priceRange } from '../../core/variants.js';
+import { sizePicker } from '../sizes-ui.js';
 import { backupDue } from '../../app/backup.js';
 import * as repo from '../../data/repos.js';
 
@@ -60,6 +65,7 @@ export async function render(root, { go }) {
 
   // ---------- search ----------
   let lastResults = [];
+  let lastEntries = [];
   function showResults() {
     const q = input.value.trim();
     clearBtn.classList.toggle('hidden', !q);
@@ -71,7 +77,19 @@ export async function render(root, { go }) {
         h('button', { class: 'btn ghost', onclick: () => go('products', `new=1&name=${encodeURIComponent(q)}`) }, `+ ${t('addProduct')} "${q}"`))));
       return;
     }
-    mount(results, lastResults.map((p) => {
+    lastEntries = groupByFamily(lastResults);
+    mount(results, lastEntries.map((g) => {
+      if (g.items) {
+        const all = siblings(store.products, g.items[0]);
+        const pr = priceRange(all.map((x) => ({ salePrice: effectivePrice(x, specialMap).price })));
+        return h('button', { class: 'item', onclick: () => pickFamily(g.items[0]) },
+          h('div', { class: 'grow' },
+            h('div', { class: 'title ellipsis' }, familyName(g.items[0])),
+            h('div', { class: 'sub ellipsis' }, `📏 ${all.map((x) => sizeLabel(x.size)).join(' · ')}`)),
+          h('div', { class: 'end' }, h('div', { class: 'result-price' }, pr.min === pr.max ? inr(pr.min) : `${inr(pr.min)}–${inr(pr.max)}`),
+            h('span', { class: 'badge' }, `${all.length} ${t('sizes')}`)));
+      }
+      const p = g.product;
       const stock = store.stock.get(p.id) ?? 0;
       return h('button', { class: 'item', onclick: () => pick(p) },
         h('div', { class: 'grow' },
@@ -90,7 +108,9 @@ export async function render(root, { go }) {
     // Hardware barcode scanners type the code and press Enter.
     const byCode = await repo.products.byBarcode(q);
     if (byCode?.active) { pick(byCode); return; }
-    if (lastResults.length) pick(lastResults[0]);
+    const first = lastEntries[0];
+    if (first?.items) pickFamily(first.items[0]);
+    else if (first?.product) pick(first.product);
   });
   document.addEventListener('click', onDocClick);
   function onDocClick(e) {
@@ -109,17 +129,30 @@ export async function render(root, { go }) {
   }
 
   // ---------- adding items ----------
+  const familyName = (p) => (getLangHi() && p.familyHindi ? p.familyHindi : p.family);
+  function addOne(p) {
+    const existing = cart.lines.find((l) => l.productId === p.id && l.amountOverride == null && !l.pack);
+    if (existing) existing.qty += 1;
+    else cart.lines.push(newLine(p, 1));
+    afterChange();
+    warnIfShort(p);
+  }
+
+  /** An item sold in sizes: show the size picker (each tap adds one). */
+  async function pickFamily(p) {
+    input.value = '';
+    showResults();
+    input.blur();
+    await sizePicker(siblings(store.products, p), { title: familyName(p), priceOf: (x) => effectivePrice(x, specialMap), onPick: addOne });
+  }
+
   async function pick(p) {
     input.value = '';
     showResults();
     input.blur();
     if (!isLoose(p)) {
-      const existing = cart.lines.find((l) => l.productId === p.id && l.amountOverride == null && !l.pack);
-      if (existing) existing.qty += 1;
-      else cart.lines.push(newLine(p, 1));
+      addOne(p);
       navigator.vibrate?.(15);
-      afterChange();
-      warnIfShort(p);
       return;
     }
     const stock = (store.stock.get(p.id) ?? 0) - cartQty(p.id);
@@ -235,18 +268,29 @@ export async function render(root, { go }) {
   }
 
   // ---------- rendering ----------
+  function heldBar() {
+    const held = store.settings.heldCarts ?? [];
+    if (!held.length) return null;
+    return h('button', { class: 'banner info held-bar', onclick: resumeHeld },
+      h('span', {}, `⏸ ${held.length} ${t('heldBills')}: ${held.map((x) => x.cart.customer?.name ?? inr(computeBill(x.cart.lines, x.cart.billDiscount).total)).join(' · ')}`),
+      h('span', { class: 'btn sm soft' }, t('resume')));
+  }
+
   function renderCart() {
     const bill = computeBill(cart.lines, cart.billDiscount);
     if (!cart.lines.length) {
-      mount(cartBox);
+      mount(cartBox, heldBar());
       checkoutBar.classList.add('hidden');
       renderFreq();
       return;
     }
     mount(cartBox,
+      heldBar(),
       h('div', { class: 'row between' },
         h('div', { class: 'section-title' }, `${t('cart')} · ${cart.lines.length}`),
-        h('button', { class: 'btn ghost sm', onclick: clearCart }, t('clearCart'))),
+        h('div', { class: 'row', style: 'gap:4px' },
+          h('button', { class: 'btn ghost sm', onclick: holdCart, title: t('holdBillHint') }, `⏸ ${t('holdBill')}`),
+          h('button', { class: 'btn ghost sm', onclick: clearCart }, t('clearCart')))),
       h('div', { class: 'list' }, cart.lines.map((l, i) => {
         const p = store.byId.get(l.productId);
         const avail = store.stock.get(p.id) ?? 0;
@@ -286,12 +330,104 @@ export async function render(root, { go }) {
             ? h('button', { class: 'btn soft sm ellipsis', style: 'max-width:150px', 'aria-label': t('removeCustomer'), onclick: () => setCustomer(null) }, `👤 ${cart.customer.name} ✕`)
             : h('button', { class: 'btn ghost sm', onclick: chooseCustomer }, `+ ${t('customer')}`)),
         h('div', { class: 'right' },
+          savingsOf(bill) > 0 ? h('div', { class: 'tiny pos bold' }, `${t('savedMrp')} ${inr(savingsOf(bill))}`) : null,
           bill.roundOff ? h('div', { class: 'tiny muted' }, `${t('roundOff')} ${bill.roundOff > 0 ? '+' : ''}${inr(bill.roundOff)}`) : null,
           h('div', { class: 'total' }, inr(bill.total)))),
       h('div', { class: 'pay' },
         h('button', { class: 'btn primary', onclick: () => pay('CASH') }, t('cash')),
         h('button', { class: 'btn upi', onclick: () => pay('UPI') }, 'UPI'),
-        h('button', { class: 'btn accent', onclick: () => pay('UDHAAR') }, t('udhaar')))));
+        h('button', { class: 'btn accent', onclick: () => pay('UDHAAR') }, t('udhaar'))),
+      h('button', { class: 'btn ghost sm block split-link', onclick: () => splitPay(bill.total) }, `➗ ${t('splitPayment')}`)));
+  }
+
+  const savingsOf = (bill) => mrpSavings(bill.lines.map((l, i) => ({ ...l, mrp: store.byId.get(cart.lines[i].productId)?.mrp ?? null })));
+
+  // ---------- hold / resume bills ----------
+  async function holdCart() {
+    if (!cart.lines.length) return;
+    const held = [...(store.settings.heldCarts ?? []), { id: Date.now(), at: Date.now(), cart }];
+    await setSetting('heldCarts', held.slice(-8));
+    cart = { lines: [], billDiscount: 0, customer: null };
+    specialMap = new Map();
+    afterChange();
+    toast(t('billHeld'), 'ok');
+  }
+
+  async function resumeHeld() {
+    const held = store.settings.heldCarts ?? [];
+    const pickId = await sheet((close) => h('div', {},
+      h('h3', {}, `⏸ ${t('heldBills')}`),
+      h('p', { class: 'muted small' }, cart.lines.length ? t('resumeHoldsCurrent') : t('heldBillsHelp')),
+      h('div', { class: 'list' }, held.map((x) => {
+        const b = computeBill(x.cart.lines, x.cart.billDiscount);
+        return h('div', { class: 'item' },
+          h('button', { class: 'grow', style: 'border:0;background:none;text-align:left;padding:0;min-height:48px', onclick: () => close(x.id) },
+            h('div', { class: 'title' }, `${x.cart.customer?.name ?? t('walkInCustomer')} · ${inr(b.total)}`),
+            h('div', { class: 'sub ellipsis' }, `${new Date(x.at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })} · ${x.cart.lines.map((l) => pname(store.byId.get(l.productId))).filter(Boolean).join(', ')}`)),
+          h('button', { class: 'iconbtn', 'aria-label': t('remove'), onclick: () => close(`del:${x.id}`) }, '🗑'));
+      })),
+      h('button', { class: 'btn soft block', style: 'margin-top:10px', onclick: () => close(null) }, t('close'))));
+    if (!pickId) return;
+    if (String(pickId).startsWith('del:')) {
+      const id = Number(String(pickId).slice(4));
+      if (await confirmDialog({ title: t('deleteHeldQ'), okText: t('remove'), danger: true })) await setSetting('heldCarts', held.filter((x) => x.id !== id));
+      renderCart();
+      return;
+    }
+    const target = held.find((x) => x.id === pickId);
+    let rest = held.filter((x) => x.id !== pickId);
+    if (cart.lines.length) rest = [...rest, { id: Date.now(), at: Date.now(), cart }];
+    await setSetting('heldCarts', rest);
+    cart = { ...target.cart, lines: target.cart.lines.filter((l) => store.byId.get(l.productId)) };
+    lineSeq = Math.max(lineSeq, ...cart.lines.map((l) => l.key + 1));
+    specialMap = await customerPriceMap(cart.customer?.id);
+    afterChange();
+  }
+
+  // ---------- split / part payment ----------
+  async function splitPay(total) {
+    const r = await sheet((close) => {
+      const cash = h('input', { class: 'input big', inputmode: 'decimal', placeholder: '0', autofocus: true });
+      const upi = h('input', { class: 'input big', inputmode: 'decimal', placeholder: '0' });
+      const rest = h('div', { class: 'split-rest' });
+      const err = h('div', { class: 'err' });
+      const val = (el) => (el.value.trim() === '' ? 0 : toPaise(el.value));
+      const upd = () => {
+        const c = val(cash), u = val(upi);
+        const left = total - (Number.isFinite(c) ? c : 0) - (Number.isFinite(u) ? u : 0);
+        rest.className = `split-rest ${left > 0 ? 'neg' : left < 0 ? 'neg' : 'pos'}`;
+        rest.textContent = left > 0 ? `${t('udhaar')}: ${inr(left)}${cart.customer ? ` → ${cart.customer.name}` : ` (${t('customerNeeded')})`}` : left < 0 ? `⚠ ${t('moreThanTotal')} ${inr(-left)}` : `✓ ${t('fullyPaid')}`;
+      };
+      cash.addEventListener('input', upd); upi.addEventListener('input', upd); upd();
+      const quick = (el, label) => h('button', { type: 'button', class: 'chip', onclick: () => { el.value = paiseToInput(Math.max(0, total - val(el === cash ? upi : cash))); upd(); } }, label);
+      return h('form', { onsubmit: (e) => {
+        e.preventDefault();
+        const c = val(cash), u = val(upi);
+        if (!Number.isFinite(c) || !Number.isFinite(u) || c < 0 || u < 0) { err.textContent = t('amountInvalid'); return; }
+        if (c + u > total) { err.textContent = t('moreThanTotal'); return; }
+        close({ CASH: c, UPI: u, UDHAAR: total - c - u });
+      } },
+      h('h3', {}, `➗ ${t('splitPayment')} · ${inr(total)}`),
+      h('p', { class: 'muted small' }, t('splitHelp')),
+      h('div', { class: 'grid2' }, field(t('cash'), cash), field('UPI', upi)),
+      h('div', { class: 'chips' }, quick(cash, `${t('cash')} = ${t('rest')}`), quick(upi, `UPI = ${t('rest')}`)),
+      rest, err,
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'btn soft', onclick: () => close(null) }, t('cancel')),
+        h('button', { type: 'submit', class: 'btn primary' }, t('saveBill'))));
+    });
+    if (r) pay('SPLIT', r);
+  }
+
+  /** Warn before udhaar takes a customer past their credit limit. */
+  async function creditOk(customer, udhaarAmt) {
+    if (!customer || !udhaarAmt) return true;
+    const c = await repo.customers.get(customer.id);
+    if (!c?.creditLimit) return true;
+    const bal = (await customerStatement(customer.id)).balance;
+    if (bal + udhaarAmt <= c.creditLimit) return true;
+    return confirmDialog({ title: `🚦 ${t('overCreditLimit')}`, message: `${c.name}: ${t('limit')} ${inr(c.creditLimit)}
+${t('pendingAmount')} ${inr(bal)} + ${t('thisBill')} ${inr(udhaarAmt)} = ${inr(bal + udhaarAmt)}`, okText: t('giveUdhaarAnyway'), danger: true });
   }
 
   function renderFreq() {
@@ -331,20 +467,23 @@ export async function render(root, { go }) {
   }
 
   let paying = false;
-  async function pay(mode) {
+  async function pay(mode, payments = null) {
     if (paying) return;
     let customer = cart.customer;
-    if (mode === 'UDHAAR' && !customer) {
+    const needsCustomer = mode === 'UDHAAR' || (payments?.UDHAAR ?? 0) > 0;
+    if (needsCustomer && !customer) {
       const c = await pickCustomer();
       if (!c) return;
       if (await setCustomer(c)) { toast(`${t('pricesAppliedFor')} ${c.name} — ${t('checkTotalTapAgain')}`, 'ok'); return; }
       customer = cart.customer;
     }
+    const udhaarAmt = mode === 'UDHAAR' ? computeBill(cart.lines, cart.billDiscount).total : payments?.UDHAAR ?? 0;
+    if (!(await creditOk(customer, udhaarAmt))) return;
     const customerId = customer?.id ?? null;
     paying = true;
     try {
       const lines = cart.lines.map(({ key, manualPrice, specialPrice, ...l }) => l);
-      const sale = await checkout({ lines, billDiscount: cart.billDiscount, paymentMode: mode, customerId });
+      const sale = await checkout({ lines, billDiscount: cart.billDiscount, paymentMode: mode === 'SPLIT' ? null : mode, payments: mode === 'SPLIT' ? payments : null, customerId });
       cart = { lines: [], billDiscount: 0, customer: null };
       specialMap = new Map();
       await setSetting('draftCart', null);
@@ -366,9 +505,9 @@ export async function render(root, { go }) {
     let next = null; // re-open the sheet after adding a customer or shop name
     await sheet((close) => h('div', { style: 'text-align:center' },
       h('div', { style: 'font-size:48px;line-height:1' }, '✅'),
-      h('h3', {}, `${inr(sale.total)} · ${{ CASH: t('cash'), UPI: 'UPI', UDHAAR: t('udhaar') }[sale.paymentMode]}`),
+      h('h3', {}, `${inr(sale.total)} · ${payLabel(sale)}`),
       h('p', { class: 'muted small' }, `${t('billNo')} ${sale.id}${customer ? ` · ${customer.name}` : ''}`),
-      !customer && sale.paymentMode !== 'UDHAAR' ? h('button', { class: 'btn soft block', style: 'margin-bottom:8px', onclick: async () => {
+      !customer && !udhaarOf(sale) ? h('button', { class: 'btn soft block', style: 'margin-bottom:8px', onclick: async () => {
         const c = await pickCustomer();
         if (!c) return;
         try { const updated = await setSaleCustomer(sale.id, c.id); next = () => afterSale(updated, c); close(); } catch (e) { showError(e); }
@@ -377,7 +516,7 @@ export async function render(root, { go }) {
         if (await shopDetailsSheet({ intro: false })) { next = () => afterSale(sale, customer); close(); renderTop(); }
       } }, `🏪 ${t('addShopNameForBills')}`) : null,
       sale.warnings?.length ? h('div', { class: 'banner warn' }, `⚠ ${t('soldBeyondStock')}: ${sale.warnings.map((w) => w.name).join(', ')}`) : null,
-      sale.paymentMode === 'CASH' ? changeCalc(sale.total) : null,
+      sale.paymentMode === 'CASH' ? changeCalc(sale.total) : sale.payments?.CASH ? changeCalc(sale.payments.CASH) : null,
       paymentChoiceRow(),
       h('div', { class: 'grid2', style: 'margin-top:8px' },
         h('button', { class: 'btn', html: icon.whatsapp, onclick: () => shareBillWhatsApp(sale, shop, customer) }, h('span', {}, 'WhatsApp')),

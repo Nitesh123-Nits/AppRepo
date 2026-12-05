@@ -22,6 +22,8 @@ const routes = {
   returns: { tab: 'more', load: () => import('./screens/returns.js'), title: 'returns' },
   suppliers: { tab: 'more', load: () => import('./screens/suppliers.js'), title: 'suppliers' },
   bills: { tab: 'more', load: () => import('./screens/bills.js'), title: 'bills' },
+  expenses: { tab: 'more', load: () => import('./screens/expenses.js'), title: 'expenses' },
+  reorder: { tab: 'more', load: () => import('./screens/reorder.js'), title: 'orderList' },
   backup: { tab: 'more', load: () => import('./screens/backup.js'), title: 'backup' },
   settings: { tab: 'more', load: () => import('./screens/settings.js'), title: 'settings', pin: true },
 };

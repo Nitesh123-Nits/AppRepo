@@ -2,7 +2,8 @@
 
 import { h, shareOrDownload, toast } from './dom.js';
 import { t, getLang } from './i18n.js';
-import { inr, qtyOf, lineQty, lineRate } from './format.js';
+import { inr, qtyOf, lineQty, lineRate, payLabel } from './format.js';
+import { mrpSavings } from '../core/billing.js';
 import { formatDateTime } from '../core/dates.js';
 import { perUnitLabel } from '../core/units.js';
 import { whatsappLink } from '../core/ledgers.js';
@@ -26,7 +27,9 @@ export function billText(sale, shop, customer) {
   out.push('------------------------');
   if (sale.lineDiscounts + sale.billDiscount > 0) out.push(`${t('discount')}: -${inr(sale.lineDiscounts + sale.billDiscount)}`);
   if (sale.roundOff) out.push(`${t('roundOff')}: ${sale.roundOff > 0 ? '+' : ''}${inr(sale.roundOff)}`);
-  out.push(`*${t('total')}: ${inr(sale.total)}*  (${modeLabel(sale.paymentMode)})`);
+  out.push(`*${t('total')}: ${inr(sale.total)}*  (${payLabel(sale)})`);
+  const saved = mrpSavings(sale.lines);
+  if (saved > 0) out.push(`🎉 ${t('youSaved')} ${inr(saved)} (${t('vsMrp')})`);
   const pay = currentPayment(); // only when the shopkeeper chose to share payment details
   if (pay?.upiId) out.push(`${t('payTo')} (${pay.label}): UPI ${pay.upiId}`);
   if (pay?.qr && !pay.upiId) out.push(t('qrInImagePdf'));
@@ -59,7 +62,9 @@ export async function billImage(sale, shop, customer) {
   if (sale.lineDiscounts + sale.billDiscount > 0) push(t('discount'), `−${inr(sale.lineDiscounts + sale.billDiscount)}`);
   if (sale.roundOff) push(t('roundOff'), `${sale.roundOff > 0 ? '+' : ''}${inr(sale.roundOff)}`);
   push(t('total'), inr(sale.total), 'total');
-  push(modeLabel(sale.paymentMode), '', 'muted');
+  push(payLabel(sale), '', 'muted');
+  const saved = mrpSavings(sale.lines);
+  if (saved > 0) push(`${t('youSaved')} ${inr(saved)} (${t('vsMrp')})`, '', 'center');
   const pay = currentPayment();
   if (pay?.upiId) push(`${t('payTo')} (${pay.label}): UPI ${pay.upiId}`, '', 'muted');
   if (pay?.qr) push('', '', 'qr');
@@ -139,7 +144,9 @@ export function printBill(sale, shop, customer) {
   if (sale.lineDiscounts + sale.billDiscount) lines.push(pad('Discount', `-${inr(sale.lineDiscounts + sale.billDiscount)}`));
   if (sale.roundOff) lines.push(pad('Round off', inr(sale.roundOff)));
   lines.push(pad('TOTAL', inr(sale.total)));
-  lines.push(pad('Paid by', sale.paymentMode));
+  lines.push(pad('Paid by', sale.paymentMode === 'SPLIT' ? 'Split' : sale.paymentMode));
+  if (sale.paymentMode === 'SPLIT') for (const [k, v] of Object.entries(sale.payments ?? {})) if (v > 0) lines.push(pad(`  ${k}`, inr(v)));
+  if (mrpSavings(sale.lines) > 0) lines.push(center(`You saved ${inr(mrpSavings(sale.lines))} vs MRP`));
   lines.push('', center('Thank you! Visit again'), '', '');
   const area = document.getElementById('print-area');
   area.replaceChildren(h('pre', {}, lines.join('\n')));

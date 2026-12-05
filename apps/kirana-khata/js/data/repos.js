@@ -114,3 +114,10 @@ export const settings = {
     return Object.fromEntries(rows.map((r) => [r.key, r.value]));
   },
 };
+
+export const expenses = {
+  all: () => db.expenses.orderBy('at').toArray(),
+  between: (from, to) => db.expenses.where('at').between(from, to, true, false).toArray(),
+  add: (e) => db.expenses.add(e),
+  remove: (id) => db.expenses.delete(id),
+};

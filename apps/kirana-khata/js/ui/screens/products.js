@@ -9,6 +9,8 @@ import { inr, pname, altName, priceLabel, qtyOf, inSellUnit } from '../format.js
 import { scanBarcode } from '../scanner.js';
 import { detailSheet } from './inventory.js';
 import { packsEditor } from '../packs-ui.js';
+import { familySheet } from '../sizes-ui.js';
+import { groupByFamily, parseSize, sizeLabel, priceRange } from '../../core/variants.js';
 import { createProduct, updateProduct, setActive, importProducts, categories } from '../../app/catalog.js';
 import { addOpeningStock } from '../../app/inventory.js';
 import { parseProductCsv, productCsvTemplate } from '../../core/csv.js';
@@ -43,6 +45,11 @@ export async function productForm(existing, preset = {}) {
     const hints = [];
     const hintFor = (input) => { const el = moneyHint(input, { parse: toPaise, format: inr, suffix: () => `/${perUnitLabel(sellUnit)}`, invalidText: t('amountInvalid') }); hints.push(el); return el; };
     const lockedUnits = !!existing && (store.stock.has(existing.id));
+    const families = [...new Set(store.products.map((x) => x.family).filter(Boolean))].sort();
+    const famIn = h('input', { class: 'input', value: p.family ?? '', list: 'fam-list', placeholder: 'Amul Ghee', autocomplete: 'off' });
+    const famList = h('datalist', { id: 'fam-list' }, families.map((f) => h('option', { value: f })));
+    const sizeIn = h('input', { class: 'input', value: p.size ? sizeLabel(p.size) : '', placeholder: '500 g', autocomplete: 'off' });
+    const sizeBox = h('div');
     const packs = (p.packs ?? []).map((x) => ({ ...x }));
     const packEd = packsEditor(() => ({ unitType, sellUnit }), packs);
 
@@ -54,6 +61,11 @@ export async function productForm(existing, preset = {}) {
         lockedUnits ? null : h('div', { class: 'field' }, h('span', {}, t('priceUnit')),
           h('div', { class: 'seg' }, UNIT_TYPES[unitType].sellUnits.map((su) => h('button', { type: 'button', 'aria-pressed': String(su === sellUnit), onclick: () => { sellUnit = su; drawUnits(); } }, `${t('per')} ${perUnitLabel(su)}`)))));
       unitLabels.textContent = perUnitLabel(sellUnit);
+      mount(sizeBox, unitType !== 'piece' ? null : h('details', { class: 'card', open: !!p.family },
+        h('summary', { class: 'bold' }, `📏 ${t('sizeVariant')}`, p.family ? h('span', { class: 'muted small' }, ` · ${p.family} ${sizeLabel(p.size)}`) : null),
+        h('p', { class: 'muted small' }, t('sizeVariantHelp')),
+        h('div', { class: 'grid2' }, field(t('itemName'), famIn), field(t('packSize'), sizeIn)), famList,
+        existing?.family ? h('button', { type: 'button', class: 'btn soft block', onclick: () => close({ addSizes: existing }) }, `+ ${t('addMoreSizes')}`) : null));
       hints.forEach((x) => x.refresh());
       for (const [el, base] of [[sale, t('salePrice')], [mrp, t('mrp')], [buy, t('buyPrice')]]) el.closest('label')?.querySelector('span') && (el.closest('label').querySelector('span').textContent = `${base} ₹/${perUnitLabel(sellUnit)}`);
       for (const [el, base] of [[low, t('lowStockAt')], [opening, t('openingStock')]]) el.closest('label')?.querySelector('span') && (el.closest('label').querySelector('span').textContent = `${base} (${perUnitLabel(sellUnit)})`);
@@ -69,7 +81,10 @@ export async function productForm(existing, preset = {}) {
         lowStock: low.value.trim() === '' ? 0 : parseQty(low.value, sellUnit),
         barcode: barcode.value.trim() || null,
         packs,
+        family: unitType === 'piece' && famIn.value.trim() ? famIn.value.trim() : null,
+        size: unitType === 'piece' && famIn.value.trim() ? parseSize(sizeIn.value) : null,
       };
+      if (draft.family && !draft.size) { errors.textContent = t('sizeInvalid'); return; }
       if (draft.salePrice == null) { errors.textContent = t('salePriceRequired'); return; }
       if ([draft.salePrice, draft.mrp, draft.lastBuyPrice].some((v) => Number.isNaN(v)) || Number.isNaN(draft.lowStock)) { errors.textContent = t('checkNumbers'); return; }
       const openQty = opening.value.trim() === '' ? 0 : parseQty(opening.value, sellUnit);
@@ -87,6 +102,8 @@ export async function productForm(existing, preset = {}) {
 
     const form = h('form', { onsubmit: submit },
       h('h3', {}, existing ? t('editProduct') : t('addProduct')),
+      existing ? null : h('button', { type: 'button', class: 'btn soft block sizes-cta', onclick: () => close({ sizes: name.value }) },
+        h('b', {}, `📏 ${t('comesInSizes')}`), h('div', { class: 'tiny muted' }, t('comesInSizesSub'))),
       field(t('nameEnglish'), name),
       field(t('nameHindi'), hindi),
       field(t('searchWords'), keywords, { hint: t('searchWordsHint') }),
@@ -96,6 +113,7 @@ export async function productForm(existing, preset = {}) {
       h('div', { class: 'grid2' }, field(t('buyPrice'), buy, { hint: hintFor(buy) }), field(t('gstPct'), gst)),
       h('div', { class: 'grid2' }, field(t('lowStockAt'), low), existing ? h('div') : field(t('openingStock'), opening)),
       packEd.el,
+      sizeBox,
       field(t('barcode'), h('div', { class: 'row' }, h('div', { class: 'grow' }, barcode),
         h('button', { type: 'button', class: 'btn soft', html: icon.scan, 'aria-label': t('scan'), onclick: async () => { const c = await scanBarcode(); if (c) barcode.value = c; } }))),
       errors,
@@ -113,6 +131,14 @@ export async function productForm(existing, preset = {}) {
     drawUnits();
     return form;
   });
+}
+
+/** Add/edit with the sizes flow: productForm may hand over to the sizes sheet. Returns an id, ids or null. */
+export async function productFlow(existing, preset = {}) {
+  const r = await productForm(existing, preset);
+  if (r && typeof r === 'object' && 'sizes' in r) return familySheet({ preset: { name: r.sizes, sizes: [] } });
+  if (r && typeof r === 'object' && r.addSizes) return familySheet({ family: r.addSizes });
+  return r;
 }
 
 async function importFlow() {
@@ -146,6 +172,7 @@ async function importFlow() {
 export async function render(root, { params, go }) {
   let cat = 'all';
   let showInactive = false;
+  const expanded = new Set();
   const q = h('input', { class: 'input', type: 'search', placeholder: t('searchPlaceholder'), autocomplete: 'off' });
   const listBox = h('div');
   const chipBox = h('div');
@@ -160,23 +187,36 @@ export async function render(root, { params, go }) {
     const s = q.value.trim();
     if (s) list = searchProducts(list.map(indexProduct), s, { limit: 200 });
     else list = list.sort((a, b) => pname(a).localeCompare(pname(b)));
-    mount(listBox, list.length ? h('div', { class: 'list' }, list.map((p) => h('div', { class: 'item' },
+    const row = (p, nested) => h('div', { class: `item ${nested ? 'nested' : ''}` },
       h('button', { class: 'grow', style: 'border:0;background:none;text-align:left;padding:0;min-height:48px', onclick: () => edit(p) },
-        h('div', { class: 'title' }, pname(p)),
-        h('div', { class: 'sub' }, [altName(p), p.category, p.barcode].filter(Boolean).join(' · '))),
+        h('div', { class: 'title' }, nested && p.size ? sizeLabel(p.size) : pname(p)),
+        h('div', { class: 'sub' }, [nested ? null : altName(p), nested ? (p.mrp ? `MRP ${inr(p.mrp)}` : null) : p.category, p.barcode].filter(Boolean).join(' · '))),
       h('div', { class: 'end' }, h('div', { class: 'bold' }, priceLabel(p)), h('div', { class: 'tiny muted' }, qtyOf(p, store.stock.get(p.id) ?? 0))),
-      h('button', { class: 'iconbtn', 'aria-label': t('history'), html: icon.history, onclick: () => detailSheet(p.id, { go }) }))))
+      h('button', { class: 'iconbtn', 'aria-label': t('history'), html: icon.history, onclick: () => detailSheet(p.id, { go }) }));
+    const groups = groupByFamily(list);
+    mount(listBox, list.length ? h('div', { class: 'list' }, groups.map((g) => {
+      if (g.product) return row(g.product, false);
+      const open = expanded.has(g.key) || !!s;
+      const pr = priceRange(g.items);
+      const head = h('button', { class: 'item family-head', onclick: () => { if (expanded.has(g.key)) expanded.delete(g.key); else expanded.add(g.key); draw(); } },
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, `${open ? '▾' : '▸'} ${g.family}`),
+          h('div', { class: 'sub' }, `📏 ${g.items.length} ${t('sizes')}: ${g.items.map((x) => sizeLabel(x.size)).join(' · ')}`)),
+        h('div', { class: 'end' }, h('div', { class: 'bold' }, pr ? (pr.min === pr.max ? inr(pr.min) : `${inr(pr.min)}–${inr(pr.max)}`) : ''),
+          h('div', { class: 'tiny muted' }, `${g.items.reduce((s2, x) => s2 + Math.max(0, store.stock.get(x.id) ?? 0), 0)} ${t('pcsShort')}`)));
+      return h('div', { class: 'family' }, head, open ? g.items.map((p) => row(p, true)) : null,
+        open && !showInactive ? h('button', { class: 'btn ghost sm', style: 'margin:4px 0 8px 18px', onclick: async () => { if (await familySheet({ family: g.items[0] })) draw(); } }, `+ ${t('addMoreSizes')}`) : null);
+    }))
       : h('div', { class: 'card empty' }, t('nothingHere')));
   }
 
   async function edit(p) {
-    if (await productForm(p)) draw();
+    if (await productFlow(p)) draw();
   }
 
   q.addEventListener('input', debounce(draw, 100));
   mount(root,
     h('div', { class: 'row', style: 'margin-bottom:8px' }, h('div', { class: 'grow' }, q),
-      h('button', { class: 'btn primary', html: icon.plus, 'aria-label': t('addProduct'), onclick: async () => { if (await productForm()) draw(); } })),
+      h('button', { class: 'btn primary', html: icon.plus, 'aria-label': t('addProduct'), onclick: async () => { if (await productFlow()) draw(); } })),
     chipBox,
     h('button', { class: 'btn soft block', html: icon.upload, style: 'margin-bottom:12px', onclick: async () => { await importFlow(); draw(); } }, h('span', {}, t('importCsv'))),
     listBox);
@@ -184,7 +224,7 @@ export async function render(root, { params, go }) {
 
   if (params.new || params.edit) history.replaceState(null, '', '#/products');
   if (params.new) {
-    const id = await productForm(null, { name: params.name, barcode: params.barcode });
+    const id = await productFlow(null, { name: params.name, barcode: params.barcode });
     if (id) { toast(t('productSaved'), 'ok'); draw(); }
   } else if (params.edit) {
     const p = store.byId.get(Number(params.edit));

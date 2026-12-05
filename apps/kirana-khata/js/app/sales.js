@@ -3,7 +3,7 @@
 
 import * as repo from '../data/repos.js';
 import { tx, AppError, requireProduct, provisionalCost } from './stockOps.js';
-import { computeBill, lineRevenues, validateLine, PAYMENT_MODES } from '../core/billing.js';
+import { computeBill, lineRevenues, validateLine, PAYMENT_MODES, resolvePayments, udhaarOf } from '../core/billing.js';
 import { allocateFifo, costOf } from '../core/fifo.js';
 import { MOVEMENT } from '../core/stock.js';
 import { CUSTOMER_TXN } from '../core/ledgers.js';
@@ -14,10 +14,9 @@ export const UNDO_WINDOW_MS = 5 * 60 * 1000;
  * @param {{lines: object[], billDiscount?: number, paymentMode: string, customerId?: number, at?: number, note?: string}} input
  * @returns {Promise<object>} the stored sale
  */
-export async function checkout({ lines, billDiscount = 0, paymentMode, customerId = null, at = Date.now(), note = '' }) {
+export async function checkout({ lines, billDiscount = 0, paymentMode, payments = null, customerId = null, at = Date.now(), note = '' }) {
   if (!lines?.length) throw new AppError('EMPTY_CART', 'Add at least one item');
-  if (!PAYMENT_MODES.includes(paymentMode)) throw new AppError('BAD_MODE', 'Choose Cash, UPI or Udhaar');
-  if (paymentMode === 'UDHAAR' && !customerId) throw new AppError('CUSTOMER_REQUIRED', 'Choose a customer for udhaar');
+  if (!payments && !PAYMENT_MODES.includes(paymentMode)) throw new AppError('BAD_MODE', 'Choose Cash, UPI or Udhaar');
   lines.forEach((l, i) => {
     const errs = validateLine(l);
     if (errs.length) throw new AppError(errs[0], `Line ${i + 1}: ${errs[0]}`);
@@ -25,6 +24,10 @@ export async function checkout({ lines, billDiscount = 0, paymentMode, customerI
   const bill = computeBill(lines, billDiscount);
   if (bill.errors.length) throw new AppError(bill.errors[0], 'Discount is larger than the bill');
   const revenues = lineRevenues(bill);
+  // One mode pays the whole bill, or a split (part cash / UPI, rest udhaar).
+  const pay = resolvePayments(bill.total, payments ?? { [paymentMode]: bill.total });
+  if (pay.error) throw new AppError(pay.error, 'Payment parts must add up to the bill total');
+  if (pay.payments.UDHAAR > 0 && !customerId) throw new AppError('CUSTOMER_REQUIRED', 'Choose a customer for udhaar');
 
   return tx(async () => {
     if (customerId && !(await repo.customers.get(customerId))) throw new AppError('NOT_FOUND', 'Customer not found');
@@ -62,6 +65,7 @@ export async function checkout({ lines, billDiscount = 0, paymentMode, customerI
         unitType: product.unitType,
         sellUnit: product.sellUnit,
         gstPct: product.gstPct ?? null,
+        mrp: product.mrp ?? null,
         qty: l.qty,
         unitPrice: l.unitPrice, // frozen at time of sale
         factor: l.factor,
@@ -86,14 +90,15 @@ export async function checkout({ lines, billDiscount = 0, paymentMode, customerI
       billDiscount: bill.billDiscount,
       roundOff: bill.roundOff,
       total: bill.total,
-      paymentMode,
+      paymentMode: pay.mode,
+      payments: pay.payments,
       customerId,
       note,
       warnings,
     };
     await repo.sales.update(saleId, sale);
-    if (paymentMode === 'UDHAAR') {
-      await repo.customerTxns.add({ customerId, type: CUSTOMER_TXN.CREDIT_SALE, amount: bill.total, ref: { saleId }, at, note: `Bill #${saleId}` });
+    if (pay.payments.UDHAAR > 0) {
+      await repo.customerTxns.add({ customerId, type: CUSTOMER_TXN.CREDIT_SALE, amount: pay.payments.UDHAAR, ref: { saleId }, at, note: `Bill #${saleId}` });
     }
     await repo.settings.set('lastSale', { id: saleId, at });
     return sale;
@@ -129,8 +134,8 @@ export async function undoSale(saleId, now = Date.now()) {
       });
     }
     for (const d of defs) await repo.deficits.put({ ...d, status: 'CANCELLED' });
-    if (sale.paymentMode === 'UDHAAR') {
-      await repo.customerTxns.add({ customerId: sale.customerId, type: CUSTOMER_TXN.SALE_UNDO, amount: sale.total, ref: { saleId }, at: now, note: `Bill #${saleId} undone` });
+    if (udhaarOf(sale) > 0) {
+      await repo.customerTxns.add({ customerId: sale.customerId, type: CUSTOMER_TXN.SALE_UNDO, amount: udhaarOf(sale), ref: { saleId }, at: now, note: `Bill #${saleId} undone` });
     }
     await repo.sales.update(saleId, { status: 'VOIDED', voidedAt: now });
     await repo.settings.set('lastSale', null);
@@ -148,7 +153,7 @@ export async function setSaleCustomer(saleId, customerId) {
   return tx(async () => {
     const sale = await repo.sales.get(saleId);
     if (!sale) throw new AppError('NOT_FOUND', 'Bill not found');
-    if (sale.paymentMode === 'UDHAAR') throw new AppError('INVALID', 'Udhaar bills already belong to a customer');
+    if (udhaarOf(sale) > 0) throw new AppError('INVALID', 'Udhaar bills already belong to a customer');
     if (sale.customerId) throw new AppError('INVALID', 'This bill already has a customer');
     if (!(await repo.customers.get(customerId))) throw new AppError('NOT_FOUND', 'Customer not found');
     await repo.sales.update(saleId, { customerId, customerAddedAt: Date.now() });

@@ -7,7 +7,7 @@ import { icon } from '../icons.js';
 import { store, refresh } from '../store.js';
 import { inr, pname, altName, priceLabel, qtyOf, pct } from '../format.js';
 import { qtyKeypad } from '../keypad.js';
-import { productForm } from './products.js';
+import { productFlow } from './products.js';
 import { describeInPacks } from '../../core/packs.js';
 import { inventoryRows, productDetail, adjustStock } from '../../app/inventory.js';
 import { searchProducts, indexProduct } from '../../core/search.js';
@@ -105,7 +105,7 @@ export async function detailSheet(productId, { go } = {}) {
           h('button', { class: 'btn', onclick: async () => { if (await adjustFlow(p)) { d = await productDetail(productId); draw(); } } }, t('adjust')),
           h('button', { class: 'btn', onclick: async () => {
             // Edit in place over the details, then show the updated product.
-            if (await productForm(store.byId.get(p.id) ?? p)) { d = await productDetail(productId); draw(); }
+            if (await productFlow(store.byId.get(p.id) ?? p)) { d = await productDetail(productId); draw(); }
           } }, t('edit'))),
         h('div', { class: 'section-title' }, t('batches')),
         d.batches.length ? h('div', { class: 'list' }, d.batches.map((b) => {

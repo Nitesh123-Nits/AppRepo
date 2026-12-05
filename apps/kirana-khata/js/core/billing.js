@@ -104,3 +104,42 @@ export function gstBreakup(sale) {
   });
   return [...byRate.values()].sort((a, b) => a.rate - b.rate);
 }
+
+/* ---------------- split / part payments ---------------- */
+
+/** Money split of a sale: { CASH, UPI, UDHAAR } in paise. Old sales have one mode for the whole total. */
+export function paymentsOf(sale) {
+  if (sale?.payments) return { CASH: sale.payments.CASH ?? 0, UPI: sale.payments.UPI ?? 0, UDHAAR: sale.payments.UDHAAR ?? 0 };
+  const out = { CASH: 0, UPI: 0, UDHAAR: 0 };
+  if (sale && sale.paymentMode in out) out[sale.paymentMode] = sale.total;
+  return out;
+}
+
+/** The part of a sale that went on udhaar. */
+export const udhaarOf = (sale) => paymentsOf(sale).UDHAAR;
+
+/**
+ * Check a payment split against the bill total. Returns { payments, mode, error }.
+ * mode is CASH / UPI / UDHAAR when one mode pays everything, else SPLIT.
+ */
+export function resolvePayments(total, payments) {
+  const p = { CASH: payments?.CASH ?? 0, UPI: payments?.UPI ?? 0, UDHAAR: payments?.UDHAAR ?? 0 };
+  if (Object.values(p).some((v) => !Number.isInteger(v) || v < 0)) return { error: 'PAYMENT_INVALID' };
+  if (p.CASH + p.UPI + p.UDHAAR !== total) return { error: 'PAYMENT_MISMATCH' };
+  const used = Object.entries(p).filter(([, v]) => v > 0).map(([k]) => k);
+  return { payments: p, mode: used.length === 1 ? used[0] : used.length === 0 ? 'CASH' : 'SPLIT' };
+}
+
+/* ---------------- MRP savings ---------------- */
+
+/** "You saved ₹X": MRP value of the lines that carry an MRP minus what was charged for them. */
+export function mrpSavings(lines) {
+  let saved = 0;
+  for (const l of lines ?? []) {
+    if (!Number.isInteger(l.mrp) || l.mrp <= 0 || !l.factor) continue;
+    const mrpValue = Math.round((l.mrp * l.qty) / l.factor);
+    const charged = l.net ?? l.gross ?? 0;
+    if (mrpValue > charged) saved += mrpValue - charged;
+  }
+  return saved;
+}

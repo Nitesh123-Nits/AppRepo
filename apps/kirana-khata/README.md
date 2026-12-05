@@ -14,6 +14,25 @@ An installable, fully offline PWA for a small Indian grocery shop. It is built f
 
 At Stock In, pick **Bought in: Bag / Carton / kg**, then enter the count, price per pack or per kg, or the bill total; the cost per kg or per piece is worked out. When selling, the keypad has 📦 pack buttons. Bills, PDFs and statements show lines like "1 Carton (48 pkt) × ₹450/Carton" or "1 Bag 50kg (51 kg)". Stock shows "2 Carton + 4 pkt" or "≈ 4.4 Bag".
 
+**Sizes (oil 500 ml / 1 L / 5 L, ghee 200 g / 500 g / 1 kg, honey, milk…):** in **Products → +**, tap **📏 This item comes in different sizes**. Then:
+- Write the item name once, e.g. "Fortune Sunflower Oil".
+- Tap the sizes you stock (50 g … 5 kg, 100 ml … 15 L, packs of pieces) or type any size ("750 ml").
+- Fill each size's sale price, MRP, buy price, opening stock and barcode.
+
+Each size becomes its own product, so it has its own price, MRP, barcode, stock and FIFO cost, and the size is added to the name ("Fortune Sunflower Oil 1 L"). Searching "oil" or "ghee" at the counter shows one row per item. Tapping it opens a **size picker** with big buttons showing price, MRP, stock and ₹ per kg/L, so you can compare value across sizes. Each tap adds one more of that size (e.g. 2 × 1 L and 1 × 500 ml), then tap **Done**. Scanning a size's barcode adds that size directly. The Products list groups sizes under the item, and **+ Add more sizes** adds new ones later. An existing product can join an item from **edit → 📏 Size / variant**: give it the same item name and its size.
+
+**Part payment / split:** tap **➗ Part payment / split** under the pay buttons. Enter what the customer pays now in cash and/or UPI; the rest goes to their udhaar. Bills, PDFs and statements show "Cash ₹200 + Udhaar ₹540". Reports count each part under its own mode. Undo reverses only the udhaar part.
+
+**Hold bills:** **⏸ Hold** puts the current bill aside so you can serve the next customer. A bar shows held bills; tap it to resume one (up to 8).
+
+**MRP savings:** when you sell below MRP, the bill (WhatsApp, image, PDF, print) shows "🎉 You saved ₹X (vs MRP)", and the checkout bar shows the saving.
+
+**Udhaar limit:** **Udhaar → customer → 🚦 Set udhaar limit**. Before a bill would take the customer over the limit, you get a warning: give it anyway, or cancel.
+
+**Expenses (kharcha):** **More → Expenses** records rent, electricity, salary/helper, tea-snacks, transport, bags, repairs, phone and other costs, each paid by cash or UPI. **Reports** subtract them from gross profit to show **net profit**, and show cash in hand after cash expenses.
+
+**Order list:** **More → Order list** lists items that are out, at the low-stock level, or will run out within 3 days at the last 30 days' pace. Suggested quantities cover about 2 weeks of sales (at least twice the low-stock level), and items are grouped by the supplier you last bought from. Edit the quantities and untick what you don't need, then send the list on WhatsApp to that supplier's number, or copy it.
+
 **Customer-specific prices:** a customer can have their own price for any product (**Udhaar → customer → ⭐ Special prices**). Adding them to a bill applies their prices automatically: lines are marked ⭐, and search results and tiles show their price. Removing the customer restores normal prices. If you change a price by hand on a customer's bill, the app asks whether to **Remember** it for that customer or use it **Only this bill**. Old bills keep the price they were sold at. Every change is recorded in the product's price history.
 
 **PIN lock and protected actions:** set a 4-digit PIN in **More → Settings → PIN lock**. Then:
@@ -46,7 +65,7 @@ Tests use Node 20 or later:
 
 ```bash
 npm install        # dev-only: dexie + fake-indexeddb for tests
-npm test           # 56 tests: core logic, IndexedDB integration, PWA checks
+npm test           # 111 tests: core logic, IndexedDB integration, PWA checks
 ```
 
 The service worker and camera only work on `https://` or `localhost`.
@@ -98,7 +117,7 @@ In the Android app, the Drive card saves the latest backup to Drive through the 
 
 You choose **Try with demo shop** or **Start my shop (empty)**:
 
-- The demo has 30 items, 3 suppliers, 4 udhaar customers and 3 weeks of bills, built through the real billing code.
+- The demo has 37 items (including oil, ghee, honey and milk in several sizes), 3 suppliers, 4 udhaar customers and 3 weeks of bills, built through the real billing code.
 - **Clear demo** (a banner on the home screen) erases it in one tap. Shop name, language and theme stay.
 
 ---
@@ -115,6 +134,9 @@ js/core/   Pure functions: no DOM, no storage. All business rules live here.
   billing.js    bill totals, line + bill discounts, round-off, profit, GST breakup
   statement.js  customer statement: bills with items, paid vs udhaar, running pending
   packs.js      packing units: bags (variable weight), cartons, dozen, tins
+  variants.js   sizes of one item (500 ml / 1 L / 5 L): parse, group, ₹/kg-L, validate
+  reorder.js    order list: what to buy, how much, WhatsApp text
+  expenses.js   shop expense categories and totals
   pricing.js    customer special price vs normal price, cart re-pricing
   pdf.js        minimal PDF writer (one JPEG page image per page, no library)
   ledgers.js    udhaar and supplier balances, WhatsApp text/link

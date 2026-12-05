@@ -3,6 +3,7 @@
 import { marginPct } from './money.js';
 import { dayKey, daysInRange } from './dates.js';
 import { MOVEMENT } from './stock.js';
+import { paymentsOf } from './billing.js';
 
 const active = (sales) => sales.filter((s) => s.status !== 'VOIDED');
 
@@ -35,7 +36,8 @@ export function salesSummary(sales, costAdjustments = [], customerReturns = []) 
     discounts += sale.lineDiscounts + sale.billDiscount;
     roundOff += sale.roundOff;
     revenue += sale.total;
-    byMode[sale.paymentMode] = (byMode[sale.paymentMode] ?? 0) + sale.total;
+    const pm = paymentsOf(sale);
+    for (const k of Object.keys(byMode)) byMode[k] += pm[k];
     sale.lines.forEach((l, i) => {
       cogs += l.cogs + (adj.get(`${sale.id}:${i}`) ?? 0);
     });

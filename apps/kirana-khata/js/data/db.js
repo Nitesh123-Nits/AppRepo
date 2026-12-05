@@ -12,7 +12,7 @@
 import Dexie from '../../vendor/dexie.mjs';
 
 export const DB_NAME = 'kirana-khata';
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export function openDb(name = DB_NAME) {
   const db = new Dexie(name);
@@ -37,12 +37,16 @@ export function openDb(name = DB_NAME) {
   db.version(2).stores({
     customerPrices: '++id, customerId, productId, &[customerId+productId]',
   });
+  // v3: shop expenses (rent, electricity, salary, tea…) for net profit. Edits are deletes + re-adds.
+  db.version(3).stores({
+    expenses: '++id, at, category',
+  });
   return db;
 }
 
 export const TABLES = [
   'products', 'suppliers', 'customers', 'purchases', 'batches', 'deficits', 'sales', 'costAdjustments',
-  'movements', 'priceHistory', 'customerTxns', 'supplierTxns', 'returns', 'customerPrices', 'settings',
+  'movements', 'priceHistory', 'customerTxns', 'supplierTxns', 'returns', 'customerPrices', 'expenses', 'settings',
 ];
 
 export let db = openDb();

@@ -319,3 +319,30 @@ textarea.input { min-height: 80px; }
 .keypad.disabled { opacity: .4; pointer-events: none; }
 .pin-dots.shake { animation: pinshake .35s; }
 @keyframes pinshake { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* ---------- sizes (variants) ---------- */
+.sizes-cta { text-align: left; display: block; margin-bottom: 12px; border: 1.5px dashed var(--primary); background: var(--primary-soft); padding: 10px 14px; }
+.sizes-cta b { color: var(--primary); }
+.size-row { padding: 10px 12px; margin: 0; }
+.size-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.size-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 10px; min-height: 96px;
+  border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; }
+.size-btn b { font-size: 18px; }
+.size-btn .size-price { font-weight: 800; color: var(--primary); font-size: 16px; }
+.size-btn.on { border-color: var(--primary); background: var(--primary-soft); }
+.size-btn.short { border-style: dashed; }
+.size-btn:active { transform: scale(.97); }
+.size-n { position: absolute; top: -8px; right: -6px; background: var(--primary); color: var(--primary-ink); border-radius: 999px; font-size: 12px; font-weight: 800; padding: 2px 7px; }
+.family .item.nested { padding-left: 22px; border-left: 3px solid var(--primary-soft); }
+.family-head .title { font-weight: 800; }
+details.card > summary { cursor: pointer; list-style: none; }
+details.card > summary::-webkit-details-marker { display: none; }
+
+/* ---------- hold / split / order list ---------- */
+.held-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; border: 0; font: inherit; margin-bottom: 10px; }
+.split-link { margin-top: 6px; opacity: .9; }
+.split-rest { font-weight: 800; font-size: 17px; margin: 10px 2px 4px; }
+.reorder-row { align-items: center; gap: 10px; }
+.reorder-row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--primary); flex: none; }
+.reorder-row .badge { margin-top: 4px; display: inline-block; }
+.qty-in { width: 70px; text-align: right; padding: 8px; min-height: 40px; }

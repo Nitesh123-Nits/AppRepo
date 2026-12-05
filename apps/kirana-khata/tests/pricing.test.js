@@ -70,7 +70,7 @@ describe('customer prices (IndexedDB)', () => {
     const c = await addCustomer({ name: 'B' });
     await setCustomerPrice(c, p, 6000);
     const dump = JSON.parse(JSON.stringify(await exportAll()));
-    assert.equal(dump.schemaVersion, 2);
+    assert.equal(dump.schemaVersion, 3);
     assert.equal(dump.tables.customerPrices.length, 1);
     const v1 = { ...dump, schemaVersion: 1, tables: { ...dump.tables } };
     delete v1.tables.customerPrices;
@@ -98,7 +98,8 @@ test('a phone with version 1 data upgrades in place without losing anything', as
   old.close();
   useDb(openDb(name));
   await db.open();
-  assert.equal(db.verno, 2);
+  assert.equal(db.verno, 3);
+  assert.equal(await db.expenses.count(), 0);
   assert.equal((await db.products.toArray())[0].name, 'Old item');
   assert.equal((await db.settings.get('shopName')).value, 'Old Shop');
   assert.equal(await db.customerPrices.count(), 0);

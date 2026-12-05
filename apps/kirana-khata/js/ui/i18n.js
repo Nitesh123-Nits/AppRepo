@@ -228,9 +228,43 @@ const D = {
   none: ['None', 'कुछ नहीं'], change: ['Change', 'बदलें'], payTo: ['Pay to', 'भुगतान करें'], scanToPay: ['Scan to pay', 'स्कैन करके भुगतान करें'],
   shareQr: ['Share QR code', 'QR कोड भेजें'], qrInImagePdf: ['(QR code is on the image / PDF bill)', '(QR कोड फ़ोटो / PDF बिल पर है)'],
   upiLaterHint: ['UPI IDs and QR codes: add them later in Settings → Payment details.', 'UPI ID और QR कोड: बाद में Settings → Payment details में जोड़ें।'],
+  // sizes (variants)
+  comesInSizes: ['This item comes in different sizes', 'यह सामान अलग-अलग साइज़ में आता है'], comesInSizesSub: ['Oil 500 ml / 1 L / 5 L, ghee 200 g / 500 g, honey…', 'तेल 500 ml / 1 L / 5 L, घी 200 g / 500 g, शहद…'],
+  itemWithSizes: ['Item with sizes', 'साइज़ वाला सामान'], itemWithSizesHelp: ['Each size gets its own price, MRP, barcode and stock. At the counter you pick the size.', 'हर साइज़ का अपना दाम, MRP, बारकोड और स्टॉक। बिल बनाते समय साइज़ चुनें।'],
+  itemName: ['Item name (without size)', 'सामान का नाम (साइज़ के बिना)'], itemNameHint: ['e.g. Fortune Sunflower Oil — the size is added automatically', 'जैसे Fortune सूरजमुखी तेल — साइज़ अपने आप जुड़ेगा'],
+  tapSizesToAdd: ['Sizes — tap to add', 'साइज़ — दबाकर जोड़ें'], sizeWeight: ['Weight (g/kg)', 'वज़न (g/kg)'], sizeVolume: ['Liquid (ml/L)', 'तरल (ml/L)'], sizeCount: ['Count (pcs)', 'गिनती (नग)'],
+  otherSize: ['Other size', 'दूसरा साइज़'], packSize: ['Size', 'साइज़'], sizes: ['sizes', 'साइज़'], pcsShort: ['pcs', 'नग'], sizeInvalid: ['Write the size like 500 ml, 1 L, 250 g or 6 pcs', 'साइज़ ऐसे लिखें: 500 ml, 1 L, 250 g या 6 pcs'],
+  sizeDuplicate: ['The same size is listed twice', 'एक ही साइज़ दो बार है'], familyNameRequired: ['Write the item name', 'सामान का नाम लिखें'], addAtLeastOneSize: ['Add at least one size', 'कम से कम एक साइज़ जोड़ें'],
+  sizesSaved: ['sizes saved', 'साइज़ सेव हुए'], addSizesTo: ['Add sizes to', 'साइज़ जोड़ें:'], existingSizes: ['Sizes already added', 'पहले से जोड़े साइज़'], addMoreSizes: ['Add more sizes', 'और साइज़ जोड़ें'],
+  sizeVariant: ['Size / variant (optional)', 'साइज़ / वेरिएंट (ज़रूरी नहीं)'], sizeVariantHelp: ['Link this product to its other sizes: use the same item name for all sizes, e.g. "Amul Ghee" with sizes 200 g, 500 g, 1 L.', 'इसे इसके दूसरे साइज़ से जोड़ें: सभी साइज़ में एक ही नाम रखें, जैसे "Amul Ghee" — 200 g, 500 g, 1 L।'],
+  tapSizeToAdd: ['Tap a size to add it — tap again for more', 'साइज़ दबाकर जोड़ें — और चाहिए तो फिर दबाएँ'], addedToBill: ['added to bill', 'बिल में जुड़े'], done: ['Done', 'हो गया'],
+  // payments, savings
+  splitPayment: ['Part payment / split', 'आधा भुगतान / बाँटें'], splitHelp: ['Customer pays part now (cash and/or UPI); the rest goes to their udhaar.', 'ग्राहक अभी कुछ देता है (नकद/UPI); बाकी उसके उधार में जाता है।'],
+  rest: ['rest', 'बाकी'], customerNeeded: ['choose customer', 'ग्राहक चुनें'], moreThanTotal: ['More than the bill total', 'बिल से ज़्यादा'], fullyPaid: ['Fully paid', 'पूरा भुगतान'], saveBill: ['Save bill', 'बिल सेव करें'],
+  split: ['Split', 'बँटा'], youSaved: ['You saved', 'आपकी बचत'], vsMrp: ['vs MRP', 'MRP से'], savedMrp: ['Saved', 'बचत'],
+  // hold bills
+  holdBill: ['Hold', 'रोकें'], holdBillHint: ['Keep this bill aside and serve the next customer', 'यह बिल रोककर अगले ग्राहक को देखें'], heldBills: ['held bills', 'रुके बिल'], resume: ['Resume', 'फिर खोलें'],
+  billHeld: ['Bill on hold — serve the next customer', 'बिल रुका — अगले ग्राहक को देखें'], heldBillsHelp: ['Tap a bill to continue it.', 'बिल दबाकर आगे बढ़ाएँ।'],
+  resumeHoldsCurrent: ['The bill you are making now will be put on hold.', 'अभी वाला बिल रोक दिया जाएगा।'], deleteHeldQ: ['Delete this held bill?', 'यह रुका बिल हटाएँ?'],
+  // credit limit
+  creditLimit: ['Udhaar limit', 'उधार सीमा'], setCreditLimit: ['Set udhaar limit', 'उधार सीमा तय करें'], limit: ['Limit', 'सीमा'],
+  creditLimitHint: ['You get a warning before udhaar crosses this. 0 = no limit.', 'उधार इससे ऊपर जाने से पहले चेतावनी मिलेगी। 0 = कोई सीमा नहीं।'], creditLimitRemoved: ['Udhaar limit removed', 'उधार सीमा हटाई'],
+  overCreditLimit: ['Over udhaar limit', 'उधार सीमा से ऊपर'], thisBill: ['this bill', 'यह बिल'], giveUdhaarAnyway: ['Give udhaar anyway', 'फिर भी उधार दें'],
+  // expenses
+  expenses: ['Expenses', 'ख़र्च'], expensesSub: ['Rent, bijli, salary, chai…', 'किराया, बिजली, तनख़्वाह, चाय…'], addExpense: ['Add expense', 'ख़र्च जोड़ें'], expenseNoteHint: ['e.g. December rent', 'जैसे दिसंबर का किराया'],
+  expenseSaved: ['Expense saved', 'ख़र्च सेव हुआ'], totalExpenses: ['Expenses', 'कुल ख़र्च'], byCategory: ['By category', 'किस पर'], deleteExpenseQ: ['Delete this expense?', 'यह ख़र्च हटाएँ?'],
+  noExpensesYet: ['No expenses recorded for this period.', 'इस समय का कोई ख़र्च नहीं।'], netProfit: ['Net profit (after expenses)', 'शुद्ध मुनाफ़ा (ख़र्च के बाद)'], cashAfterExpenses: ['Cash in hand after cash expenses', 'नकद ख़र्च के बाद हाथ में नकद'],
+  exp_RENT: ['Rent', 'किराया'], exp_ELECTRICITY: ['Electricity', 'बिजली'], exp_SALARY: ['Salary / helper', 'तनख़्वाह / हेल्पर'], exp_TEA: ['Tea & snacks', 'चाय-नाश्ता'], exp_TRANSPORT: ['Transport / auto', 'भाड़ा / ऑटो'],
+  exp_PACKAGING: ['Bags & packing', 'थैली व पैकिंग'], exp_REPAIRS: ['Repairs', 'मरम्मत'], exp_PHONE: ['Phone & internet', 'फ़ोन व इंटरनेट'], exp_OTHER: ['Other', 'अन्य'],
+  // order list
+  orderList: ['Order list', 'माल की लिस्ट'], orderListSub: ['What to buy, send to supplier', 'क्या मँगाना है, सप्लायर को भेजें'],
+  orderListHelp: ['Items that are out, low, or will run out in 3 days at the current pace. Quantities cover about 2 weeks of sales — edit them, then send each list to the supplier on WhatsApp.', 'जो ख़त्म, कम या 3 दिन में ख़त्म होने वाले हैं। मात्रा लगभग 2 हफ़्ते की बिक्री जितनी — बदलें, फिर सप्लायर को WhatsApp करें।'],
+  runsOutSoon: ['Runs out soon', 'जल्द ख़त्म'], nothingSelected: ['Nothing selected', 'कुछ नहीं चुना'], copied: ['Copied', 'कॉपी हुआ'],
+  noSupplierYet: ['No supplier recorded', 'सप्लायर दर्ज नहीं'], sells: ['sells', 'बिक्री'], week: ['week', 'हफ़्ता'], noRecentSales: ['no sales in 30 days', '30 दिन में बिक्री नहीं'],
+  copyList: ['Copy list', 'लिस्ट कॉपी करें'], nothingToOrder: ['Nothing to order — stock looks fine.', 'कुछ मँगाने की ज़रूरत नहीं — स्टॉक ठीक है।'],
   // onboarding & app
   welcome: ['Welcome to Kirana Khata', 'किराना खाता में स्वागत है'], welcomeText: ['Billing, stock and udhaar for your shop. Works without internet. Your data stays on this phone.', 'आपकी दुकान का बिल, स्टॉक और उधार। बिना इंटरनेट चलता है। डेटा इसी फ़ोन में रहता है।'],
-  tryDemo: ['Try with demo shop (30 items)', 'डेमो दुकान से देखें (30 सामान)'], startFresh: ['Start my shop (empty)', 'अपनी दुकान शुरू करें (खाली)'],
+  tryDemo: ['Try with demo shop', 'डेमो दुकान से देखें'], startFresh: ['Start my shop (empty)', 'अपनी दुकान शुरू करें (खाली)'],
   updateReady: ['Update ready', 'नया अपडेट'], updateReadyText: ['A new version is ready.', 'नया वर्ज़न तैयार है।'], reload: ['Reload', 'फिर खोलें'],
   offlineNote: ['Works offline · data stays on this phone', 'बिना इंटरनेट · डेटा इसी फ़ोन में'],
 };

@@ -1,7 +1,8 @@
 // UI formatting helpers shared by screens.
 import { formatINR } from '../core/money.js';
 import { formatQty, perUnitLabel, unitFactor } from '../core/units.js';
-import { getLang } from './i18n.js';
+import { getLang, t } from './i18n.js';
+import { paymentsOf } from '../core/billing.js';
 
 export { formatINR as inr, formatQty };
 
@@ -38,4 +39,12 @@ export function inSellUnit(p, qty) {
 
 export function pct(n) {
   return `${Number.isFinite(n) ? n.toFixed(1) : '0.0'}%`;
+}
+
+const MODE = () => ({ CASH: t('cash'), UPI: 'UPI', UDHAAR: t('udhaar') });
+/** "Cash" or, for a split bill, "Cash ₹200 + Udhaar ₹540". */
+export function payLabel(sale) {
+  if (sale?.paymentMode !== 'SPLIT') return MODE()[sale?.paymentMode] ?? sale?.paymentMode ?? '';
+  const p = paymentsOf(sale);
+  return Object.entries(p).filter(([, v]) => v > 0).map(([k, v]) => `${MODE()[k]} ${formatINR(v)}`).join(' + ');
 }

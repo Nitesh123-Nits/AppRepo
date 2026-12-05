@@ -12,7 +12,7 @@ import { inventoryRows } from './inventory.js';
 const APP_ID = 'kirana-khata';
 /** Settings that describe this phone, not the shop: kept out of backups. */
 const DEVICE_KEYS = new Set([
-  'lastSale', 'draftCart',
+  'lastSale', 'draftCart', 'heldCarts',
   // backup setup belongs to this phone: never overwritten by restoring an older backup
   'backupLog', 'lastAutoBackupAt', 'autoBackup', 'backupKeep', 'driveConnected', 'driveFolderId', 'driveEmail',
   // PIN and lock belong to this phone: a restored backup never brings an old or unknown PIN
@@ -73,7 +73,7 @@ export async function importAll(data) {
 export async function resetBusinessData() {
   await db.transaction('rw', TABLES.map((t) => db[t]), async () => {
     for (const t of BUSINESS_TABLES) await db[t].clear();
-    for (const k of ['demo', 'lastSale', 'draftCart', 'lastCountAt']) await db.settings.delete(k);
+    for (const k of ['demo', 'lastSale', 'draftCart', 'heldCarts', 'lastCountAt']) await db.settings.delete(k);
   });
 }
 
