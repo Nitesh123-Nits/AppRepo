@@ -30,6 +30,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.card.article,.card.qa{padding:14px 16px}
+.article .acts,.qa .acts{padding:12px 0 0}
+.article .img{display:block;margin:-14px -16px 12px;border-bottom:2px solid var(--line);aspect-ratio:2/1;overflow:hidden;background:var(--soft)}
+.article .img img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.article .img img.ld{opacity:1}
+.article h3,.qa h3{font-size:17px;margin:10px 0 6px;line-height:1.3}.article h3 a,.qa h3 a{color:inherit;text-decoration:none}
+.article p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.article .meta,.qa .meta{padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
+.qa{border-left-width:6px}
+.slide .by{margin-top:14px;font-weight:700;opacity:.85;font-size:15px}
+</style>
 </head>
 <body>
 
@@ -181,7 +192,7 @@ pre{overflow-x:auto;margin:0;background:#111;color:#f4f1e8;border-radius:12px;pa
 .quote:nth-child(7n+4){background:var(--b);color:#fff}.quote:nth-child(7n+4) .who,.quote:nth-child(7n+4) .act{color:#fff;border-color:#fff}
 </style>
 <section id="v-wisdom" class="view hide">
-  <div class="head"><div><h2>Wisdom wall</h2><p>Stoics, the Gita, Zen masters, scientists and builders. Filter by mood or by school of thought.</p></div></div>
+  <div class="head"><div><h2>Wisdom wall</h2><p>Stoics, the Gita, Zen masters, scientists and builders. Filter by mood or by school of thought.</p><p class="note" id="libCount"></p></div></div>
   <div class="chips" id="wisChips"></div>
   <div class="grid" id="wisFeed"></div>
   <div class="sent" id="wisSent"></div>
@@ -443,7 +454,7 @@ git bisect bad            <span class="c"># current is broken</span>
 git bisect good v1.4.0
 git bisect run ./test.sh  <span class="c"># fully automatic</span>`}
 ];
-const BYTE_TAGS=["All","Java","Spring","System Design","Git","Jokes"];
+const BYTE_TAGS=["All","Java","Spring","System Design","DSA","SQL","Kafka","DevOps","Git","Articles","Q&A","Jokes"];
 
 const DEVJOKES=[
 ["Why do Java developers wear glasses?","Because they don't C#."],
@@ -526,9 +537,31 @@ function quoteHTML(q){
   return `<article class="card quote"><blockquote>“${esc(q[0])}”</blockquote><cite>${esc(q[1])} <span class="who">· ${esc(q[2])}</span></cite>
    <div class="acts" style="padding:14px 0">${heartBtn(id)}<button class="act" data-copy="${esc("“"+q[0]+"” — "+q[1])}">${ICON.copy}</button><button class="act" data-card="${esc(id)}">${ICON.img} Image</button></div></article>`;
 }
+const KW=/\b(public|private|protected|static|final|class|record|interface|enum|sealed|permits|implements|extends|new|return|if|else|for|while|switch|case|try|catch|finally|throw|throws|var|void|int|long|double|boolean|char|this|null|true|false|import|package|default|yield|SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|JOIN|ON|ORDER|BY|GROUP|LIMIT|AND|OR|NOT|NULL|IS|IN|EXISTS|CREATE|INDEX|BEGIN|COMMIT|CONFLICT|DO|NOTHING|OVER|PARTITION|AS|DESC|FROM|RUN|COPY|ENTRYPOINT|git)\b/g;
+function hl(code){
+  // escape, then colour comments, strings, numbers and keywords (comments/strings first so keywords inside them stay plain)
+  const parts=[];let out=esc(code).replace(/((?<![:\w])\/\/[^\n]*|(?<=^|\s)#\s[^\n]*|(?<=^|\s)--\s[^\n]*)|(&quot;[^\n]*?&quot;|&#39;[^\n]*?&#39;)/gm,(m,c,str)=>{parts.push(c?`<span class="c">${m}</span>`:`<span class="s">${m}</span>`);return `\u0000${String.fromCharCode(0xE000+parts.length-1)}\u0000`});
+  out=out.replace(KW,'<span class="k">$1</span>').replace(/(?<![#&\w])(\d+(?:\.\d+)?)\b/g,'<span class="n">$1</span>');
+  return out.replace(/\u0000([\uE000-\uF8FF])\u0000/g,(m,c)=>parts[c.charCodeAt(0)-0xE000]);
+}
+function articleHTML(a){
+  const id="a:"+a.url;ITEMS.set(id,{id,type:"article",d:a});
+  return `<article class="card article">${a.img?`<a class="img" href="${esc(a.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(a.img)}" alt="" onload="this.classList.add('ld')" onerror="this.parentElement.remove()"></a>`:""}
+   <div class="meta"><span class="tag">📰 ${esc(a.src)}</span>${a.tags.slice(0,3).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>
+   <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>${a.desc?`<p>${esc(a.desc)}</p>`:""}
+   <div class="note">${esc(a.by)}${a.mins?` · ${a.mins} min read`:""}${a.likes?` · ❤ ${a.likes}`:""}</div>
+   <div class="acts">${heartBtn(id)}<a class="act" href="${esc(a.url)}" target="_blank" rel="noopener">${ICON.ext} Read</a><button class="act" data-copy="${esc(a.url)}">${ICON.copy} Link</button></div></article>`;
+}
+function qaHTML(q){
+  const id="s:"+q.url;ITEMS.set(id,{id,type:"qa",d:q});
+  return `<article class="card qa"><div class="meta"><span class="tag">❓ Stack Overflow</span><span>▲ <b>${q.score}</b></span><span>${q.answers} answers</span></div>
+   <h3><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.title)}</a></h3>
+   <div class="meta">${q.tags.slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+   <div class="acts">${heartBtn(id)}<a class="act" href="${esc(q.url)}" target="_blank" rel="noopener">${ICON.ext} See answers</a></div></article>`;
+}
 function byteHTML(b){
   const id="b:"+b.h;ITEMS.set(id,{id,type:"byte",d:b});
-  return `<article class="card byte"><span class="tag">${esc(b.t)}</span><h3>${esc(b.h)}</h3><p>${esc(b.p)}</p><pre><code>${b.c}</code></pre><div class="acts" style="padding:12px 0 0">${heartBtn(id)}<button class="act" data-copyel>${ICON.copy} Copy code</button></div></article>`;
+  return `<article class="card byte"><span class="tag">${esc(b.t)}</span><h3>${esc(b.h)}</h3><p>${esc(b.p)}</p><pre><code>${b.code!=null?hl(b.code):b.c}</code></pre><div class="acts" style="padding:12px 0 0">${heartBtn(id)}<button class="act" data-copyel>${ICON.copy} Copy code</button></div></article>`;
 }
 
 /* ================= INFINITE FEED ENGINE ================= */
@@ -544,10 +577,12 @@ function makeFeed(el,sent,loader,{skel=2}={}){
     if(g!==gen){busy=false;return}
     el.insertAdjacentHTML("beforeend",html);
     busy=false;
-    // keep filling if sentinel still visible
-    requestAnimationFrame(()=>{const r=sent.getBoundingClientRect();if(alive&&r.top<innerHeight+600&&!el.closest(".hide"))more()});
+    // keep filling while the sentinel is still near: re-observing makes the observer report its current state again
+    // (an observer only fires on changes, so a sentinel that stays inside the margin would otherwise stall the feed)
+    const again=()=>{if(!alive||el.closest(".hide"))return;io.unobserve(sent);io.observe(sent)};
+    if(fails)setTimeout(again,Math.min(30000,2500*fails));else requestAnimationFrame(again); // back off while offline
   }
-  return{start(){io.observe(sent);more()},reset(){gen++;busy=false;el.innerHTML="";more()},pause(){alive=false},resume(){if(!alive){alive=true;more()}}};
+  return{kick(){io.unobserve(sent);io.observe(sent)},start(){io.observe(sent);more()},reset(){gen++;busy=false;el.innerHTML="";more()},pause(){alive=false},resume(){if(!alive){alive=true;more()}}};
 }
 
 /* ================= MEMES ================= */
@@ -590,32 +625,72 @@ async function fetchJokes(){
   if(!r.ok)throw 0;const j=await r.json();
   return (j.jokes||[]).map(x=>x.type==="single"?[x.joke,""]:[x.setup,x.delivery]);
 }
+/* live dev sources: DEV.to articles and top Stack Overflow questions — both page forever */
+const DEVTO_TAGS={All:["java","springboot","systemdesign","programming","backend","microservices","webdev","career"],Java:["java"],Spring:["springboot","spring"],"System Design":["systemdesign","architecture","distributedsystems"],DSA:["algorithms","datastructures","leetcode"],SQL:["sql","database","postgres"],Kafka:["kafka","eventdriven"],DevOps:["devops","docker","kubernetes"],Git:["git","github"],Articles:["java","springboot","systemdesign","programming","backend","microservices","devops","career","ai","productivity"]};
+const SO_TAGS={All:["java","spring-boot","git","sql","algorithm","apache-kafka","docker","design-patterns"],Java:["java"],Spring:["spring-boot","spring"],"System Design":["architecture","design-patterns","microservices"],DSA:["algorithm","data-structures"],SQL:["sql","postgresql","mysql"],Kafka:["apache-kafka"],DevOps:["docker","kubernetes"],Git:["git"],"Q&A":["java","spring-boot","git","sql","algorithm","apache-kafka","docker","javascript","python","design-patterns"]};
+const devPage={},soPage={},seenLive=new Set();let devQ=[],soQ=[],devOK=true,soOK=true;
+const decode=t=>{const d=document.createElement("textarea");d.innerHTML=t;return d.value};
+async function fetchJSON(u,ms=9000){const c=new AbortController(),to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
+async function moreDevto(tag){
+  const tags=DEVTO_TAGS[tag]||DEVTO_TAGS.All,t=pick(tags),k=t;devPage[k]=(devPage[k]||0)+1;
+  // top articles of the last year first, then the latest ones once those run out
+  const top=devPage[k]<=10;
+  const js=await fetchJSON(`https://dev.to/api/articles?tag=${encodeURIComponent(t)}&per_page=12&page=${top?devPage[k]:devPage[k]-10}${top?"&top=365":""}`);
+  return js.filter(a=>!seenLive.has(a.url)&&seenLive.add(a.url)).map(a=>({src:"DEV",url:a.url,title:a.title,desc:a.description,img:a.cover_image||"",by:a.user?.name||"",mins:a.reading_time_minutes,likes:a.public_reactions_count||a.positive_reactions_count,tags:a.tag_list||[]}));
+}
+async function moreSO(tag){
+  const tags=SO_TAGS[tag]||SO_TAGS.All,t=pick(tags);soPage[t]=(soPage[t]||0)+1;
+  const j=await fetchJSON(`https://api.stackexchange.com/2.3/questions?order=desc&sort=votes&tagged=${encodeURIComponent(t)}&site=stackoverflow&pagesize=12&page=${soPage[t]}`);
+  return (j.items||[]).filter(q=>!seenLive.has(q.link)&&seenLive.add(q.link)).map(q=>({url:q.link,title:decode(q.title),score:q.score,answers:q.answer_count,tags:q.tags||[]}));
+}
+async function takeDev(tag,n){if(devOK&&devQ.length<n){try{devQ.push(...await moreDevto(tag))}catch{devOK=false;setTimeout(()=>devOK=true,60000)}}return devQ.splice(0,n)}
+async function takeSO(tag,n){if(soOK&&soQ.length<n){try{soQ.push(...await moreSO(tag))}catch{soOK=false;setTimeout(()=>soOK=true,60000)}}return soQ.splice(0,n)}
 const codeLoader=async()=>{
   let out="";
   if(codeTag==="Jokes"){
     let js=[];try{js=await fetchJokes()}catch{js=shuffle(DEVJOKES).slice(0,5)}
     js.forEach(j=>out+=jokeHTML(j,"joke"));return out;
   }
+  if(codeTag==="Articles"){const as=await takeDev(codeTag,6);if(!as.length)throw new Error("no articles");return as.map(articleHTML).join("")}
+  if(codeTag==="Q&A"){const qs=await takeSO(codeTag,6);if(!qs.length)throw new Error("no questions");return qs.map(qaHTML).join("")}
   const pool=BYTES.filter(b=>codeTag==="All"||b.t===codeTag);
-  if(codeQueue.length<4)codeQueue.push(...shuffle(pool));
-  const batch=codeQueue.splice(0,4);
-  batch.forEach(b=>out+=byteHTML(b));
-  out+=jokeHTML(DEVJOKES[jokeIdx++%DEVJOKES.length],"joke");
+  if(codeQueue.length<3)codeQueue.push(...shuffle(pool));
+  const batch=codeQueue.splice(0,3);
+  const [arts,qs]=await Promise.all([takeDev(codeTag,2),takeSO(codeTag,1)]);
+  const cards=batch.map(byteHTML);
+  arts.forEach((a,i)=>cards.splice(1+i*2,0,articleHTML(a)));
+  qs.forEach(q=>cards.push(qaHTML(q)));
+  out=cards.join("")+jokeHTML(DEVJOKES[jokeIdx++%DEVJOKES.length],"joke");
   if(codeTag==="All"&&codeMemeOK){
-    try{const ms=await fetchMemes(MEME_CATS.programmer.s,3);ms.forEach(m=>out+=memeHTML(m))}catch{codeMemeOK=false}
+    try{const ms=await fetchMemes(MEME_CATS.programmer.s,2);ms.forEach(m=>out+=memeHTML(m))}catch{codeMemeOK=false}
   }
   return out;
 };
+codeLoader.fallback=f=>{if(codeTag==="Articles"||codeTag==="Q&A")return f>1?"":`<div class="err"><b>Couldn't reach the live feed.</b><p class="note">Check your connection — it retries as you scroll.</p></div>`;const pool=BYTES.filter(b=>codeTag==="All"||b.t===codeTag);return shuffle(pool).slice(0,3).map(byteHTML).join("")};
 const codeFeed=makeFeed($("#codeFeed"),$("#codeSent"),codeLoader,{skel:1});
 $("#codeChips").innerHTML=BYTE_TAGS.map(t=>`<button class="chip" data-cc="${t}" aria-pressed="${t===codeTag}">${t}</button>`).join("");
 
 /* ================= WISDOM ================= */
 let wisFilter=store.get("mood","all"),wisQueue=[];
 const wisPool=()=>QUOTES.filter(q=>wisFilter==="all"||q[3].split(" ").includes(wisFilter)||q[2]===wisFilter);
+/* live quotes (DummyJSON on web; ZenQuotes too inside the Android app) — mixed in so the wall never runs dry */
+let liveQ=[],dummySkip=Math.floor(Math.random()*1400),liveOK=true;
+async function moreLiveQuotes(){
+  const out=[];
+  try{const j=await fetchJSON(`https://dummyjson.com/quotes?limit=30&skip=${dummySkip}`);dummySkip=(dummySkip+30)%1450;(j.quotes||[]).forEach(q=>out.push([q.quote,q.author,"Modern",""]))}catch{}
+  if(window.Capacitor?.isNativePlatform?.()){try{(await fetchJSON("https://zenquotes.io/api/quotes")).forEach(q=>q.q&&out.push([q.q,q.a,"Modern",""]))}catch{}}
+  return out.filter(q=>q[0]&&q[0].length<260&&!QSEEN.has(q[0])&&QSEEN.add(q[0]));
+}
+const QSEEN=new Set();
 const wisLoader=async()=>{
   const pool=wisPool();if(!pool.length)return"";
   if(wisQueue.length<9)wisQueue.push(...shuffle(pool));
-  return wisQueue.splice(0,9).map(quoteHTML).join("");
+  let batch=wisQueue.splice(0,9);
+  if(wisFilter==="all"&&liveOK){
+    if(liveQ.length<3){const more=await moreLiveQuotes();if(!more.length){liveOK=false;setTimeout(()=>liveOK=true,60000)}liveQ.push(...more)}
+    batch=batch.slice(0,6).concat(liveQ.splice(0,3));batch=shuffle(batch);
+  }
+  return batch.map(quoteHTML).join("");
 };
 const wisFeed=makeFeed($("#wisFeed"),$("#wisSent"),wisLoader,{skel:1});
 function renderWisChips(){
@@ -625,16 +700,42 @@ function renderWisChips(){
 }
 renderWisChips();
 
+/* ================= BIG LIBRARIES (data/*.json, cached for offline) ================= */
+(async()=>{
+  const get=async f=>{try{const r=await fetch(`data/${f}.json`);return r.ok?await r.json():[]}catch{return[]}};
+  const [qs,pw,ch,by]=await Promise.all([get("quotes"),get("power"),get("challenges"),get("bytes")]);
+  const have=new Set(QUOTES.map(q=>q[0].toLowerCase()));
+  for(const q of qs)if(!have.has(q[0].toLowerCase())){QUOTES.push(q);have.add(q[0].toLowerCase())}
+  QUOTES.forEach(q=>QSEEN.add(q[0]));
+  POWER.push(...pw.filter(p=>!POWER.includes(p)));CHALLENGES.push(...ch.filter(c=>!CHALLENGES.includes(c)));
+  const hs=new Set(BYTES.map(b=>b.h));BYTES.push(...by.filter(b=>!hs.has(b.h)));
+  wisQueue=[];codeQueue=[];reelQ=[];chalQ=[];
+  const n=$("#libCount");if(n)n.textContent=`${QUOTES.length.toLocaleString("en-IN")} quotes · ${BYTES.length} code lessons · ${POWER.length+QUOTES.filter(q=>q[4]===1).length} power lines`;
+})();
+
 /* ================= MOTIVATION REEL ================= */
 const reel=$("#reel");let reelQ=[],reelN=0;
+let adviceQ=[];
+function refillAdvice(){ // a few live "advice slips" for variety (api.adviceslip.com)
+  if(adviceQ.length>2)return;
+  for(let i=0;i<3;i++)setTimeout(()=>fetchJSON(`https://api.adviceslip.com/advice?t=${Date.now()}`).then(j=>{const t=j?.slip?.advice;if(t&&!adviceQ.includes(t))adviceQ.push(t)}).catch(()=>{}),i*2100);
+}
+let chalQ=[];
+const nextChal=()=>{if(!chalQ.length)chalQ=shuffle(CHALLENGES);return chalQ.pop()};
 function addSlides(n=6){
   let h="";
   for(let i=0;i<n;i++){
-    if(!reelQ.length)reelQ=shuffle(POWER.map((p,k)=>[p,CHALLENGES[k%CHALLENGES.length]]));
-    const [p,c]=reelQ.pop();
-    h+=`<div class="slide"><div class="in"><h2>${esc(p)}</h2><div class="chal">⚡ ${esc(c)}</div></div>${reelN++===0?'<div class="hint">Swipe up for more ↓</div>':""}</div>`;
+    if(!reelQ.length){
+      // power lines + motivational quotes from the wisdom library, shuffled together
+      const mq=QUOTES.filter(q=>q[4]===1||/courage|discipline/.test(q[3])).map(q=>[q[0],q[1]]);
+      reelQ=shuffle(POWER.map(p=>[p,""]).concat(mq));
+    }
+    let [p,by]=(adviceQ.length&&Math.random()<.18)?[adviceQ.shift(),"Advice"]:reelQ.pop();
+    const big=p.length>140?' style="font-size:clamp(22px,4.4vw,40px)"':p.length>90?' style="font-size:clamp(26px,5vw,48px)"':"";
+    h+=`<div class="slide"><div class="in"><h2${big}>${esc(p)}</h2>${by?`<div class="by">— ${esc(by)}</div>`:""}<div class="chal">⚡ ${esc(nextChal())}</div></div>${reelN++===0?'<div class="hint">Swipe up for more ↓</div>':""}</div>`;
   }
   reel.insertAdjacentHTML("beforeend",h);
+  refillAdvice();
 }
 reel.addEventListener("scroll",()=>{if(reel.scrollTop+reel.clientHeight*3>reel.scrollHeight)addSlides()},{passive:true});
 addSlides(8);
@@ -670,7 +771,7 @@ $("#doneBtn").onclick=()=>{store.set("done",today());renderToday();toast("Nice! 
 
 /* ================= SAVED VIEW ================= */
 function renderSaved(){
-  $("#savedGrid").innerHTML=saved.length?saved.map(it=>it.type==="meme"?memeHTML(it.d):it.type==="quote"?quoteHTML(it.d):it.type==="byte"?byteHTML(it.d):jokeHTML(it.d,"joke")).join("")
+  $("#savedGrid").innerHTML=saved.length?saved.map(it=>it.type==="meme"?memeHTML(it.d):it.type==="quote"?quoteHTML(it.d):it.type==="byte"?byteHTML(it.d):it.type==="article"?articleHTML(it.d):it.type==="qa"?qaHTML(it.d):jokeHTML(it.d,"joke")).join("")
    :`<div class="err" style="grid-column:1/-1"><b>Nothing saved yet.</b><p class="note">Tap the heart on any meme, quote or code byte to keep it here.</p></div>`;
 }
 $("#clearSaved").onclick=()=>{if(!saved.length)return;const b=$("#clearSaved");if(b.dataset.c){saved=[];store.set("saved",saved);renderSaved();b.textContent="Clear all";delete b.dataset.c;toast("Collection cleared")}else{b.dataset.c=1;b.textContent="Tap again to confirm";setTimeout(()=>{b.textContent="Clear all";delete b.dataset.c},3000)}};
@@ -714,7 +815,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.card){const it=ITEMS.get(t.dataset.card);if(it)quoteCard(it.d);return}
   if(t.hasAttribute("data-retry")){t.closest(".err").remove();memeFeed.reset();return}
   if(t.dataset.mc){memeCat=t.dataset.mc;document.querySelectorAll("[data-mc]").forEach(b=>b.setAttribute("aria-pressed",b===t));memeFeed.reset();return}
-  if(t.dataset.cc){codeTag=t.dataset.cc;codeQueue=[];document.querySelectorAll("[data-cc]").forEach(b=>b.setAttribute("aria-pressed",b===t));codeFeed.reset();return}
+  if(t.dataset.cc){codeTag=t.dataset.cc;codeQueue=[];devQ=[];soQ=[];document.querySelectorAll("[data-cc]").forEach(b=>b.setAttribute("aria-pressed",b===t));codeFeed.reset();return}
   if(t.dataset.wc||t.dataset.mood){wisFilter=t.dataset.wc||t.dataset.mood;store.set("mood",wisFilter);wisQueue=[];renderWisChips();wisFeed.reset();if(t.dataset.mood){location.hash="wisdom"}return}
   if(t.dataset.t){location.hash=t.dataset.t;return}
 });
@@ -742,7 +843,7 @@ function route(){
   VIEWS.forEach(x=>$("#v-"+x).classList.toggle("hide",x!==v));
   document.querySelectorAll(".tab").forEach(b=>b.dataset.t===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   const feeds={memes:memeFeed,code:codeFeed,wisdom:wisFeed};
-  if(feeds[v]&&!started[v]){started[v]=1;feeds[v].start()}
+  if(feeds[v]&&!started[v]){started[v]=1;feeds[v].start()}else if(feeds[v])feeds[v].kick();
   if(v==="saved")renderSaved();
   scrollTo({top:0});
 }

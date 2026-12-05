@@ -1,6 +1,7 @@
 // Chuckle & Chisel service worker: caches the app shell; live APIs and meme images always go to the network.
-const CACHE = "cc-shell-v3";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const CACHE = "cc-shell-v4";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png",
+  "./data/quotes.json", "./data/power.json", "./data/challenges.json", "./data/bytes.json"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
