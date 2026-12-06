@@ -1,0 +1,408 @@
+{
+ "id": "ramcharitmanas",
+ "title": "Ramcharitmanas",
+ "sanskrit": "rāmacaritamānasa",
+ "subtitle": "The Lake of the Deeds of Rama",
+ "category": "epics",
+ "status": "complete",
+ "division": "Kand",
+ "structure": "7 kands (books), written in Awadhi in chaupai (quatrain) and doha (couplet) metres, with Sanskrit invocations at the start of each kand.",
+ "numbering": "References give the kand and the doha number; editions vary slightly. Verses are in Awadhi (a dialect of Hindi), shown in Devanagari.",
+ "source": "Awadhi: traditional text by Goswami Tulsidas (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Ramcharitmanas is Goswami Tulsidas's retelling of the Rama story in Awadhi, composed as a devotional epic. It presents Rama as the Supreme Lord incarnate and devotion (bhakti) to him as the way to liberation.",
+  "composition": "Tulsidas began it in 1574 CE in Ayodhya and completed it in Varanasi. Writing in the language of the people rather than Sanskrit, he made the Rama story accessible to millions.",
+  "background": "It draws on Valmiki's Ramayana, the Adhyatma Ramayana and other sources. It is framed by four nested narrations, including Shiva telling the story to Parvati and the crow Kakabhushundi to Garuda.",
+  "importance": "Probably the most widely read scripture in North India. It is the basis of the Ramlila performances and is recited at home and in temples; the Hanuman Chalisa, also by Tulsidas, is its companion.",
+  "message": "Rama is the Supreme Lord, compassionate to all; devotion to him, the name of Rama and the company of the good free the soul.",
+  "approach": "Read or listen to it aloud, as it was meant to be sung. Note where Tulsidas changes Valmiki's story to stress devotion — for example, a shadow-Sita is abducted while the real Sita remains in Agni's care."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Bāl Kāṇḍ",
+   "english": "The Book of Childhood",
+   "size": "book 1",
+   "verses": [
+    {
+     "ref": "Bal Kand 8",
+     "iast": "siya rāmamaya saba jaga jānī | karauṃ pranāma jori juga pānī",
+     "translation": "Knowing the whole world to be pervaded by Sita and Rama, I bow with folded hands.",
+     "explanation": "Tulsidas bows to everyone, seeing the Divine couple in all beings — a vision of universal reverence. (Bal Kand, around doha 8; numbering varies.)",
+     "lesson": "Greet people today as if greeting the Divine in them.",
+     "key": true,
+     "significance": "A beloved line expressing reverence for all beings.",
+     "deva": "सिय राममय सब जग जानी । करौं प्रनाम जोरि जुग पानी"
+    }
+   ],
+   "intro": "The longest kand opens with invocations, the glory of the Name and the frame stories, and tells of Rama's birth and marriage.",
+   "events": [
+    "Tulsidas bows to the guru, to good and bad people alike, and to the whole world as filled with Sita and Rama",
+    "He praises the name of Rama as greater than Rama himself",
+    "Shiva narrates the story to Parvati, after the story of Sati's doubt and rebirth as Parvati",
+    "Rama is born to Dasharatha in Ayodhya as the Lord incarnate",
+    "Rama breaks Shiva's bow and marries Sita; Parashurama's anger is calmed"
+   ],
+   "concepts": [
+    "Rama-nama",
+    "Seeing the Divine in all",
+    "Rama as the Supreme Lord"
+   ],
+   "message": "The whole world is pervaded by Sita and Rama, and the Name of Rama is the greatest support.",
+   "explanation": "Tulsidas's opening is remarkably humble — he even bows to wicked people. His teaching on the Name (Rama-nama) as accessible to everyone is central to the bhakti movement.",
+   "lessons": [
+    "Bow to the Divine in everyone",
+    "Repeat a sacred name regularly",
+    "Approach scripture with humility"
+   ],
+   "takeaways": [
+    "The world is filled with Sita and Rama",
+    "The Name is supreme",
+    "Shiva tells the story to Parvati",
+    "Rama is born and marries Sita"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Ayodhyā Kāṇḍ",
+   "english": "The Book of Ayodhya",
+   "size": "book 2",
+   "verses": [],
+   "intro": "Rama's coronation is replaced by exile, and Bharata's love becomes the heart of the book.",
+   "events": [
+    "Rama's coronation is announced; Kaikeyi demands his exile and Bharata's crowning",
+    "Rama accepts gladly, comforting his mother Kaushalya",
+    "Sita and Lakshmana join him; the people of Ayodhya grieve",
+    "The boatman Kevat washes Rama's feet before ferrying him across the Ganga",
+    "Bharata refuses the throne, meets Rama at Chitrakuta, and returns with Rama's sandals to rule as his servant"
+   ],
+   "concepts": [
+    "Prema — love",
+    "Bharata's devotion",
+    "Humility of the devotee"
+   ],
+   "message": "Bharata's selfless love for Rama shows the highest devotion.",
+   "explanation": "Tulsidas gives Bharata special prominence: his love and renunciation are seen as the purest devotion. The Kevat episode shows the Lord's affection for simple devotees.",
+   "lessons": [
+    "Love without seeking reward",
+    "Serve humbly, like Kevat",
+    "Accept hardship without bitterness"
+   ],
+   "takeaways": [
+    "Rama accepts exile gladly",
+    "Kevat washes Rama's feet",
+    "Bharata refuses the throne",
+    "Rama's sandals rule Ayodhya"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Araṇya Kāṇḍ",
+   "english": "The Book of the Forest",
+   "size": "book 3",
+   "verses": [],
+   "intro": "In the forest, Rama blesses sages and devotees; Sita is abducted.",
+   "events": [
+    "Rama meets sages including Atri and Anasuya, who teaches Sita about a wife's dharma",
+    "Before the abduction, the real Sita enters fire and a shadow-Sita takes her place",
+    "Ravana abducts the shadow-Sita; Jatayu fights and dies in Rama's lap, attaining liberation",
+    "Rama visits Shabari, eats her berries and teaches her the nine forms of devotion",
+    "Rama moves on towards Kishkindha"
+   ],
+   "concepts": [
+    "Navadha bhakti — nine forms of devotion",
+    "Grace to devotees",
+    "Shadow-Sita"
+   ],
+   "message": "The Lord accepts the simple love of devotees like Shabari and gives liberation to Jatayu.",
+   "explanation": "Tulsidas's teaching of the nine forms of devotion to Shabari is a key passage. The device of the shadow-Sita protects Sita from Ravana's touch in this devotional reading.",
+   "lessons": [
+    "Offer what you have with love, like Shabari",
+    "Respect simple devotees",
+    "Explore the many forms of devotion"
+   ],
+   "takeaways": [
+    "Anasuya instructs Sita",
+    "A shadow-Sita is abducted",
+    "Jatayu attains liberation",
+    "Rama teaches Shabari nine forms of devotion"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Kiṣkindhā Kāṇḍ",
+   "english": "The Book of Kishkindha",
+   "size": "book 4",
+   "verses": [],
+   "intro": "Rama meets Hanuman and Sugriva; the search for Sita begins.",
+   "events": [
+    "Hanuman meets Rama and recognises his Lord",
+    "Rama and Sugriva become friends",
+    "Rama slays Vali and crowns Sugriva",
+    "The rainy season passes with teachings drawn from nature",
+    "Jambavan reminds Hanuman of his strength before he leaps to Lanka"
+   ],
+   "concepts": [
+    "Hanuman's devotion",
+    "Friendship",
+    "Lessons from nature"
+   ],
+   "message": "Hanuman's devotion and friendship's loyalty carry the mission forward.",
+   "explanation": "Tulsidas uses the descriptions of the rains and autumn to draw moral lessons, comparing natural scenes to virtues and vices.",
+   "lessons": [
+    "Recognise the Divine in those you serve",
+    "Keep faith with friends",
+    "Learn moral lessons from nature"
+   ],
+   "takeaways": [
+    "Hanuman meets Rama",
+    "Rama and Sugriva become friends",
+    "Vali is slain",
+    "Hanuman is reminded of his power"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Sundar Kāṇḍ",
+   "english": "The Beautiful Book",
+   "size": "book 5",
+   "verses": [],
+   "intro": "Hanuman leaps to Lanka, comforts Sita and returns; Vibhishana takes refuge with Rama.",
+   "events": [
+    "Hanuman crosses the ocean, meets Vibhishana in Lanka",
+    "He finds Sita and gives her Rama's ring",
+    "He burns Lanka and returns to Rama",
+    "Vibhishana, rejected by Ravana, comes to Rama and is welcomed",
+    "The ocean yields when Rama prepares to use force"
+   ],
+   "concepts": [
+    "Hanuman's service",
+    "Sharanagati",
+    "Hope"
+   ],
+   "message": "Hanuman's service and Rama's welcome to Vibhishana show the power of devotion and refuge.",
+   "explanation": "The Sundar Kand is recited weekly in countless homes for strength and protection. Rama's embrace of Vibhishana shows the Lord's readiness to accept anyone who surrenders.",
+   "lessons": [
+    "Serve wholeheartedly",
+    "Welcome those who seek refuge",
+    "Let hope sustain others"
+   ],
+   "takeaways": [
+    "Hanuman finds Sita",
+    "He burns Lanka",
+    "Vibhishana takes refuge",
+    "The ocean yields"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Laṅkā Kāṇḍ",
+   "english": "The Book of Lanka",
+   "size": "book 6",
+   "verses": [],
+   "intro": "The war in Lanka ends with Ravana's death and Rama's reunion with Sita.",
+   "events": [
+    "The bridge to Lanka is built and Rama installs a Shiva linga at Rameshvaram",
+    "Angada is sent as envoy; Ravana refuses peace",
+    "Kumbhakarna, Meghanada and others fall",
+    "Ravana is killed and attains liberation through Rama's grace",
+    "Sita emerges from fire, and they return to Ayodhya in the Pushpaka chariot"
+   ],
+   "concepts": [
+    "Unity of Shiva and Rama",
+    "Grace even to enemies",
+    "Victory of dharma"
+   ],
+   "message": "Even enemies are freed by the Lord's grace; Shiva and Rama are devoted to each other.",
+   "explanation": "Rama's worship of Shiva at Rameshvaram expresses harmony between Vaishnava and Shaiva devotion — a theme Tulsidas emphasises throughout.",
+   "lessons": [
+    "Seek harmony between traditions",
+    "Pursue peace before war",
+    "See grace extended even to opponents"
+   ],
+   "takeaways": [
+    "Rama worships Shiva at Rameshvaram",
+    "Ravana refuses peace",
+    "Ravana is slain and liberated",
+    "Sita and Rama return home"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Uttar Kāṇḍ",
+   "english": "The Final Book",
+   "size": "book 7",
+   "verses": [],
+   "intro": "Rama is crowned; the kand describes Rama-rajya and ends with teachings on devotion through Kakabhushundi.",
+   "events": [
+    "Rama is crowned in Ayodhya; Bharata's joy is complete",
+    "Rama-rajya is described: no one suffers from disease, grief or poverty; all follow dharma",
+    "Rama teaches the citizens that devotion is the easiest path",
+    "Kakabhushundi tells Garuda his story and the glory of devotion",
+    "Tulsidas concludes that in the Kali age, the name of Rama is the support of all"
+   ],
+   "concepts": [
+    "Rama-rajya",
+    "Bhakti as the easiest path",
+    "Kali yuga and the Name"
+   ],
+   "message": "Devotion to Rama and his Name is the simplest path in this age.",
+   "explanation": "Unlike Valmiki's Uttara Kanda, Tulsidas does not narrate Sita's exile; he ends in Rama-rajya and devotion. The Kakabhushundi dialogue adds philosophical depth on knowledge and devotion.",
+   "lessons": [
+    "Imagine and work towards a just society",
+    "Make devotion simple and steady",
+    "Rely on a sacred name in difficult times"
+   ],
+   "takeaways": [
+    "Rama is crowned",
+    "Rama-rajya is a just and happy rule",
+    "Devotion is the easiest path",
+    "The Name supports all in Kali yuga"
+   ]
+  }
+ ],
+ "concepts": [
+  "bhakti",
+  "avatara",
+  "dharma",
+  "guru",
+  "ishvara"
+ ],
+ "teachings": [
+  {
+   "principle": "See the Divine in all",
+   "ref": "1",
+   "simple": "The world is filled with Sita and Rama",
+   "example": "Respect for everyone",
+   "apply": "Greet others reverently"
+  },
+  {
+   "principle": "The Name is supreme",
+   "ref": "1",
+   "simple": "Rama-nama supports all",
+   "example": "Repeating a name in stress",
+   "apply": "Practise japa daily"
+  },
+  {
+   "principle": "Be humble",
+   "ref": "1",
+   "simple": "Tulsidas bows even to the wicked",
+   "example": "Not looking down on anyone",
+   "apply": "Practise humility"
+  },
+  {
+   "principle": "Love without reward",
+   "ref": "2",
+   "simple": "Bharata's devotion",
+   "example": "Serving family selflessly",
+   "apply": "Do one selfless act"
+  },
+  {
+   "principle": "Serve with simplicity",
+   "ref": "2",
+   "simple": "Kevat washes Rama's feet",
+   "example": "Humble service",
+   "apply": "Serve without display"
+  },
+  {
+   "principle": "Offer what you have",
+   "ref": "3",
+   "simple": "Shabari's berries",
+   "example": "A small gift given with love",
+   "apply": "Give sincerely"
+  },
+  {
+   "principle": "Nine forms of devotion",
+   "ref": "3",
+   "simple": "Rama teaches Shabari",
+   "example": "Finding your form of devotion",
+   "apply": "Try one form weekly"
+  },
+  {
+   "principle": "Recall your strength",
+   "ref": "4",
+   "simple": "Jambavan reminds Hanuman",
+   "example": "Encouraging others",
+   "apply": "Remind a friend of their strengths"
+  },
+  {
+   "principle": "Welcome the seeker",
+   "ref": "5",
+   "simple": "Vibhishana is accepted",
+   "example": "Offering second chances",
+   "apply": "Accept sincere apologies"
+  },
+  {
+   "principle": "Harmonise traditions",
+   "ref": "6",
+   "simple": "Rama worships Shiva",
+   "example": "Respecting other paths",
+   "apply": "Honour others' devotion"
+  },
+  {
+   "principle": "Work for a just society",
+   "ref": "7",
+   "simple": "Rama-rajya",
+   "example": "Civic responsibility",
+   "apply": "Contribute to your community"
+  }
+ ],
+ "practical": {
+  "mind": "Repeating the name of Rama keeps the mind steady (1, 7).",
+  "fear": "The Sundar Kand is recited for courage and protection (5).",
+  "anger": "Parashurama's anger is calmed by Rama's gentleness (1).",
+  "attachment": "Bharata renounces the throne out of love (2).",
+  "purpose": "Devotion to Rama is the goal and the path (7).",
+  "discipline": "Daily recitation and japa of the Name (1, 7).",
+  "success": "Rama-rajya shows success measured by the welfare of all (7).",
+  "relationships": "Brotherly love, friendship and service (2, 4, 5).",
+  "awareness": "Seeing the Divine in all beings (1).",
+  "death": "Jatayu and Ravana attain liberation through Rama (3, 6)."
+ },
+ "summary": {
+  "points": [
+   "Tulsidas bows to the Divine in all",
+   "The Name of Rama is supreme",
+   "Shiva tells the story to Parvati",
+   "Rama is born as the Lord",
+   "Rama marries Sita",
+   "Rama accepts exile gladly",
+   "Bharata's love is the purest devotion",
+   "Kevat and Shabari are blessed",
+   "Rama teaches nine forms of devotion",
+   "Hanuman finds Sita",
+   "Vibhishana takes refuge",
+   "Rama worships Shiva at Rameshvaram",
+   "Ravana is slain and liberated",
+   "Rama-rajya is described",
+   "In Kali yuga the Name is the support of all"
+  ],
+  "message": "Rama is the compassionate Lord of all; loving devotion and his Name lead every soul to freedom.",
+  "lessons": [
+   "See the Divine in all",
+   "Repeat the Name",
+   "Serve humbly",
+   "Welcome those who seek refuge",
+   "Work for a just society"
+  ],
+  "guide": [
+   "Recite the Sundar Kand weekly",
+   "Chant the Name daily",
+   "Do one act of humble service",
+   "Respect all traditions",
+   "Read Valmiki's Ramayana for comparison"
+  ],
+  "next": [
+   "valmiki-ramayana",
+   "bhagavata-purana",
+   "narada-bhakti-sutras"
+  ]
+ }
+}

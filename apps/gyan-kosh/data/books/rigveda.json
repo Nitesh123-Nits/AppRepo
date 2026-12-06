@@ -1,0 +1,569 @@
+{
+ "id": "rigveda",
+ "title": "Rigveda",
+ "sanskrit": "ṛgveda",
+ "subtitle": "The Veda of Hymns",
+ "category": "vedas",
+ "status": "complete",
+ "division": "Mandala",
+ "structure": "10 mandalas (books), 1,028 suktas (hymns) including 11 Valakhilya hymns, about 10,600 verses. Mandalas 2–7, the 'family books', are generally considered the oldest; mandalas 1 and 10 the latest.",
+ "numbering": "References use mandala.sukta.verse. Vedic accents are omitted in the Devanagari shown here.",
+ "source": "Sanskrit: Shakala recension of the Rigveda Samhita (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Rigveda is the oldest of the four Vedas and among the oldest texts in any Indo-European language. It is a collection of hymns praising deities such as Agni (fire), Indra, Varuna, Soma, Ushas (dawn) and the Ashvins, used in ritual and preserved by oral tradition with extraordinary precision.",
+  "composition": "Hindu tradition regards the Vedas as shruti — eternal truths 'heard' or seen by rishis (seers), not composed by humans. Scholars date the hymns roughly to 1500–1000 BCE, composed in northwest India and preserved orally for centuries before being written down.",
+  "background": "Each hymn is assigned to a rishi (seer), a devata (deity) and a metre (such as gayatri, trishtubh, jagati). Families of seers — Gritsamada, Vishvamitra, Vamadeva, Atri, Bharadvaja and Vasishtha — are associated with mandalas 2–7. Vedic chanting was inscribed by UNESCO as an Intangible Cultural Heritage.",
+  "importance": "It is the foundation of Hindu ritual and thought. The Gayatri mantra, the Purusha Sukta, the Nasadiya Sukta and the Mahamrityunjaya mantra all come from it, and ideas such as rta (cosmic order) and the unity behind many gods begin here.",
+  "message": "The universe is ordered by rta; the many gods are names of one truth; and through offering, praise and truth, humans live in harmony with the cosmos.",
+  "approach": "Read the hymns as poetry of wonder before nature and the sacred. Note that their meaning has been interpreted ritually, philosophically and historically, sometimes in very different ways."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Maṇḍala",
+   "english": "The First Book",
+   "size": "191 hymns",
+   "verses": [
+    {
+     "ref": "1.1.1",
+     "iast": "agnimīḷe purohitaṃ yajñasya devamṛtvijam | hotāraṃ ratnadhātamam",
+     "translation": "I praise Agni, the household priest, the divine minister of the sacrifice, the invoker, the greatest bestower of treasures.",
+     "explanation": "The first verse of the Rigveda. Agni, fire, is the messenger between humans and gods, carrying offerings upward.",
+     "lesson": "Begin important work with an offering of attention and gratitude.",
+     "key": true,
+     "significance": "The opening verse of the oldest Veda.",
+     "deva": "अग्निमीऌए पुरोहितं यज्ञस्य देवमृत्विजम् । होतारं रत्नधातमम्"
+    },
+    {
+     "ref": "1.164.46",
+     "iast": "indraṃ mitraṃ varuṇamagnimāhuratho divyaḥ sa suparṇo garutmān | ekaṃ sadviprā bahudhā vadantyagniṃ yamaṃ mātariśvānamāhuḥ",
+     "translation": "They call it Indra, Mitra, Varuna, Agni, and the heavenly bird Garutman. The truth is one; the wise call it by many names — Agni, Yama, Matarishvan.",
+     "explanation": "One of the most important verses in Hindu thought: the many gods are different names of one reality.",
+     "lesson": "Respect different names for the sacred as pointing to one truth.",
+     "key": true,
+     "significance": "The source of 'ekam sad vipra bahudha vadanti', a foundation of Hindu pluralism.",
+     "deva": "इन्द्रं मित्रं वरुणमग्निमाहुरथो दिव्यः स सुपर्णो गरुत्मान् । एकं सद्विप्रा बहुधा वदन्त्यग्निं यमं मातरिश्वानमाहुः"
+    }
+   ],
+   "intro": "The first book, by many seers, opens with a hymn to Agni and includes the great riddle hymn of Dirghatamas.",
+   "events": [
+    "The Rigveda opens: 'I praise Agni, the household priest, the divine minister of the sacrifice'",
+    "Hymns to Indra, the Ashvins, the Maruts, Ushas and others",
+    "Varuna is praised as guardian of rta, the cosmic order",
+    "The Asya Vamasya hymn (1.164) of Dirghatamas poses riddles about the cosmos and contains the image of two birds on one tree",
+    "It declares that the wise call the one truth by many names"
+   ],
+   "concepts": [
+    "Agni",
+    "Rta",
+    "One truth, many names"
+   ],
+   "message": "The one reality is called by many names; fire carries our offerings to the divine.",
+   "explanation": "Mandala 1 gathers hymns from many families and shows both ritual devotion and early philosophy. The riddle hymn 1.164 anticipates Upanishadic ideas of unity.",
+   "lessons": [
+    "Begin with gratitude",
+    "See unity behind different names of the divine",
+    "Respect cosmic and moral order"
+   ],
+   "takeaways": [
+    "The Rigveda opens with praise of Agni",
+    "Varuna guards rta",
+    "Hymn 1.164 contains deep riddles",
+    "The truth is one, called by many names"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Maṇḍala",
+   "english": "The Book of Gritsamada",
+   "size": "43 hymns",
+   "verses": [],
+   "intro": "A family book attributed mainly to the seer Gritsamada and his descendants.",
+   "events": [
+    "Hymns to Agni open the book",
+    "Indra is praised as the one who slew Vritra and released the waters",
+    "A famous hymn (2.12) asks 'who is Indra?' and answers with his mighty deeds",
+    "Hymns to Brihaspati, Mitra-Varuna and the Ashvins",
+    "Prayers for prosperity, protection and heroic sons"
+   ],
+   "concepts": [
+    "Indra and Vritra",
+    "Release of the waters",
+    "Prosperity"
+   ],
+   "message": "The divine releases what is blocked, bringing life and abundance.",
+   "explanation": "The Vritra myth — Indra slaying the serpent that held back the waters — is the central heroic myth of the Rigveda, often read as releasing life-giving forces.",
+   "lessons": [
+    "Work to release what is blocked in your life",
+    "Pray for strength and abundance",
+    "Honour the forces that sustain life"
+   ],
+   "takeaways": [
+    "Gritsamada's family composed these hymns",
+    "Indra slays Vritra",
+    "The waters are released",
+    "Prosperity is prayed for"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Maṇḍala",
+   "english": "The Book of Vishvamitra",
+   "size": "62 hymns",
+   "verses": [
+    {
+     "ref": "3.62.10",
+     "iast": "tatsaviturvareṇyaṃ bhargo devasya dhīmahi | dhiyo yo naḥ pracodayāt",
+     "translation": "We meditate on the glorious radiance of the divine Savitri; may he inspire our understanding.",
+     "explanation": "The Gayatri mantra, recited daily by millions, prefixed in practice with 'om bhur bhuvah svah'. It asks not for wealth but for an illumined mind.",
+     "lesson": "Pray for clear, inspired thinking each morning.",
+     "key": true,
+     "significance": "The most sacred mantra of the Vedic tradition.",
+     "deva": "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात्"
+    }
+   ],
+   "intro": "A family book of the seer Vishvamitra, which contains the Gayatri mantra.",
+   "events": [
+    "Hymns to Agni and Indra predominate",
+    "A dialogue between Vishvamitra and the rivers Vipash and Shutudri, who part for him",
+    "Hymns to the Vishvedevas (all gods)",
+    "The Gayatri mantra to Savitri, the sun's inspiring power (3.62.10)",
+    "Prayers for illumined understanding"
+   ],
+   "concepts": [
+    "Gayatri",
+    "Savitri",
+    "Illumination of the intellect"
+   ],
+   "message": "Pray for the divine light to inspire the understanding.",
+   "explanation": "Vishvamitra, a king who became a sage, is credited with the Gayatri. Its request — that the divine inspire our thought — makes it a universal prayer for wisdom.",
+   "lessons": [
+    "Pray for wisdom rather than only for things",
+    "Begin the day with light",
+    "Value the power of a clear mind"
+   ],
+   "takeaways": [
+    "Vishvamitra is the seer",
+    "The rivers part for him",
+    "The Gayatri mantra is revealed",
+    "It prays for an illumined intellect"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Maṇḍala",
+   "english": "The Book of Vamadeva",
+   "size": "58 hymns",
+   "verses": [],
+   "intro": "A family book of the seer Vamadeva Gautama.",
+   "events": [
+    "Hymns to Agni, Indra and the Ribhus, divine craftsmen",
+    "Vamadeva speaks as one who knows his oneness with all: 'I was Manu, I was the Sun' (4.26)",
+    "The Aitareya Upanishad recalls Vamadeva as realising the Self in the womb",
+    "Hymns to Ushas and Surya",
+    "Praise of ghee as a sacred offering"
+   ],
+   "concepts": [
+    "Vamadeva's realisation",
+    "Ribhus",
+    "Unity of self and cosmos"
+   ],
+   "message": "The seer realises his unity with all existence.",
+   "explanation": "Vamadeva's declaration of identity with Manu and the Sun is an early sign of the Upanishadic idea that the Self is one with all.",
+   "lessons": [
+    "Feel your connection with all life",
+    "Honour skilful work as sacred",
+    "Greet the dawn with gratitude"
+   ],
+   "takeaways": [
+    "Vamadeva is the seer",
+    "The Ribhus are praised",
+    "Vamadeva declares his unity with all",
+    "Dawn and the sun are praised"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Pañcama Maṇḍala",
+   "english": "The Book of Atri",
+   "size": "87 hymns",
+   "verses": [],
+   "intro": "A family book of the Atri clan.",
+   "events": [
+    "Hymns to Agni, Indra, Mitra-Varuna and the Maruts",
+    "The story of Atri rescued by the Ashvins",
+    "Hymns to Parjanya, the rain god",
+    "The sun eclipsed by the demon Svarbhanu and restored by Atri",
+    "Prayers for friendship with Mitra"
+   ],
+   "concepts": [
+    "Mitra-Varuna",
+    "Rain and fertility",
+    "Friendship"
+   ],
+   "message": "Cosmic order and friendship among gods and humans sustain life.",
+   "explanation": "The Atri hymns praise Mitra (friendship, contract) and Varuna (truth, order), the guardians of rta. Parjanya's hymns celebrate rain as the source of life.",
+   "lessons": [
+    "Honour agreements and friendships",
+    "Respect the natural cycles that sustain life",
+    "Keep truth in dealings"
+   ],
+   "takeaways": [
+    "The Atri family composed these hymns",
+    "Mitra and Varuna guard order",
+    "Parjanya brings rain",
+    "The eclipse is overcome"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Ṣaṣṭha Maṇḍala",
+   "english": "The Book of Bharadvaja",
+   "size": "75 hymns",
+   "verses": [],
+   "intro": "A family book of the seer Bharadvaja.",
+   "events": [
+    "Hymns to Agni and Indra predominate",
+    "Pushan, guardian of roads and travellers, is praised",
+    "Hymns to the Ashvins and the Vishvedevas",
+    "Prayers for protection on journeys",
+    "Praise of weapons and the warrior's equipment"
+   ],
+   "concepts": [
+    "Pushan",
+    "Protection",
+    "Courage"
+   ],
+   "message": "The divine guides and protects us on every road.",
+   "explanation": "Pushan, who knows the paths and protects travellers and cattle, reappears in the Isha Upanishad's prayer to remove the golden veil from truth.",
+   "lessons": [
+    "Ask for guidance on your journeys",
+    "Prepare carefully for challenges",
+    "Protect those who depend on you"
+   ],
+   "takeaways": [
+    "Bharadvaja is the seer",
+    "Pushan guards travellers",
+    "Protection is prayed for",
+    "Courage is praised"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Saptama Maṇḍala",
+   "english": "The Book of Vasishtha",
+   "size": "104 hymns",
+   "verses": [
+    {
+     "ref": "7.59.12",
+     "iast": "tryambakaṃ yajāmahe sugandhiṃ puṣṭivardhanam | urvārukamiva bandhanānmṛtyormukṣīya māmṛtāt",
+     "translation": "We worship the three-eyed one, fragrant, who increases nourishment. As a ripe cucumber is freed from its stalk, may I be freed from death, not from immortality.",
+     "explanation": "The Mahamrityunjaya mantra, chanted for healing and protection, later associated with Shiva. The image of the ripe fruit falling easily expresses a natural, fearless release.",
+     "lesson": "Pray to mature like ripe fruit, letting go easily when the time comes.",
+     "key": true,
+     "significance": "One of the most widely chanted Vedic mantras.",
+     "deva": "त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात्"
+    }
+   ],
+   "intro": "A family book of the seer Vasishtha, including hymns to Varuna and the Mahamrityunjaya mantra.",
+   "events": [
+    "Hymns to Agni, Indra and Ushas",
+    "The Battle of the Ten Kings, in which King Sudas, aided by Vasishtha, wins (7.18)",
+    "Vasishtha's deeply personal hymns to Varuna, asking forgiveness for wrongs (7.86–89)",
+    "The Mahamrityunjaya mantra to Tryambaka (7.59.12)",
+    "Hymns to frogs, celebrating the rains"
+   ],
+   "concepts": [
+    "Varuna and forgiveness",
+    "Rta",
+    "Mahamrityunjaya"
+   ],
+   "message": "Seek forgiveness, live by truth, and pray for freedom from death.",
+   "explanation": "Vasishtha's hymns to Varuna show a striking sense of personal guilt and longing for forgiveness. The Battle of the Ten Kings is one of the few historical events recorded in the Rigveda.",
+   "lessons": [
+    "Ask forgiveness sincerely",
+    "Live by truth and order",
+    "Face mortality with calm maturity"
+   ],
+   "takeaways": [
+    "Vasishtha is the seer",
+    "The Battle of the Ten Kings is recorded",
+    "Vasishtha prays to Varuna for forgiveness",
+    "The Mahamrityunjaya mantra is revealed"
+   ]
+  },
+  {
+   "id": "8",
+   "num": "8",
+   "original": "Aṣṭama Maṇḍala",
+   "english": "The Book of the Kanvas and Angirasas",
+   "size": "103 hymns",
+   "verses": [],
+   "intro": "Hymns mainly by the Kanva and Angirasa families, including the Valakhilya hymns.",
+   "events": [
+    "Hymns to Indra, Agni, the Ashvins and Soma",
+    "The Valakhilya hymns (8.49–59), an appendix of eleven hymns",
+    "Many hymns are in strophic forms used in Samaveda chant",
+    "Praise of generous patrons (danastutis)",
+    "Prayers for wealth, cattle and protection"
+   ],
+   "concepts": [
+    "Kanva family",
+    "Valakhilya",
+    "Generosity"
+   ],
+   "message": "Generosity and devotion sustain the bond between gods and humans.",
+   "explanation": "Many hymns of this book were taken into the Samaveda for singing. The praise of patrons shows the social world of the seers.",
+   "lessons": [
+    "Practise generosity",
+    "Value the music of devotion",
+    "Honour those who support good work"
+   ],
+   "takeaways": [
+    "The Kanvas and Angirasas composed these hymns",
+    "The Valakhilya hymns are included",
+    "Many hymns are sung in the Samaveda",
+    "Generosity is praised"
+   ]
+  },
+  {
+   "id": "9",
+   "num": "9",
+   "original": "Navama Maṇḍala",
+   "english": "The Book of Soma Pavamana",
+   "size": "114 hymns",
+   "verses": [],
+   "intro": "The whole book is dedicated to Soma, the sacred plant and drink, as it is purified.",
+   "events": [
+    "All hymns praise Soma Pavamana, 'Soma being purified'",
+    "The pressing and filtering of Soma is described as a cosmic event",
+    "Soma is praised as giver of inspiration, immortality and vision",
+    "Soma is identified with the moon in later tradition",
+    "The hymns are arranged by metre"
+   ],
+   "concepts": [
+    "Soma",
+    "Purification",
+    "Inspiration"
+   ],
+   "message": "Purification leads to inspiration and the vision of the divine.",
+   "explanation": "The identity of the Soma plant is unknown and debated. Spiritually, the hymns celebrate purification and the ecstasy of inspired vision.",
+   "lessons": [
+    "Purify body and mind",
+    "Seek inspiration through discipline",
+    "Value moments of vision"
+   ],
+   "takeaways": [
+    "Every hymn praises Soma",
+    "Soma is purified through filters",
+    "It grants inspiration",
+    "Its identity is debated"
+   ]
+  },
+  {
+   "id": "10",
+   "num": "10",
+   "original": "Daśama Maṇḍala",
+   "english": "The Tenth Book",
+   "size": "191 hymns",
+   "verses": [
+    {
+     "ref": "10.129.1",
+     "iast": "nāsadāsīnno sadāsīttadānīṃ nāsīdrajo no vyomā paro yat | kimāvarīvaḥ kuha kasya śarmannambhaḥ kimāsīdgahanaṃ gabhīram",
+     "translation": "Then there was neither non-being nor being; there was neither the realm of space nor the sky beyond. What stirred? Where? In whose protection? Was there water, deep and unfathomable?",
+     "explanation": "The Nasadiya Sukta faces the mystery of origins with honest questioning, ending with the possibility that even the highest may not know.",
+     "lesson": "Keep a sense of wonder before the unknown.",
+     "key": true,
+     "significance": "The famous Hymn of Creation, admired for its philosophical openness.",
+     "deva": "नासदासीन्नो सदासीत्तदानीं नासीद्रजो नो व्योमा परो यत् । किमावरीवः कुह कस्य शर्मन्नम्भः किमासीद्गहनं गभीरम्"
+    },
+    {
+     "ref": "10.191.2",
+     "iast": "saṃgacchadhvaṃ saṃvadadhvaṃ saṃ vo manāṃsi jānatām | devā bhāgaṃ yathā pūrve sañjānānā upāsate",
+     "translation": "Move together, speak together, let your minds be of one accord, as the gods of old, of one mind, took their share.",
+     "explanation": "The final verses of the Rigveda call for unity in community.",
+     "lesson": "Seek agreement and cooperation in your family and team.",
+     "key": true,
+     "significance": "The closing hymn of the Rigveda, a call to harmony.",
+     "deva": "संगच्छध्वं संवदध्वं सं वो मनांसि जानताम् । देवा भागं यथा पूर्वे सञ्जानाना उपासते"
+    }
+   ],
+   "intro": "The latest book contains the great philosophical hymns, including those on creation and the cosmic Person.",
+   "events": [
+    "The Purusha Sukta (10.90) describes the cosmos arising from the sacrifice of the cosmic Person",
+    "The Nasadiya Sukta (10.129) asks how creation began and whether even the highest knows",
+    "The Hiranyagarbha Sukta (10.121) asks 'to which god shall we offer?'",
+    "The wedding hymn (10.85) and funeral hymns",
+    "The final hymn (10.191) calls for unity: 'go together, speak together, let your minds be in harmony'"
+   ],
+   "concepts": [
+    "Creation",
+    "Purusha",
+    "Philosophical doubt",
+    "Unity"
+   ],
+   "message": "The tenth book asks the deepest questions about origins and ends with a call for harmony.",
+   "explanation": "The tenth book is philosophically rich. The Purusha Sukta's description of the varnas arising from the Person's body became central to later social hierarchy and has been much criticised; the Nasadiya's doubt and the closing call to unity show the breadth of Vedic thought.",
+   "lessons": [
+    "Ask deep questions honestly",
+    "Be humble about ultimate origins",
+    "Work for harmony in community"
+   ],
+   "takeaways": [
+    "The Purusha Sukta describes the cosmic Person",
+    "The Nasadiya questions creation",
+    "Hiranyagarbha asks which god to worship",
+    "The Rigveda ends with a call for unity"
+   ]
+  }
+ ],
+ "concepts": [
+  "rta",
+  "brahman",
+  "ishvara",
+  "dharma",
+  "om"
+ ],
+ "teachings": [
+  {
+   "principle": "Begin with gratitude",
+   "ref": "1.1.1",
+   "simple": "Praise of Agni opens the Veda",
+   "example": "Thanking before starting work",
+   "apply": "Pause in gratitude daily"
+  },
+  {
+   "principle": "Truth is one, names are many",
+   "ref": "1.164.46",
+   "simple": "The wise call it by many names",
+   "example": "Respecting other faiths",
+   "apply": "Honour different names for God"
+  },
+  {
+   "principle": "Release what is blocked",
+   "ref": "2",
+   "simple": "Indra frees the waters",
+   "example": "Clearing obstacles",
+   "apply": "Tackle one obstacle"
+  },
+  {
+   "principle": "Pray for wisdom",
+   "ref": "3.62.10",
+   "simple": "The Gayatri asks for an illumined mind",
+   "example": "Morning prayer for clarity",
+   "apply": "Recite the Gayatri daily"
+  },
+  {
+   "principle": "Feel your unity with all",
+   "ref": "4",
+   "simple": "Vamadeva's realisation",
+   "example": "Connection with nature",
+   "apply": "Reflect on interconnection"
+  },
+  {
+   "principle": "Honour friendship and agreements",
+   "ref": "5",
+   "simple": "Mitra and Varuna",
+   "example": "Keeping contracts",
+   "apply": "Honour your word"
+  },
+  {
+   "principle": "Ask for guidance on your journey",
+   "ref": "6",
+   "simple": "Pushan guards travellers",
+   "example": "Prayer before travel",
+   "apply": "Prepare carefully"
+  },
+  {
+   "principle": "Seek forgiveness",
+   "ref": "7",
+   "simple": "Vasishtha prays to Varuna",
+   "example": "Apologising sincerely",
+   "apply": "Make amends"
+  },
+  {
+   "principle": "Face death maturely",
+   "ref": "7.59.12",
+   "simple": "Like a ripe fruit released",
+   "example": "Calm acceptance",
+   "apply": "Reflect on letting go"
+  },
+  {
+   "principle": "Be generous",
+   "ref": "8",
+   "simple": "Praise of generous patrons",
+   "example": "Supporting good causes",
+   "apply": "Give regularly"
+  },
+  {
+   "principle": "Keep wonder alive",
+   "ref": "10.129.1",
+   "simple": "Who knows how creation began?",
+   "example": "Curiosity about the universe",
+   "apply": "Study and wonder"
+  },
+  {
+   "principle": "Work in harmony",
+   "ref": "10.191.2",
+   "simple": "Move together, speak together",
+   "example": "Team collaboration",
+   "apply": "Seek consensus"
+  }
+ ],
+ "practical": {
+  "mind": "The Gayatri prays for an inspired intellect (3.62.10).",
+  "fear": "The Mahamrityunjaya mantra (7.59.12) faces death with calm.",
+  "anger": "Vasishtha's hymns seek forgiveness and reconciliation (7.86).",
+  "attachment": "Generosity is praised throughout (8, 10.117).",
+  "purpose": "To live in harmony with rta, the cosmic order (1, 5).",
+  "discipline": "Ritual discipline and truthful conduct uphold rta.",
+  "success": "Prosperity is prayed for as a gift to be shared (8).",
+  "relationships": "'Move together, speak together' (10.191).",
+  "awareness": "The Nasadiya Sukta invites reflection on the mystery of existence (10.129).",
+  "death": "Funeral hymns (10.14–18) and the Mahamrityunjaya mantra (7.59.12)."
+ },
+ "summary": {
+  "points": [
+   "The Rigveda is the oldest Veda",
+   "It opens with praise of Agni",
+   "Rta is the cosmic order",
+   "The truth is one, called by many names",
+   "Indra frees the waters",
+   "The Gayatri prays for illumined thought",
+   "Vamadeva realises unity with all",
+   "Varuna is asked for forgiveness",
+   "The Mahamrityunjaya prays for freedom from death",
+   "Soma inspires vision",
+   "The Purusha Sukta describes the cosmic Person",
+   "The Nasadiya questions creation",
+   "The Veda ends with a call for unity"
+  ],
+  "message": "The many gods are names of one truth; living by rta, gratitude and harmony, humans align with the sacred order of the cosmos.",
+  "lessons": [
+   "Begin with gratitude",
+   "Respect many names for the divine",
+   "Pray for wisdom",
+   "Seek forgiveness",
+   "Live in harmony"
+  ],
+  "guide": [
+   "Recite the Gayatri each morning",
+   "Reflect on 1.164.46 when meeting other faiths",
+   "Read the Nasadiya Sukta slowly",
+   "Practise generosity weekly",
+   "Read the Upanishads next"
+  ],
+  "next": [
+   "yajurveda",
+   "samaveda",
+   "isha-upanishad"
+  ]
+ }
+}

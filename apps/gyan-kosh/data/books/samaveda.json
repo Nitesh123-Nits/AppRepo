@@ -1,0 +1,291 @@
+{
+ "id": "samaveda",
+ "title": "Samaveda",
+ "sanskrit": "sāmaveda",
+ "subtitle": "The Veda of Melodies",
+ "category": "vedas",
+ "status": "complete",
+ "division": "Part",
+ "structure": "Two main parts: the Purvarchika (about 650 verses) and the Uttararchika (about 1,225 verses) — about 1,875 verses in the Kauthuma recension, most drawn from the Rigveda — plus the song-books (ganas) that set them to melody. Three recensions survive: Kauthuma, Ranayaniya and Jaiminiya.",
+ "numbering": "References use the part and verse number of the Kauthuma Samhita.",
+ "source": "Sanskrit: Kauthuma recension (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Samaveda is the Veda of samans — melodies. Its verses, most taken from the Rigveda, are arranged for singing by the udgatri priests during the soma sacrifice. It is the root of Indian music and the source of the Chandogya and Kena Upanishads.",
+  "composition": "Like the other Vedas it is regarded as shruti. Its verses date mostly from the period of the Rigveda; its arrangement as song-books came later, roughly in the late second or early first millennium BCE.",
+  "background": "The same verse may be sung to several melodies. Singers modify syllables, add sounds (stobhas) and extend vowels, so the sung saman can sound very different from the recited Rigvedic verse.",
+  "importance": "In the Bhagavad Gita (10.22), Krishna says 'among the Vedas I am the Samaveda'. It is regarded as the origin of the classical music traditions of India.",
+  "message": "The sacred word becomes song; through melody and devotion, the chant becomes meditation on Om and the Self.",
+  "approach": "Listen to recordings of Samaveda chanting if possible; its meaning is in sound as much as in words. Then read the Chandogya Upanishad, which interprets the chant philosophically."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Pūrvārcika",
+   "english": "The First Collection",
+   "size": "about 650 verses",
+   "verses": [
+    {
+     "ref": "1.1",
+     "iast": "agna ā yāhi vītaye gṛṇāno havyadātaye | ni hotā satsi barhiṣi",
+     "translation": "Come, O Agni, to the feast, praised, to carry the offerings; sit as priest upon the sacred grass.",
+     "explanation": "The opening verse of the Samaveda (also Rigveda 6.16.10), inviting Agni to the ritual.",
+     "lesson": "Invite the sacred into your work, as an honoured guest.",
+     "key": true,
+     "significance": "The first verse of the Samaveda.",
+     "deva": "अग्न आ याहि वीतये गृणानो हव्यदातये । नि होता सत्सि बर्हिषि"
+    }
+   ],
+   "intro": "The first part collects single verses arranged by deity and metre, to which melodies are learned.",
+   "events": [
+    "The Purvarchika is arranged in sections for Agni, Indra and Soma Pavamana",
+    "A section for the forest (Aranyaka) contains verses for chanting in solitude",
+    "The Mahanamni verses are added at the end",
+    "Each verse is a 'source verse' (yoni) for one or more melodies",
+    "It opens with a verse to Agni"
+   ],
+   "concepts": [
+    "Yoni verses",
+    "Deity-wise arrangement",
+    "Melody"
+   ],
+   "message": "The first collection teaches the verses on which the sacred melodies are built.",
+   "explanation": "The Purvarchika is the 'textbook' of melodies: singers learn each tune on one verse, then apply it to others.",
+   "lessons": [
+    "Learn foundations well",
+    "Invite the divine at the start",
+    "Value repetition in learning"
+   ],
+   "takeaways": [
+    "The first part is arranged by deity",
+    "It contains source verses for melodies",
+    "It opens with an invitation to Agni"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Uttarārcika",
+   "english": "The Second Collection",
+   "size": "about 1,225 verses",
+   "verses": [],
+   "intro": "The second part arranges verses in groups, usually of three, for singing in the soma ritual.",
+   "events": [
+    "Verses are grouped in triplets (trichas) and other units",
+    "Each group is sung to a melody learned from the Purvarchika",
+    "The arrangement follows the order of the soma sacrifice",
+    "Most verses come from the eighth and ninth mandalas of the Rigveda",
+    "The collection forms the actual liturgy of the chanters"
+   ],
+   "concepts": [
+    "Trichas",
+    "Soma ritual",
+    "Liturgy"
+   ],
+   "message": "The melodies come alive in the sequence of the ritual.",
+   "explanation": "The Uttararchika shows the Samaveda's practical purpose: it is a liturgical hymnal for the soma sacrifice.",
+   "lessons": [
+    "Put learning into practice",
+    "Value structure in worship",
+    "Sing together in community"
+   ],
+   "takeaways": [
+    "Verses are grouped in triplets",
+    "They follow the ritual's order",
+    "Most come from Rigveda mandalas 8 and 9"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Gānas",
+   "english": "The Song-Books",
+   "size": "melodies",
+   "verses": [],
+   "intro": "The ganas record the melodies themselves, with musical notations.",
+   "events": [
+    "Gramageya gana: songs for the village",
+    "Aranyageya gana: songs for the forest, sung in seclusion",
+    "Uha and Uhya ganas: songs adapted for the ritual",
+    "Notation marks pitch and duration",
+    "Stobhas — meaningless syllables like 'hau' and 'hoi' — are added to fill the melodies"
+   ],
+   "concepts": [
+    "Gana",
+    "Musical notation",
+    "Stobha"
+   ],
+   "message": "Sound itself becomes a means of the sacred.",
+   "explanation": "The ganas are among the oldest surviving musical records. The chants use a small range of notes, and their structure influenced later Indian music.",
+   "lessons": [
+    "Use music and chant in spiritual practice",
+    "Appreciate the sacredness of sound",
+    "Learn from ancient traditions of music"
+   ],
+   "takeaways": [
+    "The ganas record the melodies",
+    "Village and forest songs are distinguished",
+    "Stobhas fill the melodies",
+    "They influenced Indian music"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Brāhmaṇas and Upaniṣads",
+   "english": "From Chant to Philosophy",
+   "size": "prose",
+   "verses": [],
+   "intro": "The Samaveda's Brahmanas and Upanishads turn reflection on the chant into philosophy.",
+   "events": [
+    "The Panchavimsha (Tandya), Shadvimsha and Jaiminiya Brahmanas explain the rituals",
+    "The Chandogya Brahmana ends with the Chandogya Upanishad, beginning with meditation on Om as the udgitha",
+    "The Jaiminiya Upanishad Brahmana contains the Kena Upanishad",
+    "The chant is interpreted as breath, the sun and the Self",
+    "Krishna says 'among the Vedas I am the Samaveda' (Gita 10.22)"
+   ],
+   "concepts": [
+    "Udgitha",
+    "Om",
+    "Kena and Chandogya"
+   ],
+   "message": "Meditation on the chant leads to Om and to knowledge of the Self.",
+   "explanation": "The Chandogya Upanishad begins exactly where the Samaveda's ritual ends — with the meaning of the chant — and moves to 'tat tvam asi'. Both Upanishads are complete in this library.",
+   "lessons": [
+    "Reflect on the meaning behind sound and ritual",
+    "Use Om as a support for meditation",
+    "Read the Chandogya and Kena next"
+   ],
+   "takeaways": [
+    "Brahmanas explain the chants",
+    "The Chandogya begins with the udgitha",
+    "The Kena belongs to this Veda",
+    "Chant leads to Self-knowledge"
+   ]
+  }
+ ],
+ "concepts": [
+  "om",
+  "brahman",
+  "dhyana",
+  "rta"
+ ],
+ "teachings": [
+  {
+   "principle": "Invite the sacred",
+   "ref": "1.1",
+   "simple": "Come, Agni, to the feast",
+   "example": "Starting work with a prayer",
+   "apply": "Begin with invocation"
+  },
+  {
+   "principle": "Learn foundations",
+   "ref": "1",
+   "simple": "Melodies are learned on source verses",
+   "example": "Mastering basics",
+   "apply": "Practise fundamentals"
+  },
+  {
+   "principle": "Practise with structure",
+   "ref": "2",
+   "simple": "Verses follow the ritual's order",
+   "example": "Routines that support practice",
+   "apply": "Keep a steady routine"
+  },
+  {
+   "principle": "Sing together",
+   "ref": "2",
+   "simple": "Chant as community worship",
+   "example": "Group singing",
+   "apply": "Join group chanting"
+  },
+  {
+   "principle": "Sound is sacred",
+   "ref": "3",
+   "simple": "Melody becomes worship",
+   "example": "Music that uplifts",
+   "apply": "Listen to sacred music"
+  },
+  {
+   "principle": "Seek solitude for depth",
+   "ref": "3",
+   "simple": "Forest songs are sung in seclusion",
+   "example": "Quiet practice",
+   "apply": "Make time alone"
+  },
+  {
+   "principle": "Find meaning in practice",
+   "ref": "4",
+   "simple": "The chant leads to philosophy",
+   "example": "Reflecting on rituals",
+   "apply": "Ask what your practices mean"
+  },
+  {
+   "principle": "Use Om",
+   "ref": "4",
+   "simple": "Om is the udgitha",
+   "example": "Om meditation",
+   "apply": "Chant Om daily"
+  },
+  {
+   "principle": "Excellence reflects the divine",
+   "ref": "4",
+   "simple": "Krishna is the Samaveda among Vedas",
+   "example": "Admiring artistry",
+   "apply": "Appreciate excellence"
+  },
+  {
+   "principle": "Preserve tradition",
+   "ref": "3",
+   "simple": "Ancient notation survives",
+   "example": "Learning heritage arts",
+   "apply": "Support traditional arts"
+  }
+ ],
+ "practical": {
+  "mind": "Chanting and listening to melody calm and focus the mind.",
+  "fear": "The steady rhythm of chant is traditionally used for peace.",
+  "anger": "Music soothes agitation; sing or listen when upset.",
+  "attachment": "The Chandogya, from this Veda, teaches that happiness lies in the infinite.",
+  "purpose": "Through chant, to reach Om and the Self (4).",
+  "discipline": "The precise learning of melodies requires years of disciplined practice.",
+  "success": "Excellence in art reflects the divine (Gita 10.22).",
+  "relationships": "Group chanting builds community (2).",
+  "awareness": "Meditation on Om and the udgitha (4).",
+  "death": "The Chandogya and Kena point to the deathless Self (4)."
+ },
+ "summary": {
+  "points": [
+   "The Samaveda is the Veda of melodies",
+   "Most verses come from the Rigveda",
+   "The Purvarchika gives source verses",
+   "The Uttararchika arranges verses for the ritual",
+   "The ganas record the melodies",
+   "Stobhas fill out the chant",
+   "It is the root of Indian music",
+   "Its Brahmanas explain the chants",
+   "The Chandogya and Kena Upanishads belong to it",
+   "Krishna calls himself the Samaveda among the Vedas"
+  ],
+  "message": "The sacred word becomes song, and the song becomes meditation on Om and the Self.",
+  "lessons": [
+   "Honour sacred sound",
+   "Practise with structure",
+   "Sing in community",
+   "Find meaning in ritual",
+   "Meditate on Om"
+  ],
+  "guide": [
+   "Listen to Samaveda chanting",
+   "Chant Om daily",
+   "Read the Chandogya chapter 1",
+   "Join group singing",
+   "Read the Atharvaveda next"
+  ],
+  "next": [
+   "chandogya-upanishad",
+   "kena-upanishad",
+   "rigveda"
+  ]
+ }
+}

@@ -1,0 +1,787 @@
+{
+ "id": "mahabharata",
+ "title": "Mahabharata",
+ "sanskrit": "mahābhārata",
+ "subtitle": "The Great Epic of Dharma",
+ "category": "epics",
+ "status": "complete",
+ "division": "Parva",
+ "structure": "18 parvas (books), divided into about 100 upa-parvas; traditionally 100,000 verses including the appendix Harivamsha. The Baroda Critical Edition reconstructs a shorter text of about 75,000 verses.",
+ "numbering": "References use parva.chapter.verse following the Critical Edition where possible; vulgate numbering differs.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Mahabharata tells the story of the conflict between two branches of the Kuru family — the five Pandava brothers and their hundred Kaurava cousins — culminating in the war at Kurukshetra. Around this story it gathers teachings on dharma, statecraft, ethics and liberation, including the Bhagavad Gita.",
+  "composition": "Tradition attributes it to the sage Vyasa, who is also a character in it; legend says Ganesha wrote it down as Vyasa dictated. Scholars see it as growing over many centuries, roughly from the middle of the first millennium BCE to the early centuries CE.",
+  "background": "It is called the 'fifth Veda' and itihasa ('so it happened'). Its complex characters face real moral dilemmas in which dharma is subtle (sukshma) and no choice is wholly clean.",
+  "importance": "With the Ramayana, it shapes Hindu ethics, art, theatre and everyday language. It contains the Bhagavad Gita, the Vishnu Sahasranama, the Yaksha Prashna and Bhishma's long teachings on dharma.",
+  "message": "Dharma is subtle and difficult, but righteousness ultimately prevails; desire, envy and pride destroy, and every victory has a cost.",
+  "approach": "Read it as a story first, then as a library of moral reflection. Notice how even heroes act wrongly and villains have reasons; that complexity is the point."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Ādi Parva",
+   "english": "The Book of Beginnings",
+   "size": "book 1",
+   "verses": [
+    {
+     "ref": "1.56.33",
+     "iast": "dharme cārthe ca kāme ca mokṣe ca bharatarṣabha | yadihāsti tadanyatra yannehāsti na tatkvacit",
+     "translation": "On dharma, wealth, desire and liberation, O best of the Bharatas, what is found here may be found elsewhere; what is not here is found nowhere.",
+     "explanation": "The epic's claim about itself: it covers all four aims of life.",
+     "lesson": "Learn from the whole range of human experience, not just ideals.",
+     "key": true,
+     "significance": "The Mahabharata's famous description of its own scope.",
+     "deva": "धर्मे चार्थे च कामे च मोक्षे च भरतर्षभ । यदिहास्ति तदन्यत्र यन्नेहास्ति न तत्क्वचित्"
+    }
+   ],
+   "intro": "The origins of the Kuru dynasty and the birth and youth of the Pandavas and Kauravas.",
+   "events": [
+    "The epic's frame: it is recited at King Janamejaya's snake sacrifice",
+    "The stories of Shantanu, Ganga and Bhishma's vow of celibacy",
+    "The births of Dhritarashtra, Pandu and Vidura; the Pandavas and Kauravas are born",
+    "Drona trains the princes; Karna's skill is rejected because of his birth",
+    "Duryodhana tries to burn the Pandavas in a house of lac; Arjuna wins Draupadi, who marries all five brothers"
+   ],
+   "concepts": [
+    "Vows and their consequences",
+    "Envy",
+    "Purusharthas"
+   ],
+   "message": "Vows, envy and rivalry set in motion the tragedy to come.",
+   "explanation": "Bhishma's vow of lifelong celibacy, made out of love for his father, leads to a succession crisis that shapes everything. Karna's rejection because of his birth is an early injustice with long consequences.",
+   "lessons": [
+    "Consider long-term consequences of vows",
+    "Do not judge people by birth",
+    "Guard against envy"
+   ],
+   "takeaways": [
+    "The epic is framed as a recitation",
+    "Bhishma takes his vow",
+    "The princes are trained by Drona",
+    "Envy grows between cousins"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Sabhā Parva",
+   "english": "The Book of the Assembly Hall",
+   "size": "book 2",
+   "verses": [],
+   "intro": "The Pandavas build a magnificent hall; a rigged game of dice costs them everything.",
+   "events": [
+    "The Pandavas build Indraprastha and its wondrous hall; Yudhishthira performs the royal sacrifice",
+    "Duryodhana, humiliated by the hall's illusions, plots revenge with his uncle Shakuni",
+    "Yudhishthira loses his kingdom, brothers, himself and Draupadi in a dice game",
+    "Draupadi is dragged into the assembly and insulted; she challenges the elders' silence",
+    "Her honour is protected by divine grace (Krishna in later versions); the Pandavas are exiled for thirteen years"
+   ],
+   "concepts": [
+    "Addiction and folly",
+    "Silence of the good",
+    "Draupadi's question"
+   ],
+   "message": "The silence of good people in the face of injustice is itself a wrong.",
+   "explanation": "Draupadi's question — could a man who had lost himself stake his wife? — stumps the elders. The scene is a lasting indictment of complicity and of Yudhishthira's weakness for gambling.",
+   "lessons": [
+    "Do not stay silent before injustice",
+    "Recognise weaknesses before they are exploited",
+    "Defend the dignity of every person"
+   ],
+   "takeaways": [
+    "The Pandavas build a great hall",
+    "Yudhishthira loses everything at dice",
+    "Draupadi is humiliated",
+    "The Pandavas are exiled"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Āraṇyaka (Vana) Parva",
+   "english": "The Book of the Forest",
+   "size": "book 3",
+   "verses": [],
+   "intro": "Twelve years of exile in the forest, filled with stories, pilgrimages and teachings.",
+   "events": [
+    "The Pandavas live in the forest, visited by sages",
+    "Arjuna obtains divine weapons from Shiva and Indra",
+    "Many stories are told, including Nala and Damayanti, Savitri and Satyavan, and an early Rama story",
+    "In the Yaksha Prashna, Yudhishthira answers a spirit's riddles and saves his brothers",
+    "The greatest wonder, he says, is that people see others die every day yet live as if they themselves will never die"
+   ],
+   "concepts": [
+    "Endurance",
+    "Wisdom of Yudhishthira",
+    "Stories as teaching"
+   ],
+   "message": "Adversity, met with patience and wisdom, becomes a time of growth.",
+   "explanation": "The forest book is a treasury of stories. The Yaksha Prashna is a compact test of wisdom: Yudhishthira saves his brothers through understanding, not strength.",
+   "lessons": [
+    "Use hard times to learn",
+    "Answer challenges with wisdom",
+    "Remember mortality"
+   ],
+   "takeaways": [
+    "The Pandavas endure exile",
+    "Arjuna gains divine weapons",
+    "Savitri and Nala's stories are told",
+    "Yudhishthira answers the Yaksha"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Virāṭa Parva",
+   "english": "The Book of Virata",
+   "size": "book 4",
+   "verses": [],
+   "intro": "The thirteenth year of exile, spent in disguise at King Virata's court.",
+   "events": [
+    "The Pandavas and Draupadi take service in disguise at Virata's court",
+    "Bhima kills Kichaka, who harassed Draupadi",
+    "The Kauravas raid Virata's cattle",
+    "Arjuna, disguised as a dance teacher, reveals himself and defeats the Kaurava army",
+    "The year ends and the Pandavas reveal their identities"
+   ],
+   "concepts": [
+    "Humility",
+    "Patience",
+    "Protection of dignity"
+   ],
+   "message": "Even the great must sometimes live humbly and wait for the right time.",
+   "explanation": "Heroes become servants: a king as a courtier, a warrior as a cook, Arjuna as a dance teacher. The book shows that humility and timing are also forms of strength.",
+   "lessons": [
+    "Accept humble roles when necessary",
+    "Wait patiently for the right moment",
+    "Protect others from harassment"
+   ],
+   "takeaways": [
+    "The Pandavas live in disguise",
+    "Bhima protects Draupadi",
+    "Arjuna repels the Kauravas",
+    "The exile ends"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Udyoga Parva",
+   "english": "The Book of Preparation",
+   "size": "book 5",
+   "verses": [],
+   "intro": "Attempts at peace fail, and both sides prepare for war.",
+   "events": [
+    "The Pandavas ask for their kingdom back; Duryodhana refuses",
+    "Krishna goes as a peace envoy, asking even for five villages; Duryodhana refuses to give 'even the land under a needle's point'",
+    "Vidura and others counsel Dhritarashtra wisely, but he cannot restrain his son",
+    "Krishna reveals to Karna that he is Kunti's eldest son; Karna stays loyal to Duryodhana",
+    "Both armies gather at Kurukshetra"
+   ],
+   "concepts": [
+    "Peace efforts",
+    "Loyalty and its dilemmas",
+    "Weak leadership"
+   ],
+   "message": "Peace fails when greed and pride refuse every compromise.",
+   "explanation": "Krishna's peace mission shows that war is a last resort. Karna's decision to remain loyal to Duryodhana, even knowing the truth, is one of the epic's great moral dilemmas.",
+   "lessons": [
+    "Exhaust peaceful options first",
+    "Weigh loyalty against right",
+    "Listen to wise counsel"
+   ],
+   "takeaways": [
+    "The Pandavas seek peace",
+    "Krishna asks for five villages",
+    "Duryodhana refuses",
+    "Karna chooses loyalty"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Bhīṣma Parva",
+   "english": "The Book of Bhishma",
+   "size": "book 6",
+   "verses": [],
+   "intro": "The war begins; the Bhagavad Gita is taught; Bhishma leads the Kauravas and falls.",
+   "events": [
+    "Sanjaya is given divine sight to narrate the war to Dhritarashtra",
+    "Arjuna despairs; Krishna teaches the Bhagavad Gita",
+    "Bhishma commands the Kaurava army for ten days",
+    "Bhishma reveals he will not fight Shikhandi",
+    "Arjuna, shooting from behind Shikhandi, brings Bhishma down on a bed of arrows"
+   ],
+   "concepts": [
+    "Bhagavad Gita",
+    "Duty in conflict",
+    "Sacrifice of Bhishma"
+   ],
+   "message": "In the middle of war, the deepest teaching on duty and the Self is given.",
+   "explanation": "The Bhagavad Gita (chapters 23–40) stands at the heart of this book. Bhishma's fall is tragic: the greatest warrior is defeated through a stratagem, reflecting the moral compromises of war.",
+   "lessons": [
+    "Seek clarity before acting in crisis",
+    "Respect elders even in disagreement",
+    "Recognise the cost of conflict"
+   ],
+   "takeaways": [
+    "The war begins",
+    "Krishna teaches the Gita",
+    "Bhishma leads for ten days",
+    "Bhishma falls on a bed of arrows"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Droṇa Parva",
+   "english": "The Book of Drona",
+   "size": "book 7",
+   "verses": [],
+   "intro": "Drona commands the Kauravas; Abhimanyu and Drona die.",
+   "events": [
+    "Drona becomes commander and tries to capture Yudhishthira",
+    "Arjuna's young son Abhimanyu breaks into the chakravyuha formation but is surrounded and killed unfairly",
+    "Arjuna vows revenge and kills Jayadratha",
+    "To defeat Drona, the Pandavas spread the news that 'Ashvatthama is dead' — an elephant of that name",
+    "Yudhishthira's half-truth leads Drona to lay down his arms and be killed"
+   ],
+   "concepts": [
+    "Unfair warfare",
+    "The half-truth",
+    "Grief and revenge"
+   ],
+   "message": "War corrupts even the righteous; Yudhishthira's half-truth costs him dearly.",
+   "explanation": "Yudhishthira's chariot, which had always floated above the ground because of his truthfulness, is said to touch the earth after his half-lie — a vivid image of moral cost.",
+   "lessons": [
+    "Recognise how conflict erodes ethics",
+    "Avoid half-truths",
+    "Protect the young and vulnerable"
+   ],
+   "takeaways": [
+    "Drona commands",
+    "Abhimanyu is killed unfairly",
+    "Jayadratha is slain",
+    "Drona dies through a half-truth"
+   ]
+  },
+  {
+   "id": "8",
+   "num": "8",
+   "original": "Karṇa Parva",
+   "english": "The Book of Karna",
+   "size": "book 8",
+   "verses": [],
+   "intro": "Karna commands the Kauravas and is killed by Arjuna.",
+   "events": [
+    "Karna becomes commander",
+    "Bhima kills Duhshasana, fulfilling his vow for Draupadi's humiliation",
+    "Karna's chariot wheel sinks into the earth; he asks for a fair pause",
+    "Krishna reminds Karna of the unfairness he showed Draupadi and Abhimanyu",
+    "Arjuna kills Karna"
+   ],
+   "concepts": [
+    "Fate and curses",
+    "Karna's tragedy",
+    "Justice and its limits"
+   ],
+   "message": "Karna, generous and wronged, dies through the consequences of his choices and curses.",
+   "explanation": "Karna is one of the most loved and tragic figures in Indian literature: generous, brave and denied his rights by birth, yet complicit in great wrongs. His death raises questions about fairness in war.",
+   "lessons": [
+    "Choose your loyalties wisely",
+    "Remember that your past actions return",
+    "Show generosity, as Karna did"
+   ],
+   "takeaways": [
+    "Karna leads the Kauravas",
+    "Bhima fulfils his vow",
+    "Karna's wheel sinks",
+    "Arjuna kills Karna"
+   ]
+  },
+  {
+   "id": "9",
+   "num": "9",
+   "original": "Śalya Parva",
+   "english": "The Book of Shalya",
+   "size": "book 9",
+   "verses": [],
+   "intro": "Shalya commands the remaining Kaurava forces; Duryodhana is defeated.",
+   "events": [
+    "Shalya leads the Kauravas and is killed by Yudhishthira",
+    "Sahadeva kills Shakuni",
+    "Duryodhana hides in a lake",
+    "Bhima defeats him in a mace duel, striking his thigh against the rules",
+    "Balarama is angered by the foul blow"
+   ],
+   "concepts": [
+    "End of the war",
+    "Rules of combat",
+    "Pride's downfall"
+   ],
+   "message": "Pride falls, but victory through broken rules leaves a stain.",
+   "explanation": "Bhima's blow below the waist fulfils a vow made in the assembly hall but violates the rules of the duel — another reminder that the 'righteous' side is not spotless.",
+   "lessons": [
+    "Keep to fair rules even in victory",
+    "Recognise how vows can trap us",
+    "Let pride go before it destroys you"
+   ],
+   "takeaways": [
+    "Shalya falls",
+    "Shakuni is killed",
+    "Duryodhana is struck down",
+    "Balarama condemns the foul blow"
+   ]
+  },
+  {
+   "id": "10",
+   "num": "10",
+   "original": "Sauptika Parva",
+   "english": "The Book of the Sleeping Warriors",
+   "size": "book 10",
+   "verses": [],
+   "intro": "Ashvatthama's night massacre of the sleeping Pandava camp.",
+   "events": [
+    "Ashvatthama, Kripa and Kritavarma survive",
+    "Ashvatthama attacks the Pandava camp at night and kills the sleeping warriors, including Draupadi's sons",
+    "The Pandavas pursue him; he releases a terrible weapon",
+    "Krishna curses Ashvatthama to wander for thousands of years",
+    "The victors are left in grief"
+   ],
+   "concepts": [
+    "Revenge",
+    "Horror of war",
+    "Curse of Ashvatthama"
+   ],
+   "message": "Revenge breeds horror; victory turns into grief.",
+   "explanation": "The night massacre is the darkest episode in the epic. It shows how the logic of revenge leads to atrocity, and how the 'winners' are left with almost nothing.",
+   "lessons": [
+    "Break cycles of revenge",
+    "Recognise that violence escalates",
+    "Grieve honestly for all losses"
+   ],
+   "takeaways": [
+    "Ashvatthama attacks the sleeping camp",
+    "Draupadi's sons are killed",
+    "Ashvatthama is cursed",
+    "Victory becomes grief"
+   ]
+  },
+  {
+   "id": "11",
+   "num": "11",
+   "original": "Strī Parva",
+   "english": "The Book of the Women",
+   "size": "book 11",
+   "verses": [],
+   "intro": "The women of both sides mourn their dead on the battlefield.",
+   "events": [
+    "Dhritarashtra and Gandhari mourn their hundred sons",
+    "Gandhari curses Krishna for not preventing the war",
+    "Kunti reveals that Karna was her son; the Pandavas grieve",
+    "Vidura consoles Dhritarashtra with teachings on impermanence",
+    "Funeral rites are performed for the dead"
+   ],
+   "concepts": [
+    "Grief",
+    "Impermanence",
+    "Women's voices"
+   ],
+   "message": "War's true cost is borne by those left to mourn.",
+   "explanation": "This book gives voice to the women who lose sons, husbands and brothers. Gandhari's curse on Krishna shows that even the divine is held accountable in grief.",
+   "lessons": [
+    "Remember those who bear the cost of conflict",
+    "Allow grief its place",
+    "Seek consolation in wisdom"
+   ],
+   "takeaways": [
+    "The women mourn the dead",
+    "Gandhari curses Krishna",
+    "Karna's birth is revealed",
+    "Funeral rites are performed"
+   ]
+  },
+  {
+   "id": "12",
+   "num": "12",
+   "original": "Śānti Parva",
+   "english": "The Book of Peace",
+   "size": "book 12",
+   "verses": [],
+   "intro": "Grief-stricken Yudhishthira wishes to renounce; Bhishma, on his bed of arrows, teaches him.",
+   "events": [
+    "Yudhishthira, overwhelmed by guilt, wants to become an ascetic",
+    "His brothers and Draupadi urge him to rule",
+    "Bhishma teaches him rajadharma — the duties of kings",
+    "Bhishma explains apad-dharma, ethics in emergencies",
+    "He teaches moksha-dharma — the path to liberation, with many philosophical dialogues"
+   ],
+   "concepts": [
+    "Rajadharma",
+    "Apad-dharma",
+    "Moksha-dharma"
+   ],
+   "message": "Even after tragedy, one must accept responsibility and govern wisely.",
+   "explanation": "The longest book is a vast treatise on politics, ethics and philosophy. Its message to a guilt-ridden ruler is that responsibility cannot be escaped by renunciation.",
+   "lessons": [
+    "Accept responsibility after failures",
+    "Learn from the wise",
+    "Balance duty with the search for liberation"
+   ],
+   "takeaways": [
+    "Yudhishthira wishes to renounce",
+    "He is urged to rule",
+    "Bhishma teaches the duties of kings",
+    "Liberation is discussed"
+   ]
+  },
+  {
+   "id": "13",
+   "num": "13",
+   "original": "Anuśāsana Parva",
+   "english": "The Book of Instructions",
+   "size": "book 13",
+   "verses": [],
+   "intro": "Bhishma continues his teaching on dharma, giving and devotion, and dies.",
+   "events": [
+    "Bhishma teaches on gifts, duties and virtue",
+    "The Vishnu Sahasranama, the thousand names of Vishnu, is recited",
+    "Teachings on non-violence and compassion are given",
+    "Bhishma waits for the sun's northward course",
+    "He gives up his life peacefully"
+   ],
+   "concepts": [
+    "Dana — giving",
+    "Vishnu Sahasranama",
+    "Ahimsa"
+   ],
+   "message": "The dying teacher's last gift is wisdom on giving, devotion and kindness.",
+   "explanation": "The Vishnu Sahasranama, chanted daily by millions, comes from this book. Bhishma's chosen death marks the end of an era.",
+   "lessons": [
+    "Give generously",
+    "Chant or reflect on the divine names",
+    "Practise kindness to all beings"
+   ],
+   "takeaways": [
+    "Bhishma teaches on giving",
+    "The Vishnu Sahasranama is recited",
+    "Non-violence is praised",
+    "Bhishma dies peacefully"
+   ]
+  },
+  {
+   "id": "14",
+   "num": "14",
+   "original": "Āśvamedhika Parva",
+   "english": "The Book of the Horse Sacrifice",
+   "size": "book 14",
+   "verses": [],
+   "intro": "Yudhishthira performs the horse sacrifice, and Krishna gives a second teaching.",
+   "events": [
+    "Krishna teaches Arjuna again in the Anugita, as Arjuna has forgotten the Gita",
+    "Yudhishthira performs the ashvamedha sacrifice",
+    "Arjuna follows the sacrificial horse across many lands",
+    "A mongoose, half golden, says the great sacrifice is not equal to a poor family's gift of their last flour to a hungry guest"
+   ],
+   "concepts": [
+    "Anugita",
+    "Sacrifice versus charity",
+    "Humility"
+   ],
+   "message": "A small gift given with love surpasses the grandest ritual.",
+   "explanation": "The mongoose story is a gentle rebuke to pride in religious display: true merit lies in selfless giving.",
+   "lessons": [
+    "Value sincere giving over display",
+    "Revisit teachings you have forgotten",
+    "Remain humble after success"
+   ],
+   "takeaways": [
+    "Krishna teaches the Anugita",
+    "The horse sacrifice is performed",
+    "The mongoose praises a poor family's gift"
+   ]
+  },
+  {
+   "id": "15",
+   "num": "15",
+   "original": "Āśramavāsika Parva",
+   "english": "The Book of the Hermitage",
+   "size": "book 15",
+   "verses": [],
+   "intro": "The elders retire to the forest and die.",
+   "events": [
+    "Dhritarashtra, Gandhari, Kunti and Vidura retire to the forest",
+    "Vidura dies in yoga and his spirit merges with Yudhishthira",
+    "Vyasa brings the spirits of the dead warriors to appear for one night",
+    "Dhritarashtra, Gandhari and Kunti die in a forest fire"
+   ],
+   "concepts": [
+    "Vanaprastha",
+    "Reconciliation",
+    "Acceptance of death"
+   ],
+   "message": "Old age is a time to let go, reconcile and prepare for death.",
+   "explanation": "The night when the dead appear allows reconciliation and peace. The elders' end shows the stage of life devoted to renunciation.",
+   "lessons": [
+    "Reconcile before it is too late",
+    "Prepare for the last stage of life",
+    "Let go of resentments"
+   ],
+   "takeaways": [
+    "The elders retire to the forest",
+    "Vidura merges with Yudhishthira",
+    "The dead appear for a night",
+    "The elders die"
+   ]
+  },
+  {
+   "id": "16",
+   "num": "16",
+   "original": "Mausala Parva",
+   "english": "The Book of the Clubs",
+   "size": "book 16",
+   "verses": [],
+   "intro": "The Yadavas destroy themselves, and Krishna departs from the world.",
+   "events": [
+    "Years later, the Yadavas, Krishna's clan, fall into drunken quarrel",
+    "They kill each other with iron clubs, fulfilling a curse",
+    "Balarama departs his body",
+    "Krishna is struck by a hunter's arrow and leaves the world",
+    "Dvaraka is swallowed by the sea; Arjuna leads the survivors away"
+   ],
+   "concepts": [
+    "Kali yuga begins",
+    "Self-destruction",
+    "Impermanence"
+   ],
+   "message": "Even the mightiest pass away; arrogance and indulgence lead to self-destruction.",
+   "explanation": "Krishna's departure marks the beginning of the Kali age. Arjuna's loss of strength afterwards shows that every power is given for a time.",
+   "lessons": [
+    "Avoid arrogance and intoxication",
+    "Accept that all things pass",
+    "Remember that strength is temporary"
+   ],
+   "takeaways": [
+    "The Yadavas destroy themselves",
+    "Krishna departs",
+    "Dvaraka sinks",
+    "Arjuna's power fades"
+   ]
+  },
+  {
+   "id": "17",
+   "num": "17",
+   "original": "Mahāprasthānika Parva",
+   "english": "The Book of the Great Journey",
+   "size": "book 17",
+   "verses": [],
+   "intro": "The Pandavas renounce the world and walk towards the Himalayas.",
+   "events": [
+    "The Pandavas crown Parikshit and set out on their final journey with Draupadi",
+    "A dog follows them",
+    "One by one Draupadi, Sahadeva, Nakula, Arjuna and Bhima fall, each for a fault",
+    "Yudhishthira reaches heaven's gate with the dog",
+    "He refuses to enter heaven without the faithful dog, which reveals itself as Dharma"
+   ],
+   "concepts": [
+    "Mahaprasthana — great departure",
+    "Loyalty",
+    "Faults and their consequences"
+   ],
+   "message": "Loyalty and compassion matter more than heaven itself.",
+   "explanation": "Yudhishthira's refusal to abandon the dog is one of the most moving moments in the epic: he will not betray a faithful companion even for heaven.",
+   "lessons": [
+    "Stay loyal to those who are loyal to you",
+    "Recognise your faults",
+    "Choose compassion over reward"
+   ],
+   "takeaways": [
+    "The Pandavas renounce",
+    "They fall one by one",
+    "Yudhishthira refuses to abandon the dog",
+    "The dog is Dharma"
+   ]
+  },
+  {
+   "id": "18",
+   "num": "18",
+   "original": "Svargārohaṇa Parva",
+   "english": "The Book of the Ascent to Heaven",
+   "size": "book 18",
+   "verses": [],
+   "intro": "Yudhishthira sees heaven and hell and learns the final truth of dharma.",
+   "events": [
+    "In heaven Yudhishthira finds Duryodhana and not his brothers",
+    "He chooses to stay in hell with his brothers rather than heaven without them",
+    "The vision of hell vanishes; it was a final test",
+    "All the heroes are seen in their divine forms",
+    "The epic ends with the merit of hearing it"
+   ],
+   "concepts": [
+    "Final test",
+    "Compassion",
+    "Reconciliation in the divine"
+   ],
+   "message": "Compassion and loyalty are the final test; in the end all are reconciled.",
+   "explanation": "The ending refuses simple judgement: even Duryodhana is in heaven, and the righteous briefly see hell. It suggests that the moral world is more complex than reward and punishment.",
+   "lessons": [
+    "Choose compassion even at cost",
+    "Let go of enmity",
+    "See beyond simple judgement"
+   ],
+   "takeaways": [
+    "Yudhishthira chooses to stay with his brothers",
+    "Hell was a test",
+    "All heroes are reconciled",
+    "The epic ends"
+   ]
+  }
+ ],
+ "concepts": [
+  "dharma",
+  "karma",
+  "purushartha",
+  "avatara",
+  "ahimsa",
+  "moksha",
+  "svadharma"
+ ],
+ "teachings": [
+  {
+   "principle": "Learn from all of life",
+   "ref": "1.56.33",
+   "simple": "The epic covers the four aims",
+   "example": "Reading widely",
+   "apply": "Seek wisdom in stories"
+  },
+  {
+   "principle": "Think before vowing",
+   "ref": "1",
+   "simple": "Bhishma's vow shapes the tragedy",
+   "example": "Avoiding rash commitments",
+   "apply": "Consider consequences"
+  },
+  {
+   "principle": "Do not judge by birth",
+   "ref": "1",
+   "simple": "Karna is rejected for his birth",
+   "example": "Hiring for merit",
+   "apply": "Judge by character"
+  },
+  {
+   "principle": "Speak against injustice",
+   "ref": "2",
+   "simple": "The elders' silence fails Draupadi",
+   "example": "Speaking up in a meeting",
+   "apply": "Do not stay silent"
+  },
+  {
+   "principle": "Know your weaknesses",
+   "ref": "2",
+   "simple": "Yudhishthira's gambling",
+   "example": "Recognising addictive habits",
+   "apply": "Guard your weak points"
+  },
+  {
+   "principle": "Remember mortality",
+   "ref": "3",
+   "simple": "The greatest wonder",
+   "example": "Living mindfully",
+   "apply": "Reflect on impermanence"
+  },
+  {
+   "principle": "Seek peace first",
+   "ref": "5",
+   "simple": "Krishna asks for five villages",
+   "example": "Negotiating before escalating",
+   "apply": "Try compromise first"
+  },
+  {
+   "principle": "Avoid half-truths",
+   "ref": "7",
+   "simple": "Yudhishthira's half-lie",
+   "example": "Being fully honest",
+   "apply": "Speak the whole truth"
+  },
+  {
+   "principle": "Break the cycle of revenge",
+   "ref": "10",
+   "simple": "Ashvatthama's massacre",
+   "example": "Choosing forgiveness",
+   "apply": "Let go of grudges"
+  },
+  {
+   "principle": "Accept responsibility",
+   "ref": "12",
+   "simple": "Yudhishthira must rule",
+   "example": "Owning a failure",
+   "apply": "Do your duty after setbacks"
+  },
+  {
+   "principle": "Small gifts matter",
+   "ref": "14",
+   "simple": "The mongoose's story",
+   "example": "Sincere charity",
+   "apply": "Give with love"
+  },
+  {
+   "principle": "Be loyal to the faithful",
+   "ref": "17",
+   "simple": "Yudhishthira and the dog",
+   "example": "Standing by a friend",
+   "apply": "Stay loyal"
+  }
+ ],
+ "practical": {
+  "mind": "The Bhagavad Gita (Bhishma Parva) and Bhishma's teachings (Shanti Parva) guide the troubled mind.",
+  "fear": "Yudhishthira's wisdom in the Yaksha Prashna (3) shows clarity under threat.",
+  "anger": "Revenge leads to the night massacre (10); anger must be restrained.",
+  "attachment": "Even Krishna's clan and Arjuna's strength pass away (16).",
+  "purpose": "To live by dharma, even when it is subtle and hard (12).",
+  "discipline": "The Pandavas' years of exile and disguise (3–4).",
+  "success": "Victory brings grief (10–11); responsibility must follow (12).",
+  "relationships": "Loyalty, brotherhood and the duties of family (5, 17).",
+  "awareness": "The Gita and Shanti Parva offer self-knowledge.",
+  "death": "'People see others die every day yet live as if immortal' (3); Bhishma chooses his time (13)."
+ },
+ "summary": {
+  "points": [
+   "The Kuru dynasty is born",
+   "Bhishma's vow shapes events",
+   "Envy grows between cousins",
+   "Yudhishthira loses everything at dice",
+   "Draupadi is humiliated",
+   "The Pandavas endure exile",
+   "Peace efforts fail",
+   "Krishna teaches the Gita",
+   "The great warriors fall one by one",
+   "Ashvatthama's massacre turns victory to grief",
+   "The women mourn",
+   "Bhishma teaches dharma",
+   "Krishna departs",
+   "Yudhishthira chooses loyalty over heaven"
+  ],
+  "message": "Dharma is subtle and costly, yet it prevails; envy and pride destroy, while loyalty and compassion endure.",
+  "lessons": [
+   "Speak against injustice",
+   "Seek peace first",
+   "Speak the whole truth",
+   "Break cycles of revenge",
+   "Be loyal and compassionate"
+  ],
+  "guide": [
+   "Read one parva summary weekly",
+   "Discuss one dilemma with family",
+   "Reflect on Draupadi's question",
+   "Read the Gita within its context",
+   "Read the Ramayana for contrast"
+  ],
+  "next": [
+   "bhagavad-gita",
+   "valmiki-ramayana",
+   "bhagavata-purana"
+  ]
+ }
+}
