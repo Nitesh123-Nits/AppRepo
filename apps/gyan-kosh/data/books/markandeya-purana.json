@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "About 137 chapters (varies by edition). The sections below follow its main narratives in order; the Devi Mahatmya forms chapters 81–93 in common editions.",
  "numbering": "Chapter numbers vary between editions except for the Devi Mahatmya (81–93, also numbered 1–13 as a separate text with about 700 verses).",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Markandeya Purana begins with the sage Jaimini's questions about the Mahabharata, answered by four wise birds, and goes on to tell of King Harishchandra, Queen Madalasa, the teachings of Dattatreya, the ages of Manu and, most famously, the Devi Mahatmya — the glory of the Goddess.",
   "composition": "Named after the sage Markandeya, who narrates part of it. It is regarded as one of the older Puranas; the Devi Mahatmya is often dated to around the 5th–6th centuries CE.",
@@ -24,7 +24,6 @@
    "original": "Jaimini and the Wise Birds",
    "english": "Questions on the Mahabharata",
    "size": "opening chapters",
-   "verses": [],
    "intro": "The sage Jaimini, a disciple of Vyasa, asks Markandeya questions about the Mahabharata and is sent to four wise birds.",
    "events": [
     "Jaimini asks four questions: why Vishnu took human form, why Draupadi had five husbands, why Balarama did penance for killing a brahmin, and why Draupadi's sons died unmarried",
@@ -57,7 +56,6 @@
    "original": "Hariścandra",
    "english": "The Truthful King",
    "size": "narrative",
-   "verses": [],
    "intro": "The story of King Harishchandra, who loses everything rather than break his word.",
    "events": [
     "King Harishchandra promises the sage Vishvamitra his kingdom and a gift",
@@ -91,7 +89,6 @@
    "original": "Janma and Karma",
    "english": "Birth, Death and Rebirth",
    "size": "narrative",
-   "verses": [],
    "intro": "A wise son explains to his father the journey of the soul through birth, death and the results of karma.",
    "events": [
     "A sage's son, outwardly dull but inwardly wise, explains to his father his past lives",
@@ -125,7 +122,6 @@
    "original": "Madālasā",
    "english": "The Wise Mother",
    "size": "narrative",
-   "verses": [],
    "intro": "Queen Madalasa raises her sons with spiritual wisdom, singing lullabies about the Self.",
    "events": [
     "Princess Madalasa marries Prince Ritadhvaja",
@@ -159,7 +155,6 @@
    "original": "Dattātreya",
    "english": "The Teaching on Yoga",
    "size": "narrative",
-   "verses": [],
    "intro": "Dattatreya teaches King Alarka yoga and detachment.",
    "events": [
     "Alarka, defeated in war, remembers his mother's teaching and goes to Dattatreya",
@@ -193,7 +188,6 @@
    "original": "Manvantara",
    "english": "The Ages of Manu",
    "size": "narrative",
-   "verses": [],
    "intro": "The ages of the fourteen Manus are described.",
    "events": [
     "The fourteen Manus and their periods are described",
@@ -226,28 +220,6 @@
    "original": "Devī Māhātmya",
    "english": "The Glory of the Goddess",
    "size": "chapters 81–93",
-   "verses": [
-    {
-     "ref": "DM 5",
-     "iast": "yā devī sarvabhūteṣu śaktirūpeṇa saṃsthitā | namastasyai namastasyai namastasyai namo namaḥ",
-     "translation": "To the Goddess who dwells in all beings in the form of power — salutations to her, salutations to her, salutations to her, salutations again and again.",
-     "explanation": "From the gods' hymn in Devi Mahatmya chapter 5 (Markandeya 85), where she is praised as dwelling in all beings as consciousness, intelligence, sleep, hunger, peace, compassion, mother and more. Verse numbers vary by edition.",
-     "lesson": "Recognise divine power in every person and in yourself.",
-     "key": true,
-     "significance": "One of the most widely chanted verses in Goddess worship.",
-     "deva": "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः"
-    },
-    {
-     "ref": "DM 11.10",
-     "iast": "sarvamaṅgalamāṅgalye śive sarvārthasādhike | śaraṇye tryambake gauri nārāyaṇi namo'stu te",
-     "translation": "O auspiciousness of all that is auspicious, O gracious one who fulfils every aim, O refuge, three-eyed Gauri, Narayani — salutations to you.",
-     "explanation": "A verse from the gods' hymn after the final victory (verse 9 or 10 of chapter 11, depending on edition), widely recited at the start of worship.",
-     "lesson": "Turn to the Divine as refuge in all your undertakings.",
-     "key": true,
-     "significance": "A beloved prayer to the Goddess.",
-     "deva": "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते"
-    }
-   ],
    "intro": "King Suratha and the merchant Samadhi, both betrayed, ask the sage Medhas why they still feel attached; he tells them of the Goddess in three episodes.",
    "events": [
     "The king and merchant ask why they cannot let go of those who wronged them; Medhas explains the Goddess as Mahamaya",
@@ -282,7 +254,6 @@
    "original": "Vaṃśa",
    "english": "The Dynasties of the Sun",
    "size": "closing chapters",
-   "verses": [],
    "intro": "The final chapters describe the solar dynasty and the deeds of kings.",
    "events": [
     "The sun's glory and his relation to the world are praised",

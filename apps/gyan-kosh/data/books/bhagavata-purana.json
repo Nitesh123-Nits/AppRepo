@@ -8,7 +8,7 @@
  "division": "Skandha",
  "structure": "12 skandhas (cantos), 335 chapters, traditionally 18,000 verses.",
  "numbering": "References use skandha.chapter.verse.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Bhagavata Purana, also called Srimad Bhagavatam, tells the stories of Vishnu's avatars and devotees and, above all, the life of Krishna. It teaches that loving devotion (bhakti) to God is the highest path and the essence of all scripture.",
   "composition": "Tradition attributes it to Vyasa, who composed it after feeling unfulfilled despite compiling the Vedas and the Mahabharata; it was narrated by his son Shuka to King Parikshit, who had seven days to live. Scholars generally date its composition to around the 9th–10th centuries CE, probably in South India.",
@@ -24,28 +24,6 @@
    "original": "Prathama Skandha",
    "english": "The Setting",
    "size": "19 chapters",
-   "verses": [
-    {
-     "ref": "1.1.1",
-     "iast": "janmādyasya yato'nvayāditarataścārtheṣvabhijñaḥ svarāṭ tene brahma hṛdā ya ādikavaye muhyanti yatsūrayaḥ | tejovārimṛdāṃ yathā vinimayo yatra trisargo'mṛṣā dhāmnā svena sadā nirastakuhakaṃ satyaṃ paraṃ dhīmahi",
-     "translation": "We meditate on the Supreme Truth, from whom the origin, maintenance and dissolution of this world proceed; who is conscious of all, self-luminous, who revealed the Veda to Brahma through the heart, about whom even sages are bewildered; in whom the threefold creation is real, as fire, water and earth appear in one another; who by his own light is ever free from illusion.",
-     "explanation": "The opening verse echoes the Brahma Sutras (1.1.2) and the Gayatri ('we meditate'), linking the Bhagavata to Vedanta.",
-     "lesson": "Begin study with reverence for the source of all knowledge.",
-     "key": true,
-     "significance": "The famous opening verse, linking the Bhagavata to the Vedanta tradition.",
-     "deva": "जन्माद्यस्य यतोऽन्वयादितरतश्चार्थेष्वभिज्ञः स्वराट् तेने ब्रह्म हृदा य आदिकवये मुह्यन्ति यत्सूरयः । तेजोवारिमृदां यथा विनिमयो यत्र त्रिसर्गोऽमृषा धाम्ना स्वेन सदा निरस्तकुहकं सत्यं परं धीमहि"
-    },
-    {
-     "ref": "1.3.28",
-     "iast": "ete cāṃśakalāḥ puṃsaḥ kṛṣṇastu bhagavān svayam | indrāriṃ vyākulaṃ lokaṃ mṛḍayanti yuge yuge",
-     "translation": "These are portions or partial manifestations of the Supreme Person, but Krishna is the Lord himself. They come age after age to protect the world when it is troubled by enemies of the gods.",
-     "explanation": "After listing the avatars, the Bhagavata singles out Krishna as the Lord himself — a central claim of Krishna-devotional traditions.",
-     "lesson": "Let your devotion focus on what you hold highest.",
-     "key": true,
-     "significance": "The key verse for Krishna as 'svayam bhagavan' in Vaishnava theology.",
-     "deva": "एते चांशकलाः पुंसः कृष्णस्तु भगवान् स्वयम् । इन्द्रारिं व्याकुलं लोकं मृडयन्ति युगे युगे"
-    }
-   ],
    "intro": "The sages at Naimisharanya ask Suta for the essence of all scripture; the story of Vyasa's composition and Parikshit's curse follows.",
    "events": [
     "Sages ask Suta what is best for people in the Kali age",
@@ -79,7 +57,6 @@
    "original": "Dvitīya Skandha",
    "english": "The Cosmic Form and Creation",
    "size": "10 chapters",
-   "verses": [],
    "intro": "Shuka begins teaching Parikshit how to prepare for death and how creation unfolds.",
    "events": [
     "Shuka teaches meditation on the Lord's universal form (virat-rupa)",
@@ -112,7 +89,6 @@
    "original": "Tṛtīya Skandha",
    "english": "Creation and Kapila's Teaching",
    "size": "33 chapters",
-   "verses": [],
    "intro": "Vidura learns from Uddhava and Maitreya about creation; Kapila teaches his mother Devahuti.",
    "events": [
     "Vidura, Krishna's devotee, meets Uddhava and then the sage Maitreya",
@@ -146,7 +122,6 @@
    "original": "Caturtha Skandha",
    "english": "Dhruva, Prithu and the Prachetas",
    "size": "31 chapters",
-   "verses": [],
    "intro": "Stories of devotion and kingship: Sati, Dhruva, Prithu and the Prachetas.",
    "events": [
     "Daksha insults Shiva; Sati gives up her body; Daksha's sacrifice is destroyed",
@@ -180,7 +155,6 @@
    "original": "Pañcama Skandha",
    "english": "Rishabha, Bharata and the Cosmos",
    "size": "26 chapters",
-   "verses": [],
    "intro": "The fifth skandha tells of royal sages and describes the cosmos and hells.",
    "events": [
     "King Priyavrata divides the earth into seven islands",
@@ -214,7 +188,6 @@
    "original": "Ṣaṣṭha Skandha",
    "english": "Ajamila and Vritra",
    "size": "19 chapters",
-   "verses": [],
    "intro": "Stories on the power of God's name and on devotion even in an enemy.",
    "events": [
     "Ajamila, a fallen man, calls his son 'Narayana' at death and is saved by Vishnu's messengers",
@@ -248,18 +221,6 @@
    "original": "Saptama Skandha",
    "english": "Prahlada and Narasimha",
    "size": "15 chapters",
-   "verses": [
-    {
-     "ref": "7.5.23",
-     "iast": "śravaṇaṃ kīrtanaṃ viṣṇoḥ smaraṇaṃ pādasevanam | arcanaṃ vandanaṃ dāsyaṃ sakhyamātmanivedanam",
-     "translation": "Hearing about Vishnu, singing his glories, remembering him, serving his feet, worship, prayer, servitude, friendship and complete self-offering.",
-     "explanation": "Prahlada lists the nine forms of devotion (navadha bhakti), each a way to relate to God.",
-     "lesson": "Choose one form of devotion to practise this week.",
-     "key": true,
-     "significance": "The classic list of nine forms of devotion.",
-     "deva": "श्रवणं कीर्तनं विष्णोः स्मरणं पादसेवनम् । अर्चनं वन्दनं दास्यं सख्यमात्मनिवेदनम्"
-    }
-   ],
    "intro": "The story of the child devotee Prahlada and the Narasimha avatar.",
    "events": [
     "The demon king Hiranyakashipu gains a boon that seems to make him invincible",
@@ -293,7 +254,6 @@
    "original": "Aṣṭama Skandha",
    "english": "Gajendra, the Churning and Vamana",
    "size": "24 chapters",
-   "verses": [],
    "intro": "Stories of rescue and the churning of the ocean, and the avatars Kurma, Mohini, Vamana and Matsya.",
    "events": [
     "Gajendra, the elephant king caught by a crocodile, prays to Vishnu with full surrender and is rescued",
@@ -328,7 +288,6 @@
    "original": "Navama Skandha",
    "english": "The Royal Dynasties",
    "size": "24 chapters",
-   "verses": [],
    "intro": "The solar and lunar dynasties, including Ambarisha and a short Rama story.",
    "events": [
     "The descendants of Manu are listed",
@@ -362,7 +321,6 @@
    "original": "Daśama Skandha",
    "english": "The Life of Krishna",
    "size": "90 chapters",
-   "verses": [],
    "intro": "The longest skandha tells of Krishna's birth, childhood in Vrindavan, and life in Mathura and Dvaraka.",
    "events": [
     "Krishna is born in Kamsa's prison and carried to Gokula",
@@ -398,7 +356,6 @@
    "original": "Ekādaśa Skandha",
    "english": "The Uddhava Gita",
    "size": "31 chapters",
-   "verses": [],
    "intro": "Krishna gives his final teaching to Uddhava before departing from the world.",
    "events": [
     "The nine Yogendras teach King Nimi Bhagavata dharma (11.2–5)",
@@ -432,18 +389,6 @@
    "original": "Dvādaśa Skandha",
    "english": "The Kali Age and Conclusion",
    "size": "13 chapters",
-   "verses": [
-    {
-     "ref": "12.13.23",
-     "iast": "nāmasaṅkīrtanaṃ yasya sarvapāpapraṇāśanam | praṇāmo duḥkhaśamanastaṃ namāmi hariṃ param",
-     "translation": "I bow to the supreme Hari, the singing of whose names destroys all sins, and bowing to whom removes all sorrow.",
-     "explanation": "The final verse of the Bhagavata. It closes with the practice it recommends most: singing God's names.",
-     "lesson": "End your day by remembering or singing a divine name.",
-     "key": true,
-     "significance": "The concluding verse of the Bhagavata Purana.",
-     "deva": "नामसङ्कीर्तनं यस्य सर्वपापप्रणाशनम् । प्रणामो दुःखशमनस्तं नमामि हरिं परम्"
-    }
-   ],
    "intro": "The final skandha describes the Kali age, Parikshit's death and the glory of the Bhagavata.",
    "events": [
     "The dynasties and decline of the Kali age are predicted",

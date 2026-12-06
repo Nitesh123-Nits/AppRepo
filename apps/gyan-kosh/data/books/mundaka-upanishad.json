@@ -8,7 +8,7 @@
  "division": "Khanda",
  "structure": "3 mundakas, each of 2 khandas (6 sections), 64 mantras in verse. Part of the Atharvaveda.",
  "numbering": "References use mundaka.khanda.mantra. A few mantras in 2.2 are numbered one higher in some editions.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "parts": [
   {
    "title": "First Mundaka",
@@ -47,18 +47,6 @@
    "original": "Prathama Muṇḍaka, Prathama Khaṇḍa",
    "english": "The Two Kinds of Knowledge",
    "size": "9 mantras",
-   "verses": [
-    {
-     "ref": "1.1.4",
-     "iast": "dve vidye veditavye iti ha sma yadbrahmavido vadanti parā caivāparā ca",
-     "translation": "Two kinds of knowledge must be known, say the knowers of Brahman — the higher and the lower.",
-     "explanation": "Remarkably, even the Vedas are counted as 'lower' knowledge. Learning has value, but it is not the same as knowing the Self.",
-     "lesson": "Value education, but remember that information is not wisdom.",
-     "key": true,
-     "significance": "A foundational distinction between all learning and liberating knowledge.",
-     "deva": "द्वे विद्ये वेदितव्ये इति ह स्म यद्ब्रह्मविदो वदन्ति परा चैवापरा च"
-    }
-   ],
    "intro": "Shaunaka asks the question that drives the whole Upanishad.",
    "events": [
     "The teaching passed from Brahma to Atharvan, then to Angir, Satyavaha and Angiras",
@@ -92,7 +80,6 @@
    "original": "Prathama Muṇḍaka, Dvitīya Khaṇḍa",
    "english": "The Limits of Ritual",
    "size": "13 mantras",
-   "verses": [],
    "intro": "Angiras describes the fire rituals and their limited rewards, then shows the true seeker turning to a teacher.",
    "events": [
     "The agnihotra and other rites, done correctly, lead the performer to heavenly worlds",
@@ -127,7 +114,6 @@
    "original": "Dvitīya Muṇḍaka, Prathama Khaṇḍa",
    "english": "Sparks from the Fire",
    "size": "10 mantras",
-   "verses": [],
    "intro": "The source of all is described: the divine Person from whom everything comes.",
    "events": [
     "As thousands of sparks fly from a blazing fire, so all beings arise from the Imperishable and return to it",
@@ -160,28 +146,6 @@
    "original": "Dvitīya Muṇḍaka, Dvitīya Khaṇḍa",
    "english": "The Target of Meditation",
    "size": "11 mantras",
-   "verses": [
-    {
-     "ref": "2.2.4",
-     "iast": "praṇavo dhanuḥ śaro hyātmā brahma tallakṣyamucyate | apramattena veddhavyaṃ śaravattanmayo bhavet",
-     "translation": "Om is the bow, the self is the arrow, and Brahman is called the target. It is to be struck by one who is undistracted; one should become one with it, as the arrow with the target.",
-     "explanation": "Archery is a vivid picture of concentration: steady posture, single aim, release. The arrow 'becomes one' with the target — the goal is absorption, not just focus.",
-     "lesson": "Give one task your undivided attention, like an archer.",
-     "key": true,
-     "significance": "A classic image of meditation on Om.",
-     "deva": "प्रणवो धनुः शरो ह्यात्मा ब्रह्म तल्लक्ष्यमुच्यते । अप्रमत्तेन वेद्धव्यं शरवत्तन्मयो भवेत्"
-    },
-    {
-     "ref": "2.2.8",
-     "iast": "bhidyate hṛdayagranthiśchidyante sarvasaṃśayāḥ | kṣīyante cāsya karmāṇi tasmindṛṣṭe parāvare",
-     "translation": "When the Supreme, both high and low, is seen, the knot of the heart is cut, all doubts are destroyed, and one's karma is exhausted.",
-     "explanation": "The 'knot of the heart' is the tie between the Self and the body-mind created by ignorance. Realisation cuts it at once. (Numbered 2.2.9 in some editions.)",
-     "lesson": "Let clear understanding resolve doubts rather than piling up more opinions.",
-     "key": true,
-     "significance": "Often quoted to describe the effect of Self-realisation.",
-     "deva": "भिद्यते हृदयग्रन्थिश्छिद्यन्ते सर्वसंशयाः । क्षीयन्ते चास्य कर्माणि तस्मिन्दृष्टे परावरे"
-    }
-   ],
    "intro": "Brahman is presented as the target of meditation, with Om as the bow.",
    "events": [
     "Brahman is manifest, near, moving in the cave of the heart; know it as both being and non-being",
@@ -215,28 +179,6 @@
    "original": "Tṛtīya Muṇḍaka, Prathama Khaṇḍa",
    "english": "Two Birds and the Power of Truth",
    "size": "10 mantras",
-   "verses": [
-    {
-     "ref": "3.1.1",
-     "iast": "dvā suparṇā sayujā sakhāyā samānaṃ vṛkṣaṃ pariṣasvajāte | tayoranyaḥ pippalaṃ svādvattyanaśnannanyo abhicākaśīti",
-     "translation": "Two birds, close companions, cling to the same tree. One of them eats the sweet fruit; the other looks on without eating.",
-     "explanation": "The tree is the body, the eating bird the individual soul enjoying and suffering the results of action, the watching bird the Self or Lord. The verse first appears in the Rigveda (1.164.20) and recurs in the Shvetashvatara (4.6).",
-     "lesson": "When caught up in events, remember the witness within that only watches.",
-     "key": true,
-     "significance": "One of the most celebrated images in the Upanishads; schools differ on whether the two birds are ultimately one.",
-     "deva": "द्वा सुपर्णा सयुजा सखाया समानं वृक्षं परिषस्वजाते । तयोरन्यः पिप्पलं स्वाद्वत्त्यनश्नन्नन्यो अभिचाकशीति"
-    },
-    {
-     "ref": "3.1.6",
-     "iast": "satyameva jayate nānṛtaṃ satyena panthā vitato devayānaḥ | yenākramantyṛṣayo hyāptakāmā yatra tatsatyasya paramaṃ nidhānam",
-     "translation": "Truth alone triumphs, not falsehood. By truth is laid out the divine path, by which the sages whose desires are fulfilled ascend to where the supreme treasure of truth is.",
-     "explanation": "Truthfulness is not just an ethical rule but the road itself.",
-     "lesson": "Choose truth in small matters; it builds the path.",
-     "key": true,
-     "significance": "The source of India's national motto, Satyameva Jayate.",
-     "deva": "सत्यमेव जयते नानृतं सत्येन पन्था विततो देवयानः । येनाक्रमन्त्यृषयो ह्याप्तकामा यत्र तत्सत्यस्य परमं निधानम्"
-    }
-   ],
    "intro": "The famous image of two birds is followed by the qualities that lead to the Self.",
    "events": [
     "Two birds, companions, sit on the same tree; one eats the sweet fruit, the other watches without eating",
@@ -270,7 +212,6 @@
    "original": "Tṛtīya Muṇḍaka, Dvitīya Khaṇḍa",
    "english": "Becoming Brahman",
    "size": "11 mantras",
-   "verses": [],
    "intro": "The final khanda describes the realisation of the Self and its result.",
    "events": [
     "One who desires objects is born again wherever desires lead; for one whose desires are fulfilled in the Self, desires vanish here",

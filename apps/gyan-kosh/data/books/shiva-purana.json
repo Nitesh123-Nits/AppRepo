@@ -8,7 +8,7 @@
  "division": "Samhita",
  "structure": "Commonly printed in 7 samhitas (books): Vidyeshvara, Rudra (in 5 sections), Shatarudra, Kotirudra, Uma, Kailasa and Vayaviya; about 24,000 verses. Other recensions arrange it differently.",
  "numbering": "References use samhita and chapter in the common 7-samhita edition.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Shiva Purana is the principal Purana of Shiva worship. It tells of Shiva's nature and forms, his marriage to Sati and then Parvati, the births of Ganesha and Kartikeya, the twelve jyotirlingas and the path of devotion to Shiva.",
   "composition": "Tradition attributes it to Vyasa, narrated by Suta. Scholars regard it as compiled over many centuries; its present form is relatively late among the Puranas.",
@@ -24,7 +24,6 @@
    "original": "Vidyeśvara Saṃhitā",
    "english": "The Linga and Its Worship",
    "size": "book 1",
-   "verses": [],
    "intro": "The first samhita explains the meaning and worship of the Shiva linga.",
    "events": [
     "Sages ask Suta for the best path in the Kali age; listening to and reflecting on Shiva is taught",
@@ -58,7 +57,6 @@
    "original": "Rudra Saṃhitā",
    "english": "Sati, Parvati, Kartikeya and Tripura",
    "size": "5 sections",
-   "verses": [],
    "intro": "The longest samhita tells the great stories of Shiva's family and battles.",
    "events": [
     "Shiva marries Sati, daughter of Daksha; Daksha insults Shiva and Sati gives up her body at his sacrifice",
@@ -93,7 +91,6 @@
    "original": "Śatarudra Saṃhitā",
    "english": "The Forms and Avatars of Shiva",
    "size": "book 3",
-   "verses": [],
    "intro": "The third samhita describes Shiva's many forms and incarnations.",
    "events": [
     "Shiva's five faces and their meanings are described",
@@ -127,7 +124,6 @@
    "original": "Koṭirudra Saṃhitā",
    "english": "The Twelve Jyotirlingas",
    "size": "book 4",
-   "verses": [],
    "intro": "The fourth samhita describes the twelve jyotirlingas and the glory of worship.",
    "events": [
     "The twelve jyotirlingas — including Somnath, Mallikarjuna, Mahakaleshvar, Omkareshvar, Kedarnath, Bhimashankar, Vishvanath, Tryambakeshvar, Vaidyanath, Nageshvar, Rameshvaram and Grishneshvar — are described",
@@ -161,7 +157,6 @@
    "original": "Umā Saṃhitā",
    "english": "The Glory of Uma and the Ethics of Life",
    "size": "book 5",
-   "verses": [],
    "intro": "The fifth samhita praises the Goddess and teaches on karma, hells and right conduct.",
    "events": [
     "The glory of Uma, Shiva's consort, is described",
@@ -195,7 +190,6 @@
    "original": "Kailāsa Saṃhitā",
    "english": "Om and the Path of Renunciation",
    "size": "book 6",
-   "verses": [],
    "intro": "The sixth samhita teaches the meaning of Om and the rites of renunciation.",
    "events": [
     "Shiva teaches Parvati the meaning of Om (pranava)",
@@ -229,7 +223,6 @@
    "original": "Vāyavīya Saṃhitā",
    "english": "Shaiva Philosophy and Yoga",
    "size": "2 parts",
-   "verses": [],
    "intro": "The final samhita, narrated by Vayu, gives Shaiva philosophy and yoga.",
    "events": [
     "Vayu teaches the sages the nature of Shiva, the soul and bondage",

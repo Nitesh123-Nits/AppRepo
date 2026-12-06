@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "About 95 chapters in the surviving text (varies by edition), with a separate 'Saro-mahatmya' on Kurukshetra. The sections below follow its main subjects.",
  "numbering": "Chapter numbers vary between editions; sections are given by subject.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Vamana Purana tells of Vishnu's Vamana (dwarf) incarnation and King Bali, praises the sacred region of Kurukshetra, and includes Shaiva stories such as the marriage of Shiva and Parvati and the deeds of Prahlada.",
   "composition": "Attributed to Vyasa, narrated by Pulastya to Narada. Its date is uncertain; it is generally considered a later Purana.",
@@ -24,7 +24,6 @@
    "original": "Vāmana and Bali",
    "english": "Three Steps",
    "size": "section",
-   "verses": [],
    "intro": "The central story of Vamana and the demon king Bali.",
    "events": [
     "Bali, grandson of Prahlada, conquers the three worlds through his virtue and power",
@@ -57,7 +56,6 @@
    "original": "Kurukṣetra",
    "english": "The Sacred Field",
    "size": "section",
-   "verses": [],
    "intro": "The sanctity of Kurukshetra and its sacred lake.",
    "events": [
     "King Kuru ploughs the land with austerity, making it sacred",
@@ -90,7 +88,6 @@
    "original": "Śiva and Pārvatī",
    "english": "Shaiva Stories",
    "size": "section",
-   "verses": [],
    "intro": "Stories of Shiva, Parvati and Daksha's sacrifice.",
    "events": [
     "Daksha's sacrifice and Sati's self-sacrifice",
@@ -123,7 +120,6 @@
    "original": "Prahlāda and Devotion",
    "english": "The Devotee's Path",
    "size": "section",
-   "verses": [],
    "intro": "Stories of Prahlada and teachings on devotion and dharma.",
    "events": [
     "Prahlada's devotion and pilgrimage",

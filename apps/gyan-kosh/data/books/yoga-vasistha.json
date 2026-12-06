@@ -8,7 +8,7 @@
  "division": "Prakarana",
  "structure": "6 prakaranas (books): Vairagya, Mumukshu-vyavahara, Utpatti, Sthiti, Upashama and Nirvana; traditionally about 32,000 verses. Shorter versions such as the Laghu Yoga Vasistha are widely read.",
  "numbering": "References use the names of the six books; verse numbering varies greatly between versions.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Yoga Vasistha is a vast philosophical dialogue in which the sage Vasistha teaches the young prince Rama, who has fallen into deep despondency about the meaning of life. Through dozens of stories within stories, Vasistha shows that the world is a projection of the mind and that freedom comes from understanding and self-effort.",
   "composition": "Tradition attributes it to Valmiki, author of the Ramayana. Scholars date its present form roughly between the 6th and 14th centuries CE, and note influences from Kashmir Shaivism and Buddhism.",
@@ -24,7 +24,6 @@
    "original": "Vairāgya Prakaraṇa",
    "english": "The Book of Dispassion",
    "size": "book 1",
-   "verses": [],
    "intro": "Young Rama returns from a pilgrimage and falls into a deep depression about the meaning of life.",
    "events": [
     "Rama returns from touring sacred places, changed and withdrawn",
@@ -57,7 +56,6 @@
    "original": "Mumukṣu-vyavahāra Prakaraṇa",
    "english": "The Conduct of the Seeker",
    "size": "book 2",
-   "verses": [],
    "intro": "Vasistha begins teaching by describing the qualities of a seeker and the power of self-effort.",
    "events": [
     "Vasistha praises Rama's dispassion as the beginning of wisdom",
@@ -91,7 +89,6 @@
    "original": "Utpatti Prakaraṇa",
    "english": "The Book of Creation",
    "size": "book 3",
-   "verses": [],
    "intro": "Vasistha explains that the world arises in consciousness like a dream, illustrated by many stories.",
    "events": [
     "The world is not created out of matter; it appears in consciousness like a city in a dream",
@@ -125,7 +122,6 @@
    "original": "Sthiti Prakaraṇa",
    "english": "The Book of Existence",
    "size": "book 4",
-   "verses": [],
    "intro": "Vasistha explains how the world persists through the mind's tendencies, and how to live wisely within it.",
    "events": [
     "The world continues because of latent tendencies (vasanas)",
@@ -159,7 +155,6 @@
    "original": "Upaśama Prakaraṇa",
    "english": "The Book of Calming",
    "size": "book 5",
-   "verses": [],
    "intro": "Vasistha describes how the mind is calmed, illustrated by stories of kings and sages.",
    "events": [
     "King Janaka attains wisdom through his own reflection after hearing the songs of perfected beings",
@@ -193,7 +188,6 @@
    "original": "Nirvāṇa Prakaraṇa",
    "english": "The Book of Liberation",
    "size": "book 6",
-   "verses": [],
    "intro": "The longest book describes liberation and the liberated life, through stories such as Bhusunda and Chudala.",
    "events": [
     "The liberated person lives actively but inwardly free (jivanmukta)",

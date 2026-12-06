@@ -8,7 +8,7 @@
  "division": "Chapter",
  "structure": "12 chapters (adhyayas), about 2,690 verses.",
  "numbering": "References use chapter.verse as in the commonly printed text; editions differ slightly.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and critical notes are original to Gyan Kosh. This edition presents the text historically; it does not endorse its social rules.",
+ "source": "Summaries and critical notes are original to Gyan Kosh. This edition presents the text historically; it does not endorse its social rules.",
  "intro": {
   "what": "The Manusmriti (Manava Dharmashastra) is an ancient Sanskrit treatise on dharma covering cosmology, the stages of life, duties of social classes, kingship, law, marriage, inheritance, penance and karma. It was among the most influential legal texts in pre-modern India and was used by colonial courts.",
   "composition": "It is attributed to Manu, the mythical first man and lawgiver, and framed as narrated by the sage Bhrigu. Scholars date its composition to roughly between the 2nd century BCE and the 3rd century CE, probably by one or more Brahmin authors.",
@@ -24,7 +24,6 @@
    "original": "Prathama Adhyāya",
    "english": "Creation and the Origin of the Law",
    "size": "about 119 verses",
-   "verses": [],
    "intro": "The sages ask Manu to teach them dharma; he begins with the creation of the world.",
    "events": [
     "The sages approach Manu and ask about the duties of all classes",
@@ -58,7 +57,6 @@
    "original": "Dvitīya Adhyāya",
    "english": "Sources of Dharma and the Student",
    "size": "about 249 verses",
-   "verses": [],
    "intro": "The second chapter names the sources of dharma and describes the life of a student.",
    "events": [
     "Dharma is known from the Vedas, tradition, the conduct of good people and one's own conscience",
@@ -92,18 +90,6 @@
    "original": "Tṛtīya Adhyāya",
    "english": "Marriage and the Householder",
    "size": "about 286 verses",
-   "verses": [
-    {
-     "ref": "3.56",
-     "iast": "yatra nāryastu pūjyante ramante tatra devatāḥ | yatraitāstu na pūjyante sarvāstatrāphalāḥ kriyāḥ",
-     "translation": "Where women are honoured, there the gods rejoice; where they are not honoured, all rites are fruitless.",
-     "explanation": "The most quoted verse of the Manusmriti. It honours women within the family; critics note that other verses in the same text place women under strict male control (see 9.3).",
-     "lesson": "Honour the women in your family and community in practice, not just in words.",
-     "key": true,
-     "significance": "Widely quoted; illustrates the text's internal tensions about women.",
-     "deva": "यत्र नार्यस्तु पूज्यन्ते रमन्ते तत्र देवताः । यत्रैतास्तु न पूज्यन्ते सर्वास्तत्राफलाः क्रियाः"
-    }
-   ],
    "intro": "The third chapter treats marriage and the householder's duties, including daily offerings and hospitality.",
    "events": [
     "Eight forms of marriage are listed and ranked",
@@ -137,7 +123,6 @@
    "original": "Caturtha Adhyāya",
    "english": "Livelihood and Conduct",
    "size": "about 260 verses",
-   "verses": [],
    "intro": "The fourth chapter gives rules for the householder's livelihood and personal conduct.",
    "events": [
     "The householder should earn a living without harming others",
@@ -170,7 +155,6 @@
    "original": "Pañcama Adhyāya",
    "english": "Food, Impurity and the Status of Women",
    "size": "about 169 verses",
-   "verses": [],
    "intro": "The fifth chapter covers rules about food, ritual impurity and the duties of women.",
    "events": [
     "Permitted and forbidden foods are listed; meat-eating is discussed with a preference for abstention",
@@ -204,7 +188,6 @@
    "original": "Ṣaṣṭha Adhyāya",
    "english": "Forest-Dweller and Renunciate",
    "size": "about 97 verses",
-   "verses": [],
    "intro": "The sixth chapter describes the later stages of life: retreat to the forest and full renunciation.",
    "events": [
     "After seeing grandchildren, the householder may retire to the forest",
@@ -237,7 +220,6 @@
    "original": "Saptama Adhyāya",
    "english": "The Duties of the King",
    "size": "about 226 verses",
-   "verses": [],
    "intro": "The seventh chapter describes kingship, governance and war.",
    "events": [
     "The king is created to protect all beings",
@@ -271,7 +253,6 @@
    "original": "Aṣṭama Adhyāya",
    "english": "Law and Justice, Part One",
    "size": "about 420 verses",
-   "verses": [],
    "intro": "The eighth chapter sets out judicial procedure and the first of eighteen titles of law.",
    "events": [
     "The king presides over court with learned advisers",
@@ -305,18 +286,6 @@
    "original": "Navama Adhyāya",
    "english": "Law and Justice, Part Two",
    "size": "about 336 verses",
-   "verses": [
-    {
-     "ref": "9.3",
-     "iast": "pitā rakṣati kaumāre bhartā rakṣati yauvane | rakṣanti sthavire putrā na strī svātantryamarhati",
-     "translation": "Her father protects her in childhood, her husband in youth, her sons in old age; a woman does not deserve independence.",
-     "explanation": "This verse is the clearest example of the text's patriarchal rules and is widely rejected today. Some defenders read 'protect' as care rather than control; critics see it as denial of autonomy.",
-     "lesson": "Uphold the equal dignity and independence of women.",
-     "key": true,
-     "significance": "Shown for critical understanding; it contradicts the equality affirmed by modern Hindu reformers and the Indian Constitution.",
-     "deva": "पिता रक्षति कौमारे भर्ता रक्षति यौवने । रक्षन्ति स्थविरे पुत्रा न स्त्री स्वातन्त्र्यमर्हति"
-    }
-   ],
    "intro": "The ninth chapter covers husband and wife, inheritance and further law.",
    "events": [
     "The duties of husband and wife are discussed",
@@ -331,7 +300,7 @@
     "Male guardianship"
    ],
    "message": "The text's family law places women under male guardianship.",
-   "explanation": "Placing 3.56 beside 9.3 shows the tension within the text: reverence for women in theory, subordination in law. Understanding both is necessary for honest discussion.",
+   "explanation": "Placing the verse that honours women (3.56) beside the one that denies them independence (9.3) shows the tension within the text: reverence for women in theory, subordination in law. Understanding both is necessary for honest discussion.",
    "lessons": [
     "Read texts honestly, including their failures",
     "Support women's autonomy",
@@ -350,7 +319,6 @@
    "original": "Daśama Adhyāya",
    "english": "Varnas and Times of Distress",
    "size": "about 131 verses",
-   "verses": [],
    "intro": "The tenth chapter discusses the varnas, mixed classes and conduct in times of emergency.",
    "events": [
     "The duties of the four varnas are restated",
@@ -384,7 +352,6 @@
    "original": "Ekādaśa Adhyāya",
    "english": "Gifts and Penances",
    "size": "about 266 verses",
-   "verses": [],
    "intro": "The eleventh chapter treats gifts, sins and the penances that remove them.",
    "events": [
     "Gifts to the deserving are praised",
@@ -418,7 +385,6 @@
    "original": "Dvādaśa Adhyāya",
    "english": "Karma, the Gunas and the Highest Good",
    "size": "about 126 verses",
-   "verses": [],
    "intro": "The final chapter explains karma, rebirth and the path to the highest good.",
    "events": [
     "Actions of mind, speech and body bear fruit",

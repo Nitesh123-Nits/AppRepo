@@ -8,7 +8,7 @@
  "division": "Valli",
  "structure": "3 vallis (sections): Shiksha Valli (12 anuvakas), Brahmananda Valli (9), Bhrigu Valli (10). Part of the Taittiriya Aranyaka of the Krishna Yajurveda.",
  "numbering": "References use valli.anuvaka.passage (for example 2.1.1).",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Taittiriya Upanishad moves from the basics of learning and conduct to the nature of Brahman as truth, knowledge, infinity and bliss. It is famous for the 'convocation address' to students, the teaching of the five sheaths (koshas), and Bhrigu's discovery of Brahman through his own inquiry.",
   "composition": "It forms chapters 7–9 of the Taittiriya Aranyaka of the Krishna Yajurveda and is still chanted widely in South India. Its author is unknown; it is regarded as shruti.",
@@ -24,28 +24,6 @@
    "original": "Śikṣā Vallī",
    "english": "The Teaching on Learning and Conduct",
    "size": "12 anuvakas",
-   "verses": [
-    {
-     "ref": "1.11.1",
-     "iast": "satyaṃ vada | dharmaṃ cara | svādhyāyānmā pramadaḥ",
-     "translation": "Speak the truth. Practise dharma. Do not neglect your study.",
-     "explanation": "The opening words of the teacher's farewell to students who have completed their studies. Three short commands sum up a life of integrity.",
-     "lesson": "Choose one of the three — truth, duty or study — to strengthen this week.",
-     "key": true,
-     "significance": "The classic opening of the convocation address.",
-     "deva": "सत्यं वद । धर्मं चर । स्वाध्यायान्मा प्रमदः"
-    },
-    {
-     "ref": "1.11.2",
-     "iast": "mātṛdevo bhava | pitṛdevo bhava | ācāryadevo bhava | atithidevo bhava",
-     "translation": "Let your mother be a god to you. Let your father be a god to you. Let your teacher be a god to you. Let your guest be a god to you.",
-     "explanation": "Reverence begins at home and extends to strangers. 'Atithi devo bhava' remains India's motto of hospitality.",
-     "lesson": "Treat parents, teachers and guests with the reverence you show the sacred.",
-     "key": true,
-     "significance": "The source of 'atithi devo bhava'.",
-     "deva": "मातृदेवो भव । पितृदेवो भव । आचार्यदेवो भव । अतिथिदेवो भव"
-    }
-   ],
    "intro": "The first valli prepares the student: correct recitation, meditations, prayers for wisdom, and a code of conduct.",
    "events": [
     "It opens with a prayer for peace and teaches the elements of correct pronunciation (shiksha)",
@@ -81,28 +59,6 @@
    "original": "Brahmānanda Vallī",
    "english": "Brahman as Bliss and the Five Sheaths",
    "size": "9 anuvakas",
-   "verses": [
-    {
-     "ref": "2.1.1",
-     "iast": "satyaṃ jñānamanantaṃ brahma",
-     "translation": "Brahman is truth, knowledge, infinity.",
-     "explanation": "A definition by three words: real (not illusory), conscious (not inert), unlimited (not bounded). Shankara reads them as excluding what Brahman is not.",
-     "lesson": "Reflect on what in you is real, aware and unbounded.",
-     "key": true,
-     "significance": "One of the most important definitions of Brahman in Vedanta.",
-     "deva": "सत्यं ज्ञानमनन्तं ब्रह्म"
-    },
-    {
-     "ref": "2.4.1",
-     "iast": "yato vāco nivartante aprāpya manasā saha | ānandaṃ brahmaṇo vidvān na bibheti kadācana",
-     "translation": "From which words turn back, together with the mind, not reaching it — one who knows the bliss of Brahman is never afraid.",
-     "explanation": "Brahman is beyond speech and thought, yet its bliss can be known. Fearlessness is the sign of that knowledge.",
-     "lesson": "Let deep peace, not outer security, be your source of fearlessness.",
-     "key": true,
-     "significance": "A celebrated verse on Brahman beyond words.",
-     "deva": "यतो वाचो निवर्तन्ते अप्राप्य मनसा सह । आनन्दं ब्रह्मणो विद्वान् न बिभेति कदाचन"
-    }
-   ],
    "intro": "The second valli defines Brahman and describes the human being as five layers, from body to bliss.",
    "events": [
     "One who knows Brahman attains the highest: Brahman is truth, knowledge and infinity",
@@ -136,28 +92,6 @@
    "original": "Bhṛgu Vallī",
    "english": "Bhrigu's Inquiry",
    "size": "10 anuvakas",
-   "verses": [
-    {
-     "ref": "3.1.1",
-     "iast": "yato vā imāni bhūtāni jāyante | yena jātāni jīvanti | yatprayantyabhisaṃviśanti | tadvijijñāsasva | tadbrahmeti",
-     "translation": "That from which these beings are born, by which, once born, they live, and into which they enter at death — seek to know that. That is Brahman.",
-     "explanation": "Varuna gives not an answer but a direction. Brahman is identified by its role as source, support and destination of all. The Brahma Sutras build on this definition (1.1.2).",
-     "lesson": "Learn by inquiry, not only by being told.",
-     "key": true,
-     "significance": "The basis of the classic Vedanta definition of Brahman.",
-     "deva": "यतो वा इमानि भूतानि जायन्ते । येन जातानि जीवन्ति । यत्प्रयन्त्यभिसंविशन्ति । तद्विजिज्ञासस्व । तद्ब्रह्मेति"
-    },
-    {
-     "ref": "3.6.1",
-     "iast": "ānando brahmeti vyajānāt",
-     "translation": "He realised that bliss is Brahman.",
-     "explanation": "The climax of Bhrigu's inquiry. Each earlier answer was true at its level but incomplete; bliss is the deepest.",
-     "lesson": "Notice the moments of quiet joy that need no cause.",
-     "key": true,
-     "significance": "The culmination of the five-sheath inquiry.",
-     "deva": "आनन्दो ब्रह्मेति व्यजानात्"
-    }
-   ],
    "intro": "Bhrigu asks his father Varuna to teach him Brahman, and is sent to find it through his own disciplined inquiry.",
    "events": [
     "Bhrigu asks Varuna: teach me Brahman",

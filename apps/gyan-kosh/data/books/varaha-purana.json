@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "About 218 chapters (varies by edition). The text has no larger formal books; the sections below follow its main subjects in order.",
  "numbering": "Chapter numbers vary between editions; sections are given by subject.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Varaha Purana is framed as the teaching of Vishnu, in his boar (Varaha) incarnation, to the Earth goddess (Bhudevi), whom he rescued from the cosmic ocean. It covers creation, vows, worship, the glory of Mathura and other sacred places, and the afterlife.",
   "composition": "Attributed to Vyasa. It is considered a relatively late Purana, with material added over centuries.",
@@ -24,7 +24,6 @@
    "original": "Varāha and Bhūdevī",
    "english": "The Rescue of the Earth",
    "size": "section",
-   "verses": [],
    "intro": "The frame story: Varaha rescues the Earth and she asks him to teach her.",
    "events": [
     "The demon Hiranyaksha drags the Earth into the cosmic ocean",
@@ -57,7 +56,6 @@
    "original": "Sṛṣṭi and Dharma",
    "english": "Creation and Duty",
    "size": "section",
-   "verses": [],
    "intro": "Creation and the duties of life are explained.",
    "events": [
     "Creation and the ages are described",
@@ -89,7 +87,6 @@
    "original": "Vrata",
    "english": "Vows and Fasts",
    "size": "section",
-   "verses": [],
    "intro": "Many vows dedicated to Vishnu are described.",
    "events": [
     "Ekadashi and dvadashi vows",
@@ -122,7 +119,6 @@
    "original": "Mathurā Māhātmya",
    "english": "The Glory of Mathura",
    "size": "section",
-   "verses": [],
    "intro": "The sacred places of Mathura and Vraja are described.",
    "events": [
     "Mathura, Krishna's birthplace, is glorified",
@@ -154,7 +150,6 @@
    "original": "Naciketa and the Afterlife",
    "english": "Death and Its Lessons",
    "size": "section",
-   "verses": [],
    "intro": "A version of the Nachiketa story describes the afterlife and the results of actions.",
    "events": [
     "Nachiketa visits Yama's realm",

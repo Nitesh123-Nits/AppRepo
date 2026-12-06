@@ -8,7 +8,7 @@
  "division": "Skandha",
  "structure": "12 skandhas (books), about 318 chapters and 18,000 verses.",
  "numbering": "References use skandha.chapter.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Devi Bhagavatam presents the Goddess (Devi, Bhagavati) as the supreme reality, the source of Brahma, Vishnu and Shiva. It retells many Puranic stories from a Shakta perspective and contains the Devi Gita, the Goddess's own philosophical teaching.",
   "composition": "Tradition attributes it to Vyasa. Scholars generally date it to roughly the 9th–14th centuries CE. Some Shakta traditions count it among the eighteen Mahapuranas in place of the Bhagavata Purana; others treat it as an upapurana.",
@@ -24,7 +24,6 @@
    "original": "Prathama Skandha",
    "english": "The Supremacy of the Goddess",
    "size": "book 1",
-   "verses": [],
    "intro": "The first skandha establishes the Goddess as supreme and tells of Vyasa and Shuka.",
    "events": [
     "Suta narrates the Devi Bhagavatam to the sages at Naimisharanya",
@@ -58,7 +57,6 @@
    "original": "Dvitīya Skandha",
    "english": "Origins of the Epic Heroes",
    "size": "book 2",
-   "verses": [],
    "intro": "The second skandha tells of the ancestry of the Mahabharata's heroes.",
    "events": [
     "The birth of Satyavati and Vyasa",
@@ -92,7 +90,6 @@
    "original": "Tṛtīya Skandha",
    "english": "The Goddess and Navaratri",
    "size": "book 3",
-   "verses": [],
    "intro": "The third skandha describes the Goddess's revelation to the trinity and the Navaratri festival.",
    "events": [
     "Brahma, Vishnu and Shiva are taken to Manidvipa, where they see the Goddess and realise their dependence on her",
@@ -126,7 +123,6 @@
    "original": "Caturtha Skandha",
    "english": "Why Avatars Come",
    "size": "book 4",
-   "verses": [],
    "intro": "The fourth skandha explains the causes of the avatars and Krishna's birth.",
    "events": [
     "The question of why Vishnu takes birth is asked",
@@ -160,7 +156,6 @@
    "original": "Pañcama Skandha",
    "english": "The Great Battles",
    "size": "book 5",
-   "verses": [],
    "intro": "The fifth skandha tells of the Goddess's victories over Mahishasura, Shumbha and Nishumbha.",
    "events": [
     "The buffalo demon Mahishasura defeats the gods",
@@ -194,7 +189,6 @@
    "original": "Ṣaṣṭha Skandha",
    "english": "Vritra, Nahusha and Other Stories",
    "size": "book 6",
-   "verses": [],
    "intro": "The sixth skandha tells stories of gods and kings and the effects of karma.",
    "events": [
     "Indra slays Vritra and suffers the sin of killing",
@@ -227,7 +221,6 @@
    "original": "Saptama Skandha",
    "english": "The Devi Gita",
    "size": "book 7",
-   "verses": [],
    "intro": "The seventh skandha tells of Sati and Parvati and contains the Devi Gita, the Goddess's teaching to Himalaya.",
    "events": [
     "Daksha's sacrifice and Sati's self-sacrifice are described",
@@ -261,7 +254,6 @@
    "original": "Aṣṭama Skandha",
    "english": "The Cosmos",
    "size": "book 8",
-   "verses": [],
    "intro": "The eighth skandha describes the geography and structure of the universe.",
    "events": [
     "The earth, continents, oceans and Mount Meru are described",
@@ -295,7 +287,6 @@
    "original": "Navama Skandha",
    "english": "The Forms of the Goddess",
    "size": "book 9",
-   "verses": [],
    "intro": "The ninth skandha describes the many forms of the Goddess.",
    "events": [
     "The five principal forms of Prakriti — Durga, Lakshmi, Saraswati, Savitri and Radha — are described",
@@ -329,7 +320,6 @@
    "original": "Daśama Skandha",
    "english": "The Manus and Vindhya",
    "size": "book 10",
-   "verses": [],
    "intro": "The tenth skandha describes the Manus and how they worshipped the Goddess.",
    "events": [
     "Each Manu's worship of the Goddess is described",
@@ -362,7 +352,6 @@
    "original": "Ekādaśa Skandha",
    "english": "Daily Conduct and Worship",
    "size": "book 11",
-   "verses": [],
    "intro": "The eleventh skandha describes daily religious conduct (sadachara).",
    "events": [
     "Rules for rising early, purity and daily worship",
@@ -396,7 +385,6 @@
    "original": "Dvādaśa Skandha",
    "english": "Gayatri and Manidvipa",
    "size": "book 12",
-   "verses": [],
    "intro": "The final skandha glorifies the Gayatri and describes Manidvipa, the Goddess's realm.",
    "events": [
     "The Gayatri mantra and its deities are explained",

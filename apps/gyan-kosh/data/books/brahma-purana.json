@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "About 245 chapters (varies by edition). The text has no larger formal books; the sections below follow its main subjects in order.",
  "numbering": "Chapter numbers vary between editions; sections are given by subject.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Brahma Purana, often listed first among the eighteen Mahapuranas (and sometimes called Adi Purana), covers creation, the dynasties, the geography of the world, the sacred sites of Odisha — especially Puri — the long Gautami Mahatmya on the Godavari river, and the life of Krishna.",
   "composition": "Tradition says Brahma narrated it to Daksha, and it was later recited by Lomaharshana. Scholars consider it a compilation of material from different periods, with its Odisha sections relatively late.",
@@ -24,7 +24,6 @@
    "original": "Sṛṣṭi",
    "english": "Creation and the Manus",
    "size": "section",
-   "verses": [],
    "intro": "The Purana opens with the creation of the world and the ages of the Manus.",
    "events": [
     "Lomaharshana narrates to the sages at Naimisharanya",
@@ -56,7 +55,6 @@
    "original": "Vaṃśa",
    "english": "The Royal Dynasties",
    "size": "section",
-   "verses": [],
    "intro": "The solar and lunar dynasties are traced.",
    "events": [
     "The solar dynasty from Ikshvaku is described",
@@ -88,7 +86,6 @@
    "original": "Bhūgola",
    "english": "The Geography of the World",
    "size": "section",
-   "verses": [],
    "intro": "The world's continents, oceans and heavenly bodies are described.",
    "events": [
     "Mount Meru and the seven continents",
@@ -120,7 +117,6 @@
    "original": "Puruṣottama Kṣetra",
    "english": "Puri, Jagannath and Konark",
    "size": "section",
-   "verses": [],
    "intro": "A long section praises the sacred sites of Odisha.",
    "events": [
     "The holy region of Purushottama (Puri) is described",
@@ -153,7 +149,6 @@
    "original": "Gautamī Māhātmya",
    "english": "The Glory of the Godavari",
    "size": "section",
-   "verses": [],
    "intro": "The longest section praises the Godavari river (Gautami) and its many holy places.",
    "events": [
     "The sage Gautama brings the Ganga to the south as the Godavari",
@@ -186,7 +181,6 @@
    "original": "Kṛṣṇa-carita",
    "english": "The Life of Krishna and Dharma",
    "size": "section",
-   "verses": [],
    "intro": "The Purana tells the life of Krishna and teaches on dharma, yoga and liberation.",
    "events": [
     "Krishna's birth, childhood in Vraja and deeds are narrated",

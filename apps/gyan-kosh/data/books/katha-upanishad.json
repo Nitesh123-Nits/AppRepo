@@ -8,7 +8,7 @@
  "division": "Valli",
  "structure": "2 adhyayas (chapters), each of 3 vallis (sections) — 6 vallis, about 119 mantras. Belongs to the Krishna Yajurveda (Katha school).",
  "numbering": "References use adhyaya.valli.mantra (for example 1.2.18).",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "parts": [
   {
    "title": "First Adhyaya",
@@ -56,17 +56,6 @@
     "The question of what survives death"
    ],
    "message": "A sincere seeker refuses every lesser gift in order to know the truth.",
-   "verses": [
-    {
-     "ref": "1.1.26",
-     "iast": "śvobhāvā martyasya yadantakaitatsarvendriyāṇāṃ jarayanti tejaḥ | api sarvaṃ jīvitamalpameva tavaiva vāhāstava nṛtyagīte",
-     "translation": "These things last only until tomorrow, O Death; they wear away the vigour of all the senses. Even the longest life is short. Keep your horses, your dancing and singing for yourself.",
-     "explanation": "Nachiketa's refusal is not ascetic disdain but clear reasoning: everything offered is temporary, and even a long life ends.",
-     "lesson": "Before chasing a reward, ask how long its value will really last.",
-     "key": false,
-     "deva": "श्वोभावा मर्त्यस्य यदन्तकैतत्सर्वेन्द्रियाणां जरयन्ति तेजः । अपि सर्वं जीवितमल्पमेव तवैव वाहास्तव नृत्यगीते"
-    }
-   ],
    "explanation": "The story opens with a critique of empty ritual: the father's gift looks generous but is hollow. Nachiketa's sincerity is the opposite. Yama's temptations test whether the boy's question is real. His refusal shows the qualification for spiritual knowledge: discrimination between the lasting and the passing.",
    "lessons": [
     "Give genuinely, not just for show.",
@@ -102,37 +91,6 @@
     "Grace and moral preparation"
    ],
    "message": "Choose the good over the pleasant; the Self is beyond birth and death and revealed to the prepared.",
-   "verses": [
-    {
-     "ref": "1.2.2",
-     "iast": "śreyaśca preyaśca manuṣyametastau samparītya vivinakti dhīraḥ | śreyo hi dhīro'bhi preyaso vṛṇīte preyo mando yogakṣemādvṛṇīte",
-     "translation": "The good and the pleasant both come to a person. The wise examine them and tell them apart. The wise choose the good over the pleasant; the foolish choose the pleasant for the sake of getting and keeping.",
-     "explanation": "Every day presents this choice. The pleasant is immediate; the good is lasting. Wisdom is the ability to tell them apart and choose well.",
-     "lesson": "In your next decision, ask: is this good for me, or only pleasant?",
-     "key": true,
-     "significance": "A foundational statement of ethical discernment in Indian thought.",
-     "deva": "श्रेयश्च प्रेयश्च मनुष्यमेतस्तौ सम्परीत्य विविनक्ति धीरः । श्रेयो हि धीरोऽभि प्रेयसो वृणीते प्रेयो मन्दो योगक्षेमाद्वृणीते"
-    },
-    {
-     "ref": "1.2.18",
-     "iast": "na jāyate mriyate vā vipaścinnāyaṃ kutaścinna babhūva kaścit | ajo nityaḥ śāśvato'yaṃ purāṇo na hanyate hanyamāne śarīre",
-     "translation": "The knowing Self is not born and does not die. It did not come from anywhere, nor did it become anything. Unborn, eternal, everlasting and ancient, it is not slain when the body is slain.",
-     "explanation": "Yama's direct answer to Nachiketa's question. The second half matches Bhagavad Gita 2.20.",
-     "lesson": "Remember that your true identity is not limited to the body's lifespan.",
-     "key": true,
-     "significance": "Shows the Upanishadic source of one of the Gita's best-known verses.",
-     "deva": "न जायते म्रियते वा विपश्चिन्नायं कुतश्चिन्न बभूव कश्चित् । अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे"
-    },
-    {
-     "ref": "1.2.23",
-     "iast": "nāyamātmā pravacanena labhyo na medhayā na bahunā śrutena | yamevaiṣa vṛṇute tena labhyastasyaiṣa ātmā vivṛṇute tanūṃ svām",
-     "translation": "This Self cannot be attained by discourse, nor by intellect, nor by much learning. It is attained by the one whom it chooses; to such a one the Self reveals its own nature.",
-     "explanation": "Theistic schools read 'whom it chooses' as divine grace; Advaita reads it as: the Self is realised by one who seeks the Self alone. The verse also appears in the Mundaka Upanishad (3.2.3).",
-     "lesson": "Study is valuable, but real understanding requires sincerity and openness, not just information.",
-     "key": false,
-     "deva": "नायमात्मा प्रवचनेन लभ्यो न मेधया न बहुना श्रुतेन । यमेवैष वृणुते तेन लभ्यस्तस्यैष आत्मा विवृणुते तनूं स्वाम्"
-    }
-   ],
    "explanation": "This valli lays the ethical and philosophical foundations. The shreyas-preyas distinction is the qualification; Om is the support of meditation; the unborn Self is the subject; and grace or wholehearted seeking is the means. Yama warns that one who has not stopped doing wrong cannot attain it, however clever (1.2.24).",
    "lessons": [
     "Practise choosing the good over the convenient.",
@@ -167,37 +125,6 @@
     "The razor's edge of the path"
    ],
    "message": "Let the intellect guide the mind and senses, and the journey reaches its goal.",
-   "verses": [
-    {
-     "ref": "1.3.3",
-     "iast": "ātmānaṃ rathinaṃ viddhi śarīraṃ rathameva tu | buddhiṃ tu sārathiṃ viddhi manaḥ pragrahameva ca",
-     "translation": "Know the Self as the rider of the chariot and the body as the chariot. Know the intellect as the charioteer and the mind as the reins.",
-     "explanation": "A practical model: the senses (horses) pull towards objects; the mind (reins) connects them to the intellect (driver). When the intellect is clear and the reins firm, the rider reaches the destination.",
-     "lesson": "Let clear understanding, not impulse, hold the reins of your mind.",
-     "key": true,
-     "significance": "The famous chariot image, an early model of mind and self-mastery, often compared with the chariot image in Plato's Phaedrus.",
-     "deva": "आत्मानं रथिनं विद्धि शरीरं रथमेव तु । बुद्धिं तु सारथिं विद्धि मनः प्रग्रहमेव च"
-    },
-    {
-     "ref": "1.3.4",
-     "iast": "indriyāṇi hayānāhurviṣayāṃsteṣu gocarān | ātmendriyamanoyuktaṃ bhoktetyāhurmanīṣiṇaḥ",
-     "translation": "The senses, they say, are the horses, and the objects are the roads they range over. The wise call the Self, joined with body, senses and mind, the enjoyer.",
-     "explanation": "Completes the image. The 'enjoyer' is the Self as it appears when identified with body and mind.",
-     "lesson": "Notice which 'roads' your senses keep running down.",
-     "key": false,
-     "deva": "इन्द्रियाणि हयानाहुर्विषयांस्तेषु गोचरान् । आत्मेन्द्रियमनोयुक्तं भोक्तेत्याहुर्मनीषिणः"
-    },
-    {
-     "ref": "1.3.14",
-     "iast": "uttiṣṭhata jāgrata prāpya varānnibodhata | kṣurasya dhārā niśitā duratyayā durgaṃ pathastatkavayo vadanti",
-     "translation": "Arise! Awake! Approach the great ones and learn. The sages say the path is like the sharp edge of a razor, hard to walk and difficult to cross.",
-     "explanation": "A rousing call. The spiritual path requires alertness and guidance because it is narrow and demanding. Swami Vivekananda made the first line a motto.",
-     "lesson": "Wake up to what matters, seek good teachers, and expect the path to require care.",
-     "key": true,
-     "significance": "A celebrated call to awakening; the source of the title of Somerset Maugham's novel 'The Razor's Edge'.",
-     "deva": "उत्तिष्ठत जाग्रत प्राप्य वरान्निबोधत । क्षुरस्य धारा निशिता दुरत्यया दुर्गं पथस्तत्कवयो वदन्ति"
-    }
-   ],
    "explanation": "The chariot image turns abstract philosophy into a model one can use. Problems arise not because the senses exist but because the reins are loose and the driver is confused. The hierarchy that follows (1.3.10–11) shows that the Self is subtler than all mental faculties, and is realised by a sharpened intellect turned inward.",
    "lessons": [
     "Strengthen the 'driver' through reflection and study.",
@@ -233,27 +160,6 @@
     "The thumb-sized Purusha in the heart"
    ],
    "message": "The Self is found by turning attention inward, and by seeing unity instead of division.",
-   "verses": [
-    {
-     "ref": "2.1.1",
-     "iast": "parāñci khāni vyatṛṇatsvayambhūstasmātparāṅpaśyati nāntarātman | kaściddhīraḥ pratyagātmānamaikṣadāvṛttacakṣuramṛtatvamicchan",
-     "translation": "The Self-existent made the senses turn outward; so one looks outward, not within. But a wise one, seeking immortality, turned the eyes inward and saw the Self within.",
-     "explanation": "We are designed to look outward, which is why the Self is overlooked. Turning inward (pratyahara, introspection) is the reversal the Upanishad asks for.",
-     "lesson": "Each day, spend a few minutes turning attention from the world to the one who is aware.",
-     "key": true,
-     "significance": "A foundational verse for introspection and meditation.",
-     "deva": "पराञ्चि खानि व्यतृणत्स्वयम्भूस्तस्मात्पराङ्पश्यति नान्तरात्मन् । कश्चिद्धीरः प्रत्यगात्मानमैक्षदावृत्तचक्षुरमृतत्वमिच्छन्"
-    },
-    {
-     "ref": "2.1.10",
-     "iast": "yadeveha tadamutra yadamutra tadanviha | mṛtyoḥ sa mṛtyumāpnoti ya iha nāneva paśyati",
-     "translation": "What is here is there; what is there is here. One who sees as if there were many here goes from death to death.",
-     "explanation": "Reality is one; seeing fundamental division leads to repeated birth and death. Advaita reads this strictly as non-duality.",
-     "lesson": "Look for the common ground beneath apparent differences.",
-     "key": false,
-     "deva": "यदेवेह तदमुत्र यदमुत्र तदन्विह । मृत्योः स मृत्युमाप्नोति य इह नानेव पश्यति"
-    }
-   ],
    "explanation": "This valli explains the root problem: attention is habitually outward. The solution is not to destroy the senses but to recognise the awareness through which all sensing happens. Unity is emphasised repeatedly, and the image of water merging with water expresses the union of the knower with the Self.",
    "lessons": [
     "Build daily moments of inward attention.",
@@ -287,18 +193,6 @@
     "The Self as the light of all lights"
    ],
    "message": "The one Self shines in all beings and is untouched by their limitations.",
-   "verses": [
-    {
-     "ref": "2.2.15",
-     "iast": "na tatra sūryo bhāti na candratārakaṃ nemā vidyuto bhānti kuto'yamagniḥ | tameva bhāntamanubhāti sarvaṃ tasya bhāsā sarvamidaṃ vibhāti",
-     "translation": "There the sun does not shine, nor the moon and stars, nor these flashes of lightning — how then this fire? Everything shines after that shining one; by its light all this shines.",
-     "explanation": "The Self is not lit by anything; it is the light of consciousness by which everything is known. The verse also appears in the Mundaka (2.2.10) and Shvetashvatara (6.14) Upanishads.",
-     "lesson": "The awareness by which you know everything is itself the deepest light.",
-     "key": true,
-     "significance": "Shared word for word by three Upanishads — a sign of how central this idea was.",
-     "deva": "न तत्र सूर्यो भाति न चन्द्रतारकं नेमा विद्युतो भान्ति कुतोऽयमग्निः । तमेव भान्तमनुभाति सर्वं तस्य भासा सर्वमिदं विभाति"
-    }
-   ],
    "explanation": "The images in this valli — city, fire, air, sun — all make one point: the Self is one, present in every being, and untouched by bodily limitations. Peace belongs to those who see it within themselves.",
    "lessons": [
     "Care for the body as the dwelling of the Self.",
@@ -334,27 +228,6 @@
     "Knots of the heart"
    ],
    "message": "When the senses and mind are still and desires are released, the mortal becomes immortal.",
-   "verses": [
-    {
-     "ref": "2.3.10",
-     "iast": "yadā pañcāvatiṣṭhante jñānāni manasā saha | buddhiśca na viceṣṭati tāmāhuḥ paramāṃ gatim",
-     "translation": "When the five senses of knowledge are at rest together with the mind, and the intellect does not stir — that, they say, is the highest state.",
-     "explanation": "One of the earliest descriptions of yoga as deep stillness. Verse 2.3.11 calls this firm holding of the senses 'yoga'.",
-     "lesson": "Experience a few minutes of complete stillness — senses quiet, mind settled.",
-     "key": false,
-     "deva": "यदा पञ्चावतिष्ठन्ते ज्ञानानि मनसा सह । बुद्धिश्च न विचेष्टति तामाहुः परमां गतिम्"
-    },
-    {
-     "ref": "2.3.14",
-     "iast": "yadā sarve pramucyante kāmā ye'sya hṛdi śritāḥ | atha martyo'mṛto bhavatyatra brahma samaśnute",
-     "translation": "When all the desires that dwell in the heart are let go, then the mortal becomes immortal and attains Brahman here.",
-     "explanation": "Liberation is presented as possible in this life ('here'), through the release of desire. The same verse appears in the Brihadaranyaka (4.4.7).",
-     "lesson": "Freedom grows as craving loosens, not in some distant future but now.",
-     "key": true,
-     "significance": "A key text for the idea of liberation while living (jivanmukti).",
-     "deva": "यदा सर्वे प्रमुच्यन्ते कामा येऽस्य हृदि श्रिताः । अथ मर्त्योऽमृतो भवत्यत्र ब्रह्म समश्नुते"
-    }
-   ],
    "explanation": "The Upanishad closes by joining metaphysics (the cosmic tree), practice (yoga as stilling of senses and mind) and promise (immortality here). The last verse says Nachiketa became free, and so will anyone who knows the Self in this way — returning the teaching from a story to the reader.",
    "lessons": [
     "Practise stillness, not only activity.",

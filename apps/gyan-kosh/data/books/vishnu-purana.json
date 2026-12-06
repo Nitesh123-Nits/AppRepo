@@ -8,7 +8,7 @@
  "division": "Amsha",
  "structure": "6 amshas (parts), about 126 chapters and some 7,000 verses in the surviving text (traditionally said to be 23,000).",
  "numbering": "References use amsha.chapter.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Vishnu Purana is a classic Vaishnava Purana in which the sage Parashara teaches his disciple Maitreya about creation, the world, the ages, the royal dynasties, the life of Krishna and the dissolution of the universe. It presents Vishnu as the supreme reality.",
   "composition": "Tradition attributes it to Parashara, father of Vyasa. It is considered one of the oldest and best-preserved Puranas; scholars date it roughly to the early or middle first millennium CE.",
@@ -24,7 +24,6 @@
    "original": "Prathama Aṃśa",
    "english": "Creation and the Great Devotees",
    "size": "22 chapters",
-   "verses": [],
    "intro": "Maitreya asks Parashara about the origin of the world; stories of Dhruva and Prahlada follow.",
    "events": [
     "Parashara explains creation from Vishnu through prakriti and the elements",
@@ -58,7 +57,6 @@
    "original": "Dvitīya Aṃśa",
    "english": "The Earth and the Cosmos",
    "size": "16 chapters",
-   "verses": [],
    "intro": "The second amsha describes the geography of the world and the cosmos, and tells the story of Bharata.",
    "events": [
     "The seven continents and seas around Mount Meru are described",
@@ -92,7 +90,6 @@
    "original": "Tṛtīya Aṃśa",
    "english": "The Ages and Social Duties",
    "size": "18 chapters",
-   "verses": [],
    "intro": "The third amsha covers the Manus, the arrangement of the Vedas, and duties of social life.",
    "events": [
     "The fourteen Manus and their ages (manvantaras) are listed",
@@ -126,7 +123,6 @@
    "original": "Caturtha Aṃśa",
    "english": "The Royal Dynasties",
    "size": "24 chapters",
-   "verses": [],
    "intro": "The fourth amsha traces the solar and lunar dynasties.",
    "events": [
     "The solar dynasty from Ikshvaku to Rama and beyond",
@@ -160,7 +156,6 @@
    "original": "Pañcama Aṃśa",
    "english": "The Life of Krishna",
    "size": "38 chapters",
-   "verses": [],
    "intro": "The longest amsha narrates Krishna's life from birth to departure.",
    "events": [
     "Krishna is born in Mathura and taken to Gokula",
@@ -194,7 +189,6 @@
    "original": "Ṣaṣṭha Aṃśa",
    "english": "Dissolution and Liberation",
    "size": "8 chapters",
-   "verses": [],
    "intro": "The final amsha describes the Kali age, the dissolution of the world and the path of yoga.",
    "events": [
     "The Kali age is described, with its decline and the ease of devotion in it",

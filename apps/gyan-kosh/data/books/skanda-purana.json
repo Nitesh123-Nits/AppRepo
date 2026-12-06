@@ -8,7 +8,7 @@
  "division": "Khanda",
  "structure": "The largest of the Puranas (traditionally 81,000 verses). The common Venkateshvara edition has 7 khandas: Maheshvara, Vaishnava, Brahma, Kashi, Avanti, Nagara and Prabhasa, each with sub-sections. An older, shorter 'Skandapurana' survives separately in Nepalese manuscripts.",
  "numbering": "References use khanda and sub-section; chapters vary greatly between editions.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Skanda Purana, named after Skanda (Kartikeya), son of Shiva, is a vast collection of stories and pilgrimage texts describing hundreds of sacred places across India — from Kedarnath and Kashi to Jagannath Puri, Tirupati, Ujjain and Somnath — along with the birth of Skanda and many teachings.",
   "composition": "Attributed to Vyasa. It is a huge compilation built up over many centuries; the oldest core may date to around the 6th–8th centuries CE, with much later material.",
@@ -24,7 +24,6 @@
    "original": "Māheśvara Khaṇḍa",
    "english": "Kedara, Skanda's Birth and Arunachala",
    "size": "book 1",
-   "verses": [],
    "intro": "The first khanda includes Kedarnath, the birth of Skanda and the holy hill of Arunachala.",
    "events": [
     "The glory of Kedara in the Himalayas",
@@ -57,7 +56,6 @@
    "original": "Vaiṣṇava Khaṇḍa",
    "english": "Tirupati, Puri, Badrinath and Ayodhya",
    "size": "book 2",
-   "verses": [],
    "intro": "The second khanda describes major Vaishnava pilgrimage sites.",
    "events": [
     "Venkatachala (Tirupati) and its glory",
@@ -90,7 +88,6 @@
    "original": "Brahma Khaṇḍa",
    "english": "Rameshvaram and Dharmaranya",
    "size": "book 3",
-   "verses": [],
    "intro": "The third khanda includes Rameshvaram (Setu) and other sacred regions.",
    "events": [
     "Setu Mahatmya: the bridge to Lanka and Rameshvaram",
@@ -123,7 +120,6 @@
    "original": "Kāśī Khaṇḍa",
    "english": "The Glory of Varanasi",
    "size": "book 4",
-   "verses": [],
    "intro": "The fourth khanda describes Kashi (Varanasi), the city of Shiva.",
    "events": [
     "Kashi is described as never abandoned by Shiva",
@@ -156,7 +152,6 @@
    "original": "Avantī Khaṇḍa",
    "english": "Ujjain and the Narmada",
    "size": "book 5",
-   "verses": [],
    "intro": "The fifth khanda describes Ujjain (Avanti) and the Narmada river (Reva).",
    "events": [
     "Mahakala in Ujjain is glorified",
@@ -189,7 +184,6 @@
    "original": "Nāgara Khaṇḍa",
    "english": "Hatakeshvara and Gujarat",
    "size": "book 6",
-   "verses": [],
    "intro": "The sixth khanda describes Hatakeshvara and sacred places in Gujarat.",
    "events": [
     "Hatakeshvara and its legends",
@@ -221,7 +215,6 @@
    "original": "Prabhāsa Khaṇḍa",
    "english": "Somnath and Dwarka",
    "size": "book 7",
-   "verses": [],
    "intro": "The final khanda describes Prabhasa (Somnath) and Dwarka.",
    "events": [
     "Somnath, the first jyotirlinga, is glorified",

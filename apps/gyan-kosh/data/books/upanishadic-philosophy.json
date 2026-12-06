@@ -8,7 +8,7 @@
  "division": "Theme",
  "structure": "A Gyan Kosh guide in 6 thematic chapters, drawing on the eleven principal Upanishads in this library.",
  "numbering": "Each chapter links to the relevant chapters and verses of the individual Upanishads.",
- "source": "A Gyan Kosh guide written in our own words. Verses referred to are quoted in full in the individual Upanishads in this library.",
+ "source": "A Gyan Kosh guide written in our own words.",
  "intro": {
   "what": "This guide brings together the main ideas of the Upanishads by theme rather than by text: the search for the Self, Brahman, the great statements, the states of consciousness, the layers of the person, and the path to liberation — and shows how the main schools of Vedanta read them.",
   "composition": "The Upanishads themselves are shruti, composed over many centuries in the later Vedic period. This guide is a modern summary prepared for Gyan Kosh.",
@@ -24,7 +24,6 @@
    "original": "Ātma-jijñāsā",
    "english": "The Search for the Self",
    "size": "theme",
-   "verses": [],
    "intro": "The Upanishads begin with questions: who am I, what moves the mind, what survives death?",
    "events": [
     "Nachiketa asks Death what remains after a person dies (Katha 1.1)",
@@ -56,7 +55,6 @@
    "original": "Brahman",
    "english": "The Ultimate Reality",
    "size": "theme",
-   "verses": [],
    "intro": "The Upanishads describe Brahman in many ways: as source, as being, as consciousness and bliss, and as beyond all description.",
    "events": [
     "Brahman is that from which beings are born, by which they live and into which they return (Taittiriya 3.1)",
@@ -90,7 +88,6 @@
    "original": "Mahāvākya",
    "english": "The Great Statements",
    "size": "theme",
-   "verses": [],
    "intro": "Four 'great statements' express the relationship of Self and Brahman.",
    "events": [
     "Prajnanam brahma — consciousness is Brahman (Aitareya 3.3)",
@@ -123,7 +120,6 @@
    "original": "Avasthā",
    "english": "The States of Consciousness",
    "size": "theme",
-   "verses": [],
    "intro": "The Upanishads analyse waking, dream and deep sleep to discover the Self that underlies them.",
    "events": [
     "In waking, the Self knows the outer world; in dream, it creates inner worlds (Brihadaranyaka 4.3)",
@@ -157,7 +153,6 @@
    "original": "Kośa",
    "english": "The Layers of the Person",
    "size": "theme",
-   "verses": [],
    "intro": "The Taittiriya describes five layers of the person, and other Upanishads describe the Self as witness of body and mind.",
    "events": [
     "The five sheaths: food, breath, mind, understanding and bliss (Taittiriya 2)",
@@ -190,7 +185,6 @@
    "original": "Mokṣa",
    "english": "The Path and the Goal",
    "size": "theme",
-   "verses": [],
    "intro": "The Upanishads describe how liberation is attained and what it is.",
    "events": [
     "Choose the good over the pleasant (Katha 1.2)",

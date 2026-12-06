@@ -8,7 +8,7 @@
  "division": "Khanda",
  "structure": "4 khandas (sections), about 34–35 mantras: the first two in verse, the last two in prose. Part of the Talavakara (Jaiminiya) Brahmana of the Samaveda.",
  "numbering": "References use khanda.mantra. Mantra numbering in khanda 1 differs by one between some editions.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Kena Upanishad takes its name from its first word, kena — \"by whom?\". It asks what power moves the mind, breath, speech, eyes and ears, and answers that it is Brahman, the consciousness behind every faculty, which cannot itself be made an object of knowledge.",
   "composition": "It is shruti, preserved in the Talavakara (Jaiminiya Upanishad) Brahmana of the Samaveda. Its author is unknown; like the other principal Upanishads it is generally dated to the later Vedic period.",
@@ -24,26 +24,6 @@
    "original": "Prathama Khaṇḍa",
    "english": "Who Moves the Mind?",
    "size": "verse",
-   "verses": [
-    {
-     "ref": "1.1",
-     "iast": "keneṣitaṃ patati preṣitaṃ manaḥ kena prāṇaḥ prathamaḥ praiti yuktaḥ | keneṣitāṃ vācamimāṃ vadanti cakṣuḥ śrotraṃ ka u devo yunakti",
-     "translation": "By whom willed and directed does the mind go to its objects? Directed by whom does the first breath move? By whom willed do people speak this speech? What god directs the eye and the ear?",
-     "explanation": "The opening question turns attention from objects to the power behind perception. Every faculty works, but none of them explains awareness itself.",
-     "lesson": "Pause today and ask: what is it that knows my thoughts?",
-     "key": true,
-     "significance": "The famous opening question that gives the Upanishad its name.",
-     "deva": "केनेषितं पतति प्रेषितं मनः केन प्राणः प्रथमः प्रैति युक्तः । केनेषितां वाचमिमां वदन्ति चक्षुः श्रोत्रं क उ देवो युनक्ति"
-    },
-    {
-     "ref": "1.5",
-     "iast": "yadvācā'nabhyuditaṃ yena vāgabhyudyate | tadeva brahma tvaṃ viddhi nedaṃ yadidamupāsate",
-     "translation": "That which speech cannot express, but by which speech is expressed — know that alone to be Brahman, not this which people worship here.",
-     "explanation": "The pattern repeats for mind, eye, ear and breath. Whatever can be pointed to as an object is not the ultimate; the ultimate is that by which pointing happens. (Numbered 1.4 in some editions.)",
-     "lesson": "Look for the source of experience, not just its contents.",
-     "deva": "यद्वाचाऽनभ्युदितं येन वागभ्युद्यते । तदेव ब्रह्म त्वं विद्धि नेदं यदिदमुपासते"
-    }
-   ],
    "intro": "The student asks what directs the mind, life-breath, speech, eye and ear, and the teacher answers with a series of reversals.",
    "events": [
     "The student asks: by whom is the mind sent forth, and by whom do breath, speech, sight and hearing work?",
@@ -75,18 +55,6 @@
    "original": "Dvitīya Khaṇḍa",
    "english": "Known by Those Who Do Not Claim to Know",
    "size": "verse",
-   "verses": [
-    {
-     "ref": "2.3",
-     "iast": "yasyāmataṃ tasya mataṃ mataṃ yasya na veda saḥ | avijñātaṃ vijānatāṃ vijñātamavijānatām",
-     "translation": "It is known to the one who does not claim to know it; the one who claims to know it does not know. It is not understood by those who understand; it is understood by those who do not claim to understand.",
-     "explanation": "The paradox guards against turning Brahman into a concept. Those who think they 'have' it have only an idea; those who stop grasping recognise it as their own awareness.",
-     "lesson": "Be wary of spiritual certainty; humility keeps understanding alive.",
-     "key": true,
-     "significance": "The Kena's best-known paradox on the limits of conceptual knowledge.",
-     "deva": "यस्यामतं तस्य मतं मतं यस्य न वेद सः । अविज्ञातं विजानतां विज्ञातमविजानताम्"
-    }
-   ],
    "intro": "The teacher warns the student against thinking he knows Brahman well, and offers a famous paradox.",
    "events": [
     "If you think 'I know it well', you know very little of its form",
@@ -119,7 +87,6 @@
    "original": "Tṛtīya Khaṇḍa",
    "english": "The Gods and the Mysterious Yaksha",
    "size": "prose",
-   "verses": [],
    "intro": "A parable begins: the gods win a victory through Brahman's power but take the credit themselves.",
    "events": [
     "Brahman wins a victory for the gods, but the gods think 'this victory is ours, this greatness is ours'",
@@ -152,7 +119,6 @@
    "original": "Caturtha Khaṇḍa",
    "english": "Uma's Teaching and the Way",
    "size": "prose",
-   "verses": [],
    "intro": "Uma reveals to Indra that the yaksha was Brahman, and the Upanishad closes with how to meditate and what supports this knowledge.",
    "events": [
     "Uma tells Indra: it is Brahman; in Brahman's victory you were glorified",

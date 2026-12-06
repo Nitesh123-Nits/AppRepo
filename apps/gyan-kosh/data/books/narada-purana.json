@@ -8,7 +8,7 @@
  "division": "Bhaga",
  "structure": "2 parts: Purva Bhaga (about 125 chapters, in 4 padas) and Uttara Bhaga (about 82 chapters). The sections below follow the padas of the first part and the second part.",
  "numbering": "References use part and pada; chapter numbers vary by edition.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Narada Purana (also called Naradiya Purana) is a Vaishnava Purana in which the Sanaka brothers teach the sage Narada about devotion, the Vedic sciences, mantras and vows; its second part tells the story of King Rukmangada's devotion to Ekadashi and describes sacred places.",
   "composition": "Attributed to Vyasa. It is considered relatively late among the Mahapuranas.",
@@ -24,7 +24,6 @@
    "original": "Pūrva Bhāga: Pravṛtti",
    "english": "Devotion and Dharma",
    "size": "pada 1",
-   "verses": [],
    "intro": "The Sanaka brothers teach Narada about devotion and righteous action.",
    "events": [
     "Narada asks the Sanaka brothers how to attain the highest good",
@@ -57,7 +56,6 @@
    "original": "Pūrva Bhāga: Mokṣa",
    "english": "The Path to Liberation",
    "size": "pada 2",
-   "verses": [],
    "intro": "The second pada discusses knowledge, yoga and liberation.",
    "events": [
     "The nature of the Self and the world is explained",
@@ -89,7 +87,6 @@
    "original": "Pūrva Bhāga: Vedāṅga and Mantra",
    "english": "Sacred Sciences and Mantras",
    "size": "padas 3–4",
-   "verses": [],
    "intro": "The third and fourth padas teach the auxiliary sciences of the Veda and the use of mantras.",
    "events": [
     "Phonetics, ritual, grammar, etymology, metre and astronomy are summarised",
@@ -121,7 +118,6 @@
    "original": "Uttara Bhāga: Rukmāṅgada",
    "english": "The King Devoted to Ekadashi",
    "size": "part 2",
-   "verses": [],
    "intro": "The second part tells of King Rukmangada's devotion to Ekadashi.",
    "events": [
     "King Rukmangada makes his whole kingdom observe Ekadashi",
@@ -154,7 +150,6 @@
    "original": "Uttara Bhāga: Tīrtha",
    "english": "Sacred Places",
    "size": "part 2",
-   "verses": [],
    "intro": "The final chapters describe pilgrimage sites.",
    "events": [
     "Prayaga, Kashi, Gaya, Puri and other holy places are praised",

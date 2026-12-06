@@ -8,7 +8,7 @@
  "division": "Prapathaka",
  "structure": "8 prapathakas (chapters), each divided into khandas; mostly prose. Part of the Chandogya Brahmana of the Samaveda; one of the oldest and longest Upanishads.",
  "numbering": "References use prapathaka.khanda.mantra (for example 6.8.7).",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Chandogya Upanishad begins with meditations on Om and the sacred chants of the Samaveda and moves to some of the most famous teachings in Indian philosophy: Uddalaka's lesson to his son Shvetaketu, 'tat tvam asi' (you are that), Sanatkumara's teaching on the infinite, and Prajapati's instruction to Indra on the true Self.",
   "composition": "It belongs to the Samaveda (the Kauthuma school). With the Brihadaranyaka it is regarded as among the oldest Upanishads, generally dated to the first half of the first millennium BCE. Many teachers appear in it; no single author is credited.",
@@ -24,7 +24,6 @@
    "original": "Prathama Prapāṭhaka",
    "english": "Om, the Essence of All",
    "size": "13 khandas",
-   "verses": [],
    "intro": "The first chapter teaches meditation on Om as the udgitha, the central chant of the Samaveda.",
    "events": [
     "Om is the essence of essences: earth's essence is water, then plants, the person, speech, the Rig, the Saman, and finally the udgitha, Om",
@@ -57,7 +56,6 @@
    "original": "Dvitīya Prapāṭhaka",
    "english": "Meditations on the Saman",
    "size": "24 khandas",
-   "verses": [],
    "intro": "The second chapter extends meditation to the whole Saman chant and lays out the stages of religious life.",
    "events": [
     "The fivefold and sevenfold Saman are related to the worlds, rain, waters, seasons, animals and senses",
@@ -90,18 +88,6 @@
    "original": "Tṛtīya Prapāṭhaka",
    "english": "All This Is Brahman",
    "size": "19 khandas",
-   "verses": [
-    {
-     "ref": "3.14.1",
-     "iast": "sarvaṃ khalvidaṃ brahma tajjalāniti śānta upāsīta",
-     "translation": "All this is indeed Brahman. One should meditate on it calmly as that from which this arises, in which it breathes, and into which it dissolves.",
-     "explanation": "'Tajjalan' is a compressed word: born from it (ja), dissolving in it (la), living in it (an). A person becomes what they resolve to be, the passage continues, so meditate on this.",
-     "lesson": "Look at ordinary things today as arising from, living in and returning to one reality.",
-     "key": true,
-     "significance": "One of the best-known statements of the unity of all things.",
-     "deva": "सर्वं खल्विदं ब्रह्म तज्जलानिति शान्त उपासीत"
-    }
-   ],
    "intro": "The third chapter includes the honey-doctrine, the Gayatri, and Shandilya's famous teaching.",
    "events": [
     "The sun is the honey of the gods, with the Vedas as flowers (madhu vidya)",
@@ -135,7 +121,6 @@
    "original": "Caturtha Prapāṭhaka",
    "english": "Truthful Seekers",
    "size": "17 khandas",
-   "verses": [],
    "intro": "The fourth chapter tells stories of unlikely teachers and honest students.",
    "events": [
     "King Janashruti learns humility from Raikva, a poor man sitting under his cart, who knows the truth of the wind and breath that 'gather in' all things",
@@ -169,7 +154,6 @@
    "original": "Pañcama Prapāṭhaka",
    "english": "Breath, the Five Fires and the Universal Self",
    "size": "24 khandas",
-   "verses": [],
    "intro": "The fifth chapter covers the supremacy of breath, the journey after death, and the universal Self.",
    "events": [
     "Speech, sight, hearing and mind leave the body one by one, and it survives; when breath begins to leave, all depend on it",
@@ -203,28 +187,6 @@
    "original": "Ṣaṣṭha Prapāṭhaka",
    "english": "Tat Tvam Asi — You Are That",
    "size": "16 khandas",
-   "verses": [
-    {
-     "ref": "6.2.1",
-     "iast": "sadeva somyedamagra āsīdekamevādvitīyam",
-     "translation": "In the beginning, my dear, this was Being alone, one only, without a second.",
-     "explanation": "Uddalaka's account of origins begins with pure existence. 'One without a second' became central to Advaita.",
-     "lesson": "Remember the oneness beneath all the variety you see.",
-     "key": true,
-     "significance": "A key statement of the oneness of reality.",
-     "deva": "सदेव सोम्येदमग्र आसीदेकमेवाद्वितीयम्"
-    },
-    {
-     "ref": "6.8.7",
-     "iast": "sa ya eṣo'ṇimaitadātmyamidaṃ sarvaṃ tatsatyaṃ sa ātmā tattvamasi śvetaketo",
-     "translation": "That which is the subtle essence — this whole world has it as its Self. That is the truth. That is the Self. You are that, Shvetaketu.",
-     "explanation": "The refrain repeated nine times. Advaita reads 'you are that' as identity of the individual Self with Brahman; Vishishtadvaita reads it as Brahman being the inner Self of the individual; Madhva's school reads it differently again.",
-     "lesson": "Treat others as sharing the essence you are.",
-     "key": true,
-     "significance": "'Tat tvam asi', the mahavakya of the Samaveda.",
-     "deva": "स य एषोऽणिमैतदात्म्यमिदं सर्वं तत्सत्यं स आत्मा तत्त्वमसि श्वेतकेतो"
-    }
-   ],
    "intro": "Uddalaka Aruni teaches his son Shvetaketu, who has returned proud from twelve years of study, the truth behind all things.",
    "events": [
     "Uddalaka asks: have you learned that by which the unheard becomes heard, the unknown known?",
@@ -259,18 +221,6 @@
    "original": "Saptama Prapāṭhaka",
    "english": "The Infinite Is Happiness",
    "size": "26 khandas",
-   "verses": [
-    {
-     "ref": "7.23.1",
-     "iast": "yo vai bhūmā tatsukhaṃ nālpe sukhamasti bhūmaiva sukhaṃ bhūmā tveva vijijñāsitavya iti",
-     "translation": "The infinite is happiness; there is no happiness in the small. The infinite alone is happiness. The infinite must be sought to be understood.",
-     "explanation": "All finite pleasures end; real happiness belongs to the unlimited.",
-     "lesson": "When chasing small pleasures, ask what would truly satisfy.",
-     "key": true,
-     "significance": "A classic statement that lasting happiness lies only in the infinite.",
-     "deva": "यो वै भूमा तत्सुखं नाल्पे सुखमस्ति भूमैव सुखं भूमा त्वेव विजिज्ञासितव्य इति"
-    }
-   ],
    "intro": "Narada, master of all the sciences, confesses that he does not know the Self and comes to Sanatkumara.",
    "events": [
     "Narada lists everything he has studied — Vedas, history, grammar, mathematics, logic and more — but says he is full of sorrow, knowing only words",
@@ -304,7 +254,6 @@
    "original": "Aṣṭama Prapāṭhaka",
    "english": "The Heart-Space and the True Self",
    "size": "15 khandas",
-   "verses": [],
    "intro": "The final chapter teaches the small space in the heart and tells how Prajapati taught Indra the Self in stages.",
    "events": [
     "Within the 'city of Brahman' — the body — is a small lotus-like space in the heart, as vast as the universe",

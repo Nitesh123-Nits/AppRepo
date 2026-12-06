@@ -8,7 +8,7 @@
  "division": "Pada",
  "structure": "4 padas (parts): Prakriya, Anushanga, Upodghata and Upasamhara, followed by the Lalitopakhyana; about 12,000 verses. The Adhyatma Ramayana is traditionally regarded as part of it.",
  "numbering": "References use pada and chapter of the Venkateshvara edition.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Brahmanda Purana describes the universe as a cosmic egg (brahmanda), covering creation, cosmology, the Manus, the story of Parashurama, and the Lalitopakhyana — the glory of the Goddess Lalita Tripurasundari, which contains the Lalita Sahasranama.",
   "composition": "Attributed to Vyasa, narrated by Suta. It is considered one of the older Puranas in its core, sharing much with the Vayu Purana; its Lalita section is later.",
@@ -24,7 +24,6 @@
    "original": "Prakriyā Pāda",
    "english": "The Process of Creation",
    "size": "part 1",
-   "verses": [],
    "intro": "The first part describes creation from the cosmic egg.",
    "events": [
     "Suta narrates to the sages",
@@ -56,7 +55,6 @@
    "original": "Anuṣaṅga Pāda",
    "english": "The Cosmos and the Manus",
    "size": "part 2",
-   "verses": [],
    "intro": "The structure of the world and the ages of the Manus.",
    "events": [
     "The geography of the earth and Mount Meru",
@@ -89,7 +87,6 @@
    "original": "Upodghāta Pāda",
    "english": "Dynasties and Parashurama",
    "size": "part 3",
-   "verses": [],
    "intro": "Royal dynasties and the story of Parashurama.",
    "events": [
     "The solar and lunar dynasties",
@@ -122,7 +119,6 @@
    "original": "Upasaṃhāra Pāda",
    "english": "Dissolution",
    "size": "part 4",
-   "verses": [],
    "intro": "The dissolution of the universe and the future ages.",
    "events": [
     "The end of the ages and dissolution (pralaya)",
@@ -155,7 +151,6 @@
    "original": "Lalitopākhyāna",
    "english": "The Glory of Goddess Lalita",
    "size": "final section",
-   "verses": [],
    "intro": "Hayagriva teaches the sage Agastya the glory of the Goddess Lalita.",
    "events": [
     "Hayagriva, a form of Vishnu, teaches Agastya",

@@ -8,7 +8,7 @@
  "division": "Question",
  "structure": "6 prashnas (questions), each a short prose chapter. Part of the Atharvaveda (Pippalada school).",
  "numbering": "References use prashna.mantra.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "Six seekers of Brahman come to the sage Pippalada, each with one question — on the origin of beings, the life-force, the five pranas, dream and sleep, meditation on Om, and the sixteen-part Person. His answers form the Upanishad.",
   "composition": "It belongs to the Atharvaveda and is associated with the Pippalada branch. Its author is unknown; it is regarded as shruti and generally placed in the later group of principal Upanishads.",
@@ -24,7 +24,6 @@
    "original": "Prathama Praśna",
    "english": "From Where Are Beings Born?",
    "size": "prose",
-   "verses": [],
    "intro": "Kabandhi Katyayana asks where living beings come from.",
    "events": [
     "Six seekers come to Pippalada with fuel in hand; he asks them to live with him a year in austerity, celibacy and faith",
@@ -57,7 +56,6 @@
    "original": "Dvitīya Praśna",
    "english": "Which Power Is Supreme in the Body?",
    "size": "prose",
-   "verses": [],
    "intro": "Bhargava of Vidarbha asks which powers sustain the body and which is greatest.",
    "events": [
     "Bhargava asks how many deities support the body and which is supreme",
@@ -89,7 +87,6 @@
    "original": "Tṛtīya Praśna",
    "english": "The Origin and Work of Prana",
    "size": "prose",
-   "verses": [],
    "intro": "Kausalya Ashvalayana asks where prana comes from and how it works in the body.",
    "events": [
     "Kausalya asks how prana is born, how it enters the body, divides itself and departs",
@@ -122,7 +119,6 @@
    "original": "Caturtha Praśna",
    "english": "Waking, Dream and Deep Sleep",
    "size": "prose",
-   "verses": [],
    "intro": "Sauryayani Gargya asks what sleeps, what stays awake, and who experiences dream and happiness.",
    "events": [
     "Gargya asks which powers sleep, which stay awake, who sees dreams, and who enjoys happiness",
@@ -157,18 +153,6 @@
    "original": "Pañcama Praśna",
    "english": "Meditation on Om",
    "size": "prose",
-   "verses": [
-    {
-     "ref": "5.2",
-     "iast": "etadvai satyakāma paraṃ cāparaṃ ca brahma yadoṅkāraḥ | tasmādvidvānetenaivāyatanenaikataramanveti",
-     "translation": "This syllable Om, Satyakama, is the higher and the lower Brahman. Therefore the wise one, through this support alone, reaches one or the other.",
-     "explanation": "Om points both to Brahman with qualities (the lower, worshipped as Lord and cosmos) and Brahman beyond qualities (the higher). The depth of meditation decides which is reached.",
-     "lesson": "Make Om, or a simple sacred focus, a steady support for daily meditation.",
-     "key": true,
-     "significance": "Basis of the Upanishadic teaching on Om as a means to both higher and lower Brahman.",
-     "deva": "एतद्वै सत्यकाम परं चापरं च ब्रह्म यदोङ्कारः । तस्माद्विद्वानेतेनैवायतनेनैकतरमन्वेति"
-    }
-   ],
    "intro": "Satyakama asks what world is won by meditating on Om until the end of life.",
    "events": [
     "Satyakama asks what one attains by meditating on Om throughout life",
@@ -200,7 +184,6 @@
    "original": "Ṣaṣṭha Praśna",
    "english": "The Person of Sixteen Parts",
    "size": "prose",
-   "verses": [],
    "intro": "Sukesha Bharadvaja asks about the Person of sixteen parts, whom he could not describe to a prince.",
    "events": [
     "Sukesha recalls a prince asking him about the sixteen-part Person; he had admitted ignorance rather than lie",

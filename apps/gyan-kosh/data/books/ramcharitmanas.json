@@ -7,8 +7,8 @@
  "status": "complete",
  "division": "Kand",
  "structure": "7 kands (books), written in Awadhi in chaupai (quatrain) and doha (couplet) metres, with Sanskrit invocations at the start of each kand.",
- "numbering": "References give the kand and the doha number; editions vary slightly. Verses are in Awadhi (a dialect of Hindi), shown in Devanagari.",
- "source": "Awadhi: traditional text by Goswami Tulsidas (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "numbering": "References give the kand and the doha number; editions vary slightly.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Ramcharitmanas is Goswami Tulsidas's retelling of the Rama story in Awadhi, composed as a devotional epic. It presents Rama as the Supreme Lord incarnate and devotion (bhakti) to him as the way to liberation.",
   "composition": "Tulsidas began it in 1574 CE in Ayodhya and completed it in Varanasi. Writing in the language of the people rather than Sanskrit, he made the Rama story accessible to millions.",
@@ -24,18 +24,6 @@
    "original": "Bāl Kāṇḍ",
    "english": "The Book of Childhood",
    "size": "book 1",
-   "verses": [
-    {
-     "ref": "Bal Kand 8",
-     "iast": "siya rāmamaya saba jaga jānī | karauṃ pranāma jori juga pānī",
-     "translation": "Knowing the whole world to be pervaded by Sita and Rama, I bow with folded hands.",
-     "explanation": "Tulsidas bows to everyone, seeing the Divine couple in all beings — a vision of universal reverence. (Bal Kand, around doha 8; numbering varies.)",
-     "lesson": "Greet people today as if greeting the Divine in them.",
-     "key": true,
-     "significance": "A beloved line expressing reverence for all beings.",
-     "deva": "सिय राममय सब जग जानी । करौं प्रनाम जोरि जुग पानी"
-    }
-   ],
    "intro": "The longest kand opens with invocations, the glory of the Name and the frame stories, and tells of Rama's birth and marriage.",
    "events": [
     "Tulsidas bows to the guru, to good and bad people alike, and to the whole world as filled with Sita and Rama",
@@ -69,7 +57,6 @@
    "original": "Ayodhyā Kāṇḍ",
    "english": "The Book of Ayodhya",
    "size": "book 2",
-   "verses": [],
    "intro": "Rama's coronation is replaced by exile, and Bharata's love becomes the heart of the book.",
    "events": [
     "Rama's coronation is announced; Kaikeyi demands his exile and Bharata's crowning",
@@ -103,7 +90,6 @@
    "original": "Araṇya Kāṇḍ",
    "english": "The Book of the Forest",
    "size": "book 3",
-   "verses": [],
    "intro": "In the forest, Rama blesses sages and devotees; Sita is abducted.",
    "events": [
     "Rama meets sages including Atri and Anasuya, who teaches Sita about a wife's dharma",
@@ -137,7 +123,6 @@
    "original": "Kiṣkindhā Kāṇḍ",
    "english": "The Book of Kishkindha",
    "size": "book 4",
-   "verses": [],
    "intro": "Rama meets Hanuman and Sugriva; the search for Sita begins.",
    "events": [
     "Hanuman meets Rama and recognises his Lord",
@@ -171,7 +156,6 @@
    "original": "Sundar Kāṇḍ",
    "english": "The Beautiful Book",
    "size": "book 5",
-   "verses": [],
    "intro": "Hanuman leaps to Lanka, comforts Sita and returns; Vibhishana takes refuge with Rama.",
    "events": [
     "Hanuman crosses the ocean, meets Vibhishana in Lanka",
@@ -205,7 +189,6 @@
    "original": "Laṅkā Kāṇḍ",
    "english": "The Book of Lanka",
    "size": "book 6",
-   "verses": [],
    "intro": "The war in Lanka ends with Ravana's death and Rama's reunion with Sita.",
    "events": [
     "The bridge to Lanka is built and Rama installs a Shiva linga at Rameshvaram",
@@ -239,7 +222,6 @@
    "original": "Uttar Kāṇḍ",
    "english": "The Final Book",
    "size": "book 7",
-   "verses": [],
    "intro": "Rama is crowned; the kand describes Rama-rajya and ends with teachings on devotion through Kakabhushundi.",
    "events": [
     "Rama is crowned in Ayodhya; Bharata's joy is complete",

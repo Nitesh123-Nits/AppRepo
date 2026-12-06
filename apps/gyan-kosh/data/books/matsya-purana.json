@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "About 290 chapters (varies by edition). The text has no larger formal books; the sections below follow its main subjects in order.",
  "numbering": "Chapter numbers vary between editions; sections are given by subject.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Matsya Purana is narrated by Vishnu in his fish (Matsya) form to Manu, whom he saved from the great flood. It covers creation, genealogies, vows, the destruction of Tripura, the story of Savitri, and detailed chapters on temple architecture and image-making.",
   "composition": "Attributed to Vyasa. It is considered one of the older Puranas, with material from roughly the early centuries CE onward.",
@@ -24,7 +24,6 @@
    "original": "Matsya and Manu",
    "english": "The Great Flood",
    "size": "section",
-   "verses": [],
    "intro": "Vishnu as a small fish saves Manu from the flood.",
    "events": [
     "King Manu finds a tiny fish in his hands during worship",
@@ -57,7 +56,6 @@
    "original": "Sṛṣṭi and Vaṃśa",
    "english": "Creation and Dynasties",
    "size": "section",
-   "verses": [],
    "intro": "Creation, the Manus and royal genealogies.",
    "events": [
     "Creation from the supreme is described",
@@ -89,7 +87,6 @@
    "original": "Vrata and Dāna",
    "english": "Vows and Gifts",
    "size": "section",
-   "verses": [],
    "intro": "Vows, fasts and charitable gifts are described.",
    "events": [
     "Vows for different deities and seasons",
@@ -122,7 +119,6 @@
    "original": "Tripura and Sāvitrī",
    "english": "Shiva's Victory and Savitri's Devotion",
    "size": "section",
-   "verses": [],
    "intro": "Two famous stories: Shiva's destruction of Tripura and Savitri's devotion.",
    "events": [
     "Three demons build three flying cities (Tripura) and terrorise the worlds",
@@ -155,7 +151,6 @@
    "original": "Vāstu and Pratimā",
    "english": "Temple Architecture and Images",
    "size": "section",
-   "verses": [],
    "intro": "The Purana's chapters on architecture, iconography and town planning.",
    "events": [
     "Principles of temple architecture and site selection",

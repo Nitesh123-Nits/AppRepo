@@ -8,7 +8,7 @@
  "division": "Parva",
  "structure": "4 parvas (books) in current editions: Brahma, Madhyama, Pratisarga and Uttara. Its contents vary greatly between manuscripts and editions.",
  "numbering": "References use parva and chapter of the Venkateshvara edition; other editions differ.",
- "source": "Sanskrit: traditional text (public domain). Summaries and critical notes are original to Gyan Kosh.",
+ "source": "Summaries and critical notes are original to Gyan Kosh.",
  "intro": {
   "what": "The Bhavishya Purana ('Purana of the future') covers dharma, the rites of the four varnas, sun worship, vows and festivals, and contains a section of 'prophecies' about later history. It is among the most heavily revised of all Puranas.",
   "composition": "Attributed to Vyasa. Scholars agree it was revised and expanded many times; parts of the Pratisarga Parva, which mention figures such as Adam, Noah, Jesus and Muhammad and later Indian rulers, are widely recognised as additions made as late as the 18th–19th centuries.",
@@ -24,7 +24,6 @@
    "original": "Brāhma Parva",
    "english": "Dharma and Sun Worship",
    "size": "book 1",
-   "verses": [],
    "intro": "The first book describes duties and the worship of the Sun.",
    "events": [
     "The duties of the four varnas and the rites of life are described",
@@ -58,7 +57,6 @@
    "original": "Madhyama Parva",
    "english": "Rites and Worship",
    "size": "book 2",
-   "verses": [],
    "intro": "The second book covers rituals, temple worship and sacred rites.",
    "events": [
     "Rules of worship and temple ritual",
@@ -91,7 +89,6 @@
    "original": "Pratisarga Parva",
    "english": "The 'Prophecies'",
    "size": "book 3",
-   "verses": [],
    "intro": "The third book contains genealogies and accounts of future ages, much of it recognised as late additions.",
    "events": [
     "Genealogies of the solar and lunar dynasties",
@@ -124,7 +121,6 @@
    "original": "Uttara Parva",
    "english": "Vows and Festivals",
    "size": "book 4",
-   "verses": [],
    "intro": "The final book, also called Bhavishyottara, describes vows, fasts and festivals.",
    "events": [
     "Many vratas (vows) and their stories",

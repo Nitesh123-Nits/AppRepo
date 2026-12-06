@@ -8,7 +8,7 @@
  "division": "Kanda",
  "structure": "7 kandas (books), about 24,000 verses (traditional count) in some 500 sargas (cantos). The Uttara Kanda and parts of the Bala Kanda are regarded by many scholars as later additions.",
  "numbering": "References use kanda.sarga.verse. Numbering differs between the vulgate and the Baroda Critical Edition.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Valmiki Ramayana tells the story of Rama, prince of Ayodhya: his exile to the forest with Sita and Lakshmana, Sita's abduction by Ravana, the alliance with Hanuman and the vanaras, the war in Lanka and Rama's return. It presents ideals of dharma in every relationship — son, husband, brother, friend and king.",
   "composition": "Tradition calls Valmiki the adi-kavi (first poet) and the Ramayana the adi-kavya (first poem). Scholars date its core to roughly the middle of the first millennium BCE, with later additions over several centuries.",
@@ -24,18 +24,6 @@
    "original": "Bāla Kāṇḍa",
    "english": "The Book of Childhood",
    "size": "about 77 sargas",
-   "verses": [
-    {
-     "ref": "1.2.15",
-     "iast": "mā niṣāda pratiṣṭhāṃ tvamagamaḥ śāśvatīḥ samāḥ | yatkrauñcamithunādekamavadhīḥ kāmamohitam",
-     "translation": "O hunter, may you never find rest for endless years, for you killed one of this pair of cranes, lost in love.",
-     "explanation": "Valmiki's grief at the death of the bird spontaneously took the form of verse — the first shloka. Tradition says poetry (shloka) was born from sorrow (shoka).",
-     "lesson": "Let compassion for suffering shape your words and work.",
-     "key": true,
-     "significance": "Traditionally the first verse of classical Sanskrit poetry.",
-     "deva": "मा निषाद प्रतिष्ठां त्वमगमः शाश्वतीः समाः । यत्क्रौञ्चमिथुनादेकमवधीः काममोहितम्"
-    }
-   ],
    "intro": "The poem begins with its own origin and tells of Rama's birth, education and marriage.",
    "events": [
     "Narada tells Valmiki of the ideal man, Rama; seeing a hunter kill one of a pair of cranes, Valmiki's grief bursts out as the first shloka",
@@ -69,7 +57,6 @@
    "original": "Ayodhyā Kāṇḍa",
    "english": "The Book of Ayodhya",
    "size": "about 119 sargas",
-   "verses": [],
    "intro": "Rama is about to be crowned, but Kaikeyi's demand sends him into exile.",
    "events": [
     "Dasharatha decides to crown Rama as heir",
@@ -103,18 +90,6 @@
    "original": "Araṇya Kāṇḍa",
    "english": "The Book of the Forest",
    "size": "about 75 sargas",
-   "verses": [
-    {
-     "ref": "3.37.13",
-     "iast": "rāmo vigrahavāndharmaḥ sādhuḥ satyaparākramaḥ | rājā sarvasya lokasya devānāmiva vāsavaḥ",
-     "translation": "Rama is dharma embodied, good, true in his valour; he is the king of all the world, as Indra is of the gods.",
-     "explanation": "Words spoken by Maricha, a demon, warning Ravana — even an enemy recognises Rama's righteousness. (Numbering follows the vulgate.)",
-     "lesson": "Let your conduct be such that even opponents respect it.",
-     "key": true,
-     "significance": "The famous description of Rama as 'dharma embodied'.",
-     "deva": "रामो विग्रहवान्धर्मः साधुः सत्यपराक्रमः । राजा सर्वस्य लोकस्य देवानामिव वासवः"
-    }
-   ],
    "intro": "In the forest, Rama protects sages, but Ravana abducts Sita.",
    "events": [
     "Rama, Sita and Lakshmana live among sages, protecting them from demons",
@@ -148,7 +123,6 @@
    "original": "Kiṣkindhā Kāṇḍa",
    "english": "The Book of Kishkindha",
    "size": "about 67 sargas",
-   "verses": [],
    "intro": "Rama forms an alliance with Sugriva, king of the vanaras, and Hanuman becomes his devoted servant.",
    "events": [
     "Rama meets Hanuman, who brings him to Sugriva",
@@ -182,7 +156,6 @@
    "original": "Sundara Kāṇḍa",
    "english": "The Beautiful Book",
    "size": "about 68 sargas",
-   "verses": [],
    "intro": "Hanuman crosses the ocean, finds Sita in Lanka and returns with news.",
    "events": [
     "Hanuman leaps across the ocean, overcoming obstacles on the way",
@@ -216,7 +189,6 @@
    "original": "Yuddha Kāṇḍa",
    "english": "The Book of War",
    "size": "about 128 sargas",
-   "verses": [],
    "intro": "Rama crosses to Lanka, defeats Ravana and is reunited with Sita.",
    "events": [
     "Ravana's brother Vibhishana, rejected for advising Sita's return, seeks refuge with Rama, who accepts him",
@@ -250,7 +222,6 @@
    "original": "Uttara Kāṇḍa",
    "english": "The Final Book",
    "size": "about 111 sargas",
-   "verses": [],
    "intro": "The final book tells of Ravana's past, Rama's reign and Sita's exile, and the end of Rama's life on earth.",
    "events": [
     "Sages narrate the earlier history of Ravana and Hanuman",

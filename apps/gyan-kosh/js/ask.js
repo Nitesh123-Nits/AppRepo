@@ -12,7 +12,7 @@ const MIN_COVERAGE = 0.34;  // share of meaningful question words that must appe
 export async function retrieve(question, k = 7) {
   const idx = await index();
   const hits = rank(idx, question, { chunksOnly: true, limit: 40, ...named(question) });
-  // diversify: at most two passages per chapter, prefer verses and concepts
+  // diversify: at most two passages per chapter
   const out = [], per = {};
   for (const h of hits) {
     const key = h.d.book ? `${h.d.book}/${h.d.ch}` : h.d.cite;
@@ -27,7 +27,6 @@ export async function retrieve(question, k = 7) {
 const NO_ANSWER = `The library doesn't contain a reliable answer to this. It covers the Gita, Upanishads, Puranas, epics, Vedas, sutras and Advaita texts in summary form — try rephrasing, or ask about a teaching, story or concept from one of them.`;
 
 function snippet(d, question, max = 260) {
-  if (d.verse) return d.verse.translation;
   const q = new Set(tokens(question));
   const sents = d.text.split(/(?<=[.!?])\s+/);
   const scored = sents.map((s, i) => ({ s, i, n: tokens(s).filter(t => q.has(t)).length })).sort((a, b) => b.n - a.n || a.i - b.i);
@@ -44,7 +43,7 @@ export function libraryAnswer(question, { hits, reliable }) {
   parts.push(`<p>Here is what the library's sources say. Each point links to its source.</p><ul>`);
   top.forEach((h, i) => {
     const d = h.d;
-    const label = d.verse ? `${esc(d.cite)} says` : d.type === "Concept" ? `${esc(d.title.split(" — ")[0])}` : esc(d.title);
+    const label = d.type === "Concept" ? `${esc(d.title.split(" — ")[0])}` : esc(d.title);
     parts.push(`<li><b>${label}:</b> ${esc(snippet(d, question))} <a class="ref" href="${d.href}">[${i + 1}]</a></li>`);
   });
   parts.push(`</ul>`);
@@ -59,7 +58,7 @@ export function libraryAnswer(question, { hits, reliable }) {
 const SYSTEM = `You are "Ask the Scriptures", a careful guide to Hindu scriptures inside the Gyan Kosh app.
 Rules:
 - Answer ONLY from the numbered SOURCES provided. Cite every claim with its source number like [1] or [2][4].
-- Never invent verses, Sanskrit, verse numbers, chapter names or quotations. Quote only text that appears in the sources.
+- Never invent quotations, verses, verse numbers or chapter names. Use only what appears in the sources.
 - If the sources do not contain enough to answer reliably, say so plainly and suggest what the user could explore instead.
 - Explain in simple, warm, clear language. Keep it under 250 words unless the user asks for depth.
 - When Hindu schools (Advaita, Vishishtadvaita, Dvaita, etc.) differ, say so and describe each fairly; never present them as holding the same view.
@@ -70,7 +69,8 @@ export async function aiAnswer(question, history, ret) {
   const s = store.s.settings;
   if (!ret.reliable) return { html: `<p>${esc(NO_ANSWER)}</p>`, sources: [] };
   const sources = ret.hits;
-  const block = sources.map((h, i) => `[${i + 1}] ${h.d.cite} (${h.d.type})\n${h.d.verse ? `Sanskrit (IAST): ${h.d.verse.iast}\nTranslation: ${h.d.verse.translation}\nExplanation: ${h.d.verse.explanation}` : `${h.d.title}\n${h.d.text}`}`).join("\n\n");
+  const block = sources.map((h, i) => `[${i + 1}] ${h.d.cite} (${h.d.type})\n${h.d.title}
+${h.d.text}`).join("\n\n");
   const msgs = [...history.slice(-4), { role: "user", content: `SOURCES:\n${block}\n\nQUESTION: ${question}` }];
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",

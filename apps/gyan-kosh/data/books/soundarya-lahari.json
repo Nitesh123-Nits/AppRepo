@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "100 verses in two parts: Ananda Lahari ('wave of bliss', verses 1–41) and Soundarya Lahari ('wave of beauty', 42–100). The sections below follow the poem's themes in order.",
  "numbering": "Verse numbers follow the common 100-verse text.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "Soundarya Lahari is a hymn of one hundred verses to the Goddess as Tripurasundari, the supreme Shakti. Its first part praises her power, her union with Shiva and her worship; its second describes her divine form from crown to feet, ending with surrender.",
   "composition": "Tradition attributes it to Adi Shankaracharya; a popular legend says the first part was given to him by Shiva on Mount Kailasa. Modern scholars debate the attribution; treat it as the traditional account.",
@@ -24,18 +24,6 @@
    "original": "Ānanda Laharī (1)",
    "english": "Shiva and Shakti",
    "size": "10 verses",
-   "verses": [
-    {
-     "ref": "1",
-     "iast": "śivaḥ śaktyā yukto yadi bhavati śaktaḥ prabhavituṃ na cedevaṃ devo na khalu kuśalaḥ spanditumapi | atastvāmārādhyāṃ hariharavirañcādibhirapi praṇantuṃ stotuṃ vā kathamakṛtapuṇyaḥ prabhavati",
-     "translation": "Only when united with Shakti is Shiva able to create; otherwise the god cannot even stir. So how can one without merit bow to or praise you, who are worshipped even by Vishnu, Shiva, Brahma and the others?",
-     "explanation": "The hymn begins with its central theology: power and consciousness are inseparable, and the Goddess is the power that makes everything possible.",
-     "lesson": "Honour the energy that enables your work, not only the ideas.",
-     "key": true,
-     "significance": "The opening verse, a classic statement of Shakta theology.",
-     "deva": "शिवः शक्त्या युक्तो यदि भवति शक्तः प्रभवितुं न चेदेवं देवो न खलु कुशलः स्पन्दितुमपि । अतस्त्वामाराध्यां हरिहरविरञ्चादिभिरपि प्रणन्तुं स्तोतुं वा कथमकृतपुण्यः प्रभवति"
-    }
-   ],
    "intro": "The opening verses declare the supremacy of Shakti and describe her presence in the body.",
    "events": [
     "Shiva, united with Shakti, is able to create; without her he cannot even stir",
@@ -69,7 +57,6 @@
    "original": "Ānanda Laharī (2)",
    "english": "The Sri Chakra and Her Worship",
    "size": "31 verses",
-   "verses": [],
    "intro": "These verses describe the Sri Chakra, the Goddess's mantra and the fruits of devotion.",
    "events": [
     "The Sri Chakra is described as formed of interlocking triangles of Shiva and Shakti",
@@ -103,7 +90,6 @@
    "original": "Saundarya Laharī (1)",
    "english": "Her Form from Crown to Feet",
    "size": "50 verses",
-   "verses": [],
    "intro": "The second part describes the Goddess's form in loving detail, from her crown to her feet.",
    "events": [
     "Her crown of gems, her hair, the parting of her hair are described",
@@ -137,7 +123,6 @@
    "original": "Saundarya Laharī (2)",
    "english": "Surrender and Conclusion",
    "size": "9 verses",
-   "verses": [],
    "intro": "The final verses offer the hymn back to the Goddess in surrender.",
    "events": [
     "The Goddess sits on a couch formed of the gods",

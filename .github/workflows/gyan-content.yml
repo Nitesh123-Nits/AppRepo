@@ -1,7 +1,7 @@
 name: Gyan Kosh content check
 
-# Validates the scripture content model: required sections, chapter fields, verse data,
-# Devanagari generated from IAST, and every cross-reference (concepts, Explore, reading paths).
+# Validates the content model: required sections and chapter fields, summaries only (no verses),
+# and every cross-reference (concepts, Explore, reading paths).
 on:
   push:
     paths: ['apps/gyan-kosh/data/**', 'apps/gyan-kosh/content/**', 'apps/gyan-kosh/tools/**', '.github/workflows/gyan-content.yml']
@@ -15,7 +15,6 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install indic_transliteration
       - name: .gk sources compile to the committed JSON
         run: python3 apps/gyan-kosh/tools/gk_compile.py && git diff --exit-code apps/gyan-kosh/data
       - run: python3 apps/gyan-kosh/tools/build_content.py --check

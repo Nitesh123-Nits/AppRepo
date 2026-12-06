@@ -1,5 +1,5 @@
 // Content layer: loads the structured scripture data, resolves references, and builds the
-// search / retrieval index (source-linked chunks with scripture, chapter and verse metadata).
+// search / retrieval index (source-linked chunks with scripture and chapter metadata).
 const cache = {};
 async function getJSON(path) {
   if (!cache[path]) cache[path] = fetch(path).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); })
@@ -26,10 +26,9 @@ export const C = {
   chapterIndex(book, chId) { return book.chapters.findIndex(c => c.id === chId); }
 };
 
-// "2.47" → chapter "2" (Gita); "1.2.18" → "1.2" (Katha); "6" → "4-8" (Isha mantra ranges); verse refs first.
+// "2.47" → chapter "2" (Gita); "1.2.18" → "1.2" (Katha); "6" → "4-8" (Isha mantra ranges).
 export function resolveRef(book, ref) {
   const r = String(ref).replace(/–.*/, "").trim();
-  for (const ch of book.chapters) if (ch.verses.some(v => v.ref === ref || v.ref.split(/[–-]/)[0] === r)) return ch.id;
   const ids = book.chapters.map(c => c.id);
   const parts = r.split(".");
   for (let n = parts.length - 1; n > 0; n--) { const p = parts.slice(0, n).join("."); if (ids.includes(p)) return p; }
@@ -59,13 +58,11 @@ export async function index() {
     add({ type: "Scripture", title: m.title, text: `${m.blurb} ${m.structure} ${m.attributed} ${m.tags.join(" ")} ${m.sanskrit}`, href: `#/book/${m.id}`, book: m.id });
   }
   for (const b of Object.values(C.books)) {
-    if (b.invocation) addVerse(b, null, b.invocation);
     for (const ch of b.chapters) {
       const href = `#/read/${b.id}/${ch.id}`;
       add({ type: "Chapter", title: `${b.title} · ${ch.num} ${ch.english}`, text: `${ch.original} ${ch.intro} ${ch.message}`, extra: ch.concepts.join(" "), href, book: b.id, ch: ch.id, cite: `${b.title} ${ch.num}` });
       add({ type: "Teaching", title: `${b.title} · ${ch.english}`, text: `${ch.events.join(" ")} ${ch.explanation}`, href, book: b.id, ch: ch.id, cite: `${b.title} ${ch.num}`, chunk: true, quiet: true });
       add({ type: "Lesson", title: `${b.title} · ${ch.english} — practical lessons`, text: ch.lessons.join(" ") + " " + ch.takeaways.join(" "), href, book: b.id, ch: ch.id, cite: `${b.title} ${ch.num}`, chunk: true, quiet: true });
-      for (const v of ch.verses) addVerse(b, ch, v);
     }
     for (const t of b.teachings) {
       const ch = resolveRef(b, t.ref);
@@ -80,10 +77,6 @@ export async function index() {
   }
   for (const q of C.explore.questions) {
     add({ type: "Question", title: q.q, text: `${q.traditional} ${q.schools} ${q.modern}`, extra: q.scripture.map(s => s.text).join(" "), href: `#/explore/${q.id}`, cite: `Explore: ${q.q}`, chunk: true });
-  }
-  function addVerse(b, ch, v) {
-    const chId = ch ? ch.id : b.chapters[0].id;
-    add({ type: "Verse", title: `${b.title} ${v.ref}`, text: `${v.translation} ${v.explanation}`, extra: `${v.iast} ${v.lesson}`, href: `#/read/${b.id}/${chId}?v=${encodeURIComponent(v.ref)}`, book: b.id, ch: chId, ref: v.ref, cite: `${b.title} ${v.ref}`, chunk: true, verse: v });
   }
   // BM25 statistics
   const df = {}; let total = 0;
@@ -143,14 +136,13 @@ export function rank(idx, q, opts = {}) {
   return scored.sort((x, y) => y.s - x.s).slice(0, limit);
 }
 
-// Verse pool for Daily Wisdom: every verse with source reference, in a stable order.
-export async function versePool() {
+// Teaching pool for Daily Wisdom: every teaching of every book, with its source chapter, in a stable order.
+export async function teachingPool() {
   await C.allBooks();
   const pool = [];
   for (const m of C.complete()) {
     const b = C.books[m.id];
-    if (b.invocation) pool.push({ book: b, ch: b.chapters[0], v: b.invocation });
-    for (const ch of b.chapters) for (const v of ch.verses) pool.push({ book: b, ch, v });
+    b.teachings.forEach((t, i) => { const ch = resolveRef(b, t.ref); pool.push({ key: `${b.id}|${i}`, book: b, ch: ch ? C.chapter(b, ch) : null, t }); });
   }
   return pool;
 }

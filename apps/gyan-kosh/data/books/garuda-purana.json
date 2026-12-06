@@ -8,7 +8,7 @@
  "division": "Khanda",
  "structure": "2 main parts: the Purva Khanda (Achara Kanda, about 240 chapters) and the Uttara Khanda, whose Preta Kalpa (Dharma Kanda) deals with death and the afterlife; some editions add a Brahma Kanda. The sections below follow these parts.",
  "numbering": "References use part and chapter; the Preta Kalpa is often printed separately with its own numbering.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Garuda Purana is Vishnu's teaching to his eagle-mount Garuda. Its first part is encyclopaedic — worship, medicine, gems, astrology, ethics (the Garuda Niti) — while its Preta Kalpa describes dying, the soul's journey after death, the realm of Yama, the hells and the funeral and ancestral rites.",
   "composition": "Attributed to Vyasa. Its date is uncertain; scholars place much of it in the late first millennium CE, with later additions.",
@@ -24,7 +24,6 @@
    "original": "Pūrva Khaṇḍa: Pūjā",
    "english": "Worship and Devotion",
    "size": "part 1",
-   "verses": [],
    "intro": "The first part opens with worship of Vishnu and devotional teaching.",
    "events": [
     "Garuda asks Vishnu about creation and worship",
@@ -57,7 +56,6 @@
    "original": "Pūrva Khaṇḍa: Vidyā",
    "english": "Medicine, Gems and Astrology",
    "size": "part 1",
-   "verses": [],
    "intro": "Encyclopaedic chapters on traditional sciences.",
    "events": [
     "Ayurvedic medicine and remedies",
@@ -90,7 +88,6 @@
    "original": "Pūrva Khaṇḍa: Nīti",
    "english": "The Garuda Niti — Practical Ethics",
    "size": "part 1",
-   "verses": [],
    "intro": "Practical wisdom on conduct, friendship and governance.",
    "events": [
     "Advice on choosing friends and avoiding the wicked",
@@ -123,7 +120,6 @@
    "original": "Preta Kalpa: Maraṇa",
    "english": "Signs of Death and Dying",
    "size": "part 2",
-   "verses": [],
    "intro": "The Preta Kalpa begins with the process of dying.",
    "events": [
     "Garuda asks why beings suffer after death",
@@ -156,7 +152,6 @@
    "original": "Preta Kalpa: Yātrā",
    "english": "The Soul's Journey and Yama's Realm",
    "size": "part 2",
-   "verses": [],
    "intro": "The journey of the soul after death to the realm of Yama.",
    "events": [
     "The soul takes a subtle body formed by the funeral offerings",
@@ -189,7 +184,6 @@
    "original": "Preta Kalpa: Naraka",
    "english": "Hells and Their Lessons",
    "size": "part 2",
-   "verses": [],
    "intro": "The hells and the results of wrongdoing are described.",
    "events": [
     "Different hells correspond to different wrongs",
@@ -222,7 +216,6 @@
    "original": "Preta Kalpa: Saṃskāra",
    "english": "Funeral and Ancestral Rites",
    "size": "part 2",
-   "verses": [],
    "intro": "The rites after death, including the thirteen days of mourning.",
    "events": [
     "Cremation and the rites that follow",
@@ -255,7 +248,6 @@
    "original": "Preta Kalpa: Mokṣa",
    "english": "The Way to Liberation",
    "size": "part 2",
-   "verses": [],
    "intro": "The final chapters describe how to be free from the cycle of death and rebirth.",
    "events": [
     "Good deeds and charity lead to higher worlds",

@@ -8,7 +8,7 @@
  "division": "Iyal",
  "structure": "3 books (pals): Aram (Virtue, 38 chapters), Porul (Wealth, 70 chapters), Inbam (Love, 25 chapters) — 133 chapters (adhikarams) of 10 couplets each, 1,330 kurals. The books are grouped into iyals (sections), used as the divisions below.",
  "numbering": "Kural numbers run 1–1,330. Iyal groupings follow the commonly used Parimelazhagar arrangement.",
- "source": "Tamil: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "parts": [
   {
    "title": "Book 1 · Aram (Virtue)",
@@ -50,19 +50,6 @@
    "original": "Pāyiram",
    "english": "Prologue: God, Rain, Renunciates, Virtue",
    "size": "4 chapters",
-   "verses": [
-    {
-     "ref": "1",
-     "orig": "அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு",
-     "lang": "ta",
-     "iast": "akara mudhala ezhuththellām ādhi bhagavan mudhatrē ulagu",
-     "translation": "As the letter 'A' is the first of all letters, so the Primal Lord is the first of the world.",
-     "explanation": "The first kural links language and the cosmos: just as all letters begin with 'A', all the world begins with the Primal Being.",
-     "lesson": "Begin your endeavours by remembering their deepest source.",
-     "key": true,
-     "significance": "The opening couplet of the Tirukkural."
-    }
-   ],
    "intro": "The four opening chapters praise God, rain, the greatness of renunciates and the power of virtue.",
    "events": [
     "As 'A' is first of letters, the Primal Lord is first of the world",
@@ -96,30 +83,6 @@
    "original": "Illaraviyal",
    "english": "Domestic Virtue",
    "size": "20 chapters",
-   "verses": [
-    {
-     "ref": "72",
-     "orig": "அன்பிலார் எல்லாம் தமக்குரியர் அன்புடையார் என்பும் உரியர் பிறர்க்கு",
-     "lang": "ta",
-     "iast": "anbilār ellām thamakkuriyar anbudaiyār enbum uriyar pirarkku",
-     "translation": "The loveless keep everything for themselves; the loving belong to others even to their very bones.",
-     "explanation": "Love turns a person outward. The one who loves gives even what is closest to themselves.",
-     "lesson": "Practise one act of love that costs you something.",
-     "key": true,
-     "significance": "A celebrated couplet on love from the chapter on anbu."
-    },
-    {
-     "ref": "100",
-     "orig": "இனிய உளவாக இன்னாத கூறல் கனியிருப்பக் காய்கவர்ந் தற்று",
-     "lang": "ta",
-     "iast": "iniya ulavāga innādha kūral kaniyiruppak kāykavarndh thatru",
-     "translation": "To speak harsh words when kind ones are at hand is like picking unripe fruit when ripe fruit is there.",
-     "explanation": "A vivid image for the foolishness of harsh speech.",
-     "lesson": "Before speaking, choose the ripe fruit — the kind word.",
-     "key": true,
-     "significance": "The final couplet of the chapter on sweet speech."
-    }
-   ],
    "intro": "Twenty chapters describe the virtues of family life, considered the foundation of society.",
    "events": [
     "The householder supports all others and is praised as the best of those who strive",
@@ -155,7 +118,6 @@
    "original": "Turavaraviyal",
    "english": "Ascetic Virtue",
    "size": "13 chapters",
-   "verses": [],
    "intro": "Thirteen chapters describe the virtues of those who renounce, many of which apply to everyone.",
    "events": [
     "Compassion (arul) is the wealth of wealths",
@@ -191,7 +153,6 @@
    "original": "Ūḻiyal",
    "english": "Destiny",
    "size": "1 chapter",
-   "verses": [],
    "intro": "A single chapter reflects on fate (uzh) and its power.",
    "events": [
     "Fate shapes outcomes in ways effort alone cannot change",
@@ -222,19 +183,6 @@
    "original": "Araciyal",
    "english": "Royalty and Governance",
    "size": "25 chapters",
-   "verses": [
-    {
-     "ref": "391",
-     "orig": "கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக",
-     "lang": "ta",
-     "iast": "karka kasadarak karpavai katrapin nirka adharkuth thaga",
-     "translation": "Learn thoroughly, without flaw, what should be learned; and having learned, live according to it.",
-     "explanation": "Learning is complete only when it shapes conduct.",
-     "lesson": "Apply one thing you learned this week.",
-     "key": true,
-     "significance": "The opening couplet of the chapter on learning."
-    }
-   ],
    "intro": "Twenty-five chapters describe the qualities of a good ruler and the principles of governance.",
    "events": [
     "A ruler needs an army, people, wealth, ministers, allies and fortresses",
@@ -269,7 +217,6 @@
    "original": "Amaicciyal",
    "english": "Ministers and the State",
    "size": "32 chapters",
-   "verses": [],
    "intro": "Thirty-two chapters describe ministers, envoys, speech, action and the qualities of friends and the state.",
    "events": [
     "A good minister is wise, loyal and skilled in speech",
@@ -303,7 +250,6 @@
    "original": "Oḻiviyal",
    "english": "Miscellaneous Matters of Life",
    "size": "13 chapters",
-   "verses": [],
    "intro": "Thirteen chapters address nobility, honour, greatness, courtesy, shame and other aspects of social life.",
    "events": [
     "Nobility, honour, greatness and perfect character are described",
@@ -338,7 +284,6 @@
    "original": "Kaḷaviyal",
    "english": "Love Before Marriage",
    "size": "7 chapters",
-   "verses": [],
    "intro": "Seven chapters portray the beginning of love between a man and a woman, in the conventions of Tamil love poetry.",
    "events": [
     "The lovers meet and recognise beauty and feeling",
@@ -369,7 +314,6 @@
    "original": "Kaṟpiyal",
    "english": "Love in Marriage",
    "size": "18 chapters",
-   "verses": [],
    "intro": "Eighteen chapters portray married love, separation and reunion.",
    "events": [
     "Separation of husband and wife, and the longing it brings",

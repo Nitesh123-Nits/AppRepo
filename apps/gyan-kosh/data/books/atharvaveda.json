@@ -8,7 +8,7 @@
  "division": "Kanda",
  "structure": "20 kandas (books), about 730 hymns and 6,000 verses in the Shaunaka recension; a second recension, the Paippalada, also survives. The sections below group the kandas as commonly described.",
  "numbering": "References use kanda.hymn.verse of the Shaunaka recension.",
- "source": "Sanskrit: Shaunaka recension (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Atharvaveda is the fourth Veda, a collection of hymns for daily life — healing, protection, family, love, agriculture and kingship — alongside deep philosophical hymns on time, the earth, the cosmic pillar and Brahman.",
   "composition": "It is associated with the ancient seer-families of Atharvan and Angiras. It was recognised as a Veda later than the other three; scholars date much of it to roughly 1200–1000 BCE, with some later material.",
@@ -24,7 +24,6 @@
    "original": "Prārthanā",
    "english": "Hymns for Health, Home and Protection",
    "size": "7 kandas",
-   "verses": [],
    "intro": "The first seven books contain mostly short hymns for everyday needs.",
    "events": [
     "Hymns for healing fevers, wounds and other illnesses, invoking herbs and waters",
@@ -58,18 +57,6 @@
    "original": "Mahā-sūkta",
    "english": "Longer Hymns and the Hymn to the Earth",
    "size": "5 kandas",
-   "verses": [
-    {
-     "ref": "12.1.12",
-     "iast": "mātā bhūmiḥ putro'haṃ pṛthivyāḥ",
-     "translation": "The Earth is my mother; I am her son.",
-     "explanation": "The most famous line of the Prithvi Sukta (from the second half of verse 12). The hymn praises the earth's mountains, rivers, plants, peoples and languages, and asks forgiveness for wounding her.",
-     "lesson": "Treat the earth with the care owed to a mother.",
-     "key": true,
-     "significance": "A celebrated expression of reverence for the Earth, often quoted in environmental thought.",
-     "deva": "माता भूमिः पुत्रोऽहं पृथिव्याः"
-    }
-   ],
    "intro": "These books contain longer hymns, including philosophical hymns and the great hymn to the Earth.",
    "events": [
     "Hymns to the cosmic pillar (Skambha, 10.7–8) supporting all the worlds",
@@ -103,7 +90,6 @@
    "original": "Viśeṣa-sūkta",
    "english": "The Sun, Marriage, the Vratya and Funeral Hymns",
    "size": "6 kandas",
-   "verses": [],
    "intro": "These books are each devoted to a single theme.",
    "events": [
     "Kanda 13 praises Rohita, the red sun, as a cosmic power",
@@ -138,7 +124,6 @@
    "original": "Pariśiṣṭa",
    "english": "Supplementary Hymns",
    "size": "2 kandas",
-   "verses": [],
    "intro": "The last two books are later additions.",
    "events": [
     "Kanda 19 contains miscellaneous hymns, including hymns to time and prayers for peace",

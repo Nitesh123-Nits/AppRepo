@@ -1,8 +1,8 @@
 // Gyan Kosh — router and screens.
-import { C, index, rank, resolveRef, versePool, tokens, PRACTICAL_LABELS } from "./content.js";
+import { C, index, rank, resolveRef, teachingPool, tokens, PRACTICAL_LABELS } from "./content.js";
 import { store } from "./store.js";
 import { esc, icon, $, $$, cover, toast, sheet, closeSheet, timeAgo, shareText, LOGO } from "./ui.js";
-import { renderReader, verseHTML, devaLines, applyTheme, readingSettings, tocSheet } from "./reader.js";
+import { renderReader, teachingHTML, applyTheme, readingSettings, tocSheet } from "./reader.js";
 import { retrieve, libraryAnswer, aiAnswer } from "./ask.js";
 
 const main = $("#main"), top = $("#top");
@@ -58,7 +58,7 @@ function dayIndex(n, offset = 0) { const d = new Date(); d.setDate(d.getDate() +
 async function home() {
   setTop({ brand: true, actions: stdActions });
   const last = store.s.last;
-  const pool = await versePool();
+  const pool = await teachingPool();
   const dv = pool[dayIndex(pool.length)];
   let cont = "";
   if (last) {
@@ -70,11 +70,11 @@ async function home() {
   const phil = ["advaita", "vishishtadvaita", "dvaita", "karma-yoga", "bhakti", "jnana", "dhyana"].map(id => C.concept(id));
   main.innerHTML = `<section class="hero"><svg class="motif" viewBox="-40 -40 80 80">${'<circle r="34"/><circle r="24"/><circle r="12"/>'}</svg>
     <div class="eyebrow">Gyan Kosh · ज्ञान कोश</div><h2>Explore the Wisdom of Ancient India</h2>
-    <p>Chapter-by-chapter guides to the Gita, Upanishads and more — with authentic verses, clear explanations and practical lessons.</p></section>
+    <p>Clear, chapter-by-chapter summaries of 52 Hindu scriptures — what each book is about, what every chapter says, and how to apply it.</p></section>
   ${cont}
   <div class="sec"><h2>Daily wisdom</h2><a href="#/daily">More →</a></div>
-  <a class="card daily-card" href="#/daily" style="display:block;text-decoration:none"><div class="eyebrow">${esc(dv.book.title)} ${esc(dv.v.ref)}</div>
-    <div class="deva" lang="sa">${esc(dv.v.orig || devaLines(dv.v.deva))}</div><div>${esc(dv.v.translation)}</div></a>
+  <a class="card daily-card" href="#/daily" style="display:block;text-decoration:none"><div class="eyebrow">${esc(dv.book.title)}</div>
+    <div style="font-family:var(--serif);font-size:22px;line-height:1.3;color:var(--maroon);margin:6px 0">${esc(dv.t.principle)}</div><div class="muted">${esc(dv.t.simple)}</div></a>
   <div class="sec"><h2>Popular scriptures</h2><a href="#/library">Library →</a></div>
   <div class="shelf">${["bhagavad-gita", "katha-upanishad", "ashtavakra-gita", "isha-upanishad", "mandukya-upanishad", "bhagavata-purana", "valmiki-ramayana", "yoga-sutras"].map(id => tile(C.meta(id))).join("")}</div>
   <div class="sec"><h2>Explore by philosophy</h2><a href="#/explore">All →</a></div>
@@ -82,7 +82,7 @@ async function home() {
   <div class="sec"><h2>Reading paths</h2></div>
   <div class="paths">${C.lib.paths.map(p => `<a class="card path" href="#/path/${p.id}"><div class="eyebrow">${p.steps.length} readings</div><h3>${esc(p.title)}</h3><div class="muted small">${esc(p.blurb)}</div></a>`).join("")}</div>
   <div class="sec"><h2>Recently added</h2></div>
-  <div class="list">${C.complete().slice().reverse().map(m => `<a href="#/book/${m.id}"><div style="width:42px;flex:none">${cover(m, C.cat(m.category))}</div><div class="grow"><div class="t">${esc(m.title)}</div><div class="s">${esc(m.structure)}</div></div>${icon("arrow", "")}</a>`).join("")}</div>
+  <div class="list">${C.complete().slice(-6).reverse().map(m => `<a href="#/book/${m.id}"><div style="width:42px;flex:none">${cover(m, C.cat(m.category))}</div><div class="grow"><div class="t">${esc(m.title)}</div><div class="s">${esc(m.structure)}</div></div>${icon("arrow", "")}</a>`).join("")}</div>
   <div class="divider"></div>
   <p class="small muted" style="text-align:center">Summaries are an introduction and do not replace reading the original scriptures.</p>`;
   $$(".list a svg", main).forEach(s => { s.style.cssText = "width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:1.7"; });
@@ -121,7 +121,7 @@ async function bookPage(id, tab = "contents") {
   if (m.status !== "complete") {
     const related = C.complete().filter(b => b.category === m.category || b.id === "bhagavad-gita").slice(0, 3);
     main.innerHTML = `${head}<p class="prose" style="margin-top:18px">${esc(m.blurb)}</p>
-    <div class="notice"><b>Chapter-wise edition in preparation.</b> This scripture's full guide — introduction, every chapter, concepts, teachings, verses and summary — is being prepared and checked. We do not publish summaries or verses until they are verified.</div>
+    <div class="notice"><b>Chapter-wise edition in preparation.</b> This scripture's full guide — introduction, every chapter, concepts, teachings and summary — is being prepared and checked. We do not publish summaries or verses until they are verified.</div>
     <div class="chips">${m.tags.map(t => `<a class="chip" href="#/search?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join("")}</div>
     ${related.length ? `<div class="sec"><h2>Read now</h2></div><div class="shelf">${related.map(tile).join("")}</div>` : ""}`;
     return;
@@ -129,7 +129,7 @@ async function bookPage(id, tab = "contents") {
   const b = await C.book(id);
   const p = store.s.progress[id];
   const startCh = p?.ch && C.chapter(b, p.ch) ? p.ch : b.chapters[0].id;
-  const tabs = [["contents", "Contents"], ["intro", "Introduction"], ["concepts", "Concepts"], ["teachings", "Teachings"], ["practical", "Practical wisdom"], ["verses", "Key verses"], ["summary", "Summary"]];
+  const tabs = [["contents", "Contents"], ["intro", "Introduction"], ["concepts", "Concepts"], ["teachings", "Teachings"], ["practical", "Practical wisdom"], ["summary", "Summary"]];
   main.innerHTML = `${head}
   <p class="prose" style="margin-top:16px">${esc(m.blurb)}</p>
   <div class="row"><a class="btn" href="#/read/${id}/${startCh}${p ? "?resume=1" : ""}">${p ? "Continue reading" : "Start reading"}</a>
@@ -141,7 +141,6 @@ async function bookPage(id, tab = "contents") {
     $$(".tabbar button", main).forEach(x => x.classList.toggle("on", x.dataset.tab === k));
     history.replaceState(null, "", `#/book/${id}/${k}`);
     $("#tabbody").innerHTML = BOOK_TABS[k](b);
-    $$("[data-save-verse]", main).forEach(bindSave); $$("[data-share-verse]", main).forEach(bindShare);
   };
   $$(".tabbar button", main).forEach(x => x.onclick = () => show(x.dataset.tab));
   show(BOOK_TABS[tab] ? tab : "contents");
@@ -160,7 +159,6 @@ const BOOK_TABS = {
     return `<div class="prose"><h3>What is this scripture?</h3><p>${esc(I.what)}</p><h3>Composition and tradition</h3><p>${esc(I.composition)}</p>
     <h3>Historical and philosophical background</h3><p>${esc(I.background)}</p><h3>Importance in Hindu philosophy</h3><p>${esc(I.importance)}</p>
     <h3>Main spiritual message</h3><p>${esc(I.message)}</p><h3>How to approach it</h3><p>${esc(I.approach)}</p></div>
-    ${b.invocation ? `<h3 class="prose" style="color:var(--maroon);font-family:var(--serif);font-size:22px;margin-top:22px">Invocation</h3>${verseHTML(b.invocation, b, { sig: true })}` : ""}
     <div class="notice small">${esc(b.source)}</div>`;
   },
   concepts(b) {
@@ -178,12 +176,6 @@ const BOOK_TABS = {
   practical(b) {
     return `<div class="prose">${Object.entries(b.practical).map(([k, v]) => `<h3>${esc(PRACTICAL_LABELS[k][0].toUpperCase() + PRACTICAL_LABELS[k].slice(1))}</h3><p>${esc(v)}</p>`).join("")}</div>
     <div class="notice small">These are spiritual perspectives, not medical or psychological treatment. If you are struggling, please also reach out to a qualified professional or someone you trust.</div>`;
-  },
-  verses(b) {
-    const keys = [];
-    if (b.invocation?.key) keys.push(b.invocation);
-    b.chapters.forEach(c => c.verses.filter(v => v.key).forEach(v => keys.push(v)));
-    return `<p class="small muted" style="margin-top:14px">Selected verses of special significance. Sanskrit from the traditional text; translations are our own.</p>${keys.map(v => verseHTML(v, b, { sig: true })).join("")}`;
   },
   summary(b) {
     const S = b.summary;
@@ -219,38 +211,39 @@ async function read(bookId, chId, q) {
     { id: "bm", icon: "bookmark", label: "Bookmark chapter", on: bm(), run: () => { const on = store.toggleBookmark(r.book.id, r.ch.id); $("#tb-bm").classList.toggle("on", on); toast(on ? "Bookmarked" : "Bookmark removed"); } }
   ] });
   $("#tb-back").onclick = () => location.hash = `#/book/${r.book.id}`;
-  $$("[data-save-verse]", main).forEach(bindSave); $$("[data-share-verse]", main).forEach(bindShare);
   cleanup = r.cleanup;
 }
 
-function bindSave(b) { b.onclick = () => { const on = store.toggleDaily(b.dataset.saveVerse); b.classList.toggle("on", on); toast(on ? "Saved to your collection" : "Removed from collection"); }; }
-async function bindShare(b) {
+function bindSave(b) { b.onclick = () => { const on = store.toggleDaily(b.dataset.saveTeaching); b.classList.toggle("on", on); toast(on ? "Saved to your collection" : "Removed from collection"); }; }
+function bindShare(b) {
   b.onclick = async () => {
-    const [bk, ref] = b.dataset.shareVerse.split("|");
-    const v = (await versePool()).find(x => x.book.id === bk && x.v.ref === ref);
-    if (v) shareText(`${v.book.title} ${ref}`, `${v.v.orig || v.v.deva}\n\n${v.v.iast}\n\n"${v.v.translation}"\n— ${v.book.title} ${ref}`);
+    const x = (await teachingPool()).find(y => y.key === b.dataset.shareTeaching);
+    if (x) shareText(x.book.title, `${x.t.principle}
+
+${x.t.simple}
+
+Practice: ${x.t.apply}
+— ${x.book.title}${x.ch ? `, ${x.ch.english}` : ""}`);
   };
 }
 
 // ---------- Daily wisdom ----------
 async function daily(q) {
   setTop({ title: "Daily Wisdom", actions: stdActions });
-  const pool = await versePool();
+  const pool = await teachingPool();
   const off = +(q.get("d") || 0);
   const item = pool[dayIndex(pool.length, off)];
   const date = new Date(); date.setDate(date.getDate() + off);
-  const savedKeys = store.s.savedDaily;
-  const saved = savedKeys.map(k => pool.find(x => `${x.book.id}|${x.v.ref}` === k)).filter(Boolean);
+  const saved = store.s.savedDaily.map(k => pool.find(x => x.key === k)).filter(Boolean);
   main.innerHTML = `<div class="row" style="justify-content:space-between;margin:8px 0 2px">
     <a class="chip" href="#/daily?d=${off - 1}">← Earlier</a><div class="eyebrow">${date.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</div>
     ${off < 0 ? `<a class="chip" href="#/daily?d=${off + 1}">Later →</a>` : `<span style="width:80px"></span>`}</div>
-  <div class="reader">${verseHTML(item.v, item.book, { sig: true })}</div>
-  <div class="row" style="justify-content:space-between"><span class="small muted">Source: <a class="ref" href="#/read/${item.book.id}/${item.ch.id}?v=${encodeURIComponent(item.v.ref)}">${esc(item.book.title)} ${esc(item.v.ref)}</a> · ${esc(item.ch.english)}</span></div>
+  <div class="reader">${teachingHTML(item)}</div>
   <div class="sec"><h2>Saved teachings</h2><span class="small muted">${saved.length}</span></div>
-  ${saved.length ? `<div class="list">${saved.map(x => `<a href="#/read/${x.book.id}/${x.ch.id}?v=${encodeURIComponent(x.v.ref)}"><span class="grow"><span class="t">${esc(x.book.title)} ${esc(x.v.ref)}</span><br><span class="s">${esc(x.v.translation)}</span></span></a>`).join("")}</div>`
-    : `<div class="empty small">Tap ${icon("heart")} on any verse to save it here.</div>`}`;
-  $$("[data-save-verse]", main).forEach(b => { bindSave(b); b.addEventListener("click", () => setTimeout(() => daily(q), 300)); });
-  $$("[data-share-verse]", main).forEach(bindShare);
+  ${saved.length ? `<div class="list">${saved.map(x => `<a href="${x.ch ? `#/read/${x.book.id}/${x.ch.id}` : `#/book/${x.book.id}/teachings`}"><span class="grow"><span class="t">${esc(x.t.principle)}</span><br><span class="s">${esc(x.book.title)}${x.ch ? ` · ${esc(x.ch.english)}` : ""}</span></span></a>`).join("")}</div>`
+    : `<div class="empty small">Tap ${icon("heart")} on a daily teaching to save it here.</div>`}`;
+  $$("[data-save-teaching]", main).forEach(b => { bindSave(b); b.addEventListener("click", () => setTimeout(() => daily(q), 300)); });
+  $$("[data-share-teaching]", main).forEach(bindShare);
 }
 
 // ---------- Explore wisdom ----------
@@ -267,7 +260,7 @@ async function question(id) {
   setTop({ title: "Explore Wisdom", back: true, actions: stdActions });
   const P = (color, title, body) => `<section class="persp"><h3><span class="dot" style="background:${color}"></span>${title}</h3>${body}</section>`;
   main.innerHTML = `<h2 style="font-size:30px;margin:12px 0 4px">${esc(q.q)}</h2>
-  ${P("var(--maroon)", "What the scriptures say", `<ul>${q.scripture.map(s => `<li>${esc(s.text)} — ${refLink(s.ref)}</li>`).join("")}</ul><p class="small muted" style="margin:6px 0 0">Paraphrased from the verses; open a reference to read the verse in full.</p>`)}
+  ${P("var(--maroon)", "What the scriptures say", `<ul>${q.scripture.map(s => `<li>${esc(s.text)} — ${refLink(s.ref)}</li>`).join("")}</ul><p class="small muted" style="margin:6px 0 0">Paraphrased from the texts; open a reference to read that chapter's summary.</p>`)}
   ${P("var(--saffron)", "Traditional interpretation", `<p style="margin:0">${esc(q.traditional)}</p>`)}
   ${P("var(--gold)", "Where the schools differ", `<p style="margin:0">${esc(q.schools)}</p>`)}
   ${P("var(--mute)", "A modern explanation", `<p style="margin:0">${esc(q.modern)}</p>`)}
@@ -278,12 +271,10 @@ async function question(id) {
 async function concept(id) {
   const c = C.concept(id); if (!c) throw new Error("Unknown concept");
   setTop({ title: c.term, back: true, actions: stdActions });
-  const idx = await index();
-  const related = rank(idx, `${c.term} ${c.keywords.join(" ")}`).filter(h => h.d.type === "Verse").slice(0, 4);
   main.innerHTML = `<div class="eyebrow" style="margin-top:12px">Concept</div><h2 style="font-size:34px">${esc(c.term)}</h2><div class="skt muted" style="font-family:var(--serif);font-style:italic;font-size:18px">${esc(c.iast)} · ${esc(c.short)}</div>
   <div class="prose" style="margin-top:12px"><p>${esc(c.simple)}</p><h3>An example</h3><p>${esc(c.example)}</p><h3>How traditions understand it</h3><p>${esc(c.schools)}</p>
   <h3>Where to read about it</h3><p>${c.refs.map(refLink).join(" · ")}</p></div>
-  ${related.length ? `<div class="sec"><h2>Related verses</h2></div>${related.map(h => verseHTML(h.d.verse, C.books[h.d.book], { noActs: true })).join("")}` : ""}`;
+`;
 }
 
 // ---------- Ask the Scriptures ----------
@@ -340,11 +331,11 @@ async function search(q) {
     const words = tokens(text);
     const mark = s => { let h = esc(s); for (const w of words) h = h.replace(new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\w*)`, "gi"), "<em>$1</em>"); return h; };
     if (!hits.length) { out.innerHTML = `<div class="empty">${icon("search")}<p>No results for “${esc(text)}”.</p><a class="btn ghost" href="#/ask?q=${encodeURIComponent(text)}">Ask the Scriptures instead</a></div>`; return; }
-    const order = ["Scripture", "Concept", "Question", "Chapter", "Verse", "Teaching", "Lesson", "Practical wisdom"];
+    const order = ["Scripture", "Concept", "Question", "Chapter", "Teaching", "Lesson", "Practical wisdom"];
     const groups = {}; hits.forEach(h => (groups[h.d.type] ||= []).push(h));
     const best = k => Math.max(...groups[k].map(h => h.s)) * (k === "Scripture" || k === "Concept" ? 1.15 : 1);
     out.innerHTML = order.filter(k => groups[k]).sort((a, b) => best(b) - best(a)).map(k => `<div class="sec" style="margin-top:18px"><h2 style="font-size:20px">${k === "Scripture" ? "Scriptures" : k + (k.endsWith("s") || k.endsWith("m") ? "" : "s")}</h2><span class="small muted">${groups[k].length}</span></div>
-      ${groups[k].slice(0, k === "Verse" ? 10 : 6).map(h => `<a class="res" href="${h.d.href}"><div class="k">${esc(h.d.type)}</div><div class="t">${mark(h.d.title)}</div><div class="s">${mark(h.d.text.slice(0, 240))}</div></a>`).join("")}`).join("");
+      ${groups[k].slice(0, 6).map(h => `<a class="res" href="${h.d.href}"><div class="k">${esc(h.d.type)}</div><div class="t">${mark(h.d.title)}</div><div class="s">${mark(h.d.text.slice(0, 240))}</div></a>`).join("")}`).join("");
   };
   let t; input.oninput = () => { clearTimeout(t); t = setTimeout(run, 160); };
   $$("[data-t]", main).forEach(b => b.onclick = () => { input.value = b.dataset.t; run(); });
@@ -398,7 +389,7 @@ async function profile() {
   main.innerHTML = `<div class="card" style="margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px">
     <div><div style="font-family:var(--serif);font-size:30px;color:var(--maroon)">${read}</div><div class="small muted">chapters read</div></div>
     <div><div style="font-family:var(--serif);font-size:30px;color:var(--maroon)">${S.highlights.length}</div><div class="small muted">highlights</div></div>
-    <div><div style="font-family:var(--serif);font-size:30px;color:var(--maroon)">${S.savedDaily.length}</div><div class="small muted">saved verses</div></div></div>
+    <div><div style="font-family:var(--serif);font-size:30px;color:var(--maroon)">${S.savedDaily.length}</div><div class="small muted">saved teachings</div></div></div>
   <div class="list" style="margin-top:10px">
     <a href="#/saved">${icon("bookmark")}<span class="grow t">Bookmarks, highlights & notes</span></a>
     <a href="#/history">${icon("clock")}<span class="grow t">Reading history</span></a>
@@ -448,7 +439,7 @@ async function exportBackup() {
 async function about() {
   setTop({ title: "About", back: true });
   main.innerHTML = `<div style="text-align:center;margin:18px 0"><div style="width:72px;margin:0 auto">${LOGO}</div><h2 style="font-size:32px;margin-top:8px">Gyan Kosh</h2><p class="muted" style="margin:4px 0">ज्ञान कोश · A treasury of wisdom</p></div>
-  <div class="prose"><p>Gyan Kosh makes Hindu scriptures approachable through chapter-by-chapter guides, authentic verses, clear explanations and practical lessons — while respecting the depth of the original texts and the diversity of Hindu traditions.</p>
+  <div class="prose"><p>Gyan Kosh makes Hindu scriptures approachable through clear chapter-by-chapter summaries, explanations of key ideas and practical lessons — while respecting the depth of the original texts and the diversity of Hindu traditions.</p>
   <h3>Sources & copyright</h3>${C.lib.sources.map(s => `<p><b>${esc(s.label)}.</b> ${esc(s.note)}</p>`).join("")}
   <h3>How we handle interpretation</h3><p>Traditional accounts (such as authorship by Vyasa) are labelled as traditional. Where Advaita, Vishishtadvaita, Dvaita and other schools differ, we say so rather than presenting them as one view.</p>
   <h3>Library status</h3><p>${C.complete().length} of ${C.lib.books.length} scriptures have complete chapter-wise editions. Very large works (the Puranas, epics and Vedas) are summarised by their traditional books — skandhas, parvas, kandas, mandalas — rather than every one of their hundreds of chapters.</p>

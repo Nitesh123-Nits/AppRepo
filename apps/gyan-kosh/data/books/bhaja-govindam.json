@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "About 31 verses (33 in some editions) in three traditional groups: the Dvadasha-manjarika (12 verses, attributed to Shankara), the Chaturdasha-manjarika (14 verses, attributed to his disciples), and concluding verses.",
  "numbering": "Verse numbers follow the common 31-verse text; editions differ in order and count after verse 12.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "Bhaja Govindam, also called Moha Mudgara ('the hammer that shatters delusion'), is a short, rhythmic hymn urging the mind to turn from the endless pursuit of wealth, status and pleasure to devotion and discrimination before life slips away.",
   "composition": "Tradition says Adi Shankaracharya composed it in Varanasi on seeing an old scholar laboriously memorising rules of grammar; his fourteen disciples each added a verse. Modern scholars are unsure how much is by Shankara himself; treat this as the traditional account.",
@@ -24,38 +24,6 @@
    "original": "Dvādaśa-mañjarikā",
    "english": "Twelve Verses Against Delusion",
    "size": "12 verses",
-   "verses": [
-    {
-     "ref": "1",
-     "iast": "bhaja govindaṃ bhaja govindaṃ govindaṃ bhaja mūḍhamate | samprāpte sannihite kāle nahi nahi rakṣati ḍukṛñkaraṇe",
-     "translation": "Worship Govinda, worship Govinda, worship Govinda, O foolish mind! When the appointed time of death arrives, the rules of grammar will certainly not save you.",
-     "explanation": "'Dukrin karane' is a grammatical rule, standing for any learning pursued for its own sake. The refrain recalls the mind to what matters.",
-     "lesson": "Ask what you are spending your days learning, and why.",
-     "key": true,
-     "significance": "The refrain that gives the hymn its name.",
-     "deva": "भज गोविन्दं भज गोविन्दं गोविन्दं भज मूढमते । सम्प्राप्ते सन्निहिते काले नहि नहि रक्षति डुकृञ्करणे"
-    },
-    {
-     "ref": "2",
-     "iast": "mūḍha jahīhi dhanāgamatṛṣṇāṃ kuru sadbuddhiṃ manasi vitṛṣṇām | yallabhase nijakarmopāttaṃ vittaṃ tena vinodaya cittam",
-     "translation": "O fool, give up the thirst to amass wealth; create in your mind good thoughts free from craving. Be content with the wealth you gain through your own work.",
-     "explanation": "The verse does not reject earning; it rejects endless craving. Honest work and contentment go together.",
-     "lesson": "Earn honestly and practise contentment.",
-     "key": true,
-     "significance": "A classic teaching on contentment.",
-     "deva": "मूढ जहीहि धनागमतृष्णां कुरु सद्बुद्धिं मनसि वितृष्णाम् । यल्लभसे निजकर्मोपात्तं वित्तं तेन विनोदय चित्तम्"
-    },
-    {
-     "ref": "9",
-     "iast": "satsaṅgatve nissaṅgatvaṃ nissaṅgatve nirmohatvam | nirmohatve niścalatattvaṃ niścalatattve jīvanmuktiḥ",
-     "translation": "From good company comes non-attachment; from non-attachment, freedom from delusion; from freedom from delusion, steadiness in truth; from steadiness in truth, liberation while living.",
-     "explanation": "A ladder of four steps starting with something simple: the company we keep.",
-     "lesson": "Choose your company carefully; it shapes everything.",
-     "key": true,
-     "significance": "Perhaps the best-known verse on the power of satsanga.",
-     "deva": "सत्सङ्गत्वे निस्सङ्गत्वं निस्सङ्गत्वे निर्मोहत्वम् । निर्मोहत्वे निश्चलतत्त्वं निश्चलतत्त्वे जीवन्मुक्तिः"
-    }
-   ],
    "intro": "The first twelve verses, traditionally Shankara's own, shake the mind out of its distractions.",
    "events": [
     "Worship Govinda, O foolish mind; when death comes, grammar rules will not save you",
@@ -91,18 +59,6 @@
    "original": "Caturdaśa-mañjarikā",
    "english": "Fourteen Verses of the Disciples",
    "size": "14 verses",
-   "verses": [
-    {
-     "ref": "21",
-     "iast": "punarapi jananaṃ punarapi maraṇaṃ punarapi jananī jaṭhare śayanam | iha saṃsāre bahudustāre kṛpayā'pāre pāhi murāre",
-     "translation": "Again birth, again death, again lying in a mother's womb. This world is very hard to cross; save me, O Murari, by your boundless grace.",
-     "explanation": "A heartfelt prayer that combines the Advaita insight into samsara with devotion to Krishna (Murari).",
-     "lesson": "When life feels like a cycle, ask for grace rather than despair.",
-     "key": true,
-     "significance": "A widely sung verse on samsara and grace.",
-     "deva": "पुनरपि जननं पुनरपि मरणं पुनरपि जननी जठरे शयनम् । इह संसारे बहुदुस्तारे कृपयाऽपारे पाहि मुरारे"
-    }
-   ],
    "intro": "Fourteen verses, traditionally contributed by Shankara's disciples, deepen the call.",
    "events": [
     "Why worry about wife and wealth? Is there no one to guide you?",
@@ -139,7 +95,6 @@
    "original": "Upasaṃhāra",
    "english": "Concluding Verses",
    "size": "5 verses",
-   "verses": [],
    "intro": "The final verses summarise the practice and the promise.",
    "events": [
     "Sing the Gita and the thousand names of Vishnu; meditate on the Lord's form; keep company with the good; give wealth to the needy",

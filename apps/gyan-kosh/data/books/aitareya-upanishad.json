@@ -8,7 +8,7 @@
  "division": "Chapter",
  "structure": "3 chapters (the first in 3 sections), prose. Part of the Aitareya Aranyaka (2.4–2.6) of the Rigveda.",
  "numbering": "References use chapter.mantra (Shankara's numbering also adds a section number, e.g. 3.1.3).",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Aitareya Upanishad tells how the one Self created the worlds, the cosmic Person and the human body, and entered the body as consciousness. It ends by identifying that consciousness with Brahman: 'prajnanam brahma'.",
   "composition": "It belongs to the Aitareya Aranyaka of the Rigveda, traditionally associated with the sage Mahidasa Aitareya. It is shruti; its date is generally placed among the older principal Upanishads.",
@@ -24,18 +24,6 @@
    "original": "Prathama Adhyāya",
    "english": "Creation and the Self's Entry",
    "size": "3 sections",
-   "verses": [
-    {
-     "ref": "1.1.1",
-     "iast": "ātmā vā idameka evāgra āsīt | nānyatkiñcana miṣat",
-     "translation": "In the beginning, all this was the Self alone; nothing else whatsoever was active.",
-     "explanation": "The account begins with unity. Everything that follows unfolds from this one Self.",
-     "lesson": "Remember that the many forms of life share one origin.",
-     "key": true,
-     "significance": "The opening statement of this creation account.",
-     "deva": "आत्मा वा इदमेक एवाग्र आसीत् । नान्यत्किञ्चन मिषत्"
-    }
-   ],
    "intro": "The one Self brings forth the worlds, the cosmic Person, the senses and food, and then enters the body.",
    "events": [
     "In the beginning the Self alone existed; nothing else blinked",
@@ -68,7 +56,6 @@
    "original": "Dvitīya Adhyāya",
    "english": "The Three Births",
    "size": "prose",
-   "verses": [],
    "intro": "The second chapter describes the three births of a person.",
    "events": [
     "The first birth is conception, as the father's essence enters the mother",
@@ -102,18 +89,6 @@
    "original": "Tṛtīya Adhyāya",
    "english": "Who Is This Self?",
    "size": "prose",
-   "verses": [
-    {
-     "ref": "3.3",
-     "iast": "sarvaṃ tatprajñānetraṃ prajñāne pratiṣṭhitaṃ prajñānetro lokaḥ prajñā pratiṣṭhā prajñānaṃ brahma",
-     "translation": "All this is guided by consciousness and established in consciousness. The world has consciousness as its eye; consciousness is its foundation. Consciousness is Brahman.",
-     "explanation": "The final answer to 'who is this Self?' Every faculty and every being is grounded in consciousness, and that consciousness is the ultimate reality. (Cited as 3.1.3 in Shankara's numbering.)",
-     "lesson": "Notice that every experience depends on awareness.",
-     "key": true,
-     "significance": "Contains the mahavakya 'prajnanam brahma', the great statement of the Rigveda.",
-     "deva": "सर्वं तत्प्रज्ञानेत्रं प्रज्ञाने प्रतिष्ठितं प्रज्ञानेत्रो लोकः प्रज्ञा प्रतिष्ठा प्रज्ञानं ब्रह्म"
-    }
-   ],
    "intro": "The Upanishad ends by asking what the Self is, and answers: consciousness is Brahman.",
    "events": [
     "The seekers ask: who is this Self we worship?",

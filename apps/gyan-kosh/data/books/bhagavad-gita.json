@@ -8,7 +8,7 @@
  "division": "Chapter",
  "structure": "18 chapters, 700 verses, within the Bhishma Parva (chapters 23–40) of the Mahabharata",
  "numbering": "Verse numbers follow the common 700-verse text (Gita Press, Gorakhpur; the numbering used by Shankara). Some editions add a verse at the start of chapter 13, so chapter 13 references there run one higher.",
- "source": "Sanskrit: traditional vulgate text (public domain). Titles, translations, summaries and explanations are original to Gyan Kosh.",
+ "source": "Titles, summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Bhagavad Gita is a 700-verse dialogue between Krishna and the warrior-prince Arjuna, set on the battlefield of Kurukshetra moments before the great war of the Mahabharata. Arjuna collapses in grief and doubt; Krishna's answer becomes a complete teaching on duty, the Self, action, devotion, meditation and liberation.",
   "composition": "Tradition attributes the Gita, like the whole Mahabharata, to the sage Vyasa, with the dialogue narrated by Sanjaya to the blind king Dhritarashtra. Modern scholars generally date its composition to roughly the last centuries BCE, though dates are debated. Treat the battlefield setting as the traditional account.",
@@ -38,18 +38,6 @@
     "Kurukshetra as dharmakshetra — the field where right action is tested"
    ],
    "message": "The spiritual search often begins when our usual certainties collapse.",
-   "verses": [
-    {
-     "ref": "1.1",
-     "iast": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ | māmakāḥ pāṇḍavāścaiva kimakurvata sañjaya",
-     "translation": "Dhritarashtra said: On the field of dharma, at Kurukshetra, gathered and eager to fight — what did my sons and the sons of Pandu do, O Sanjaya?",
-     "explanation": "The Gita opens with a blind king's anxious question. Calling the battlefield a 'field of dharma' signals that the coming war is also a test of right action. The phrase 'my sons and the Pandavas' already shows the divided, partial love that drives the tragedy.",
-     "lesson": "Notice where 'mine' versus 'theirs' is shaping how you see a situation.",
-     "key": true,
-     "significance": "The first verse of the Gita; many teachers read the 'field of dharma' as the human body and life itself, where every choice is a contest between higher and lower impulses.",
-     "deva": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः । मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय"
-    }
-   ],
    "explanation": "Arjuna's arguments are not cowardice in the ordinary sense; they sound compassionate and even religious. But the text presents them as grief mixed with confusion — he is reasoning from attachment rather than clarity. The chapter is called a 'yoga' because honest despair is the doorway to the teaching that follows.",
    "lessons": [
     "A crisis that stops you in your tracks can be the start of real inquiry.",
@@ -85,38 +73,6 @@
     "Sthitaprajna — one of steady wisdom"
    ],
    "message": "You are the imperishable Self; act with an even mind, without being bound by results.",
-   "verses": [
-    {
-     "ref": "2.20",
-     "iast": "na jāyate mriyate vā kadācinnāyaṃ bhūtvā bhavitā vā na bhūyaḥ | ajo nityaḥ śāśvato'yaṃ purāṇo na hanyate hanyamāne śarīre",
-     "translation": "It is never born, nor does it ever die; having been, it will not cease to be. Unborn, eternal, everlasting and ancient, it is not slain when the body is slain.",
-     "explanation": "Krishna's first answer to grief is to show Arjuna what he truly is. The Self does not have the life-story of the body. A closely related verse appears in the Katha Upanishad (1.2.18), showing the Gita's roots in Upanishadic teaching.",
-     "lesson": "When facing loss, remember that what you most deeply are is not what changes.",
-     "key": true,
-     "significance": "The classic statement of the Self's immortality in Hindu thought.",
-     "deva": "न जायते म्रियते वा कदाचिन्नायं भूत्वा भविता वा न भूयः । अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे"
-    },
-    {
-     "ref": "2.47",
-     "iast": "karmaṇyevādhikāraste mā phaleṣu kadācana | mā karmaphalaheturbhūrmā te saṅgo'stvakarmaṇi",
-     "translation": "Your right is to the action alone, never to its fruits. Do not let the fruit of action be your motive, and do not be attached to inaction.",
-     "explanation": "This is the heart of karma yoga. It does not say results don't matter or that you should not plan; it says your control and responsibility lie in the doing. Craving for a particular outcome creates anxiety and bondage, while giving up action altogether is no solution either.",
-     "lesson": "Put full effort into what is in your hands today and let go of demanding a specific result.",
-     "key": true,
-     "significance": "Probably the most quoted verse of the Gita; the core formula of selfless action.",
-     "deva": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि"
-    },
-    {
-     "ref": "2.62–63",
-     "iast": "dhyāyato viṣayānpuṃsaḥ saṅgasteṣūpajāyate | saṅgātsañjāyate kāmaḥ kāmātkrodho'bhijāyate || krodhādbhavati sammohaḥ sammohātsmṛtivibhramaḥ | smṛtibhraṃśādbuddhināśo buddhināśātpraṇaśyati",
-     "translation": "When a person dwells on objects of the senses, attachment to them arises. From attachment comes desire, and from desire comes anger. From anger comes delusion; from delusion, confusion of memory; from loss of memory, the ruin of discernment; and with discernment lost, one is ruined.",
-     "explanation": "A precise chain of cause and effect: it starts with what we let the mind dwell on. Each link makes the next more likely. The practical point is that it is easiest to break the chain at the first link — attention.",
-     "lesson": "Guard what you repeatedly think about; that is where attachment and anger begin.",
-     "key": true,
-     "significance": "A psychological map of how attachment leads to self-destruction, quoted across traditions.",
-     "deva": "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते । सङ्गात्सञ्जायते कामः कामात्क्रोधोऽभिजायते ॥ क्रोधाद्भवति सम्मोहः सम्मोहात्स्मृतिविभ्रमः । स्मृतिभ्रंशाद्बुद्धिनाशो बुद्धिनाशात्प्रणश्यति"
-    }
-   ],
    "explanation": "Chapter 2 moves on two levels. Philosophically, Krishna separates the unchanging Self from the changing body and mind (the 'Samkhya' or knowledge part). Practically, he introduces yoga as skill and evenness in action. The closing description of the sthitaprajna — someone content in the Self, unshaken by pleasure and pain, who withdraws the senses like a tortoise draws in its limbs — gives the ideal the rest of the Gita develops.",
    "lessons": [
     "Separate your sense of self from changing circumstances.",
@@ -152,36 +108,6 @@
     "Svadharma"
    ],
    "message": "Act without attachment, as an offering, for the good of all.",
-   "verses": [
-    {
-     "ref": "3.19",
-     "iast": "tasmādasaktaḥ satataṃ kāryaṃ karma samācara | asakto hyācarankarma paramāpnoti pūruṣaḥ",
-     "translation": "Therefore, without attachment, always perform the work that has to be done; by acting without attachment a person attains the highest.",
-     "explanation": "Liberation is not reached by running away from work but by changing the inner relationship to it. 'The work that has to be done' points to duty, not to whatever we happen to like.",
-     "lesson": "Do the necessary task fully, without clinging to praise or reward.",
-     "key": false,
-     "deva": "तस्मादसक्तः सततं कार्यं कर्म समाचर । असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः"
-    },
-    {
-     "ref": "3.21",
-     "iast": "yadyadācarati śreṣṭhastattadevetaro janaḥ | sa yatpramāṇaṃ kurute lokastadanuvartate",
-     "translation": "Whatever a leading person does, others follow; whatever standard they set, the world follows.",
-     "explanation": "Krishna reminds Arjuna that his conduct has influence beyond himself. This is a teaching on leadership through example.",
-     "lesson": "Your behaviour sets a standard for people who look up to you — at work and at home.",
-     "key": false,
-     "deva": "यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः । स यत्प्रमाणं कुरुते लोकस्तदनुवर्तते"
-    },
-    {
-     "ref": "3.35",
-     "iast": "śreyānsvadharmo viguṇaḥ paradharmātsvanuṣṭhitāt | svadharme nidhanaṃ śreyaḥ paradharmo bhayāvahaḥ",
-     "translation": "Better is one's own duty, even imperfectly done, than another's duty done well. Better is death in one's own duty; another's duty is full of danger.",
-     "explanation": "Each person has a path fitted to their nature and situation. Imitating someone else's role, however attractive, creates inner conflict. This idea returns in 18.47.",
-     "lesson": "Do your own work honestly instead of comparing yourself with someone else's path.",
-     "key": true,
-     "significance": "The central statement of svadharma; interpreted traditionally in terms of varna duties and by many modern readers in terms of individual nature and calling.",
-     "deva": "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् । स्वधर्मे निधनं श्रेयः परधर्मो भयावहः"
-    }
-   ],
    "explanation": "Krishna argues on several levels: nature forces everyone to act; the body cannot even be maintained without action; the cosmic order runs on mutual offering; and the wise must set an example. The real problem is not action but desire. The chapter ends by locating desire in the senses, mind and intellect and urging Arjuna to master it by knowing the Self, which is higher than all three.",
    "lessons": [
     "Turn routine work into an offering by changing your motive.",
@@ -217,37 +143,6 @@
     "Guru — learning through humility, inquiry and service"
    ],
    "message": "Knowledge burns away the binding power of action.",
-   "verses": [
-    {
-     "ref": "4.7",
-     "iast": "yadā yadā hi dharmasya glānirbhavati bhārata | abhyutthānamadharmasya tadātmānaṃ sṛjāmyaham",
-     "translation": "Whenever dharma declines and adharma rises, O Bharata, then I manifest myself.",
-     "explanation": "Krishna states the purpose of divine incarnation. Theistic schools read this literally as the doctrine of avatars; some also read it inwardly — the divine awakens within when life loses its balance.",
-     "lesson": "When things fall into disorder, become an agent of restoring balance rather than a spectator.",
-     "key": true,
-     "significance": "The foundational verse for the doctrine of avatars.",
-     "deva": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्"
-    },
-    {
-     "ref": "4.8",
-     "iast": "paritrāṇāya sādhūnāṃ vināśāya ca duṣkṛtām | dharmasaṃsthāpanārthāya sambhavāmi yuge yuge",
-     "translation": "To protect the good, to destroy wrongdoing, and to establish dharma firmly, I come into being age after age.",
-     "explanation": "This completes 4.7, giving three reasons for incarnation. 'Age after age' expresses the cyclical view of time in Hindu thought.",
-     "lesson": "Protecting what is good is as important as opposing what is wrong.",
-     "key": true,
-     "significance": "Read together with 4.7 as the Gita's statement of divine intervention in history.",
-     "deva": "परित्राणाय साधूनां विनाशाय च दुष्कृताम् । धर्मसंस्थापनार्थाय सम्भवामि युगे युगे"
-    },
-    {
-     "ref": "4.38",
-     "iast": "na hi jñānena sadṛśaṃ pavitramiha vidyate | tatsvayaṃ yogasaṃsiddhaḥ kālenātmani vindati",
-     "translation": "Nothing in this world purifies like knowledge. One perfected in yoga finds it within oneself in time.",
-     "explanation": "Knowledge here means direct understanding of the Self, not information. It comes 'in time' through practice — it cannot be rushed.",
-     "lesson": "Be patient with your inner growth; understanding matures through steady practice.",
-     "key": false,
-     "deva": "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते । तत्स्वयं योगसंसिद्धः कालेनात्मनि विन्दति"
-    }
-   ],
    "explanation": "The chapter links the teaching to tradition and to Krishna's divine identity, then deepens karma yoga. Seeing 'inaction in action' means recognising that the true Self does not act even while the body works; seeing 'action in inaction' means recognising that mere idleness is still action driven by nature. With that knowledge, work no longer binds, just as roasted seeds no longer sprout.",
    "lessons": [
     "Learn from those who have walked the path — with humility and real questions.",
@@ -282,27 +177,6 @@
     "Brahma-nirvana — the peace of Brahman"
    ],
    "message": "Renunciation is an inner state, not an outer withdrawal.",
-   "verses": [
-    {
-     "ref": "5.10",
-     "iast": "brahmaṇyādhāya karmāṇi saṅgaṃ tyaktvā karoti yaḥ | lipyate na sa pāpena padmapatramivāmbhasā",
-     "translation": "One who acts, offering all actions to Brahman and giving up attachment, is not touched by sin, as a lotus leaf is untouched by water.",
-     "explanation": "The lotus grows in water yet its leaf stays dry. This image captures the Gita's ideal: fully in the world, not stained by it.",
-     "lesson": "Engage fully with the world without letting it soak into your sense of who you are.",
-     "key": true,
-     "significance": "The lotus-leaf image is among the best-known symbols of non-attachment in Indian thought.",
-     "deva": "ब्रह्मण्याधाय कर्माणि सङ्गं त्यक्त्वा करोति यः । लिप्यते न स पापेन पद्मपत्रमिवाम्भसा"
-    },
-    {
-     "ref": "5.18",
-     "iast": "vidyāvinayasampanne brāhmaṇe gavi hastini | śuni caiva śvapāke ca paṇḍitāḥ samadarśinaḥ",
-     "translation": "The wise see with an equal eye a learned and humble Brahmin, a cow, an elephant, a dog and an outcaste.",
-     "explanation": "The wise do not deny outward differences; they see the same Self in every being. The verse deliberately lists beings ranked very differently by society.",
-     "lesson": "Treat every person with the same basic dignity, whatever their status.",
-     "key": false,
-     "deva": "विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि । शुनि चैव श्वपाके च पण्डिताः समदर्शिनः"
-    }
-   ],
    "explanation": "Krishna dissolves the apparent choice. Outer renunciation without inner detachment fails, while action without attachment already contains renunciation. 'Samkhya and yoga are one,' he says — only the immature think otherwise. The wise rest in Brahman, equal-minded towards all, and find a happiness that does not depend on contact with objects.",
    "lessons": [
     "You don't have to leave your job or family to grow spiritually.",
@@ -338,37 +212,6 @@
     "Self as friend and enemy"
    ],
    "message": "The mind can be trained through practice and detachment, and no sincere effort is ever wasted.",
-   "verses": [
-    {
-     "ref": "6.5",
-     "iast": "uddharedātmanātmānaṃ nātmānamavasādayet | ātmaiva hyātmano bandhurātmaiva ripurātmanaḥ",
-     "translation": "Lift yourself by yourself; do not let yourself sink. You alone are your own friend, and you alone are your own enemy.",
-     "explanation": "Responsibility for growth lies with us. The same mind that drags us down can become our greatest ally once it is disciplined.",
-     "lesson": "Start one small habit today that your future self will thank you for.",
-     "key": true,
-     "significance": "A key verse on self-effort and self-responsibility.",
-     "deva": "उद्धरेदात्मनात्मानं नात्मानमवसादयेत् । आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः"
-    },
-    {
-     "ref": "6.19",
-     "iast": "yathā dīpo nivātastho neṅgate sopamā smṛtā | yogino yatacittasya yuñjato yogamātmanaḥ",
-     "translation": "As a lamp in a windless place does not flicker — that is the image used for the disciplined mind of a yogi absorbed in meditation on the Self.",
-     "explanation": "A vivid picture of a settled mind: still, bright and steady. It is a description of the goal, not a demand to achieve it immediately.",
-     "lesson": "Create 'windless places' in your day — a few quiet minutes free from distraction.",
-     "key": false,
-     "deva": "यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता । योगिनो यतचित्तस्य युञ्जतो योगमात्मनः"
-    },
-    {
-     "ref": "6.35",
-     "iast": "asaṃśayaṃ mahābāho mano durnigrahaṃ calam | abhyāsena tu kaunteya vairāgyeṇa ca gṛhyate",
-     "translation": "Without doubt, mighty-armed one, the mind is restless and hard to control. But it can be held through practice and detachment.",
-     "explanation": "Krishna does not deny the difficulty. His two tools are abhyasa (repeated effort) and vairagya (letting go of what pulls the mind away). The Yoga Sutras (1.12) give the same pair.",
-     "lesson": "When your mind wanders, gently bring it back — every return is the practice.",
-     "key": true,
-     "significance": "The Gita's most practical answer to the problem of a restless mind.",
-     "deva": "असंशयं महाबाहो मनो दुर्निग्रहं चलम् । अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते"
-    }
-   ],
    "explanation": "This chapter is a manual. It stresses the inner attitude — the yogi sees the Self in all beings and all beings in the Self — and the outer conditions: posture, place, moderation. Its honesty about difficulty is reassuring: even Arjuna struggles. The final promise is that a person who falls short is reborn into favourable circumstances and continues from where they left off, and the highest yogi is the one devoted to Krishna with faith.",
    "lessons": [
     "Meditate regularly, even briefly, in a set place and time.",
@@ -404,27 +247,6 @@
     "Vijnana — lived realisation"
    ],
    "message": "The Divine is the thread running through all things; taking refuge in it is the way across Maya.",
-   "verses": [
-    {
-     "ref": "7.7",
-     "iast": "mattaḥ parataraṃ nānyatkiñcidasti dhanañjaya | mayi sarvamidaṃ protaṃ sūtre maṇigaṇā iva",
-     "translation": "There is nothing higher than me, O Dhananjaya. All this is strung on me like pearls on a thread.",
-     "explanation": "The pearls are visible and different; the thread is hidden but holds them together. Krishna presents himself as that unifying reality.",
-     "lesson": "Look for the connecting thread beneath the variety of your experiences.",
-     "key": false,
-     "deva": "मत्तः परतरं नान्यत्किञ्चिदस्ति धनञ्जय । मयि सर्वमिदं प्रोतं सूत्रे मणिगणा इव"
-    },
-    {
-     "ref": "7.14",
-     "iast": "daivī hyeṣā guṇamayī mama māyā duratyayā | māmeva ye prapadyante māyāmetāṃ taranti te",
-     "translation": "This divine Maya of mine, made of the gunas, is hard to cross. Those who take refuge in me alone cross over it.",
-     "explanation": "Maya here is the Lord's power that veils reality through the three qualities of nature. Advaita reads Maya as making the one Brahman appear as many; theistic schools read it as God's real power, crossed by grace through surrender.",
-     "lesson": "When confusion feels overwhelming, turn towards what is highest rather than relying on willpower alone.",
-     "key": true,
-     "significance": "A central verse on Maya and surrender; schools differ on what Maya is.",
-     "deva": "दैवी ह्येषा गुणमयी मम माया दुरत्यया । मामेव ये प्रपद्यन्ते मायामेतां तरन्ति ते"
-    }
-   ],
    "explanation": "Chapter 7 begins the middle section of the Gita, which focuses on the nature of God and devotion. Krishna is both the source of material nature and the life within it. People approach him for different reasons, and all are called noble, but the one who knows him as everything (vasudevah sarvam iti, 7.19) is very rare.",
    "lessons": [
     "Whatever brings you to spiritual practice — trouble, curiosity or need — is a valid start.",
@@ -459,27 +281,6 @@
     "Two paths after death"
    ],
    "message": "What we dwell on throughout life becomes what we turn to at death.",
-   "verses": [
-    {
-     "ref": "8.5",
-     "iast": "antakāle ca māmeva smaranmuktvā kalevaram | yaḥ prayāti sa madbhāvaṃ yāti nāstyatra saṃśayaḥ",
-     "translation": "Whoever leaves the body at the time of death remembering me alone attains my being; of this there is no doubt.",
-     "explanation": "This is a promise and a teaching. The point is not a last-minute trick: verse 8.6 explains that the final thought is formed by lifelong habit.",
-     "lesson": "Make what matters most a daily habit, not something you plan to think about 'later'.",
-     "key": false,
-     "deva": "अन्तकाले च मामेव स्मरन्मुक्त्वा कलेवरम् । यः प्रयाति स मद्भावं याति नास्त्यत्र संशयः"
-    },
-    {
-     "ref": "8.6",
-     "iast": "yaṃ yaṃ vāpi smaranbhāvaṃ tyajatyante kalevaram | taṃ tamevaiti kaunteya sadā tadbhāvabhāvitaḥ",
-     "translation": "Whatever state one remembers when finally leaving the body, to that state one goes, O son of Kunti, having always been absorbed in it.",
-     "explanation": "'Always absorbed in it' is the key phrase. Our habitual thoughts shape our character, and our character shapes our destiny.",
-     "lesson": "You become what you repeatedly give your attention to.",
-     "key": true,
-     "significance": "Explains the Hindu understanding of how consciousness at death relates to future birth.",
-     "deva": "यं यं वापि स्मरन्भावं त्यजत्यन्ते कलेवरम् । तं तमेवैति कौन्तेय सदा तद्भावभावितः"
-    }
-   ],
    "explanation": "Krishna links metaphysics to practice. Brahman is the imperishable reality; the way to reach it is constant remembrance combined with duty — 'remember me and fight' (8.7). The chapter also gives a vast time-scale in which whole worlds rise and dissolve, making human life look brief and precious.",
    "lessons": [
     "Daily remembrance of the highest, even briefly, shapes the whole mind.",
@@ -515,27 +316,6 @@
     "Divine grace for all"
    ],
    "message": "Love, not elaborate ritual, is what makes an offering acceptable, and devotion is open to everyone.",
-   "verses": [
-    {
-     "ref": "9.22",
-     "iast": "ananyāścintayanto māṃ ye janāḥ paryupāsate | teṣāṃ nityābhiyuktānāṃ yogakṣemaṃ vahāmyaham",
-     "translation": "To those who worship me, thinking of me alone and always steadfast, I bring what they lack and preserve what they have.",
-     "explanation": "Yoga-kshema means gaining what one needs and keeping what one has. Krishna promises to take care of those wholly devoted to him.",
-     "lesson": "Do your part with sincerity and trust that you will be supported.",
-     "key": true,
-     "significance": "A great verse of reassurance; it is the motto of the Life Insurance Corporation of India.",
-     "deva": "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते । तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्"
-    },
-    {
-     "ref": "9.26",
-     "iast": "patraṃ puṣpaṃ phalaṃ toyaṃ yo me bhaktyā prayacchati | tadahaṃ bhaktyupahṛtamaśnāmi prayatātmanaḥ",
-     "translation": "Whoever offers me with devotion a leaf, a flower, a fruit or water — that offering of love from a pure heart, I accept.",
-     "explanation": "God does not need costly gifts; what matters is the heart. This verse made worship accessible to everyone, rich or poor.",
-     "lesson": "Small acts done with love count more than grand gestures done for show.",
-     "key": false,
-     "deva": "पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति । तदहं भक्त्युपहृतमश्नामि प्रयतात्मनः"
-    }
-   ],
    "explanation": "Chapter 9 is perhaps the most intimate expression of bhakti in the Gita. Krishna is everywhere yet beyond everything. He accepts all who come to him, regardless of birth, gender or past conduct (9.30–32). The chapter ends with an invitation: fix your mind on me, be devoted to me, and you will come to me (9.34).",
    "lessons": [
     "Turn ordinary activities — eating, working, giving — into offerings.",
@@ -570,27 +350,6 @@
     "Meditation on the excellent as a doorway to the Divine"
    ],
    "message": "Wherever there is excellence, beauty or power, see a spark of the Divine.",
-   "verses": [
-    {
-     "ref": "10.8",
-     "iast": "ahaṃ sarvasya prabhavo mattaḥ sarvaṃ pravartate | iti matvā bhajante māṃ budhā bhāvasamanvitāḥ",
-     "translation": "I am the source of all; from me everything comes forth. Knowing this, the wise worship me with deep feeling.",
-     "explanation": "Understanding and devotion go together: knowing God as the source naturally leads to love.",
-     "lesson": "Let gratitude for the source of your gifts deepen your humility.",
-     "key": false,
-     "deva": "अहं सर्वस्य प्रभवो मत्तः सर्वं प्रवर्तते । इति मत्वा भजन्ते मां बुधा भावसमन्विताः"
-    },
-    {
-     "ref": "10.20",
-     "iast": "ahamātmā guḍākeśa sarvabhūtāśayasthitaḥ | ahamādiśca madhyaṃ ca bhūtānāmanta eva ca",
-     "translation": "I am the Self, O Gudakesha, seated in the heart of all beings. I am the beginning, the middle and the end of all beings.",
-     "explanation": "Before listing outer glories, Krishna points to the most intimate one: he is the Self within every being.",
-     "lesson": "Look for the Divine first within, then in the world.",
-     "key": true,
-     "significance": "Identifies Krishna with the inner Self of all beings — read by Advaita as identity, by theistic schools as the indwelling Lord.",
-     "deva": "अहमात्मा गुडाकेश सर्वभूताशयस्थितः । अहमादिश्च मध्यं च भूतानामन्त एव च"
-    }
-   ],
    "explanation": "The list of vibhutis is a meditation aid. Arjuna cannot yet see God everywhere, so Krishna shows him where the Divine is easiest to notice — in whatever is greatest of its kind. The closing verses (10.41–42) widen this: every glorious, prosperous or powerful thing arises from a fragment of his splendour, preparing for the cosmic vision of chapter 11.",
    "lessons": [
     "Train yourself to notice excellence and beauty with reverence.",
@@ -626,18 +385,6 @@
     "Divine sight (divya chakshu)"
    ],
    "message": "The Divine contains all of creation and destruction; we are instruments in a far larger order.",
-   "verses": [
-    {
-     "ref": "11.32",
-     "iast": "kālo'smi lokakṣayakṛtpravṛddho lokānsamāhartumiha pravṛttaḥ | ṛte'pi tvāṃ na bhaviṣyanti sarve ye'vasthitāḥ pratyanīkeṣu yodhāḥ",
-     "translation": "I am Time, grown mighty, the destroyer of worlds, now engaged in drawing in the worlds. Even without you, none of these warriors arrayed in the opposing armies will remain.",
-     "explanation": "Krishna reveals the impersonal force of time behind all events. Arjuna's anguish assumed that everything depended on him; the vision shows a vast order already in motion.",
-     "lesson": "Do your part without imagining that the whole world rests on your shoulders.",
-     "key": true,
-     "significance": "One of the most dramatic verses in Indian literature; famously recalled by J. Robert Oppenheimer in a paraphrased form.",
-     "deva": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः । ऋतेऽपि त्वां न भविष्यन्ति सर्वे येऽवस्थिताः प्रत्यनीकेषु योधाः"
-    }
-   ],
    "explanation": "Chapter 11 is the climax of the Gita's revelation. Knowledge in earlier chapters becomes overwhelming experience here. The vision is both beautiful and terrifying, holding creation and destruction together. Afterwards Arjuna prefers Krishna's familiar, gentle form, which leads naturally into the chapter on devotion. The lesson in 11.33 — 'be merely the instrument' — frees action from ego.",
    "lessons": [
     "Humility comes from glimpsing how vast reality is.",
@@ -670,27 +417,6 @@
     "Qualities of the devotee"
    ],
    "message": "Devotion is shown in character: kindness, contentment and an equal mind.",
-   "verses": [
-    {
-     "ref": "12.8",
-     "iast": "mayyeva mana ādhatsva mayi buddhiṃ niveśaya | nivasiṣyasi mayyeva ata ūrdhvaṃ na saṃśayaḥ",
-     "translation": "Fix your mind on me alone; let your understanding enter into me. Then you will dwell in me hereafter; of this there is no doubt.",
-     "explanation": "Both feeling (mind) and understanding (intellect) are to be directed to God. The verses that follow give easier steps for those who find this hard.",
-     "lesson": "Bring both heart and intellect to what you value most.",
-     "key": false,
-     "deva": "मय्येव मन आधत्स्व मयि बुद्धिं निवेशय । निवसिष्यसि मय्येव अत ऊर्ध्वं न संशयः"
-    },
-    {
-     "ref": "12.13",
-     "iast": "adveṣṭā sarvabhūtānāṃ maitraḥ karuṇa eva ca | nirmamo nirahaṅkāraḥ samaduḥkhasukhaḥ kṣamī",
-     "translation": "One who hates no being, who is friendly and compassionate, free from possessiveness and ego, even in pain and pleasure, and forgiving —",
-     "explanation": "This begins Krishna's portrait of the devotee 'dear to me'. The test of devotion is how one treats others.",
-     "lesson": "Practise one quality from this verse today — perhaps forgiveness, or friendliness to someone difficult.",
-     "key": true,
-     "significance": "Opens the Gita's best-known description of a devotee's character (12.13–20).",
-     "deva": "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च । निर्ममो निरहङ्कारः समदुःखसुखः क्षमी"
-    }
-   ],
    "explanation": "Krishna does not condemn the path of the formless but calls it harder for embodied beings. His graded ladder is generous: whatever your capacity, there is a step you can take. The chapter's closing portrait turns devotion from emotion into ethics — a calm, kind, contented person who neither disturbs the world nor is disturbed by it (12.15).",
    "lessons": [
     "Start where you are; the ladder has a step for everyone.",
@@ -725,27 +451,6 @@
     "The witness Self"
    ],
    "message": "You are not the field of body and mind but the conscious knower of it.",
-   "verses": [
-    {
-     "ref": "13.1",
-     "iast": "idaṃ śarīraṃ kaunteya kṣetramityabhidhīyate | etadyo vetti taṃ prāhuḥ kṣetrajña iti tadvidaḥ",
-     "translation": "This body, O son of Kunti, is called the field. Those who know call the one who knows it the knower of the field.",
-     "explanation": "A simple but radical distinction: whatever can be known — body, thoughts, feelings — is the field; you are the one who knows them. (Numbered 13.2 in editions that add Arjuna's question at the start.)",
-     "lesson": "When a strong emotion arises, notice that you are the one aware of it.",
-     "key": false,
-     "deva": "इदं शरीरं कौन्तेय क्षेत्रमित्यभिधीयते । एतद्यो वेत्ति तं प्राहुः क्षेत्रज्ञ इति तद्विदः"
-    },
-    {
-     "ref": "13.27",
-     "iast": "samaṃ sarveṣu bhūteṣu tiṣṭhantaṃ parameśvaram | vinaśyatsvavinaśyantaṃ yaḥ paśyati sa paśyati",
-     "translation": "One who sees the Supreme Lord abiding equally in all beings, the imperishable within the perishing — that one truly sees.",
-     "explanation": "True seeing is not about the eyes but about recognising the changeless within the changing. (13.28 in editions with 35 verses.)",
-     "lesson": "Look past appearances to the same life in every being.",
-     "key": true,
-     "significance": "A concise statement of the Gita's vision of unity.",
-     "deva": "समं सर्वेषु भूतेषु तिष्ठन्तं परमेश्वरम् । विनश्यत्स्वविनश्यन्तं यः पश्यति स पश्यति"
-    }
-   ],
    "explanation": "This chapter reframes earlier teaching in Samkhya terms. Everything that changes — body, senses, mind, emotions — belongs to prakriti. The conscious witness belongs to purusha, and ultimately to the Supreme. Knowledge here is defined largely as character: humility, non-violence and detachment are not preparations for knowledge, Krishna says, they are knowledge (13.7–11).",
    "lessons": [
     "Practise witnessing thoughts without identifying with them.",
@@ -780,27 +485,6 @@
     "Gunatita — beyond the gunas"
    ],
    "message": "All behaviour is shaped by the three gunas; the Self is their witness, and devotion lifts us beyond them.",
-   "verses": [
-    {
-     "ref": "14.5",
-     "iast": "sattvaṃ rajastama iti guṇāḥ prakṛtisambhavāḥ | nibadhnanti mahābāho dehe dehinamavyayam",
-     "translation": "Sattva, rajas and tamas — these qualities born of nature bind the imperishable embodied one to the body, O mighty-armed.",
-     "explanation": "Even sattva, the 'good' quality, binds — through attachment to happiness and knowledge. The goal is freedom from all three, not just more of the best one.",
-     "lesson": "Notice which guna is strongest in you right now — clear, restless or dull.",
-     "key": true,
-     "significance": "The basic statement of the three gunas, central to Hindu psychology.",
-     "deva": "सत्त्वं रजस्तम इति गुणाः प्रकृतिसम्भवाः । निबध्नन्ति महाबाहो देहे देहिनमव्ययम्"
-    },
-    {
-     "ref": "14.26",
-     "iast": "māṃ ca yo'vyabhicāreṇa bhaktiyogena sevate | sa guṇānsamatītyaitānbrahmabhūyāya kalpate",
-     "translation": "One who serves me with unwavering devotion goes beyond these gunas and becomes fit for oneness with Brahman.",
-     "explanation": "Krishna gives the way out: steady devotion. This links bhakti to the goal of Brahman-realisation.",
-     "lesson": "Steady devotion to something higher frees you from being tossed around by moods.",
-     "key": false,
-     "deva": "मां च योऽव्यभिचारेण भक्तियोगेन सेवते । स गुणान्समतीत्यैतान्ब्रह्मभूयाय कल्पते"
-    }
-   ],
    "explanation": "The gunas give a practical way to read the mind: clarity and calm (sattva), drive and restlessness (rajas), dullness and confusion (tamas). They shape food, work, faith and character, as chapters 17 and 18 show. The person beyond the gunas watches them operate — 'the gunas are acting on the gunas' (14.23) — and stays unshaken.",
    "lessons": [
     "Cultivate sattva through good company, food, sleep and reading.",
@@ -835,27 +519,6 @@
     "Purushottama — the Supreme Person"
    ],
    "message": "Cut the tree of worldly entanglement with detachment and turn to the Supreme Person beyond all.",
-   "verses": [
-    {
-     "ref": "15.1",
-     "iast": "ūrdhvamūlamadhaḥśākhamaśvatthaṃ prāhuravyayam | chandāṃsi yasya parṇāni yastaṃ veda sa vedavit",
-     "translation": "They speak of an imperishable ashvattha tree with roots above and branches below, whose leaves are the Vedic hymns. One who knows it knows the Vedas.",
-     "explanation": "An upside-down tree: its root is the Supreme above, its branches spread into the world below. The image also appears in the Katha Upanishad (2.3.1).",
-     "lesson": "Trace the many branches of your life back to their single root.",
-     "key": false,
-     "deva": "ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् । छन्दांसि यस्य पर्णानि यस्तं वेद स वेदवित्"
-    },
-    {
-     "ref": "15.7",
-     "iast": "mamaivāṃśo jīvaloke jīvabhūtaḥ sanātanaḥ | manaḥṣaṣṭhānīndriyāṇi prakṛtisthāni karṣati",
-     "translation": "An eternal part of me, becoming the living soul in the world of life, draws to itself the five senses and the mind as the sixth, which rest in nature.",
-     "explanation": "Vishishtadvaita and Dvaita stress this verse: the soul is a real, eternal part of God. Advaita reads 'part' figuratively, like the space in a pot that seems separate from all space.",
-     "lesson": "Remember that you share in something eternal, however ordinary the day feels.",
-     "key": true,
-     "significance": "A key verse in the debate between Vedanta schools on the relation of soul and God.",
-     "deva": "ममैवांशो जीवलोके जीवभूतः सनातनः । मनःषष्ठानीन्द्रियाणि प्रकृतिस्थानि कर्षति"
-    }
-   ],
    "explanation": "Chapter 15 gathers the Gita's teaching into a short whole: the world as a tree to be cut by detachment, the soul's journey through bodies, the Divine present in sun, fire and the body's own functions, and finally Purushottama, beyond the changing world and the unchanging individual souls. Krishna calls it 'the most secret teaching'.",
    "lessons": [
     "Detachment is a tool to cut entanglement, not a rejection of life.",
@@ -889,27 +552,6 @@
     "Three gates: desire, anger, greed"
    ],
    "message": "Our qualities lead either to freedom or to bondage; give up desire, anger and greed.",
-   "verses": [
-    {
-     "ref": "16.1",
-     "iast": "abhayaṃ sattvasaṃśuddhirjñānayogavyavasthitiḥ | dānaṃ damaśca yajñaśca svādhyāyastapa ārjavam",
-     "translation": "Fearlessness, purity of heart, steadfastness in knowledge and yoga, generosity, self-control, sacrifice, study of scripture, austerity and uprightness —",
-     "explanation": "Fearlessness comes first in the list of divine qualities, followed by inner purity. The list continues in verses 2 and 3.",
-     "lesson": "Pick one divine quality as your focus for the week.",
-     "key": false,
-     "deva": "अभयं सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः । दानं दमश्च यज्ञश्च स्वाध्यायस्तप आर्जवम्"
-    },
-    {
-     "ref": "16.21",
-     "iast": "trividhaṃ narakasyedaṃ dvāraṃ nāśanamātmanaḥ | kāmaḥ krodhastathā lobhastasmādetattrayaṃ tyajet",
-     "translation": "Desire, anger and greed — these are the three gates of hell that ruin the self. Therefore one should give up these three.",
-     "explanation": "'Hell' here is the self-destruction they cause, whether understood literally or as an inner state. They are named as 'gates' because they open the way to further downfall.",
-     "lesson": "When desire, anger or greed rises, pause before acting on it.",
-     "key": true,
-     "significance": "A concise ethical teaching, widely quoted.",
-     "deva": "त्रिविधं नरकस्येदं द्वारं नाशनमात्मनः । कामः क्रोधस्तथा लोभस्तस्मादेतत्त्रयं त्यजेत्"
-    }
-   ],
    "explanation": "The chapter is a mirror. Everyone has both sets of qualities in some measure, and the point is to cultivate one and reduce the other. The portrait of the 'demonic' mind — restless ambition, endless craving, contempt for others — is strikingly modern. Krishna reassures Arjuna that he is born with the divine qualities.",
    "lessons": [
     "Review your day against the list of divine qualities.",
@@ -944,27 +586,6 @@
     "Om Tat Sat"
    ],
    "message": "Your faith shapes who you are, and it shows in your food, worship, discipline and generosity.",
-   "verses": [
-    {
-     "ref": "17.3",
-     "iast": "sattvānurūpā sarvasya śraddhā bhavati bhārata | śraddhāmayo'yaṃ puruṣo yo yacchraddhaḥ sa eva saḥ",
-     "translation": "The faith of each person follows their nature, O Bharata. A person is made of faith; as one's faith is, so is one.",
-     "explanation": "Faith here means one's deepest orientation — what one trusts and values. It shapes and reveals character.",
-     "lesson": "Ask honestly what you really trust and value — that is shaping who you become.",
-     "key": true,
-     "significance": "A key statement that faith expresses and forms the whole person.",
-     "deva": "सत्त्वानुरूपा सर्वस्य श्रद्धा भवति भारत । श्रद्धामयोऽयं पुरुषो यो यच्छ्रद्धः स एव सः"
-    },
-    {
-     "ref": "17.15",
-     "iast": "anudvegakaraṃ vākyaṃ satyaṃ priyahitaṃ ca yat | svādhyāyābhyasanaṃ caiva vāṅmayaṃ tapa ucyate",
-     "translation": "Speech that causes no distress, that is truthful, pleasant and beneficial, and the regular study of scripture — this is called austerity of speech.",
-     "explanation": "A simple test for speech: is it true, kind and helpful, and does it avoid causing needless agitation?",
-     "lesson": "Before speaking, check: is it true, kind and helpful?",
-     "key": false,
-     "deva": "अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत् । स्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते"
-    }
-   ],
    "explanation": "Chapter 17 applies the gunas to everyday life. Even good acts can be rajasic (done for show) or tamasic (done carelessly or harmfully). Sattvic giving is offered at the right time and place to a worthy recipient, expecting nothing back. The chapter ends with 'Om Tat Sat', which sanctifies action and marks it as offered to the Absolute.",
    "lessons": [
     "Choose wholesome food and notice its effect on the mind.",
@@ -1001,36 +622,6 @@
     "Moksha"
    ],
    "message": "Act according to your nature without attachment, surrender to the Divine, and be free from sorrow.",
-   "verses": [
-    {
-     "ref": "18.47",
-     "iast": "śreyānsvadharmo viguṇaḥ paradharmātsvanuṣṭhitāt | svabhāvaniyataṃ karma kurvannāpnoti kilbiṣam",
-     "translation": "Better is one's own duty, even imperfect, than another's done well. Doing the work set by one's own nature, one incurs no sin.",
-     "explanation": "This repeats 3.35 at the end of the teaching, now tied to svabhava — one's inner nature.",
-     "lesson": "Work in line with your own nature and strengths rather than chasing someone else's path.",
-     "key": false,
-     "deva": "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् । स्वभावनियतं कर्म कुर्वन्नाप्नोति किल्बिषम्"
-    },
-    {
-     "ref": "18.66",
-     "iast": "sarvadharmānparityajya māmekaṃ śaraṇaṃ vraja | ahaṃ tvā sarvapāpebhyo mokṣayiṣyāmi mā śucaḥ",
-     "translation": "Abandoning all dharmas, take refuge in me alone. I will free you from all sins; do not grieve.",
-     "explanation": "Called the 'charama shloka' (final verse) in Sri Vaishnava tradition, it is read as a call to total surrender (prapatti). Advaita reads 'abandoning all dharmas' as going beyond all sense of doership to rest in the one Self. Interpretations differ, but all agree it is a climax of the teaching.",
-     "lesson": "After you have done your best, let go of anxiety and trust the larger order.",
-     "key": true,
-     "significance": "Regarded by many as the culminating verse of the Gita; central to the Sri Vaishnava doctrine of surrender.",
-     "deva": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज । अहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः"
-    },
-    {
-     "ref": "18.78",
-     "iast": "yatra yogeśvaraḥ kṛṣṇo yatra pārtho dhanurdharaḥ | tatra śrīrvijayo bhūtirdhruvā nītirmatirmama",
-     "translation": "Wherever there is Krishna, the lord of yoga, and wherever there is Arjuna, the archer, there will surely be prosperity, victory, well-being and sound morality — this is my conviction.",
-     "explanation": "Sanjaya's final words. Read symbolically, wisdom (Krishna) united with effort (Arjuna) brings success that is also righteous.",
-     "lesson": "Combine guidance and wisdom with your own wholehearted effort.",
-     "key": false,
-     "deva": "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः । तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम"
-    }
-   ],
    "explanation": "Chapter 18 does not introduce a new path; it integrates all of them. Renunciation is redefined as giving up attachment to results, not giving up action. Character, work and happiness are each analysed by the gunas — sattvic happiness is 'like poison at first and nectar at the end' (18.37). The teaching ends in surrender, and Arjuna, now clear, says 'I will do as you say' (18.73).",
    "lessons": [
     "Keep your duties; drop your craving for results.",

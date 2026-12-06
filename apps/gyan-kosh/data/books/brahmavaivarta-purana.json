@@ -8,7 +8,7 @@
  "division": "Khanda",
  "structure": "4 khandas (books): Brahma, Prakriti, Ganesha and Krishna Janma; about 270 chapters.",
  "numbering": "References use khanda and chapter.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Brahmavaivarta Purana presents Krishna as the supreme Being, dwelling in Goloka with Radha, who is his inseparable power. It describes creation from Krishna, the forms of the Goddess, the birth of Ganesha and the life of Krishna in Vrindavan.",
   "composition": "Attributed to Vyasa. Scholars consider it relatively late in its present form, perhaps compiled around the 15th–16th centuries CE in Bengal from older material.",
@@ -24,7 +24,6 @@
    "original": "Brahma Khaṇḍa",
    "english": "Creation from Krishna",
    "size": "book 1",
-   "verses": [],
    "intro": "Creation begins from Krishna in Goloka.",
    "events": [
     "Krishna, the supreme Being, dwells in Goloka",
@@ -56,7 +55,6 @@
    "original": "Prakṛti Khaṇḍa",
    "english": "The Forms of the Goddess",
    "size": "book 2",
-   "verses": [],
    "intro": "The forms of Prakriti, the divine feminine, are described.",
    "events": [
     "Five principal forms: Durga, Lakshmi, Saraswati, Savitri and Radha",
@@ -89,7 +87,6 @@
    "original": "Gaṇeśa Khaṇḍa",
    "english": "The Birth and Glory of Ganesha",
    "size": "book 3",
-   "verses": [],
    "intro": "The birth of Ganesha and the stories of Parashurama.",
    "events": [
     "Parvati performs a vow and Ganesha is born as Krishna's grace",
@@ -122,7 +119,6 @@
    "original": "Kṛṣṇa Janma Khaṇḍa",
    "english": "Krishna's Life with Radha",
    "size": "book 4",
-   "verses": [],
    "intro": "The longest khanda tells of Krishna's birth and life, centred on Radha.",
    "events": [
     "Radha and Krishna descend from Goloka to Vrindavan",

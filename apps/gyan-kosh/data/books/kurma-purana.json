@@ -8,7 +8,7 @@
  "division": "Bhaga",
  "structure": "2 parts: Purva Vibhaga (about 51 chapters) and Uttara Vibhaga (about 46 chapters). The Uttara Vibhaga opens with the Ishvara Gita (chapters 1–11) and the Vyasa Gita.",
  "numbering": "References use part and chapter of the Venkateshvara edition.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Kurma Purana is narrated by Vishnu in his tortoise (Kurma) form, who supported Mount Mandara during the churning of the ocean. It teaches the unity of Vishnu and Shiva, and contains the Ishvara Gita, in which Shiva teaches knowledge and yoga.",
   "composition": "Attributed to Vyasa. Scholars date it roughly to the 7th–8th centuries CE, with a Pashupata Shaiva layer over Vaishnava material.",
@@ -24,7 +24,6 @@
    "original": "Pūrva Vibhāga: Kūrma",
    "english": "The Tortoise and Creation",
    "size": "part 1",
-   "verses": [],
    "intro": "The frame story and creation.",
    "events": [
     "During the churning of the ocean, Vishnu as Kurma supports Mount Mandara",
@@ -57,7 +56,6 @@
    "original": "Pūrva Vibhāga: Hari-Hara",
    "english": "The Unity of Vishnu and Shiva",
    "size": "part 1",
-   "verses": [],
    "intro": "Vishnu teaches that he and Shiva are one.",
    "events": [
     "Vishnu declares that he and Shiva are not different",
@@ -89,7 +87,6 @@
    "original": "Uttara Vibhāga: Īśvara Gītā",
    "english": "Shiva's Teaching",
    "size": "part 2, chapters 1–11",
-   "verses": [],
    "intro": "Shiva teaches the sages knowledge, yoga and devotion.",
    "events": [
     "The sages and Vishnu ask Shiva about the Self and liberation",
@@ -123,7 +120,6 @@
    "original": "Uttara Vibhāga: Vyāsa Gītā and Tīrtha",
    "english": "Dharma and Sacred Places",
    "size": "part 2",
-   "verses": [],
    "intro": "Vyasa teaches dharma, and sacred places are described.",
    "events": [
     "Vyasa teaches the duties of the stages of life",

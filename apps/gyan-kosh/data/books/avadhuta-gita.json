@@ -8,7 +8,7 @@
  "division": "Chapter",
  "structure": "8 chapters (some editions 7), about 270–290 verses. Chapters 1–7 return again and again to the same insight; chapter 8 explains the meaning of the word 'avadhuta'.",
  "numbering": "Verse numbers vary between editions; chapter summaries describe each chapter's main themes.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Avadhuta Gita is a song of the avadhuta — one who has 'shaken off' all worldly bonds and distinctions. In ecstatic, often paradoxical verses, it declares that the Self is pure, formless, all-pervading consciousness, beyond bondage and liberation, worship and worshipper.",
   "composition": "Tradition attributes it to Dattatreya, the sage revered as a combined form of Brahma, Vishnu and Shiva. Its date is uncertain; scholars generally place it in the medieval period. Tradition says it was recorded by his disciples Svami and Kartika.",
@@ -24,18 +24,6 @@
    "original": "Prathama Adhyāya",
    "english": "The Self Alone Is",
    "size": "chapter 1",
-   "verses": [
-    {
-     "ref": "1.1",
-     "iast": "īśvarānugrahādeva puṃsāmadvaitavāsanā | mahadbhayaparitrāṇāt viprāṇāmupajāyate",
-     "translation": "Only by the grace of God does the inclination towards non-duality arise in the wise, protecting them from great fear.",
-     "explanation": "The text opens by crediting grace, not effort, for the very wish to know the non-dual Self — and calls this inclination a protection from the great fear of samsara.",
-     "lesson": "Be grateful for any longing you feel for truth; it is itself a gift.",
-     "key": true,
-     "significance": "The opening verse, linking non-duality with grace.",
-     "deva": "ईश्वरानुग्रहादेव पुंसामद्वैतवासना । महद्भयपरित्राणात् विप्राणामुपजायते"
-    }
-   ],
    "intro": "The first chapter declares the Self as the one, all-pervading reality.",
    "events": [
     "By the grace of God alone does the inclination towards non-duality arise",
@@ -69,7 +57,6 @@
    "original": "Dvitīya Adhyāya",
    "english": "The Teacher and the Teaching",
    "size": "chapter 2",
-   "verses": [],
    "intro": "The second chapter speaks of accepting wisdom regardless of its source.",
    "events": [
     "Wisdom should be accepted even if the teacher is young, unlettered or worldly",
@@ -102,7 +89,6 @@
    "original": "Tṛtīya Adhyāya",
    "english": "I Am the Nectar of Knowledge",
    "size": "chapter 3",
-   "verses": [],
    "intro": "The third chapter repeats in refrain that the Self is the nectar of knowledge, equal everywhere, like the sky.",
    "events": [
     "The Self is described as formless, untouched by qualities",
@@ -135,7 +121,6 @@
    "original": "Caturtha Adhyāya",
    "english": "Beyond Ritual and Doing",
    "size": "chapter 4",
-   "verses": [],
    "intro": "The fourth chapter says the Self needs no invocation or dismissal, no ritual and no doing.",
    "events": [
     "There is no invoking or dismissing the Self, for it is everywhere",
@@ -167,7 +152,6 @@
    "original": "Pañcama Adhyāya",
    "english": "Why Do You Grieve, O Mind?",
    "size": "chapter 5",
-   "verses": [],
    "intro": "The fifth chapter addresses the mind, asking why it grieves when the Self is ever free.",
    "events": [
     "Om is said to be beyond even the distinction of Om and non-Om",
@@ -199,7 +183,6 @@
    "original": "Ṣaṣṭha Adhyāya",
    "english": "Neither Bound nor Free",
    "size": "chapter 6",
-   "verses": [],
    "intro": "The sixth chapter denies all limiting attributes to the Self.",
    "events": [
     "The Self is neither bound nor free, neither pure nor impure",
@@ -231,7 +214,6 @@
    "original": "Saptama Adhyāya",
    "english": "The Life of the Avadhuta",
    "size": "chapter 7",
-   "verses": [],
    "intro": "The seventh chapter describes the free, simple life of the avadhuta.",
    "events": [
     "The avadhuta wears a garment of rags gathered from the street",
@@ -264,7 +246,6 @@
    "original": "Aṣṭama Adhyāya",
    "english": "The Meaning of 'Avadhuta'",
    "size": "chapter 8",
-   "verses": [],
    "intro": "The final chapter explains the syllables of the word 'avadhuta'.",
    "events": [
     "Dattatreya asks forgiveness for limiting the infinite with words and worship",

@@ -8,7 +8,7 @@
  "division": "Parva",
  "structure": "18 parvas (books), divided into about 100 upa-parvas; traditionally 100,000 verses including the appendix Harivamsha. The Baroda Critical Edition reconstructs a shorter text of about 75,000 verses.",
  "numbering": "References use parva.chapter.verse following the Critical Edition where possible; vulgate numbering differs.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Mahabharata tells the story of the conflict between two branches of the Kuru family — the five Pandava brothers and their hundred Kaurava cousins — culminating in the war at Kurukshetra. Around this story it gathers teachings on dharma, statecraft, ethics and liberation, including the Bhagavad Gita.",
   "composition": "Tradition attributes it to the sage Vyasa, who is also a character in it; legend says Ganesha wrote it down as Vyasa dictated. Scholars see it as growing over many centuries, roughly from the middle of the first millennium BCE to the early centuries CE.",
@@ -24,18 +24,6 @@
    "original": "Ādi Parva",
    "english": "The Book of Beginnings",
    "size": "book 1",
-   "verses": [
-    {
-     "ref": "1.56.33",
-     "iast": "dharme cārthe ca kāme ca mokṣe ca bharatarṣabha | yadihāsti tadanyatra yannehāsti na tatkvacit",
-     "translation": "On dharma, wealth, desire and liberation, O best of the Bharatas, what is found here may be found elsewhere; what is not here is found nowhere.",
-     "explanation": "The epic's claim about itself: it covers all four aims of life.",
-     "lesson": "Learn from the whole range of human experience, not just ideals.",
-     "key": true,
-     "significance": "The Mahabharata's famous description of its own scope.",
-     "deva": "धर्मे चार्थे च कामे च मोक्षे च भरतर्षभ । यदिहास्ति तदन्यत्र यन्नेहास्ति न तत्क्वचित्"
-    }
-   ],
    "intro": "The origins of the Kuru dynasty and the birth and youth of the Pandavas and Kauravas.",
    "events": [
     "The epic's frame: it is recited at King Janamejaya's snake sacrifice",
@@ -69,7 +57,6 @@
    "original": "Sabhā Parva",
    "english": "The Book of the Assembly Hall",
    "size": "book 2",
-   "verses": [],
    "intro": "The Pandavas build a magnificent hall; a rigged game of dice costs them everything.",
    "events": [
     "The Pandavas build Indraprastha and its wondrous hall; Yudhishthira performs the royal sacrifice",
@@ -103,7 +90,6 @@
    "original": "Āraṇyaka (Vana) Parva",
    "english": "The Book of the Forest",
    "size": "book 3",
-   "verses": [],
    "intro": "Twelve years of exile in the forest, filled with stories, pilgrimages and teachings.",
    "events": [
     "The Pandavas live in the forest, visited by sages",
@@ -137,7 +123,6 @@
    "original": "Virāṭa Parva",
    "english": "The Book of Virata",
    "size": "book 4",
-   "verses": [],
    "intro": "The thirteenth year of exile, spent in disguise at King Virata's court.",
    "events": [
     "The Pandavas and Draupadi take service in disguise at Virata's court",
@@ -171,7 +156,6 @@
    "original": "Udyoga Parva",
    "english": "The Book of Preparation",
    "size": "book 5",
-   "verses": [],
    "intro": "Attempts at peace fail, and both sides prepare for war.",
    "events": [
     "The Pandavas ask for their kingdom back; Duryodhana refuses",
@@ -205,7 +189,6 @@
    "original": "Bhīṣma Parva",
    "english": "The Book of Bhishma",
    "size": "book 6",
-   "verses": [],
    "intro": "The war begins; the Bhagavad Gita is taught; Bhishma leads the Kauravas and falls.",
    "events": [
     "Sanjaya is given divine sight to narrate the war to Dhritarashtra",
@@ -239,7 +222,6 @@
    "original": "Droṇa Parva",
    "english": "The Book of Drona",
    "size": "book 7",
-   "verses": [],
    "intro": "Drona commands the Kauravas; Abhimanyu and Drona die.",
    "events": [
     "Drona becomes commander and tries to capture Yudhishthira",
@@ -273,7 +255,6 @@
    "original": "Karṇa Parva",
    "english": "The Book of Karna",
    "size": "book 8",
-   "verses": [],
    "intro": "Karna commands the Kauravas and is killed by Arjuna.",
    "events": [
     "Karna becomes commander",
@@ -307,7 +288,6 @@
    "original": "Śalya Parva",
    "english": "The Book of Shalya",
    "size": "book 9",
-   "verses": [],
    "intro": "Shalya commands the remaining Kaurava forces; Duryodhana is defeated.",
    "events": [
     "Shalya leads the Kauravas and is killed by Yudhishthira",
@@ -341,7 +321,6 @@
    "original": "Sauptika Parva",
    "english": "The Book of the Sleeping Warriors",
    "size": "book 10",
-   "verses": [],
    "intro": "Ashvatthama's night massacre of the sleeping Pandava camp.",
    "events": [
     "Ashvatthama, Kripa and Kritavarma survive",
@@ -375,7 +354,6 @@
    "original": "Strī Parva",
    "english": "The Book of the Women",
    "size": "book 11",
-   "verses": [],
    "intro": "The women of both sides mourn their dead on the battlefield.",
    "events": [
     "Dhritarashtra and Gandhari mourn their hundred sons",
@@ -409,7 +387,6 @@
    "original": "Śānti Parva",
    "english": "The Book of Peace",
    "size": "book 12",
-   "verses": [],
    "intro": "Grief-stricken Yudhishthira wishes to renounce; Bhishma, on his bed of arrows, teaches him.",
    "events": [
     "Yudhishthira, overwhelmed by guilt, wants to become an ascetic",
@@ -443,7 +420,6 @@
    "original": "Anuśāsana Parva",
    "english": "The Book of Instructions",
    "size": "book 13",
-   "verses": [],
    "intro": "Bhishma continues his teaching on dharma, giving and devotion, and dies.",
    "events": [
     "Bhishma teaches on gifts, duties and virtue",
@@ -477,7 +453,6 @@
    "original": "Āśvamedhika Parva",
    "english": "The Book of the Horse Sacrifice",
    "size": "book 14",
-   "verses": [],
    "intro": "Yudhishthira performs the horse sacrifice, and Krishna gives a second teaching.",
    "events": [
     "Krishna teaches Arjuna again in the Anugita, as Arjuna has forgotten the Gita",
@@ -509,7 +484,6 @@
    "original": "Āśramavāsika Parva",
    "english": "The Book of the Hermitage",
    "size": "book 15",
-   "verses": [],
    "intro": "The elders retire to the forest and die.",
    "events": [
     "Dhritarashtra, Gandhari, Kunti and Vidura retire to the forest",
@@ -542,7 +516,6 @@
    "original": "Mausala Parva",
    "english": "The Book of the Clubs",
    "size": "book 16",
-   "verses": [],
    "intro": "The Yadavas destroy themselves, and Krishna departs from the world.",
    "events": [
     "Years later, the Yadavas, Krishna's clan, fall into drunken quarrel",
@@ -576,7 +549,6 @@
    "original": "Mahāprasthānika Parva",
    "english": "The Book of the Great Journey",
    "size": "book 17",
-   "verses": [],
    "intro": "The Pandavas renounce the world and walk towards the Himalayas.",
    "events": [
     "The Pandavas crown Parikshit and set out on their final journey with Draupadi",
@@ -610,7 +582,6 @@
    "original": "Svargārohaṇa Parva",
    "english": "The Book of the Ascent to Heaven",
    "size": "book 18",
-   "verses": [],
    "intro": "Yudhishthira sees heaven and hell and learns the final truth of dharma.",
    "events": [
     "In heaven Yudhishthira finds Duryodhana and not his brothers",

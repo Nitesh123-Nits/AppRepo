@@ -8,7 +8,7 @@
  "division": "Mantras",
  "structure": "18 mantras forming the 40th chapter of the Shukla Yajurveda Samhita (Vajasaneyi). It has no chapters; the sections below follow its four thematic movements.",
  "numbering": "Mantra numbers follow the commonly printed Kanva/Madhyandina text with 18 mantras. A few verses differ in order between recensions.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Isha (or Ishavasya) Upanishad is one of the shortest Upanishads, only eighteen verses, yet it is counted first among the principal Upanishads. It teaches that the whole world is pervaded by the Lord, and that one should live and act in that awareness, without greed.",
   "composition": "It is part of the Shukla Yajurveda, whose revelation tradition links to the sage Yajnavalkya. Like all Vedic texts it is regarded as shruti — heard, not authored — and its date is uncertain; scholars generally place the principal Upanishads in the first millennium BCE.",
@@ -16,16 +16,6 @@
   "importance": "Gandhi famously said that if all the Upanishads and scriptures were lost and only the first verse of the Isha survived, Hinduism would live forever. It has commentaries by Shankara, Madhva and others, and its opening invocation 'pūrṇamadaḥ' is among the most chanted mantras.",
   "message": "See the Lord in everything, enjoy life through renunciation rather than greed, and recognise the one Self in all beings.",
   "approach": "Read each mantra slowly; several are deliberate paradoxes (the Self moves and does not move). Do not rush to resolve them. Note that verses 9–14 are interpreted very differently by different commentators."
- },
- "invocation": {
-  "ref": "Shanti mantra",
-  "iast": "pūrṇamadaḥ pūrṇamidaṃ pūrṇātpūrṇamudacyate | pūrṇasya pūrṇamādāya pūrṇamevāvaśiṣyate",
-  "translation": "That is full; this is full. From fullness, fullness comes forth. Taking fullness from fullness, fullness alone remains.",
-  "explanation": "The infinite cannot be reduced: the world arising from the Absolute does not diminish it. It is chanted before and after study of this Upanishad and the Brihadaranyaka.",
-  "lesson": "What you most deeply are cannot be diminished by loss or increased by gain.",
-  "key": true,
-  "significance": "One of the best-known peace invocations in Hindu tradition.",
-  "deva": "पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते । पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते"
  },
  "chapters": [
   {
@@ -47,27 +37,6 @@
     "Action that does not bind"
    ],
    "message": "Live fully and actively, but in the awareness that everything belongs to the Lord.",
-   "verses": [
-    {
-     "ref": "1",
-     "iast": "īśāvāsyamidaṃ sarvaṃ yatkiñca jagatyāṃ jagat | tena tyaktena bhuñjīthā mā gṛdhaḥ kasyasviddhanam",
-     "translation": "All this — whatever moves in this moving world — is to be pervaded by the Lord. Enjoy through renunciation. Do not covet; whose, indeed, is wealth?",
-     "explanation": "'Tena tyaktena bhuñjitha' can be read as 'enjoy by giving up' or 'enjoy what is given'. Either way, the verse turns ownership into stewardship: nothing is truly ours, so greed makes no sense.",
-     "lesson": "Use what you have with gratitude, as a trustee rather than an owner.",
-     "key": true,
-     "significance": "The opening verse is regarded as a summary of the entire Upanishad.",
-     "deva": "ईशावास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् । तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम्"
-    },
-    {
-     "ref": "2",
-     "iast": "kurvanneveha karmāṇi jijīviṣecchataṃ samāḥ | evaṃ tvayi nānyatheto'sti na karma lipyate nare",
-     "translation": "Doing one's work here, one may wish to live a hundred years. For you, there is no other way than this: action does not cling to such a person.",
-     "explanation": "Shankara reads this as advice for those not yet ready for full renunciation; other readers take it as a positive ideal of an active life. Either way, it anticipates the Gita's karma yoga.",
-     "lesson": "A long, active life is not opposed to spirituality when work is done in the right spirit.",
-     "key": false,
-     "deva": "कुर्वन्नेवेह कर्माणि जिजीविषेच्छतं समाः । एवं त्वयि नान्यथेतोऽस्ति न कर्म लिप्यते नरे"
-    }
-   ],
    "explanation": "In three verses the Isha moves from vision (God pervades all) to ethics (do not covet) to practice (act without attachment) to warning (ignorance of the Self is darkness). The phrase 'whose is wealth?' quietly dissolves the idea of absolute ownership.",
    "lessons": [
     "Practise gratitude for what passes through your hands.",
@@ -101,36 +70,6 @@
     "Freedom from grief through unity"
    ],
    "message": "Seeing the one Self in all beings ends hatred, delusion and grief.",
-   "verses": [
-    {
-     "ref": "5",
-     "iast": "tadejati tannaijati taddūre tadvantike | tadantarasya sarvasya tadu sarvasyāsya bāhyataḥ",
-     "translation": "It moves and it does not move. It is far and it is near. It is within all this, and it is outside all this.",
-     "explanation": "Ordinary categories fail to describe the Self. It appears to move with the body but is itself unmoving; it seems far to those who don't know it and is nearest of all to those who do.",
-     "lesson": "Some truths are best approached by sitting with paradox rather than resolving it quickly.",
-     "key": false,
-     "deva": "तदेजति तन्नैजति तद्दूरे तद्वन्तिके । तदन्तरस्य सर्वस्य तदु सर्वस्यास्य बाह्यतः"
-    },
-    {
-     "ref": "6",
-     "iast": "yastu sarvāṇi bhūtānyātmanyevānupaśyati | sarvabhūteṣu cātmānaṃ tato na vijugupsate",
-     "translation": "One who sees all beings in the Self, and the Self in all beings, no longer hates anyone.",
-     "explanation": "Hatred depends on seeing others as fundamentally separate from oneself. This vision is echoed in the Gita (6.29).",
-     "lesson": "Next time you feel contempt for someone, remember they share the same essence as you.",
-     "key": true,
-     "significance": "A classic statement of unity as the basis of ethics.",
-     "deva": "यस्तु सर्वाणि भूतान्यात्मन्येवानुपश्यति । सर्वभूतेषु चात्मानं ततो न विजुगुप्सते"
-    },
-    {
-     "ref": "7",
-     "iast": "yasminsarvāṇi bhūtānyātmaivābhūdvijānataḥ | tatra ko mohaḥ kaḥ śoka ekatvamanupaśyataḥ",
-     "translation": "For one who knows, when all beings have become the Self, what delusion or grief can there be for one who sees oneness?",
-     "explanation": "Grief and delusion arise from a sense of separation and loss. In the vision of oneness, they have no ground.",
-     "lesson": "Grief softens when we remember our deep connection to all life.",
-     "key": false,
-     "deva": "यस्मिन्सर्वाणि भूतान्यात्मैवाभूद्विजानतः । तत्र को मोहः कः शोक एकत्वमनुपश्यतः"
-    }
-   ],
    "explanation": "The Isha describes the Self negatively (it is not grasped by senses) and paradoxically (it moves yet is still). The practical outcome is ethical and emotional: hatred, delusion and grief fall away. Advaita reads this as literal identity of all with Brahman; theistic schools read it as seeing God within all beings.",
    "lessons": [
     "Practise seeing others as sharing your own inner life.",
@@ -163,27 +102,6 @@
     "Integration of action and knowledge"
    ],
    "message": "Neither action alone nor partial knowledge alone is enough; the two must be held together.",
-   "verses": [
-    {
-     "ref": "9",
-     "iast": "andhaṃ tamaḥ praviśanti ye'vidyāmupāsate | tato bhūya iva te tamo ya u vidyāyāṃ ratāḥ",
-     "translation": "Into blinding darkness enter those who worship ignorance; into greater darkness, as it were, enter those who delight only in knowledge.",
-     "explanation": "Surprisingly, those devoted to 'knowledge' are said to fall into greater darkness. Shankara interprets 'vidya' here as meditation on deities and 'avidya' as ritual; others read it as a warning against dry intellectualism cut off from life.",
-     "lesson": "Beware of knowledge that becomes pride, or practice that becomes empty routine.",
-     "key": false,
-     "deva": "अन्धं तमः प्रविशन्ति येऽविद्यामुपासते । ततो भूय इव ते तमो य उ विद्यायां रताः"
-    },
-    {
-     "ref": "11",
-     "iast": "vidyāṃ cāvidyāṃ ca yastadvedobhayaṃ saha | avidyayā mṛtyuṃ tīrtvā vidyayāmṛtamaśnute",
-     "translation": "One who knows both knowledge and ignorance together crosses death through ignorance and attains immortality through knowledge.",
-     "explanation": "Interpretations differ. One view: right action ('avidya') carries one through worldly life and purifies the mind, while knowledge brings liberation. Another: worldly and spiritual knowledge must be integrated.",
-     "lesson": "Balance practical competence in the world with inner understanding.",
-     "key": true,
-     "significance": "A key verse for debates on whether knowledge and action are combined (jnana-karma-samuccaya) or sequential.",
-     "deva": "विद्यां चाविद्यां च यस्तद्वेदोभयं सह । अविद्यया मृत्युं तीर्त्वा विद्ययामृतमश्नुते"
-    }
-   ],
    "explanation": "This section resists a single reading. The traditional commentaries offer different solutions, and modern readers often see a call to balance — neither worldly action nor detached contemplation is complete alone. What is clear is that the Upanishad rejects one-sidedness.",
    "lessons": [
     "Don't dismiss practical life in the name of spirituality.",
@@ -215,27 +133,6 @@
     "Prayer at death"
    ],
    "message": "Ask that the dazzling surface of things be removed so the truth can be seen.",
-   "verses": [
-    {
-     "ref": "15",
-     "iast": "hiraṇmayena pātreṇa satyasyāpihitaṃ mukham | tattvaṃ pūṣannapāvṛṇu satyadharmāya dṛṣṭaye",
-     "translation": "The face of truth is covered by a golden disc. Remove it, O Pushan, so that I, devoted to truth, may see.",
-     "explanation": "The 'golden disc' can be read as the dazzle of the world — attractive appearances that hide reality. Even something beautiful can be a veil.",
-     "lesson": "Do not let what glitters keep you from what is true.",
-     "key": true,
-     "significance": "A celebrated image of truth hidden behind attractive appearances; the verse also appears in the Brihadaranyaka Upanishad (5.15.1).",
-     "deva": "हिरण्मयेन पात्रेण सत्यस्यापिहितं मुखम् । तत्त्वं पूषन्नपावृणु सत्यधर्माय दृष्टये"
-    },
-    {
-     "ref": "18",
-     "iast": "agne naya supathā rāye asmānviśvāni deva vayunāni vidvān | yuyodhyasmajjuhurāṇameno bhūyiṣṭhāṃ te nama uktiṃ vidhema",
-     "translation": "O Agni, lead us by the good path to prosperity, you who know all our ways. Remove from us crooked wrongdoing. We offer you our many words of homage.",
-     "explanation": "Fire, the witness of ritual and of life, is asked to guide the seeker. It is still chanted in Hindu rites, including at funerals.",
-     "lesson": "Ask for guidance on the right path, and be willing to let go of crooked ways.",
-     "key": false,
-     "deva": "अग्ने नय सुपथा राये अस्मान्विश्वानि देव वयुनानि विद्वान् । युयोध्यस्मज्जुहुराणमेनो भूयिष्ठां ते नम उक्तिं विधेम"
-    }
-   ],
    "explanation": "The closing prayers turn the philosophy into personal aspiration. The seeker, facing the end, does not ask for wealth or heaven but for the veil over truth to be removed and for guidance on the straight path.",
    "lessons": [
     "Seek truth even when the illusion is pleasant.",
@@ -325,7 +222,7 @@
   },
   {
    "principle": "Fullness cannot be diminished.",
-   "ref": "Shanti mantra",
+   "ref": "1-3",
    "simple": "The infinite remains whole.",
    "example": "Love shared does not decrease.",
    "apply": "Give generously from a sense of inner fullness."

@@ -8,7 +8,7 @@
  "division": "Part",
  "structure": "Two main parts: the Purvarchika (about 650 verses) and the Uttararchika (about 1,225 verses) — about 1,875 verses in the Kauthuma recension, most drawn from the Rigveda — plus the song-books (ganas) that set them to melody. Three recensions survive: Kauthuma, Ranayaniya and Jaiminiya.",
  "numbering": "References use the part and verse number of the Kauthuma Samhita.",
- "source": "Sanskrit: Kauthuma recension (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Samaveda is the Veda of samans — melodies. Its verses, most taken from the Rigveda, are arranged for singing by the udgatri priests during the soma sacrifice. It is the root of Indian music and the source of the Chandogya and Kena Upanishads.",
   "composition": "Like the other Vedas it is regarded as shruti. Its verses date mostly from the period of the Rigveda; its arrangement as song-books came later, roughly in the late second or early first millennium BCE.",
@@ -24,18 +24,6 @@
    "original": "Pūrvārcika",
    "english": "The First Collection",
    "size": "about 650 verses",
-   "verses": [
-    {
-     "ref": "1.1",
-     "iast": "agna ā yāhi vītaye gṛṇāno havyadātaye | ni hotā satsi barhiṣi",
-     "translation": "Come, O Agni, to the feast, praised, to carry the offerings; sit as priest upon the sacred grass.",
-     "explanation": "The opening verse of the Samaveda (also Rigveda 6.16.10), inviting Agni to the ritual.",
-     "lesson": "Invite the sacred into your work, as an honoured guest.",
-     "key": true,
-     "significance": "The first verse of the Samaveda.",
-     "deva": "अग्न आ याहि वीतये गृणानो हव्यदातये । नि होता सत्सि बर्हिषि"
-    }
-   ],
    "intro": "The first part collects single verses arranged by deity and metre, to which melodies are learned.",
    "events": [
     "The Purvarchika is arranged in sections for Agni, Indra and Soma Pavamana",
@@ -68,7 +56,6 @@
    "original": "Uttarārcika",
    "english": "The Second Collection",
    "size": "about 1,225 verses",
-   "verses": [],
    "intro": "The second part arranges verses in groups, usually of three, for singing in the soma ritual.",
    "events": [
     "Verses are grouped in triplets (trichas) and other units",
@@ -101,7 +88,6 @@
    "original": "Gānas",
    "english": "The Song-Books",
    "size": "melodies",
-   "verses": [],
    "intro": "The ganas record the melodies themselves, with musical notations.",
    "events": [
     "Gramageya gana: songs for the village",
@@ -135,7 +121,6 @@
    "original": "Brāhmaṇas and Upaniṣads",
    "english": "From Chant to Philosophy",
    "size": "prose",
-   "verses": [],
    "intro": "The Samaveda's Brahmanas and Upanishads turn reflection on the chant into philosophy.",
    "events": [
     "The Panchavimsha (Tandya), Shadvimsha and Jaiminiya Brahmanas explain the rituals",

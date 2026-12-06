@@ -3,21 +3,19 @@ import { C } from "./content.js";
 import { store } from "./store.js";
 import { esc, icon, $, $$, toast, sheet, closeSheet, shareText } from "./ui.js";
 
-// Keep each danda on the line it ends, and start a new line after it.
-export const devaLines = d => (d || "").replace(/ ॥ /g, "\u00a0॥\n").replace(/ । /g, "\u00a0।\n");
-
-export function verseHTML(v, book, opts = {}) {
-  const key = `${book.id}|${v.ref}`;
-  return `<div class="verse" data-pid="${opts.pid ?? ""}" id="v-${esc(v.ref)}">
-  <div class="vref">${esc(book.title.toUpperCase())} ${esc(v.ref)}</div>
-  <div class="deva" lang="${v.orig ? esc(v.lang || "") : "sa"}">${esc(v.orig || devaLines(v.deva))}</div>
-  <div class="iast" lang="${v.orig ? "" : "sa-Latn"}">${esc(v.iast.replace(/ \|\| /g, "\u00a0||\n").replace(/ \| /g, "\u00a0|\n"))}</div>
-  <div class="tr">${esc(v.translation)}</div>
-  <div class="ex">${esc(v.explanation)}</div>
-  ${v.significance && opts.sig ? `<div class="ex"><b>Significance: </b>${esc(v.significance)}</div>` : ""}
-  <p class="ls"><b>Practice · </b>${esc(v.lesson)}</p>
-  ${opts.noActs ? "" : `<div class="acts"><button class="ib ${store.isSavedDaily(key) ? "on" : ""}" data-save-verse="${esc(key)}" aria-label="Save verse">${icon("heart")}</button>
-  <button class="ib" data-share-verse="${esc(key)}" aria-label="Share verse">${icon("share")}</button></div>`}
+// Daily-teaching card: a teaching with its source, used on Home and Daily Wisdom.
+export function teachingHTML(item, opts = {}) {
+  const { book, ch, t, key } = item;
+  const src = ch ? `<a class="ref" href="#/read/${book.id}/${ch.id}">${esc(book.title)} · ${esc(ch.num)} ${esc(ch.english)}</a>` : `<a class="ref" href="#/book/${book.id}/teachings">${esc(book.title)}</a>`;
+  return `<div class="verse">
+  <div class="vref">${esc(book.title.toUpperCase())}</div>
+  <div class="message" style="margin:4px 0 12px;padding:6px 0;border:0">${esc(t.principle)}</div>
+  <div class="ex">${esc(t.simple)}</div>
+  <div class="ex"><b>Example · </b>${esc(t.example)}</div>
+  <p class="ls"><b>Practice · </b>${esc(t.apply)}</p>
+  <p class="small muted" style="margin:10px 0 0">Source: ${src}</p>
+  ${opts.noActs ? "" : `<div class="acts"><button class="ib ${store.isSavedDaily(key) ? "on" : ""}" data-save-teaching="${esc(key)}" aria-label="Save teaching">${icon("heart")}</button>
+  <button class="ib" data-share-teaching="${esc(key)}" aria-label="Share teaching">${icon("share")}</button></div>`}
 </div>`;
 }
 
@@ -29,17 +27,13 @@ export async function renderReader(main, bookId, chId, query) {
   const unit = book.division === "Chapter" ? "Chapter" : book.division;
   let pid = 0; const P = () => pid++;
   const list = arr => `<ul>${arr.map(x => `<li data-pid="${P()}">${esc(x)}</li>`).join("")}</ul>`;
-  const showInvocation = i === 0 && book.invocation;
 
-  main.innerHTML = `<article class="reader ${store.s.settings.showDeva ? "" : "hide-deva"} ${store.s.settings.showIast ? "" : "hide-iast"}">
+  main.innerHTML = `<article class="reader">
   <header class="chhead"><div class="num">${esc(unit)} ${esc(ch.num.replace(/^[A-Za-z]+\s+(?=\d)/, ""))}${ch.size && !/^(book|part) \d+$/i.test(ch.size) ? ` · ${esc(ch.size)}` : ""}</div><h2>${esc(ch.english)}</h2><div class="orig">${esc(ch.original)}</div></header>
   <p class="lead" data-pid="${P()}">${esc(ch.intro)}</p>
-  ${showInvocation ? `<h3>Invocation</h3>${verseHTML(book.invocation, book, { pid: P() })}` : ""}
   <h3>What happens</h3>${list(ch.events)}
   <h3>Key concepts</h3>${list(ch.concepts)}
   <div class="message" data-pid="${P()}">${esc(ch.message)}</div>
-  ${ch.verses.length ? `<h3>Important verses</h3>${ch.verses.map(v => verseHTML(v, book, { pid: P() })).join("")}` :
-    `<div class="notice small">No Sanskrit verse is quoted for this ${unit.toLowerCase()} yet. We only include verses we have checked against the standard text.</div>`}
   <h3>Explanation</h3><p data-pid="${P()}">${esc(ch.explanation)}</p>
   <h3>For modern life</h3>${list(ch.lessons)}
   <h3>Key takeaways</h3><div class="takeaways">${list(ch.takeaways)}</div>
@@ -54,12 +48,10 @@ export async function renderReader(main, bookId, chId, query) {
   renderNotes(main, book.id, ch.id);
   store.visit(book.id, ch.id);
 
-  // restore position: a verse link, or continue-reading progress
-  const vref = query.get("v");
+  // restore position: continue-reading progress
   const p = store.s.progress[book.id];
   requestAnimationFrame(() => {
-    if (vref) document.getElementById(`v-${vref}`)?.scrollIntoView({ block: "center" });
-    else if (query.get("resume") && p?.ch === ch.id && p.pct > 0.02) window.scrollTo(0, p.pct * (document.documentElement.scrollHeight - innerHeight));
+    if (query.get("resume") && p?.ch === ch.id && p.pct > 0.02) window.scrollTo(0, p.pct * (document.documentElement.scrollHeight - innerHeight));
     else window.scrollTo(0, 0);
   });
 
@@ -196,17 +188,13 @@ export function readingSettings() {
   sheet(`<h3>Reading settings</h3>
   <div class="field"><span class="lbl">Theme</span>${seg("theme", [["auto", "Auto"], ["light", "Light"], ["sepia", "Sepia"], ["dark", "Dark"]])}</div>
   <div class="field"><span class="lbl">Text size · <b id="sz">${s.size}px</b></span><div class="seg"><button id="sm">A−</button><button id="lg">A+</button></div></div>
-  <div class="field"><span class="lbl">Reading font</span>${seg("readFont", [["sans", "Sans-serif"], ["serif", "Serif"]])}</div>
-  <label class="switch"><span>Show Devanagari</span><input type="checkbox" id="sd" ${s.showDeva ? "checked" : ""}></label>
-  <label class="switch"><span>Show transliteration</span><input type="checkbox" id="si" ${s.showIast ? "checked" : ""}></label>`, sh => {
+  <div class="field"><span class="lbl">Reading font</span>${seg("readFont", [["sans", "Sans-serif"], ["serif", "Serif"]])}</div>`, sh => {
     $$(".seg[data-k] button", sh).forEach(b => b.onclick = () => {
       const k = b.parentElement.dataset.k; store.setSetting(k, b.dataset.v);
       $$("button", b.parentElement).forEach(x => x.classList.toggle("on", x === b)); applyTheme();
     });
     const size = d => { const v = Math.max(14, Math.min(28, store.s.settings.size + d)); store.setSetting("size", v); $("#sz", sh).textContent = v + "px"; applyTheme(); };
     $("#sm", sh).onclick = () => size(-1); $("#lg", sh).onclick = () => size(1);
-    $("#sd", sh).onchange = e => { store.setSetting("showDeva", e.target.checked); $(".reader")?.classList.toggle("hide-deva", !e.target.checked); };
-    $("#si", sh).onchange = e => { store.setSetting("showIast", e.target.checked); $(".reader")?.classList.toggle("hide-iast", !e.target.checked); };
   });
 }
 

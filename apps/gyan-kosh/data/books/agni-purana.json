@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "About 380 chapters (varies by edition), covering a very wide range of subjects. The sections below group its contents by subject in roughly the order they appear.",
  "numbering": "Chapter numbers vary by edition; sections are given by subject.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Agni Purana, narrated by Agni (fire) to the sage Vasishtha, is an encyclopaedia of traditional knowledge: the avatars, summaries of the Ramayana and Mahabharata, temple building and image-making, worship, pilgrimage, law, statecraft, warfare, medicine, astrology, poetics, grammar and metre.",
   "composition": "Attributed to Vyasa, narrated by Agni. It is a late compilation, generally dated to around the 8th–11th centuries CE.",
@@ -24,7 +24,6 @@
    "original": "Avatāra",
    "english": "The Avatars and the Epics",
    "size": "section",
-   "verses": [],
    "intro": "The Purana opens with the avatars of Vishnu and summaries of the epics.",
    "events": [
     "Agni teaches Vasishtha, who passes it to Vyasa",
@@ -56,7 +55,6 @@
    "original": "Pūjā and Pratiṣṭhā",
    "english": "Worship, Temples and Images",
    "size": "section",
-   "verses": [],
    "intro": "Many chapters describe worship, temple architecture and the making and consecration of images.",
    "events": [
     "Rituals of daily and festival worship",
@@ -89,7 +87,6 @@
    "original": "Tīrtha and Vrata",
    "english": "Pilgrimage and Vows",
    "size": "section",
-   "verses": [],
    "intro": "Pilgrimage sites and religious vows are described.",
    "events": [
     "Sacred places such as Gaya, Prayaga and Kashi",
@@ -122,7 +119,6 @@
    "original": "Rājadharma",
    "english": "Statecraft, Law and War",
    "size": "section",
-   "verses": [],
    "intro": "The duties of kings, administration, law and warfare are discussed.",
    "events": [
     "Duties and qualities of a king",
@@ -155,7 +151,6 @@
    "original": "Āyurveda and Jyotiṣa",
    "english": "Medicine and Astrology",
    "size": "section",
-   "verses": [],
    "intro": "Medicine, gems and astrology are described.",
    "events": [
     "Ayurvedic treatments and herbs",
@@ -187,7 +182,6 @@
    "original": "Kāvya and Vyākaraṇa",
    "english": "Poetics, Grammar and Metre",
    "size": "section",
-   "verses": [],
    "intro": "The final sections treat poetics, grammar, prosody and lexicography, ending with the Self.",
    "events": [
     "Theory of poetry and aesthetic emotion (rasa)",

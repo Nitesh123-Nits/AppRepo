@@ -8,7 +8,7 @@
  "division": "Adhyaya",
  "structure": "6 adhyayas (chapters) divided into brahmanas, mostly prose; the final part of the Shatapatha Brahmana of the Shukla Yajurveda. Exists in Kanva and Madhyandina recensions.",
  "numbering": "References follow the Kanva recension (adhyaya.brahmana.mantra), used by Shankara.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The 'Great Forest' Upanishad is the longest and among the oldest. Its central figure is the sage Yajnavalkya, who debates the learned at King Janaka's court, teaches Janaka about the Self in waking, dream, deep sleep and death, and explains to his wife Maitreyi why the Self alone is dear.",
   "composition": "It forms the end of the Shatapatha Brahmana of the Shukla Yajurveda, whose teaching is traditionally traced to Yajnavalkya. Scholars generally regard it, with the Chandogya, as among the earliest Upanishads.",
@@ -24,28 +24,6 @@
    "original": "Prathama Adhyāya",
    "english": "Cosmos, Breath and 'I Am Brahman'",
    "size": "6 brahmanas",
-   "verses": [
-    {
-     "ref": "1.3.28",
-     "iast": "asato mā sadgamaya | tamaso mā jyotirgamaya | mṛtyormā'mṛtaṃ gamaya",
-     "translation": "Lead me from the unreal to the real. Lead me from darkness to light. Lead me from death to immortality.",
-     "explanation": "The Pavamana prayer, chanted widely before study and worship. Each line moves from the limited to the unlimited.",
-     "lesson": "Make this prayer your intention for the day.",
-     "key": true,
-     "significance": "One of the most widely chanted prayers in Hindu tradition.",
-     "deva": "असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्माऽमृतं गमय"
-    },
-    {
-     "ref": "1.4.10",
-     "iast": "brahma vā idamagra āsīttadātmānamevāvet ahaṃ brahmāsmīti tasmāttatsarvamabhavat",
-     "translation": "In the beginning this was Brahman. It knew itself alone: 'I am Brahman.' Therefore it became all.",
-     "explanation": "The great statement (mahavakya) of the Yajurveda. The passage adds that whoever knows 'I am Brahman' becomes all, whether gods, sages or humans. Theistic schools interpret it as the soul realising its dependence on and kinship with Brahman.",
-     "lesson": "Reflect on the source of your sense of 'I'.",
-     "key": true,
-     "significance": "Contains the mahavakya 'aham brahmasmi'.",
-     "deva": "ब्रह्म वा इदमग्र आसीत्तदात्मानमेवावेत् अहं ब्रह्मास्मीति तस्मात्तत्सर्वमभवत्"
-    }
-   ],
    "intro": "The first chapter moves from ritual symbolism to creation and the discovery 'I am Brahman'.",
    "events": [
     "The sacrificial horse is described as the whole cosmos: dawn its head, the sun its eye, the year its body",
@@ -80,18 +58,6 @@
    "original": "Dvitīya Adhyāya",
    "english": "Neti Neti and Maitreyi",
    "size": "6 brahmanas",
-   "verses": [
-    {
-     "ref": "2.4.5",
-     "iast": "ātmā vā are draṣṭavyaḥ śrotavyo mantavyo nididhyāsitavyo maitreyi",
-     "translation": "The Self, dear Maitreyi, is to be seen — to be heard about, reflected upon and meditated upon.",
-     "explanation": "This verse gives the classic three-step method of Vedanta: hearing the teaching (shravana), reflecting on it (manana), and deep meditation (nididhyasana).",
-     "lesson": "Study, reflect and meditate — all three.",
-     "key": true,
-     "significance": "The basis of the three-step method of Vedantic study.",
-     "deva": "आत्मा वा अरे द्रष्टव्यः श्रोतव्यो मन्तव्यो निदिध्यासितव्यो मैत्रेयि"
-    }
-   ],
    "intro": "The second chapter includes a dialogue on sleep, the 'not this, not this' teaching, and Yajnavalkya's teaching to Maitreyi.",
    "events": [
     "The proud scholar Gargya Balaki offers to teach King Ajatashatru but fails; the king shows that in deep sleep the person withdraws into the Self",
@@ -126,7 +92,6 @@
    "original": "Tṛtīya Adhyāya",
    "english": "The Debate at Janaka's Court",
    "size": "9 brahmanas",
-   "verses": [],
    "intro": "King Janaka offers a thousand cows to the wisest scholar, and Yajnavalkya is challenged by the learned of the land.",
    "events": [
     "Yajnavalkya tells his student to drive the cows home; the priests challenge him one after another",
@@ -162,18 +127,6 @@
    "original": "Caturtha Adhyāya",
    "english": "Teachings to King Janaka",
    "size": "6 brahmanas",
-   "verses": [
-    {
-     "ref": "4.4.5",
-     "iast": "yathākārī yathācārī tathā bhavati sādhukārī sādhurbhavati pāpakārī pāpo bhavati",
-     "translation": "As one acts and as one behaves, so one becomes. One who does good becomes good; one who does wrong becomes wrong.",
-     "explanation": "A concise statement of karma: character is built by action. The passage continues that a person is made of desire; as is desire, so is will; as is will, so is action.",
-     "lesson": "Choose today's actions as if building your future self.",
-     "key": true,
-     "significance": "A classic statement of the law of karma.",
-     "deva": "यथाकारी यथाचारी तथा भवति साधुकारी साधुर्भवति पापकारी पापो भवति"
-    }
-   ],
    "intro": "Yajnavalkya teaches Janaka about the light of the Self, the states of consciousness, death and liberation.",
    "events": [
     "Janaka asks what is the light of a person; when sun, moon, fire and speech are gone, the Self is the light",
@@ -207,18 +160,6 @@
    "original": "Pañcama Adhyāya",
    "english": "Fullness, Da Da Da and Prayers",
    "size": "15 brahmanas",
-   "verses": [
-    {
-     "ref": "5.2.3",
-     "iast": "tadetadevaiṣā daivī vāganuvadati stanayitnurda da da iti dāmyata datta dayadhvamiti",
-     "translation": "This is what the divine voice of thunder repeats: da, da, da — restrain yourselves, give, be compassionate.",
-     "explanation": "Each kind of being hears what it most needs: the gods self-control, humans generosity, demons compassion. T. S. Eliot used this in 'The Waste Land'.",
-     "lesson": "Ask which of the three you most need today.",
-     "key": true,
-     "significance": "A memorable ethical teaching echoed in world literature.",
-     "deva": "तदेतदेवैषा दैवी वागनुवदति स्तनयित्नुर्द द द इति दाम्यत दत्त दयध्वमिति"
-    }
-   ],
    "intro": "The fifth chapter collects shorter teachings and meditations.",
    "events": [
     "That is full, this is full; from fullness, fullness comes",
@@ -251,7 +192,6 @@
    "original": "Ṣaṣṭha Adhyāya",
    "english": "The Supremacy of Breath and the Two Paths",
    "size": "5 brahmanas",
-   "verses": [],
    "intro": "The last chapter returns to breath and to the journey after death, and closes with family rites and the lineage of teachers.",
    "events": [
     "The senses compete again; breath proves supreme",

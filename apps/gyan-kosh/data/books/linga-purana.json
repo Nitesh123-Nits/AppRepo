@@ -8,7 +8,7 @@
  "division": "Bhaga",
  "structure": "2 parts: Purva Bhaga (108 chapters) and Uttara Bhaga (55 chapters) — 163 chapters. The sections below divide the first part by theme.",
  "numbering": "References use part and chapter.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Linga Purana explains the meaning and worship of the Shiva Linga, tells the story of the infinite pillar of fire, describes creation and Shiva's forms and devotees, and gives detailed rules of Shaiva worship.",
   "composition": "Attributed to Vyasa. Scholars date its present form to roughly the second half of the first millennium CE.",
@@ -24,7 +24,6 @@
    "original": "Pūrva Bhāga: Liṅgodbhava",
    "english": "The Infinite Pillar",
    "size": "part 1",
-   "verses": [],
    "intro": "The origin of the linga as the endless pillar of fire.",
    "events": [
     "Brahma and Vishnu dispute who is greater",
@@ -57,7 +56,6 @@
    "original": "Pūrva Bhāga: Sṛṣṭi",
    "english": "Creation and the Cosmos",
    "size": "part 1",
-   "verses": [],
    "intro": "Creation from Shiva and the structure of the cosmos.",
    "events": [
     "Creation from the unmanifest, with Shiva as the source",
@@ -90,7 +88,6 @@
    "original": "Pūrva Bhāga: Bhakta",
    "english": "Shiva's Forms and Devotees",
    "size": "part 1",
-   "verses": [],
    "intro": "Shiva's forms, incarnations and the stories of his devotees.",
    "events": [
     "The twenty-eight incarnations of Shiva as yogis in each age",
@@ -123,7 +120,6 @@
    "original": "Uttara Bhāga",
    "english": "Worship and Rituals",
    "size": "part 2",
-   "verses": [],
    "intro": "The second part gives rules of Shaiva worship and the meaning of the linga.",
    "events": [
     "Methods of linga worship and offerings",

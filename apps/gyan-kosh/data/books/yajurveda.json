@@ -8,7 +8,7 @@
  "division": "Section",
  "structure": "Two branches: the Shukla (White) Yajurveda — the Vajasaneyi Samhita of 40 adhyayas in Madhyandina and Kanva recensions — and the Krishna (Black) Yajurveda — Taittiriya, Maitrayani, Kathaka and Kapishthala Samhitas, mixing verses with prose explanation. The sections below follow its main parts.",
  "numbering": "References use the Vajasaneyi Samhita (VS adhyaya.verse) or Taittiriya Samhita (TS kanda.prapathaka.anuvaka).",
- "source": "Sanskrit: traditional texts (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Yajurveda is the Veda of the yajus — the prose and verse formulas recited by the adhvaryu priest who performs the actions of the Vedic sacrifice. It also contains philosophical and devotional passages, including the Sri Rudram, the Shiva Sankalpa hymn and the Isha Upanishad.",
   "composition": "It is shruti, traditionally revealed to the rishis. Tradition says Yajnavalkya received the Shukla Yajurveda from the Sun after leaving his teacher Vaishampayana. Scholars date the Samhitas to roughly 1200–800 BCE.",
@@ -24,18 +24,6 @@
    "original": "Śukla Yajurveda: Rituals",
    "english": "The White Yajurveda — Ritual Formulas",
    "size": "VS 1–30",
-   "verses": [
-    {
-     "ref": "VS 16.1",
-     "iast": "namaste rudra manyava uto ta iṣave namaḥ | bāhubhyāmuta te namaḥ",
-     "translation": "Salutations to your wrath, O Rudra, and to your arrow; salutations to your two arms.",
-     "explanation": "The opening of the Shatarudriya (Sri Rudram in the Taittiriya version, TS 4.5.1). Rudra's fierce power is honoured so that it may become gentle and auspicious (Shiva).",
-     "lesson": "Acknowledge difficult forces honestly, and seek to transform them.",
-     "key": true,
-     "significance": "The opening of the Sri Rudram, chanted in Shiva temples.",
-     "deva": "नमस्ते रुद्र मन्यव उतो त इषवे नमः । बाहुभ्यामुत ते नमः"
-    }
-   ],
    "intro": "The first thirty adhyayas of the Vajasaneyi Samhita give formulas for the great rituals.",
    "events": [
     "Formulas for the new- and full-moon sacrifices (darsha-purnamasa)",
@@ -69,18 +57,6 @@
    "original": "Śukla Yajurveda: Philosophy",
    "english": "The White Yajurveda — Hymns and the Isha",
    "size": "VS 31–40",
-   "verses": [
-    {
-     "ref": "VS 34.1",
-     "iast": "yajjāgrato dūramudaiti daivaṃ tadu suptasya tathaivaiti | dūraṅgamaṃ jyotiṣāṃ jyotirekaṃ tanme manaḥ śivasaṅkalpamastu",
-     "translation": "That divine mind which travels far when awake and returns the same when asleep, the far-going light of lights — may that mind of mine be of auspicious resolve.",
-     "explanation": "The Shiva Sankalpa hymn: each verse ends with the prayer that the mind be filled with good intention.",
-     "lesson": "Begin the day by setting a good intention for the mind.",
-     "key": true,
-     "significance": "The Shiva Sankalpa Sukta, a prayer for a well-intentioned mind.",
-     "deva": "यज्जाग्रतो दूरमुदैति दैवं तदु सुप्तस्य तथैवैति । दूरङ्गमं ज्योतिषां ज्योतिरेकं तन्मे मनः शिवसङ्कल्पमस्तु"
-    }
-   ],
    "intro": "The final ten adhyayas turn to philosophy and devotion.",
    "events": [
     "The Purusha Sukta (VS 31) reappears with additional verses",
@@ -114,7 +90,6 @@
    "original": "Kṛṣṇa Yajurveda: Taittirīya Saṃhitā",
    "english": "The Black Yajurveda",
    "size": "7 kandas",
-   "verses": [],
    "intro": "The Taittiriya Samhita, the main text of the Krishna Yajurveda, combines formulas with prose explanations.",
    "events": [
     "The Taittiriya Samhita has seven kandas (books)",
@@ -147,7 +122,6 @@
    "original": "Brāhmaṇas and Āraṇyakas",
    "english": "Explanations and Forest Texts",
    "size": "prose",
-   "verses": [],
    "intro": "Each branch has a Brahmana explaining rituals and an Aranyaka for reflection.",
    "events": [
     "The Shatapatha Brahmana (Shukla) is one of the largest Vedic prose texts, explaining rituals in detail",
@@ -181,7 +155,6 @@
    "original": "Upaniṣads of the Yajurveda",
    "english": "The Philosophical Culmination",
    "size": "Upanishads",
-   "verses": [],
    "intro": "The Yajurveda's philosophy culminates in five principal Upanishads.",
    "events": [
     "Shukla: the Isha (VS 40) and the Brihadaranyaka (end of the Shatapatha Brahmana)",

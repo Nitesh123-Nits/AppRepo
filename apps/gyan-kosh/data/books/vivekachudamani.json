@@ -8,7 +8,7 @@
  "division": "Part",
  "structure": "About 580 verses (counts vary by edition) in the form of a dialogue between teacher and disciple. The text has no formal chapters; the parts below follow its argument in order.",
  "numbering": "Verse numbers vary between editions by a few verses; references give the commonly printed number.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "Vivekachudamani is a classic introduction to Advaita Vedanta in verse. A teacher guides a sincere disciple from the qualifications for spiritual life, through the analysis of body, mind and the five sheaths, to the realisation that the Self is Brahman, and finally describes the liberated person.",
   "composition": "Tradition attributes it to Adi Shankaracharya. Many modern scholars doubt this on grounds of style and doctrine and place it later; treat Shankara's authorship as traditional.",
@@ -24,18 +24,6 @@
    "original": "Mānava-janma",
    "english": "The Rare Opportunity of Human Life",
    "size": "opening verses",
-   "verses": [
-    {
-     "ref": "2",
-     "iast": "jantūnāṃ narajanma durlabhamataḥ puṃstvaṃ tato vipratā tasmādvaidikadharmamārgaparatā vidvattvamasmātparam | ātmānātmavivecanaṃ svanubhavo brahmātmanā saṃsthitirmuktirno śatajanmakoṭisukṛtaiḥ puṇyairvinā labhyate",
-     "translation": "For living beings, human birth is hard to gain; harder still is strength, then a spiritual calling, then devotion to the path of dharma, and then learning. Discrimination between Self and non-Self, direct experience, and abiding as Brahman — liberation — cannot be gained without the merit of countless lives.",
-     "explanation": "A ladder of rare opportunities. The point is urgency and gratitude: what you already have is precious. (Some terms reflect the social assumptions of its time; the core message is the rarity of the chance to seek freedom.)",
-     "lesson": "Treat today as a rare opportunity for growth.",
-     "key": true,
-     "significance": "A famous opening on the preciousness of human life.",
-     "deva": "जन्तूनां नरजन्म दुर्लभमतः पुंस्त्वं ततो विप्रता तस्माद्वैदिकधर्ममार्गपरता विद्वत्त्वमस्मात्परम् । आत्मानात्मविवेचनं स्वनुभवो ब्रह्मात्मना संस्थितिर्मुक्तिर्नो शतजन्मकोटिसुकृतैः पुण्यैर्विना लभ्यते"
-    }
-   ],
    "intro": "The text opens with homage to the teacher and a reminder of how rare and precious human birth is.",
    "events": [
     "Salutation to Govinda, the teacher",
@@ -69,18 +57,6 @@
    "original": "Sādhana-catuṣṭaya",
    "english": "The Four Qualifications",
    "size": "qualifications",
-   "verses": [
-    {
-     "ref": "20",
-     "iast": "brahma satyaṃ jaganmithyetyevaṃrūpo viniścayaḥ | so'yaṃ nityānityavastuvivekaḥ samudāhṛtaḥ",
-     "translation": "The firm conviction that Brahman is real and the world is not ultimately real is called discrimination between the eternal and the non-eternal.",
-     "explanation": "Viveka is defined in Advaita terms. 'Mithya' does not mean non-existent but dependent and changing, like a dream or a reflection.",
-     "lesson": "Ask of anything you cling to: will this last?",
-     "key": true,
-     "significance": "The Advaita definition of viveka.",
-     "deva": "ब्रह्म सत्यं जगन्मिथ्येत्येवंरूपो विनिश्चयः । सोऽयं नित्यानित्यवस्तुविवेकः समुदाहृतः"
-    }
-   ],
    "intro": "The teacher lists the four qualifications a seeker needs.",
    "events": [
     "Viveka — discrimination between the eternal and the non-eternal",
@@ -115,7 +91,6 @@
    "original": "Guru-śiṣya",
    "english": "The Disciple Approaches the Teacher",
    "size": "dialogue",
-   "verses": [],
    "intro": "The disciple approaches the teacher, who reassures him and welcomes his questions.",
    "events": [
     "The seeker should approach a teacher who knows the scriptures, is sinless, free of desire and a knower of Brahman",
@@ -149,7 +124,6 @@
    "original": "Anātma-viveka",
    "english": "Not the Body, Not the Mind",
    "size": "analysis",
-   "verses": [],
    "intro": "The teacher analyses the gross body, subtle body and the five sheaths to show what the Self is not.",
    "events": [
     "The gross body is made of the elements and is the field of experience; it is not the Self",
@@ -183,7 +157,6 @@
    "original": "Ātma-svarūpa",
    "english": "You Are That",
    "size": "realisation",
-   "verses": [],
    "intro": "The teacher explains the identity of the Self and Brahman and the means to realise it.",
    "events": [
     "The Self is existence, consciousness and bliss, one without a second",
@@ -218,7 +191,6 @@
    "original": "Jīvanmukti",
    "english": "The Liberated Person",
    "size": "closing verses",
-   "verses": [],
    "intro": "The text ends with a portrait of the person liberated while living and the disciple's joyful realisation.",
    "events": [
     "The liberated person lives free of the sense of 'I' and 'mine', content, unaffected by praise or blame",

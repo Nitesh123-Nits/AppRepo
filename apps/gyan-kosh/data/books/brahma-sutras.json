@@ -8,7 +8,7 @@
  "division": "Adhyaya",
  "structure": "4 adhyayas (chapters), each of 4 padas (16 padas), about 555 sutras (the count and grouping into topics, adhikaranas, vary by commentator).",
  "numbering": "References use adhyaya.pada.sutra, following Shankara's numbering.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh. The sutras are too terse to read alone; summaries note where the major commentators differ.",
+ "source": "Summaries and explanations are original to Gyan Kosh. Summaries note where the major commentators differ.",
  "intro": {
   "what": "The Brahma Sutras (also called Vedanta Sutras) systematise the teaching of the Upanishads in extremely brief aphorisms. They establish that Brahman is the cause of the world, answer objections from other schools, discuss the means to knowledge, and describe the fruit of liberation.",
   "composition": "Attributed to Badarayana, whom tradition identifies with Vyasa. Scholars date the text roughly between the last centuries BCE and the early centuries CE.",
@@ -24,38 +24,6 @@
    "original": "Samanvaya Adhyāya",
    "english": "Harmony of the Upanishads",
    "size": "4 padas",
-   "verses": [
-    {
-     "ref": "1.1.1",
-     "iast": "athāto brahmajijñāsā",
-     "translation": "Now, therefore, the inquiry into Brahman.",
-     "explanation": "The opening sutra sets the purpose: a qualified seeker now turns to the investigation of Brahman. Commentators debate what 'now' follows — study of ritual, or the qualifications of discrimination and detachment.",
-     "lesson": "Begin your inquiry when you are ready, and pursue it seriously.",
-     "key": true,
-     "significance": "The opening sutra of Vedanta philosophy.",
-     "deva": "अथातो ब्रह्मजिज्ञासा"
-    },
-    {
-     "ref": "1.1.2",
-     "iast": "janmādyasya yataḥ",
-     "translation": "That from which the origin and so on of this world proceed.",
-     "explanation": "Defines Brahman by its role as source, support and end of the world, condensing Taittiriya 3.1.1.",
-     "lesson": "See the world as rooted in a single source.",
-     "key": true,
-     "significance": "The classic definition of Brahman in Vedanta.",
-     "deva": "जन्माद्यस्य यतः"
-    },
-    {
-     "ref": "1.1.4",
-     "iast": "tattu samanvayāt",
-     "translation": "But that is known because of the harmony of the scriptures.",
-     "explanation": "The Upanishads, rightly read, all point to Brahman.",
-     "lesson": "Read scripture as a whole, not in fragments.",
-     "key": true,
-     "significance": "Establishes the method of reading the Upanishads as one teaching.",
-     "deva": "तत्तु समन्वयात्"
-    }
-   ],
    "intro": "The first chapter shows that all Upanishadic texts consistently point to Brahman as the cause of the world.",
    "events": [
     "Now, therefore, the inquiry into Brahman",
@@ -91,7 +59,6 @@
    "original": "Avirodha Adhyāya",
    "english": "Answering Objections",
    "size": "4 padas",
-   "verses": [],
    "intro": "The second chapter defends the Vedanta view against objections from other schools and resolves apparent contradictions in scripture.",
    "events": [
     "Objections from Samkhya (that unconscious nature, not Brahman, is the cause) are answered",
@@ -125,7 +92,6 @@
    "original": "Sādhana Adhyāya",
    "english": "The Means to Knowledge",
    "size": "4 padas",
-   "verses": [],
    "intro": "The third chapter discusses the soul's journey, the states of consciousness and the disciplines that lead to knowledge.",
    "events": [
     "The soul's departure and return in rebirth are described, inspiring detachment",
@@ -160,18 +126,6 @@
    "original": "Phala Adhyāya",
    "english": "The Fruit: Liberation",
    "size": "4 padas",
-   "verses": [
-    {
-     "ref": "4.4.22",
-     "iast": "anāvṛttiḥ śabdāt anāvṛttiḥ śabdāt",
-     "translation": "There is no return, according to scripture; there is no return, according to scripture.",
-     "explanation": "The last sutra, repeated to mark the end: the liberated soul does not return to the cycle of birth and death.",
-     "lesson": "Keep the final goal clearly in view.",
-     "key": true,
-     "significance": "The concluding sutra of the Brahma Sutras.",
-     "deva": "अनावृत्तिः शब्दात् अनावृत्तिः शब्दात्"
-    }
-   ],
    "intro": "The final chapter describes the results of knowledge: freedom from karma, the path after death and the state of liberation.",
    "events": [
     "Meditation should be repeated until knowledge is firm",

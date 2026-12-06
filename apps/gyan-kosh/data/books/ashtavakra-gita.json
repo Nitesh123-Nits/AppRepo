@@ -8,7 +8,7 @@
  "division": "Chapter",
  "structure": "20 chapters, about 300 verses (counts vary slightly by edition), as a dialogue between the sage Ashtavakra and King Janaka. Chapter 18 alone has about 100 verses.",
  "numbering": "Verse numbers follow the commonly printed text. Sanskrit chapter titles vary between editions, so chapters are listed by number and speaker with descriptive English titles.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Ashtavakra Gita (also called Ashtavakra Samhita) is a dialogue between the sage Ashtavakra and King Janaka of Videha on the nature of the Self, bondage and liberation. It is one of the most uncompromising expressions of non-dual (Advaita) teaching.",
   "composition": "Tradition attributes the teaching to the sage Ashtavakra, whose story appears in the Mahabharata. The text itself is of uncertain date and authorship; scholars place it much later than the Upanishads, with estimates ranging widely.",
@@ -40,47 +40,6 @@
     "Ethical preparation"
    ],
    "message": "You are the free, witnessing awareness; bondage is only the belief that you are bound.",
-   "verses": [
-    {
-     "ref": "1.2",
-     "iast": "muktimicchasi cettāta viṣayānviṣavattyaja | kṣamārjavadayātoṣasatyaṃ pīyūṣavadbhaja",
-     "translation": "If you seek liberation, my child, give up the objects of the senses as poison, and cherish forgiveness, sincerity, kindness, contentment and truth as nectar.",
-     "explanation": "Before any metaphysics, Ashtavakra sets an ethical foundation. Liberation is not separate from character.",
-     "lesson": "Practise forgiveness, honesty, kindness, contentment and truthfulness as daily medicine.",
-     "key": true,
-     "significance": "Shows that even this radical non-dual text begins with ethics.",
-     "deva": "मुक्तिमिच्छसि चेत्तात विषयान्विषवत्त्यज । क्षमार्जवदयातोषसत्यं पीयूषवद्भज"
-    },
-    {
-     "ref": "1.3",
-     "iast": "na pṛthvī na jalaṃ nāgnirna vāyurdyaurna vā bhavān | eṣāṃ sākṣiṇamātmānaṃ cidrūpaṃ viddhi muktaye",
-     "translation": "You are not earth, water, fire, air or space. To be free, know yourself as the witness of all these — consciousness itself.",
-     "explanation": "The body is made of the elements; you are the awareness in which they appear.",
-     "lesson": "Notice that you are aware of your body, rather than being only the body.",
-     "key": false,
-     "deva": "न पृथ्वी न जलं नाग्निर्न वायुर्द्यौर्न वा भवान् । एषां साक्षिणमात्मानं चिद्रूपं विद्धि मुक्तये"
-    },
-    {
-     "ref": "1.4",
-     "iast": "yadi dehaṃ pṛthakkṛtya citi viśrāmya tiṣṭhasi | adhunaiva sukhī śānto bandhamukto bhaviṣyasi",
-     "translation": "If you set the body apart and rest in consciousness, this very moment you will be happy, at peace and free from bondage.",
-     "explanation": "'This very moment' is characteristic of the Ashtavakra Gita: freedom is not postponed to a future attainment.",
-     "lesson": "Peace is available now when you rest as awareness rather than chasing it later.",
-     "key": true,
-     "significance": "A clear statement of 'immediate' liberation in Advaita.",
-     "deva": "यदि देहं पृथक्कृत्य चिति विश्राम्य तिष्ठसि । अधुनैव सुखी शान्तो बन्धमुक्तो भविष्यसि"
-    },
-    {
-     "ref": "1.11",
-     "iast": "muktābhimānī mukto hi baddho baddhābhimānyapi | kiṃvadantīha satyeyaṃ yā matiḥ sā gatirbhavet",
-     "translation": "One who considers oneself free is free; one who considers oneself bound is bound. The saying is true: as one thinks, so one becomes.",
-     "explanation": "Bondage is located in self-identification. This is not positive thinking but a claim that the Self was never bound.",
-     "lesson": "Watch the labels you give yourself; they shape your experience.",
-     "key": true,
-     "significance": "One of the most quoted verses of the text.",
-     "deva": "मुक्ताभिमानी मुक्तो हि बद्धो बद्धाभिमान्यपि । किंवदन्तीह सत्येयं या मतिः सा गतिर्भवेत्"
-    }
-   ],
    "explanation": "The first chapter contains the whole teaching in seed form: ethical purity, disidentification from body and elements, recognition of the Self as witness, and the claim that freedom is immediate. The later chapters elaborate, test and celebrate this.",
    "lessons": [
     "Build ethical habits as the ground of inner freedom.",
@@ -113,17 +72,6 @@
     "Wonder (aho)"
    ],
    "message": "The world arises in the Self as waves arise in water.",
-   "verses": [
-    {
-     "ref": "2.1",
-     "iast": "aho nirañjanaḥ śānto bodho'haṃ prakṛteḥ paraḥ | etāvantamahaṃ kālaṃ mohenaiva viḍambitaḥ",
-     "translation": "Oh! I am spotless, at peace, pure awareness, beyond nature. All this time I have been fooled by delusion.",
-     "explanation": "Janaka's realisation comes with both joy and a sense of how long he was deceived.",
-     "lesson": "Let insight bring joy rather than regret for lost time.",
-     "key": false,
-     "deva": "अहो निरञ्जनः शान्तो बोधोऽहं प्रकृतेः परः । एतावन्तमहं कालं मोहेनैव विडम्बितः"
-    }
-   ],
    "explanation": "This chapter is celebratory rather than instructional. It shows what recognition of the Self feels like from inside: wonder, ease and a sense that nothing has been gained because the Self was always present.",
    "lessons": [
     "Appreciate moments of clarity.",
@@ -154,7 +102,6 @@
     "Mother-of-pearl and silver illusion"
    ],
    "message": "Real knowledge shows itself in freedom from attachment.",
-   "verses": [],
    "explanation": "The teacher does not accept a declaration of realisation at face value. Each verse points out a contradiction between claiming to know the Self and still being moved by wealth, lust or fear. It is a reminder that insight must transform behaviour.",
    "lessons": [
     "Check your conduct against your understanding.",
@@ -184,7 +131,6 @@
     "Untouched by merit and demerit"
    ],
    "message": "The knower acts freely without being bound.",
-   "verses": [],
    "explanation": "Janaka defends himself: outward activity does not imply inner bondage. Like space through which smoke passes, the Self is untouched by deeds. Other traditions would add caution here — the claim to be beyond good and evil is easily abused, and the text itself began with ethics (1.2).",
    "lessons": [
     "Engage life lightly, as play, without losing integrity.",
@@ -216,7 +162,6 @@
     "Completeness (purnata)"
    ],
    "message": "Let the sense of a separate self dissolve into the whole.",
-   "verses": [],
    "explanation": "Each verse gives a different reason for the same step: nothing touches you; the world arises from you; it is like a rope mistaken for a snake; you are already complete. 'Dissolution' here means resting as the whole, not annihilation.",
    "lessons": [
     "Practise letting the sense of 'me' relax in meditation.",
@@ -248,17 +193,6 @@
     "Effortless knowledge"
    ],
    "message": "When the Self is known, renunciation, acceptance and dissolution are all unnecessary.",
-   "verses": [
-    {
-     "ref": "6.1",
-     "iast": "ākāśavadananto'haṃ ghaṭavatprākṛtaṃ jagat | iti jñānaṃ tathaitasya na tyāgo na graho layaḥ",
-     "translation": "I am infinite like space; the world of nature is like a pot. This is knowledge; then there is nothing to give up, take up or dissolve.",
-     "explanation": "Space is not harmed when a pot is made or broken. Knowing yourself as the 'space' in which the world appears ends the struggle to reject or hold things.",
-     "lesson": "Let things come and go in awareness without fighting or clinging.",
-     "key": false,
-     "deva": "आकाशवदनन्तोऽहं घटवत्प्राकृतं जगत् । इति ज्ञानं तथैतस्य न त्यागो न ग्रहो लयः"
-    }
-   ],
    "explanation": "Chapter 5 urged dissolution; chapter 6 goes further — in true knowledge, even that effort is unnecessary. This is a characteristic move of the text: each instruction is finally dropped.",
    "lessons": [
     "Relate to experiences as space relates to objects.",
@@ -288,17 +222,6 @@
     "Equanimity"
    ],
    "message": "The world moves in the Self as a ship moves on the ocean, without disturbing it.",
-   "verses": [
-    {
-     "ref": "7.1",
-     "iast": "mayyanantamahāmbhodhau viśvapota itastataḥ | bhramati svāntavātena na mamāstyasahiṣṇutā",
-     "translation": "In me, the boundless ocean, the ship of the world drifts here and there, driven by the wind of its own nature. I am not disturbed.",
-     "explanation": "The ocean does not resist the ship. Events happen according to their own causes; the Self remains vast and calm.",
-     "lesson": "Let events move according to their nature while you remain spacious.",
-     "key": false,
-     "deva": "मय्यनन्तमहाम्भोधौ विश्वपोत इतस्ततः । भ्रमति स्वान्तवातेन न ममास्त्यसहिष्णुता"
-    }
-   ],
    "explanation": "Janaka's replies show the teaching taking root. The ocean image describes equanimity without suppression: everything is allowed to move, but nothing shakes the depths.",
    "lessons": [
     "Be the ocean, not the waves.",
@@ -328,18 +251,6 @@
     "Ahankara — the 'I' sense"
    ],
    "message": "Bondage is the mind's grasping and rejecting; liberation is its freedom from them.",
-   "verses": [
-    {
-     "ref": "8.1",
-     "iast": "tadā bandho yadā cittaṃ kiñcidvāñchati śocati | kiñcinmuñcati gṛhṇāti kiñciddhṛṣyati kupyati",
-     "translation": "Bondage is when the mind desires or grieves over something, rejects or accepts something, is pleased or angry about something.",
-     "explanation": "A practical definition: watch the mind's movements of wanting and resisting. That is where bondage lives.",
-     "lesson": "Observe today how often your mind grasps or pushes away.",
-     "key": true,
-     "significance": "A precise, practical definition of bondage.",
-     "deva": "तदा बन्धो यदा चित्तं किञ्चिद्वाञ्छति शोचति । किञ्चिन्मुञ्चति गृह्णाति किञ्चिद्धृष्यति कुप्यति"
-    }
-   ],
    "explanation": "This four-verse chapter is one of the most usable in the text. It shifts liberation from metaphysics to observable mental movement, and links it to the presence or absence of the ego-sense.",
    "lessons": [
     "Notice grasping and rejecting as they happen.",
@@ -370,7 +281,6 @@
     "Endless pairs of opposites"
    ],
    "message": "Seeing that worldly pairs never end brings natural dispassion.",
-   "verses": [],
    "explanation": "Dispassion here is not gloomy rejection but a clear seeing that the cycle of doing and undoing, gain and loss, never resolves itself. Even the disagreements among philosophers show that peace cannot come from opinions.",
    "lessons": [
     "Notice how one completed task leads to another.",
@@ -402,7 +312,6 @@
     "Exhaustion of desire"
    ],
    "message": "Desire is the root of the world-cycle; seeing its futility, rest.",
-   "verses": [],
    "explanation": "Ashtavakra goes beyond ordinary ethics: even good deeds done for reward keep one in the cycle. The 'dream' language is typical of Advaita and is not meant to make one careless towards others.",
    "lessons": [
     "Recognise how desire keeps the cycle turning.",
@@ -434,7 +343,6 @@
     "Contentment"
    ],
    "message": "Understanding the nature of change brings contentment and calm.",
-   "verses": [],
    "explanation": "Unusually for this text, it mentions the Lord as creator, giving a theistic route to acceptance. Each verse links a piece of understanding to a specific inner freedom.",
    "lessons": [
     "Accept change as natural.",
@@ -464,7 +372,6 @@
     "Natural abiding (sthiti)"
    ],
    "message": "Rest in the Self comes as activity of body, speech and mind naturally quietens.",
-   "verses": [],
    "explanation": "Janaka's account shows a progression from outer to inner quiet. It is described not as forced suppression but as a loss of interest once the Self is known.",
    "lessons": [
     "Notice a natural simplifying of activity as understanding deepens.",
@@ -494,7 +401,6 @@
     "Beyond renunciation and acquisition"
    ],
    "message": "Happiness lies in having nothing to gain or lose.",
-   "verses": [],
    "explanation": "Janaka observes that even ascetics can be anxious. True ease lies beyond both acquisition and renunciation.",
    "lessons": [
     "Don't assume simplicity alone brings peace.",
@@ -524,7 +430,6 @@
     "Freedom even from the desire for liberation"
    ],
    "message": "In complete tranquillity, even the desire for liberation falls away.",
-   "verses": [],
    "explanation": "The chapter reaches a subtle point: the desire for liberation, useful earlier, is itself a desire that eventually drops.",
    "lessons": [
     "Hold spiritual goals without anxious grasping.",
@@ -556,7 +461,6 @@
     "Rope-snake illusion"
    ],
    "message": "The readiness of the mind, not the amount of study, determines realisation.",
-   "verses": [],
    "explanation": "Ashtavakra notes that preparation matters more than time spent studying. The chapter repeats the core instruction in fresh images.",
    "lessons": [
     "Cultivate a pure, ready mind.",
@@ -587,7 +491,6 @@
     "Effortlessness"
    ],
    "message": "Real peace comes not from accumulating knowledge but from letting go of everything.",
-   "verses": [],
    "explanation": "This is a strong critique of intellectualism and striving. 'Forgetting' means releasing all conceptual holds, including spiritual ones. Other traditions value scripture and effort as essential; this text speaks to the final stage.",
    "lessons": [
     "Notice when study becomes a substitute for being.",
@@ -618,7 +521,6 @@
     "Equanimity"
    ],
    "message": "The liberated person lives freely, without craving or aversion, even for liberation.",
-   "verses": [],
    "explanation": "The portrait closely resembles the Gita's sthitaprajna (2.55–72): content in the Self, unaffected by opposites. Comparing the two is a good way to see where the texts agree and differ.",
    "lessons": [
     "Be content with solitude.",
@@ -651,7 +553,6 @@
     "Wise versus ignorant"
    ],
    "message": "Peace is natural to one who knows the Self; effortful control cannot produce it.",
-   "verses": [],
    "explanation": "Chapter 18 gathers the whole teaching through repetition and contrast. Its key point is that striving for peace keeps the mind agitated; peace is revealed when the false sense of a separate doer drops. It is best read slowly, a few verses at a time.",
    "lessons": [
     "Notice how forced control creates tension.",
@@ -682,7 +583,6 @@
     "Thorn removed by thorn"
    ],
    "message": "Knowledge removes the thorn of opinions and leaves only rest in the Self.",
-   "verses": [],
    "explanation": "Janaka's 'where is…' questions show that categories no longer apply. Knowledge is like a thorn used to remove another thorn, after which both are discarded.",
    "lessons": [
     "Hold opinions loosely.",
@@ -713,7 +613,6 @@
     "Silence beyond words"
    ],
    "message": "In the Self, even the categories of bondage and liberation dissolve.",
-   "verses": [],
    "explanation": "The text closes not with a final teaching but with questions that dissolve all teaching. Even 'liberated' is a concept that has no place in the Self.",
    "lessons": [
     "Let teachings point beyond themselves.",

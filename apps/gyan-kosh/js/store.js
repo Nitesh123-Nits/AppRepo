@@ -1,15 +1,15 @@
-// User data: settings, bookmarks, highlights, notes, reading progress, history, saved daily verses.
+// User data: settings, bookmarks, highlights, notes, reading progress, history, saved daily teachings.
 // Stored on the device (localStorage) and exportable as a JSON backup.
 const KEY = "gyankosh:v1";
 const DEFAULTS = {
-  settings: { theme: "auto", size: 18, readFont: "sans", showDeva: true, showIast: true, aiMode: "library", apiKey: "", model: "claude-sonnet-5-5" },
+  settings: { theme: "auto", size: 18, readFont: "sans", aiMode: "library", apiKey: "", model: "claude-sonnet-5-5" },
   bookmarks: {},   // "book/chapter" -> { at }
   highlights: [],  // { id, book, ch, pid, start, end, text, note, at }
   notes: [],       // chapter notes { id, book, ch, text, at }
   progress: {},    // book -> { ch, pct, at, done: [chapterIds] }
   last: null,      // { book, ch, pct, at }
   history: [],     // { book, ch, at } newest first
-  savedDaily: []   // verse keys "book|ref"
+  savedDaily: []   // teaching keys "book|index"
 };
 
 let state = load();

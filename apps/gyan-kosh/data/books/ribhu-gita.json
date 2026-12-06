@@ -8,7 +8,7 @@
  "division": "Theme",
  "structure": "Part of the Shiva Rahasya (sixth section). The Sanskrit text and the Tamil version differ in length and chapter divisions, so this edition is a thematic guide in 5 parts rather than a chapter-by-chapter summary.",
  "numbering": "Chapter numbers are not given because they differ between the Sanskrit and Tamil versions; the themes below run through the whole text.",
- "source": "A thematic guide written in our own words. No verses are quoted, because verse numbering differs between versions and we only quote verses checked against a fixed edition.",
+ "source": "A thematic guide written in our own words.",
  "intro": {
   "what": "The Ribhu Gita is a long Advaita teaching in which the sage Ribhu instructs his disciple Nidagha. Through hundreds of repetitive verses it affirms that everything is Brahman, that 'I am Brahman', and that the world, the mind and all distinctions are unreal apart from Brahman.",
   "composition": "It forms part of the Shiva Rahasya, a Shaiva text, and is framed as a teaching that Shiva gave to Ribhu, who passed it to Nidagha on the slopes of Kedara. A Tamil version by Bikshu Sastrigal (19th century) is widely read. Its date is uncertain.",
@@ -24,7 +24,6 @@
    "original": "Ṛbhu and Nidāgha",
    "english": "The Teacher and Disciple",
    "size": "theme",
-   "verses": [],
    "intro": "The text's frame: Shiva teaches Ribhu, and Ribhu teaches his disciple Nidagha.",
    "events": [
     "Shiva imparts the teaching of Brahman to the sage Ribhu",
@@ -56,7 +55,6 @@
    "original": "Sarvaṃ Brahma",
    "english": "All Is Brahman",
    "size": "theme",
-   "verses": [],
    "intro": "The central affirmation: everything is Brahman.",
    "events": [
     "The world, the elements, the body and the mind are all declared to be Brahman",
@@ -89,7 +87,6 @@
    "original": "Ahaṃ Brahmāsmi",
    "english": "I Am Brahman",
    "size": "theme",
-   "verses": [],
    "intro": "The disciple is led to recognise himself as Brahman.",
    "events": [
     "The Self is not the body, senses or mind",
@@ -122,7 +119,6 @@
    "original": "Mithyā",
    "english": "The Unreality of Separation",
    "size": "theme",
-   "verses": [],
    "intro": "The world as separate from Brahman is declared unreal.",
    "events": [
     "The world appears like a dream or a mirage",
@@ -154,7 +150,6 @@
    "original": "Abhyāsa",
    "english": "Repetition and Abiding",
    "size": "theme",
-   "verses": [],
    "intro": "The text's method: repeated contemplation leading to abiding in Brahman.",
    "events": [
     "Repetition of the teaching dissolves old habits of thought",

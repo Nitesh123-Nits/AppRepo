@@ -8,7 +8,7 @@
  "division": "Khanda",
  "structure": "One of the largest Puranas. In the common Bengal/Anandashrama recension it has 5 khandas (books): Srishti, Bhumi, Svarga, Patala and Uttara; another recension has 6. The divisions below follow the 5-khanda arrangement.",
  "numbering": "References use khanda and chapter; recensions differ greatly.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "source": "Summaries and explanations are original to Gyan Kosh.",
  "intro": {
   "what": "The Padma Purana, named after the lotus from which Brahma was born, covers creation, the sacred lake of Pushkara, stories of devotees, the heavens, the Rama and Krishna stories, and extensive Vaishnava teaching — including the Gita Mahatmya and the glory of Ekadashi.",
   "composition": "Attributed to Vyasa. It is a large, layered compilation; scholars date its parts across many centuries.",
@@ -24,7 +24,6 @@
    "original": "Sṛṣṭi Khaṇḍa",
    "english": "The Book of Creation",
    "size": "book 1",
-   "verses": [],
    "intro": "Creation and the sacred lake of Pushkara.",
    "events": [
     "Brahma is born from the lotus springing from Vishnu's navel",
@@ -56,7 +55,6 @@
    "original": "Bhūmi Khaṇḍa",
    "english": "The Book of the Earth",
    "size": "book 2",
-   "verses": [],
    "intro": "Stories of devotees and the sacred earth.",
    "events": [
     "Stories of devotion to parents, teachers and spouses as forms of worship",
@@ -88,7 +86,6 @@
    "original": "Svarga Khaṇḍa",
    "english": "The Book of Heaven",
    "size": "book 3",
-   "verses": [],
    "intro": "The heavens, the cosmos and conduct leading to them.",
    "events": [
     "The heavenly worlds and their inhabitants are described",
@@ -120,7 +117,6 @@
    "original": "Pātāla Khaṇḍa",
    "english": "The Book of the Netherworld",
    "size": "book 4",
-   "verses": [],
    "intro": "The netherworlds, and the stories of Rama and Krishna.",
    "events": [
     "The netherworlds and their beings are described",
@@ -152,7 +148,6 @@
    "original": "Uttara Khaṇḍa",
    "english": "The Final Book",
    "size": "book 5",
-   "verses": [],
    "intro": "The last book contains much devotional teaching, including the Gita Mahatmya.",
    "events": [
     "The glory of Vishnu, his avatars and his abode, Vaikuntha",

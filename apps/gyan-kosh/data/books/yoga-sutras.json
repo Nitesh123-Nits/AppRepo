@@ -8,7 +8,7 @@
  "division": "Pada",
  "structure": "4 padas (chapters): Samadhi (51 sutras), Sadhana (55), Vibhuti (55–56), Kaivalya (34) — 195 or 196 sutras depending on edition.",
  "numbering": "References use pada.sutra. Vibhuti Pada has one extra sutra in some editions, shifting later numbers by one.",
- "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh. Interpretations follow the classical commentary tradition (Vyasa's Bhashya) in our own words.",
+ "source": "Summaries and explanations are original to Gyan Kosh. Interpretations follow the classical commentary tradition (Vyasa's Bhashya) in our own words.",
  "intro": {
   "what": "The Yoga Sutras are short aphorisms that set out the classical system of yoga: a method for stilling the movements of the mind so that the seer can rest in its own nature. They describe the causes of suffering, the eight limbs of practice, the powers that arise from concentration, and final liberation (kaivalya).",
   "composition": "Attributed to Patanjali, whose dates are debated; many scholars place the text in the early centuries CE. The earliest and most authoritative commentary is the Yoga Bhashya traditionally ascribed to Vyasa.",
@@ -24,38 +24,6 @@
    "original": "Samādhi Pāda",
    "english": "On Absorption",
    "size": "51 sutras",
-   "verses": [
-    {
-     "ref": "1.2",
-     "iast": "yogaścittavṛttinirodhaḥ",
-     "translation": "Yoga is the stilling of the movements of the mind.",
-     "explanation": "The whole system in four words. 'Chitta' is the mind-field; 'vrittis' are its fluctuations; 'nirodha' is their settling or restraint.",
-     "lesson": "Notice the constant movements of your mind before trying to change them.",
-     "key": true,
-     "significance": "The defining sutra of classical yoga.",
-     "deva": "योगश्चित्तवृत्तिनिरोधः"
-    },
-    {
-     "ref": "1.3",
-     "iast": "tadā draṣṭuḥ svarūpe'vasthānam",
-     "translation": "Then the seer abides in its own true nature.",
-     "explanation": "When the mind settles, consciousness is no longer confused with the mind's contents — like a clear lake revealing its bed.",
-     "lesson": "Look for the peace that remains when thoughts quieten.",
-     "key": true,
-     "significance": "States the goal of yoga.",
-     "deva": "तदा द्रष्टुः स्वरूपेऽवस्थानम्"
-    },
-    {
-     "ref": "1.12",
-     "iast": "abhyāsavairāgyābhyāṃ tannirodhaḥ",
-     "translation": "They are stilled through practice and detachment.",
-     "explanation": "The same two tools named in the Bhagavad Gita (6.35). Practice is steady effort over a long time; detachment is freedom from craving.",
-     "lesson": "Keep a daily practice and release one craving at a time.",
-     "key": true,
-     "significance": "The two pillars of yoga practice.",
-     "deva": "अभ्यासवैराग्याभ्यां तन्निरोधः"
-    }
-   ],
    "intro": "The first chapter defines yoga, classifies the mind's movements and describes the means and stages of absorption.",
    "events": [
     "Now begins the teaching of yoga: yoga is the stilling of the mind's movements (vrittis)",
@@ -91,38 +59,6 @@
    "original": "Sādhana Pāda",
    "english": "On Practice",
    "size": "55 sutras",
-   "verses": [
-    {
-     "ref": "2.1",
-     "iast": "tapaḥsvādhyāyeśvarapraṇidhānāni kriyāyogaḥ",
-     "translation": "Discipline, self-study and surrender to the Lord constitute the yoga of action.",
-     "explanation": "A practical starting point for everyday life: effort, learning and letting go.",
-     "lesson": "Choose one discipline, one study and one act of surrender this week.",
-     "key": true,
-     "significance": "Defines kriya yoga.",
-     "deva": "तपःस्वाध्यायेश्वरप्रणिधानानि क्रियायोगः"
-    },
-    {
-     "ref": "2.29",
-     "iast": "yamaniyamāsanaprāṇāyāmapratyāhāradhāraṇādhyānasamādhayo'ṣṭāvaṅgāni",
-     "translation": "Restraints, observances, posture, breath regulation, withdrawal of the senses, concentration, meditation and absorption are the eight limbs.",
-     "explanation": "The eight limbs begin with ethics, move through the body and breath, and end in deep meditation — a complete path.",
-     "lesson": "Begin with ethics; it supports everything else.",
-     "key": true,
-     "significance": "The classic list of the eight limbs (ashtanga).",
-     "deva": "यमनियमासनप्राणायामप्रत्याहारधारणाध्यानसमाधयोऽष्टावङ्गानि"
-    },
-    {
-     "ref": "2.46",
-     "iast": "sthirasukhamāsanam",
-     "translation": "Posture should be steady and comfortable.",
-     "explanation": "Asana here means a seat for meditation. The two qualities — steadiness and ease — apply to any practice.",
-     "lesson": "Seek steadiness with ease, not strain, in practice.",
-     "key": true,
-     "significance": "Shows the original meaning of asana.",
-     "deva": "स्थिरसुखमासनम्"
-    }
-   ],
    "intro": "The second chapter explains the causes of suffering and gives the first five of the eight limbs.",
    "events": [
     "Kriya yoga — discipline, self-study and surrender to Ishvara — weakens the afflictions",
@@ -159,18 +95,6 @@
    "original": "Vibhūti Pāda",
    "english": "On Powers",
    "size": "55–56 sutras",
-   "verses": [
-    {
-     "ref": "3.1",
-     "iast": "deśabandhaścittasya dhāraṇā",
-     "translation": "Concentration is the binding of the mind to one place.",
-     "explanation": "The first inner limb: holding attention on a single point, such as the breath, the heart or an image.",
-     "lesson": "Practise holding attention on one point for a few minutes.",
-     "key": true,
-     "significance": "Defines dharana.",
-     "deva": "देशबन्धश्चित्तस्य धारणा"
-    }
-   ],
    "intro": "The third chapter describes the inner limbs — concentration, meditation, absorption — and the powers that arise from them.",
    "events": [
     "Concentration (dharana) is binding the mind to one place",
@@ -205,18 +129,6 @@
    "original": "Kaivalya Pāda",
    "english": "On Liberation",
    "size": "34 sutras",
-   "verses": [
-    {
-     "ref": "4.34",
-     "iast": "puruṣārthaśūnyānāṃ guṇānāṃ pratiprasavaḥ kaivalyaṃ svarūpapratiṣṭhā vā citiśaktiriti",
-     "translation": "Liberation is the return of the gunas to their source when they no longer serve any purpose for the seer; or it is the power of consciousness established in its own nature. That is all.",
-     "explanation": "The final sutra. Nature has served the soul's experience and liberation; it now rests, and consciousness stands alone in its own nature.",
-     "lesson": "Remember that the goal is freedom, not endless self-improvement.",
-     "key": true,
-     "significance": "The concluding definition of kaivalya.",
-     "deva": "पुरुषार्थशून्यानां गुणानां प्रतिप्रसवः कैवल्यं स्वरूपप्रतिष्ठा वा चितिशक्तिरिति"
-    }
-   ],
    "intro": "The final chapter discusses the mind, karma and impressions, and the nature of liberation.",
    "events": [
     "Powers can come from birth, herbs, mantras, austerity or samadhi",
