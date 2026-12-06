@@ -1,0 +1,294 @@
+{
+ "id": "bhagavata-dharma",
+ "title": "Bhagavata Dharma",
+ "sanskrit": "bhāgavatadharma",
+ "subtitle": "The Teaching of the Nine Sages to King Nimi",
+ "category": "other",
+ "status": "complete",
+ "division": "Chapter",
+ "structure": "Bhagavata Purana, Skandha 11, chapters 2–5 (4 chapters). Narada recounts to Vasudeva the dialogue between King Nimi of Videha and the nine Yogendras, sons of Rishabha.",
+ "numbering": "References use skandha.chapter of the Bhagavata Purana (11.2–11.5).",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "Bhagavata Dharma is the 'religion of devotion' as taught in four chapters of the Bhagavata Purana's eleventh book. King Nimi asks nine sages about the highest good; each answers one question — on devotion, the true devotee, Maya, crossing Maya, Brahman, karma yoga, the avatars, the fate of non-devotees, and worship in the four ages.",
+  "composition": "It is part of the Bhagavata Purana, traditionally attributed to Vyasa. The frame: Narada narrates the dialogue to Vasudeva, Krishna's father.",
+  "background": "The eleventh skandha is the Bhagavata's most philosophical book, also containing the Uddhava Gita (Krishna's final teaching). These chapters set out the essentials of devotional life in a compact form.",
+  "importance": "Much quoted in Vaishnava traditions, especially for its description of the three grades of devotees and for the teaching that in the Kali age God is worshipped through congregational singing of his names (sankirtana).",
+  "message": "The highest dharma is loving devotion to God, by which one becomes fearless; the true devotee sees God in all beings and all beings in God.",
+  "approach": "Read each sage's answer as a short teaching in itself. Note that this is a Vaishnava text; its views are those of the bhakti tradition."
+ },
+ "chapters": [
+  {
+   "id": "11.2",
+   "num": "11.2",
+   "original": "Kavi and Hari",
+   "english": "The Highest Good and the True Devotee",
+   "size": "55 verses",
+   "verses": [],
+   "intro": "Vasudeva asks Narada about the dharma that frees from fear; Narada tells of King Nimi and the nine sages.",
+   "events": [
+    "Vasudeva asks Narada about the path that leads to fearlessness",
+    "Narada recounts how the nine Yogendras, sons of Rishabha, came to King Nimi's sacrifice",
+    "Kavi teaches that devotion to the Lord is the dharma by which one becomes fearless, even if one stumbles on it",
+    "Whatever one does with body, speech, mind, senses or nature should be offered to Narayana",
+    "Hari describes the devotee: the highest sees the Lord in all beings and all beings in the Lord; the middle loves God, befriends devotees, pities the ignorant and avoids the hostile; the beginner worships the image without caring for other beings"
+   ],
+   "concepts": [
+    "Fearlessness through devotion",
+    "Offering all acts",
+    "Three grades of devotees"
+   ],
+   "message": "The highest devotee sees God in all beings and all beings in God.",
+   "explanation": "The three grades are a practical self-check. Worship that ignores other beings is called the beginning stage; maturity shows in seeing the Divine in everyone.",
+   "lessons": [
+    "Offer daily actions to God",
+    "Measure devotion by how you treat others",
+    "Grow from ritual towards seeing God everywhere"
+   ],
+   "takeaways": [
+    "Devotion leads to fearlessness",
+    "Offer every act to Narayana",
+    "Devotees are of three grades",
+    "The highest see God in all"
+   ]
+  },
+  {
+   "id": "11.3",
+   "num": "11.3",
+   "original": "Antariksha, Prabuddha, Pippalayana, Avirhotra",
+   "english": "Maya, Its Crossing, Brahman and Action",
+   "size": "55 verses",
+   "verses": [],
+   "intro": "Four sages answer questions on Maya, how to cross it, the nature of Brahman and the path of action.",
+   "events": [
+    "Antariksha describes Maya: the Lord's power by which the elements, bodies and the cycle of creation and dissolution unfold",
+    "Prabuddha teaches how to cross Maya: see the suffering in pursuit of pleasure, take refuge in a guru, and learn bhagavata dharma — service, non-possessiveness, company of devotees, hearing and singing about God",
+    "Pippalayana describes Narayana as the cause of creation, preservation and dissolution, present in waking, dream and sleep, yet beyond them",
+    "Avirhotra teaches karma yoga: perform prescribed duties without desire, offering their results to God",
+    "Vedic injunctions guide those still attached towards gradual detachment"
+   ],
+   "concepts": [
+    "Maya",
+    "Guru and satsanga",
+    "Narayana as Brahman",
+    "Karma yoga"
+   ],
+   "message": "Maya is crossed through a teacher, devotion and selfless action offered to God.",
+   "explanation": "The chapter gathers the Bhagavata's synthesis: metaphysics (Maya and Brahman) joined to practice (guru, devotion, action without desire). Prabuddha's list of practices is a compact manual for devotional life.",
+   "lessons": [
+    "Recognise the cost of chasing pleasure",
+    "Find a teacher and good company",
+    "Do your duty and offer the results"
+   ],
+   "takeaways": [
+    "Maya is the Lord's power",
+    "It is crossed through guru and devotion",
+    "Narayana is beyond the three states",
+    "Action offered to God frees"
+   ]
+  },
+  {
+   "id": "11.4",
+   "num": "11.4",
+   "original": "Drumila",
+   "english": "The Avatars",
+   "size": "23 verses",
+   "verses": [],
+   "intro": "Drumila describes the incarnations of the Lord.",
+   "events": [
+    "No one can count the Lord's glories or incarnations",
+    "Drumila describes Nara-Narayana, whose self-control defeated Kama and the celestial nymphs",
+    "He lists avatars such as Hamsa, Dattatreya, Rishabha, Hayagriva, Matsya, Varaha, Kurma, Narasimha, Vamana, Parashurama, Rama and Krishna",
+    "Each comes to protect the good and restore dharma",
+    "Buddha and Kalki are mentioned for later ages"
+   ],
+   "concepts": [
+    "Avatara",
+    "Self-control of Nara-Narayana",
+    "Restoration of dharma"
+   ],
+   "message": "The Lord descends in many forms to protect the good and restore dharma.",
+   "explanation": "The story of Nara-Narayana is a lesson in mastery: they overcome Kama not by anger but by calm, offering the nymphs hospitality. It shows strength without hostility.",
+   "lessons": [
+    "Overcome temptation with calm rather than anger",
+    "Draw inspiration from many forms of the Divine",
+    "Protect the good wherever you are"
+   ],
+   "takeaways": [
+    "The Lord's incarnations are countless",
+    "Nara-Narayana model self-mastery",
+    "Avatars restore dharma"
+   ]
+  },
+  {
+   "id": "11.5",
+   "num": "11.5",
+   "original": "Chamasa and Karabhajana",
+   "english": "The Fate of the Indifferent and Worship in the Four Ages",
+   "size": "52 verses",
+   "verses": [],
+   "intro": "The last two sages speak of those who neglect God and of how God is worshipped in each age.",
+   "events": [
+    "Chamasa describes people who, proud of birth, wealth or learning, ignore God and harm other beings for pleasure; their path leads to suffering",
+    "Karabhajana explains how the Lord is worshipped in each yuga: by meditation in Satya, sacrifice in Treta, image worship in Dvapara",
+    "In the Kali age, he is worshipped through congregational singing of his names (sankirtana)",
+    "The wise praise the Kali age because sankirtana alone brings the highest good",
+    "Nimi, satisfied, worships the sages; Narada tells Vasudeva that devotion to Krishna has already made him fearless"
+   ],
+   "concepts": [
+    "Pride as an obstacle",
+    "Yuga-dharma",
+    "Nama-sankirtana"
+   ],
+   "message": "In this age, singing the names of God together is the simplest and highest path.",
+   "explanation": "The teaching on sankirtana became central to later Vaishnava movements, including the tradition of Chaitanya. Chamasa's warning against pride in birth and wealth echoes the Gita's 'demonic qualities'.",
+   "lessons": [
+    "Do not let pride in birth, wealth or learning harden the heart",
+    "Join others in singing or chanting the Divine names",
+    "Use the simplest practice consistently"
+   ],
+   "takeaways": [
+    "Pride leads away from God",
+    "Each age has its form of worship",
+    "In Kali yuga the path is sankirtana",
+    "Devotion brings fearlessness"
+   ]
+  }
+ ],
+ "concepts": [
+  "bhakti",
+  "maya",
+  "avatara",
+  "karma-yoga",
+  "guru",
+  "ishvara",
+  "ahankara"
+ ],
+ "teachings": [
+  {
+   "principle": "Devotion brings fearlessness",
+   "ref": "11.2",
+   "simple": "Bhagavata dharma removes fear",
+   "example": "Calm faith in difficult times",
+   "apply": "Turn to devotion when anxious"
+  },
+  {
+   "principle": "Offer everything",
+   "ref": "11.2",
+   "simple": "Body, speech and mind offered to Narayana",
+   "example": "Work done as worship",
+   "apply": "Offer each action"
+  },
+  {
+   "principle": "See God in all",
+   "ref": "11.2",
+   "simple": "The highest devotee's vision",
+   "example": "Kindness to everyone",
+   "apply": "Look for the Divine in each person"
+  },
+  {
+   "principle": "Ritual is a beginning",
+   "ref": "11.2",
+   "simple": "Image worship without caring for beings is early stage",
+   "example": "Moving from temple to service",
+   "apply": "Add service to worship"
+  },
+  {
+   "principle": "See the cost of pleasure",
+   "ref": "11.3",
+   "simple": "Pursuit of pleasure brings suffering",
+   "example": "Fatigue after indulgence",
+   "apply": "Reflect before chasing pleasure"
+  },
+  {
+   "principle": "Find a guru",
+   "ref": "11.3",
+   "simple": "Take refuge in a qualified teacher",
+   "example": "Seeking a mentor",
+   "apply": "Learn from someone wiser"
+  },
+  {
+   "principle": "Keep good company",
+   "ref": "11.3",
+   "simple": "Associate with devotees",
+   "example": "Joining a satsang",
+   "apply": "Spend time with inspiring people"
+  },
+  {
+   "principle": "Act without desire",
+   "ref": "11.3",
+   "simple": "Offer results to God",
+   "example": "Working without craving praise",
+   "apply": "Release outcomes"
+  },
+  {
+   "principle": "Master temptation calmly",
+   "ref": "11.4",
+   "simple": "Nara-Narayana's self-control",
+   "example": "Responding to provocation with grace",
+   "apply": "Answer temptation with calm"
+  },
+  {
+   "principle": "Pride blocks devotion",
+   "ref": "11.5",
+   "simple": "Pride in birth or wealth leads away",
+   "example": "Humility in success",
+   "apply": "Check your pride"
+  },
+  {
+   "principle": "Sing the Divine names",
+   "ref": "11.5",
+   "simple": "Sankirtana is the path in Kali yuga",
+   "example": "Group bhajans",
+   "apply": "Join or start a weekly kirtan"
+  }
+ ],
+ "practical": {
+  "mind": "Hearing and singing God's names (11.3, 11.5) keep the mind absorbed in the Divine.",
+  "fear": "Bhagavata dharma makes one fearless (11.2).",
+  "anger": "Nara-Narayana overcome provocation with calm (11.4).",
+  "attachment": "Seeing the suffering hidden in pleasure-seeking leads to detachment (11.3).",
+  "purpose": "Loving devotion to God is the highest good (11.2).",
+  "discipline": "Duties performed without desire and offered to God (11.3).",
+  "success": "Pride in birth, wealth or learning is an obstacle (11.5).",
+  "relationships": "Friendship with devotees, compassion for the ignorant (11.2).",
+  "awareness": "Seeing God in all beings and all beings in God (11.2).",
+  "death": "Devotion frees from fear, including fear of death (11.2)."
+ },
+ "summary": {
+  "points": [
+   "Vasudeva asks how to become fearless",
+   "Nine sages answer King Nimi",
+   "Devotion to God is the highest dharma",
+   "Offer every act to Narayana",
+   "The highest devotee sees God in all",
+   "Maya is the Lord's power",
+   "It is crossed through guru, good company and devotion",
+   "Narayana is beyond the three states",
+   "Duties should be done without desire",
+   "The avatars restore dharma",
+   "Pride leads away from God",
+   "In Kali yuga, sankirtana is the path"
+  ],
+  "message": "Loving devotion to God, expressed in offering, good company and singing his names, makes one fearless and frees from Maya.",
+  "lessons": [
+   "Offer all actions",
+   "See God in all",
+   "Keep holy company",
+   "Avoid pride",
+   "Sing the Divine names"
+  ],
+  "guide": [
+   "Offer the day each morning",
+   "Do one act of service weekly",
+   "Attend or start a kirtan",
+   "Reflect on the three grades of devotees",
+   "Read the Narada Bhakti Sutras next"
+  ],
+  "next": [
+   "narada-bhakti-sutras",
+   "bhagavata-purana",
+   "bhagavad-gita"
+  ]
+ }
+}

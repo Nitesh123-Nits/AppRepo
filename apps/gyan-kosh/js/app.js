@@ -170,7 +170,8 @@ const BOOK_TABS = {
   teachings(b) {
     return `<div style="margin-top:6px">${b.teachings.map((t, i) => {
       const ch = resolveRef(b, t.ref);
-      return `<div class="teach"><h4>${i + 1}. ${esc(t.principle)} ${ch ? `<a class="ref small" href="#/read/${b.id}/${ch}">${esc(t.ref)}</a>` : `<span class="muted small">${esc(t.ref)}</span>`}</h4>
+      const num = ch && C.chapter(b, ch).num, label = ch === t.ref ? (/^\d/.test(num) ? `${b.division} ${num}` : num) : t.ref;
+      return `<div class="teach"><h4>${i + 1}. ${esc(t.principle)} ${ch ? `<a class="ref small" href="#/read/${b.id}/${ch}">${esc(label)}</a>` : `<span class="muted small">${esc(t.ref)}</span>`}</h4>
       <dl><dt>Simply</dt><dd>${esc(t.simple)}</dd><dt>Example</dt><dd>${esc(t.example)}</dd><dt>Apply</dt><dd>${esc(t.apply)}</dd></dl></div>`;
     }).join("")}</div>`;
   },

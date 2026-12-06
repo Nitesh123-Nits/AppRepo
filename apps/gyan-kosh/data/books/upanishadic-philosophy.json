@@ -1,0 +1,368 @@
+{
+ "id": "upanishadic-philosophy",
+ "title": "Upanishadic Philosophy",
+ "sanskrit": "aupaniṣada darśana",
+ "subtitle": "A Thematic Guide to the Upanishads",
+ "category": "advaita",
+ "status": "complete",
+ "division": "Theme",
+ "structure": "A Gyan Kosh guide in 6 thematic chapters, drawing on the eleven principal Upanishads in this library.",
+ "numbering": "Each chapter links to the relevant chapters and verses of the individual Upanishads.",
+ "source": "A Gyan Kosh guide written in our own words. Verses referred to are quoted in full in the individual Upanishads in this library.",
+ "intro": {
+  "what": "This guide brings together the main ideas of the Upanishads by theme rather than by text: the search for the Self, Brahman, the great statements, the states of consciousness, the layers of the person, and the path to liberation — and shows how the main schools of Vedanta read them.",
+  "composition": "The Upanishads themselves are shruti, composed over many centuries in the later Vedic period. This guide is a modern summary prepared for Gyan Kosh.",
+  "background": "The Upanishads are not a single systematic text; they are dialogues, stories and poems by many teachers. Later thinkers systematised them in different ways, which is why Advaita, Vishishtadvaita and Dvaita all claim them.",
+  "importance": "The Upanishads are the 'end of the Vedas' (Vedanta) and the philosophical foundation of Hinduism. Understanding their key themes makes the Gita, the Brahma Sutras and later philosophy far easier.",
+  "message": "The innermost Self and the ground of the universe are deeply connected; knowing this through inquiry, discipline and grace frees us from fear and sorrow.",
+  "approach": "Use each chapter as a doorway; follow its links to read the original passages in their texts."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Ātma-jijñāsā",
+   "english": "The Search for the Self",
+   "size": "theme",
+   "verses": [],
+   "intro": "The Upanishads begin with questions: who am I, what moves the mind, what survives death?",
+   "events": [
+    "Nachiketa asks Death what remains after a person dies (Katha 1.1)",
+    "The Kena asks what directs the mind and senses",
+    "Indra asks Prajapati again and again until he finds the true Self (Chandogya 8)",
+    "Maitreyi asks whether wealth can make her immortal (Brihadaranyaka 2.4)",
+    "In each case, the questioner refuses easy answers"
+   ],
+   "concepts": [
+    "Jijnasa — the desire to know",
+    "The seeker's qualifications"
+   ],
+   "message": "The Upanishadic path begins with sincere, persistent questioning.",
+   "explanation": "The great teachings are always answers to real questions asked by people unwilling to settle. Inquiry, not belief, is the starting point.",
+   "lessons": [
+    "Ask fundamental questions",
+    "Refuse shallow answers",
+    "Value persistence in seeking"
+   ],
+   "takeaways": [
+    "Nachiketa, Indra and Maitreyi model inquiry",
+    "Questions come before teachings",
+    "Persistence matters"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Brahman",
+   "english": "The Ultimate Reality",
+   "size": "theme",
+   "verses": [],
+   "intro": "The Upanishads describe Brahman in many ways: as source, as being, as consciousness and bliss, and as beyond all description.",
+   "events": [
+    "Brahman is that from which beings are born, by which they live and into which they return (Taittiriya 3.1)",
+    "It is truth, knowledge and infinity (Taittiriya 2.1)",
+    "Being alone existed in the beginning, one without a second (Chandogya 6.2)",
+    "It is described as 'not this, not this' (Brihadaranyaka 2.3)",
+    "It is both the Lord who pervades all (Isha 1) and the formless Imperishable (Mundaka 1.1)"
+   ],
+   "concepts": [
+    "Saguna and nirguna Brahman",
+    "Neti neti",
+    "Sat-chit-ananda"
+   ],
+   "message": "Brahman is the source, substance and goal of all, beyond every description.",
+   "explanation": "The Upanishads speak both of Brahman with qualities (the Lord) and beyond qualities. Advaita treats the formless as higher; theistic schools treat the personal Lord with infinite qualities as highest.",
+   "lessons": [
+    "Hold both images — personal and impersonal — with respect",
+    "Let 'not this, not this' keep your concepts humble",
+    "See the world as rooted in one source"
+   ],
+   "takeaways": [
+    "Brahman is source, support and end",
+    "It is truth, knowledge and infinity",
+    "It is beyond description",
+    "It is personal and impersonal"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Mahāvākya",
+   "english": "The Great Statements",
+   "size": "theme",
+   "verses": [],
+   "intro": "Four 'great statements' express the relationship of Self and Brahman.",
+   "events": [
+    "Prajnanam brahma — consciousness is Brahman (Aitareya 3.3)",
+    "Aham brahmasmi — I am Brahman (Brihadaranyaka 1.4.10)",
+    "Tat tvam asi — you are that (Chandogya 6.8.7)",
+    "Ayam atma brahma — this Self is Brahman (Mandukya 2)",
+    "The schools differ on how to read them"
+   ],
+   "concepts": [
+    "Mahavakya",
+    "Identity versus relation",
+    "Interpretation"
+   ],
+   "message": "The great statements link the Self and Brahman; how exactly is the heart of Vedanta debate.",
+   "explanation": "Advaita reads them as statements of identity. Vishishtadvaita reads them as Brahman being the inner Self of the soul, its body. Dvaita reads them as expressing similarity or dependence, not identity. These views genuinely differ.",
+   "lessons": [
+    "Learn the four statements",
+    "Understand each school's reading before choosing",
+    "Respect the debate"
+   ],
+   "takeaways": [
+    "There are four great statements",
+    "Each comes from a different Veda",
+    "Schools interpret them differently"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Avasthā",
+   "english": "The States of Consciousness",
+   "size": "theme",
+   "verses": [],
+   "intro": "The Upanishads analyse waking, dream and deep sleep to discover the Self that underlies them.",
+   "events": [
+    "In waking, the Self knows the outer world; in dream, it creates inner worlds (Brihadaranyaka 4.3)",
+    "In deep sleep, the senses merge into the mind and there is peace (Prashna 4)",
+    "The Mandukya calls these Vaishvanara, Taijasa and Prajna",
+    "Turiya, the fourth, is pure, peaceful, non-dual awareness (Mandukya 7)",
+    "Om's letters map onto the states, and its silence onto Turiya"
+   ],
+   "concepts": [
+    "Jagrat, svapna, sushupti",
+    "Turiya",
+    "Om"
+   ],
+   "message": "The Self is present through all states and is itself the fourth, pure awareness.",
+   "explanation": "This analysis uses everyday experience as evidence. Because we exist across waking, dream and sleep, we are not identical with any one state.",
+   "lessons": [
+    "Observe the transitions between waking and sleep",
+    "Notice the peace of deep sleep",
+    "Rest in awareness itself"
+   ],
+   "takeaways": [
+    "Waking, dream and sleep are three states",
+    "Deep sleep is peaceful",
+    "Turiya underlies them",
+    "Om maps the states"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Kośa",
+   "english": "The Layers of the Person",
+   "size": "theme",
+   "verses": [],
+   "intro": "The Taittiriya describes five layers of the person, and other Upanishads describe the Self as witness of body and mind.",
+   "events": [
+    "The five sheaths: food, breath, mind, understanding and bliss (Taittiriya 2)",
+    "Bhrigu inquires through each layer to bliss (Taittiriya 3)",
+    "The body is a chariot, the intellect its driver, the Self the rider (Katha 1.3)",
+    "The body is a city of eleven gates (Katha 2.2)",
+    "Two birds sit on one tree: one eats, one watches (Mundaka 3.1)"
+   ],
+   "concepts": [
+    "Pancha kosha",
+    "Chariot analogy",
+    "Witness Self"
+   ],
+   "message": "The Self is the innermost witness, beyond body, breath, mind and intellect.",
+   "explanation": "These images give practical models: the chariot for self-mastery, the sheaths for inquiry, the birds for witnessing.",
+   "lessons": [
+    "Care for all five layers",
+    "Let the intellect guide the senses",
+    "Practise witnessing"
+   ],
+   "takeaways": [
+    "The person has five sheaths",
+    "The body is a chariot",
+    "The Self is the witness"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Mokṣa",
+   "english": "The Path and the Goal",
+   "size": "theme",
+   "verses": [],
+   "intro": "The Upanishads describe how liberation is attained and what it is.",
+   "events": [
+    "Choose the good over the pleasant (Katha 1.2)",
+    "The Self is to be heard about, reflected on and meditated upon (Brihadaranyaka 2.4)",
+    "Om is the bow, the self the arrow, Brahman the target (Mundaka 2.2)",
+    "When desires leave the heart, the mortal becomes immortal here (Katha 2.3; Brihadaranyaka 4.4)",
+    "One who knows Brahman becomes Brahman (Mundaka 3.2)"
+   ],
+   "concepts": [
+    "Shreyas and preyas",
+    "Shravana, manana, nididhyasana",
+    "Jivanmukti"
+   ],
+   "message": "Through discernment, study, meditation and freedom from desire, one realises the Self — even in this life.",
+   "explanation": "The schools agree on the importance of ethics, study and meditation but differ on whether knowledge alone liberates (Advaita) or knowledge with devotion and grace (Vishishtadvaita, Dvaita), and on what liberation is like.",
+   "lessons": [
+    "Choose the good",
+    "Study, reflect and meditate",
+    "Loosen desires",
+    "Seek grace and guidance"
+   ],
+   "takeaways": [
+    "Choose the good over the pleasant",
+    "Hear, reflect, meditate",
+    "Freedom from desire is immortality",
+    "Knowing Brahman is becoming Brahman"
+   ]
+  }
+ ],
+ "concepts": [
+  "atman",
+  "brahman",
+  "mahavakya",
+  "turiya",
+  "koshas",
+  "moksha",
+  "advaita",
+  "vishishtadvaita",
+  "dvaita"
+ ],
+ "teachings": [
+  {
+   "principle": "Begin with real questions",
+   "ref": "1",
+   "simple": "The Upanishads start with inquiry",
+   "example": "Journaling life's big questions",
+   "apply": "Ask one deep question weekly"
+  },
+  {
+   "principle": "Persist",
+   "ref": "1",
+   "simple": "Indra kept returning",
+   "example": "Not settling for easy answers",
+   "apply": "Revisit unanswered questions"
+  },
+  {
+   "principle": "Brahman is the source",
+   "ref": "2",
+   "simple": "Origin, support and end of beings",
+   "example": "Seeing interconnection",
+   "apply": "Reflect on shared origin"
+  },
+  {
+   "principle": "Stay humble about the ultimate",
+   "ref": "2",
+   "simple": "Neti neti",
+   "example": "Open-mindedness",
+   "apply": "Hold concepts lightly"
+  },
+  {
+   "principle": "Know the great statements",
+   "ref": "3",
+   "simple": "Four mahavakyas",
+   "example": "Memorising them",
+   "apply": "Reflect on one weekly"
+  },
+  {
+   "principle": "Understand differences",
+   "ref": "3",
+   "simple": "Schools read them differently",
+   "example": "Respecting other views",
+   "apply": "Learn before judging"
+  },
+  {
+   "principle": "Observe your states",
+   "ref": "4",
+   "simple": "Waking, dream, sleep",
+   "example": "Noticing the moment of waking",
+   "apply": "Observe transitions"
+  },
+  {
+   "principle": "Rest in awareness",
+   "ref": "4",
+   "simple": "Turiya is pure awareness",
+   "example": "Quiet meditation",
+   "apply": "Sit in silence daily"
+  },
+  {
+   "principle": "Care for every layer",
+   "ref": "5",
+   "simple": "Five sheaths",
+   "example": "Holistic well-being",
+   "apply": "Tend body, breath, mind, intellect, joy"
+  },
+  {
+   "principle": "Let the intellect drive",
+   "ref": "5",
+   "simple": "The chariot image",
+   "example": "Thinking before reacting",
+   "apply": "Pause before decisions"
+  },
+  {
+   "principle": "Hear, reflect, meditate",
+   "ref": "6",
+   "simple": "The three-step method",
+   "example": "Structured study",
+   "apply": "Practise all three"
+  },
+  {
+   "principle": "Freedom is possible here",
+   "ref": "6",
+   "simple": "Liberation in this life",
+   "example": "Peace amid activity",
+   "apply": "Practise now, not later"
+  }
+ ],
+ "practical": {
+  "mind": "The chariot image (Katha 1.3) and meditation on Om (Mundaka 2.2) train the mind.",
+  "fear": "Fear arises only where there is a second (Brihadaranyaka 1.4.2); the knower of Brahman's bliss fears nothing (Taittiriya 2.4).",
+  "anger": "Seeing the Self in all beings ends hatred (Isha 6).",
+  "attachment": "Enjoy through renunciation (Isha 1); happiness lies only in the infinite (Chandogya 7.23).",
+  "purpose": "To know the Self, by which all is known (Mundaka 1.1.3).",
+  "discipline": "Truth, austerity, right knowledge and restraint (Mundaka 3.1.5).",
+  "success": "Rewards of action are temporary (Mundaka 1.2).",
+  "relationships": "All is dear for the sake of the Self (Brihadaranyaka 2.4).",
+  "awareness": "The analysis of the states of consciousness (Mandukya, Prashna 4).",
+  "death": "The Self is unborn and undying (Katha 1.2.18); desireless, one becomes immortal here (Katha 2.3.14)."
+ },
+ "summary": {
+  "points": [
+   "The Upanishads begin with sincere questions",
+   "Brahman is the source, support and end of all",
+   "It is truth, knowledge and infinity",
+   "It is beyond all description",
+   "Four great statements link Self and Brahman",
+   "Schools interpret them differently",
+   "The Self is present through waking, dream and sleep",
+   "Turiya is pure awareness",
+   "The person has five sheaths",
+   "The Self is the witness",
+   "Liberation comes through discernment, study and meditation",
+   "It is possible in this life"
+  ],
+  "message": "The innermost Self and the ground of all are deeply one; inquiry, discipline and grace lead to this knowledge and to freedom.",
+  "lessons": [
+   "Ask real questions",
+   "Stay humble about the ultimate",
+   "Learn the great statements",
+   "Observe your states of consciousness",
+   "Practise hearing, reflection and meditation"
+  ],
+  "guide": [
+   "Read one Upanishad per month",
+   "Memorise the four mahavakyas",
+   "Practise witness meditation",
+   "Compare schools on one question",
+   "Reread a theme chapter after each Upanishad"
+  ],
+  "next": [
+   "isha-upanishad",
+   "katha-upanishad",
+   "chandogya-upanishad"
+  ]
+ }
+}

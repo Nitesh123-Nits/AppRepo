@@ -1,0 +1,592 @@
+{
+ "id": "manusmriti",
+ "title": "Manusmriti",
+ "sanskrit": "manusmṛti",
+ "subtitle": "The Law Code of Manu — A Historical and Critical Reading",
+ "category": "other",
+ "status": "complete",
+ "division": "Chapter",
+ "structure": "12 chapters (adhyayas), about 2,690 verses.",
+ "numbering": "References use chapter.verse as in the commonly printed text; editions differ slightly.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and critical notes are original to Gyan Kosh. This edition presents the text historically; it does not endorse its social rules.",
+ "intro": {
+  "what": "The Manusmriti (Manava Dharmashastra) is an ancient Sanskrit treatise on dharma covering cosmology, the stages of life, duties of social classes, kingship, law, marriage, inheritance, penance and karma. It was among the most influential legal texts in pre-modern India and was used by colonial courts.",
+  "composition": "It is attributed to Manu, the mythical first man and lawgiver, and framed as narrated by the sage Bhrigu. Scholars date its composition to roughly between the 2nd century BCE and the 3rd century CE, probably by one or more Brahmin authors.",
+  "background": "It belongs to the genre of dharmashastra (treatises on duty and law), which developed from earlier dharma sutras. Its rules reflect the social order its authors wished to uphold.",
+  "importance": "Historically influential and much commented on, it is also deeply controversial. Its hierarchical rules on caste (varna) and its restrictions on women have been sharply criticised by reformers such as B. R. Ambedkar, who publicly burned it in 1927 to protest caste oppression. Many Hindus today regard it as a historical document, not a binding scripture.",
+  "message": "Read critically: the text offers insight into ancient Indian law and ethics, including some widely shared virtues, while many of its social rules are discriminatory by modern standards and are rejected by most Hindus today.",
+  "approach": "Read each chapter for what it reveals about history and ideas. Distinguish general ethical teachings (truth, non-violence, self-control) from birth-based and gender-based rules. This guide notes both."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Adhyāya",
+   "english": "Creation and the Origin of the Law",
+   "size": "about 119 verses",
+   "verses": [],
+   "intro": "The sages ask Manu to teach them dharma; he begins with the creation of the world.",
+   "events": [
+    "The sages approach Manu and ask about the duties of all classes",
+    "Manu describes creation from the Self-existent, the cosmic egg and the emergence of Brahma",
+    "He describes the ages (yugas) and the decline of dharma through them",
+    "The four varnas are described as arising from the cosmic Person",
+    "Manu entrusts the detailed teaching to Bhrigu"
+   ],
+   "concepts": [
+    "Cosmogony",
+    "Yugas",
+    "Varna in theory"
+   ],
+   "message": "The law is presented as part of a cosmic order established at creation.",
+   "explanation": "Presenting social rules as part of creation gives them great authority — and is precisely what critics challenge. The Purusha Sukta image of varnas is treated here as a fixed hierarchy.",
+   "lessons": [
+    "Notice how claims of 'cosmic order' are used to justify social rules",
+    "Distinguish myth from law",
+    "Read origins critically"
+   ],
+   "takeaways": [
+    "The sages ask about dharma",
+    "Creation is described",
+    "The yugas decline in dharma",
+    "Varnas are presented as created"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Adhyāya",
+   "english": "Sources of Dharma and the Student",
+   "size": "about 249 verses",
+   "verses": [],
+   "intro": "The second chapter names the sources of dharma and describes the life of a student.",
+   "events": [
+    "Dharma is known from the Vedas, tradition, the conduct of good people and one's own conscience",
+    "Sacraments (samskaras) from birth to initiation are described",
+    "The student lives with the teacher, studies, begs for food and practises self-control",
+    "Respect for teachers, parents and elders is stressed",
+    "Teaching should be given only to the worthy"
+   ],
+   "concepts": [
+    "Sources of dharma",
+    "Brahmacharya",
+    "Respect for teachers"
+   ],
+   "message": "Dharma is known from scripture, tradition, good conduct and conscience.",
+   "explanation": "Including 'what is pleasing to oneself' (one's conscience) as a source of dharma (2.6, 2.12) is notable. Access to Vedic education, however, is restricted by varna.",
+   "lessons": [
+    "Value conscience alongside tradition",
+    "Respect teachers and elders",
+    "Practise self-control as a student"
+   ],
+   "takeaways": [
+    "Dharma has four sources",
+    "Sacraments mark stages of life",
+    "Students practise discipline",
+    "Education is restricted by class"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Adhyāya",
+   "english": "Marriage and the Householder",
+   "size": "about 286 verses",
+   "verses": [
+    {
+     "ref": "3.56",
+     "iast": "yatra nāryastu pūjyante ramante tatra devatāḥ | yatraitāstu na pūjyante sarvāstatrāphalāḥ kriyāḥ",
+     "translation": "Where women are honoured, there the gods rejoice; where they are not honoured, all rites are fruitless.",
+     "explanation": "The most quoted verse of the Manusmriti. It honours women within the family; critics note that other verses in the same text place women under strict male control (see 9.3).",
+     "lesson": "Honour the women in your family and community in practice, not just in words.",
+     "key": true,
+     "significance": "Widely quoted; illustrates the text's internal tensions about women.",
+     "deva": "यत्र नार्यस्तु पूज्यन्ते रमन्ते तत्र देवताः । यत्रैतास्तु न पूज्यन्ते सर्वास्तत्राफलाः क्रियाः"
+    }
+   ],
+   "intro": "The third chapter treats marriage and the householder's duties, including daily offerings and hospitality.",
+   "events": [
+    "Eight forms of marriage are listed and ranked",
+    "Rules on whom one may marry reflect caste restrictions",
+    "Women are to be honoured: where women are honoured, the gods rejoice",
+    "The householder performs five daily offerings (to sages, ancestors, gods, beings and guests)",
+    "Hospitality and ancestral rites (shraddha) are described"
+   ],
+   "concepts": [
+    "Vivaha — marriage",
+    "Pancha mahayajna — five daily offerings",
+    "Hospitality"
+   ],
+   "message": "The household sustains society through duty, offerings and hospitality.",
+   "explanation": "The chapter shows the text's mix of values: generous hospitality and respect for women in the home sit alongside hierarchical marriage rules. Both must be noted.",
+   "lessons": [
+    "Practise hospitality",
+    "Honour women in action",
+    "Notice contradictions within texts"
+   ],
+   "takeaways": [
+    "Marriage forms are ranked",
+    "Women are to be honoured",
+    "Five daily offerings sustain life",
+    "Guests are honoured"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Adhyāya",
+   "english": "Livelihood and Conduct",
+   "size": "about 260 verses",
+   "verses": [],
+   "intro": "The fourth chapter gives rules for the householder's livelihood and personal conduct.",
+   "events": [
+    "The householder should earn a living without harming others",
+    "Daily study, truthfulness and gentle speech are recommended",
+    "'Speak the truth, speak what is pleasant; do not speak unpleasant truth, nor pleasant falsehood'",
+    "Rules of purity and conduct govern daily life",
+    "Dharma is the only companion after death"
+   ],
+   "concepts": [
+    "Right livelihood",
+    "Truthful and pleasant speech",
+    "Dharma as companion"
+   ],
+   "message": "Earn honestly, speak truthfully and kindly, and let dharma be your companion.",
+   "explanation": "This chapter contains much general ethical advice that many traditions share, such as truthful and pleasant speech (4.138) and the idea that only dharma accompanies one after death (4.239).",
+   "lessons": [
+    "Earn without harming",
+    "Speak truth with kindness",
+    "Live so that your conduct is your companion"
+   ],
+   "takeaways": [
+    "Livelihood should not harm others",
+    "Speak truth pleasantly",
+    "Dharma accompanies one after death"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Pañcama Adhyāya",
+   "english": "Food, Impurity and the Status of Women",
+   "size": "about 169 verses",
+   "verses": [],
+   "intro": "The fifth chapter covers rules about food, ritual impurity and the duties of women.",
+   "events": [
+    "Permitted and forbidden foods are listed; meat-eating is discussed with a preference for abstention",
+    "Rules of impurity after birth and death are described",
+    "Purification of persons and objects is explained",
+    "Women are said to be dependent on father, husband and son",
+    "Widows are expected to live austerely"
+   ],
+   "concepts": [
+    "Shaucha — purity",
+    "Dietary rules",
+    "Restrictions on women"
+   ],
+   "message": "Purity rules and restrictions on women reflect the social ideals of the text's time.",
+   "explanation": "Modern readers criticise the strict dependence prescribed for women and the treatment of widows. Hindu reform movements of the 19th and 20th centuries rejected these rules.",
+   "lessons": [
+    "Read purity rules historically",
+    "Reject rules that deny equal dignity",
+    "Note the preference for non-violence in diet"
+   ],
+   "takeaways": [
+    "Diet favours abstention from meat",
+    "Impurity rules govern life events",
+    "Women are placed under male authority",
+    "Widows are restricted"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Ṣaṣṭha Adhyāya",
+   "english": "Forest-Dweller and Renunciate",
+   "size": "about 97 verses",
+   "verses": [],
+   "intro": "The sixth chapter describes the later stages of life: retreat to the forest and full renunciation.",
+   "events": [
+    "After seeing grandchildren, the householder may retire to the forest",
+    "The forest-dweller lives simply, studies and practises austerity",
+    "The renunciate (sannyasi) wanders alone, without possessions, seeking liberation",
+    "He should be even-minded, harm no creature and meditate on the Self",
+    "Ten marks of dharma are listed: steadfastness, forgiveness, self-control, non-stealing, purity, sense control, wisdom, learning, truth and freedom from anger"
+   ],
+   "concepts": [
+    "Vanaprastha",
+    "Sannyasa",
+    "Ten marks of dharma"
+   ],
+   "message": "Life ends ideally in simplicity, renunciation and meditation on the Self.",
+   "explanation": "The list of ten marks of dharma (6.92) is a widely quoted summary of universal virtues and is independent of caste.",
+   "lessons": [
+    "Simplify life as you age",
+    "Practise the ten universal virtues",
+    "Harm no creature"
+   ],
+   "takeaways": [
+    "Retirement to the forest follows family life",
+    "Renunciates seek liberation",
+    "Ten marks of dharma are universal virtues"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Saptama Adhyāya",
+   "english": "The Duties of the King",
+   "size": "about 226 verses",
+   "verses": [],
+   "intro": "The seventh chapter describes kingship, governance and war.",
+   "events": [
+    "The king is created to protect all beings",
+    "Punishment (danda) is the foundation of order",
+    "The king should control his senses and avoid vices like gambling, drinking and anger",
+    "He should appoint wise ministers and rule with counsel",
+    "Rules of just war are given, including not striking those who surrender"
+   ],
+   "concepts": [
+    "Rajadharma",
+    "Danda — punishment",
+    "Just war"
+   ],
+   "message": "The ruler's duty is to protect, with self-control, counsel and just punishment.",
+   "explanation": "Its rules for just war (7.90–93) are humane for their time. The emphasis on punishment as the basis of order is open to criticism today.",
+   "lessons": [
+    "Leaders must control themselves first",
+    "Govern with counsel",
+    "Restrain force even in conflict"
+   ],
+   "takeaways": [
+    "The king protects all",
+    "Punishment maintains order",
+    "The king must avoid vices",
+    "War must follow rules"
+   ]
+  },
+  {
+   "id": "8",
+   "num": "8",
+   "original": "Aṣṭama Adhyāya",
+   "english": "Law and Justice, Part One",
+   "size": "about 420 verses",
+   "verses": [],
+   "intro": "The eighth chapter sets out judicial procedure and the first of eighteen titles of law.",
+   "events": [
+    "The king presides over court with learned advisers",
+    "Eighteen titles of law are listed, including debts, deposits, sale, boundaries and assault",
+    "Rules for witnesses and oaths are given",
+    "Punishments vary by the varna of the offender and victim",
+    "Justice is said to destroy those who destroy it and protect those who protect it"
+   ],
+   "concepts": [
+    "Vyavahara — legal procedure",
+    "Eighteen titles of law",
+    "Unequal punishments"
+   ],
+   "message": "Justice must be upheld, but the text's punishments are unequal by caste.",
+   "explanation": "Historians value this chapter for its detailed legal procedure. Critics point to its caste-differentiated punishments, which contradict modern principles of equality before the law.",
+   "lessons": [
+    "Uphold justice",
+    "Insist on equal treatment before the law",
+    "Value honest testimony"
+   ],
+   "takeaways": [
+    "Courts follow procedure",
+    "Eighteen titles of law",
+    "Witnesses must be truthful",
+    "Punishments are unequal by varna"
+   ]
+  },
+  {
+   "id": "9",
+   "num": "9",
+   "original": "Navama Adhyāya",
+   "english": "Law and Justice, Part Two",
+   "size": "about 336 verses",
+   "verses": [
+    {
+     "ref": "9.3",
+     "iast": "pitā rakṣati kaumāre bhartā rakṣati yauvane | rakṣanti sthavire putrā na strī svātantryamarhati",
+     "translation": "Her father protects her in childhood, her husband in youth, her sons in old age; a woman does not deserve independence.",
+     "explanation": "This verse is the clearest example of the text's patriarchal rules and is widely rejected today. Some defenders read 'protect' as care rather than control; critics see it as denial of autonomy.",
+     "lesson": "Uphold the equal dignity and independence of women.",
+     "key": true,
+     "significance": "Shown for critical understanding; it contradicts the equality affirmed by modern Hindu reformers and the Indian Constitution.",
+     "deva": "पिता रक्षति कौमारे भर्ता रक्षति यौवने । रक्षन्ति स्थविरे पुत्रा न स्त्री स्वातन्त्र्यमर्हति"
+    }
+   ],
+   "intro": "The ninth chapter covers husband and wife, inheritance and further law.",
+   "events": [
+    "The duties of husband and wife are discussed",
+    "Women are to be guarded by father, husband and sons",
+    "Rules for inheritance and the division of property are given",
+    "Gambling and other crimes are discussed",
+    "The king's duty to punish wrongdoers is repeated"
+   ],
+   "concepts": [
+    "Strī-dharma",
+    "Inheritance",
+    "Male guardianship"
+   ],
+   "message": "The text's family law places women under male guardianship.",
+   "explanation": "Placing 3.56 beside 9.3 shows the tension within the text: reverence for women in theory, subordination in law. Understanding both is necessary for honest discussion.",
+   "lessons": [
+    "Read texts honestly, including their failures",
+    "Support women's autonomy",
+    "Recognise how law reflects its era"
+   ],
+   "takeaways": [
+    "Spousal duties are described",
+    "Women are placed under guardianship",
+    "Inheritance rules are given",
+    "The verse on women's dependence is widely rejected"
+   ]
+  },
+  {
+   "id": "10",
+   "num": "10",
+   "original": "Daśama Adhyāya",
+   "english": "Varnas and Times of Distress",
+   "size": "about 131 verses",
+   "verses": [],
+   "intro": "The tenth chapter discusses the varnas, mixed classes and conduct in times of emergency.",
+   "events": [
+    "The duties of the four varnas are restated",
+    "Mixed classes arising from inter-varna marriage are listed and ranked",
+    "Groups considered outside the varna system are severely discriminated against",
+    "In emergencies (apad-dharma), people may take up other occupations",
+    "General virtues for all — non-violence, truth, non-stealing, purity and sense control — are listed"
+   ],
+   "concepts": [
+    "Varna and jati",
+    "Apad-dharma",
+    "Universal virtues"
+   ],
+   "message": "The text's caste hierarchy is rigid, though it lists a few universal virtues for all.",
+   "explanation": "This chapter is the basis of much criticism of the Manusmriti for its treatment of lower castes and those outside the varna system. Its short list of virtues common to all (10.63) is a counterpoint.",
+   "lessons": [
+    "Reject birth-based discrimination",
+    "Recognise virtues common to all",
+    "Study history to prevent its injustices"
+   ],
+   "takeaways": [
+    "Varna duties are restated",
+    "Mixed classes are ranked",
+    "Outcaste groups are discriminated against",
+    "Some virtues apply to all"
+   ]
+  },
+  {
+   "id": "11",
+   "num": "11",
+   "original": "Ekādaśa Adhyāya",
+   "english": "Gifts and Penances",
+   "size": "about 266 verses",
+   "verses": [],
+   "intro": "The eleventh chapter treats gifts, sins and the penances that remove them.",
+   "events": [
+    "Gifts to the deserving are praised",
+    "Sins are classified, from grave to minor",
+    "Penances (prayashchitta) such as fasting, austerity and confession are prescribed",
+    "Repentance and resolve not to repeat a wrong are said to purify",
+    "Knowledge and austerity remove sins"
+   ],
+   "concepts": [
+    "Prayashchitta — penance",
+    "Repentance",
+    "Dana — giving"
+   ],
+   "message": "Wrongdoing can be undone through repentance, penance and resolve.",
+   "explanation": "The emphasis on confession and the resolve 'I will not do it again' (11.230–231) is a psychologically sound element of the text.",
+   "lessons": [
+    "Admit wrongs and resolve not to repeat them",
+    "Give generously",
+    "Let austerity be corrective, not self-punishment"
+   ],
+   "takeaways": [
+    "Gifts to the deserving are praised",
+    "Sins are classified",
+    "Penances remove sins",
+    "Repentance purifies"
+   ]
+  },
+  {
+   "id": "12",
+   "num": "12",
+   "original": "Dvādaśa Adhyāya",
+   "english": "Karma, the Gunas and the Highest Good",
+   "size": "about 126 verses",
+   "verses": [],
+   "intro": "The final chapter explains karma, rebirth and the path to the highest good.",
+   "events": [
+    "Actions of mind, speech and body bear fruit",
+    "Rebirth depends on one's actions and on the predominance of sattva, rajas or tamas",
+    "Knowledge of the Self is the highest of all practices",
+    "One who sees the Self in all beings and all beings in the Self attains Brahman",
+    "The text concludes with praise for those who study and practise it"
+   ],
+   "concepts": [
+    "Karma",
+    "Gunas",
+    "Self-knowledge"
+   ],
+   "message": "Self-knowledge, seeing the Self in all beings, is the highest good.",
+   "explanation": "The closing chapter turns philosophical and echoes the Upanishads and the Gita, including seeing the Self in all beings (12.91). It shows that even this law code places self-knowledge above all.",
+   "lessons": [
+    "Watch actions of thought, speech and body",
+    "Cultivate sattva",
+    "Seek self-knowledge above all"
+   ],
+   "takeaways": [
+    "Thought, speech and deeds bear fruit",
+    "The gunas shape rebirth",
+    "Self-knowledge is supreme",
+    "See the Self in all beings"
+   ]
+  }
+ ],
+ "concepts": [
+  "dharma",
+  "karma",
+  "gunas",
+  "purushartha",
+  "ahimsa",
+  "atman"
+ ],
+ "teachings": [
+  {
+   "principle": "Dharma has many sources",
+   "ref": "2.6",
+   "simple": "Scripture, tradition, good conduct, conscience",
+   "example": "Weighing conscience with tradition",
+   "apply": "Consult your conscience"
+  },
+  {
+   "principle": "Honour women in practice",
+   "ref": "3.56",
+   "simple": "Where women are honoured, the gods rejoice",
+   "example": "Equal respect at home",
+   "apply": "Practise respect daily"
+  },
+  {
+   "principle": "Hospitality is a duty",
+   "ref": "3.70",
+   "simple": "Five daily offerings include guests",
+   "example": "Welcoming visitors",
+   "apply": "Welcome guests warmly"
+  },
+  {
+   "principle": "Speak truth kindly",
+   "ref": "4.138",
+   "simple": "Truth, pleasantly spoken",
+   "example": "Gentle honesty",
+   "apply": "Choose words carefully"
+  },
+  {
+   "principle": "Dharma is the true companion",
+   "ref": "4.239",
+   "simple": "Only dharma accompanies one at death",
+   "example": "Character outlasting wealth",
+   "apply": "Invest in character"
+  },
+  {
+   "principle": "Ten marks of dharma",
+   "ref": "6.92",
+   "simple": "Steadfastness, forgiveness, self-control and more",
+   "example": "Universal virtues",
+   "apply": "Practise one each week"
+  },
+  {
+   "principle": "Leaders control themselves first",
+   "ref": "7.44",
+   "simple": "The king must master his senses",
+   "example": "A manager avoiding favouritism",
+   "apply": "Lead by self-discipline"
+  },
+  {
+   "principle": "Justice protects its protectors",
+   "ref": "8.15",
+   "simple": "Dharma destroyed destroys; protected, protects",
+   "example": "Fairness building trust",
+   "apply": "Uphold fairness"
+  },
+  {
+   "principle": "Read texts critically",
+   "ref": "9.3",
+   "simple": "Some rules are rejected today",
+   "example": "Questioning discriminatory rules",
+   "apply": "Reject what denies dignity"
+  },
+  {
+   "principle": "Repentance purifies",
+   "ref": "11.231",
+   "simple": "Resolve not to repeat wrongs",
+   "example": "Apologising sincerely",
+   "apply": "Admit and correct mistakes"
+  },
+  {
+   "principle": "Self-knowledge is supreme",
+   "ref": "12.85",
+   "simple": "Knowledge of the Self is the highest",
+   "example": "Prioritising inner growth",
+   "apply": "Give time to reflection"
+  },
+  {
+   "principle": "See the Self in all",
+   "ref": "12.91",
+   "simple": "Seeing all beings in the Self",
+   "example": "Equal regard for all",
+   "apply": "Treat everyone as yourself"
+  }
+ ],
+ "practical": {
+  "mind": "Sense control and self-discipline are repeatedly stressed (2, 6.92).",
+  "fear": "Dharma is the companion that remains at death (4.239).",
+  "anger": "Freedom from anger is one of the ten marks of dharma (6.92).",
+  "attachment": "The renunciate lives without possessions, seeking the Self (6).",
+  "purpose": "Self-knowledge is the highest good (12.85).",
+  "discipline": "Student discipline (2) and the ten marks of dharma (6.92).",
+  "success": "Earn a living without harming others (4).",
+  "relationships": "Hospitality (3) and respect for women (3.56) — read alongside the text's restrictions (9.3).",
+  "awareness": "Watch actions of mind, speech and body (12).",
+  "death": "Karma and the gunas shape rebirth (12)."
+ },
+ "summary": {
+  "points": [
+   "The Manusmriti is an ancient treatise on dharma and law",
+   "It presents law as part of cosmic order",
+   "Dharma is known from scripture, tradition, conduct and conscience",
+   "It honours hospitality and the household",
+   "It says women should be honoured, yet places them under male guardianship",
+   "It offers general virtues like truthful, kind speech",
+   "Ten marks of dharma are universal virtues",
+   "Kings must control themselves and wage war justly",
+   "Its laws are unequal by caste",
+   "Repentance and penance purify",
+   "Self-knowledge is the highest good",
+   "Many of its social rules are rejected today"
+  ],
+  "message": "Read the Manusmriti as history: it preserves some universal virtues, but its caste and gender rules are discriminatory and are widely rejected by Hindus today.",
+  "lessons": [
+   "Read critically",
+   "Keep universal virtues",
+   "Reject discrimination",
+   "Uphold equality before the law",
+   "Value self-knowledge"
+  ],
+  "guide": [
+   "Compare 3.56 and 9.3 to see the text's tensions",
+   "Practise the ten marks of dharma",
+   "Read Ambedkar's critique for context",
+   "Read the Gita and Upanishads for philosophical depth",
+   "Discuss with others respectfully"
+  ],
+  "next": [
+   "bhagavad-gita",
+   "tirukkural",
+   "brihadaranyaka-upanishad"
+  ]
+ }
+}

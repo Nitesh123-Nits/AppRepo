@@ -1,0 +1,486 @@
+{
+ "id": "narada-bhakti-sutras",
+ "title": "Narada Bhakti Sutras",
+ "sanskrit": "nāradabhaktisūtra",
+ "subtitle": "The Aphorisms on Divine Love",
+ "category": "other",
+ "status": "complete",
+ "division": "Section",
+ "structure": "84 sutras (counts vary slightly by edition). The text has no formal chapters; the sections below follow its thematic movement in order, with sutra ranges as commonly numbered.",
+ "numbering": "Sutra numbers follow the common 84-sutra text; ranges are approximate where editions differ.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Narada Bhakti Sutras are a short treatise defining bhakti as supreme love for God, describing its nature, signs and means, and arguing that it is the highest path. It is written as aphorisms attributed to the divine sage Narada.",
+  "composition": "Traditionally attributed to Narada, the sage famed for his devotion and music. Scholars consider it a later medieval text; its precise date is uncertain. Another bhakti sutra text is attributed to Shandilya.",
+  "background": "It draws on the Bhagavata tradition and holds up the gopis of Vraja as the model of love for Krishna. It discusses other sages' definitions of bhakti and compares bhakti with action, knowledge and yoga.",
+  "importance": "A concise, widely studied manual of devotion, commented on by many modern teachers and central to bhakti traditions.",
+  "message": "Bhakti is supreme love for God, nectar-like in nature; it is attained through renunciation, constant worship, hearing and singing of God, and above all by the grace of great souls and of God.",
+  "approach": "Read it as a description of a love that transforms life. Notice its balance: deep emotion, but also ethics, humility and avoidance of argument."
+ },
+ "chapters": [
+  {
+   "id": "1-6",
+   "num": "1–6",
+   "original": "Bhakti-svarūpa",
+   "english": "What Bhakti Is",
+   "size": "6 sutras",
+   "verses": [
+    {
+     "ref": "2",
+     "iast": "sā tvasmin paramapremarūpā",
+     "translation": "It is of the nature of supreme love for Him.",
+     "explanation": "Bhakti is defined not as ritual but as love at its highest intensity, directed to God.",
+     "lesson": "Let devotion be love, not only routine.",
+     "key": true,
+     "significance": "The defining sutra of the text.",
+     "deva": "सा त्वस्मिन् परमप्रेमरूपा"
+    },
+    {
+     "ref": "3",
+     "iast": "amṛtasvarūpā ca",
+     "translation": "And it is of the nature of nectar.",
+     "explanation": "Love for God is itself immortal and satisfying; it does not run out.",
+     "lesson": "Notice how real love nourishes rather than depletes.",
+     "key": true,
+     "significance": "Describes bhakti as its own fulfilment.",
+     "deva": "अमृतस्वरूपा च"
+    }
+   ],
+   "intro": "The opening sutras define bhakti and its fruits.",
+   "events": [
+    "'Now, therefore, we shall explain bhakti'",
+    "Bhakti is of the nature of supreme love for God",
+    "It is of the nature of nectar (immortality)",
+    "Having it, one becomes perfected, immortal and satisfied",
+    "One then desires nothing, grieves for nothing, hates nothing and does not strive for selfish ends",
+    "Knowing it, one becomes intoxicated with joy, still, and delighted in the Self"
+   ],
+   "concepts": [
+    "Parama-prema — supreme love",
+    "Amrita — nectar",
+    "Fulfilment through love"
+   ],
+   "message": "Bhakti is supreme love for God, and it brings complete fulfilment.",
+   "explanation": "The opening shows bhakti as both means and end. It is not a step to something else; it is the fulfilment itself, and its fruits are contentment and freedom from craving, grief and hatred.",
+   "lessons": [
+    "Let love, not fear, drive devotion",
+    "Notice how love reduces craving and resentment",
+    "Value devotion for its own sake"
+   ],
+   "takeaways": [
+    "Bhakti is supreme love for God",
+    "It is nectar-like",
+    "It fulfils completely",
+    "The devotee desires and hates nothing"
+   ]
+  },
+  {
+   "id": "7-14",
+   "num": "7–14",
+   "original": "Nirodha",
+   "english": "Renunciation in Love",
+   "size": "8 sutras",
+   "verses": [],
+   "intro": "These sutras explain that bhakti involves offering all activity to God rather than giving it up.",
+   "events": [
+    "Bhakti is not like desire, since it is renunciation (nirodha)",
+    "Nirodha means offering all worldly and religious activity to God",
+    "It means single-minded devotion and indifference to what opposes it",
+    "Scriptural duties should continue until devotion is firm",
+    "Customs of society too are followed as long as needed, along with eating and bodily care"
+   ],
+   "concepts": [
+    "Nirodha — consecration",
+    "Ananyata — exclusiveness",
+    "Duties continue"
+   ],
+   "message": "Bhakti renounces selfishness by offering every act to God.",
+   "explanation": "Narada avoids a careless antinomianism: duties and social customs are not dropped prematurely. Renunciation is turning every action into an offering.",
+   "lessons": [
+    "Offer your work to God instead of abandoning it",
+    "Keep your duties while love matures",
+    "Turn away from what weakens devotion"
+   ],
+   "takeaways": [
+    "Bhakti is not ordinary desire",
+    "It consecrates all activity",
+    "Duties continue until devotion is firm"
+   ]
+  },
+  {
+   "id": "15-24",
+   "num": "15–24",
+   "original": "Lakṣaṇa",
+   "english": "Definitions by the Sages",
+   "size": "10 sutras",
+   "verses": [
+    {
+     "ref": "19",
+     "iast": "nāradastu tadarpitākhilācāratā tadvismaraṇe paramavyākulateti",
+     "translation": "Narada holds that bhakti is the offering of all one's actions to Him and supreme anguish when He is forgotten.",
+     "explanation": "Narada's own definition combines action (offering everything) and feeling (longing in separation).",
+     "lesson": "Dedicate your work and notice when you forget the Divine.",
+     "key": true,
+     "significance": "Narada's personal definition of bhakti.",
+     "deva": "नारदस्तु तदर्पिताखिलाचारता तद्विस्मरणे परमव्याकुलतेति"
+    }
+   ],
+   "intro": "Narada reports different definitions of bhakti and gives his own.",
+   "events": [
+    "Vyasa: bhakti is love for worship and similar acts",
+    "Garga: love for stories about God",
+    "Shandilya: delight in the Self without hindrance",
+    "Narada: offering all actions to God and feeling extreme anguish in forgetting Him",
+    "The gopis of Vraja are the example",
+    "Even their love was not without knowledge of His greatness; love without such knowledge is like that of a paramour"
+   ],
+   "concepts": [
+    "Different paths of devotion",
+    "Remembrance",
+    "The gopis as model"
+   ],
+   "message": "Bhakti is offering everything to God and feeling anguish in forgetting Him.",
+   "explanation": "By listing several definitions, Narada shows respect for different temperaments. The gopis embody love that is total yet aware of God's greatness — devotion with understanding, not mere emotion.",
+   "lessons": [
+    "Find the form of devotion that suits you",
+    "Offer daily actions to God",
+    "Let longing deepen devotion"
+   ],
+   "takeaways": [
+    "Sages define bhakti differently",
+    "Narada stresses offering and longing",
+    "The gopis are the model"
+   ]
+  },
+  {
+   "id": "25-33",
+   "num": "25–33",
+   "original": "Śreṣṭhatā",
+   "english": "Bhakti Higher Than Other Paths",
+   "size": "9 sutras",
+   "verses": [],
+   "intro": "Narada argues that bhakti is higher than action, knowledge and yoga.",
+   "events": [
+    "Bhakti is greater than karma, jnana and yoga, since it is its own fruit",
+    "God dislikes pride and loves humility",
+    "Some say knowledge is the means to bhakti, others that they depend on each other",
+    "Narada holds that bhakti is its own fruit",
+    "As knowing a palace or food does not satisfy a king or the hungry, knowledge alone does not satisfy",
+    "Therefore those seeking liberation should take up bhakti alone"
+   ],
+   "concepts": [
+    "Bhakti as its own fruit",
+    "Humility",
+    "Relationship of knowledge and devotion"
+   ],
+   "message": "Love is its own reward, and it surpasses every other path.",
+   "explanation": "These sutras state the bhakti tradition's position. Advaita, by contrast, holds that knowledge alone liberates while devotion purifies the mind. The disagreement is real and should not be blurred.",
+   "lessons": [
+    "Approach God with humility",
+    "Seek experience, not only information",
+    "Respect other paths while following your own"
+   ],
+   "takeaways": [
+    "Bhakti is higher than other paths",
+    "It is its own fruit",
+    "Knowing food does not satisfy hunger"
+   ]
+  },
+  {
+   "id": "34-50",
+   "num": "34–50",
+   "original": "Sādhana",
+   "english": "The Means to Bhakti",
+   "size": "17 sutras",
+   "verses": [
+    {
+     "ref": "38",
+     "iast": "mukhyatastu mahatkṛpayaiva bhagavatkṛpāleśādvā",
+     "translation": "But chiefly it is attained through the grace of great souls, or through a touch of the Lord's grace.",
+     "explanation": "Effort matters, but the decisive factor is grace — often coming through holy people.",
+     "lesson": "Seek the company of people who inspire your highest.",
+     "key": true,
+     "significance": "Highlights the role of grace and holy company.",
+     "deva": "मुख्यतस्तु महत्कृपयैव भगवत्कृपालेशाद्वा"
+    }
+   ],
+   "intro": "These sutras explain how devotion is cultivated.",
+   "events": [
+    "Bhakti grows through giving up sense-pleasures and attachments",
+    "Through unbroken loving worship",
+    "Through hearing and singing of God's qualities even in ordinary activity",
+    "Chiefly through the grace of great souls, or a touch of God's grace",
+    "Company of great souls is hard to gain, hard to know, but never fruitless",
+    "Avoid evil company, which breeds desire, anger and delusion",
+    "Who crosses Maya? One who gives up attachment, serves great souls, is free from possessiveness and offers all to God"
+   ],
+   "concepts": [
+    "Satsanga — good company",
+    "Grace",
+    "Hearing and singing"
+   ],
+   "message": "Devotion grows through good company, constant remembrance and grace.",
+   "explanation": "The means are practical: renunciation, steady worship, chanting and hearing, good company. The warning against bad company (43–45) gives a psychological chain — desire, anger, delusion — similar to Gita 2.62–63.",
+   "lessons": [
+    "Spend time with people who inspire goodness",
+    "Sing or listen to devotional music",
+    "Avoid company that feeds anger and greed",
+    "Remember God in ordinary tasks"
+   ],
+   "takeaways": [
+    "Bhakti grows through renunciation and worship",
+    "Grace of great souls is chief",
+    "Good company is precious",
+    "Bad company breeds desire and anger"
+   ]
+  },
+  {
+   "id": "51-66",
+   "num": "51–66",
+   "original": "Prema-svarūpa",
+   "english": "The Nature of Pure Love",
+   "size": "16 sutras",
+   "verses": [],
+   "intro": "Narada describes pure love and its expressions.",
+   "events": [
+    "The nature of pure love is indescribable, like the taste experienced by a mute person",
+    "It is free from qualities and desire, growing every moment, unbroken, subtle, experienced inwardly",
+    "Having it, one sees only that, hears only that, speaks only that",
+    "Secondary devotion is of three kinds according to the gunas, or to the seeker's motive",
+    "Bhakti is easier than other paths and self-evident; it needs no proof",
+    "Devotees should not be anxious over worldly loss, having offered everything to God"
+   ],
+   "concepts": [
+    "Anirvachaniya — indescribable love",
+    "Gauna and para bhakti",
+    "Freedom from anxiety"
+   ],
+   "message": "Pure love is indescribable, ever-growing and fills all experience.",
+   "explanation": "The image of a mute person tasting something sweet captures the inexpressibility of love. Narada distinguishes the highest love (para bhakti) from devotion mixed with motives, while honouring both as steps.",
+   "lessons": [
+    "Let devotion deepen without needing to explain it",
+    "Accept that your devotion may be mixed at first",
+    "Hand anxieties over to God"
+   ],
+   "takeaways": [
+    "Pure love is indescribable",
+    "It grows every moment",
+    "Secondary devotion has motives",
+    "Devotees need not fear loss"
+   ]
+  },
+  {
+   "id": "67-73",
+   "num": "67–73",
+   "original": "Mukhya Bhakta",
+   "english": "The True Devotees",
+   "size": "7 sutras",
+   "verses": [],
+   "intro": "These sutras describe the highest devotees and their effect on the world.",
+   "events": [
+    "Single-minded devotees are the best",
+    "Speaking of God with choked voice, tears and thrill, they purify their families and the earth",
+    "They make holy places holy, actions good and scriptures authoritative",
+    "Their ancestors rejoice, the gods dance, and the earth gains a protector",
+    "Among devotees there is no distinction of caste, learning, beauty, family, wealth or occupation, for they belong to God"
+   ],
+   "concepts": [
+    "Ekanta bhakti",
+    "Purifying presence",
+    "Equality of devotees"
+   ],
+   "message": "True devotees purify the world, and among them there is no distinction of birth or status.",
+   "explanation": "Sutra 72 — no distinction of caste, learning, beauty, family, wealth or work among devotees — is a significant egalitarian statement in the bhakti tradition.",
+   "lessons": [
+    "Value people for their devotion and character, not status",
+    "Let your love inspire others",
+    "Practise devotion that transforms the home"
+   ],
+   "takeaways": [
+    "Single-minded devotees are best",
+    "They purify places and people",
+    "Among devotees there is no distinction of caste or wealth"
+   ]
+  },
+  {
+   "id": "74-84",
+   "num": "74–84",
+   "original": "Ācāra",
+   "english": "Conduct and Conclusion",
+   "size": "11 sutras",
+   "verses": [],
+   "intro": "The final sutras give guidance on conduct and conclude the teaching.",
+   "events": [
+    "Avoid argument, since it has no end and leads nowhere",
+    "Study bhakti scriptures and do what strengthens devotion",
+    "Practise non-violence, truthfulness, purity, compassion and faith",
+    "God should always be worshipped wholeheartedly",
+    "Bhakti expresses itself in eleven forms of attachment: to God's qualities, form, worship, remembrance, service, friendship, as a child, as a beloved, self-surrender, absorption and the pain of separation",
+    "Narada concludes that the great teachers agree: bhakti is supreme"
+   ],
+   "concepts": [
+    "Avoiding argument",
+    "Ethical virtues",
+    "Eleven forms of love"
+   ],
+   "message": "Live ethically, avoid futile argument and love God in whatever way suits your heart.",
+   "explanation": "The closing advice — avoid debate, study, keep ethical virtues — keeps devotion grounded. The eleven forms of attachment acknowledge many temperaments: some relate to God as servant, friend, parent or beloved.",
+   "lessons": [
+    "Avoid pointless religious arguments",
+    "Practise non-violence, truthfulness and compassion",
+    "Relate to God in the way most natural to you"
+   ],
+   "takeaways": [
+    "Avoid argument",
+    "Keep ethical virtues",
+    "Love has eleven forms",
+    "Bhakti is supreme"
+   ]
+  }
+ ],
+ "concepts": [
+  "bhakti",
+  "ishvara",
+  "vairagya",
+  "ahankara",
+  "guru",
+  "ahimsa",
+  "moksha"
+ ],
+ "teachings": [
+  {
+   "principle": "Love God supremely",
+   "ref": "2",
+   "simple": "Bhakti is supreme love",
+   "example": "Prayer from the heart, not habit",
+   "apply": "Spend a few minutes in heartfelt prayer"
+  },
+  {
+   "principle": "Devotion fulfils",
+   "ref": "4",
+   "simple": "The devotee becomes satisfied",
+   "example": "Contentment after sincere worship",
+   "apply": "Notice peace after devotion"
+  },
+  {
+   "principle": "Offer every act",
+   "ref": "8",
+   "simple": "Nirodha is consecration",
+   "example": "Dedicating work to God",
+   "apply": "Offer the day each morning"
+  },
+  {
+   "principle": "Keep duties while love grows",
+   "ref": "12",
+   "simple": "Do not abandon duties prematurely",
+   "example": "Caring for family as service",
+   "apply": "Fulfil duties as worship"
+  },
+  {
+   "principle": "Remember constantly",
+   "ref": "19",
+   "simple": "Anguish in forgetting God",
+   "example": "Missing prayer and feeling its absence",
+   "apply": "Set reminders to remember"
+  },
+  {
+   "principle": "Humility pleases God",
+   "ref": "27",
+   "simple": "God dislikes pride",
+   "example": "Serving without seeking credit",
+   "apply": "Do one anonymous kindness"
+  },
+  {
+   "principle": "Knowing is not tasting",
+   "ref": "31–32",
+   "simple": "Knowledge of food does not satisfy hunger",
+   "example": "Experience over theory",
+   "apply": "Practise, don't only read"
+  },
+  {
+   "principle": "Seek holy company",
+   "ref": "39",
+   "simple": "Company of great souls is never fruitless",
+   "example": "Attending satsang",
+   "apply": "Spend time with inspiring people"
+  },
+  {
+   "principle": "Avoid bad company",
+   "ref": "43",
+   "simple": "It breeds desire, anger, delusion",
+   "example": "Leaving gossip circles",
+   "apply": "Limit draining influences"
+  },
+  {
+   "principle": "No distinctions among devotees",
+   "ref": "72",
+   "simple": "Caste, wealth and learning do not matter",
+   "example": "Welcoming all at a temple",
+   "apply": "Treat everyone equally"
+  },
+  {
+   "principle": "Avoid argument",
+   "ref": "74",
+   "simple": "Debate leads nowhere",
+   "example": "Not arguing about religion online",
+   "apply": "Choose silence over quarrels"
+  },
+  {
+   "principle": "Love in your own way",
+   "ref": "82",
+   "simple": "Eleven forms of love",
+   "example": "Seeing God as friend or parent",
+   "apply": "Find your natural relationship to God"
+  }
+ ],
+ "practical": {
+  "mind": "Constant remembrance and singing of God's qualities (37) keep the mind turned towards the Divine.",
+  "fear": "Having offered everything to God, devotees need not be anxious about worldly loss (61).",
+  "anger": "Bad company breeds desire, anger and delusion; avoid it (43–44).",
+  "attachment": "Give up sense-pleasures and attachment (35) and serve great souls (47).",
+  "purpose": "Supreme love for God is itself the goal (2–4, 30).",
+  "discipline": "Unbroken worship (36) and practice of virtues (78).",
+  "success": "Devotees are indifferent to worldly gain and loss, having offered all to God (61).",
+  "relationships": "No distinction among devotees by caste or wealth (72); avoid argument (74).",
+  "awareness": "The devotee sees, hears and speaks only of the Beloved (55).",
+  "death": "Bhakti is of the nature of nectar — immortality (3–4)."
+ },
+ "summary": {
+  "points": [
+   "Bhakti is supreme love for God",
+   "It is nectar-like and fulfilling",
+   "It consecrates all activity",
+   "Duties continue until devotion is firm",
+   "Sages define bhakti in different ways",
+   "Narada stresses offering and longing",
+   "The gopis are the model",
+   "Bhakti is its own fruit",
+   "It grows through worship, hearing, singing and good company",
+   "Grace of great souls is chief",
+   "Pure love is indescribable",
+   "Devotees purify the world",
+   "No distinction of caste or wealth among devotees",
+   "Avoid argument; love God in your own way"
+  ],
+  "message": "Bhakti is supreme, nectar-like love for God, cultivated through offering, remembrance and holy company, and crowned by grace.",
+  "lessons": [
+   "Let devotion be love",
+   "Offer every act",
+   "Seek holy company",
+   "Practise ethical virtues",
+   "Avoid futile argument"
+  ],
+  "guide": [
+   "Begin the day by offering it to God",
+   "Sing or listen to a devotional song",
+   "Spend time weekly in good company",
+   "Practise one virtue from sutra 78",
+   "Read Gita chapter 12 alongside"
+  ],
+  "next": [
+   "bhagavad-gita",
+   "bhagavata-dharma",
+   "bhagavata-purana"
+  ]
+ }
+}

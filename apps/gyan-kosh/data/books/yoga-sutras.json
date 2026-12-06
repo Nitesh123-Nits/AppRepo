@@ -1,0 +1,395 @@
+{
+ "id": "yoga-sutras",
+ "title": "Patanjali Yoga Sutras",
+ "sanskrit": "pātañjalayogasūtra",
+ "subtitle": "The Stilling of the Mind",
+ "category": "other",
+ "status": "complete",
+ "division": "Pada",
+ "structure": "4 padas (chapters): Samadhi (51 sutras), Sadhana (55), Vibhuti (55–56), Kaivalya (34) — 195 or 196 sutras depending on edition.",
+ "numbering": "References use pada.sutra. Vibhuti Pada has one extra sutra in some editions, shifting later numbers by one.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh. Interpretations follow the classical commentary tradition (Vyasa's Bhashya) in our own words.",
+ "intro": {
+  "what": "The Yoga Sutras are short aphorisms that set out the classical system of yoga: a method for stilling the movements of the mind so that the seer can rest in its own nature. They describe the causes of suffering, the eight limbs of practice, the powers that arise from concentration, and final liberation (kaivalya).",
+  "composition": "Attributed to Patanjali, whose dates are debated; many scholars place the text in the early centuries CE. The earliest and most authoritative commentary is the Yoga Bhashya traditionally ascribed to Vyasa.",
+  "background": "Yoga is one of the six classical darshanas (schools) of Indian philosophy, closely related to Samkhya, which distinguishes purusha (pure consciousness) from prakriti (nature, including the mind). Yoga adds Ishvara, a special purusha untouched by afflictions, as an object of devotion.",
+  "importance": "The foundational text of yoga as a philosophy and spiritual practice. Its eight limbs (ashtanga) remain the standard framework for yoga practice worldwide.",
+  "message": "Yoga is the stilling of the mind's movements; through practice, detachment and the eight limbs, the seer rests in its own true nature and becomes free.",
+  "approach": "Read each sutra slowly — they were meant to be memorised and explained by a teacher. Note that 'asana' in the sutras means a steady seat for meditation, not a system of postures."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Samādhi Pāda",
+   "english": "On Absorption",
+   "size": "51 sutras",
+   "verses": [
+    {
+     "ref": "1.2",
+     "iast": "yogaścittavṛttinirodhaḥ",
+     "translation": "Yoga is the stilling of the movements of the mind.",
+     "explanation": "The whole system in four words. 'Chitta' is the mind-field; 'vrittis' are its fluctuations; 'nirodha' is their settling or restraint.",
+     "lesson": "Notice the constant movements of your mind before trying to change them.",
+     "key": true,
+     "significance": "The defining sutra of classical yoga.",
+     "deva": "योगश्चित्तवृत्तिनिरोधः"
+    },
+    {
+     "ref": "1.3",
+     "iast": "tadā draṣṭuḥ svarūpe'vasthānam",
+     "translation": "Then the seer abides in its own true nature.",
+     "explanation": "When the mind settles, consciousness is no longer confused with the mind's contents — like a clear lake revealing its bed.",
+     "lesson": "Look for the peace that remains when thoughts quieten.",
+     "key": true,
+     "significance": "States the goal of yoga.",
+     "deva": "तदा द्रष्टुः स्वरूपेऽवस्थानम्"
+    },
+    {
+     "ref": "1.12",
+     "iast": "abhyāsavairāgyābhyāṃ tannirodhaḥ",
+     "translation": "They are stilled through practice and detachment.",
+     "explanation": "The same two tools named in the Bhagavad Gita (6.35). Practice is steady effort over a long time; detachment is freedom from craving.",
+     "lesson": "Keep a daily practice and release one craving at a time.",
+     "key": true,
+     "significance": "The two pillars of yoga practice.",
+     "deva": "अभ्यासवैराग्याभ्यां तन्निरोधः"
+    }
+   ],
+   "intro": "The first chapter defines yoga, classifies the mind's movements and describes the means and stages of absorption.",
+   "events": [
+    "Now begins the teaching of yoga: yoga is the stilling of the mind's movements (vrittis)",
+    "Then the seer rests in its own nature; otherwise it identifies with the movements",
+    "The movements are five: right knowledge, error, imagination, sleep and memory",
+    "They are stilled by practice (abhyasa) and detachment (vairagya)",
+    "Absorption (samadhi) is described in stages; devotion to Ishvara, whose sound is Om, is also a direct means",
+    "Obstacles such as illness, doubt and laziness are overcome by cultivating friendliness, compassion, gladness and equanimity"
+   ],
+   "concepts": [
+    "Chitta-vritti-nirodha",
+    "Abhyasa and vairagya",
+    "Ishvara-pranidhana",
+    "Samadhi"
+   ],
+   "message": "Yoga is the stilling of the mind, achieved by steady practice and detachment.",
+   "explanation": "The first pada is mainly for those already capable of concentration. Its advice on attitudes (1.33) — friendliness to the happy, compassion for the suffering, gladness at the virtuous, equanimity towards the wicked — is a practical guide to a calm mind in relationships.",
+   "lessons": [
+    "Watch the five kinds of mental movement",
+    "Practise daily, without breaks, for a long time",
+    "Cultivate friendliness, compassion, gladness and equanimity"
+   ],
+   "takeaways": [
+    "Yoga stills the mind",
+    "Then the seer rests in itself",
+    "Practice and detachment are the means",
+    "Devotion to Ishvara also leads to samadhi"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Sādhana Pāda",
+   "english": "On Practice",
+   "size": "55 sutras",
+   "verses": [
+    {
+     "ref": "2.1",
+     "iast": "tapaḥsvādhyāyeśvarapraṇidhānāni kriyāyogaḥ",
+     "translation": "Discipline, self-study and surrender to the Lord constitute the yoga of action.",
+     "explanation": "A practical starting point for everyday life: effort, learning and letting go.",
+     "lesson": "Choose one discipline, one study and one act of surrender this week.",
+     "key": true,
+     "significance": "Defines kriya yoga.",
+     "deva": "तपःस्वाध्यायेश्वरप्रणिधानानि क्रियायोगः"
+    },
+    {
+     "ref": "2.29",
+     "iast": "yamaniyamāsanaprāṇāyāmapratyāhāradhāraṇādhyānasamādhayo'ṣṭāvaṅgāni",
+     "translation": "Restraints, observances, posture, breath regulation, withdrawal of the senses, concentration, meditation and absorption are the eight limbs.",
+     "explanation": "The eight limbs begin with ethics, move through the body and breath, and end in deep meditation — a complete path.",
+     "lesson": "Begin with ethics; it supports everything else.",
+     "key": true,
+     "significance": "The classic list of the eight limbs (ashtanga).",
+     "deva": "यमनियमासनप्राणायामप्रत्याहारधारणाध्यानसमाधयोऽष्टावङ्गानि"
+    },
+    {
+     "ref": "2.46",
+     "iast": "sthirasukhamāsanam",
+     "translation": "Posture should be steady and comfortable.",
+     "explanation": "Asana here means a seat for meditation. The two qualities — steadiness and ease — apply to any practice.",
+     "lesson": "Seek steadiness with ease, not strain, in practice.",
+     "key": true,
+     "significance": "Shows the original meaning of asana.",
+     "deva": "स्थिरसुखमासनम्"
+    }
+   ],
+   "intro": "The second chapter explains the causes of suffering and gives the first five of the eight limbs.",
+   "events": [
+    "Kriya yoga — discipline, self-study and surrender to Ishvara — weakens the afflictions",
+    "The five afflictions (kleshas) are ignorance, egoism, attachment, aversion and clinging to life; ignorance is their root",
+    "Suffering yet to come can be avoided; its cause is the confusion of the seer with the seen",
+    "The eight limbs: yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi",
+    "The yamas (non-violence, truth, non-stealing, continence, non-possessiveness) and niyamas (purity, contentment, discipline, self-study, surrender) are described with their fruits",
+    "Asana is a steady, comfortable seat; pranayama regulates breath; pratyahara withdraws the senses"
+   ],
+   "concepts": [
+    "Kleshas — afflictions",
+    "Ashtanga — eight limbs",
+    "Yama and niyama",
+    "Kriya yoga"
+   ],
+   "message": "Remove the causes of suffering through disciplined practice and the eight limbs.",
+   "explanation": "The analysis of suffering is precise: ignorance (mistaking the impermanent for permanent, the impure for pure, suffering for joy, non-self for self) gives rise to ego, attachment, aversion and fear of death. The yamas and niyamas each bring a fruit: for example, established in non-violence, hostility ceases in one's presence (2.35); in contentment comes supreme happiness (2.42).",
+   "lessons": [
+    "Trace your suffering back to its causes",
+    "Practise the yamas in daily dealings",
+    "Keep posture steady and comfortable",
+    "Use breath to calm the mind"
+   ],
+   "takeaways": [
+    "Kriya yoga weakens the afflictions",
+    "Ignorance is the root of suffering",
+    "The eight limbs form the path",
+    "Ethics comes first"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Vibhūti Pāda",
+   "english": "On Powers",
+   "size": "55–56 sutras",
+   "verses": [
+    {
+     "ref": "3.1",
+     "iast": "deśabandhaścittasya dhāraṇā",
+     "translation": "Concentration is the binding of the mind to one place.",
+     "explanation": "The first inner limb: holding attention on a single point, such as the breath, the heart or an image.",
+     "lesson": "Practise holding attention on one point for a few minutes.",
+     "key": true,
+     "significance": "Defines dharana.",
+     "deva": "देशबन्धश्चित्तस्य धारणा"
+    }
+   ],
+   "intro": "The third chapter describes the inner limbs — concentration, meditation, absorption — and the powers that arise from them.",
+   "events": [
+    "Concentration (dharana) is binding the mind to one place",
+    "Meditation (dhyana) is an unbroken flow of awareness there",
+    "Absorption (samadhi) is when only the object shines, as if empty of self",
+    "The three together are samyama",
+    "Samyama on various objects is said to produce extraordinary knowledge and powers (siddhis)",
+    "These powers are obstacles to samadhi, though they appear as achievements; detachment even from them leads to liberation"
+   ],
+   "concepts": [
+    "Dharana, dhyana, samadhi",
+    "Samyama",
+    "Siddhis and their danger"
+   ],
+   "message": "Deep concentration brings remarkable powers, but freedom requires detachment even from them.",
+   "explanation": "The list of powers is often misunderstood as the goal. Patanjali warns explicitly (3.37/3.38) that they are obstacles to samadhi. The real fruit of this pada is the discriminating knowledge between the mind and the seer.",
+   "lessons": [
+    "Train concentration on a single point",
+    "Value meditation for clarity, not for special experiences",
+    "Do not get attached to achievements, even spiritual ones"
+   ],
+   "takeaways": [
+    "Concentration, meditation and absorption form samyama",
+    "Samyama brings powers",
+    "Powers are obstacles",
+    "Detachment from them leads to freedom"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Kaivalya Pāda",
+   "english": "On Liberation",
+   "size": "34 sutras",
+   "verses": [
+    {
+     "ref": "4.34",
+     "iast": "puruṣārthaśūnyānāṃ guṇānāṃ pratiprasavaḥ kaivalyaṃ svarūpapratiṣṭhā vā citiśaktiriti",
+     "translation": "Liberation is the return of the gunas to their source when they no longer serve any purpose for the seer; or it is the power of consciousness established in its own nature. That is all.",
+     "explanation": "The final sutra. Nature has served the soul's experience and liberation; it now rests, and consciousness stands alone in its own nature.",
+     "lesson": "Remember that the goal is freedom, not endless self-improvement.",
+     "key": true,
+     "significance": "The concluding definition of kaivalya.",
+     "deva": "पुरुषार्थशून्यानां गुणानां प्रतिप्रसवः कैवल्यं स्वरूपप्रतिष्ठा वा चितिशक्तिरिति"
+    }
+   ],
+   "intro": "The final chapter discusses the mind, karma and impressions, and the nature of liberation.",
+   "events": [
+    "Powers can come from birth, herbs, mantras, austerity or samadhi",
+    "Actions of a yogi are neither white nor black; others' are of three kinds",
+    "Impressions (samskaras) and latent tendencies (vasanas) carry karma forward",
+    "The mind is not self-luminous; it is an object seen by the seer",
+    "With discriminating knowledge, the mind turns towards liberation",
+    "Kaivalya is when the gunas, having served their purpose, return to rest, and consciousness abides in its own nature"
+   ],
+   "concepts": [
+    "Samskaras and vasanas",
+    "Viveka-khyati — discriminating knowledge",
+    "Kaivalya — aloneness, liberation"
+   ],
+   "message": "When the seer is known as distinct from the mind, consciousness rests free in itself.",
+   "explanation": "Kaivalya ('aloneness') is not loneliness but independence: consciousness is no longer entangled with the mind. Unlike Advaita, classical Yoga holds that there are many purushas and that prakriti is real.",
+   "lessons": [
+    "Understand how impressions shape habits",
+    "See the mind as an instrument, not the Self",
+    "Keep the goal of freedom in view"
+   ],
+   "takeaways": [
+    "Powers have several sources",
+    "Impressions carry karma forward",
+    "The mind is not self-luminous",
+    "Kaivalya is consciousness resting in itself"
+   ]
+  }
+ ],
+ "concepts": [
+  "yoga",
+  "dhyana",
+  "vairagya",
+  "ahimsa",
+  "ishvara",
+  "gunas",
+  "karma",
+  "moksha",
+  "om"
+ ],
+ "teachings": [
+  {
+   "principle": "Yoga stills the mind",
+   "ref": "1.2",
+   "simple": "Settle the mind's movements",
+   "example": "Calming racing thoughts before sleep",
+   "apply": "Observe your thoughts daily"
+  },
+  {
+   "principle": "Practice and detachment",
+   "ref": "1.12",
+   "simple": "Steady effort plus letting go",
+   "example": "Daily meditation without craving results",
+   "apply": "Practise daily for months"
+  },
+  {
+   "principle": "Practice needs time and devotion",
+   "ref": "1.14",
+   "simple": "Long, uninterrupted, devoted practice",
+   "example": "Learning a skill over years",
+   "apply": "Commit to consistency"
+  },
+  {
+   "principle": "Cultivate four attitudes",
+   "ref": "1.33",
+   "simple": "Friendliness, compassion, gladness, equanimity",
+   "example": "Celebrating a colleague's success",
+   "apply": "Apply one attitude in each meeting"
+  },
+  {
+   "principle": "Discipline, study, surrender",
+   "ref": "2.1",
+   "simple": "The yoga of action",
+   "example": "Exercise, reading, prayer",
+   "apply": "Choose one of each weekly"
+  },
+  {
+   "principle": "Know the roots of suffering",
+   "ref": "2.3",
+   "simple": "Ignorance, ego, attachment, aversion, fear",
+   "example": "Tracing anger to attachment",
+   "apply": "Name the klesha behind distress"
+  },
+  {
+   "principle": "Ethics first",
+   "ref": "2.29",
+   "simple": "Yamas and niyamas begin the path",
+   "example": "Honesty before advanced practice",
+   "apply": "Practise one yama daily"
+  },
+  {
+   "principle": "Non-violence dissolves hostility",
+   "ref": "2.35",
+   "simple": "Established in ahimsa, enmity ceases",
+   "example": "A calm person defusing anger",
+   "apply": "Refrain from harsh words"
+  },
+  {
+   "principle": "Contentment brings happiness",
+   "ref": "2.42",
+   "simple": "Santosha gives supreme joy",
+   "example": "Gratitude for what you have",
+   "apply": "Write three gratitudes daily"
+  },
+  {
+   "principle": "Steady and easy posture",
+   "ref": "2.46",
+   "simple": "Sit steady and comfortable",
+   "example": "Balanced effort at work",
+   "apply": "Avoid both strain and slackness"
+  },
+  {
+   "principle": "Concentrate on one point",
+   "ref": "3.1",
+   "simple": "Bind the mind to one place",
+   "example": "Single-tasking",
+   "apply": "Practise focused attention"
+  },
+  {
+   "principle": "Do not chase powers",
+   "ref": "3.37",
+   "simple": "Achievements can be obstacles",
+   "example": "Being distracted by praise",
+   "apply": "Keep the real goal in view"
+  }
+ ],
+ "practical": {
+  "mind": "Yoga is the stilling of the mind (1.2), through practice and detachment (1.12) and focused concentration (3.1).",
+  "fear": "Fear of death (abhinivesha) is named as an affliction (2.9) rooted in ignorance.",
+  "anger": "Aversion is an affliction (2.8); cultivate the opposite thought (pratipaksha bhavana, 2.33).",
+  "attachment": "Attachment follows pleasure (2.7); detachment (1.15) is the remedy.",
+  "purpose": "Kaivalya — freedom of consciousness (4.34).",
+  "discipline": "Tapas, svadhyaya and Ishvara-pranidhana (2.1) and the yamas and niyamas (2.30–45).",
+  "success": "Powers and achievements are obstacles to freedom (3.37).",
+  "relationships": "Friendliness, compassion, gladness and equanimity (1.33).",
+  "awareness": "The seer is distinct from the seen (2.17); the mind is not self-luminous (4.19).",
+  "death": "Clinging to life is the subtlest affliction, present even in the wise (2.9)."
+ },
+ "summary": {
+  "points": [
+   "Yoga is the stilling of the mind",
+   "Then the seer rests in its own nature",
+   "The mind has five kinds of movement",
+   "Practice and detachment still it",
+   "Devotion to Ishvara leads to samadhi",
+   "Cultivate friendliness, compassion, gladness, equanimity",
+   "Ignorance is the root of suffering",
+   "The eight limbs form the path",
+   "Ethics comes first",
+   "Asana is a steady, comfortable seat",
+   "Concentration, meditation and absorption form samyama",
+   "Powers are obstacles",
+   "Kaivalya is consciousness resting in itself"
+  ],
+  "message": "Through practice, detachment and the eight limbs, the mind becomes still and consciousness rests free in its own nature.",
+  "lessons": [
+   "Practise daily for a long time",
+   "Begin with ethics",
+   "Know the roots of suffering",
+   "Concentrate on one point",
+   "Do not get attached to achievements"
+  ],
+  "guide": [
+   "Sit for ten minutes daily, steady and comfortable",
+   "Practise one yama each week",
+   "Use the four attitudes in relationships",
+   "Notice which klesha drives a reaction",
+   "Read the Bhagavad Gita chapter 6 alongside"
+  ],
+  "next": [
+   "bhagavad-gita",
+   "shvetashvatara-upanishad",
+   "katha-upanishad"
+  ]
+ }
+}

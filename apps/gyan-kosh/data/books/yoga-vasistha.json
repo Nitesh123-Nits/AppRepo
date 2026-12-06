@@ -1,0 +1,368 @@
+{
+ "id": "yoga-vasistha",
+ "title": "Yoga Vasistha",
+ "sanskrit": "yogavāsiṣṭha",
+ "subtitle": "Vasistha's Teaching to Rama",
+ "category": "advaita",
+ "status": "complete",
+ "division": "Prakarana",
+ "structure": "6 prakaranas (books): Vairagya, Mumukshu-vyavahara, Utpatti, Sthiti, Upashama and Nirvana; traditionally about 32,000 verses. Shorter versions such as the Laghu Yoga Vasistha are widely read.",
+ "numbering": "References use the names of the six books; verse numbering varies greatly between versions.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Yoga Vasistha is a vast philosophical dialogue in which the sage Vasistha teaches the young prince Rama, who has fallen into deep despondency about the meaning of life. Through dozens of stories within stories, Vasistha shows that the world is a projection of the mind and that freedom comes from understanding and self-effort.",
+  "composition": "Tradition attributes it to Valmiki, author of the Ramayana. Scholars date its present form roughly between the 6th and 14th centuries CE, and note influences from Kashmir Shaivism and Buddhism.",
+  "background": "Its teaching is strongly idealist: the world exists as consciousness and is like a dream. Unusually, it stresses self-effort (paurusha) over fate. It is famous for its stories — Lila, Karkati, Gadhi, Chudala and Shikhidhvaja, Bhusunda and many others.",
+  "importance": "A major Advaita text, admired by teachers from medieval times to the present, including Ramana Maharshi. It is valued as philosophy and as literature.",
+  "message": "The world is a creation of the mind; through self-effort, good company, inquiry and dispassion, the mind is stilled and one awakens to pure consciousness while still living actively.",
+  "approach": "Read the stories as illustrations rather than history. The text is long; begin with the first two books and the story of Chudala in the Nirvana book."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Vairāgya Prakaraṇa",
+   "english": "The Book of Dispassion",
+   "size": "book 1",
+   "verses": [],
+   "intro": "Young Rama returns from a pilgrimage and falls into a deep depression about the meaning of life.",
+   "events": [
+    "Rama returns from touring sacred places, changed and withdrawn",
+    "He neglects food and duties; King Dasharatha is worried",
+    "The sage Vishvamitra arrives to request Rama's help, and Rama is summoned",
+    "Rama pours out his disillusionment: wealth, youth, the body, desire and time all lead to suffering",
+    "He asks the sages how to be free of sorrow"
+   ],
+   "concepts": [
+    "Vairagya",
+    "Disillusionment as a beginning",
+    "Impermanence"
+   ],
+   "message": "Honest disillusionment with the world can be the doorway to wisdom.",
+   "explanation": "Rama's speech is one of the most searching critiques of worldly life in Indian literature. The text treats his despair with respect: it is the right question, not a weakness. The rest of the work answers it.",
+   "lessons": [
+    "Treat existential questions seriously",
+    "Let disappointment lead to inquiry, not despair",
+    "Seek wise counsel when life feels empty"
+   ],
+   "takeaways": [
+    "Rama becomes despondent",
+    "He sees the emptiness of worldly pursuits",
+    "He asks how to be free of sorrow"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Mumukṣu-vyavahāra Prakaraṇa",
+   "english": "The Conduct of the Seeker",
+   "size": "book 2",
+   "verses": [],
+   "intro": "Vasistha begins teaching by describing the qualities of a seeker and the power of self-effort.",
+   "events": [
+    "Vasistha praises Rama's dispassion as the beginning of wisdom",
+    "Self-effort (paurusha) is stronger than fate; fate is only the effort of past lives",
+    "Four 'gatekeepers' of liberation: peace, inquiry, contentment and good company",
+    "Study of wise texts and association with the wise are essential",
+    "The story of Shuka, son of Vyasa, illustrates a mind ready for liberation"
+   ],
+   "concepts": [
+    "Paurusha — self-effort",
+    "Four gatekeepers",
+    "Satsanga"
+   ],
+   "message": "Self-effort, inquiry, peace, contentment and good company open the gate of freedom.",
+   "explanation": "The Yoga Vasistha's insistence that self-effort overcomes fate is distinctive. It is not fatalistic: one's past efforts created present conditions, and present effort shapes the future.",
+   "lessons": [
+    "Do not blame fate; act",
+    "Cultivate peace, inquiry, contentment and good company",
+    "Study wise texts regularly"
+   ],
+   "takeaways": [
+    "Dispassion is the beginning",
+    "Self-effort is stronger than fate",
+    "Four gatekeepers lead to freedom",
+    "Good company is essential"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Utpatti Prakaraṇa",
+   "english": "The Book of Creation",
+   "size": "book 3",
+   "verses": [],
+   "intro": "Vasistha explains that the world arises in consciousness like a dream, illustrated by many stories.",
+   "events": [
+    "The world is not created out of matter; it appears in consciousness like a city in a dream",
+    "Mind (manas) creates the experience of the world through its imaginings",
+    "The story of Queen Lila, who with the goddess Saraswati visits worlds within worlds and lifetimes within a moment",
+    "The story of Karkati, a demoness who seeks wisdom and becomes enlightened",
+    "Time and space are shown to be relative to the mind"
+   ],
+   "concepts": [
+    "Drishti-srishti — perception creates the world",
+    "Consciousness as reality",
+    "Relativity of time"
+   ],
+   "message": "The world appears in consciousness like a dream, shaped by the mind.",
+   "explanation": "The story of Lila is a masterpiece of philosophical fiction: entire lifetimes unfold in minutes, worlds within rooms. It conveys that experience depends on mind, not on fixed external facts.",
+   "lessons": [
+    "Notice how your mind shapes your experience",
+    "Hold beliefs about the world lightly",
+    "Let stories open new perspectives"
+   ],
+   "takeaways": [
+    "The world arises in consciousness",
+    "The mind creates experience",
+    "Lila sees worlds within worlds",
+    "Time and space depend on mind"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Sthiti Prakaraṇa",
+   "english": "The Book of Existence",
+   "size": "book 4",
+   "verses": [],
+   "intro": "Vasistha explains how the world persists through the mind's tendencies, and how to live wisely within it.",
+   "events": [
+    "The world continues because of latent tendencies (vasanas)",
+    "The story of Shukra, who wanders through many lives in imagination while his body lies still",
+    "Bondage is the mind's identification with its own projections",
+    "The wise act in the world without attachment, like actors playing roles",
+    "Destiny and effort are discussed further"
+   ],
+   "concepts": [
+    "Vasanas",
+    "Bondage as identification",
+    "Detached action"
+   ],
+   "message": "The world persists through our tendencies; act in it freely without attachment.",
+   "explanation": "This book bridges the metaphysics of creation and the practice of freedom. Its image of the wise as actors who play their roles fully but know they are roles is practical.",
+   "lessons": [
+    "Notice the tendencies that keep repeating in your life",
+    "Play your roles fully without being trapped by them",
+    "Keep making effort"
+   ],
+   "takeaways": [
+    "Vasanas sustain the world",
+    "Shukra wanders through imagined lives",
+    "Bondage is identification",
+    "Act like an actor, not a prisoner"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Upaśama Prakaraṇa",
+   "english": "The Book of Calming",
+   "size": "book 5",
+   "verses": [],
+   "intro": "Vasistha describes how the mind is calmed, illustrated by stories of kings and sages.",
+   "events": [
+    "King Janaka attains wisdom through his own reflection after hearing the songs of perfected beings",
+    "The story of Bali, the demon king who learns self-knowledge",
+    "The story of Prahlada, who realises the Self through devotion and inquiry",
+    "The story of Gadhi, who sees an entire life unfold in a moment of meditation",
+    "The mind is stilled by inquiry, dispassion and breath control"
+   ],
+   "concepts": [
+    "Upashama — calming of the mind",
+    "Self-inquiry",
+    "Breath and mind"
+   ],
+   "message": "Through inquiry and dispassion the mind calms and the Self shines.",
+   "explanation": "Several classic figures appear here — Janaka, Bali, Prahlada — each realising the Self in a different way: by reflection, instruction or devotion. The text respects many paths to the same calm.",
+   "lessons": [
+    "Practise self-inquiry regularly",
+    "Use breath to quiet the mind",
+    "Learn from different paths to the same truth"
+   ],
+   "takeaways": [
+    "Janaka realises wisdom by reflection",
+    "Bali and Prahlada gain self-knowledge",
+    "Gadhi sees a life in a moment",
+    "The mind calms through inquiry"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Nirvāṇa Prakaraṇa",
+   "english": "The Book of Liberation",
+   "size": "book 6",
+   "verses": [],
+   "intro": "The longest book describes liberation and the liberated life, through stories such as Bhusunda and Chudala.",
+   "events": [
+    "The liberated person lives actively but inwardly free (jivanmukta)",
+    "The ancient crow Bhusunda, who has seen many world cycles, explains how he remains free through breath awareness and knowledge",
+    "Queen Chudala realises the Self and patiently guides her husband, King Shikhidhvaja, who has renounced his kingdom in vain",
+    "She teaches him that true renunciation is giving up the mind's attachments, not the palace",
+    "Rama awakens and resolves to live and rule wisely"
+   ],
+   "concepts": [
+    "Jivanmukti",
+    "True renunciation",
+    "Nirvana — extinguishing of the mind's agitation"
+   ],
+   "message": "Liberation is freedom of mind, compatible with a full and active life.",
+   "explanation": "The story of Chudala is the text's crown: a wise woman teaches her husband that renunciation is inner, not outer. Rama's awakening ends the work with an active life, not withdrawal — matching the Gita's ideal.",
+   "lessons": [
+    "Renounce attachment, not responsibility",
+    "Learn from wisdom wherever it appears",
+    "Live fully and freely"
+   ],
+   "takeaways": [
+    "The liberated live actively and freely",
+    "Bhusunda remains free across ages",
+    "Chudala teaches true renunciation",
+    "Rama awakens to act wisely"
+   ]
+  }
+ ],
+ "concepts": [
+  "advaita",
+  "maya",
+  "vairagya",
+  "jnana",
+  "moksha",
+  "guru",
+  "karma"
+ ],
+ "teachings": [
+  {
+   "principle": "Disillusionment can awaken",
+   "ref": "1",
+   "simple": "Rama's despair leads to inquiry",
+   "example": "A crisis prompting reflection",
+   "apply": "Turn questions into inquiry"
+  },
+  {
+   "principle": "Self-effort beats fate",
+   "ref": "2",
+   "simple": "Fate is only past effort",
+   "example": "Changing habits through effort",
+   "apply": "Stop blaming circumstances"
+  },
+  {
+   "principle": "Keep good company",
+   "ref": "2",
+   "simple": "Satsanga is a gatekeeper of freedom",
+   "example": "Spending time with wise friends",
+   "apply": "Choose company deliberately"
+  },
+  {
+   "principle": "Cultivate contentment",
+   "ref": "2",
+   "simple": "Contentment is a gatekeeper",
+   "example": "Gratitude practice",
+   "apply": "Note what is enough"
+  },
+  {
+   "principle": "The mind shapes experience",
+   "ref": "3",
+   "simple": "The world appears like a dream",
+   "example": "Different moods colouring the same day",
+   "apply": "Notice your mind's lens"
+  },
+  {
+   "principle": "Time is relative",
+   "ref": "3",
+   "simple": "Lila's lifetimes in a moment",
+   "example": "Time flying or dragging",
+   "apply": "Be present to each moment"
+  },
+  {
+   "principle": "Tendencies sustain patterns",
+   "ref": "4",
+   "simple": "Vasanas repeat",
+   "example": "Recurring habits",
+   "apply": "Identify one pattern to change"
+  },
+  {
+   "principle": "Play roles without bondage",
+   "ref": "4",
+   "simple": "Act like an actor",
+   "example": "Doing a job well without identifying with it",
+   "apply": "Leave work at work"
+  },
+  {
+   "principle": "Inquire into the Self",
+   "ref": "5",
+   "simple": "Inquiry calms the mind",
+   "example": "Asking 'who is upset?'",
+   "apply": "Practise self-inquiry"
+  },
+  {
+   "principle": "Many paths, one calm",
+   "ref": "5",
+   "simple": "Janaka, Bali, Prahlada",
+   "example": "Respecting others' paths",
+   "apply": "Learn from all traditions"
+  },
+  {
+   "principle": "True renunciation is inner",
+   "ref": "6",
+   "simple": "Chudala teaches Shikhidhvaja",
+   "example": "Detachment while engaged",
+   "apply": "Drop attachment, not duty"
+  },
+  {
+   "principle": "Live freely and actively",
+   "ref": "6",
+   "simple": "The liberated act in the world",
+   "example": "Engaged, peaceful work",
+   "apply": "Work with inner freedom"
+  }
+ ],
+ "practical": {
+  "mind": "The mind creates experience (3); it is calmed through inquiry, dispassion and breath (5).",
+  "fear": "Seeing the world as dreamlike loosens fear's grip (3).",
+  "anger": "Inquiry into who is affected creates distance from reactions (5).",
+  "attachment": "True renunciation is giving up attachment, not outer things (6).",
+  "purpose": "To awaken while living an active life (6).",
+  "discipline": "Self-effort is stronger than fate (2).",
+  "success": "Play roles fully but without identifying with them (4).",
+  "relationships": "Chudala's patient guidance of her husband models wise love (6).",
+  "awareness": "Understanding the mind's projections leads to awareness (3–4).",
+  "death": "Lila's story shows death and birth as appearances in consciousness (3)."
+ },
+ "summary": {
+  "points": [
+   "Rama falls into despair about life",
+   "His disillusionment is the beginning of wisdom",
+   "Self-effort is stronger than fate",
+   "Peace, inquiry, contentment and good company lead to freedom",
+   "The world appears in consciousness like a dream",
+   "Lila sees worlds within worlds",
+   "Tendencies sustain the world",
+   "The wise act like actors",
+   "Inquiry and dispassion calm the mind",
+   "Janaka, Bali and Prahlada realise the Self",
+   "Chudala teaches true renunciation",
+   "Rama awakens to live actively and freely"
+  ],
+  "message": "The world is a projection of the mind; through self-effort, inquiry and dispassion one awakens to pure consciousness while living fully.",
+  "lessons": [
+   "Make effort instead of blaming fate",
+   "Keep good company",
+   "See how mind shapes experience",
+   "Renounce attachment, not duty",
+   "Live freely and actively"
+  ],
+  "guide": [
+   "Read one story a week",
+   "Practise self-inquiry for five minutes daily",
+   "Identify one repeating tendency",
+   "Spend time with wise people",
+   "Read the Ashtavakra Gita next"
+  ],
+  "next": [
+   "ashtavakra-gita",
+   "vivekachudamani",
+   "bhagavad-gita"
+  ]
+ }
+}

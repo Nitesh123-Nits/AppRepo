@@ -1,0 +1,307 @@
+{
+ "id": "bhaja-govindam",
+ "title": "Bhaja Govindam",
+ "sanskrit": "bhajagovindam",
+ "subtitle": "Worship Govinda, O Foolish Mind",
+ "category": "other",
+ "status": "complete",
+ "division": "Section",
+ "structure": "About 31 verses (33 in some editions) in three traditional groups: the Dvadasha-manjarika (12 verses, attributed to Shankara), the Chaturdasha-manjarika (14 verses, attributed to his disciples), and concluding verses.",
+ "numbering": "Verse numbers follow the common 31-verse text; editions differ in order and count after verse 12.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "Bhaja Govindam, also called Moha Mudgara ('the hammer that shatters delusion'), is a short, rhythmic hymn urging the mind to turn from the endless pursuit of wealth, status and pleasure to devotion and discrimination before life slips away.",
+  "composition": "Tradition says Adi Shankaracharya composed it in Varanasi on seeing an old scholar laboriously memorising rules of grammar; his fourteen disciples each added a verse. Modern scholars are unsure how much is by Shankara himself; treat this as the traditional account.",
+  "background": "Though associated with the Advaita teacher Shankara, it is devotional in tone — showing that knowledge and devotion are not opposed in the Advaita tradition. Its simple metre made it popular for singing; M. S. Subbulakshmi's rendition is famous.",
+  "importance": "One of the most loved hymns in Hindu households, a compact introduction to vairagya (dispassion), satsanga and devotion.",
+  "message": "Worship Govinda, for grammar rules, wealth and relationships will not save you at death; good company leads step by step to liberation.",
+  "approach": "Sing or recite it slowly. Its sharpness ('O fool!') is addressed to one's own mind, not to others."
+ },
+ "chapters": [
+  {
+   "id": "1-12",
+   "num": "1–12",
+   "original": "Dvādaśa-mañjarikā",
+   "english": "Twelve Verses Against Delusion",
+   "size": "12 verses",
+   "verses": [
+    {
+     "ref": "1",
+     "iast": "bhaja govindaṃ bhaja govindaṃ govindaṃ bhaja mūḍhamate | samprāpte sannihite kāle nahi nahi rakṣati ḍukṛñkaraṇe",
+     "translation": "Worship Govinda, worship Govinda, worship Govinda, O foolish mind! When the appointed time of death arrives, the rules of grammar will certainly not save you.",
+     "explanation": "'Dukrin karane' is a grammatical rule, standing for any learning pursued for its own sake. The refrain recalls the mind to what matters.",
+     "lesson": "Ask what you are spending your days learning, and why.",
+     "key": true,
+     "significance": "The refrain that gives the hymn its name.",
+     "deva": "भज गोविन्दं भज गोविन्दं गोविन्दं भज मूढमते । सम्प्राप्ते सन्निहिते काले नहि नहि रक्षति डुकृञ्करणे"
+    },
+    {
+     "ref": "2",
+     "iast": "mūḍha jahīhi dhanāgamatṛṣṇāṃ kuru sadbuddhiṃ manasi vitṛṣṇām | yallabhase nijakarmopāttaṃ vittaṃ tena vinodaya cittam",
+     "translation": "O fool, give up the thirst to amass wealth; create in your mind good thoughts free from craving. Be content with the wealth you gain through your own work.",
+     "explanation": "The verse does not reject earning; it rejects endless craving. Honest work and contentment go together.",
+     "lesson": "Earn honestly and practise contentment.",
+     "key": true,
+     "significance": "A classic teaching on contentment.",
+     "deva": "मूढ जहीहि धनागमतृष्णां कुरु सद्बुद्धिं मनसि वितृष्णाम् । यल्लभसे निजकर्मोपात्तं वित्तं तेन विनोदय चित्तम्"
+    },
+    {
+     "ref": "9",
+     "iast": "satsaṅgatve nissaṅgatvaṃ nissaṅgatve nirmohatvam | nirmohatve niścalatattvaṃ niścalatattve jīvanmuktiḥ",
+     "translation": "From good company comes non-attachment; from non-attachment, freedom from delusion; from freedom from delusion, steadiness in truth; from steadiness in truth, liberation while living.",
+     "explanation": "A ladder of four steps starting with something simple: the company we keep.",
+     "lesson": "Choose your company carefully; it shapes everything.",
+     "key": true,
+     "significance": "Perhaps the best-known verse on the power of satsanga.",
+     "deva": "सत्सङ्गत्वे निस्सङ्गत्वं निस्सङ्गत्वे निर्मोहत्वम् । निर्मोहत्वे निश्चलतत्त्वं निश्चलतत्त्वे जीवन्मुक्तिः"
+    }
+   ],
+   "intro": "The first twelve verses, traditionally Shankara's own, shake the mind out of its distractions.",
+   "events": [
+    "Worship Govinda, O foolish mind; when death comes, grammar rules will not save you",
+    "Give up the thirst for wealth; be content with what comes through your own honest work",
+    "Do not be infatuated by bodily beauty; it is flesh and fat",
+    "Life is unsteady like a drop of water on a lotus leaf; the world is afflicted with disease and grief",
+    "As long as you earn, your family loves you; when the body grows weak, no one asks after you",
+    "Who is your wife, who is your son? This world is very strange",
+    "From good company comes detachment; from detachment freedom from delusion; then steadiness in truth; then liberation in life"
+   ],
+   "concepts": [
+    "Vairagya",
+    "Impermanence",
+    "Satsanga — good company"
+   ],
+   "message": "Life is brief; turn from empty pursuits to God and good company.",
+   "explanation": "These verses use stark images — the water drop, the ungrateful family, the ageing body — not to depress but to wake. The ladder of verse 9 gives a positive path: begin with good company.",
+   "lessons": [
+    "Spend time with people who uplift you",
+    "Earn honestly and be content",
+    "Remember life's brevity when tempted by distractions"
+   ],
+   "takeaways": [
+    "Learning alone does not save",
+    "Give up the thirst for wealth",
+    "Life is like a water drop on a lotus leaf",
+    "Good company leads to liberation"
+   ]
+  },
+  {
+   "id": "13-26",
+   "num": "13–26",
+   "original": "Caturdaśa-mañjarikā",
+   "english": "Fourteen Verses of the Disciples",
+   "size": "14 verses",
+   "verses": [
+    {
+     "ref": "21",
+     "iast": "punarapi jananaṃ punarapi maraṇaṃ punarapi jananī jaṭhare śayanam | iha saṃsāre bahudustāre kṛpayā'pāre pāhi murāre",
+     "translation": "Again birth, again death, again lying in a mother's womb. This world is very hard to cross; save me, O Murari, by your boundless grace.",
+     "explanation": "A heartfelt prayer that combines the Advaita insight into samsara with devotion to Krishna (Murari).",
+     "lesson": "When life feels like a cycle, ask for grace rather than despair.",
+     "key": true,
+     "significance": "A widely sung verse on samsara and grace.",
+     "deva": "पुनरपि जननं पुनरपि मरणं पुनरपि जननी जठरे शयनम् । इह संसारे बहुदुस्तारे कृपयाऽपारे पाहि मुरारे"
+    }
+   ],
+   "intro": "Fourteen verses, traditionally contributed by Shankara's disciples, deepen the call.",
+   "events": [
+    "Why worry about wife and wealth? Is there no one to guide you?",
+    "Ascetics with matted hair or shaven heads may still be driven by worldly motives",
+    "Even when the body is old and toothless, desire does not leave",
+    "Again birth, again death, again lying in a mother's womb; this world is hard to cross — save me, O Murari, by your grace",
+    "Who are you, who am I, where have I come from? Reflect, and leave the world as a dream",
+    "Be even-minded towards friend and foe, son and relative"
+   ],
+   "concepts": [
+    "Samsara",
+    "Self-inquiry",
+    "Equanimity",
+    "Grace"
+   ],
+   "message": "The cycle of birth and death is hard to cross; inquire, be even-minded and seek God's grace.",
+   "explanation": "This group mixes sharp observation (outer renunciation without inner change) with devotion and self-inquiry. 'Who are you, who am I?' links the hymn to Advaita's method.",
+   "lessons": [
+    "Do not judge spirituality by appearance",
+    "Ask yourself 'who am I?'",
+    "Treat friend and foe with equal mind",
+    "Pray when the path feels too hard"
+   ],
+   "takeaways": [
+    "Outer renunciation can hide inner desire",
+    "Desire persists into old age",
+    "Samsara is hard to cross",
+    "Inquire and seek grace"
+   ]
+  },
+  {
+   "id": "27-31",
+   "num": "27–31",
+   "original": "Upasaṃhāra",
+   "english": "Concluding Verses",
+   "size": "5 verses",
+   "verses": [],
+   "intro": "The final verses summarise the practice and the promise.",
+   "events": [
+    "Sing the Gita and the thousand names of Vishnu; meditate on the Lord's form; keep company with the good; give wealth to the needy",
+    "Pleasures lead to disease, yet people do not give up sinful ways",
+    "Wealth brings trouble; there is no happiness in it — even the rich fear their own sons",
+    "Practise breath control, withdrawal of the senses, discrimination between the real and unreal, and japa with care",
+    "Devoted to the feet of the guru, freed from samsara through control of the senses and mind, you will see the Lord in your own heart"
+   ],
+   "concepts": [
+    "Sadhana",
+    "Viveka",
+    "Guru-bhakti"
+   ],
+   "message": "Through devotion, discrimination and discipline, you will see the Lord in your own heart.",
+   "explanation": "The ending turns the hymn into a programme: scripture, divine names, good company, generosity, breath, discrimination and devotion to the guru — a balanced path combining knowledge, discipline and devotion.",
+   "lessons": [
+    "Recite a scripture daily",
+    "Give to the needy",
+    "Practise discrimination between lasting and passing",
+    "Honour your teacher"
+   ],
+   "takeaways": [
+    "Sing the Gita and divine names",
+    "Wealth brings worry, not happiness",
+    "Practise discrimination and japa",
+    "See the Lord in your heart"
+   ]
+  }
+ ],
+ "concepts": [
+  "vairagya",
+  "bhakti",
+  "samsara",
+  "guru",
+  "jnana",
+  "moksha"
+ ],
+ "teachings": [
+  {
+   "principle": "Learning is not salvation",
+   "ref": "1",
+   "simple": "Grammar rules won't save you",
+   "example": "Credentials without wisdom",
+   "apply": "Learn for understanding, not display"
+  },
+  {
+   "principle": "Earn honestly, be content",
+   "ref": "2",
+   "simple": "Give up the thirst for wealth",
+   "example": "Enjoying a modest salary well",
+   "apply": "Set a 'enough' line"
+  },
+  {
+   "principle": "Beauty fades",
+   "ref": "3",
+   "simple": "Do not be infatuated with the body",
+   "example": "Seeing character beyond looks",
+   "apply": "Value inner qualities"
+  },
+  {
+   "principle": "Life is brief",
+   "ref": "4",
+   "simple": "Like a drop on a lotus leaf",
+   "example": "Not postponing what matters",
+   "apply": "Do one meaningful thing today"
+  },
+  {
+   "principle": "Relationships change",
+   "ref": "5",
+   "simple": "Love based on usefulness fades",
+   "example": "Relatives disappearing in hard times",
+   "apply": "Build bonds on genuine love"
+  },
+  {
+   "principle": "Good company liberates",
+   "ref": "9",
+   "simple": "Satsanga leads step by step to freedom",
+   "example": "A supportive community",
+   "apply": "Choose uplifting friends"
+  },
+  {
+   "principle": "Appearance is not renunciation",
+   "ref": "14",
+   "simple": "Outer signs may hide desire",
+   "example": "Judging people by robes",
+   "apply": "Focus on inner change"
+  },
+  {
+   "principle": "Desire outlives the body",
+   "ref": "16",
+   "simple": "Even in old age desire persists",
+   "example": "Craving despite ageing",
+   "apply": "Loosen desires early"
+  },
+  {
+   "principle": "Seek grace",
+   "ref": "21",
+   "simple": "Samsara is hard to cross",
+   "example": "Prayer in hopeless moments",
+   "apply": "Ask for help sincerely"
+  },
+  {
+   "principle": "Ask who you are",
+   "ref": "23",
+   "simple": "Who are you, who am I?",
+   "example": "Journaling on identity",
+   "apply": "Reflect on this question weekly"
+  },
+  {
+   "principle": "Practise discrimination",
+   "ref": "29",
+   "simple": "Distinguish lasting from passing",
+   "example": "Choosing long-term good",
+   "apply": "Apply viveka in decisions"
+  }
+ ],
+ "practical": {
+  "mind": "Japa, breath control and discrimination (29) steady the mind.",
+  "fear": "Faced with samsara, the hymn turns to grace (21).",
+  "anger": "Even-mindedness towards friend and foe (25).",
+  "attachment": "Wealth, beauty and relationships based on usefulness are impermanent (2–5).",
+  "purpose": "Worship Govinda and see the Lord in your heart (1, 31).",
+  "discipline": "Control of senses and mind, japa and breath practice (29–31).",
+  "success": "Wealth brings worry, not happiness (28).",
+  "relationships": "Choose good company (9); love that depends on earning is fragile (5).",
+  "awareness": "'Who are you, who am I?' (23).",
+  "death": "At death learning and wealth do not save; birth and death repeat until grace frees us (1, 21)."
+ },
+ "summary": {
+  "points": [
+   "Worship Govinda, for learning alone will not save",
+   "Give up the thirst for wealth",
+   "Beauty and the body fade",
+   "Life is like a water drop on a lotus leaf",
+   "Love based on usefulness fades",
+   "Good company leads to liberation",
+   "Outer renunciation may hide desire",
+   "Desire persists into old age",
+   "Samsara is hard to cross; seek grace",
+   "Ask 'who am I?'",
+   "Practise discrimination and japa",
+   "See the Lord in your heart"
+  ],
+  "message": "Life is short and worldly pursuits do not save; through good company, discrimination and devotion, see God in your own heart.",
+  "lessons": [
+   "Turn to God",
+   "Be content",
+   "Keep good company",
+   "Ask who you are",
+   "Seek grace"
+  ],
+  "guide": [
+   "Recite verse 1 daily",
+   "Review your company",
+   "Set a limit to wanting",
+   "Practise japa for five minutes",
+   "Read the Vivekachudamani next"
+  ],
+  "next": [
+   "vivekachudamani",
+   "bhagavad-gita",
+   "ashtavakra-gita"
+  ]
+ }
+}

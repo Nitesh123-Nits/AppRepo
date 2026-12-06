@@ -1,0 +1,543 @@
+{
+ "id": "tirukkural",
+ "title": "Tirukkural",
+ "sanskrit": "tirukkuṟaḷ",
+ "subtitle": "The Sacred Couplets on Virtue, Wealth and Love",
+ "category": "other",
+ "status": "complete",
+ "division": "Iyal",
+ "structure": "3 books (pals): Aram (Virtue, 38 chapters), Porul (Wealth, 70 chapters), Inbam (Love, 25 chapters) — 133 chapters (adhikarams) of 10 couplets each, 1,330 kurals. The books are grouped into iyals (sections), used as the divisions below.",
+ "numbering": "Kural numbers run 1–1,330. Iyal groupings follow the commonly used Parimelazhagar arrangement.",
+ "source": "Tamil: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "parts": [
+  {
+   "title": "Book 1 · Aram (Virtue)",
+   "chapters": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "title": "Book 2 · Porul (Wealth)",
+   "chapters": [
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "title": "Book 3 · Inbam (Love)",
+   "chapters": [
+    "8",
+    "9"
+   ]
+  }
+ ],
+ "intro": {
+  "what": "The Tirukkural is a Tamil classic of 1,330 two-line couplets (kurals) on how to live well — personal virtue, family life, governance, friendship, wealth and love. It is valued for its universal, practical ethics.",
+  "composition": "Attributed to Thiruvalluvar, about whom little is reliably known. Its date is debated, with estimates ranging from roughly the early centuries BCE to around the 5th century CE.",
+  "background": "It follows the Indian scheme of aims of life — aram (dharma), porul (artha) and inbam (kama) — but does not treat moksha separately. Its religious affiliation is debated: Hindu, Jain and other communities have all claimed it, and it is revered across religions.",
+  "importance": "Called 'the universal scripture' (ulaga podhumarai) in Tamil tradition, it is among the most translated works of Indian literature and is widely memorised in Tamil Nadu.",
+  "message": "Live by virtue, earn and govern justly, cultivate love and friendship, and speak sweetly; virtue is the foundation of all happiness.",
+  "approach": "Read a chapter at a time; each of the 133 chapters is a complete reflection on one theme in ten couplets."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "Iyal 1",
+   "original": "Pāyiram",
+   "english": "Prologue: God, Rain, Renunciates, Virtue",
+   "size": "4 chapters",
+   "verses": [
+    {
+     "ref": "1",
+     "orig": "அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு",
+     "lang": "ta",
+     "iast": "akara mudhala ezhuththellām ādhi bhagavan mudhatrē ulagu",
+     "translation": "As the letter 'A' is the first of all letters, so the Primal Lord is the first of the world.",
+     "explanation": "The first kural links language and the cosmos: just as all letters begin with 'A', all the world begins with the Primal Being.",
+     "lesson": "Begin your endeavours by remembering their deepest source.",
+     "key": true,
+     "significance": "The opening couplet of the Tirukkural."
+    }
+   ],
+   "intro": "The four opening chapters praise God, rain, the greatness of renunciates and the power of virtue.",
+   "events": [
+    "As 'A' is first of letters, the Primal Lord is first of the world",
+    "Of what use is learning if one does not worship the feet of the Wise One?",
+    "Rain sustains the world and is like nectar",
+    "The greatness of those who have renounced is beyond measure",
+    "Virtue brings both renown and wealth; there is no greater good, no greater loss than forgetting it"
+   ],
+   "concepts": [
+    "God as first cause",
+    "Rain as sustainer",
+    "Aram — virtue"
+   ],
+   "message": "The world begins with God and is sustained by rain and virtue.",
+   "explanation": "The prologue grounds the ethical teaching in reverence: God, nature (rain) and good people come first. The praise of rain is a reminder that all human effort depends on nature.",
+   "lessons": [
+    "Begin with gratitude to the source",
+    "Respect nature, on which everything depends",
+    "Honour those who live for higher ideals"
+   ],
+   "takeaways": [
+    "God is first of the world",
+    "Rain sustains life",
+    "Renunciates are great",
+    "Virtue is the highest good"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "Iyal 2",
+   "original": "Illaraviyal",
+   "english": "Domestic Virtue",
+   "size": "20 chapters",
+   "verses": [
+    {
+     "ref": "72",
+     "orig": "அன்பிலார் எல்லாம் தமக்குரியர் அன்புடையார் என்பும் உரியர் பிறர்க்கு",
+     "lang": "ta",
+     "iast": "anbilār ellām thamakkuriyar anbudaiyār enbum uriyar pirarkku",
+     "translation": "The loveless keep everything for themselves; the loving belong to others even to their very bones.",
+     "explanation": "Love turns a person outward. The one who loves gives even what is closest to themselves.",
+     "lesson": "Practise one act of love that costs you something.",
+     "key": true,
+     "significance": "A celebrated couplet on love from the chapter on anbu."
+    },
+    {
+     "ref": "100",
+     "orig": "இனிய உளவாக இன்னாத கூறல் கனியிருப்பக் காய்கவர்ந் தற்று",
+     "lang": "ta",
+     "iast": "iniya ulavāga innādha kūral kaniyiruppak kāykavarndh thatru",
+     "translation": "To speak harsh words when kind ones are at hand is like picking unripe fruit when ripe fruit is there.",
+     "explanation": "A vivid image for the foolishness of harsh speech.",
+     "lesson": "Before speaking, choose the ripe fruit — the kind word.",
+     "key": true,
+     "significance": "The final couplet of the chapter on sweet speech."
+    }
+   ],
+   "intro": "Twenty chapters describe the virtues of family life, considered the foundation of society.",
+   "events": [
+    "The householder supports all others and is praised as the best of those who strive",
+    "A good spouse and good children are life's blessings",
+    "Love (anbu) is described as the essence of life; without it the body is mere bones covered in skin",
+    "Hospitality, sweet speech, gratitude, impartiality, self-control, right conduct and forbearance are taught",
+    "Avoid envy, coveting, slander, empty speech, fear of doing wrong is praised; charity and fame complete the section"
+   ],
+   "concepts": [
+    "Illaram — householder life",
+    "Anbu — love",
+    "Inniyavai kural — sweet speech",
+    "Gratitude"
+   ],
+   "message": "Family life, lived with love, hospitality and sweet speech, is itself a path of virtue.",
+   "explanation": "Unlike texts that see renunciation as superior, the Kural honours the householder's life highly. Its chapters on love, gratitude and speech remain practical guides for daily relationships.",
+   "lessons": [
+    "Practise hospitality",
+    "Speak kindly",
+    "Never forget a kindness received",
+    "Avoid envy and slander"
+   ],
+   "takeaways": [
+    "The householder supports society",
+    "Love is the essence of life",
+    "Sweet speech is like ripe fruit",
+    "Gratitude is a great virtue"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "Iyal 3",
+   "original": "Turavaraviyal",
+   "english": "Ascetic Virtue",
+   "size": "13 chapters",
+   "verses": [],
+   "intro": "Thirteen chapters describe the virtues of those who renounce, many of which apply to everyone.",
+   "events": [
+    "Compassion (arul) is the wealth of wealths",
+    "Abstaining from meat and not killing are praised",
+    "Austerity, avoiding hypocrisy, not stealing, truthfulness and avoiding anger are taught",
+    "Non-violence is the highest virtue; not killing is first among virtues",
+    "Impermanence, renunciation, knowledge of truth and the removal of desire lead to freedom"
+   ],
+   "concepts": [
+    "Arul — compassion",
+    "Ahimsa",
+    "Truthfulness",
+    "Impermanence"
+   ],
+   "message": "Compassion, non-violence, truth and freedom from desire mark the life of renunciation.",
+   "explanation": "This section contains the Kural's closest approach to liberation: the removal of desire leads to freedom from birth. Its strong emphasis on non-killing and vegetarianism is one reason Jain origins have been proposed.",
+   "lessons": [
+    "Make compassion your greatest wealth",
+    "Avoid anger, which harms the angry first",
+    "Reflect on impermanence",
+    "Reduce desire step by step"
+   ],
+   "takeaways": [
+    "Compassion is the wealth of wealths",
+    "Non-killing is the first virtue",
+    "Truth and freedom from anger are essential",
+    "Removing desire leads to freedom"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "Iyal 4",
+   "original": "Ūḻiyal",
+   "english": "Destiny",
+   "size": "1 chapter",
+   "verses": [],
+   "intro": "A single chapter reflects on fate (uzh) and its power.",
+   "events": [
+    "Fate shapes outcomes in ways effort alone cannot change",
+    "Wealth comes and goes according to fate",
+    "Knowledge may fail when fate is against us",
+    "There is nothing stronger than fate, yet elsewhere the Kural praises persistent effort"
+   ],
+   "concepts": [
+    "Uzh — destiny",
+    "Effort and fate"
+   ],
+   "message": "Accept what cannot be changed while continuing to act rightly.",
+   "explanation": "The Kural balances this chapter with its strong praise of effort in Book 2 (chapter 62), where it says persistent effort can even overcome fate. The tension is part of its realism.",
+   "lessons": [
+    "Accept setbacks beyond your control",
+    "Keep acting with effort and integrity",
+    "Do not be proud in good fortune"
+   ],
+   "takeaways": [
+    "Fate is powerful",
+    "Wealth rises and falls",
+    "Effort must continue nonetheless"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "Iyal 5",
+   "original": "Araciyal",
+   "english": "Royalty and Governance",
+   "size": "25 chapters",
+   "verses": [
+    {
+     "ref": "391",
+     "orig": "கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக",
+     "lang": "ta",
+     "iast": "karka kasadarak karpavai katrapin nirka adharkuth thaga",
+     "translation": "Learn thoroughly, without flaw, what should be learned; and having learned, live according to it.",
+     "explanation": "Learning is complete only when it shapes conduct.",
+     "lesson": "Apply one thing you learned this week.",
+     "key": true,
+     "significance": "The opening couplet of the chapter on learning."
+    }
+   ],
+   "intro": "Twenty-five chapters describe the qualities of a good ruler and the principles of governance.",
+   "events": [
+    "A ruler needs an army, people, wealth, ministers, allies and fortresses",
+    "Learning is the true wealth; 'learn thoroughly what should be learned, then live by it'",
+    "Listening to the wise, avoiding faults and seeking the company of great people are essential",
+    "A good ruler is just, protects the people and punishes fairly",
+    "Tyranny and oppression destroy kingdoms; effort and perseverance overcome obstacles"
+   ],
+   "concepts": [
+    "Kalvi — learning",
+    "Justice",
+    "Leadership"
+   ],
+   "message": "Leaders must learn, listen, be just and protect their people.",
+   "explanation": "These chapters read like a manual of leadership, relevant to managers as well as rulers. Learning, listening and justice are the foundation; oppression is self-destructive.",
+   "lessons": [
+    "Learn deeply and live by what you learn",
+    "Listen to wise counsel",
+    "Treat people justly",
+    "Persist in effort"
+   ],
+   "takeaways": [
+    "Learning is true wealth",
+    "Live by what you learn",
+    "Justice sustains rule",
+    "Effort overcomes obstacles"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "Iyal 6",
+   "original": "Amaicciyal",
+   "english": "Ministers and the State",
+   "size": "32 chapters",
+   "verses": [],
+   "intro": "Thirty-two chapters describe ministers, envoys, speech, action and the qualities of friends and the state.",
+   "events": [
+    "A good minister is wise, loyal and skilled in speech",
+    "Envoys must be learned, brave and eloquent",
+    "Purity of action, firmness in action and the right way of action are taught",
+    "The qualities of good friendship are examined; bad friendship is to be avoided",
+    "Wealth, fortresses and alliances are discussed as foundations of the state"
+   ],
+   "concepts": [
+    "Friendship",
+    "Right action",
+    "Eloquence"
+   ],
+   "message": "Wise counsel, right action and true friendship sustain any enterprise.",
+   "explanation": "The chapters on friendship (79–82) are especially admired: a true friend corrects you, stands by you in trouble, and is known by testing.",
+   "lessons": [
+    "Choose friends who correct you",
+    "Plan carefully, then act firmly",
+    "Speak clearly and appropriately"
+   ],
+   "takeaways": [
+    "Ministers need wisdom and loyalty",
+    "Action must be pure and firm",
+    "True friends stand by you",
+    "Bad company must be avoided"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "Iyal 7",
+   "original": "Oḻiviyal",
+   "english": "Miscellaneous Matters of Life",
+   "size": "13 chapters",
+   "verses": [],
+   "intro": "Thirteen chapters address nobility, honour, greatness, courtesy, shame and other aspects of social life.",
+   "events": [
+    "Nobility, honour, greatness and perfect character are described",
+    "Courtesy and a sense of shame are praised",
+    "Useless wealth, unshared, is condemned",
+    "Avoiding drink and gambling is advised",
+    "Farming is praised as the foundation of all occupations; poverty and begging are discussed with compassion"
+   ],
+   "concepts": [
+    "Honour",
+    "Courtesy",
+    "Dignity of labour"
+   ],
+   "message": "Character, courtesy and honest work give life dignity.",
+   "explanation": "The praise of agriculture (chapter 104) — 'the world follows the plough' — reflects respect for those who feed society.",
+   "lessons": [
+    "Value character over status",
+    "Practise courtesy",
+    "Respect farmers and honest labour",
+    "Avoid drink and gambling"
+   ],
+   "takeaways": [
+    "Nobility and honour matter",
+    "Courtesy is essential",
+    "Farming sustains the world",
+    "Wealth unshared is useless"
+   ]
+  },
+  {
+   "id": "8",
+   "num": "Iyal 8",
+   "original": "Kaḷaviyal",
+   "english": "Love Before Marriage",
+   "size": "7 chapters",
+   "verses": [],
+   "intro": "Seven chapters portray the beginning of love between a man and a woman, in the conventions of Tamil love poetry.",
+   "events": [
+    "The lovers meet and recognise beauty and feeling",
+    "The pangs of love and separation are described",
+    "Rumours spread about the lovers",
+    "Love is expressed delicately, through glances and gestures"
+   ],
+   "concepts": [
+    "Kalavu — secret love",
+    "Tamil akam poetry"
+   ],
+   "message": "Love is a natural and honourable part of human life.",
+   "explanation": "Book 3 follows the classical Tamil 'akam' (inner) tradition: love is portrayed through speakers and situations rather than named individuals. It is poetic and dignified, never crude.",
+   "lessons": [
+    "Honour love as part of a full life",
+    "Express feelings with delicacy",
+    "Treat love with respect"
+   ],
+   "takeaways": [
+    "Love begins with recognition",
+    "Separation brings longing",
+    "Love is expressed with delicacy"
+   ]
+  },
+  {
+   "id": "9",
+   "num": "Iyal 9",
+   "original": "Kaṟpiyal",
+   "english": "Love in Marriage",
+   "size": "18 chapters",
+   "verses": [],
+   "intro": "Eighteen chapters portray married love, separation and reunion.",
+   "events": [
+    "Separation of husband and wife, and the longing it brings",
+    "The wife's sorrow and the messages she sends",
+    "Reunion and joy",
+    "Lovers' quarrels (oodal) that deepen intimacy",
+    "The book ends: the sweetness of love lies in the playful quarrel and the reconciliation"
+   ],
+   "concepts": [
+    "Karpu — married love",
+    "Oodal — loving quarrel",
+    "Fidelity"
+   ],
+   "message": "Married love deepens through longing, understanding and reconciliation.",
+   "explanation": "The final couplets present lovers' quarrels as part of intimacy, not a threat to it. The Kural ends not with renunciation but with joyful human love — affirming the whole of life.",
+   "lessons": [
+    "See small quarrels as a chance to reconnect",
+    "Express longing and appreciation openly",
+    "Value fidelity and understanding"
+   ],
+   "takeaways": [
+    "Separation brings longing",
+    "Reunion brings joy",
+    "Loving quarrels deepen intimacy",
+    "The Kural ends in celebration of love"
+   ]
+  }
+ ],
+ "concepts": [
+  "dharma",
+  "purushartha",
+  "ahimsa",
+  "ishvara",
+  "karma"
+ ],
+ "teachings": [
+  {
+   "principle": "Begin with the source",
+   "ref": "1",
+   "simple": "God is first of the world",
+   "example": "Gratitude before work",
+   "apply": "Pause before starting tasks"
+  },
+  {
+   "principle": "Love belongs to others",
+   "ref": "72",
+   "simple": "The loving give even their bones",
+   "example": "Caring for a sick relative",
+   "apply": "Do one generous act daily"
+  },
+  {
+   "principle": "Choose kind words",
+   "ref": "100",
+   "simple": "Harsh words are unripe fruit",
+   "example": "Gentle feedback",
+   "apply": "Rephrase before speaking"
+  },
+  {
+   "principle": "Never forget kindness",
+   "ref": "110",
+   "simple": "Ingratitude cannot be redeemed",
+   "example": "Thanking old mentors",
+   "apply": "Write a thank-you note"
+  },
+  {
+   "principle": "Avoid anger",
+   "ref": "305",
+   "simple": "Anger harms the angry first",
+   "example": "Walking away from a quarrel",
+   "apply": "Pause when anger rises"
+  },
+  {
+   "principle": "Non-violence is first",
+   "ref": "321",
+   "simple": "Not killing is the highest virtue",
+   "example": "Choosing non-harm",
+   "apply": "Avoid causing harm in words and deeds"
+  },
+  {
+   "principle": "Live by learning",
+   "ref": "391",
+   "simple": "Learn well and act accordingly",
+   "example": "Applying a course's lessons",
+   "apply": "Apply one lesson weekly"
+  },
+  {
+   "principle": "Listen to the wise",
+   "ref": "411",
+   "simple": "Hearing is the wealth of wealths",
+   "example": "Listening in meetings",
+   "apply": "Listen more than you speak"
+  },
+  {
+   "principle": "Effort overcomes",
+   "ref": "620",
+   "simple": "Persistent effort can overcome even fate",
+   "example": "Persisting through setbacks",
+   "apply": "Keep going after failure"
+  },
+  {
+   "principle": "True friends correct",
+   "ref": "784",
+   "simple": "Friendship is for correction, not just laughter",
+   "example": "A friend who warns you",
+   "apply": "Value honest friends"
+  },
+  {
+   "principle": "Farming feeds the world",
+   "ref": "1031",
+   "simple": "The world follows the plough",
+   "example": "Respecting farmers",
+   "apply": "Never waste food"
+  },
+  {
+   "principle": "Love deepens through reconciliation",
+   "ref": "1330",
+   "simple": "Sweetness lies in quarrel and reunion",
+   "example": "Making up after an argument",
+   "apply": "Reconcile quickly"
+  }
+ ],
+ "practical": {
+  "mind": "Self-control (chapter 13) and freedom from desire (chapter 37) steady the mind.",
+  "fear": "The Kural praises fear of wrongdoing (chapter 21) but courage in duty.",
+  "anger": "Anger destroys the one who harbours it (chapter 31).",
+  "attachment": "Removal of desire leads to freedom (chapter 37).",
+  "purpose": "To live virtuously in family and society (Book 1).",
+  "discipline": "Persistent effort (chapter 62) and right conduct (chapter 14).",
+  "success": "Wealth earned rightly and shared (chapters 76, 101).",
+  "relationships": "Love (8), hospitality (9), sweet speech (10), gratitude (11), friendship (79–82).",
+  "awareness": "Knowledge of truth (chapter 36).",
+  "death": "Impermanence (chapter 34) reminds us to live well now."
+ },
+ "summary": {
+  "points": [
+   "As 'A' begins the letters, God begins the world",
+   "Rain sustains life",
+   "Family life is honoured",
+   "Love is the essence of life",
+   "Sweet speech is like ripe fruit",
+   "Gratitude is essential",
+   "Compassion is the wealth of wealths",
+   "Non-killing is the first virtue",
+   "Learn well and live by it",
+   "Leaders must listen and be just",
+   "True friends correct you",
+   "Farming sustains the world",
+   "Love deepens through reconciliation"
+  ],
+  "message": "Live by virtue, learn and act wisely, love generously and speak kindly — virtue is the root of every good.",
+  "lessons": [
+   "Speak kindly",
+   "Never forget a kindness",
+   "Avoid anger",
+   "Live by what you learn",
+   "Choose true friends"
+  ],
+  "guide": [
+   "Read one chapter of ten kurals each day",
+   "Practise one virtue per week",
+   "Replace one harsh word daily",
+   "Thank someone weekly",
+   "Apply one lesson from learning"
+  ],
+  "next": [
+   "bhagavad-gita",
+   "narada-bhakti-sutras",
+   "manusmriti"
+  ]
+ }
+}

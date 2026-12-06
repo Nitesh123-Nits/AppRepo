@@ -1,0 +1,335 @@
+{
+ "id": "brahma-sutras",
+ "title": "Brahma Sutras",
+ "sanskrit": "brahmasūtra",
+ "subtitle": "The Aphorisms on Brahman",
+ "category": "other",
+ "status": "complete",
+ "division": "Adhyaya",
+ "structure": "4 adhyayas (chapters), each of 4 padas (16 padas), about 555 sutras (the count and grouping into topics, adhikaranas, vary by commentator).",
+ "numbering": "References use adhyaya.pada.sutra, following Shankara's numbering.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh. The sutras are too terse to read alone; summaries note where the major commentators differ.",
+ "intro": {
+  "what": "The Brahma Sutras (also called Vedanta Sutras) systematise the teaching of the Upanishads in extremely brief aphorisms. They establish that Brahman is the cause of the world, answer objections from other schools, discuss the means to knowledge, and describe the fruit of liberation.",
+  "composition": "Attributed to Badarayana, whom tradition identifies with Vyasa. Scholars date the text roughly between the last centuries BCE and the early centuries CE.",
+  "background": "The sutras are one of the three foundations (prasthana-traya) of Vedanta, with the Upanishads and the Bhagavad Gita. Because they are so terse, they are always read through a commentary (bhashya).",
+  "importance": "Every major Vedanta school is founded on a commentary on them: Shankara (Advaita), Ramanuja (Vishishtadvaita), Madhva (Dvaita), Nimbarka, Vallabha and others. Their disagreements are mostly disagreements about how to read these sutras.",
+  "message": "Brahman, the source, support and end of the world, is known through the Upanishads; knowing it brings liberation from which there is no return.",
+  "approach": "Read them as a map of Vedanta debates. For each chapter, note what the sutras establish and how the schools interpret it."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Samanvaya Adhyāya",
+   "english": "Harmony of the Upanishads",
+   "size": "4 padas",
+   "verses": [
+    {
+     "ref": "1.1.1",
+     "iast": "athāto brahmajijñāsā",
+     "translation": "Now, therefore, the inquiry into Brahman.",
+     "explanation": "The opening sutra sets the purpose: a qualified seeker now turns to the investigation of Brahman. Commentators debate what 'now' follows — study of ritual, or the qualifications of discrimination and detachment.",
+     "lesson": "Begin your inquiry when you are ready, and pursue it seriously.",
+     "key": true,
+     "significance": "The opening sutra of Vedanta philosophy.",
+     "deva": "अथातो ब्रह्मजिज्ञासा"
+    },
+    {
+     "ref": "1.1.2",
+     "iast": "janmādyasya yataḥ",
+     "translation": "That from which the origin and so on of this world proceed.",
+     "explanation": "Defines Brahman by its role as source, support and end of the world, condensing Taittiriya 3.1.1.",
+     "lesson": "See the world as rooted in a single source.",
+     "key": true,
+     "significance": "The classic definition of Brahman in Vedanta.",
+     "deva": "जन्माद्यस्य यतः"
+    },
+    {
+     "ref": "1.1.4",
+     "iast": "tattu samanvayāt",
+     "translation": "But that is known because of the harmony of the scriptures.",
+     "explanation": "The Upanishads, rightly read, all point to Brahman.",
+     "lesson": "Read scripture as a whole, not in fragments.",
+     "key": true,
+     "significance": "Establishes the method of reading the Upanishads as one teaching.",
+     "deva": "तत्तु समन्वयात्"
+    }
+   ],
+   "intro": "The first chapter shows that all Upanishadic texts consistently point to Brahman as the cause of the world.",
+   "events": [
+    "Now, therefore, the inquiry into Brahman",
+    "Brahman is that from which the origin, sustenance and dissolution of this world proceed",
+    "Scripture is the means of knowing it",
+    "It is known through the harmony (samanvaya) of all Upanishadic statements",
+    "Terms like 'bliss', 'light', 'space' and 'breath' in the Upanishads are shown to refer to Brahman",
+    "Brahman is both the efficient and material cause of the world"
+   ],
+   "concepts": [
+    "Brahma-jijnasa",
+    "Brahman as cause",
+    "Scripture as source of knowledge",
+    "Samanvaya"
+   ],
+   "message": "All the Upanishads consistently teach Brahman as the cause of the world.",
+   "explanation": "The schools agree that Brahman is the cause of the world but disagree on how. Shankara holds that Brahman appears as the world through Maya; Ramanuja that the world is Brahman's real body; Madhva that God is the efficient cause and matter is eternal and dependent.",
+   "lessons": [
+    "Inquire seriously and systematically",
+    "Read texts as a coherent whole",
+    "Learn how others interpret before judging"
+   ],
+   "takeaways": [
+    "The inquiry into Brahman begins",
+    "Brahman is the source, support and end of the world",
+    "Scripture reveals it",
+    "The Upanishads agree"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Avirodha Adhyāya",
+   "english": "Answering Objections",
+   "size": "4 padas",
+   "verses": [],
+   "intro": "The second chapter defends the Vedanta view against objections from other schools and resolves apparent contradictions in scripture.",
+   "events": [
+    "Objections from Samkhya (that unconscious nature, not Brahman, is the cause) are answered",
+    "Objections based on reasoning and on Smriti texts are addressed",
+    "Other systems — atomists, Buddhists, Jains and some Shaiva and Pancharatra views — are critically examined",
+    "Apparent contradictions in the Upanishads about the order of creation are reconciled",
+    "The nature of the individual soul and the senses is discussed"
+   ],
+   "concepts": [
+    "Avirodha — non-contradiction",
+    "Critique of Samkhya",
+    "Nature of the jiva"
+   ],
+   "message": "The Vedanta teaching survives rational objection and is internally consistent.",
+   "explanation": "This chapter is the most polemical. It reflects the lively debates of classical India. Commentators differ on the soul's nature here: Shankara reads the jiva as Brahman limited by adjuncts; Ramanuja and Madhva as a real, eternal, atomic soul.",
+   "lessons": [
+    "Test beliefs against strong objections",
+    "Engage other views fairly before rejecting them",
+    "Resolve apparent contradictions by reading in context"
+   ],
+   "takeaways": [
+    "Samkhya's unconscious cause is rejected",
+    "Other schools are examined",
+    "Scripture is shown to be consistent",
+    "The soul and senses are analysed"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Sādhana Adhyāya",
+   "english": "The Means to Knowledge",
+   "size": "4 padas",
+   "verses": [],
+   "intro": "The third chapter discusses the soul's journey, the states of consciousness and the disciplines that lead to knowledge.",
+   "events": [
+    "The soul's departure and return in rebirth are described, inspiring detachment",
+    "Dream and deep sleep are analysed",
+    "Brahman is described both with and without qualities",
+    "Different Upanishadic meditations (vidyas) are compared",
+    "Knowledge, aided by calmness, self-control and other disciplines, is the means to liberation"
+   ],
+   "concepts": [
+    "Vairagya",
+    "Saguna and nirguna Brahman",
+    "Vidyas — meditations",
+    "Sadhana"
+   ],
+   "message": "Detachment, discipline and meditation prepare the mind for knowledge of Brahman.",
+   "explanation": "A central debate appears here: whether knowledge alone liberates (Shankara), or knowledge joined with devotion and grace (Ramanuja, Madhva). All agree that ethical and meditative discipline are essential.",
+   "lessons": [
+    "Let reflection on impermanence inspire detachment",
+    "Cultivate calm and self-control",
+    "Choose a meditation and practise it steadily"
+   ],
+   "takeaways": [
+    "The soul's journey inspires detachment",
+    "Brahman is taught with and without qualities",
+    "Meditations are compared",
+    "Discipline supports knowledge"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Phala Adhyāya",
+   "english": "The Fruit: Liberation",
+   "size": "4 padas",
+   "verses": [
+    {
+     "ref": "4.4.22",
+     "iast": "anāvṛttiḥ śabdāt anāvṛttiḥ śabdāt",
+     "translation": "There is no return, according to scripture; there is no return, according to scripture.",
+     "explanation": "The last sutra, repeated to mark the end: the liberated soul does not return to the cycle of birth and death.",
+     "lesson": "Keep the final goal clearly in view.",
+     "key": true,
+     "significance": "The concluding sutra of the Brahma Sutras.",
+     "deva": "अनावृत्तिः शब्दात् अनावृत्तिः शब्दात्"
+    }
+   ],
+   "intro": "The final chapter describes the results of knowledge: freedom from karma, the path after death and the state of liberation.",
+   "events": [
+    "Meditation should be repeated until knowledge is firm",
+    "On knowing Brahman, past karma is destroyed and future karma does not cling, except that already in motion",
+    "The path of the knower after death is described",
+    "The nature of the liberated soul is discussed",
+    "There is no return for the liberated"
+   ],
+   "concepts": [
+    "Destruction of karma",
+    "Path of light",
+    "Nature of mukti",
+    "No return"
+   ],
+   "message": "Knowledge destroys karma and leads to a liberation from which there is no return.",
+   "explanation": "Shankara holds that the liberated soul is one with Brahman; Ramanuja that it enjoys Brahman's bliss as a distinct soul; Madhva that souls enjoy bliss according to their nature in God's presence. All agree that liberation is final.",
+   "lessons": [
+    "Repeat practice until understanding is steady",
+    "Let knowledge change how you act",
+    "Keep liberation as the ultimate aim"
+   ],
+   "takeaways": [
+    "Practice is repeated until knowledge is firm",
+    "Knowledge destroys karma",
+    "The knower takes the path of light",
+    "There is no return"
+   ]
+  }
+ ],
+ "concepts": [
+  "brahman",
+  "atman",
+  "jnana",
+  "vairagya",
+  "moksha",
+  "advaita",
+  "vishishtadvaita",
+  "dvaita",
+  "karma"
+ ],
+ "teachings": [
+  {
+   "principle": "Begin the inquiry",
+   "ref": "1.1.1",
+   "simple": "Inquiry into Brahman is the starting point",
+   "example": "Starting a serious study",
+   "apply": "Set aside time for inquiry"
+  },
+  {
+   "principle": "Brahman is the source",
+   "ref": "1.1.2",
+   "simple": "Origin, support and end of all",
+   "example": "Seeing unity behind the world",
+   "apply": "Reflect on the one source"
+  },
+  {
+   "principle": "Scripture as a whole",
+   "ref": "1.1.4",
+   "simple": "Read texts in harmony",
+   "example": "Not quoting verses out of context",
+   "apply": "Read whole chapters"
+  },
+  {
+   "principle": "Brahman is both causes",
+   "ref": "1.4.23",
+   "simple": "Efficient and material cause",
+   "example": "Clay and potter in one",
+   "apply": "Contemplate the world as divine expression"
+  },
+  {
+   "principle": "Face objections honestly",
+   "ref": "2.1",
+   "simple": "Vedanta answers its critics",
+   "example": "Engaging a skeptic respectfully",
+   "apply": "Seek the best counter-arguments"
+  },
+  {
+   "principle": "Reason within limits",
+   "ref": "2.1.11",
+   "simple": "Pure reasoning lacks finality",
+   "example": "Arguments that cancel each other",
+   "apply": "Combine reason with experience"
+  },
+  {
+   "principle": "Detachment from impermanence",
+   "ref": "3.1",
+   "simple": "The soul's journey inspires vairagya",
+   "example": "Reflecting on mortality",
+   "apply": "Recall impermanence when craving"
+  },
+  {
+   "principle": "Discipline supports knowledge",
+   "ref": "3.4.27",
+   "simple": "Calm, self-control and others",
+   "example": "Steady habits enabling study",
+   "apply": "Practise calm and restraint"
+  },
+  {
+   "principle": "Repeat practice",
+   "ref": "4.1.1",
+   "simple": "Repeat until knowledge is firm",
+   "example": "Revision before an exam",
+   "apply": "Return to practice daily"
+  },
+  {
+   "principle": "Liberation is final",
+   "ref": "4.4.22",
+   "simple": "There is no return",
+   "example": "A lasting transformation",
+   "apply": "Keep the goal in view"
+  }
+ ],
+ "practical": {
+  "mind": "Calmness and self-control (3.4.27) and repeated meditation (4.1.1) steady the mind.",
+  "fear": "Liberation is final — there is no return (4.4.22).",
+  "anger": "The disciplines of calm and restraint (3.4.27) counter reactivity.",
+  "attachment": "Reflection on the soul's journey through births inspires detachment (3.1).",
+  "purpose": "The inquiry into Brahman (1.1.1) is the purpose of life for the seeker.",
+  "discipline": "Repeat meditation until knowledge is firm (4.1.1).",
+  "success": "Knowledge frees from karma's results (4.1.13).",
+  "relationships": "Engaging critics respectfully (2) models healthy disagreement.",
+  "awareness": "Dream and deep sleep are analysed to understand the soul (3.2).",
+  "death": "The path of the knower after death and the end of rebirth (4.2–4.4)."
+ },
+ "summary": {
+  "points": [
+   "The inquiry into Brahman begins",
+   "Brahman is the source, support and end of the world",
+   "Scripture is the means of knowing it",
+   "All Upanishads agree on Brahman",
+   "Brahman is both efficient and material cause",
+   "Objections from Samkhya and others are answered",
+   "Scripture is internally consistent",
+   "The soul's journey inspires detachment",
+   "Brahman is taught with and without qualities",
+   "Discipline supports knowledge",
+   "Knowledge destroys karma",
+   "There is no return from liberation"
+  ],
+  "message": "Brahman, the source of all, is known through the Upanishads; this knowledge, supported by discipline, brings final liberation.",
+  "lessons": [
+   "Inquire seriously",
+   "Read scripture as a whole",
+   "Test beliefs against objections",
+   "Practise discipline",
+   "Keep liberation in view"
+  ],
+  "guide": [
+   "Read one Upanishad alongside a pada",
+   "Compare two commentators' views",
+   "Practise calm and self-control daily",
+   "Reflect on impermanence weekly",
+   "Read the Gita and Upanishads as the other two foundations"
+  ],
+  "next": [
+   "chandogya-upanishad",
+   "brihadaranyaka-upanishad",
+   "bhagavad-gita"
+  ]
+ }
+}

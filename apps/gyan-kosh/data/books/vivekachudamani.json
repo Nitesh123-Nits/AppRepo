@@ -1,0 +1,396 @@
+{
+ "id": "vivekachudamani",
+ "title": "Vivekachudamani",
+ "sanskrit": "vivekacūḍāmaṇi",
+ "subtitle": "The Crest-Jewel of Discrimination",
+ "category": "advaita",
+ "status": "complete",
+ "division": "Part",
+ "structure": "About 580 verses (counts vary by edition) in the form of a dialogue between teacher and disciple. The text has no formal chapters; the parts below follow its argument in order.",
+ "numbering": "Verse numbers vary between editions by a few verses; references give the commonly printed number.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "Vivekachudamani is a classic introduction to Advaita Vedanta in verse. A teacher guides a sincere disciple from the qualifications for spiritual life, through the analysis of body, mind and the five sheaths, to the realisation that the Self is Brahman, and finally describes the liberated person.",
+  "composition": "Tradition attributes it to Adi Shankaracharya. Many modern scholars doubt this on grounds of style and doctrine and place it later; treat Shankara's authorship as traditional.",
+  "background": "It systematises Advaita teaching for students: viveka (discrimination between the eternal and the non-eternal) is the 'crest-jewel' among spiritual qualities. It uses many classic images — the rope and snake, the pot and space, the dreamer and dream.",
+  "importance": "Among the most widely read Advaita texts, translated and taught by many modern teachers. It is valued as a clear, devotional and practical guide.",
+  "message": "Through discrimination, detachment, discipline and longing for freedom, guided by a teacher, recognise that you are not the body or mind but Brahman itself, and live free.",
+  "approach": "Read it in order, as a course. Remember it represents the Advaita view; other Vedanta schools disagree with its conclusions."
+ },
+ "chapters": [
+  {
+   "id": "p1",
+   "num": "Part 1",
+   "original": "Mānava-janma",
+   "english": "The Rare Opportunity of Human Life",
+   "size": "opening verses",
+   "verses": [
+    {
+     "ref": "2",
+     "iast": "jantūnāṃ narajanma durlabhamataḥ puṃstvaṃ tato vipratā tasmādvaidikadharmamārgaparatā vidvattvamasmātparam | ātmānātmavivecanaṃ svanubhavo brahmātmanā saṃsthitirmuktirno śatajanmakoṭisukṛtaiḥ puṇyairvinā labhyate",
+     "translation": "For living beings, human birth is hard to gain; harder still is strength, then a spiritual calling, then devotion to the path of dharma, and then learning. Discrimination between Self and non-Self, direct experience, and abiding as Brahman — liberation — cannot be gained without the merit of countless lives.",
+     "explanation": "A ladder of rare opportunities. The point is urgency and gratitude: what you already have is precious. (Some terms reflect the social assumptions of its time; the core message is the rarity of the chance to seek freedom.)",
+     "lesson": "Treat today as a rare opportunity for growth.",
+     "key": true,
+     "significance": "A famous opening on the preciousness of human life.",
+     "deva": "जन्तूनां नरजन्म दुर्लभमतः पुंस्त्वं ततो विप्रता तस्माद्वैदिकधर्ममार्गपरता विद्वत्त्वमस्मात्परम् । आत्मानात्मविवेचनं स्वनुभवो ब्रह्मात्मना संस्थितिर्मुक्तिर्नो शतजन्मकोटिसुकृतैः पुण्यैर्विना लभ्यते"
+    }
+   ],
+   "intro": "The text opens with homage to the teacher and a reminder of how rare and precious human birth is.",
+   "events": [
+    "Salutation to Govinda, the teacher",
+    "Human birth is rare; rarer still are strength of mind, a love of scripture and the knowledge of Self",
+    "Liberation is not gained without merit from countless lives",
+    "One who has gained a human birth and does not strive for liberation is self-destructive",
+    "Liberation does not come from rituals, philosophy or study alone, but only through realising the Self as Brahman"
+   ],
+   "concepts": [
+    "Durlabha — rarity of human birth",
+    "Mumukshutva",
+    "Limits of ritual and scholarship"
+   ],
+   "message": "Human life is a rare chance; use it to seek liberation through self-knowledge.",
+   "explanation": "The opening creates urgency. It also sets the Advaita position firmly: rituals and learning help, but only direct knowledge of the Self liberates.",
+   "lessons": [
+    "Value your life as a rare opportunity",
+    "Do not postpone inner work",
+    "Use study as a means, not an end"
+   ],
+   "takeaways": [
+    "Human birth is rare",
+    "Do not waste it",
+    "Ritual and study alone do not liberate",
+    "Self-knowledge alone frees"
+   ]
+  },
+  {
+   "id": "p2",
+   "num": "Part 2",
+   "original": "Sādhana-catuṣṭaya",
+   "english": "The Four Qualifications",
+   "size": "qualifications",
+   "verses": [
+    {
+     "ref": "20",
+     "iast": "brahma satyaṃ jaganmithyetyevaṃrūpo viniścayaḥ | so'yaṃ nityānityavastuvivekaḥ samudāhṛtaḥ",
+     "translation": "The firm conviction that Brahman is real and the world is not ultimately real is called discrimination between the eternal and the non-eternal.",
+     "explanation": "Viveka is defined in Advaita terms. 'Mithya' does not mean non-existent but dependent and changing, like a dream or a reflection.",
+     "lesson": "Ask of anything you cling to: will this last?",
+     "key": true,
+     "significance": "The Advaita definition of viveka.",
+     "deva": "ब्रह्म सत्यं जगन्मिथ्येत्येवंरूपो विनिश्चयः । सोऽयं नित्यानित्यवस्तुविवेकः समुदाहृतः"
+    }
+   ],
+   "intro": "The teacher lists the four qualifications a seeker needs.",
+   "events": [
+    "Viveka — discrimination between the eternal and the non-eternal",
+    "Vairagya — dispassion towards the enjoyments of this world and the next",
+    "The six virtues: calmness, self-control, withdrawal, forbearance, faith and concentration",
+    "Mumukshutva — intense longing for liberation",
+    "Dispassion and longing are the most important; without them the other virtues are a mirage"
+   ],
+   "concepts": [
+    "Viveka",
+    "Vairagya",
+    "Shat-sampatti — six virtues",
+    "Mumukshutva"
+   ],
+   "message": "Discrimination, dispassion, inner discipline and longing for freedom prepare the seeker.",
+   "explanation": "These four qualifications became the standard Advaita list. They are practical: clarity about what lasts, freedom from craving, inner discipline, and real longing.",
+   "lessons": [
+    "Practise asking 'is this lasting?'",
+    "Cultivate calm, self-control and patience",
+    "Let longing for truth grow"
+   ],
+   "takeaways": [
+    "Viveka discriminates the eternal from the passing",
+    "Vairagya is dispassion",
+    "Six virtues discipline the mind",
+    "Longing for freedom is essential"
+   ]
+  },
+  {
+   "id": "p3",
+   "num": "Part 3",
+   "original": "Guru-śiṣya",
+   "english": "The Disciple Approaches the Teacher",
+   "size": "dialogue",
+   "verses": [],
+   "intro": "The disciple approaches the teacher, who reassures him and welcomes his questions.",
+   "events": [
+    "The seeker should approach a teacher who knows the scriptures, is sinless, free of desire and a knower of Brahman",
+    "The disciple asks to be saved from the ocean of samsara",
+    "The teacher reassures him: 'Fear not, there is a way'",
+    "The disciple asks: what is bondage, how did it arise, how does it persist, and how is one freed?",
+    "The teacher praises the questions and says self-effort is required — no one else can do it for you"
+   ],
+   "concepts": [
+    "Guru",
+    "Questions of the seeker",
+    "Self-effort"
+   ],
+   "message": "A good teacher points the way, but each person must walk it.",
+   "explanation": "The teacher's reassurance — 'fear not' — is tender. Yet he insists that, just as no one else can eat for you, no one else can realise the Self for you.",
+   "lessons": [
+    "Seek guidance from those who have lived the truth",
+    "Ask honest, fundamental questions",
+    "Take responsibility for your own growth"
+   ],
+   "takeaways": [
+    "Choose a qualified teacher",
+    "Ask about bondage and freedom",
+    "The teacher reassures",
+    "Self-effort is indispensable"
+   ]
+  },
+  {
+   "id": "p4",
+   "num": "Part 4",
+   "original": "Anātma-viveka",
+   "english": "Not the Body, Not the Mind",
+   "size": "analysis",
+   "verses": [],
+   "intro": "The teacher analyses the gross body, subtle body and the five sheaths to show what the Self is not.",
+   "events": [
+    "The gross body is made of the elements and is the field of experience; it is not the Self",
+    "The subtle body includes the senses, vital airs, mind and intellect",
+    "Identification with these, caused by ignorance, is bondage",
+    "The five sheaths — food, breath, mind, intellect and bliss — are examined one by one and rejected as the Self",
+    "The Self is the witness of all these, unchanging and self-luminous"
+   ],
+   "concepts": [
+    "Sthula and sukshma sharira",
+    "Pancha kosha",
+    "Adhyasa — superimposition"
+   ],
+   "message": "You are the witness of body and mind, not body and mind themselves.",
+   "explanation": "This long section is the heart of the method: by careful analysis, everything observable is set aside. What remains is the observer, which cannot be observed.",
+   "lessons": [
+    "Practise noticing body and mind as things you witness",
+    "See where you identify with roles and moods",
+    "Let analysis lead to freedom, not detachment from care"
+   ],
+   "takeaways": [
+    "The gross body is not the Self",
+    "The subtle body is not the Self",
+    "The five sheaths are rejected one by one",
+    "The Self is the witness"
+   ]
+  },
+  {
+   "id": "p5",
+   "num": "Part 5",
+   "original": "Ātma-svarūpa",
+   "english": "You Are That",
+   "size": "realisation",
+   "verses": [],
+   "intro": "The teacher explains the identity of the Self and Brahman and the means to realise it.",
+   "events": [
+    "The Self is existence, consciousness and bliss, one without a second",
+    "'Tat tvam asi' is explained: setting aside the limiting adjuncts of the individual and of God, the pure consciousness of both is the same",
+    "The world is superimposed on Brahman like a snake on a rope",
+    "Latent tendencies (vasanas) must be removed through constant meditation",
+    "The mind must be stilled and fixed in the Self; carelessness is death"
+   ],
+   "concepts": [
+    "Sat-chit-ananda",
+    "Tat tvam asi",
+    "Vasanas",
+    "Nididhyasana"
+   ],
+   "message": "Removing limiting adjuncts, the Self is seen as Brahman; constant meditation dissolves old tendencies.",
+   "explanation": "The text is not only theoretical: it warns repeatedly against carelessness (pramada) and urges continuous practice to remove ingrained tendencies, even after intellectual understanding.",
+   "lessons": [
+    "Practise steadily even after understanding",
+    "Watch habitual tendencies",
+    "Do not be careless in inner work"
+   ],
+   "takeaways": [
+    "The Self is existence, consciousness, bliss",
+    "You are that",
+    "The world is like a snake on a rope",
+    "Vasanas must be dissolved"
+   ]
+  },
+  {
+   "id": "p6",
+   "num": "Part 6",
+   "original": "Jīvanmukti",
+   "english": "The Liberated Person",
+   "size": "closing verses",
+   "verses": [],
+   "intro": "The text ends with a portrait of the person liberated while living and the disciple's joyful realisation.",
+   "events": [
+    "The liberated person lives free of the sense of 'I' and 'mine', content, unaffected by praise or blame",
+    "Past karma continues to play out like an arrow already shot, but no new bondage is created",
+    "The disciple describes his realisation: the world has vanished like a dream; he is the ocean of bliss",
+    "He bows to the teacher in gratitude",
+    "The teacher blesses him and he goes forth, free"
+   ],
+   "concepts": [
+    "Jivanmukti",
+    "Prarabdha karma",
+    "Gratitude to the guru"
+   ],
+   "message": "The liberated live in the world without bondage, at peace in the Self.",
+   "explanation": "The disciple's song of realisation echoes Janaka's in the Ashtavakra Gita. The image of the arrow already in flight explains why the body continues after liberation.",
+   "lessons": [
+    "Measure growth by freedom from 'I' and 'mine'",
+    "Accept past consequences calmly",
+    "Express gratitude to teachers"
+   ],
+   "takeaways": [
+    "The liberated are free of 'I' and 'mine'",
+    "Prarabdha karma runs out like a shot arrow",
+    "The disciple realises the Self",
+    "He thanks the teacher"
+   ]
+  }
+ ],
+ "concepts": [
+  "advaita",
+  "atman",
+  "brahman",
+  "maya",
+  "vairagya",
+  "jnana",
+  "guru",
+  "koshas",
+  "moksha",
+  "mahavakya"
+ ],
+ "teachings": [
+  {
+   "principle": "Human life is precious",
+   "ref": "2",
+   "simple": "Human birth is rare",
+   "example": "Gratitude for opportunities",
+   "apply": "Use today well"
+  },
+  {
+   "principle": "Seek liberation now",
+   "ref": "p1",
+   "simple": "Delay is self-destruction",
+   "example": "Not postponing inner work",
+   "apply": "Give daily time to practice"
+  },
+  {
+   "principle": "Discriminate",
+   "ref": "20",
+   "simple": "Brahman is real; the world is passing",
+   "example": "Choosing lasting values",
+   "apply": "Ask 'will this last?'"
+  },
+  {
+   "principle": "Dispassion and longing matter most",
+   "ref": "p2",
+   "simple": "Without them, virtues are a mirage",
+   "example": "Real motivation",
+   "apply": "Strengthen your 'why'"
+  },
+  {
+   "principle": "Find a true teacher",
+   "ref": "p3",
+   "simple": "A teacher who lives the truth",
+   "example": "A mentor who practises what they teach",
+   "apply": "Choose teachers by character"
+  },
+  {
+   "principle": "No one can do it for you",
+   "ref": "p3",
+   "simple": "Self-effort is required",
+   "example": "Learning requires your own practice",
+   "apply": "Take responsibility"
+  },
+  {
+   "principle": "You are the witness",
+   "ref": "p4",
+   "simple": "The Self watches body and mind",
+   "example": "Observing anger without acting",
+   "apply": "Step back and observe"
+  },
+  {
+   "principle": "Examine the five sheaths",
+   "ref": "p4",
+   "simple": "None of them is the Self",
+   "example": "Asking 'am I my body?'",
+   "apply": "Reflect on each layer"
+  },
+  {
+   "principle": "You are that",
+   "ref": "p5",
+   "simple": "Remove adjuncts to see oneness",
+   "example": "Seeing the same awareness in others",
+   "apply": "Reflect on tat tvam asi"
+  },
+  {
+   "principle": "Do not be careless",
+   "ref": "p5",
+   "simple": "Carelessness is death",
+   "example": "Losing progress through neglect",
+   "apply": "Keep practice steady"
+  },
+  {
+   "principle": "Free of 'I' and 'mine'",
+   "ref": "p6",
+   "simple": "The mark of the liberated",
+   "example": "Acting without ego",
+   "apply": "Notice possessiveness"
+  },
+  {
+   "principle": "Accept prarabdha",
+   "ref": "p6",
+   "simple": "Like an arrow already shot",
+   "example": "Facing consequences calmly",
+   "apply": "Accept what you cannot change"
+  }
+ ],
+ "practical": {
+  "mind": "Continuous meditation removes vasanas; carelessness must be avoided (p5).",
+  "fear": "The teacher says 'fear not, there is a way' (p3); the Self is untouched by birth and death.",
+  "anger": "Forbearance (titiksha) is one of the six virtues (p2).",
+  "attachment": "Dispassion towards all enjoyments is a core qualification (p2).",
+  "purpose": "To use rare human life for liberation (p1).",
+  "discipline": "Calmness, self-control, withdrawal, forbearance, faith and concentration (p2).",
+  "success": "The liberated are unaffected by praise or blame (p6).",
+  "relationships": "Gratitude and respect towards the teacher (p3, p6).",
+  "awareness": "Analysis of body, mind and sheaths reveals the witness (p4).",
+  "death": "The Self is not the body; past karma runs out like a shot arrow (p6)."
+ },
+ "summary": {
+  "points": [
+   "Human birth is rare and precious",
+   "Liberation comes only from self-knowledge",
+   "Discrimination, dispassion, six virtues and longing are needed",
+   "Approach a qualified teacher",
+   "Self-effort is indispensable",
+   "The body is not the Self",
+   "The mind and five sheaths are not the Self",
+   "The Self is the witness",
+   "The Self is existence, consciousness and bliss",
+   "You are that",
+   "Vasanas are dissolved by constant meditation",
+   "The liberated live free of 'I' and 'mine'"
+  ],
+  "message": "Using the rare gift of human life, with discrimination and a teacher's guidance, recognise yourself as Brahman and live free.",
+  "lessons": [
+   "Value your life",
+   "Discriminate the lasting from the passing",
+   "Take responsibility for practice",
+   "Witness body and mind",
+   "Avoid carelessness"
+  ],
+  "guide": [
+   "Reflect on verse 2 each morning",
+   "Practise one of the six virtues weekly",
+   "Spend ten minutes in witness meditation",
+   "Watch one habitual tendency",
+   "Read the Ashtavakra Gita next"
+  ],
+  "next": [
+   "ashtavakra-gita",
+   "mandukya-upanishad",
+   "bhaja-govindam"
+  ]
+ }
+}
