@@ -1,0 +1,325 @@
+{
+ "id": "taittiriya-upanishad",
+ "title": "Taittiriya Upanishad",
+ "sanskrit": "taittirīyopaniṣad",
+ "subtitle": "Truth, the Five Sheaths and Bliss",
+ "category": "upanishads",
+ "status": "complete",
+ "division": "Valli",
+ "structure": "3 vallis (sections): Shiksha Valli (12 anuvakas), Brahmananda Valli (9), Bhrigu Valli (10). Part of the Taittiriya Aranyaka of the Krishna Yajurveda.",
+ "numbering": "References use valli.anuvaka.passage (for example 2.1.1).",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Taittiriya Upanishad moves from the basics of learning and conduct to the nature of Brahman as truth, knowledge, infinity and bliss. It is famous for the 'convocation address' to students, the teaching of the five sheaths (koshas), and Bhrigu's discovery of Brahman through his own inquiry.",
+  "composition": "It forms chapters 7–9 of the Taittiriya Aranyaka of the Krishna Yajurveda and is still chanted widely in South India. Its author is unknown; it is regarded as shruti.",
+  "background": "The first valli is practical — pronunciation, meditation and ethics for students. The second gives a philosophical account of creation and the layers of the human being. The third tells how Bhrigu learned by inquiry under his father Varuna.",
+  "importance": "Among the ten principal Upanishads with Shankara's commentary. Its definition 'satyam jnanam anantam brahma' and its bliss teaching are central to Vedanta.",
+  "message": "Brahman is truth, knowledge and infinity; its essence is bliss. Know it by inquiring through the layers of your being, and live by truth, duty and reverence.",
+  "approach": "Begin with the student's ethics (1.11), then trace the five sheaths (2) and follow Bhrigu's step-by-step inquiry (3) as a model for your own."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Śikṣā Vallī",
+   "english": "The Teaching on Learning and Conduct",
+   "size": "12 anuvakas",
+   "verses": [
+    {
+     "ref": "1.11.1",
+     "iast": "satyaṃ vada | dharmaṃ cara | svādhyāyānmā pramadaḥ",
+     "translation": "Speak the truth. Practise dharma. Do not neglect your study.",
+     "explanation": "The opening words of the teacher's farewell to students who have completed their studies. Three short commands sum up a life of integrity.",
+     "lesson": "Choose one of the three — truth, duty or study — to strengthen this week.",
+     "key": true,
+     "significance": "The classic opening of the convocation address.",
+     "deva": "सत्यं वद । धर्मं चर । स्वाध्यायान्मा प्रमदः"
+    },
+    {
+     "ref": "1.11.2",
+     "iast": "mātṛdevo bhava | pitṛdevo bhava | ācāryadevo bhava | atithidevo bhava",
+     "translation": "Let your mother be a god to you. Let your father be a god to you. Let your teacher be a god to you. Let your guest be a god to you.",
+     "explanation": "Reverence begins at home and extends to strangers. 'Atithi devo bhava' remains India's motto of hospitality.",
+     "lesson": "Treat parents, teachers and guests with the reverence you show the sacred.",
+     "key": true,
+     "significance": "The source of 'atithi devo bhava'.",
+     "deva": "मातृदेवो भव । पितृदेवो भव । आचार्यदेवो भव । अतिथिदेवो भव"
+    }
+   ],
+   "intro": "The first valli prepares the student: correct recitation, meditations, prayers for wisdom, and a code of conduct.",
+   "events": [
+    "It opens with a prayer for peace and teaches the elements of correct pronunciation (shiksha)",
+    "It gives meditations on combinations — of worlds, lights, teacher and student, mother and father",
+    "The teacher prays for intelligence, prosperity and good students",
+    "The sacred utterances bhur, bhuvah, suvah and mahah are explained",
+    "At the end of study, the teacher gives a convocation address: speak the truth, follow dharma, do not neglect study, honour mother, father, teacher and guest"
+   ],
+   "concepts": [
+    "Shiksha — phonetics and learning",
+    "Vyahritis",
+    "The student's dharma",
+    "Atithi devo bhava"
+   ],
+   "message": "Learning becomes sacred when joined with truth, duty and reverence.",
+   "explanation": "The convocation address (1.11) also says: when in doubt about conduct, follow those who are wise, devoted and free from harshness; give with faith, with modesty, with understanding. It turns education into character formation rather than information transfer.",
+   "lessons": [
+    "Speak the truth even when inconvenient",
+    "Honour parents, teachers and guests",
+    "Keep learning throughout life",
+    "Give with humility and good judgement"
+   ],
+   "takeaways": [
+    "Correct learning is the starting point",
+    "Truth and dharma come first",
+    "Do not neglect study",
+    "Honour mother, father, teacher and guest"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Brahmānanda Vallī",
+   "english": "Brahman as Bliss and the Five Sheaths",
+   "size": "9 anuvakas",
+   "verses": [
+    {
+     "ref": "2.1.1",
+     "iast": "satyaṃ jñānamanantaṃ brahma",
+     "translation": "Brahman is truth, knowledge, infinity.",
+     "explanation": "A definition by three words: real (not illusory), conscious (not inert), unlimited (not bounded). Shankara reads them as excluding what Brahman is not.",
+     "lesson": "Reflect on what in you is real, aware and unbounded.",
+     "key": true,
+     "significance": "One of the most important definitions of Brahman in Vedanta.",
+     "deva": "सत्यं ज्ञानमनन्तं ब्रह्म"
+    },
+    {
+     "ref": "2.4.1",
+     "iast": "yato vāco nivartante aprāpya manasā saha | ānandaṃ brahmaṇo vidvān na bibheti kadācana",
+     "translation": "From which words turn back, together with the mind, not reaching it — one who knows the bliss of Brahman is never afraid.",
+     "explanation": "Brahman is beyond speech and thought, yet its bliss can be known. Fearlessness is the sign of that knowledge.",
+     "lesson": "Let deep peace, not outer security, be your source of fearlessness.",
+     "key": true,
+     "significance": "A celebrated verse on Brahman beyond words.",
+     "deva": "यतो वाचो निवर्तन्ते अप्राप्य मनसा सह । आनन्दं ब्रह्मणो विद्वान् न बिभेति कदाचन"
+    }
+   ],
+   "intro": "The second valli defines Brahman and describes the human being as five layers, from body to bliss.",
+   "events": [
+    "One who knows Brahman attains the highest: Brahman is truth, knowledge and infinity",
+    "From the Self came space, from space air, then fire, water, earth, plants, food and the person",
+    "The person is described in five sheaths: food (annamaya), breath (pranamaya), mind (manomaya), understanding (vijnanamaya) and bliss (anandamaya)",
+    "A 'calculus of bliss' compares human happiness with ever higher joys, culminating in the bliss of Brahman",
+    "Words return from it, together with the mind, failing to reach it; one who knows the bliss of Brahman fears nothing"
+   ],
+   "concepts": [
+    "Satyam jnanam anantam brahma",
+    "Pancha kosha — five sheaths",
+    "Ananda — bliss"
+   ],
+   "message": "Beneath body, breath, mind and intellect lies the bliss of Brahman.",
+   "explanation": "The five sheaths are a map for inquiry: each layer is subtler than the one before and is 'filled' by the next. Advaita sees the Self as beyond all five (even the bliss sheath); Vishishtadvaita reads the bliss sheath as Brahman itself. The calculus of bliss (2.8) shows that all human happiness is a fraction of the bliss of Brahman.",
+   "lessons": [
+    "Care for every layer: body, breath, mind, understanding, joy",
+    "Seek happiness at its source rather than in its fragments",
+    "Let fearlessness grow from inner peace"
+   ],
+   "takeaways": [
+    "Brahman is truth, knowledge, infinity",
+    "The person has five sheaths",
+    "All joy is a fraction of Brahman's bliss",
+    "The knower of that bliss is fearless"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Bhṛgu Vallī",
+   "english": "Bhrigu's Inquiry",
+   "size": "10 anuvakas",
+   "verses": [
+    {
+     "ref": "3.1.1",
+     "iast": "yato vā imāni bhūtāni jāyante | yena jātāni jīvanti | yatprayantyabhisaṃviśanti | tadvijijñāsasva | tadbrahmeti",
+     "translation": "That from which these beings are born, by which, once born, they live, and into which they enter at death — seek to know that. That is Brahman.",
+     "explanation": "Varuna gives not an answer but a direction. Brahman is identified by its role as source, support and destination of all. The Brahma Sutras build on this definition (1.1.2).",
+     "lesson": "Learn by inquiry, not only by being told.",
+     "key": true,
+     "significance": "The basis of the classic Vedanta definition of Brahman.",
+     "deva": "यतो वा इमानि भूतानि जायन्ते । येन जातानि जीवन्ति । यत्प्रयन्त्यभिसंविशन्ति । तद्विजिज्ञासस्व । तद्ब्रह्मेति"
+    },
+    {
+     "ref": "3.6.1",
+     "iast": "ānando brahmeti vyajānāt",
+     "translation": "He realised that bliss is Brahman.",
+     "explanation": "The climax of Bhrigu's inquiry. Each earlier answer was true at its level but incomplete; bliss is the deepest.",
+     "lesson": "Notice the moments of quiet joy that need no cause.",
+     "key": true,
+     "significance": "The culmination of the five-sheath inquiry.",
+     "deva": "आनन्दो ब्रह्मेति व्यजानात्"
+    }
+   ],
+   "intro": "Bhrigu asks his father Varuna to teach him Brahman, and is sent to find it through his own disciplined inquiry.",
+   "events": [
+    "Bhrigu asks Varuna: teach me Brahman",
+    "Varuna says: that from which beings are born, by which they live, and into which they return — seek to know that; that is Brahman",
+    "Through austerity (tapas), Bhrigu realises in turn that food, breath, mind and understanding are Brahman, returning each time for more",
+    "Finally he realises that bliss is Brahman, from which beings are born, live and return",
+    "The Upanishad ends with vows about food — do not despise it, waste it, or refuse it to anyone — and a joyous song: 'I am food, I am the eater of food'"
+   ],
+   "concepts": [
+    "Tapas — disciplined inquiry",
+    "Brahman defined by creation, sustenance and dissolution",
+    "Reverence for food"
+   ],
+   "message": "Brahman is found by step-by-step inquiry, ending in the realisation of bliss.",
+   "explanation": "Bhrigu's method is a model of learning: a teacher points; the student practises, reflects, and returns with a partial answer; the teacher sends him back deeper. The closing teaching on food links the highest philosophy with everyday care and generosity.",
+   "lessons": [
+    "Learn through your own disciplined inquiry",
+    "Treat each partial insight as a step, not the end",
+    "Never waste food; share it generously"
+   ],
+   "takeaways": [
+    "Brahman is source, support and end of beings",
+    "Bhrigu inquires through tapas",
+    "He moves from food to bliss",
+    "Food is to be honoured and shared"
+   ]
+  }
+ ],
+ "concepts": [
+  "brahman",
+  "atman",
+  "koshas",
+  "jnana",
+  "dharma",
+  "guru",
+  "prana"
+ ],
+ "teachings": [
+  {
+   "principle": "Speak the truth",
+   "ref": "1.11.1",
+   "simple": "Truth is the first duty",
+   "example": "Telling a hard truth kindly",
+   "apply": "Practise strict honesty"
+  },
+  {
+   "principle": "Practise dharma",
+   "ref": "1.11.1",
+   "simple": "Do what is right",
+   "example": "Fulfilling duties without being reminded",
+   "apply": "Choose duty over convenience"
+  },
+  {
+   "principle": "Never stop learning",
+   "ref": "1.11.1",
+   "simple": "Do not neglect study",
+   "example": "Reading daily after formal education ends",
+   "apply": "Keep a learning habit"
+  },
+  {
+   "principle": "Honour parents, teachers and guests",
+   "ref": "1.11.2",
+   "simple": "Treat them as divine",
+   "example": "Welcoming an unexpected visitor warmly",
+   "apply": "Show reverence at home first"
+  },
+  {
+   "principle": "Give with grace",
+   "ref": "1.11.3",
+   "simple": "Give with faith, modesty and understanding",
+   "example": "Donating quietly and wisely",
+   "apply": "Give without display"
+  },
+  {
+   "principle": "Brahman is truth, knowledge, infinity",
+   "ref": "2.1.1",
+   "simple": "The real is aware and unlimited",
+   "example": "Seeing life as more than its limits",
+   "apply": "Reflect on these three words"
+  },
+  {
+   "principle": "Care for all five layers",
+   "ref": "2.2",
+   "simple": "Body, breath, mind, intellect, bliss",
+   "example": "Balanced self-care",
+   "apply": "Tend each layer weekly"
+  },
+  {
+   "principle": "All joy is a fraction of bliss",
+   "ref": "2.8",
+   "simple": "Human happiness points to a deeper joy",
+   "example": "Joy in simple moments",
+   "apply": "Seek joy's source"
+  },
+  {
+   "principle": "Knowing bliss removes fear",
+   "ref": "2.4.1",
+   "simple": "The knower of Brahman's bliss is fearless",
+   "example": "Calm in uncertainty",
+   "apply": "Build inner peace daily"
+  },
+  {
+   "principle": "Inquire step by step",
+   "ref": "3.1.1",
+   "simple": "Seek the source, support and end of all",
+   "example": "Learning by doing and reflecting",
+   "apply": "Work through problems yourself first"
+  },
+  {
+   "principle": "Honour food",
+   "ref": "3.7",
+   "simple": "Do not despise or waste food",
+   "example": "Finishing what you serve yourself",
+   "apply": "Share food generously"
+  }
+ ],
+ "practical": {
+  "mind": "The manomaya kosha (2.3) is one layer among five; the Self is deeper than the mind.",
+  "fear": "One who knows the bliss of Brahman fears nothing (2.4.1, 2.9.1).",
+  "anger": "Speaking truth with dharma and modesty (1.11) guides conduct in conflict.",
+  "attachment": "All human pleasures are tiny fractions of the bliss of Brahman (2.8).",
+  "purpose": "To know Brahman as source, support and goal of all (3.1).",
+  "discipline": "Bhrigu's tapas (3) and the student's code (1.11) show disciplined living.",
+  "success": "Prosperity is prayed for (1.4) but always within truth and dharma.",
+  "relationships": "Honour mother, father, teacher and guest as divine (1.11.2).",
+  "awareness": "The five sheaths (2) are a map for self-inquiry.",
+  "death": "Brahman is that into which all beings return (3.1.1)."
+ },
+ "summary": {
+  "points": [
+   "The first valli teaches learning and conduct",
+   "Speak the truth, practise dharma, do not neglect study",
+   "Honour mother, father, teacher and guest",
+   "Give with faith and modesty",
+   "Brahman is truth, knowledge and infinity",
+   "Creation unfolds from the Self",
+   "The person has five sheaths",
+   "All joy is a fraction of Brahman's bliss",
+   "Words and mind turn back from it",
+   "Bhrigu inquires under Varuna",
+   "He realises that bliss is Brahman",
+   "Food is to be honoured and shared"
+  ],
+  "message": "Live by truth and reverence, inquire through the layers of your being, and discover that Brahman's nature is bliss.",
+  "lessons": [
+   "Speak the truth",
+   "Honour parents, teachers and guests",
+   "Keep learning",
+   "Inquire step by step",
+   "Seek joy at its source"
+  ],
+  "guide": [
+   "Recite 'satyam vada, dharmam chara' each morning",
+   "Tend body, breath, mind, intellect and joy each week",
+   "Welcome guests warmly",
+   "Never waste food",
+   "Read the Chandogya next"
+  ],
+  "next": [
+   "chandogya-upanishad",
+   "aitareya-upanishad",
+   "brihadaranyaka-upanishad"
+  ]
+ }
+}

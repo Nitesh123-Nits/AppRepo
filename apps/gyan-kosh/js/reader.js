@@ -10,8 +10,8 @@ export function verseHTML(v, book, opts = {}) {
   const key = `${book.id}|${v.ref}`;
   return `<div class="verse" data-pid="${opts.pid ?? ""}" id="v-${esc(v.ref)}">
   <div class="vref">${esc(book.title.toUpperCase())} ${esc(v.ref)}</div>
-  <div class="deva" lang="sa">${esc(devaLines(v.deva))}</div>
-  <div class="iast" lang="sa-Latn">${esc(v.iast.replace(/ \|\| /g, "\u00a0||\n").replace(/ \| /g, "\u00a0|\n"))}</div>
+  <div class="deva" lang="${v.orig ? esc(v.lang || "") : "sa"}">${esc(v.orig || devaLines(v.deva))}</div>
+  <div class="iast" lang="${v.orig ? "" : "sa-Latn"}">${esc(v.iast.replace(/ \|\| /g, "\u00a0||\n").replace(/ \| /g, "\u00a0|\n"))}</div>
   <div class="tr">${esc(v.translation)}</div>
   <div class="ex">${esc(v.explanation)}</div>
   ${v.significance && opts.sig ? `<div class="ex"><b>Significance: </b>${esc(v.significance)}</div>` : ""}

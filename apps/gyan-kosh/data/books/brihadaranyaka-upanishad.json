@@ -1,0 +1,429 @@
+{
+ "id": "brihadaranyaka-upanishad",
+ "title": "Brihadaranyaka Upanishad",
+ "sanskrit": "bṛhadāraṇyakopaniṣad",
+ "subtitle": "The Great Forest Teaching",
+ "category": "upanishads",
+ "status": "complete",
+ "division": "Adhyaya",
+ "structure": "6 adhyayas (chapters) divided into brahmanas, mostly prose; the final part of the Shatapatha Brahmana of the Shukla Yajurveda. Exists in Kanva and Madhyandina recensions.",
+ "numbering": "References follow the Kanva recension (adhyaya.brahmana.mantra), used by Shankara.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The 'Great Forest' Upanishad is the longest and among the oldest. Its central figure is the sage Yajnavalkya, who debates the learned at King Janaka's court, teaches Janaka about the Self in waking, dream, deep sleep and death, and explains to his wife Maitreyi why the Self alone is dear.",
+  "composition": "It forms the end of the Shatapatha Brahmana of the Shukla Yajurveda, whose teaching is traditionally traced to Yajnavalkya. Scholars generally regard it, with the Chandogya, as among the earliest Upanishads.",
+  "background": "It begins with ritual symbolism (the horse sacrifice as the cosmos) and moves to sustained philosophical dialogue. It is remarkable for its debates, including the challenge of the woman philosopher Gargi Vachaknavi.",
+  "importance": "Foundational for all Vedanta. It contains the mahavakya 'aham brahmasmi' (I am Brahman), the method 'neti neti' (not this, not this), the prayer 'asato ma sad gamaya', and the teaching that the Self must be heard, reflected on and meditated upon.",
+  "message": "The Self is the inner controller, the light by which we see, unknowable as an object yet realised as one's own being. It alone is dear; knowing it, one becomes all and goes beyond death.",
+  "approach": "Begin with Yajnavalkya's dialogues in adhyayas 2–4, which carry the core philosophy. Read the ritual material in adhyaya 1 and 6 for background."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Adhyāya",
+   "english": "Cosmos, Breath and 'I Am Brahman'",
+   "size": "6 brahmanas",
+   "verses": [
+    {
+     "ref": "1.3.28",
+     "iast": "asato mā sadgamaya | tamaso mā jyotirgamaya | mṛtyormā'mṛtaṃ gamaya",
+     "translation": "Lead me from the unreal to the real. Lead me from darkness to light. Lead me from death to immortality.",
+     "explanation": "The Pavamana prayer, chanted widely before study and worship. Each line moves from the limited to the unlimited.",
+     "lesson": "Make this prayer your intention for the day.",
+     "key": true,
+     "significance": "One of the most widely chanted prayers in Hindu tradition.",
+     "deva": "असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्माऽमृतं गमय"
+    },
+    {
+     "ref": "1.4.10",
+     "iast": "brahma vā idamagra āsīttadātmānamevāvet ahaṃ brahmāsmīti tasmāttatsarvamabhavat",
+     "translation": "In the beginning this was Brahman. It knew itself alone: 'I am Brahman.' Therefore it became all.",
+     "explanation": "The great statement (mahavakya) of the Yajurveda. The passage adds that whoever knows 'I am Brahman' becomes all, whether gods, sages or humans. Theistic schools interpret it as the soul realising its dependence on and kinship with Brahman.",
+     "lesson": "Reflect on the source of your sense of 'I'.",
+     "key": true,
+     "significance": "Contains the mahavakya 'aham brahmasmi'.",
+     "deva": "ब्रह्म वा इदमग्र आसीत्तदात्मानमेवावेत् अहं ब्रह्मास्मीति तस्मात्तत्सर्वमभवत्"
+    }
+   ],
+   "intro": "The first chapter moves from ritual symbolism to creation and the discovery 'I am Brahman'.",
+   "events": [
+    "The sacrificial horse is described as the whole cosmos: dawn its head, the sun its eye, the year its body",
+    "The senses compete with evil; only breath (prana) remains unpierced",
+    "The prayer: lead me from the unreal to the real, from darkness to light, from death to immortality",
+    "In the beginning the Self alone existed; it felt fear, then reasoned 'of whom should I be afraid, since there is no other?'",
+    "Brahman knew itself as 'I am Brahman' and became all; whoever knows this becomes all — even the gods cannot prevent it"
+   ],
+   "concepts": [
+    "Cosmic symbolism",
+    "Aham brahmasmi",
+    "Fear arises from duality"
+   ],
+   "message": "Knowing 'I am Brahman', one becomes all; fear exists only where there is a second.",
+   "explanation": "The chapter's insight into fear (1.4.2) is psychological as well as metaphysical: fear needs an 'other'. The section on dharma (1.4.14) adds that dharma is higher than power, so even the weak can prevail over the strong through it.",
+   "lessons": [
+    "Pray for movement from unreal to real",
+    "Notice that fear depends on seeing others as separate",
+    "Uphold dharma above power"
+   ],
+   "takeaways": [
+    "The horse sacrifice symbolises the cosmos",
+    "Breath resists evil",
+    "Lead me from unreal to real",
+    "Fear arises from duality",
+    "I am Brahman"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Adhyāya",
+   "english": "Neti Neti and Maitreyi",
+   "size": "6 brahmanas",
+   "verses": [
+    {
+     "ref": "2.4.5",
+     "iast": "ātmā vā are draṣṭavyaḥ śrotavyo mantavyo nididhyāsitavyo maitreyi",
+     "translation": "The Self, dear Maitreyi, is to be seen — to be heard about, reflected upon and meditated upon.",
+     "explanation": "This verse gives the classic three-step method of Vedanta: hearing the teaching (shravana), reflecting on it (manana), and deep meditation (nididhyasana).",
+     "lesson": "Study, reflect and meditate — all three.",
+     "key": true,
+     "significance": "The basis of the three-step method of Vedantic study.",
+     "deva": "आत्मा वा अरे द्रष्टव्यः श्रोतव्यो मन्तव्यो निदिध्यासितव्यो मैत्रेयि"
+    }
+   ],
+   "intro": "The second chapter includes a dialogue on sleep, the 'not this, not this' teaching, and Yajnavalkya's teaching to Maitreyi.",
+   "events": [
+    "The proud scholar Gargya Balaki offers to teach King Ajatashatru but fails; the king shows that in deep sleep the person withdraws into the Self",
+    "From the Self come all breaths, worlds, gods and beings, as sparks from fire and threads from a spider",
+    "Brahman has two forms, the formed and the formless; its description is 'not this, not this' (neti neti)",
+    "Before renouncing, Yajnavalkya offers to divide his property; Maitreyi asks whether wealth can make her immortal — 'no'",
+    "He teaches: it is not for the sake of husband, wife, sons or wealth that they are dear, but for the sake of the Self; the Self must be seen, heard, reflected on and meditated upon"
+   ],
+   "concepts": [
+    "Neti neti",
+    "The Self as source of love",
+    "Shravana, manana, nididhyasana"
+   ],
+   "message": "Everything is dear for the sake of the Self; know the Self, and all is known.",
+   "explanation": "Maitreyi's question — 'what should I do with what will not make me immortal?' — is one of the great moments in Indian literature. 'Neti neti' became the classic method of approaching Brahman by negating all limited descriptions.",
+   "lessons": [
+    "Ask whether what you pursue can give lasting fulfilment",
+    "See love as pointing to the Self",
+    "Practise hearing, reflection and meditation"
+   ],
+   "takeaways": [
+    "Deep sleep withdraws into the Self",
+    "Brahman is described as 'not this, not this'",
+    "Wealth cannot give immortality",
+    "All is dear for the sake of the Self",
+    "The Self is to be heard, reflected on and meditated upon"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Adhyāya",
+   "english": "The Debate at Janaka's Court",
+   "size": "9 brahmanas",
+   "verses": [],
+   "intro": "King Janaka offers a thousand cows to the wisest scholar, and Yajnavalkya is challenged by the learned of the land.",
+   "events": [
+    "Yajnavalkya tells his student to drive the cows home; the priests challenge him one after another",
+    "To Artabhaga he explains, privately, that what remains after death is karma: one becomes good by good action, bad by bad",
+    "Uddalaka asks about the inner controller; Yajnavalkya describes the Self dwelling in all things, unknown by them, controlling them from within — the inner controller, the immortal",
+    "Gargi Vachaknavi asks twice what everything is woven on; he answers: the Imperishable (akshara), by whose command sun and moon stand apart",
+    "Vidagdha Shakalya asks how many gods there are; the answer narrows from 3,306 to one — breath, called Brahman"
+   ],
+   "concepts": [
+    "Antaryamin — inner controller",
+    "Akshara — the Imperishable",
+    "Karma",
+    "Many gods as forms of one"
+   ],
+   "message": "The Imperishable is the warp and woof of the world and the inner controller of all.",
+   "explanation": "The debate shows philosophy done publicly and rigorously. Gargi's questions are among the sharpest; Yajnavalkya praises her and she declares no one can defeat him. The 'inner controller' passage (3.7) is especially important for Vishishtadvaita.",
+   "lessons": [
+    "Debate respectfully and rigorously",
+    "See every being as guided from within",
+    "Recognise the one behind the many forms of the divine"
+   ],
+   "takeaways": [
+    "Yajnavalkya is challenged by many scholars",
+    "Karma shapes what one becomes",
+    "The Self is the inner controller",
+    "Gargi asks about the Imperishable",
+    "The many gods are forms of one"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Adhyāya",
+   "english": "Teachings to King Janaka",
+   "size": "6 brahmanas",
+   "verses": [
+    {
+     "ref": "4.4.5",
+     "iast": "yathākārī yathācārī tathā bhavati sādhukārī sādhurbhavati pāpakārī pāpo bhavati",
+     "translation": "As one acts and as one behaves, so one becomes. One who does good becomes good; one who does wrong becomes wrong.",
+     "explanation": "A concise statement of karma: character is built by action. The passage continues that a person is made of desire; as is desire, so is will; as is will, so is action.",
+     "lesson": "Choose today's actions as if building your future self.",
+     "key": true,
+     "significance": "A classic statement of the law of karma.",
+     "deva": "यथाकारी यथाचारी तथा भवति साधुकारी साधुर्भवति पापकारी पापो भवति"
+    }
+   ],
+   "intro": "Yajnavalkya teaches Janaka about the light of the Self, the states of consciousness, death and liberation.",
+   "events": [
+    "Janaka asks what is the light of a person; when sun, moon, fire and speech are gone, the Self is the light",
+    "In dream, the Self creates its own worlds; in deep sleep, it is beyond desire, evil and fear, like one embraced by a beloved",
+    "At death, as a caterpillar reaches to a new blade of grass before leaving the old, the Self moves to a new body",
+    "As one acts, so one becomes; desire leads to resolve, resolve to action, action to its result",
+    "When all desires in the heart are released, the mortal becomes immortal and attains Brahman here"
+   ],
+   "concepts": [
+    "Self-luminous Self",
+    "Death and rebirth",
+    "Liberation from desire"
+   ],
+   "message": "The Self is its own light; desire binds it, and freedom from desire liberates it.",
+   "explanation": "This is one of the great accounts of consciousness in world literature. It moves through waking, dream, deep sleep and death, finding the Self as the light that remains. The teaching on desire leads directly to the promise of liberation in this life, also found in the Katha (2.3.14).",
+   "lessons": [
+    "Recognise awareness as your inner light",
+    "Act knowing that action shapes character",
+    "Work steadily to loosen desire"
+   ],
+   "takeaways": [
+    "The Self is its own light",
+    "Dream and sleep reveal the Self",
+    "As one acts, so one becomes",
+    "Freedom from desire is immortality"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Pañcama Adhyāya",
+   "english": "Fullness, Da Da Da and Prayers",
+   "size": "15 brahmanas",
+   "verses": [
+    {
+     "ref": "5.2.3",
+     "iast": "tadetadevaiṣā daivī vāganuvadati stanayitnurda da da iti dāmyata datta dayadhvamiti",
+     "translation": "This is what the divine voice of thunder repeats: da, da, da — restrain yourselves, give, be compassionate.",
+     "explanation": "Each kind of being hears what it most needs: the gods self-control, humans generosity, demons compassion. T. S. Eliot used this in 'The Waste Land'.",
+     "lesson": "Ask which of the three you most need today.",
+     "key": true,
+     "significance": "A memorable ethical teaching echoed in world literature.",
+     "deva": "तदेतदेवैषा दैवी वागनुवदति स्तनयित्नुर्द द द इति दाम्यत दत्त दयध्वमिति"
+    }
+   ],
+   "intro": "The fifth chapter collects shorter teachings and meditations.",
+   "events": [
+    "That is full, this is full; from fullness, fullness comes",
+    "Prajapati teaches his three kinds of children with one syllable, 'da': gods hear 'restrain yourselves' (damyata), humans 'give' (datta), demons 'be compassionate' (dayadhvam)",
+    "The thunder repeats 'da da da' to remind us",
+    "Brahman is meditated on as the heart, as truth, as lightning and as speech",
+    "The Gayatri is explained; the prayer to the sun to remove the golden veil from truth appears here too"
+   ],
+   "concepts": [
+    "Purnatva — fullness",
+    "Self-control, giving and compassion",
+    "Meditations on Brahman"
+   ],
+   "message": "Restrain yourself, give, be compassionate — the thunder's message to all.",
+   "explanation": "The parable shows that one teaching can be heard in different ways, each person receiving what they need. Together the three — self-control, generosity and compassion — form a complete ethic.",
+   "lessons": [
+    "Practise self-control in pleasure",
+    "Give generously",
+    "Be compassionate even to those who harm you"
+   ],
+   "takeaways": [
+    "The infinite remains full",
+    "Da means restraint, giving and compassion",
+    "Brahman is meditated on in many forms"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Ṣaṣṭha Adhyāya",
+   "english": "The Supremacy of Breath and the Two Paths",
+   "size": "5 brahmanas",
+   "verses": [],
+   "intro": "The last chapter returns to breath and to the journey after death, and closes with family rites and the lineage of teachers.",
+   "events": [
+    "The senses compete again; breath proves supreme",
+    "Shvetaketu cannot answer King Pravahana Jaivali's questions about where people go after death",
+    "The king teaches the five fires and the two paths: those who know go by the path of light and do not return; others return through rain, plants and birth",
+    "Rites for family life and progeny are described",
+    "A list of teachers traces the teaching back to Brahman"
+   ],
+   "concepts": [
+    "Prana",
+    "Panchagni vidya",
+    "Lineage of teachers"
+   ],
+   "message": "Knowledge decides the path after death; teachings live through lineages.",
+   "explanation": "Much of this chapter overlaps with the Chandogya (5). The lineage lists show how carefully teaching was transmitted. The two-path doctrine is a foundation of later ideas of karma and liberation.",
+   "lessons": [
+    "Respect breath and health",
+    "Seek knowledge that frees, not only rewards",
+    "Honour the teachers who passed wisdom down"
+   ],
+   "takeaways": [
+    "Breath is supreme",
+    "Shvetaketu learns from a king",
+    "Two paths follow death",
+    "The teaching is traced through a lineage"
+   ]
+  }
+ ],
+ "concepts": [
+  "brahman",
+  "atman",
+  "mahavakya",
+  "karma",
+  "moksha",
+  "punarjanma",
+  "prana",
+  "ishvara"
+ ],
+ "teachings": [
+  {
+   "principle": "Lead me from unreal to real",
+   "ref": "1.3.28",
+   "simple": "Pray for higher truth",
+   "example": "Starting the day with intention",
+   "apply": "Recite the prayer each morning"
+  },
+  {
+   "principle": "Fear needs an 'other'",
+   "ref": "1.4.2",
+   "simple": "In unity there is no fear",
+   "example": "Feeling safer with friends than strangers",
+   "apply": "Look for connection when afraid"
+  },
+  {
+   "principle": "Dharma is higher than power",
+   "ref": "1.4.14",
+   "simple": "Even the weak prevail through dharma",
+   "example": "Standing up for what is right",
+   "apply": "Choose right over might"
+  },
+  {
+   "principle": "Ask what truly lasts",
+   "ref": "2.4.3",
+   "simple": "Wealth cannot give immortality",
+   "example": "Choosing meaning over money",
+   "apply": "Weigh lasting value in decisions"
+  },
+  {
+   "principle": "Love points to the Self",
+   "ref": "2.4.5",
+   "simple": "All is dear for the sake of the Self",
+   "example": "Recognising what love seeks",
+   "apply": "Love without possessiveness"
+  },
+  {
+   "principle": "Hear, reflect, meditate",
+   "ref": "2.4.5",
+   "simple": "The three-step method",
+   "example": "Studying, journaling and meditating",
+   "apply": "Practise all three weekly"
+  },
+  {
+   "principle": "Not this, not this",
+   "ref": "2.3.6",
+   "simple": "Brahman exceeds every description",
+   "example": "Not reducing God to an image",
+   "apply": "Let go of rigid concepts"
+  },
+  {
+   "principle": "The inner controller guides all",
+   "ref": "3.7",
+   "simple": "The Self rules from within",
+   "example": "Listening to conscience",
+   "apply": "Pause to sense inner guidance"
+  },
+  {
+   "principle": "As you act, so you become",
+   "ref": "4.4.5",
+   "simple": "Actions build character",
+   "example": "Daily kindness forming a kind person",
+   "apply": "Choose actions deliberately"
+  },
+  {
+   "principle": "Freedom from desire is liberation",
+   "ref": "4.4.7",
+   "simple": "When desires go, the mortal becomes immortal",
+   "example": "Peace after letting go of a craving",
+   "apply": "Release one desire this week"
+  },
+  {
+   "principle": "Restrain, give, be compassionate",
+   "ref": "5.2.3",
+   "simple": "The thunder's threefold teaching",
+   "example": "Self-control at a buffet, a donation, forgiveness",
+   "apply": "Practise one each day"
+  },
+  {
+   "principle": "The Self is its own light",
+   "ref": "4.3.6",
+   "simple": "Awareness remains when all lights fail",
+   "example": "Clarity in darkness",
+   "apply": "Rest in awareness itself"
+  }
+ ],
+ "practical": {
+  "mind": "The Self is the light by which the mind works (4.3.6); hearing, reflection and meditation train the mind (2.4.5).",
+  "fear": "Fear arises only where there is a second (1.4.2).",
+  "anger": "'Dayadhvam' — be compassionate (5.2.3).",
+  "attachment": "Things are dear for the sake of the Self (2.4.5); desire is what binds (4.4.5–7).",
+  "purpose": "To know the Self, by which all is known (2.4.5).",
+  "discipline": "'Damyata' — restrain yourselves (5.2.3).",
+  "success": "Wealth cannot give immortality (2.4.2).",
+  "relationships": "Yajnavalkya and Maitreyi model a marriage of shared inquiry (2.4).",
+  "awareness": "Waking, dream, sleep and death are analysed to find the Self (4.3).",
+  "death": "The Self moves on like a caterpillar from grass to grass; the desireless attain Brahman here (4.4.3–7)."
+ },
+ "summary": {
+  "points": [
+   "The horse sacrifice symbolises the cosmos",
+   "Lead me from unreal to real",
+   "Fear arises where there is a second",
+   "I am Brahman",
+   "Brahman is 'not this, not this'",
+   "All is dear for the sake of the Self",
+   "The Self is to be heard, reflected on and meditated upon",
+   "The Imperishable is the warp and woof of the world",
+   "The Self is the inner controller",
+   "The Self is its own light",
+   "As one acts, so one becomes",
+   "Freedom from desire is immortality",
+   "Restrain, give, be compassionate",
+   "Two paths follow death"
+  ],
+  "message": "The Self is the light, the inner controller and the one dear thing; knowing it as Brahman, one goes beyond fear and death.",
+  "lessons": [
+   "Seek what is real",
+   "Hear, reflect and meditate",
+   "Act knowing you become your actions",
+   "Loosen desire",
+   "Restrain, give and be compassionate"
+  ],
+  "guide": [
+   "Recite 'asato ma' daily",
+   "Practise one of the three 'da's each day",
+   "Reflect weekly on what truly lasts",
+   "Notice the light of awareness in the dark",
+   "Read the Shvetashvatara next"
+  ],
+  "next": [
+   "shvetashvatara-upanishad",
+   "chandogya-upanishad",
+   "isha-upanishad"
+  ]
+ }
+}

@@ -74,7 +74,7 @@ async function home() {
   ${cont}
   <div class="sec"><h2>Daily wisdom</h2><a href="#/daily">More →</a></div>
   <a class="card daily-card" href="#/daily" style="display:block;text-decoration:none"><div class="eyebrow">${esc(dv.book.title)} ${esc(dv.v.ref)}</div>
-    <div class="deva" lang="sa">${esc(devaLines(dv.v.deva))}</div><div>${esc(dv.v.translation)}</div></a>
+    <div class="deva" lang="sa">${esc(dv.v.orig || devaLines(dv.v.deva))}</div><div>${esc(dv.v.translation)}</div></a>
   <div class="sec"><h2>Popular scriptures</h2><a href="#/library">Library →</a></div>
   <div class="shelf">${["bhagavad-gita", "katha-upanishad", "ashtavakra-gita", "isha-upanishad", "mandukya-upanishad", "bhagavata-purana", "valmiki-ramayana", "yoga-sutras"].map(id => tile(C.meta(id))).join("")}</div>
   <div class="sec"><h2>Explore by philosophy</h2><a href="#/explore">All →</a></div>
@@ -227,7 +227,7 @@ async function bindShare(b) {
   b.onclick = async () => {
     const [bk, ref] = b.dataset.shareVerse.split("|");
     const v = (await versePool()).find(x => x.book.id === bk && x.v.ref === ref);
-    if (v) shareText(`${v.book.title} ${ref}`, `${v.v.deva}\n\n${v.v.iast}\n\n"${v.v.translation}"\n— ${v.book.title} ${ref}`);
+    if (v) shareText(`${v.book.title} ${ref}`, `${v.v.orig || v.v.deva}\n\n${v.v.iast}\n\n"${v.v.translation}"\n— ${v.book.title} ${ref}`);
   };
 }
 

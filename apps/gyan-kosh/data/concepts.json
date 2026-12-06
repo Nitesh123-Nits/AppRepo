@@ -1,45 +1,1060 @@
 {
-  "concepts": [
-    {"id": "atman", "term": "Atman", "iast": "ātman", "short": "The true Self", "simple": "Atman is your innermost Self — the conscious witness behind body, thoughts and emotions. The scriptures describe it as unborn, undying and unchanging.", "example": "You were a child, then a teenager, now an adult; your body and opinions changed completely, yet you still say 'I'. That constant 'I' points towards Atman.", "schools": "Advaita: Atman is identical with Brahman. Vishishtadvaita: each Atman is real and eternal, inseparable from Brahman as a part of its body. Dvaita: each Atman is eternally distinct from God and from other souls.", "refs": [["bhagavad-gita", "2", "Gita 2.20"], ["katha-upanishad", "1.2", "Katha 1.2.18"], ["ashtavakra-gita", "1", "Ashtavakra 1.3"]], "keywords": ["self", "soul", "who am i", "jiva", "witness"]},
-    {"id": "brahman", "term": "Brahman", "iast": "brahman", "short": "The ultimate reality", "simple": "Brahman is the infinite, ultimate reality from which everything arises, in which it rests and into which it returns. The Upanishads describe it as existence, consciousness and boundlessness.", "example": "Waves, foam and bubbles have different shapes but are all water. Brahman is compared to the water underlying all forms.", "schools": "Advaita: Brahman is the one non-dual reality without attributes (nirguna); the world is its appearance. Vishishtadvaita: Brahman is the personal Lord (Vishnu/Narayana) with infinite good qualities, with souls and matter as his body. Dvaita: Brahman is Vishnu, wholly independent, eternally distinct from souls and matter.", "refs": [["mandukya-upanishad", "1-2", "Mandukya 2"], ["isha-upanishad", "4-8", "Isha 5"], ["katha-upanishad", "2.2", "Katha 2.2.15"]], "keywords": ["absolute", "god", "reality", "supreme"]},
-    {"id": "ishvara", "term": "Ishvara", "iast": "īśvara", "short": "The Lord", "simple": "Ishvara is God as the personal Lord — creator, sustainer and ruler of the world, who responds to devotion.", "example": "The Isha Upanishad begins by saying the Lord pervades everything — like an owner whose presence is felt throughout a house.", "schools": "Advaita treats Ishvara as Brahman seen in relation to the world (real at the practical level). Theistic schools treat Ishvara as the highest reality itself.", "refs": [["isha-upanishad", "1-3", "Isha 1"], ["bhagavad-gita", "15", "Gita 15"]], "keywords": ["god", "lord", "creator"]},
-    {"id": "maya", "term": "Maya", "iast": "māyā", "short": "The power that veils and projects", "simple": "Maya is the power by which the one reality appears as the many-coloured world, and by which we mistake the temporary for the permanent.", "example": "In dim light a rope is mistaken for a snake. The fear is real, but the snake was never there. Advaita uses this to explain Maya.", "schools": "Advaita: Maya makes Brahman appear as the world; the world is neither absolutely real nor unreal. Vishishtadvaita and Dvaita: Maya is God's real, wondrous power; the world is real, and souls are bound by ignorance and freed by grace.", "refs": [["bhagavad-gita", "7", "Gita 7.14"], ["ashtavakra-gita", "5", "Ashtavakra 5"]], "keywords": ["illusion", "appearance", "world"]},
-    {"id": "moksha", "term": "Moksha", "iast": "mokṣa", "short": "Liberation", "simple": "Moksha is freedom from the cycle of birth and death and from all suffering — the highest goal of life in most Hindu traditions.", "example": "Like waking from a long dream, moksha is described as recognising what one truly is, or being united with God.", "schools": "Advaita: realisation of one's identity with Brahman, possible while living (jivanmukti). Vishishtadvaita: eternal blissful service and communion with Vishnu after death. Dvaita: eternal bliss in God's presence, with souls remaining distinct.", "refs": [["katha-upanishad", "2.3", "Katha 2.3.14"], ["bhagavad-gita", "18", "Gita 18.66"], ["ashtavakra-gita", "8", "Ashtavakra 8"]], "keywords": ["liberation", "freedom", "salvation", "mukti", "nirvana"]},
-    {"id": "karma", "term": "Karma", "iast": "karma", "short": "Action and its consequences", "simple": "Karma means action, and also the principle that every intentional action leaves an imprint that bears fruit in the future, in this life or another.", "example": "Planting mango seeds yields mango trees, not neem trees. Actions, like seeds, produce matching results.", "schools": "All schools accept karma. They differ on whether God dispenses its fruits (theistic schools) and on how liberation ends karma (knowledge, grace or both).", "refs": [["bhagavad-gita", "2", "Gita 2.47"], ["bhagavad-gita", "3", "Gita 3"], ["isha-upanishad", "1-3", "Isha 2"]], "keywords": ["action", "cause", "effect", "deeds"]},
-    {"id": "karma-yoga", "term": "Karma Yoga", "iast": "karmayoga", "short": "The yoga of selfless action", "simple": "Karma yoga is doing one's duties wholeheartedly, without attachment to results, as an offering to God or for the welfare of the world.", "example": "A doctor treats patients with full skill, without being driven by fame or fee — the work itself becomes a spiritual practice.", "schools": "Advaita sees karma yoga as purifying the mind for knowledge. Theistic schools see it as a form of worship joined with devotion.", "refs": [["bhagavad-gita", "2", "Gita 2.47"], ["bhagavad-gita", "3", "Gita 3.19"], ["bhagavad-gita", "5", "Gita 5.10"]], "keywords": ["work", "duty", "selfless"]},
-    {"id": "dharma", "term": "Dharma", "iast": "dharma", "short": "Duty, righteousness, order", "simple": "Dharma is the order that sustains the world and the right way of living — duty, ethics and righteousness — fitted to one's situation.", "example": "A parent's dharma includes caring for children; a judge's includes impartiality. The same action may be right for one and wrong for another.", "schools": "All traditions value dharma. Interpretations of specific social duties have changed over time, and many modern teachers stress universal virtues over birth-based roles.", "refs": [["bhagavad-gita", "1", "Gita 1.1"], ["bhagavad-gita", "3", "Gita 3.35"], ["bhagavad-gita", "4", "Gita 4.7"]], "keywords": ["duty", "righteousness", "ethics", "law"]},
-    {"id": "svadharma", "term": "Svadharma", "iast": "svadharma", "short": "One's own duty", "simple": "Svadharma is the duty that fits one's own nature and station in life. The Gita says it is better than another's duty, even if done imperfectly.", "example": "A naturally gifted teacher who chases a career only for status may succeed outwardly but feel inwardly divided.", "schools": "Traditionally tied to varna and ashrama; many modern readers interpret it as individual nature and calling.", "refs": [["bhagavad-gita", "3", "Gita 3.35"], ["bhagavad-gita", "18", "Gita 18.47"]], "keywords": ["calling", "nature", "duty", "purpose"]},
-    {"id": "samsara", "term": "Samsara", "iast": "saṃsāra", "short": "The cycle of birth and death", "simple": "Samsara is the ongoing cycle of birth, death and rebirth driven by karma and ignorance.", "example": "Like a wheel that keeps turning as long as it is pushed, samsara continues as long as desire and ignorance push it.", "schools": "Accepted by all Vedanta schools; they differ on how one escapes it.", "refs": [["bhagavad-gita", "15", "Gita 15.1"], ["katha-upanishad", "2.1", "Katha 2.1.10"]], "keywords": ["rebirth", "cycle", "wheel"]},
-    {"id": "punarjanma", "term": "Punarjanma", "iast": "punarjanma", "short": "Rebirth", "simple": "Punarjanma is rebirth — the Self taking a new body after death, carrying the impressions of past actions.", "example": "The Gita compares it to taking off worn-out clothes and putting on new ones (2.22).", "schools": "Common to Hindu traditions; Advaita holds that rebirth belongs to the apparent individual, not to the true Self.", "refs": [["bhagavad-gita", "2", "Gita 2.22"], ["bhagavad-gita", "8", "Gita 8.6"]], "keywords": ["reincarnation", "rebirth", "death", "afterlife"]},
-    {"id": "bhakti", "term": "Bhakti", "iast": "bhakti", "short": "Loving devotion", "simple": "Bhakti is loving devotion to God — worship, remembrance, surrender and service offered with the heart.", "example": "A mother cooking with love for her child; bhakti is that love turned towards the Divine.", "schools": "Central for Vishishtadvaita, Dvaita and the bhakti traditions; Advaita values it as a powerful means that purifies the mind.", "refs": [["bhagavad-gita", "9", "Gita 9.26"], ["bhagavad-gita", "12", "Gita 12"], ["bhagavad-gita", "18", "Gita 18.66"]], "keywords": ["devotion", "love", "worship", "surrender"]},
-    {"id": "jnana", "term": "Jnana", "iast": "jñāna", "short": "Knowledge, wisdom", "simple": "Jnana is liberating knowledge of the Self and reality, gained through study, reflection and meditation under a teacher.", "example": "Once you know the 'snake' is a rope, the fear ends instantly. Jnana is compared to this kind of knowing.", "schools": "Advaita: jnana alone directly liberates. Theistic schools: knowledge matures into devotion, and liberation comes by grace.", "refs": [["bhagavad-gita", "4", "Gita 4.38"], ["katha-upanishad", "1.2", "Katha 1.2.23"]], "keywords": ["knowledge", "wisdom", "understanding"]},
-    {"id": "dhyana", "term": "Dhyana", "iast": "dhyāna", "short": "Meditation", "simple": "Dhyana is meditation — a steady, uninterrupted flow of attention towards the Self or the Divine.", "example": "A lamp in a windless place does not flicker; the Gita uses this to describe a meditating mind (6.19).", "schools": "Valued by all schools, though the object of meditation differs.", "refs": [["bhagavad-gita", "6", "Gita 6.19"], ["katha-upanishad", "2.3", "Katha 2.3.10"]], "keywords": ["meditation", "focus", "concentration"]},
-    {"id": "yoga", "term": "Yoga", "iast": "yoga", "short": "Union; discipline", "simple": "Yoga means joining or discipline — any systematic path that unites one with the highest. The Gita speaks of the yogas of action, knowledge, devotion and meditation.", "example": "The Katha Upanishad calls the firm stilling of senses and mind 'yoga' (2.3.11).", "schools": "Patanjali's Yoga is a separate darshana; Vedanta schools use 'yoga' for spiritual paths generally.", "refs": [["katha-upanishad", "2.3", "Katha 2.3.10–11"], ["bhagavad-gita", "2", "Gita 2.48"]], "keywords": ["discipline", "union", "path"]},
-    {"id": "vairagya", "term": "Vairagya", "iast": "vairāgya", "short": "Dispassion, detachment", "simple": "Vairagya is freedom from craving — seeing that worldly pleasures are temporary and cannot give lasting fulfilment.", "example": "Nachiketa refuses kingdoms and pleasures because they 'last only until tomorrow'.", "schools": "Valued in all traditions as a necessary support for practice.", "refs": [["bhagavad-gita", "6", "Gita 6.35"], ["katha-upanishad", "1.1", "Katha 1.1.26"], ["ashtavakra-gita", "9", "Ashtavakra 9"]], "keywords": ["detachment", "attachment", "dispassion", "letting go"]},
-    {"id": "ahankara", "term": "Ahankara", "iast": "ahaṅkāra", "short": "Ego, the 'I'-maker", "simple": "Ahankara is the sense of 'I am the doer' and 'this is mine' — the ego that identifies the Self with body, mind and roles.", "example": "Taking credit for success and feeling crushed by criticism are both expressions of ahankara.", "schools": "All schools treat egoism as bondage; Advaita sees it as a superimposition on the Self.", "refs": [["bhagavad-gita", "12", "Gita 12.13"], ["ashtavakra-gita", "8", "Ashtavakra 8"]], "keywords": ["ego", "pride", "doer", "mine"]},
-    {"id": "gunas", "term": "The Three Gunas", "iast": "guṇa", "short": "Sattva, rajas, tamas", "simple": "The gunas are the three qualities of nature: sattva (clarity, harmony), rajas (passion, activity) and tamas (inertia, darkness). Everything in nature, including the mind, is a mix of them.", "example": "Calm focus is sattva; restless ambition is rajas; dull procrastination is tamas.", "schools": "Drawn from Samkhya; accepted broadly across Hindu thought.", "refs": [["bhagavad-gita", "14", "Gita 14.5"], ["bhagavad-gita", "17", "Gita 17"]], "keywords": ["sattva", "rajas", "tamas", "mood", "nature"]},
-    {"id": "sthitaprajna", "term": "Sthitaprajna", "iast": "sthitaprajña", "short": "One of steady wisdom", "simple": "A sthitaprajna is a person whose wisdom is steady — content in the Self, unshaken by pleasure and pain, free from craving, fear and anger.", "example": "The Gita compares the steady mind to a tortoise drawing in its limbs and to the ocean that stays full as rivers enter it.", "schools": "A universal ideal; compare the Ashtavakra Gita's portrait of the knower (chapter 17).", "refs": [["bhagavad-gita", "2", "Gita 2.55–72"], ["ashtavakra-gita", "17", "Ashtavakra 17"]], "keywords": ["steady", "equanimity", "wise"]},
-    {"id": "turiya", "term": "Turiya", "iast": "turīya", "short": "The fourth, pure awareness", "simple": "Turiya, 'the fourth', is the Self as pure awareness underlying waking, dream and deep sleep.", "example": "A screen remains while different films play on it; Turiya is compared to that screen.", "schools": "Central to Advaita; Dvaita reads it as the Lord beyond the states.", "refs": [["mandukya-upanishad", "7", "Mandukya 7"]], "keywords": ["awareness", "consciousness", "fourth state"]},
-    {"id": "advaita", "term": "Advaita", "iast": "advaita", "short": "Non-dualism", "simple": "Advaita Vedanta, systematised by Adi Shankaracharya, teaches that Brahman alone is real, the world is its appearance, and the individual Self is not different from Brahman.", "example": "Space inside a pot seems separate, but when the pot breaks it is clear it was always one space.", "schools": "Key texts include Shankara's commentaries, the Mandukya Karika of Gaudapada and the Ashtavakra Gita.", "refs": [["mandukya-upanishad", "7", "Mandukya 7"], ["ashtavakra-gita", "6", "Ashtavakra 6"]], "keywords": ["non-dual", "shankara", "oneness"]},
-    {"id": "vishishtadvaita", "term": "Vishishtadvaita", "iast": "viśiṣṭādvaita", "short": "Qualified non-dualism", "simple": "Vishishtadvaita, taught by Ramanujacharya, holds that Brahman is the personal Lord Vishnu, and that souls and matter are real but inseparable from him, like a body from its soul.", "example": "A person is one, though they have a body; similarly God is one, though souls and the world are his 'body'.", "schools": "Emphasises devotion and surrender (prapatti) as the path to liberation.", "refs": [["bhagavad-gita", "15", "Gita 15.7"], ["bhagavad-gita", "18", "Gita 18.66"]], "keywords": ["ramanuja", "qualified", "sri vaishnava"]},
-    {"id": "dvaita", "term": "Dvaita", "iast": "dvaita", "short": "Dualism", "simple": "Dvaita, taught by Madhvacharya, holds that God (Vishnu), souls and matter are eternally distinct. Souls depend on God and attain liberation through devotion and grace.", "example": "Like a reflection depends on the original but is never the original, souls depend on God but remain distinct.", "schools": "Lists five eternal differences: God–soul, God–matter, soul–soul, soul–matter, matter–matter.", "refs": [["bhagavad-gita", "15", "Gita 15.7"], ["bhagavad-gita", "9", "Gita 9.22"]], "keywords": ["madhva", "dualism", "difference"]}
-  ],
-  "synonyms": {
-    "attachment": ["saṅga", "sanga", "asakti", "attached", "clinging", "vairagya", "detachment", "rāga"],
-    "anger": ["krodha", "angry", "rage"],
-    "desire": ["kāma", "kama", "craving", "wanting"],
-    "mind": ["manas", "citta", "chitta", "thoughts", "restless"],
-    "fear": ["bhaya", "abhaya", "afraid", "anxiety"],
-    "death": ["mṛtyu", "mrityu", "dying", "die", "dies", "slain", "immortal", "afterlife", "rebirth", "yama"],
-    "soul": ["atman", "ātman", "self", "jiva"],
-    "self": ["atman", "ātman", "soul", "witness"],
-    "god": ["ishvara", "īśvara", "lord", "brahman", "krishna"],
-    "liberation": ["moksha", "mokṣa", "mukti", "freedom"],
-    "duty": ["dharma", "svadharma", "karma"],
-    "devotion": ["bhakti", "love", "surrender", "worship"],
-    "meditation": ["dhyana", "dhyāna", "yoga", "stillness"],
-    "ego": ["ahankara", "ahaṅkāra", "pride", "doer"],
-    "peace": ["shanti", "śānti", "calm", "tranquil"],
-    "happiness": ["sukha", "bliss", "ananda", "joy"]
+ "concepts": [
+  {
+   "id": "atman",
+   "term": "Atman",
+   "iast": "ātman",
+   "short": "The true Self",
+   "simple": "Atman is your innermost Self — the conscious witness behind body, thoughts and emotions. The scriptures describe it as unborn, undying and unchanging.",
+   "example": "You were a child, then a teenager, now an adult; your body and opinions changed completely, yet you still say 'I'. That constant 'I' points towards Atman.",
+   "schools": "Advaita: Atman is identical with Brahman. Vishishtadvaita: each Atman is real and eternal, inseparable from Brahman as a part of its body. Dvaita: each Atman is eternally distinct from God and from other souls.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "2",
+     "Gita 2.20"
+    ],
+    [
+     "katha-upanishad",
+     "1.2",
+     "Katha 1.2.18"
+    ],
+    [
+     "ashtavakra-gita",
+     "1",
+     "Ashtavakra 1.3"
+    ]
+   ],
+   "keywords": [
+    "self",
+    "soul",
+    "who am i",
+    "jiva",
+    "witness"
+   ]
+  },
+  {
+   "id": "brahman",
+   "term": "Brahman",
+   "iast": "brahman",
+   "short": "The ultimate reality",
+   "simple": "Brahman is the infinite, ultimate reality from which everything arises, in which it rests and into which it returns. The Upanishads describe it as existence, consciousness and boundlessness.",
+   "example": "Waves, foam and bubbles have different shapes but are all water. Brahman is compared to the water underlying all forms.",
+   "schools": "Advaita: Brahman is the one non-dual reality without attributes (nirguna); the world is its appearance. Vishishtadvaita: Brahman is the personal Lord (Vishnu/Narayana) with infinite good qualities, with souls and matter as his body. Dvaita: Brahman is Vishnu, wholly independent, eternally distinct from souls and matter.",
+   "refs": [
+    [
+     "mandukya-upanishad",
+     "1-2",
+     "Mandukya 2"
+    ],
+    [
+     "isha-upanishad",
+     "4-8",
+     "Isha 5"
+    ],
+    [
+     "katha-upanishad",
+     "2.2",
+     "Katha 2.2.15"
+    ]
+   ],
+   "keywords": [
+    "absolute",
+    "god",
+    "reality",
+    "supreme"
+   ]
+  },
+  {
+   "id": "ishvara",
+   "term": "Ishvara",
+   "iast": "īśvara",
+   "short": "The Lord",
+   "simple": "Ishvara is God as the personal Lord — creator, sustainer and ruler of the world, who responds to devotion.",
+   "example": "The Isha Upanishad begins by saying the Lord pervades everything — like an owner whose presence is felt throughout a house.",
+   "schools": "Advaita treats Ishvara as Brahman seen in relation to the world (real at the practical level). Theistic schools treat Ishvara as the highest reality itself.",
+   "refs": [
+    [
+     "isha-upanishad",
+     "1-3",
+     "Isha 1"
+    ],
+    [
+     "bhagavad-gita",
+     "15",
+     "Gita 15"
+    ]
+   ],
+   "keywords": [
+    "god",
+    "lord",
+    "creator"
+   ]
+  },
+  {
+   "id": "maya",
+   "term": "Maya",
+   "iast": "māyā",
+   "short": "The power that veils and projects",
+   "simple": "Maya is the power by which the one reality appears as the many-coloured world, and by which we mistake the temporary for the permanent.",
+   "example": "In dim light a rope is mistaken for a snake. The fear is real, but the snake was never there. Advaita uses this to explain Maya.",
+   "schools": "Advaita: Maya makes Brahman appear as the world; the world is neither absolutely real nor unreal. Vishishtadvaita and Dvaita: Maya is God's real, wondrous power; the world is real, and souls are bound by ignorance and freed by grace.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "7",
+     "Gita 7.14"
+    ],
+    [
+     "ashtavakra-gita",
+     "5",
+     "Ashtavakra 5"
+    ]
+   ],
+   "keywords": [
+    "illusion",
+    "appearance",
+    "world"
+   ]
+  },
+  {
+   "id": "moksha",
+   "term": "Moksha",
+   "iast": "mokṣa",
+   "short": "Liberation",
+   "simple": "Moksha is freedom from the cycle of birth and death and from all suffering — the highest goal of life in most Hindu traditions.",
+   "example": "Like waking from a long dream, moksha is described as recognising what one truly is, or being united with God.",
+   "schools": "Advaita: realisation of one's identity with Brahman, possible while living (jivanmukti). Vishishtadvaita: eternal blissful service and communion with Vishnu after death. Dvaita: eternal bliss in God's presence, with souls remaining distinct.",
+   "refs": [
+    [
+     "katha-upanishad",
+     "2.3",
+     "Katha 2.3.14"
+    ],
+    [
+     "bhagavad-gita",
+     "18",
+     "Gita 18.66"
+    ],
+    [
+     "ashtavakra-gita",
+     "8",
+     "Ashtavakra 8"
+    ]
+   ],
+   "keywords": [
+    "liberation",
+    "freedom",
+    "salvation",
+    "mukti",
+    "nirvana"
+   ]
+  },
+  {
+   "id": "karma",
+   "term": "Karma",
+   "iast": "karma",
+   "short": "Action and its consequences",
+   "simple": "Karma means action, and also the principle that every intentional action leaves an imprint that bears fruit in the future, in this life or another.",
+   "example": "Planting mango seeds yields mango trees, not neem trees. Actions, like seeds, produce matching results.",
+   "schools": "All schools accept karma. They differ on whether God dispenses its fruits (theistic schools) and on how liberation ends karma (knowledge, grace or both).",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "2",
+     "Gita 2.47"
+    ],
+    [
+     "bhagavad-gita",
+     "3",
+     "Gita 3"
+    ],
+    [
+     "isha-upanishad",
+     "1-3",
+     "Isha 2"
+    ]
+   ],
+   "keywords": [
+    "action",
+    "cause",
+    "effect",
+    "deeds"
+   ]
+  },
+  {
+   "id": "karma-yoga",
+   "term": "Karma Yoga",
+   "iast": "karmayoga",
+   "short": "The yoga of selfless action",
+   "simple": "Karma yoga is doing one's duties wholeheartedly, without attachment to results, as an offering to God or for the welfare of the world.",
+   "example": "A doctor treats patients with full skill, without being driven by fame or fee — the work itself becomes a spiritual practice.",
+   "schools": "Advaita sees karma yoga as purifying the mind for knowledge. Theistic schools see it as a form of worship joined with devotion.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "2",
+     "Gita 2.47"
+    ],
+    [
+     "bhagavad-gita",
+     "3",
+     "Gita 3.19"
+    ],
+    [
+     "bhagavad-gita",
+     "5",
+     "Gita 5.10"
+    ]
+   ],
+   "keywords": [
+    "work",
+    "duty",
+    "selfless"
+   ]
+  },
+  {
+   "id": "dharma",
+   "term": "Dharma",
+   "iast": "dharma",
+   "short": "Duty, righteousness, order",
+   "simple": "Dharma is the order that sustains the world and the right way of living — duty, ethics and righteousness — fitted to one's situation.",
+   "example": "A parent's dharma includes caring for children; a judge's includes impartiality. The same action may be right for one and wrong for another.",
+   "schools": "All traditions value dharma. Interpretations of specific social duties have changed over time, and many modern teachers stress universal virtues over birth-based roles.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "1",
+     "Gita 1.1"
+    ],
+    [
+     "bhagavad-gita",
+     "3",
+     "Gita 3.35"
+    ],
+    [
+     "bhagavad-gita",
+     "4",
+     "Gita 4.7"
+    ]
+   ],
+   "keywords": [
+    "duty",
+    "righteousness",
+    "ethics",
+    "law"
+   ]
+  },
+  {
+   "id": "svadharma",
+   "term": "Svadharma",
+   "iast": "svadharma",
+   "short": "One's own duty",
+   "simple": "Svadharma is the duty that fits one's own nature and station in life. The Gita says it is better than another's duty, even if done imperfectly.",
+   "example": "A naturally gifted teacher who chases a career only for status may succeed outwardly but feel inwardly divided.",
+   "schools": "Traditionally tied to varna and ashrama; many modern readers interpret it as individual nature and calling.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "3",
+     "Gita 3.35"
+    ],
+    [
+     "bhagavad-gita",
+     "18",
+     "Gita 18.47"
+    ]
+   ],
+   "keywords": [
+    "calling",
+    "nature",
+    "duty",
+    "purpose"
+   ]
+  },
+  {
+   "id": "samsara",
+   "term": "Samsara",
+   "iast": "saṃsāra",
+   "short": "The cycle of birth and death",
+   "simple": "Samsara is the ongoing cycle of birth, death and rebirth driven by karma and ignorance.",
+   "example": "Like a wheel that keeps turning as long as it is pushed, samsara continues as long as desire and ignorance push it.",
+   "schools": "Accepted by all Vedanta schools; they differ on how one escapes it.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "15",
+     "Gita 15.1"
+    ],
+    [
+     "katha-upanishad",
+     "2.1",
+     "Katha 2.1.10"
+    ]
+   ],
+   "keywords": [
+    "rebirth",
+    "cycle",
+    "wheel"
+   ]
+  },
+  {
+   "id": "punarjanma",
+   "term": "Punarjanma",
+   "iast": "punarjanma",
+   "short": "Rebirth",
+   "simple": "Punarjanma is rebirth — the Self taking a new body after death, carrying the impressions of past actions.",
+   "example": "The Gita compares it to taking off worn-out clothes and putting on new ones (2.22).",
+   "schools": "Common to Hindu traditions; Advaita holds that rebirth belongs to the apparent individual, not to the true Self.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "2",
+     "Gita 2.22"
+    ],
+    [
+     "bhagavad-gita",
+     "8",
+     "Gita 8.6"
+    ]
+   ],
+   "keywords": [
+    "reincarnation",
+    "rebirth",
+    "death",
+    "afterlife"
+   ]
+  },
+  {
+   "id": "bhakti",
+   "term": "Bhakti",
+   "iast": "bhakti",
+   "short": "Loving devotion",
+   "simple": "Bhakti is loving devotion to God — worship, remembrance, surrender and service offered with the heart.",
+   "example": "A mother cooking with love for her child; bhakti is that love turned towards the Divine.",
+   "schools": "Central for Vishishtadvaita, Dvaita and the bhakti traditions; Advaita values it as a powerful means that purifies the mind.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "9",
+     "Gita 9.26"
+    ],
+    [
+     "bhagavad-gita",
+     "12",
+     "Gita 12"
+    ],
+    [
+     "bhagavad-gita",
+     "18",
+     "Gita 18.66"
+    ]
+   ],
+   "keywords": [
+    "devotion",
+    "love",
+    "worship",
+    "surrender"
+   ]
+  },
+  {
+   "id": "jnana",
+   "term": "Jnana",
+   "iast": "jñāna",
+   "short": "Knowledge, wisdom",
+   "simple": "Jnana is liberating knowledge of the Self and reality, gained through study, reflection and meditation under a teacher.",
+   "example": "Once you know the 'snake' is a rope, the fear ends instantly. Jnana is compared to this kind of knowing.",
+   "schools": "Advaita: jnana alone directly liberates. Theistic schools: knowledge matures into devotion, and liberation comes by grace.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "4",
+     "Gita 4.38"
+    ],
+    [
+     "katha-upanishad",
+     "1.2",
+     "Katha 1.2.23"
+    ]
+   ],
+   "keywords": [
+    "knowledge",
+    "wisdom",
+    "understanding"
+   ]
+  },
+  {
+   "id": "dhyana",
+   "term": "Dhyana",
+   "iast": "dhyāna",
+   "short": "Meditation",
+   "simple": "Dhyana is meditation — a steady, uninterrupted flow of attention towards the Self or the Divine.",
+   "example": "A lamp in a windless place does not flicker; the Gita uses this to describe a meditating mind (6.19).",
+   "schools": "Valued by all schools, though the object of meditation differs.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "6",
+     "Gita 6.19"
+    ],
+    [
+     "katha-upanishad",
+     "2.3",
+     "Katha 2.3.10"
+    ]
+   ],
+   "keywords": [
+    "meditation",
+    "focus",
+    "concentration"
+   ]
+  },
+  {
+   "id": "yoga",
+   "term": "Yoga",
+   "iast": "yoga",
+   "short": "Union; discipline",
+   "simple": "Yoga means joining or discipline — any systematic path that unites one with the highest. The Gita speaks of the yogas of action, knowledge, devotion and meditation.",
+   "example": "The Katha Upanishad calls the firm stilling of senses and mind 'yoga' (2.3.11).",
+   "schools": "Patanjali's Yoga is a separate darshana; Vedanta schools use 'yoga' for spiritual paths generally.",
+   "refs": [
+    [
+     "katha-upanishad",
+     "2.3",
+     "Katha 2.3.10–11"
+    ],
+    [
+     "bhagavad-gita",
+     "2",
+     "Gita 2.48"
+    ]
+   ],
+   "keywords": [
+    "discipline",
+    "union",
+    "path"
+   ]
+  },
+  {
+   "id": "vairagya",
+   "term": "Vairagya",
+   "iast": "vairāgya",
+   "short": "Dispassion, detachment",
+   "simple": "Vairagya is freedom from craving — seeing that worldly pleasures are temporary and cannot give lasting fulfilment.",
+   "example": "Nachiketa refuses kingdoms and pleasures because they 'last only until tomorrow'.",
+   "schools": "Valued in all traditions as a necessary support for practice.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "6",
+     "Gita 6.35"
+    ],
+    [
+     "katha-upanishad",
+     "1.1",
+     "Katha 1.1.26"
+    ],
+    [
+     "ashtavakra-gita",
+     "9",
+     "Ashtavakra 9"
+    ]
+   ],
+   "keywords": [
+    "detachment",
+    "attachment",
+    "dispassion",
+    "letting go"
+   ]
+  },
+  {
+   "id": "ahankara",
+   "term": "Ahankara",
+   "iast": "ahaṅkāra",
+   "short": "Ego, the 'I'-maker",
+   "simple": "Ahankara is the sense of 'I am the doer' and 'this is mine' — the ego that identifies the Self with body, mind and roles.",
+   "example": "Taking credit for success and feeling crushed by criticism are both expressions of ahankara.",
+   "schools": "All schools treat egoism as bondage; Advaita sees it as a superimposition on the Self.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "12",
+     "Gita 12.13"
+    ],
+    [
+     "ashtavakra-gita",
+     "8",
+     "Ashtavakra 8"
+    ]
+   ],
+   "keywords": [
+    "ego",
+    "pride",
+    "doer",
+    "mine"
+   ]
+  },
+  {
+   "id": "gunas",
+   "term": "The Three Gunas",
+   "iast": "guṇa",
+   "short": "Sattva, rajas, tamas",
+   "simple": "The gunas are the three qualities of nature: sattva (clarity, harmony), rajas (passion, activity) and tamas (inertia, darkness). Everything in nature, including the mind, is a mix of them.",
+   "example": "Calm focus is sattva; restless ambition is rajas; dull procrastination is tamas.",
+   "schools": "Drawn from Samkhya; accepted broadly across Hindu thought.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "14",
+     "Gita 14.5"
+    ],
+    [
+     "bhagavad-gita",
+     "17",
+     "Gita 17"
+    ]
+   ],
+   "keywords": [
+    "sattva",
+    "rajas",
+    "tamas",
+    "mood",
+    "nature"
+   ]
+  },
+  {
+   "id": "sthitaprajna",
+   "term": "Sthitaprajna",
+   "iast": "sthitaprajña",
+   "short": "One of steady wisdom",
+   "simple": "A sthitaprajna is a person whose wisdom is steady — content in the Self, unshaken by pleasure and pain, free from craving, fear and anger.",
+   "example": "The Gita compares the steady mind to a tortoise drawing in its limbs and to the ocean that stays full as rivers enter it.",
+   "schools": "A universal ideal; compare the Ashtavakra Gita's portrait of the knower (chapter 17).",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "2",
+     "Gita 2.55–72"
+    ],
+    [
+     "ashtavakra-gita",
+     "17",
+     "Ashtavakra 17"
+    ]
+   ],
+   "keywords": [
+    "steady",
+    "equanimity",
+    "wise"
+   ]
+  },
+  {
+   "id": "turiya",
+   "term": "Turiya",
+   "iast": "turīya",
+   "short": "The fourth, pure awareness",
+   "simple": "Turiya, 'the fourth', is the Self as pure awareness underlying waking, dream and deep sleep.",
+   "example": "A screen remains while different films play on it; Turiya is compared to that screen.",
+   "schools": "Central to Advaita; Dvaita reads it as the Lord beyond the states.",
+   "refs": [
+    [
+     "mandukya-upanishad",
+     "7",
+     "Mandukya 7"
+    ]
+   ],
+   "keywords": [
+    "awareness",
+    "consciousness",
+    "fourth state"
+   ]
+  },
+  {
+   "id": "advaita",
+   "term": "Advaita",
+   "iast": "advaita",
+   "short": "Non-dualism",
+   "simple": "Advaita Vedanta, systematised by Adi Shankaracharya, teaches that Brahman alone is real, the world is its appearance, and the individual Self is not different from Brahman.",
+   "example": "Space inside a pot seems separate, but when the pot breaks it is clear it was always one space.",
+   "schools": "Key texts include Shankara's commentaries, the Mandukya Karika of Gaudapada and the Ashtavakra Gita.",
+   "refs": [
+    [
+     "mandukya-upanishad",
+     "7",
+     "Mandukya 7"
+    ],
+    [
+     "ashtavakra-gita",
+     "6",
+     "Ashtavakra 6"
+    ]
+   ],
+   "keywords": [
+    "non-dual",
+    "shankara",
+    "oneness"
+   ]
+  },
+  {
+   "id": "vishishtadvaita",
+   "term": "Vishishtadvaita",
+   "iast": "viśiṣṭādvaita",
+   "short": "Qualified non-dualism",
+   "simple": "Vishishtadvaita, taught by Ramanujacharya, holds that Brahman is the personal Lord Vishnu, and that souls and matter are real but inseparable from him, like a body from its soul.",
+   "example": "A person is one, though they have a body; similarly God is one, though souls and the world are his 'body'.",
+   "schools": "Emphasises devotion and surrender (prapatti) as the path to liberation.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "15",
+     "Gita 15.7"
+    ],
+    [
+     "bhagavad-gita",
+     "18",
+     "Gita 18.66"
+    ]
+   ],
+   "keywords": [
+    "ramanuja",
+    "qualified",
+    "sri vaishnava"
+   ]
+  },
+  {
+   "id": "dvaita",
+   "term": "Dvaita",
+   "iast": "dvaita",
+   "short": "Dualism",
+   "simple": "Dvaita, taught by Madhvacharya, holds that God (Vishnu), souls and matter are eternally distinct. Souls depend on God and attain liberation through devotion and grace.",
+   "example": "Like a reflection depends on the original but is never the original, souls depend on God but remain distinct.",
+   "schools": "Lists five eternal differences: God–soul, God–matter, soul–soul, soul–matter, matter–matter.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "15",
+     "Gita 15.7"
+    ],
+    [
+     "bhagavad-gita",
+     "9",
+     "Gita 9.22"
+    ]
+   ],
+   "keywords": [
+    "madhva",
+    "dualism",
+    "difference"
+   ]
+  },
+  {
+   "id": "prana",
+   "term": "Prana",
+   "iast": "prāṇa",
+   "short": "Life-force, breath",
+   "simple": "Prana is the vital energy that animates the body, seen most clearly in breath. The Upanishads describe it working in five forms and call it the chief of the bodily powers.",
+   "example": "When the senses quarrelled over who was greatest, only the departure of breath made all of them leave — showing that life depends on prana.",
+   "schools": "Accepted across traditions; yoga and Ayurveda develop the five pranas in detail. Vedanta treats prana as subtle matter, not the Self.",
+   "refs": [
+    [
+     "prashna-upanishad",
+     "2",
+     "Prashna 2"
+    ],
+    [
+     "prashna-upanishad",
+     "3",
+     "Prashna 3"
+    ],
+    [
+     "chandogya-upanishad",
+     "5",
+     "Chandogya 5"
+    ]
+   ],
+   "keywords": [
+    "breath",
+    "life force",
+    "energy",
+    "vital"
+   ]
+  },
+  {
+   "id": "om",
+   "term": "Om",
+   "iast": "oṃ",
+   "short": "The sacred syllable",
+   "simple": "Om (Aum) is the most sacred sound in Hindu tradition — a symbol of Brahman and the whole of existence, used to begin and end prayers and as a support for meditation.",
+   "example": "The Mandukya maps A, U and M onto waking, dream and deep sleep, and the silence after Om onto pure awareness.",
+   "schools": "Revered by all Hindu traditions; Advaita stresses its link with nirguna Brahman, theistic schools with the personal Lord.",
+   "refs": [
+    [
+     "mandukya-upanishad",
+     "8-12",
+     "Mandukya 8–12"
+    ],
+    [
+     "prashna-upanishad",
+     "5",
+     "Prashna 5"
+    ],
+    [
+     "mundaka-upanishad",
+     "2.2",
+     "Mundaka 2.2.4"
+    ]
+   ],
+   "keywords": [
+    "aum",
+    "pranava",
+    "syllable",
+    "mantra"
+   ]
+  },
+  {
+   "id": "koshas",
+   "term": "Pancha Kosha",
+   "iast": "pañcakośa",
+   "short": "The five sheaths",
+   "simple": "The Taittiriya Upanishad describes the person as five layers: food (body), breath, mind, understanding and bliss. Inquiry moves from the outer to the inner layers to find the Self.",
+   "example": "Like peeling layers of an onion, one asks of each layer — body, breath, mind — 'is this what I truly am?'",
+   "schools": "Advaita holds the Self is beyond all five; Vishishtadvaita reads the bliss sheath as Brahman itself.",
+   "refs": [
+    [
+     "taittiriya-upanishad",
+     "2",
+     "Taittiriya 2"
+    ],
+    [
+     "taittiriya-upanishad",
+     "3",
+     "Taittiriya 3"
+    ]
+   ],
+   "keywords": [
+    "sheaths",
+    "layers",
+    "body",
+    "annamaya",
+    "anandamaya"
+   ]
+  },
+  {
+   "id": "mahavakya",
+   "term": "Mahavakyas",
+   "iast": "mahāvākya",
+   "short": "The great statements",
+   "simple": "Four 'great statements' from the Upanishads summarise their teaching on Self and Brahman: 'prajnanam brahma' (consciousness is Brahman), 'aham brahmasmi' (I am Brahman), 'tat tvam asi' (you are that) and 'ayam atma brahma' (this Self is Brahman).",
+   "example": "Uddalaka repeats 'you are that, Shvetaketu' nine times, using salt in water and a banyan seed as examples.",
+   "schools": "Advaita reads them as statements of identity; Vishishtadvaita and Dvaita interpret them as describing inseparability or dependence, not identity.",
+   "refs": [
+    [
+     "aitareya-upanishad",
+     "3",
+     "Aitareya 3.3"
+    ],
+    [
+     "brihadaranyaka-upanishad",
+     "1",
+     "Brihadaranyaka 1.4.10"
+    ],
+    [
+     "chandogya-upanishad",
+     "6",
+     "Chandogya 6.8.7"
+    ],
+    [
+     "mandukya-upanishad",
+     "1-2",
+     "Mandukya 2"
+    ]
+   ],
+   "keywords": [
+    "tat tvam asi",
+    "aham brahmasmi",
+    "great saying",
+    "identity"
+   ]
+  },
+  {
+   "id": "guru",
+   "term": "Guru",
+   "iast": "guru",
+   "short": "The spiritual teacher",
+   "simple": "A guru is a teacher who dispels the darkness of ignorance. The scriptures stress approaching a teacher who knows the scriptures and is established in Brahman, with humility, questions and service.",
+   "example": "The Mundaka's seeker approaches the teacher 'fuel in hand' — ready to learn and to serve.",
+   "schools": "Honoured in all traditions; bhakti and tantric schools emphasise devotion to the guru as a form of the Divine.",
+   "refs": [
+    [
+     "mundaka-upanishad",
+     "1.2",
+     "Mundaka 1.2.12"
+    ],
+    [
+     "bhagavad-gita",
+     "4",
+     "Gita 4.34"
+    ],
+    [
+     "shvetashvatara-upanishad",
+     "6",
+     "Shvetashvatara 6.23"
+    ]
+   ],
+   "keywords": [
+    "teacher",
+    "master",
+    "acharya",
+    "mentor"
+   ]
+  },
+  {
+   "id": "avatara",
+   "term": "Avatara",
+   "iast": "avatāra",
+   "short": "Divine descent",
+   "simple": "An avatara is a descent of God into the world in a particular form to restore dharma. Vishnu's ten best-known avatars include Matsya, Kurma, Varaha, Narasimha, Vamana, Parashurama, Rama, Krishna and Buddha or Balarama, and Kalki.",
+   "example": "Krishna says in the Gita that whenever dharma declines, he manifests himself age after age.",
+   "schools": "Central in Vaishnava traditions; Shaiva and Shakta texts describe forms and incarnations of Shiva and the Goddess.",
+   "refs": [
+    [
+     "bhagavad-gita",
+     "4",
+     "Gita 4.7–8"
+    ],
+    [
+     "bhagavata-purana",
+     "1",
+     "Bhagavata 1.3"
+    ]
+   ],
+   "keywords": [
+    "incarnation",
+    "avatar",
+    "rama",
+    "krishna",
+    "vishnu"
+   ]
+  },
+  {
+   "id": "shakti",
+   "term": "Shakti",
+   "iast": "śakti",
+   "short": "Divine power; the Goddess",
+   "simple": "Shakti is the dynamic power of the Divine, worshipped as the Goddess — Devi, Durga, Lakshmi, Saraswati, Parvati and many forms. Shakta traditions see her as the supreme reality itself.",
+   "example": "The Devi Mahatmya praises the Goddess 'who dwells in all beings as power'.",
+   "schools": "Shakta schools hold the Goddess supreme; Shaiva thought pairs Shiva (consciousness) with Shakti (power); Vaishnava thought honours Lakshmi as inseparable from Vishnu.",
+   "refs": [
+    [
+     "markandeya-purana",
+     "7",
+     "Devi Mahatmya"
+    ],
+    [
+     "devi-bhagavatam",
+     "7",
+     "Devi Gita"
+    ],
+    [
+     "soundarya-lahari",
+     "1-10",
+     "Soundarya Lahari 1"
+    ]
+   ],
+   "keywords": [
+    "goddess",
+    "devi",
+    "durga",
+    "power",
+    "mother"
+   ]
+  },
+  {
+   "id": "purushartha",
+   "term": "Purusharthas",
+   "iast": "puruṣārtha",
+   "short": "The four aims of life",
+   "simple": "Hindu tradition names four legitimate aims of life: dharma (right conduct), artha (prosperity), kama (pleasure and love) and moksha (liberation). The first three are to be pursued within dharma; moksha is the highest.",
+   "example": "The Mahabharata says that what is found here about dharma, artha, kama and moksha may be found elsewhere, but what is not here is nowhere.",
+   "schools": "Accepted widely; renunciate traditions stress moksha, while texts like the Tirukkural treat virtue, wealth and love in depth.",
+   "refs": [
+    [
+     "mahabharata",
+     "1",
+     "Adi Parva"
+    ],
+    [
+     "tirukkural",
+     "1",
+     "Book of Virtue"
+    ]
+   ],
+   "keywords": [
+    "aims of life",
+    "dharma artha kama moksha",
+    "goals"
+   ]
+  },
+  {
+   "id": "rta",
+   "term": "Rta",
+   "iast": "ṛta",
+   "short": "Cosmic order",
+   "simple": "Rta is the Vedic idea of the cosmic and moral order by which the sun rises, seasons turn and truth prevails. It is the forerunner of the later idea of dharma.",
+   "example": "Vedic hymns praise Varuna as the guardian of rta, the order that holds the world together.",
+   "schools": "A Vedic concept that grows into dharma in later thought.",
+   "refs": [
+    [
+     "rigveda",
+     "1",
+     "Rigveda Mandala 1"
+    ],
+    [
+     "rigveda",
+     "7",
+     "Rigveda Mandala 7"
+    ]
+   ],
+   "keywords": [
+    "order",
+    "cosmic law",
+    "truth",
+    "varuna"
+   ]
+  },
+  {
+   "id": "ahimsa",
+   "term": "Ahimsa",
+   "iast": "ahiṃsā",
+   "short": "Non-violence",
+   "simple": "Ahimsa means not harming any living being in thought, word or deed. It is the first of the yamas in the Yoga Sutras and a central virtue across Indian traditions.",
+   "example": "Patanjali says that when a person is established in non-violence, hostility disappears in their presence.",
+   "schools": "Universal virtue in Hindu ethics, also central to Jainism and Buddhism; texts discuss how it relates to duties such as protection.",
+   "refs": [
+    [
+     "yoga-sutras",
+     "2",
+     "Yoga Sutras 2.30–35"
+    ],
+    [
+     "bhagavad-gita",
+     "16",
+     "Gita 16.2"
+    ]
+   ],
+   "keywords": [
+    "non-violence",
+    "harmlessness",
+    "compassion"
+   ]
   }
+ ],
+ "synonyms": {
+  "attachment": [
+   "saṅga",
+   "sanga",
+   "asakti",
+   "attached",
+   "clinging",
+   "vairagya",
+   "detachment",
+   "rāga"
+  ],
+  "anger": [
+   "krodha",
+   "angry",
+   "rage"
+  ],
+  "desire": [
+   "kāma",
+   "kama",
+   "craving",
+   "wanting"
+  ],
+  "mind": [
+   "manas",
+   "citta",
+   "chitta",
+   "thoughts",
+   "restless"
+  ],
+  "fear": [
+   "bhaya",
+   "abhaya",
+   "afraid",
+   "anxiety"
+  ],
+  "death": [
+   "mṛtyu",
+   "mrityu",
+   "dying",
+   "die",
+   "dies",
+   "slain",
+   "immortal",
+   "afterlife",
+   "rebirth",
+   "yama"
+  ],
+  "soul": [
+   "atman",
+   "ātman",
+   "self",
+   "jiva"
+  ],
+  "self": [
+   "atman",
+   "ātman",
+   "soul",
+   "witness"
+  ],
+  "god": [
+   "ishvara",
+   "īśvara",
+   "lord",
+   "brahman",
+   "krishna"
+  ],
+  "liberation": [
+   "moksha",
+   "mokṣa",
+   "mukti",
+   "freedom"
+  ],
+  "duty": [
+   "dharma",
+   "svadharma",
+   "karma"
+  ],
+  "devotion": [
+   "bhakti",
+   "love",
+   "surrender",
+   "worship"
+  ],
+  "meditation": [
+   "dhyana",
+   "dhyāna",
+   "yoga",
+   "stillness"
+  ],
+  "ego": [
+   "ahankara",
+   "ahaṅkāra",
+   "pride",
+   "doer"
+  ],
+  "peace": [
+   "shanti",
+   "śānti",
+   "calm",
+   "tranquil"
+  ],
+  "happiness": [
+   "sukha",
+   "bliss",
+   "ananda",
+   "joy"
+  ]
+ }
 }

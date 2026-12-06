@@ -70,6 +70,8 @@ for path in sorted((ROOT / "books").glob("*.json")):
         if v["ref"] in refs:
             errors.append(f"{bid}: duplicate verse ref {v['ref']}")
         refs.add(v["ref"])
+        if v.get("orig"):  # verse in a non-Devanagari original script (e.g. Tamil): shown as written
+            continue
         d = deva(v["iast"])
         if v.get("deva") != d:
             if CHECK:

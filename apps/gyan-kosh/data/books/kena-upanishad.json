@@ -1,0 +1,311 @@
+{
+ "id": "kena-upanishad",
+ "title": "Kena Upanishad",
+ "sanskrit": "kenopaniṣad",
+ "subtitle": "By Whom? The Power Behind the Mind",
+ "category": "upanishads",
+ "status": "complete",
+ "division": "Khanda",
+ "structure": "4 khandas (sections), about 34–35 mantras: the first two in verse, the last two in prose. Part of the Talavakara (Jaiminiya) Brahmana of the Samaveda.",
+ "numbering": "References use khanda.mantra. Mantra numbering in khanda 1 differs by one between some editions.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Kena Upanishad takes its name from its first word, kena — \"by whom?\". It asks what power moves the mind, breath, speech, eyes and ears, and answers that it is Brahman, the consciousness behind every faculty, which cannot itself be made an object of knowledge.",
+  "composition": "It is shruti, preserved in the Talavakara (Jaiminiya Upanishad) Brahmana of the Samaveda. Its author is unknown; like the other principal Upanishads it is generally dated to the later Vedic period.",
+  "background": "Its first half is philosophical verse; its second half is a short story in which the gods, proud of a victory, fail to recognise Brahman, until the goddess Uma Haimavati teaches Indra.",
+  "importance": "One of the ten principal Upanishads commented on by Shankara (who wrote two commentaries on it). Its paradox \"it is unknown to those who know it, known to those who do not claim to know\" is a classic statement of the limits of objective knowledge.",
+  "message": "Brahman is the eye of the eye and the mind of the mind — the awareness by which everything is known, never an object among objects. Humility is the doorway to it.",
+  "approach": "Read the first two khandas slowly as contemplation; read the story as a parable about pride and grace."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Khaṇḍa",
+   "english": "Who Moves the Mind?",
+   "size": "verse",
+   "verses": [
+    {
+     "ref": "1.1",
+     "iast": "keneṣitaṃ patati preṣitaṃ manaḥ kena prāṇaḥ prathamaḥ praiti yuktaḥ | keneṣitāṃ vācamimāṃ vadanti cakṣuḥ śrotraṃ ka u devo yunakti",
+     "translation": "By whom willed and directed does the mind go to its objects? Directed by whom does the first breath move? By whom willed do people speak this speech? What god directs the eye and the ear?",
+     "explanation": "The opening question turns attention from objects to the power behind perception. Every faculty works, but none of them explains awareness itself.",
+     "lesson": "Pause today and ask: what is it that knows my thoughts?",
+     "key": true,
+     "significance": "The famous opening question that gives the Upanishad its name.",
+     "deva": "केनेषितं पतति प्रेषितं मनः केन प्राणः प्रथमः प्रैति युक्तः । केनेषितां वाचमिमां वदन्ति चक्षुः श्रोत्रं क उ देवो युनक्ति"
+    },
+    {
+     "ref": "1.5",
+     "iast": "yadvācā'nabhyuditaṃ yena vāgabhyudyate | tadeva brahma tvaṃ viddhi nedaṃ yadidamupāsate",
+     "translation": "That which speech cannot express, but by which speech is expressed — know that alone to be Brahman, not this which people worship here.",
+     "explanation": "The pattern repeats for mind, eye, ear and breath. Whatever can be pointed to as an object is not the ultimate; the ultimate is that by which pointing happens. (Numbered 1.4 in some editions.)",
+     "lesson": "Look for the source of experience, not just its contents.",
+     "deva": "यद्वाचाऽनभ्युदितं येन वागभ्युद्यते । तदेव ब्रह्म त्वं विद्धि नेदं यदिदमुपासते"
+    }
+   ],
+   "intro": "The student asks what directs the mind, life-breath, speech, eye and ear, and the teacher answers with a series of reversals.",
+   "events": [
+    "The student asks: by whom is the mind sent forth, and by whom do breath, speech, sight and hearing work?",
+    "The teacher answers: it is the ear of the ear, the mind of the mind, the speech of speech, the breath of breath, the eye of the eye",
+    "Eye, speech and mind cannot reach it; it is other than the known and beyond the unknown",
+    "What speech cannot express but by which speech is expressed — know that alone as Brahman, not what people worship as an object"
+   ],
+   "concepts": [
+    "Brahman as the subject, never an object",
+    "Neti neti — not this, not this",
+    "Consciousness behind the senses"
+   ],
+   "message": "Brahman is not what you see, think or say; it is that by which you see, think and say.",
+   "explanation": "The teaching works by inversion. Ordinary knowledge grasps objects; Brahman is the knower, so it can never be grasped like an object. This is not agnosticism: it is recognised directly as the awareness one already is, not reached as a new item of information.",
+   "lessons": [
+    "Notice the difference between what you are aware of and awareness itself",
+    "Hold your concepts of the sacred lightly — they are pointers",
+    "Practise a few minutes of attention to the 'one who sees'"
+   ],
+   "takeaways": [
+    "Brahman is the ear of the ear and mind of the mind",
+    "It cannot be made an object",
+    "It is that by which speech, thought and sight work"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Khaṇḍa",
+   "english": "Known by Those Who Do Not Claim to Know",
+   "size": "verse",
+   "verses": [
+    {
+     "ref": "2.3",
+     "iast": "yasyāmataṃ tasya mataṃ mataṃ yasya na veda saḥ | avijñātaṃ vijānatāṃ vijñātamavijānatām",
+     "translation": "It is known to the one who does not claim to know it; the one who claims to know it does not know. It is not understood by those who understand; it is understood by those who do not claim to understand.",
+     "explanation": "The paradox guards against turning Brahman into a concept. Those who think they 'have' it have only an idea; those who stop grasping recognise it as their own awareness.",
+     "lesson": "Be wary of spiritual certainty; humility keeps understanding alive.",
+     "key": true,
+     "significance": "The Kena's best-known paradox on the limits of conceptual knowledge.",
+     "deva": "यस्यामतं तस्य मतं मतं यस्य न वेद सः । अविज्ञातं विजानतां विज्ञातमविजानताम्"
+    }
+   ],
+   "intro": "The teacher warns the student against thinking he knows Brahman well, and offers a famous paradox.",
+   "events": [
+    "If you think 'I know it well', you know very little of its form",
+    "The student reflects and replies that he does not think he knows it well, nor that he does not know it",
+    "It is known to the one to whom it is unknown; the one who thinks it known does not know",
+    "It is known when recognised in every act of awareness; by knowing it one gains immortality",
+    "If one knows it here, there is truth; if not, great loss"
+   ],
+   "concepts": [
+    "Pratibodha-viditam — known in every cognition",
+    "Limits of objective knowledge",
+    "Humility"
+   ],
+   "message": "Brahman is not known as an object; it is recognised in every moment of knowing.",
+   "explanation": "Khanda 2 applies the first khanda's teaching to the student himself. The point is not confusion but a shift in where one looks: Brahman is 'known' in each act of knowing (pratibodha), as the light in which every thought appears.",
+   "lessons": [
+    "Replace 'I have understood' with 'I am still learning'",
+    "See awareness present in every experience",
+    "Do not postpone inquiry — the Upanishad says the chance is here, in this life"
+   ],
+   "takeaways": [
+    "Claiming to know Brahman shows one does not",
+    "It is recognised in every act of knowing",
+    "Knowing it here and now is the great gain"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Khaṇḍa",
+   "english": "The Gods and the Mysterious Yaksha",
+   "size": "prose",
+   "verses": [],
+   "intro": "A parable begins: the gods win a victory through Brahman's power but take the credit themselves.",
+   "events": [
+    "Brahman wins a victory for the gods, but the gods think 'this victory is ours, this greatness is ours'",
+    "Brahman appears before them as a mysterious being (yaksha) they cannot recognise",
+    "Agni goes to find out who it is; asked his power, he boasts he can burn anything — but cannot burn a blade of grass placed before him",
+    "Vayu boasts he can carry off anything — but cannot move the same straw",
+    "Indra goes; the yaksha vanishes, and in its place he meets the radiant goddess Uma Haimavati"
+   ],
+   "concepts": [
+    "Pride (abhimana) of the gods",
+    "All power comes from Brahman",
+    "Grace through the Divine Mother"
+   ],
+   "message": "Every power we have is borrowed; pride blinds us to its source.",
+   "explanation": "The gods represent our faculties and powers: fire (speech), wind (breath), and Indra (mind or the leader of the senses). Each fails when it relies on itself. The straw shows that without Brahman even the mightiest force cannot do the smallest thing.",
+   "lessons": [
+    "Before taking credit, remember what made success possible",
+    "Notice when ability turns into arrogance",
+    "Seek guidance when your own strength fails"
+   ],
+   "takeaways": [
+    "The gods claim Brahman's victory as their own",
+    "Agni and Vayu cannot move a blade of grass",
+    "Indra meets Uma, who will reveal the truth"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Khaṇḍa",
+   "english": "Uma's Teaching and the Way",
+   "size": "prose",
+   "verses": [],
+   "intro": "Uma reveals to Indra that the yaksha was Brahman, and the Upanishad closes with how to meditate and what supports this knowledge.",
+   "events": [
+    "Uma tells Indra: it is Brahman; in Brahman's victory you were glorified",
+    "Agni, Vayu and Indra came nearest to Brahman, and Indra first knew it, so they excel among the gods",
+    "Brahman is compared to a flash of lightning and to the swift movement of the mind",
+    "It is to be meditated upon as 'tadvanam' — the one most worthy of love",
+    "Austerity, self-control and action are its support, the Vedas its limbs, truth its abode"
+   ],
+   "concepts": [
+    "Brahman as tadvanam — the beloved",
+    "Tapas, dama, karma as foundation",
+    "Satya — truth"
+   ],
+   "message": "Brahman is revealed through humility and grace, and supported by discipline and truth.",
+   "explanation": "The divine feminine appears here as the teacher of the highest knowledge — a striking image later treasured by Shakta traditions. The closing passage gives practical ground: knowledge rests on discipline, self-control and right action, with truthfulness as its home.",
+   "lessons": [
+    "Treat discipline and truthfulness as the ground of spiritual understanding",
+    "Meditate on the Divine as what is most lovable",
+    "Value teachers in every form"
+   ],
+   "takeaways": [
+    "Uma reveals the yaksha as Brahman",
+    "Indra excels because he first knew it",
+    "Brahman is to be loved as tadvanam",
+    "Austerity, self-control and truth support this knowledge"
+   ]
+  }
+ ],
+ "concepts": [
+  "brahman",
+  "atman",
+  "jnana",
+  "ahankara",
+  "ishvara"
+ ],
+ "teachings": [
+  {
+   "principle": "Look to the knower, not only the known",
+   "ref": "1.2",
+   "simple": "Brahman is the awareness behind all faculties",
+   "example": "Noticing that you are aware of your anger",
+   "apply": "Pause to notice awareness several times a day"
+  },
+  {
+   "principle": "What cannot be objectified is the ultimate",
+   "ref": "1.5",
+   "simple": "Any object of thought is not the final reality",
+   "example": "Letting go of rigid images of God",
+   "apply": "Treat concepts as pointers"
+  },
+  {
+   "principle": "Humility keeps knowing alive",
+   "ref": "2.3",
+   "simple": "Those who claim to know do not",
+   "example": "A teacher who keeps learning",
+   "apply": "Say 'I'm still learning' more often"
+  },
+  {
+   "principle": "Awareness is present in every experience",
+   "ref": "2.4",
+   "simple": "Brahman is recognised in each act of knowing",
+   "example": "Seeing the same light in pleasant and unpleasant moments",
+   "apply": "Notice awareness during routine tasks"
+  },
+  {
+   "principle": "The chance is here and now",
+   "ref": "2.5",
+   "simple": "Knowing the truth in this life is the great gain",
+   "example": "Not postponing reflection to retirement",
+   "apply": "Give daily time to inquiry"
+  },
+  {
+   "principle": "All power is borrowed",
+   "ref": "3",
+   "simple": "Agni and Vayu fail without Brahman",
+   "example": "A successful person remembering mentors and luck",
+   "apply": "Thank the sources of your success"
+  },
+  {
+   "principle": "Pride blinds",
+   "ref": "3",
+   "simple": "The gods fail to recognise Brahman because of pride",
+   "example": "Missing feedback when we feel superior",
+   "apply": "Watch for arrogance after wins"
+  },
+  {
+   "principle": "Grace comes when self-reliance fails",
+   "ref": "3",
+   "simple": "Indra meets Uma after the yaksha vanishes",
+   "example": "Help arriving when we finally ask",
+   "apply": "Ask for guidance sincerely"
+  },
+  {
+   "principle": "Love the Divine as tadvanam",
+   "ref": "4",
+   "simple": "Brahman is the most lovable",
+   "example": "Devotion that grows from understanding",
+   "apply": "Meditate on what is most dear"
+  },
+  {
+   "principle": "Discipline and truth are the foundation",
+   "ref": "4",
+   "simple": "Tapas, dama and karma support knowledge; truth is its home",
+   "example": "Keeping promises as spiritual practice",
+   "apply": "Practise one discipline and strict honesty"
+  }
+ ],
+ "practical": {
+  "mind": "Asking 'what moves the mind?' (1.1) turns attention from restless thoughts to the awareness behind them.",
+  "fear": "Fear belongs to objects; the Kena points to the awareness that is never an object and is called the way to immortality (2.4).",
+  "anger": "Anger is an experience seen by awareness; stepping back into the witness position gives space before reacting.",
+  "attachment": "The parable shows that clinging to credit and power blinds us (khanda 3).",
+  "purpose": "To know Brahman in this life is called the true gain (2.5).",
+  "discipline": "Austerity, self-control and right action are the foundation of this knowledge (4).",
+  "success": "The gods' story warns against claiming success as one's own (3).",
+  "relationships": "Humility and truthfulness (2.3, 4) build trust.",
+  "awareness": "The whole Upanishad is a pointer to the awareness behind mind and senses.",
+  "death": "Knowing Brahman, the wise 'become immortal' on leaving this world (1.2, 2.5)."
+ },
+ "summary": {
+  "points": [
+   "Kena means 'by whom?'",
+   "The mind, breath and senses work by a power beyond them",
+   "Brahman is the ear of the ear and mind of the mind",
+   "It cannot be made an object of knowledge",
+   "Whatever is worshipped as an object is not it",
+   "Those who claim to know it do not know",
+   "It is recognised in every act of knowing",
+   "Knowing it here is the great gain",
+   "The gods took credit for Brahman's victory",
+   "Agni and Vayu failed before a blade of grass",
+   "Uma revealed Brahman to Indra",
+   "Discipline and truth are its foundation"
+  ],
+  "message": "Brahman is the awareness by which everything is known; it is recognised through humility, not grasped as an object.",
+  "lessons": [
+   "Look to the knower",
+   "Stay humble about spiritual knowledge",
+   "Remember all power is borrowed",
+   "Do not postpone inquiry",
+   "Ground understanding in discipline and truth"
+  ],
+  "guide": [
+   "Ask 'what is aware right now?' each morning",
+   "Before taking credit, name what helped you",
+   "Keep one daily discipline",
+   "Practise strict truthfulness for a week",
+   "Read the Katha and Mandukya next"
+  ],
+  "next": [
+   "mundaka-upanishad",
+   "mandukya-upanishad",
+   "katha-upanishad"
+  ]
+ }
+}

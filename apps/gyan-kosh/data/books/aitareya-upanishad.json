@@ -1,0 +1,273 @@
+{
+ "id": "aitareya-upanishad",
+ "title": "Aitareya Upanishad",
+ "sanskrit": "aitareyopaniṣad",
+ "subtitle": "Consciousness Is Brahman",
+ "category": "upanishads",
+ "status": "complete",
+ "division": "Chapter",
+ "structure": "3 chapters (the first in 3 sections), prose. Part of the Aitareya Aranyaka (2.4–2.6) of the Rigveda.",
+ "numbering": "References use chapter.mantra (Shankara's numbering also adds a section number, e.g. 3.1.3).",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Aitareya Upanishad tells how the one Self created the worlds, the cosmic Person and the human body, and entered the body as consciousness. It ends by identifying that consciousness with Brahman: 'prajnanam brahma'.",
+  "composition": "It belongs to the Aitareya Aranyaka of the Rigveda, traditionally associated with the sage Mahidasa Aitareya. It is shruti; its date is generally placed among the older principal Upanishads.",
+  "background": "Its creation account is symbolic rather than scientific: cosmic powers (fire, wind, sun) become the faculties of the human being (speech, breath, sight). It explores how the Self relates to body and senses.",
+  "importance": "One of the ten principal Upanishads. 'Prajnanam brahma' is counted as the mahavakya (great statement) of the Rigveda.",
+  "message": "The Self alone existed; it created all and entered the body as consciousness. That consciousness is Brahman.",
+  "approach": "Read the creation story as an image of how consciousness takes form, and focus on the final question: 'Who is this Self?'"
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Adhyāya",
+   "english": "Creation and the Self's Entry",
+   "size": "3 sections",
+   "verses": [
+    {
+     "ref": "1.1.1",
+     "iast": "ātmā vā idameka evāgra āsīt | nānyatkiñcana miṣat",
+     "translation": "In the beginning, all this was the Self alone; nothing else whatsoever was active.",
+     "explanation": "The account begins with unity. Everything that follows unfolds from this one Self.",
+     "lesson": "Remember that the many forms of life share one origin.",
+     "key": true,
+     "significance": "The opening statement of this creation account.",
+     "deva": "आत्मा वा इदमेक एवाग्र आसीत् । नान्यत्किञ्चन मिषत्"
+    }
+   ],
+   "intro": "The one Self brings forth the worlds, the cosmic Person, the senses and food, and then enters the body.",
+   "events": [
+    "In the beginning the Self alone existed; nothing else blinked",
+    "It created the worlds, then shaped a cosmic Person from the waters",
+    "From the Person's organs came fire, wind, the sun and other powers, which entered the human body as speech, breath, sight and the other faculties",
+    "Hunger and thirst were given a share in each of them, and food was created",
+    "The Self, thinking 'how can this exist without me?', entered the body through the crown of the head"
+   ],
+   "concepts": [
+    "Atman as sole origin",
+    "Cosmic powers as human faculties",
+    "Entry of the Self into the body"
+   ],
+   "message": "The body and its senses are alive because the Self has entered them.",
+   "explanation": "The story shows a parallel between cosmos and person: fire becomes speech, wind becomes breath, the sun becomes sight. Food tries to escape and is caught only by apana (digestion) — a playful way of explaining hunger. The Self's entry 'through the crown' later became important in yoga.",
+   "lessons": [
+    "See your faculties as gifts that connect you to the cosmos",
+    "Recognise hunger and desire as part of embodiment",
+    "Remember that awareness is what makes the body alive"
+   ],
+   "takeaways": [
+    "The Self alone existed in the beginning",
+    "Cosmic powers became the human faculties",
+    "The Self entered the body as its life and awareness"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Adhyāya",
+   "english": "The Three Births",
+   "size": "prose",
+   "verses": [],
+   "intro": "The second chapter describes the three births of a person.",
+   "events": [
+    "The first birth is conception, as the father's essence enters the mother",
+    "The mother nourishes the child within her, and so should be nourished in turn",
+    "The second birth is physical birth; the father cares for the child from the start",
+    "The third birth is when the person, having done their duties, departs and is born again",
+    "The sage Vamadeva, knowing this while still in the womb, broke free and became immortal"
+   ],
+   "concepts": [
+    "Three births",
+    "Punarjanma — rebirth",
+    "Liberation through knowledge"
+   ],
+   "message": "Life moves through births and deaths until knowledge brings freedom.",
+   "explanation": "The chapter honours parenthood and shows continuity between generations. Vamadeva is the example of one who realised the Self (he is the seer of Rigveda 4.26, which says 'I was Manu, I was the Sun'), showing that knowledge, not time, frees.",
+   "lessons": [
+    "Honour mothers and the care of the unborn",
+    "See your life as part of a chain of generations",
+    "Seek the knowledge that ends repeated birth"
+   ],
+   "takeaways": [
+    "Conception is the first birth",
+    "Physical birth is the second",
+    "Rebirth after death is the third",
+    "Vamadeva became free through knowledge"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Adhyāya",
+   "english": "Who Is This Self?",
+   "size": "prose",
+   "verses": [
+    {
+     "ref": "3.3",
+     "iast": "sarvaṃ tatprajñānetraṃ prajñāne pratiṣṭhitaṃ prajñānetro lokaḥ prajñā pratiṣṭhā prajñānaṃ brahma",
+     "translation": "All this is guided by consciousness and established in consciousness. The world has consciousness as its eye; consciousness is its foundation. Consciousness is Brahman.",
+     "explanation": "The final answer to 'who is this Self?' Every faculty and every being is grounded in consciousness, and that consciousness is the ultimate reality. (Cited as 3.1.3 in Shankara's numbering.)",
+     "lesson": "Notice that every experience depends on awareness.",
+     "key": true,
+     "significance": "Contains the mahavakya 'prajnanam brahma', the great statement of the Rigveda.",
+     "deva": "सर्वं तत्प्रज्ञानेत्रं प्रज्ञाने प्रतिष्ठितं प्रज्ञानेत्रो लोकः प्रज्ञा प्रतिष्ठा प्रज्ञानं ब्रह्म"
+    }
+   ],
+   "intro": "The Upanishad ends by asking what the Self is, and answers: consciousness is Brahman.",
+   "events": [
+    "The seekers ask: who is this Self we worship?",
+    "Is it that by which one sees, hears, smells, speaks and distinguishes sweet from bitter?",
+    "The heart and mind with their functions — perception, will, memory, desire — are all names of consciousness",
+    "All gods, elements and beings are guided by consciousness and rest in it",
+    "Consciousness is Brahman; one who knows this ascends and becomes immortal"
+   ],
+   "concepts": [
+    "Prajnana — consciousness",
+    "Mahavakya",
+    "All functions as expressions of awareness"
+   ],
+   "message": "Consciousness is Brahman — the ground of all knowing and all beings.",
+   "explanation": "The last chapter turns from story to inquiry. Mental functions are listed as forms of consciousness, not as the Self itself. Advaita reads 'prajnanam brahma' as identity of consciousness and Brahman; theistic schools read it as Brahman being of the nature of consciousness and guiding all.",
+   "lessons": [
+    "Ask 'who am I?' rather than only 'what do I want?'",
+    "See thoughts and feelings as activities within awareness",
+    "Recognise the same awareness in others"
+   ],
+   "takeaways": [
+    "The question is: who is this Self?",
+    "Mental functions are names of consciousness",
+    "All rests in consciousness",
+    "Consciousness is Brahman"
+   ]
+  }
+ ],
+ "concepts": [
+  "atman",
+  "brahman",
+  "punarjanma",
+  "moksha",
+  "mahavakya",
+  "jnana"
+ ],
+ "teachings": [
+  {
+   "principle": "Everything comes from one Self",
+   "ref": "1.1.1",
+   "simple": "Unity is the origin",
+   "example": "Seeing family resemblance in all life",
+   "apply": "Recall shared origins in conflict"
+  },
+  {
+   "principle": "Your faculties connect you to the cosmos",
+   "ref": "1.2",
+   "simple": "Fire became speech, wind became breath",
+   "example": "Using speech with care",
+   "apply": "Treat senses as sacred gifts"
+  },
+  {
+   "principle": "Awareness makes the body alive",
+   "ref": "1.3.12",
+   "simple": "The Self entered the body",
+   "example": "Noticing that the body is lived from within",
+   "apply": "Pause to feel awareness in the body"
+  },
+  {
+   "principle": "Honour mothers",
+   "ref": "2.2",
+   "simple": "The mother nourishes and should be nourished",
+   "example": "Caring for an expectant mother",
+   "apply": "Support the caregivers around you"
+  },
+  {
+   "principle": "Life is a chain of generations",
+   "ref": "2.4",
+   "simple": "The child continues the parent",
+   "example": "Passing on values to children",
+   "apply": "Live as a link in a long chain"
+  },
+  {
+   "principle": "Knowledge frees",
+   "ref": "2.5",
+   "simple": "Vamadeva became free while in the womb",
+   "example": "Understanding that changes one's life at once",
+   "apply": "Prioritise self-knowledge"
+  },
+  {
+   "principle": "Ask who the Self is",
+   "ref": "3.1",
+   "simple": "Inquiry begins with the right question",
+   "example": "Journaling 'who am I beyond my roles?'",
+   "apply": "Ask this question weekly"
+  },
+  {
+   "principle": "Mental functions are forms of awareness",
+   "ref": "3.2",
+   "simple": "Will, memory and desire are names of consciousness",
+   "example": "Watching desire arise in awareness",
+   "apply": "Label thoughts as 'thinking'"
+  },
+  {
+   "principle": "All rests in consciousness",
+   "ref": "3.3",
+   "simple": "The world has consciousness as its eye",
+   "example": "Seeing the same awareness in all",
+   "apply": "Respect the awareness in others"
+  },
+  {
+   "principle": "Consciousness is Brahman",
+   "ref": "3.3",
+   "simple": "The great statement of the Rigveda",
+   "example": "Meditation on pure awareness",
+   "apply": "Reflect on 'prajnanam brahma'"
+  }
+ ],
+ "practical": {
+  "mind": "Seeing thoughts and desires as functions within consciousness (3.2) gives distance from them.",
+  "fear": "The knower of consciousness as Brahman 'becomes immortal' (3.4).",
+  "anger": "Anger is one of the mind's functions observed by awareness (3.2).",
+  "attachment": "Hunger and desire are part of embodiment (1.2) but not the Self.",
+  "purpose": "To answer 'who is this Self?' (3.1).",
+  "discipline": "Vamadeva's example shows the value of steady self-knowledge (2.5).",
+  "success": "All power of speech, breath and sight is borrowed from the Self (1.3).",
+  "relationships": "Honour parents and caregivers (2).",
+  "awareness": "The whole final chapter is a guide to recognising consciousness.",
+  "death": "The third birth follows death; knowledge frees from the cycle (2.4–5)."
+ },
+ "summary": {
+  "points": [
+   "The Self alone existed in the beginning",
+   "It created the worlds and the cosmic Person",
+   "Cosmic powers became the human faculties",
+   "Hunger and food entered creation",
+   "The Self entered the body through the crown",
+   "Conception, birth and rebirth are the three births",
+   "Mothers are to be honoured",
+   "Vamadeva became free through knowledge",
+   "The seekers ask who the Self is",
+   "Mental functions are names of consciousness",
+   "All rests in consciousness",
+   "Consciousness is Brahman"
+  ],
+  "message": "The one Self became all and dwells in us as consciousness; that consciousness is Brahman.",
+  "lessons": [
+   "See unity behind all",
+   "Honour parents and caregivers",
+   "Ask 'who am I?'",
+   "Watch the mind's functions",
+   "Recognise consciousness as the ground"
+  ],
+  "guide": [
+   "Reflect on 1.1.1 each morning",
+   "Notice awareness behind your senses",
+   "Thank a caregiver this week",
+   "Journal on 'who am I?'",
+   "Read the Brihadaranyaka next"
+  ],
+  "next": [
+   "brihadaranyaka-upanishad",
+   "chandogya-upanishad",
+   "mandukya-upanishad"
+  ]
+ }
+}

@@ -1,0 +1,410 @@
+{
+ "id": "shvetashvatara-upanishad",
+ "title": "Shvetashvatara Upanishad",
+ "sanskrit": "śvetāśvataropaniṣad",
+ "subtitle": "The One God Hidden in All Beings",
+ "category": "upanishads",
+ "status": "complete",
+ "division": "Adhyaya",
+ "structure": "6 adhyayas (chapters), 113 verses. Part of the Krishna Yajurveda.",
+ "numbering": "References use adhyaya.verse.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Shvetashvatara Upanishad asks what the cause of the world is and answers with a personal God — Rudra-Shiva, the Lord who is one, hidden in all beings, the witness and ruler of all. It joins Upanishadic knowledge with yoga and devotion, and ends with the first use of the word 'bhakti' in the Upanishads.",
+  "composition": "Named after the sage Shvetashvatara who taught it. It belongs to the Krishna Yajurveda and is usually dated later than the oldest Upanishads, perhaps around the time of the early Samkhya and yoga traditions.",
+  "background": "It weaves together Samkhya ideas (prakriti, purusha, the three gunas), yoga practice, and theism. It speaks of Maya as the power of the Lord (Mayin).",
+  "importance": "A key text for Shaiva traditions and for theistic Vedanta generally; Shankara and others commented on it. It is an important bridge between the Upanishads and the Bhagavad Gita.",
+  "message": "The one God, hidden in all beings, is the cause of everything; knowing him through meditation and devotion, one goes beyond death. There is no other way.",
+  "approach": "Read chapter 1 for the question, chapter 2 for yoga practice, chapters 3–6 for the nature of God. Note that it is more theistic than most principal Upanishads."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Adhyāya",
+   "english": "What Is the Cause?",
+   "size": "16 verses",
+   "verses": [],
+   "intro": "Seekers ask what is the cause of the world, and through meditation see the power of God.",
+   "events": [
+    "Seekers ask: is Brahman the cause? From where are we born, by what do we live, where do we go?",
+    "They consider time, nature, necessity, chance, the elements and the person as possible causes, and find each insufficient",
+    "Through meditation they see the power of God (devatma-shakti), hidden by its own qualities",
+    "The world is described as a wheel and a river driven by the Lord",
+    "There are three: the enjoyer (the soul), the enjoyed (nature) and the impeller (God); God is hidden in the self like oil in sesame, butter in curd, fire in wood — revealed by truth and austerity"
+   ],
+   "concepts": [
+    "Devatma-shakti",
+    "The three — soul, world, God",
+    "Meditation as a means of knowing"
+   ],
+   "message": "Meditation reveals the power of the one God as the cause of all.",
+   "explanation": "The chapter is a philosophical inquiry. Rejecting impersonal causes, it turns to meditation, which reveals God's own power. The images of oil in sesame and fire in wood suggest that God is present but must be drawn out by practice.",
+   "lessons": [
+    "Ask the big questions honestly",
+    "Treat meditation as a way of knowing",
+    "Draw out the divine within through steady practice"
+   ],
+   "takeaways": [
+    "The seekers ask about the cause of all",
+    "Impersonal causes are rejected",
+    "Meditation reveals God's power",
+    "God is hidden in the self like fire in wood"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Adhyāya",
+   "english": "The Practice of Yoga",
+   "size": "17 verses",
+   "verses": [],
+   "intro": "One of the earliest detailed descriptions of yoga practice.",
+   "events": [
+    "Prayers to Savitri (the sun) to inspire the mind",
+    "Sit with body erect, three parts (chest, neck, head) aligned, senses and mind drawn into the heart",
+    "Control breath gently, like a driver holding restive horses",
+    "Practise in a clean, level, quiet place, pleasing to the mind, free of wind and noise",
+    "First signs of progress: lightness, health, steadiness, a clear complexion, a pleasant voice and few impurities",
+    "The yogi sees the Self as a lamp and is freed"
+   ],
+   "concepts": [
+    "Yoga posture and breath",
+    "Suitable place for practice",
+    "Signs of progress"
+   ],
+   "message": "Practise yoga with posture, breath and a quiet place, and the Self is seen.",
+   "explanation": "These instructions anticipate the Bhagavad Gita (6.10–14) and the Yoga Sutras. The listed signs of progress are practical and modest: health, calm and clarity.",
+   "lessons": [
+    "Keep the spine upright in meditation",
+    "Breathe gently and steadily",
+    "Choose a quiet, clean space",
+    "Look for small, steady signs of progress"
+   ],
+   "takeaways": [
+    "Pray for an inspired mind",
+    "Sit upright and gather the senses",
+    "Control breath gently",
+    "Choose a suitable place",
+    "Health and calm are early signs"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Adhyāya",
+   "english": "Rudra, the One Lord",
+   "size": "21 verses",
+   "verses": [
+    {
+     "ref": "3.8",
+     "iast": "vedāhametaṃ puruṣaṃ mahāntamādityavarṇaṃ tamasaḥ parastāt | tameva viditvā'timṛtyumeti nānyaḥ panthā vidyate'yanāya",
+     "translation": "I know that great Person, radiant like the sun, beyond darkness. Only by knowing him does one go beyond death; there is no other path to go.",
+     "explanation": "A personal testimony: the sage speaks from experience. The verse also appears in the Yajurveda (Vajasaneyi Samhita 31.18) and is chanted widely.",
+     "lesson": "Seek direct knowledge of the highest, not just belief.",
+     "key": true,
+     "significance": "A celebrated verse affirming knowledge of God as the way beyond death.",
+     "deva": "वेदाहमेतं पुरुषं महान्तमादित्यवर्णं तमसः परस्तात् । तमेव विदित्वाऽतिमृत्युमेति नान्यः पन्था विद्यतेऽयनाय"
+    }
+   ],
+   "intro": "The third chapter praises the one Lord Rudra, who rules the worlds.",
+   "events": [
+    "Rudra is one, without a second; he rules the worlds, creates and withdraws all",
+    "He has eyes, faces, arms and feet everywhere",
+    "'I know that great Person, radiant as the sun, beyond darkness; only by knowing him does one go beyond death; there is no other way'",
+    "The Person has a thousand heads, eyes and feet (echoing the Purusha Sukta)",
+    "Without hands he grasps, without feet he moves, without eyes he sees; he knows all, but none knows him"
+   ],
+   "concepts": [
+    "Rudra as supreme Lord",
+    "Purusha",
+    "Knowing God as the only way beyond death"
+   ],
+   "message": "Knowing the radiant Person beyond darkness is the only way beyond death.",
+   "explanation": "The chapter is hymn-like and devotional. Its paradoxes (grasping without hands) express transcendence. Shaiva traditions see Rudra here as Shiva; Vaishnava readers interpret the 'Person' as Vishnu-Narayana.",
+   "lessons": [
+    "Look for the light beyond your own darkness",
+    "See the divine as present everywhere",
+    "Value direct knowledge over secondhand belief"
+   ],
+   "takeaways": [
+    "Rudra is one, without a second",
+    "The Person is everywhere",
+    "Knowing him one goes beyond death",
+    "He knows all, but none fully knows him"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Adhyāya",
+   "english": "Maya and the Lord of Maya",
+   "size": "22 verses",
+   "verses": [
+    {
+     "ref": "4.10",
+     "iast": "māyāṃ tu prakṛtiṃ vidyānmāyinaṃ tu maheśvaram | tasyāvayavabhūtaistu vyāptaṃ sarvamidaṃ jagat",
+     "translation": "Know nature to be Maya and the great Lord to be the wielder of Maya. This whole world is pervaded by beings that are his parts.",
+     "explanation": "An important early use of 'Maya' for the Lord's creative power. Advaita reads it as the power that makes Brahman appear as the world; theistic schools read it as God's real power.",
+     "lesson": "See the world as the expression of a greater power rather than random.",
+     "key": true,
+     "significance": "Key early source for the concept of Maya.",
+     "deva": "मायां तु प्रकृतिं विद्यान्मायिनं तु महेश्वरम् । तस्यावयवभूतैस्तु व्याप्तं सर्वमिदं जगत्"
+    }
+   ],
+   "intro": "The fourth chapter teaches about Maya and the Lord who wields it.",
+   "events": [
+    "The one, colourless God gives many colours to beings by his power",
+    "One unborn female (nature) of red, white and black (the three gunas) bears many offspring; one unborn male enjoys her, another leaves her",
+    "Two birds sit on one tree: one eats, the other watches",
+    "Know nature as Maya and the great Lord as the wielder of Maya; the whole world is filled with his parts",
+    "Prayers to Rudra for protection of children and cattle"
+   ],
+   "concepts": [
+    "Maya and Mayin",
+    "Prakriti and the gunas",
+    "Jiva and Ishvara"
+   ],
+   "message": "Nature is the Lord's Maya; knowing the Lord, one is freed from it.",
+   "explanation": "Here Samkhya's prakriti is identified with Maya, the power of the Lord. The two birds reappear from the Mundaka and Rigveda. The chapter balances metaphysics with simple prayers for family and livestock.",
+   "lessons": [
+    "See nature as a divine expression",
+    "Watch life like the second bird",
+    "Pray for the welfare of family and all beings"
+   ],
+   "takeaways": [
+    "God gives colour to all",
+    "Nature is Maya",
+    "The Lord wields Maya",
+    "Two birds sit on one tree"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Pañcama Adhyāya",
+   "english": "Knowledge, Ignorance and the Soul",
+   "size": "14 verses",
+   "verses": [],
+   "intro": "The fifth chapter explains knowledge and ignorance and describes the individual soul.",
+   "events": [
+    "In the imperishable Brahman lie knowledge and ignorance; ignorance is perishable, knowledge immortal",
+    "The one God rules every womb and form",
+    "The individual soul is the size of a thumb, bright as the sun, yet subtle as a hair-tip divided a thousand times",
+    "It is neither male nor female nor neuter; it takes whatever body it is given",
+    "It wanders by its deeds; knowing God, the bodiless, it is freed"
+   ],
+   "concepts": [
+    "Vidya and avidya",
+    "Nature of the jiva",
+    "Rebirth by deeds"
+   ],
+   "message": "The soul is subtle, beyond gender, wandering by its deeds until it knows God.",
+   "explanation": "The description of the soul as 'neither male nor female' is notable: identity of the Self is beyond the body's characteristics. Its extreme subtlety is expressed through the image of a hair-tip divided many times.",
+   "lessons": [
+    "Respect the soul in every body, regardless of gender",
+    "Recognise how deeds shape your journey",
+    "Turn knowledge towards God"
+   ],
+   "takeaways": [
+    "Ignorance perishes; knowledge is immortal",
+    "The soul is extremely subtle",
+    "It is beyond gender",
+    "Knowing God, it is freed"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Ṣaṣṭha Adhyāya",
+   "english": "The One God Hidden in All",
+   "size": "23 verses",
+   "verses": [
+    {
+     "ref": "6.11",
+     "iast": "eko devaḥ sarvabhūteṣu gūḍhaḥ sarvavyāpī sarvabhūtāntarātmā | karmādhyakṣaḥ sarvabhūtādhivāsaḥ sākṣī cetā kevalo nirguṇaśca",
+     "translation": "One God, hidden in all beings, all-pervading, the inner Self of all beings, the overseer of actions, dwelling in all, the witness, pure consciousness, alone and beyond qualities.",
+     "explanation": "A complete theology in one verse: God is one, immanent, transcendent, witness and beyond qualities.",
+     "lesson": "Look for the hidden God in every person you meet today.",
+     "key": true,
+     "significance": "One of the clearest Upanishadic descriptions of God as indweller and witness.",
+     "deva": "एको देवः सर्वभूतेषु गूढः सर्वव्यापी सर्वभूतान्तरात्मा । कर्माध्यक्षः सर्वभूताधिवासः साक्षी चेता केवलो निर्गुणश्च"
+    },
+    {
+     "ref": "6.23",
+     "iast": "yasya deve parā bhaktiryathā deve tathā gurau | tasyaite kathitā hyarthāḥ prakāśante mahātmanaḥ",
+     "translation": "For the great soul who has supreme devotion to God, and the same devotion to the teacher, these teachings shine forth.",
+     "explanation": "The last verse of the Upanishad names bhakti and makes devotion the condition for understanding.",
+     "lesson": "Approach teachers and teachings with devotion and openness.",
+     "key": true,
+     "significance": "The first use of 'bhakti' in the principal Upanishads.",
+     "deva": "यस्य देवे परा भक्तिर्यथा देवे तथा गुरौ । तस्यैते कथिता ह्यर्थाः प्रकाशन्ते महात्मनः"
+    }
+   ],
+   "intro": "The final chapter summarises the teaching and introduces devotion to God and teacher.",
+   "events": [
+    "Some say nature, others time, is the cause; but it is the greatness of God by which the wheel of Brahman turns",
+    "One God, hidden in all beings, all-pervading, the inner Self of all, witness of deeds",
+    "There the sun does not shine; by his light all shines",
+    "Freed by knowing him through Samkhya and yoga",
+    "This teaching shines for the great soul who has supreme devotion to God and equally to the teacher"
+   ],
+   "concepts": [
+    "Ishvara as inner Self",
+    "Bhakti to God and guru",
+    "Grace"
+   ],
+   "message": "The one God hidden in all is known through devotion to God and teacher.",
+   "explanation": "The chapter gathers the threads: the cause is God, not impersonal forces; God is hidden in all; he is known through knowledge, yoga and devotion. Its closing words prepare the way for the Gita's union of knowledge and devotion.",
+   "lessons": [
+    "Recognise the divine hidden in everyone",
+    "Combine study, practice and devotion",
+    "Honour your teachers sincerely"
+   ],
+   "takeaways": [
+    "God, not time or nature, is the cause",
+    "One God is hidden in all beings",
+    "By his light all shines",
+    "Devotion to God and guru opens the teaching"
+   ]
+  }
+ ],
+ "concepts": [
+  "ishvara",
+  "brahman",
+  "atman",
+  "maya",
+  "gunas",
+  "yoga",
+  "bhakti",
+  "guru",
+  "punarjanma"
+ ],
+ "teachings": [
+  {
+   "principle": "Ask the deepest questions",
+   "ref": "1.1",
+   "simple": "What is the cause of all?",
+   "example": "Asking why, not just how",
+   "apply": "Reflect on origins and purpose"
+  },
+  {
+   "principle": "Meditation is a way of knowing",
+   "ref": "1.3",
+   "simple": "Sages saw God's power in meditation",
+   "example": "Insight arriving in silence",
+   "apply": "Meditate before big decisions"
+  },
+  {
+   "principle": "The divine is hidden within",
+   "ref": "1.15",
+   "simple": "Like oil in sesame",
+   "example": "Discovering inner strength in crisis",
+   "apply": "Draw it out through practice"
+  },
+  {
+   "principle": "Practise yoga mindfully",
+   "ref": "2.8",
+   "simple": "Upright body, gathered senses",
+   "example": "Good posture in meditation",
+   "apply": "Sit upright daily"
+  },
+  {
+   "principle": "Breathe gently",
+   "ref": "2.9",
+   "simple": "Control breath like holding restive horses",
+   "example": "Slow breathing under stress",
+   "apply": "Practise calm breathing"
+  },
+  {
+   "principle": "Choose a good place",
+   "ref": "2.10",
+   "simple": "Clean, quiet, pleasant",
+   "example": "A dedicated meditation corner",
+   "apply": "Set up a quiet space"
+  },
+  {
+   "principle": "Knowing God is the way beyond death",
+   "ref": "3.8",
+   "simple": "There is no other path",
+   "example": "Seeking direct spiritual experience",
+   "apply": "Make inner life a priority"
+  },
+  {
+   "principle": "Nature is the Lord's Maya",
+   "ref": "4.10",
+   "simple": "The world expresses divine power",
+   "example": "Wonder at nature",
+   "apply": "See the sacred in creation"
+  },
+  {
+   "principle": "The soul is beyond gender",
+   "ref": "5.10",
+   "simple": "It takes any body",
+   "example": "Respecting all people equally",
+   "apply": "Look beyond outer labels"
+  },
+  {
+   "principle": "One God hidden in all",
+   "ref": "6.11",
+   "simple": "God is the inner Self of all",
+   "example": "Kindness to strangers",
+   "apply": "Look for the divine in others"
+  },
+  {
+   "principle": "Devotion opens understanding",
+   "ref": "6.23",
+   "simple": "Supreme devotion to God and guru",
+   "example": "Learning flourishes with respect",
+   "apply": "Study with reverence"
+  }
+ ],
+ "practical": {
+  "mind": "Chapter 2 gives practical yoga: posture, gentle breath and a quiet place.",
+  "fear": "Knowing the radiant Person, one goes beyond death (3.8).",
+  "anger": "Seeing the one God in all beings (6.11) softens hostility.",
+  "attachment": "Nature is the Lord's Maya; one who knows the Lord is freed (4.10).",
+  "purpose": "To know the one God hidden in all (6.11).",
+  "discipline": "Regular yoga practice with modest signs of progress (2.13).",
+  "success": "It is God's greatness, not time or chance, that turns the wheel (6.1).",
+  "relationships": "Devotion to teachers (6.23) and respect for the soul in all bodies (5.10).",
+  "awareness": "God is the witness, pure consciousness (6.11).",
+  "death": "Knowing God, one goes beyond death; there is no other way (3.8)."
+ },
+ "summary": {
+  "points": [
+   "Seekers ask about the cause of the world",
+   "Impersonal causes are rejected",
+   "Meditation reveals God's power",
+   "God is hidden in the self like fire in wood",
+   "Yoga is practised with posture, breath and a quiet place",
+   "Rudra is one, without a second",
+   "Knowing the radiant Person one goes beyond death",
+   "Nature is Maya and God its wielder",
+   "Two birds sit on one tree",
+   "The soul is subtle and beyond gender",
+   "One God is hidden in all beings",
+   "Devotion to God and guru opens the teaching"
+  ],
+  "message": "The one God, hidden in all beings, is the cause and witness of all; knowing him through meditation and devotion, one goes beyond death.",
+  "lessons": [
+   "Meditate to know",
+   "Practise yoga steadily",
+   "See God in all",
+   "Treat nature as sacred",
+   "Cultivate devotion to God and teacher"
+  ],
+  "guide": [
+   "Sit upright and breathe gently for ten minutes daily",
+   "Recite 3.8 in the morning",
+   "Look for God in each person",
+   "Set up a quiet practice space",
+   "Read the Bhagavad Gita next"
+  ],
+  "next": [
+   "bhagavad-gita",
+   "mundaka-upanishad",
+   "katha-upanishad"
+  ]
+ }
+}
