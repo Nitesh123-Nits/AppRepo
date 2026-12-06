@@ -1,6 +1,6 @@
-# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh
+# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering
 
-Four offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse is Android only).
+Five offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse is Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -12,12 +12,14 @@ A new release is published automatically on every push that changes an app.
 | 🛒 **Kirana Khata** | Billing, stock and udhaar for a kirana shop: quick sale with barcode scan, FIFO profit, stock in, expiry alerts, PDF/WhatsApp bills, Hindi/English. Android + web |
 | 🪔 **Gyan Kosh** | Hindu scripture library: complete guides to 52 scriptures (Gita, all principal Upanishads, 18 Puranas, epics, 4 Vedas, sutras, Advaita texts), plain-English chapter summaries, Explore Wisdom, Daily Wisdom, bookmarks/highlights/notes, search and source-cited Ask the Scriptures. Android + web |
 | 😂 **Chuckle & Chisel** | Endless memes (8 categories, NSFW filtered), wisdom wall of attributed quotes by mood, swipe-up motivation reel, Java/Spring/system-design code bytes, daily dose + streak. Android + web |
+| 🤖 **AI Engineering** | Ebook *AI Engineering: From Tokens to Production*: 10 parts, 43 chapters (LLM fundamentals, prompting, embeddings, RAG, agents/MCP/A2A, evals, safety, LLMOps, fine-tuning, advanced) with diagrams, Java/Spring AI code, search, progress and dark mode. PDF edition downloadable from the web version. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/kirana-khata/
 - https://nitesh123-nits.github.io/AppRepo/chuckle-chisel/
 - https://nitesh123-nits.github.io/AppRepo/gyan-kosh/
+- https://nitesh123-nits.github.io/AppRepo/ai-engineering/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).

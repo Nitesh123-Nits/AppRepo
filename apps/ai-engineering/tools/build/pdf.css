@@ -1,0 +1,95 @@
+@page {
+  size: 130mm 230mm;
+  margin: 15mm 11mm 14mm 11mm;
+  background: #FBF8F1;
+  @top-left { content: string(part); font: 600 6.3pt Inter; color: #8C8A9E; letter-spacing: .06em; text-transform: uppercase; }
+  @top-right { content: "AI Engineering"; font: italic 6.8pt Lora; color: #8C8A9E; }
+  @bottom-center { content: counter(page); font: 600 7pt Inter; color: #3B3B98; }
+}
+@page cover { margin: 0; background: #23225A url(cover-bg.jpg) no-repeat center / cover;
+  @top-left { content: none } @top-right { content: none } @bottom-center { content: none } }
+@page partpage { background: #EEEDF7; @top-left { content: none } @top-right { content: none } }
+@page tocpage { @top-left { content: none } }
+
+html { font-family: Inter, sans-serif; font-size: 8.4pt; line-height: 1.55; color: #23263A; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* cover */
+.cover { page: cover; height: 230mm; box-sizing: border-box; padding: 20mm 13mm 16mm; color: #FBF8F1; position: relative; }
+.cover .brand { font: 600 6.6pt Inter; letter-spacing: .22em; text-transform: uppercase; color: #E3C58E; }
+.cover .ctitle { margin-top: 36mm; }
+.cover .k { font: 600 7pt Inter; letter-spacing: .3em; color: #C9C6EE; }
+.cover .t1 { font: 700 38pt/1.02 Lora; margin: 4mm 0 0; letter-spacing: -.01em; color: #FBF8F1; bookmark-level: none; }
+.cover .rule { width: 22mm; height: 1.4mm; background: #C8892B; margin: 6mm 0 5mm; border-radius: 1mm; }
+.cover .sub { font: italic 500 16pt Lora; color: #F1E6D0; }
+.cover .tag { font: 400 8.6pt/1.55 Inter; color: #D8D6F0; margin-top: 5mm; max-width: 92mm; }
+.cover .parts { position: absolute; left: 13mm; right: 13mm; bottom: 30mm; font: 500 6.2pt Inter; color: #CFCBEF; }
+.cover .parts span { display: inline-block; border: .25mm solid rgba(227,197,142,.45); border-radius: 3mm; padding: .7mm 2.2mm; margin: 0 1.2mm 1.6mm 0; }
+.cover .author { position: absolute; left: 13mm; bottom: 15mm; font: 600 8pt Inter; letter-spacing: .14em; text-transform: uppercase; color: #FBF8F1; }
+
+/* toc */
+.toc { page: tocpage; break-before: page; }
+.toch { font: 700 20pt Lora; margin: 0 0 4mm; color: #3B3B98; bookmark-level: 1; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: block; }
+.toc li a::after { content: leader('.') target-counter(attr(href), page); color: #8C8A9E; font-size: 7pt; }
+.toc li.pt { margin-top: 2.6mm; font: 700 8.4pt Lora; color: #3B3B98; }
+.toc li.pt .n { display: inline-block; width: 7mm; font: 700 7pt Inter; color: #C8892B; }
+.toc li.ch { font-size: 7.6pt; padding-left: 7mm; line-height: 1.75; }
+.toc li.ch .n { display: inline-block; width: 7mm; color: #8C8A9E; font-weight: 600; font-size: 6.8pt; }
+.toc li.fm { font: 600 8pt Lora; margin-top: 2mm; }
+
+/* part opener */
+.part { page: partpage; break-before: page; string-set: part content(text); padding-top: 22mm; }
+.part .pno { font: 700 7pt Inter; letter-spacing: .3em; color: #C8892B; string-set: part content(text); }
+.ptitle { font: 700 26pt/1.1 Lora; color: #3B3B98; margin: 3mm 0 3mm; bookmark-level: 1; }
+.ptag { font: italic 10pt Lora; color: #5A5870; margin: 0 0 10mm; }
+.plist { list-style: none; padding: 0; border-top: .3mm solid #CFCBE6; }
+.plist li { border-bottom: .3mm solid #DDDAEE; padding: 2.4mm 0; font: 500 8.6pt Inter; }
+.plist li a { display: block; }
+.plist li a::after { content: leader(' ') target-counter(attr(href), page); color: #8C8A9E; }
+.plist .n { display: inline-block; width: 9mm; color: #C8892B; font-weight: 700; }
+
+/* chapter */
+.chapter { break-before: page; }
+.chk { font: 600 6.3pt Inter; letter-spacing: .14em; text-transform: uppercase; color: #C8892B; }
+.cht { font: 700 16pt/1.15 Lora; color: #23263A; margin: 1.5mm 0 4mm; padding-bottom: 3mm; border-bottom: .5mm solid #3B3B98; bookmark-level: 2; }
+.cht .num { color: #3B3B98; margin-right: 2.5mm; }
+.fm .cht { bookmark-level: 1; }
+h3 { font: 700 10.4pt Lora; color: #3B3B98; margin: 5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.4mm; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 2.6mm; padding-left: 4.5mm; }
+li { margin-bottom: .9mm; }
+strong { color: #1B1D30; font-weight: 650; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 7pt; background: #EFEBE0; padding: .2mm .8mm; border-radius: .6mm; }
+
+/* tables */
+.tbl { margin: 2mm 0 3.5mm; }
+table { width: 100%; border-collapse: collapse; font-size: 7.1pt; line-height: 1.42; }
+thead { display: table-header-group; }
+th { text-align: left; font-weight: 700; color: #3B3B98; background: #ECEAF6; padding: 1.4mm 1.6mm; border-bottom: .4mm solid #3B3B98; }
+td { padding: 1.3mm 1.6mm; border-bottom: .25mm solid #E3DFD2; vertical-align: top; }
+tr { break-inside: avoid; }
+td code, th code { font-size: 6.4pt; }
+
+/* code */
+pre.code { position: relative; font: 6.6pt/1.5 "DejaVu Sans Mono", monospace; border-radius: 1.6mm; padding: 3.2mm 3mm 2.6mm;
+  margin: 2mm 0 3.5mm; break-inside: avoid; white-space: pre-wrap; word-break: break-word; border-left: .9mm solid #3B3B98; }
+pre.code code { background: none; padding: 0; font-size: inherit; }
+pre.code .lang { position: absolute; top: .9mm; right: 2mm; font: 600 5.4pt Inter; letter-spacing: .12em; text-transform: uppercase; color: #9A96B5; }
+
+/* diagrams */
+figure.diagram { margin: 2.5mm 0 4mm; padding: 3mm 3mm 2mm; background: #F3F1FA; border-radius: 2mm; break-inside: avoid; }
+figure.diagram figcaption { font: 700 6.6pt Inter; letter-spacing: .12em; text-transform: uppercase; color: #3B3B98; margin-bottom: 2mm; }
+figure.diagram svg { display: block; width: 100%; }
+
+/* callouts */
+.callout { margin: 3mm 0 4mm; padding: 2.6mm 3.2mm 1mm; border-radius: 1.8mm; break-inside: avoid; }
+.callout .label { font: 700 6.2pt Inter; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1.2mm; }
+.callout.key { background: #ECEAF6; border-left: .9mm solid #3B3B98; } .callout.key .label { color: #3B3B98; }
+.callout.pitfall { background: #F7EEDC; border-left: .9mm solid #C8892B; } .callout.pitfall .label { color: #A86F1C; }
+.callout.tldr { background: #FFFFFF; border: .35mm solid #CFCBE6; } .callout.tldr .label { color: #23263A; }
+.callout.tldr ul { padding-left: 4mm; }
+
+.flowh { display: none; }
