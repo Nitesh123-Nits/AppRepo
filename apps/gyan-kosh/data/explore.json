@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {"id": "meaning-of-life", "q": "What is the meaning of life?", "concepts": ["dharma", "moksha", "karma-yoga"],
+      "scripture": [
+        {"text": "Choose the good (shreyas) over the merely pleasant (preyas); the wise do so, the foolish choose the pleasant.", "ref": ["katha-upanishad", "1.2", "Katha 1.2.2"]},
+        {"text": "Act according to your duty without attachment to results, and so attain the highest.", "ref": ["bhagavad-gita", "3", "Gita 3.19"]},
+        {"text": "Live fully and actively, knowing that everything is pervaded by the Lord; do not covet.", "ref": ["isha-upanishad", "1-3", "Isha 1–2"]}
+      ],
+      "traditional": "Hindu tradition speaks of four aims of life (purusharthas): dharma (righteousness), artha (prosperity), kama (fulfilment of desire) and moksha (liberation). The first three are legitimate when guided by dharma; moksha is the highest.",
+      "schools": "Advaita: the purpose is to realise one's identity with Brahman. Vishishtadvaita and Dvaita: the purpose is loving service of God, culminating in eternal communion with him after liberation.",
+      "modern": "Many modern teachers frame it as growth from self-centred living towards contribution, inner freedom and connection — living by one's values while recognising a deeper reality."},
+    {"id": "who-am-i", "q": "Who am I?", "concepts": ["atman", "ahankara", "turiya"],
+      "scripture": [
+        {"text": "You are not earth, water, fire, air or space; know yourself as the witness of these, consciousness itself.", "ref": ["ashtavakra-gita", "1", "Ashtavakra 1.3"]},
+        {"text": "The body is the field; the one who knows it is the knower of the field.", "ref": ["bhagavad-gita", "13", "Gita 13.1"]},
+        {"text": "The Self is the fourth — peaceful, auspicious and non-dual — beyond waking, dream and sleep.", "ref": ["mandukya-upanishad", "7", "Mandukya 7"]}
+      ],
+      "traditional": "The Upanishadic method is to separate the seer from what is seen. Whatever can be observed — body, thoughts, emotions, roles — is not the observer. The 'I' that remains is the Self.",
+      "schools": "Advaita: I am Brahman, pure consciousness. Vishishtadvaita: I am an eternal soul, a part of God's body, essentially his servant. Dvaita: I am an eternal soul, distinct from God and dependent on him.",
+      "modern": "Ramana Maharshi popularised 'self-inquiry': trace the thought 'I' back to its source rather than accepting any description. Many find this a practical way to loosen identification with roles and moods."},
+    {"id": "what-is-soul", "q": "What is the soul?", "concepts": ["atman", "punarjanma"],
+      "scripture": [
+        {"text": "It is never born and never dies; it is not slain when the body is slain.", "ref": ["bhagavad-gita", "2", "Gita 2.20"]},
+        {"text": "An eternal part of me becomes the living soul in the world of life.", "ref": ["bhagavad-gita", "15", "Gita 15.7"]},
+        {"text": "A Person the size of a thumb dwells in the heart — the lord of past and future.", "ref": ["katha-upanishad", "2.1", "Katha 2.1.12–13"]}
+      ],
+      "traditional": "The soul (Atman or jiva) is the conscious, eternal principle in every being. It is not material, cannot be cut, burnt or wetted, and takes bodies according to karma.",
+      "schools": "Advaita: the individual soul is Brahman appearing as limited through ignorance. Vishishtadvaita: souls are many, real and eternal, forming God's body. Dvaita: souls are many, eternally distinct from God and from each other.",
+      "modern": "Modern explanations often describe the soul as pure awareness — that which is conscious of thoughts and sensations — while noting that this is a spiritual claim, not something science measures."},
+    {"id": "after-death", "q": "What happens after death?", "concepts": ["punarjanma", "samsara", "moksha"],
+      "scripture": [
+        {"text": "As a person casts off worn-out clothes and puts on new ones, the embodied Self casts off worn-out bodies and enters new ones.", "ref": ["bhagavad-gita", "2", "Gita 2.22"]},
+        {"text": "Whatever state one remembers at the end, to that one goes, having always been absorbed in it.", "ref": ["bhagavad-gita", "8", "Gita 8.6"]},
+        {"text": "When all desires in the heart are released, the mortal becomes immortal and attains Brahman here.", "ref": ["katha-upanishad", "2.3", "Katha 2.3.14"]}
+      ],
+      "traditional": "After death, the subtle body carries the soul with its impressions to a new birth, determined by karma and one's dominant tendencies. Liberated souls do not return. The Garuda Purana and other texts describe intermediate journeys and rites.",
+      "schools": "All Vedanta schools accept rebirth. Advaita holds that a person who realises Brahman is liberated even before death and is not reborn. Theistic schools describe the liberated soul going to the Lord's abode (Vaikuntha) to live in his presence.",
+      "modern": "Many modern teachers emphasise the practical implication: live now in a way you would be at peace with at the end, since habits of mind shape what we become."},
+    {"id": "liberation", "q": "What is liberation?", "concepts": ["moksha", "jnana", "bhakti"],
+      "scripture": [
+        {"text": "Bondage is when the mind desires or grieves, rejects or accepts; liberation is when it does not.", "ref": ["ashtavakra-gita", "8", "Ashtavakra 8.1"]},
+        {"text": "Abandoning all dharmas, take refuge in me alone; I will free you from all sins.", "ref": ["bhagavad-gita", "18", "Gita 18.66"]},
+        {"text": "When the knots of the heart are cut, the mortal becomes immortal here.", "ref": ["katha-upanishad", "2.3", "Katha 2.3.14–15"]}
+      ],
+      "traditional": "Moksha is release from the cycle of birth and death and from all suffering — the fourth and highest aim of life.",
+      "schools": "Advaita: recognising one's identity with Brahman; possible while living (jivanmukti). Vishishtadvaita: attained by devotion and surrender, it is eternal blissful service of Narayana. Dvaita: attained by God's grace, souls enjoy bliss in his presence according to their nature.",
+      "modern": "Modern interpretations often describe liberation psychologically as freedom from compulsive craving, fear and ego — while traditional teachers insist it is more than a psychological state."},
+    {"id": "control-mind", "q": "How can I control my mind?", "concepts": ["dhyana", "vairagya", "yoga"],
+      "scripture": [
+        {"text": "The mind is restless and hard to control, but it is restrained by practice and detachment.", "ref": ["bhagavad-gita", "6", "Gita 6.35"]},
+        {"text": "Know the intellect as the charioteer and the mind as the reins.", "ref": ["katha-upanishad", "1.3", "Katha 1.3.3"]},
+        {"text": "When the senses and mind are still and the intellect does not waver, that is the highest state.", "ref": ["katha-upanishad", "2.3", "Katha 2.3.10"]}
+      ],
+      "traditional": "Traditional practice combines regular meditation, moderation in food and sleep, good company, study and the cultivation of detachment. Patanjali's Yoga Sutras define yoga as the stilling of the mind's movements.",
+      "schools": "The Gita and Patanjali stress practice and detachment. The Ashtavakra Gita warns that forced control can backfire, recommending resting as the witness. Bhakti traditions emphasise fixing the mind on God through remembrance and chanting.",
+      "modern": "Modern teachers often present this as attention training: noticing when the mind wanders and gently returning, without self-criticism. This is spiritual practice, not a substitute for professional help with mental health."},
+    {"id": "atman-brahman", "q": "What is the difference between Atman and Brahman?", "concepts": ["atman", "brahman", "advaita", "vishishtadvaita", "dvaita"],
+      "scripture": [
+        {"text": "This Self is Brahman.", "ref": ["mandukya-upanishad", "1-2", "Mandukya 2"]},
+        {"text": "One who sees all beings in the Self and the Self in all beings hates no one.", "ref": ["isha-upanishad", "4-8", "Isha 6"]},
+        {"text": "An eternal part of me becomes the living soul.", "ref": ["bhagavad-gita", "15", "Gita 15.7"]}
+      ],
+      "traditional": "Atman refers to the Self within the individual; Brahman to the ultimate reality of everything. The great statements (mahavakyas) — 'tat tvam asi', 'aham brahmasmi', 'ayam atma brahma' — link them.",
+      "schools": "This is the key question dividing Vedanta. Advaita: no real difference — Atman is Brahman. Vishishtadvaita: Atman is a real, distinct part of Brahman, inseparable like a body from its soul. Dvaita: Atman is eternally different from Brahman (Vishnu), though dependent on him. These views should not be merged into one.",
+      "modern": "A common modern image is a wave and the ocean: Advaita says the wave is wholly water; theistic schools stress that the wave is real, distinct and dependent."},
+    {"id": "karma-vs-bhakti", "q": "What is the difference between Karma Yoga and Bhakti Yoga?", "concepts": ["karma-yoga", "bhakti"],
+      "scripture": [
+        {"text": "Your right is to action alone, never to its fruits.", "ref": ["bhagavad-gita", "2", "Gita 2.47"]},
+        {"text": "Whoever offers me with devotion a leaf, a flower, a fruit or water, I accept.", "ref": ["bhagavad-gita", "9", "Gita 9.26"]},
+        {"text": "If you cannot fix the mind on me, practise; if not, work for me; if not, give up the fruits of action.", "ref": ["bhagavad-gita", "12", "Gita 12.8–11"]}
+      ],
+      "traditional": "Karma yoga transforms one's motive in work — acting without attachment to results. Bhakti yoga transforms one's heart — loving and surrendering to God. The Gita weaves them together: work offered to God is both.",
+      "schools": "Advaita treats karma yoga and bhakti as means that purify the mind for knowledge. Vishishtadvaita and Dvaita treat devotion as the central path, with action performed as worship.",
+      "modern": "A simple way to see it: karma yoga asks 'How am I acting?', bhakti asks 'For whom am I acting?'. Many people practise both."}
+  ]
+}

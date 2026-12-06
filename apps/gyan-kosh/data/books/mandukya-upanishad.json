@@ -1,0 +1,344 @@
+{
+ "id": "mandukya-upanishad",
+ "title": "Mandukya Upanishad",
+ "sanskrit": "māṇḍūkyopaniṣad",
+ "subtitle": "Om and the Four States of Consciousness",
+ "category": "upanishads",
+ "status": "complete",
+ "division": "Mantras",
+ "structure": "12 prose mantras, belonging to the Atharvaveda. It has no chapters; the sections below follow its natural divisions. Gaudapada's Mandukya Karika (215 verses in 4 chapters) is a separate, later work closely tied to it.",
+ "numbering": "Mantra numbers 1–12 as commonly printed.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Mandukya is the shortest of the principal Upanishads — twelve short prose passages. It analyses the sacred syllable Om and maps it onto three states of experience (waking, dreaming, deep sleep) and a fourth, Turiya, which is the Self itself.",
+  "composition": "It belongs to the Atharvaveda. Its author is unknown; it is regarded as shruti. Its precise date is uncertain and is generally thought to be later than the oldest Upanishads.",
+  "background": "The Upanishad builds on older reflection on Om and on the states of consciousness found in the Brihadaranyaka and Chandogya. The sage Gaudapada (traditionally the teacher of Shankara's teacher) wrote the Karika on it, which became a foundational text of Advaita Vedanta.",
+  "importance": "The Muktika Upanishad says that the Mandukya alone is enough for liberation. It is central to Advaita, though Dvaita and other schools also comment on it and read it theistically.",
+  "message": "Om is all that exists; the Self has four aspects — waking, dream, deep sleep and Turiya — and the fourth, pure non-dual awareness, is the Self to be realised.",
+  "approach": "Read slowly and test the teaching against your own experience of waking, dreaming and sleep. Recognise that Advaita and theistic schools interpret Turiya differently."
+ },
+ "chapters": [
+  {
+   "id": "1-2",
+   "num": "Mantras 1–2",
+   "original": "Oṅkāra and Brahman",
+   "english": "Om Is All; the Self Is Brahman",
+   "size": "2 mantras",
+   "intro": "The opening sets out the claim: Om is everything, in all times and beyond time, and this Self is Brahman.",
+   "events": [
+    "Om is all this: past, present and future are Om, and whatever is beyond the three times is also Om.",
+    "All this is Brahman; this Self is Brahman; this Self has four quarters (padas)."
+   ],
+   "concepts": [
+    "Om as symbol of the whole",
+    "Atman = Brahman (mahavakya)",
+    "Four quarters of the Self"
+   ],
+   "message": "The sound Om stands for the totality of existence, and the Self is that totality.",
+   "verses": [
+    {
+     "ref": "1",
+     "iast": "omityetadakṣaramidaṃ sarvaṃ tasyopavyākhyānaṃ bhūtaṃ bhavadbhaviṣyaditi sarvamoṅkāra eva | yaccānyattrikālātītaṃ tadapyoṅkāra eva",
+     "translation": "Om — this syllable is all this. Here is its explanation: what was, what is and what will be — all is Om. And whatever else lies beyond the three times, that too is Om.",
+     "explanation": "Om is presented not as one sound among many but as a symbol of everything, including what is beyond time.",
+     "lesson": "Chant or reflect on Om as a reminder of the wholeness behind all change.",
+     "key": true,
+     "significance": "The basis for the central place of Om in Hindu practice.",
+     "deva": "ओमित्येतदक्षरमिदं सर्वं तस्योपव्याख्यानं भूतं भवद्भविष्यदिति सर्वमोङ्कार एव । यच्चान्यत्त्रिकालातीतं तदप्योङ्कार एव"
+    },
+    {
+     "ref": "2",
+     "iast": "sarvaṃ hyetadbrahmāyamātmā brahma so'yamātmā catuṣpāt",
+     "translation": "All this is indeed Brahman. This Self is Brahman. This Self has four quarters.",
+     "explanation": "'Ayam atma brahma' — 'this Self is Brahman' — is one of the four great statements (mahavakyas) of the Upanishads. The 'four quarters' are explained in the following mantras.",
+     "lesson": "Consider that your inmost awareness is not separate from the whole of reality.",
+     "key": true,
+     "significance": "Contains the mahavakya 'ayam ātmā brahma'.",
+     "deva": "सर्वं ह्येतद्ब्रह्मायमात्मा ब्रह्म सोऽयमात्मा चतुष्पात्"
+    }
+   ],
+   "explanation": "Two short mantras carry the whole thesis. The rest of the Upanishad unpacks 'four quarters' — not four parts like a pie, but four ways of viewing the one Self, the last being the Self as it is.",
+   "lessons": [
+    "Use Om as a focus for meditation.",
+    "Reflect on what remains constant through every experience.",
+    "Hold the idea that the Self and the whole are not two."
+   ],
+   "takeaways": [
+    "Om is all.",
+    "This Self is Brahman.",
+    "The Self has four quarters."
+   ]
+  },
+  {
+   "id": "3-6",
+   "num": "Mantras 3–6",
+   "original": "Vaiśvānara, Taijasa, Prājña",
+   "english": "Waking, Dream and Deep Sleep",
+   "size": "4 mantras",
+   "intro": "The first three quarters correspond to the three states everyone experiences daily.",
+   "events": [
+    "First quarter, Vaishvanara: the waking state, conscious of outer objects, with seven limbs and nineteen mouths, enjoying gross objects.",
+    "Second quarter, Taijasa: the dream state, conscious of inner objects, enjoying subtle objects.",
+    "Third quarter, Prajna: deep sleep, where one desires nothing and sees no dream; a unified mass of consciousness, full of bliss.",
+    "Prajna is described as the lord of all, all-knowing, the inner controller and source of all beings."
+   ],
+   "concepts": [
+    "Jagrat — waking",
+    "Svapna — dream",
+    "Sushupti — deep sleep",
+    "Ishvara as the cosmic counterpart of deep sleep"
+   ],
+   "message": "The same Self passes through waking, dreaming and sleep, yet is not limited by any of them.",
+   "verses": [
+    {
+     "ref": "3",
+     "iast": "jāgaritasthāno bahiṣprajñaḥ saptāṅga ekonaviṃśatimukhaḥ sthūlabhugvaiśvānaraḥ prathamaḥ pādaḥ",
+     "translation": "The first quarter is Vaishvanara, whose field is the waking state, who is conscious of what is outside, has seven limbs and nineteen mouths, and enjoys gross objects.",
+     "explanation": "The nineteen 'mouths' are traditionally the five senses, five organs of action, five vital airs, and mind, intellect, ego and memory-stuff (chitta). The seven limbs refer to a cosmic image from the Chandogya Upanishad.",
+     "lesson": "Notice that waking life is only one of your states of experience.",
+     "key": false,
+     "deva": "जागरितस्थानो बहिष्प्रज्ञः सप्ताङ्ग एकोनविंशतिमुखः स्थूलभुग्वैश्वानरः प्रथमः पादः"
+    },
+    {
+     "ref": "5",
+     "iast": "yatra supto na kañcana kāmaṃ kāmayate na kañcana svapnaṃ paśyati tatsuṣuptam | suṣuptasthāna ekībhūtaḥ prajñānaghana evānandamayo hyānandabhuk cetomukhaḥ prājñastṛtīyaḥ pādaḥ",
+     "translation": "Where the sleeper desires nothing and sees no dream, that is deep sleep. The third quarter is Prajna, whose field is deep sleep — unified, a mass of consciousness, made of bliss, enjoying bliss, the doorway to knowing.",
+     "explanation": "In deep sleep, all division disappears, and we wake saying 'I slept happily'. This hints that peace does not depend on objects.",
+     "lesson": "Remember that your deepest rest comes when wanting stops.",
+     "key": false,
+     "deva": "यत्र सुप्तो न कञ्चन कामं कामयते न कञ्चन स्वप्नं पश्यति तत्सुषुप्तम् । सुषुप्तस्थान एकीभूतः प्रज्ञानघन एवानन्दमयो ह्यानन्दभुक् चेतोमुखः प्राज्ञस्तृतीयः पादः"
+    }
+   ],
+   "explanation": "The method is to use ordinary experience as evidence. Each night we pass through all three states. Since we exist through all of them, we cannot be identified with any one. Theistic readers emphasise mantra 6, which presents Prajna as the Lord of all; Advaita sees the three as appearances in the one Self.",
+   "lessons": [
+    "Observe the transitions between waking and sleep.",
+    "Notice that peace in deep sleep has no external cause.",
+    "Recognise that you are present across all states."
+   ],
+   "takeaways": [
+    "Waking is Vaishvanara.",
+    "Dream is Taijasa.",
+    "Deep sleep is Prajna, full of bliss.",
+    "The Self underlies all three."
+   ]
+  },
+  {
+   "id": "7",
+   "num": "Mantra 7",
+   "original": "Turīya",
+   "english": "The Fourth: Pure Awareness",
+   "size": "1 mantra",
+   "intro": "The heart of the Upanishad: the fourth, which is not a state at all but the Self that underlies all states.",
+   "events": [
+    "The fourth is described by negation: not inward-knowing, not outward-knowing, not both, not a mass of consciousness, not knowing, not unknowing.",
+    "It is unseen, beyond dealings, ungraspable, without marks, unthinkable, indescribable.",
+    "Its essence is the awareness of the one Self; it is the stilling of the world, peaceful, auspicious and non-dual.",
+    "That is the Self; that is to be known."
+   ],
+   "concepts": [
+    "Turiya — the fourth",
+    "Neti neti — description by negation",
+    "Advaita — non-duality",
+    "Prapanchopashama — cessation of the world-appearance"
+   ],
+   "message": "The Self is pure, peaceful, non-dual awareness, beyond all three states.",
+   "verses": [
+    {
+     "ref": "7",
+     "iast": "nāntaḥprajñaṃ na bahiṣprajñaṃ nobhayataḥprajñaṃ na prajñānaghanaṃ na prajñaṃ nāprajñam | adṛṣṭamavyavahāryamagrāhyamalakṣaṇamacintyamavyapadeśyamekātmapratyayasāraṃ prapañcopaśamaṃ śāntaṃ śivamadvaitaṃ caturthaṃ manyante sa ātmā sa vijñeyaḥ",
+     "translation": "Not conscious of the inner, not conscious of the outer, not conscious of both; not a mass of consciousness, not knowing, not unknowing; unseen, beyond use, ungraspable, without marks, unthinkable, indescribable; its essence is the awareness of the one Self; the end of the world of appearances; peaceful, auspicious, non-dual — this they consider the fourth. That is the Self. That is to be known.",
+     "explanation": "Every description is stripped away until only pure, non-dual awareness is left. 'Shantam shivam advaitam' — peaceful, auspicious, non-dual — became a classic description of the Absolute.",
+     "lesson": "Rest for a moment in simple awareness, without focusing on any object.",
+     "key": true,
+     "significance": "The central passage of the Upanishad and a foundation of Advaita Vedanta.",
+     "deva": "नान्तःप्रज्ञं न बहिष्प्रज्ञं नोभयतःप्रज्ञं न प्रज्ञानघनं न प्रज्ञं नाप्रज्ञम् । अदृष्टमव्यवहार्यमग्राह्यमलक्षणमचिन्त्यमव्यपदेश्यमेकात्मप्रत्ययसारं प्रपञ्चोपशमं शान्तं शिवमद्वैतं चतुर्थं मन्यन्ते स आत्मा स विज्ञेयः"
+    }
+   ],
+   "explanation": "Turiya is called 'the fourth' only in relation to the three states; in itself it is not another state but their ground. Advaita takes it as the non-dual Brahman. Dvaita reads it as the Lord (Vishnu) beyond the three states, distinct from the soul. The practical pointer is to notice the awareness that is present in every experience.",
+   "lessons": [
+    "Practise noticing awareness itself, not only its contents.",
+    "Let go of labels during meditation.",
+    "Remember peace is your nature, not something to acquire."
+   ],
+   "takeaways": [
+    "Turiya is beyond waking, dream and sleep.",
+    "It is described by negation.",
+    "It is peaceful, auspicious and non-dual.",
+    "That is the Self to be known."
+   ]
+  },
+  {
+   "id": "8-12",
+   "num": "Mantras 8–12",
+   "original": "Oṅkāra Mātrā",
+   "english": "The Letters of Om",
+   "size": "5 mantras",
+   "intro": "The Upanishad returns to Om, mapping its sounds A, U and M onto the three states, and its silence onto the fourth.",
+   "events": [
+    "'A' corresponds to waking (Vaishvanara), being first and pervasive.",
+    "'U' corresponds to dream (Taijasa), being intermediate.",
+    "'M' corresponds to deep sleep (Prajna), being the measure into which the others merge.",
+    "The partless (amatra) — the silence after Om — is the fourth: beyond use, the end of the world-appearance, auspicious, non-dual.",
+    "One who knows this enters the Self by the Self."
+   ],
+   "concepts": [
+    "A-U-M as the three states",
+    "Amatra — the silence beyond sound",
+    "Meditation on Om"
+   ],
+   "message": "Om, with the silence that follows it, is a complete map of consciousness and a path to the Self.",
+   "verses": [
+    {
+     "ref": "12",
+     "iast": "amātraścaturtho'vyavahāryaḥ prapañcopaśamaḥ śivo'dvaita evamoṅkāra ātmaiva saṃviśatyātmanātmānaṃ ya evaṃ veda",
+     "translation": "The partless is the fourth — beyond use, the stilling of the world, auspicious, non-dual. Thus Om is the Self itself. One who knows this enters the Self through the Self.",
+     "explanation": "The silence after Om points to Turiya. Meditation on Om thus moves from sound to silence, from the three states to the fourth.",
+     "lesson": "When chanting Om, rest in the silence that follows.",
+     "key": true,
+     "significance": "Gives the practical method of meditation on Om that gave this Upanishad its importance.",
+     "deva": "अमात्रश्चतुर्थोऽव्यवहार्यः प्रपञ्चोपशमः शिवोऽद्वैत एवमोङ्कार आत्मैव संविशत्यात्मनात्मानं य एवं वेद"
+    }
+   ],
+   "explanation": "These mantras turn the philosophy into a meditation practice. Chanting A-U-M traces the three states; the silence afterwards points to the fourth. The Upanishad ends where it began — Om is the Self — but now the reader has a practical way to approach it.",
+   "lessons": [
+    "Chant Om slowly and notice the three sounds.",
+    "Rest attention in the silence afterwards.",
+    "Use the practice to remember the unity behind experiences."
+   ],
+   "takeaways": [
+    "A, U and M map onto the three states.",
+    "The silence is the fourth.",
+    "Om is the Self.",
+    "The knower enters the Self through the Self."
+   ]
+  }
+ ],
+ "concepts": [
+  "atman",
+  "brahman",
+  "turiya",
+  "advaita",
+  "maya",
+  "moksha",
+  "dhyana"
+ ],
+ "teachings": [
+  {
+   "principle": "Om is all.",
+   "ref": "1",
+   "simple": "Om symbolises the whole of existence.",
+   "example": "Using Om as a focus to quieten the mind.",
+   "apply": "Begin meditation with three slow Oms."
+  },
+  {
+   "principle": "This Self is Brahman.",
+   "ref": "2",
+   "simple": "Your deepest awareness is one with reality.",
+   "example": "Feeling connected rather than isolated.",
+   "apply": "Reflect on 'ayam atma brahma' quietly."
+  },
+  {
+   "principle": "You are present in all three states.",
+   "ref": "3–5",
+   "simple": "Waking, dream and sleep come and go; you remain.",
+   "example": "Noticing that the same 'I' wakes from every dream.",
+   "apply": "Observe the moment of waking each morning."
+  },
+  {
+   "principle": "Peace does not depend on objects.",
+   "ref": "5",
+   "simple": "Deep sleep is blissful though nothing is present.",
+   "example": "Feeling rested after dreamless sleep.",
+   "apply": "Look for contentment that needs nothing."
+  },
+  {
+   "principle": "The Self is beyond description.",
+   "ref": "7",
+   "simple": "It is known by stripping away what it is not.",
+   "example": "Realising you are not your thoughts or roles.",
+   "apply": "Practise 'not this' on passing thoughts."
+  },
+  {
+   "principle": "Peaceful, auspicious, non-dual.",
+   "ref": "7",
+   "simple": "This is the nature of the Self.",
+   "example": "A moment of deep calm in meditation.",
+   "apply": "Use 'shantam shivam advaitam' as a reminder."
+  },
+  {
+   "principle": "Rest in the silence after Om.",
+   "ref": "12",
+   "simple": "Silence points to the fourth.",
+   "example": "The stillness that follows chanting.",
+   "apply": "Sit for a minute in silence after chanting."
+  },
+  {
+   "principle": "Dream shows the mind creating its own world.",
+   "ref": "4",
+   "simple": "In dream the mind produces a whole world from within.",
+   "example": "Waking from a vivid dream and realising it was all your own mind.",
+   "apply": "Notice how much of your stress is built from inner imagery."
+  },
+  {
+   "principle": "The same Self is the lord of all states.",
+   "ref": "6",
+   "simple": "Prajna is called the source and inner controller of all.",
+   "example": "Feeling a deeper steadiness beneath changing moods.",
+   "apply": "Remember the steady ground beneath shifting experiences."
+  },
+  {
+   "principle": "Know the Self — that is the goal.",
+   "ref": "7",
+   "simple": "'That is the Self; that is to be known.'",
+   "example": "Treating self-knowledge as the centre of spiritual life.",
+   "apply": "Give a few minutes daily to the question 'what is aware?'"
+  }
+ ],
+ "practical": {
+  "mind": "Meditation on Om (8–12) gives the mind a simple, layered focus that ends in silence.",
+  "fear": "Recognising the Self as untouched by any state (7) reduces identification with passing fears.",
+  "anger": "Witnessing awareness (7) creates space between a trigger and a reaction.",
+  "attachment": "Deep sleep shows peace without objects (5), weakening the belief that happiness depends on things.",
+  "purpose": "'That is the Self; that is to be known' (7) states the purpose of the inner life.",
+  "discipline": "Regular Om meditation is the practice the text itself recommends.",
+  "success": "Success and failure belong to the waking state; the Self is beyond it (3, 7).",
+  "relationships": "Seeing the same awareness in others encourages respect.",
+  "awareness": "The whole Upanishad is a method for self-awareness through the four quarters.",
+  "death": "Like sleep, death affects the states, not the witnessing Self (interpretation common in Advaita)."
+ },
+ "summary": {
+  "points": [
+   "Om is all, including what is beyond time.",
+   "This Self is Brahman.",
+   "The Self has four quarters.",
+   "Waking is Vaishvanara.",
+   "Dream is Taijasa.",
+   "Deep sleep is Prajna, a mass of bliss.",
+   "Turiya is beyond all three.",
+   "Turiya is peaceful, auspicious and non-dual.",
+   "A, U and M correspond to the three states.",
+   "The silence of Om is the fourth.",
+   "The knower enters the Self through the Self."
+  ],
+  "message": "Through the analysis of Om and the states of consciousness, know the Self as the peaceful, non-dual fourth.",
+  "lessons": [
+   "You are present in every state.",
+   "Peace is your nature.",
+   "The Self is beyond description.",
+   "Om is a complete meditation.",
+   "Rest in awareness itself."
+  ],
+  "guide": [
+   "Chant Om three times each morning.",
+   "Notice the moment of waking.",
+   "During the day, pause to notice awareness.",
+   "Before sleep, reflect on letting go of all states.",
+   "Read Gaudapada's Karika next for depth."
+  ],
+  "next": [
+   "ashtavakra-gita",
+   "katha-upanishad",
+   "isha-upanishad"
+  ]
+ }
+}

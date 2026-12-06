@@ -1,6 +1,6 @@
-# Market Pulse · Kirana Khata · Chuckle & Chisel
+# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh
 
-Three offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse is Android only).
+Four offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse is Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -10,12 +10,14 @@ A new release is published automatically on every push that changes an app.
 |---|---|
 | 📈 **Market Pulse** | Daily Indian market briefing: Nifty call from a transparent signal model, India/world indices, FII/DII, IPOs with GMP and apply/avoid verdicts, stock search with charts and fundamentals. Android only |
 | 🛒 **Kirana Khata** | Billing, stock and udhaar for a kirana shop: quick sale with barcode scan, FIFO profit, stock in, expiry alerts, PDF/WhatsApp bills, Hindi/English. Android + web |
+| 🪔 **Gyan Kosh** | Hindu scripture library: chapter-by-chapter guides (Bhagavad Gita, Isha, Katha, Mandukya Upanishads, Ashtavakra Gita; 52 scriptures catalogued), authentic Sanskrit verses with meanings, Explore Wisdom, Daily Wisdom, bookmarks/highlights/notes, search and source-cited Ask the Scriptures. Android + web |
 | 😂 **Chuckle & Chisel** | Endless memes (8 categories, NSFW filtered), wisdom wall of attributed quotes by mood, swipe-up motivation reel, Java/Spring/system-design code bytes, daily dose + streak. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/kirana-khata/
 - https://nitesh123-nits.github.io/AppRepo/chuckle-chisel/
+- https://nitesh123-nits.github.io/AppRepo/gyan-kosh/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -34,6 +36,7 @@ scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ 
 .github/workflows/     build.yml → APKs + Release · pages.yml → web versions · market-data.yml → Market Pulse data
 ```
 `apps/kirana-khata` has its own unit and IndexedDB tests (`cd apps/kirana-khata && npm ci && npm test`), run in CI by `kirana-tests.yml`.
+`apps/gyan-kosh` content is JSON in `apps/gyan-kosh/data/`; `python3 apps/gyan-kosh/tools/build_content.py` adds Devanagari and validates every reference (run in CI by `gyan-content.yml`).
 `apps/storefront` (nk.books) is web-only for now and is not built as a native app.
 
 ## Build locally (optional, Node 24+)

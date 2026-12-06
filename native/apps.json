@@ -1,5 +1,6 @@
 [
   {"id": "market-pulse", "name": "Market Pulse", "file": "Market-Pulse", "appId": "io.github.nitesh123nits.marketpulse", "glyph": "MP", "c1": "#10b981", "c2": "#22d3ee", "platforms": ["android"], "nativeHttp": true},
   {"id": "kirana-khata", "name": "Kirana Khata", "file": "Kirana-Khata", "appId": "io.github.nitesh123nits.kiranakhata", "glyph": "KK", "c1": "#0e7a4b", "c2": "#e8860c", "platforms": ["android"], "camera": true, "storage": true},
-  {"id": "chuckle-chisel", "name": "Chuckle and Chisel", "file": "Chuckle-Chisel", "appId": "io.github.nitesh123nits.chucklechisel", "glyph": "CC", "c1": "#ffd60a", "c2": "#2b59ff", "platforms": ["android"], "nativeHttp": true}
+  {"id": "chuckle-chisel", "name": "Chuckle and Chisel", "file": "Chuckle-Chisel", "appId": "io.github.nitesh123nits.chucklechisel", "glyph": "CC", "c1": "#ffd60a", "c2": "#2b59ff", "platforms": ["android"], "nativeHttp": true},
+  {"id": "gyan-kosh", "name": "Gyan Kosh", "file": "Gyan-Kosh", "appId": "io.github.nitesh123nits.gyankosh", "glyph": "GK", "c1": "#7a2430", "c2": "#c9772a", "platforms": ["android"]}
 ]

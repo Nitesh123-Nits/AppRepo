@@ -1,6 +1,6 @@
 name: Build native apps
 
-# Builds the Android apps for Market Pulse, Kirana Khata and Chuckle & Chisel
+# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel and Gyan Kosh
 # (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
@@ -57,14 +57,15 @@ jobs:
       - name: Release notes
         run: |
           {
-          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel: $VERSION"
-          echo "Three Android apps. Pick the APK:"
+          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh: $VERSION"
+          echo "Four Android apps. Pick the APK:"
           echo
           echo "| App | 📱 Android |"
           echo "|---|---|"
           echo "| **Market Pulse** | \`Market-Pulse-Android-$VERSION.apk\` |"
           echo "| **Kirana Khata** | \`Kirana-Khata-Android-$VERSION.apk\` |"
           echo "| **Chuckle & Chisel** | \`Chuckle-Chisel-Android-$VERSION.apk\` |"
+          echo "| **Gyan Kosh** | \`Gyan-Kosh-Android-$VERSION.apk\` |"
           echo
           echo "**Install**"
           echo "- **Android:** open the APK on your phone → allow \"Install unknown apps\" → Install. Later versions install over it and keep your data."
@@ -75,7 +76,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: Market Pulse · Kirana Khata · Chuckle & Chisel ${{ env.VERSION }}
+          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*
