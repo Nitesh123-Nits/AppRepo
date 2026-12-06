@@ -1,0 +1,340 @@
+{
+ "id": "brahma-purana",
+ "title": "Brahma Purana",
+ "sanskrit": "brahmapurāṇa",
+ "subtitle": "The First of the Mahapuranas",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Section",
+ "structure": "About 245 chapters (varies by edition). The text has no larger formal books; the sections below follow its main subjects in order.",
+ "numbering": "Chapter numbers vary between editions; sections are given by subject.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Brahma Purana, often listed first among the eighteen Mahapuranas (and sometimes called Adi Purana), covers creation, the dynasties, the geography of the world, the sacred sites of Odisha — especially Puri — the long Gautami Mahatmya on the Godavari river, and the life of Krishna.",
+  "composition": "Tradition says Brahma narrated it to Daksha, and it was later recited by Lomaharshana. Scholars consider it a compilation of material from different periods, with its Odisha sections relatively late.",
+  "background": "Despite its name, it is largely Vaishnava in its devotional sections, while also praising Shiva and the Sun. Its descriptions of Puri (Purushottama Kshetra) and Konark are important for the history of Odisha's temples.",
+  "importance": "Valued for its pilgrimage literature (tirtha-mahatmyas) and its early account of Jagannath worship.",
+  "message": "Creation unfolds from the divine; pilgrimage, devotion and right conduct purify life.",
+  "approach": "Read it as a guide to sacred geography and Puranic cosmology rather than as a single narrative."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Sṛṣṭi",
+   "english": "Creation and the Manus",
+   "size": "section",
+   "verses": [],
+   "intro": "The Purana opens with the creation of the world and the ages of the Manus.",
+   "events": [
+    "Lomaharshana narrates to the sages at Naimisharanya",
+    "Creation from the cosmic egg and the work of Brahma are described",
+    "The Manus and their ages are listed",
+    "The births of gods, demons and sages are recounted"
+   ],
+   "concepts": [
+    "Srishti",
+    "Manvantara",
+    "Cosmic egg"
+   ],
+   "message": "The universe unfolds in an ordered sequence from the divine.",
+   "explanation": "Like other Puranas, it begins with the five classic topics: creation, re-creation, genealogy, the ages of Manu and dynasties.",
+   "lessons": [
+    "See the cosmos as ordered",
+    "Reflect on origins",
+    "Value continuity across ages"
+   ],
+   "takeaways": [
+    "Creation from the cosmic egg",
+    "Brahma creates",
+    "The Manus are listed"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Vaṃśa",
+   "english": "The Royal Dynasties",
+   "size": "section",
+   "verses": [],
+   "intro": "The solar and lunar dynasties are traced.",
+   "events": [
+    "The solar dynasty from Ikshvaku is described",
+    "The lunar dynasty from Soma",
+    "Famous kings and their deeds",
+    "The Yadava line leads to Krishna"
+   ],
+   "concepts": [
+    "Dynasties",
+    "Kingship",
+    "Lineage"
+   ],
+   "message": "Dynasties rise and pass; dharma endures.",
+   "explanation": "The dynasty lists connect the Purana to the epics and to the life of Krishna.",
+   "lessons": [
+    "Learn from rulers' deeds",
+    "Remember impermanence",
+    "Honour lineage"
+   ],
+   "takeaways": [
+    "Solar dynasty",
+    "Lunar dynasty",
+    "Yadavas lead to Krishna"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Bhūgola",
+   "english": "The Geography of the World",
+   "size": "section",
+   "verses": [],
+   "intro": "The world's continents, oceans and heavenly bodies are described.",
+   "events": [
+    "Mount Meru and the seven continents",
+    "Bharatavarsha and its rivers and mountains",
+    "The heavens and lower worlds",
+    "The movements of the sun and moon"
+   ],
+   "concepts": [
+    "Cosmography",
+    "Bharatavarsha",
+    "Sacred rivers"
+   ],
+   "message": "The world is a sacred landscape centred on the divine.",
+   "explanation": "Its geography is symbolic and devotional, placing India's rivers and mountains within a cosmic map.",
+   "lessons": [
+    "Respect rivers and mountains as sacred",
+    "Reflect on the cosmos",
+    "Value your homeland's sacred places"
+   ],
+   "takeaways": [
+    "Meru is the centre",
+    "Bharatavarsha is described",
+    "Heavens and lower worlds are mapped"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Puruṣottama Kṣetra",
+   "english": "Puri, Jagannath and Konark",
+   "size": "section",
+   "verses": [],
+   "intro": "A long section praises the sacred sites of Odisha.",
+   "events": [
+    "The holy region of Purushottama (Puri) is described",
+    "The story of King Indradyumna and the installation of Jagannath is told",
+    "Konark and the worship of the Sun are praised",
+    "Ekamra (Bhubaneswar) and other sacred sites are described"
+   ],
+   "concepts": [
+    "Jagannath",
+    "Surya worship",
+    "Tirtha"
+   ],
+   "message": "The sacred places of Odisha are pathways to devotion and purification.",
+   "explanation": "This section is one of the earliest literary sources on Jagannath worship at Puri and the Sun temple tradition at Konark.",
+   "lessons": [
+    "Visit sacred places with devotion",
+    "Learn the stories behind temples",
+    "Honour local traditions"
+   ],
+   "takeaways": [
+    "Puri is praised",
+    "Indradyumna installs Jagannath",
+    "Konark honours the Sun",
+    "Bhubaneswar is described"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Gautamī Māhātmya",
+   "english": "The Glory of the Godavari",
+   "size": "section",
+   "verses": [],
+   "intro": "The longest section praises the Godavari river (Gautami) and its many holy places.",
+   "events": [
+    "The sage Gautama brings the Ganga to the south as the Godavari",
+    "Over a hundred sacred sites along the river are described",
+    "Each site has its story of gods, sages or devotees",
+    "Bathing and worship at the river are praised as purifying"
+   ],
+   "concepts": [
+    "River as sacred",
+    "Pilgrimage",
+    "Purification"
+   ],
+   "message": "The Godavari, brought by Gautama's austerity, purifies those who honour it.",
+   "explanation": "The Gautami Mahatmya is a rich collection of stories tied to places, showing how sacred geography preserves local memory.",
+   "lessons": [
+    "Treat rivers as sacred and protect them",
+    "Learn local sacred stories",
+    "Value purification through devotion"
+   ],
+   "takeaways": [
+    "Gautama brings the Godavari",
+    "Many holy sites are described",
+    "Each has its story",
+    "The river purifies"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Kṛṣṇa-carita",
+   "english": "The Life of Krishna and Dharma",
+   "size": "section",
+   "verses": [],
+   "intro": "The Purana tells the life of Krishna and teaches on dharma, yoga and liberation.",
+   "events": [
+    "Krishna's birth, childhood in Vraja and deeds are narrated",
+    "His life in Mathura and Dvaraka is described",
+    "Teachings on varnashrama, rites for ancestors and duties",
+    "Samkhya and yoga are discussed as paths to liberation"
+   ],
+   "concepts": [
+    "Krishna",
+    "Dharma",
+    "Yoga and Samkhya"
+   ],
+   "message": "Devotion to Krishna and right conduct lead to liberation.",
+   "explanation": "The Krishna narrative here parallels the Vishnu and Harivamsha accounts. The closing philosophy draws on Samkhya and yoga.",
+   "lessons": [
+    "Honour Krishna's example",
+    "Live by dharma",
+    "Practise yoga"
+   ],
+   "takeaways": [
+    "Krishna's life is told",
+    "Duties are described",
+    "Samkhya and yoga are taught"
+   ]
+  }
+ ],
+ "concepts": [
+  "ishvara",
+  "avatara",
+  "dharma",
+  "yoga",
+  "bhakti"
+ ],
+ "teachings": [
+  {
+   "principle": "See order in creation",
+   "ref": "1",
+   "simple": "The cosmos unfolds in sequence",
+   "example": "Wonder at nature",
+   "apply": "Reflect on origins"
+  },
+  {
+   "principle": "Power is temporary",
+   "ref": "2",
+   "simple": "Dynasties pass",
+   "example": "Humility",
+   "apply": "Stay humble"
+  },
+  {
+   "principle": "Honour sacred landscapes",
+   "ref": "3",
+   "simple": "Rivers and mountains are sacred",
+   "example": "Caring for nature",
+   "apply": "Protect local nature"
+  },
+  {
+   "principle": "Visit with devotion",
+   "ref": "4",
+   "simple": "Puri and Konark",
+   "example": "Meaningful pilgrimage",
+   "apply": "Visit a sacred place mindfully"
+  },
+  {
+   "principle": "Learn temple stories",
+   "ref": "4",
+   "simple": "Indradyumna and Jagannath",
+   "example": "Understanding heritage",
+   "apply": "Learn your local temple's history"
+  },
+  {
+   "principle": "Austerity brings blessings",
+   "ref": "5",
+   "simple": "Gautama brings the Godavari",
+   "example": "Effort for others",
+   "apply": "Work for common good"
+  },
+  {
+   "principle": "Protect rivers",
+   "ref": "5",
+   "simple": "The Godavari purifies",
+   "example": "Avoiding pollution",
+   "apply": "Keep water clean"
+  },
+  {
+   "principle": "Live by dharma",
+   "ref": "6",
+   "simple": "Duties are taught",
+   "example": "Responsible living",
+   "apply": "Fulfil your duties"
+  },
+  {
+   "principle": "Practise yoga",
+   "ref": "6",
+   "simple": "Samkhya and yoga",
+   "example": "Daily meditation",
+   "apply": "Meditate regularly"
+  },
+  {
+   "principle": "Devotion to Krishna",
+   "ref": "6",
+   "simple": "Krishna's life",
+   "example": "Remembering God",
+   "apply": "Pray daily"
+  }
+ ],
+ "practical": {
+  "mind": "Yoga and Samkhya are taught (6).",
+  "fear": "Devotion to Krishna and Jagannath offers refuge (4, 6).",
+  "anger": "Dharma calls for self-control in conduct (6).",
+  "attachment": "Dynasties pass away (2).",
+  "purpose": "Liberation through devotion and right conduct (6).",
+  "discipline": "Gautama's austerity (5).",
+  "success": "Even great kings pass (2).",
+  "relationships": "Duties to family and ancestors (6).",
+  "awareness": "Samkhya distinguishes spirit and matter (6).",
+  "death": "Rites for ancestors are described (6)."
+ },
+ "summary": {
+  "points": [
+   "The Purana begins with creation",
+   "The Manus and dynasties are listed",
+   "The world's geography is described",
+   "Puri and Jagannath are praised",
+   "Konark honours the Sun",
+   "Gautama brings the Godavari",
+   "Many river sites are described",
+   "Krishna's life is told",
+   "Dharma, yoga and Samkhya are taught"
+  ],
+  "message": "Creation flows from the divine; pilgrimage, devotion and dharma purify life and lead to liberation.",
+  "lessons": [
+   "Honour sacred places",
+   "Protect rivers",
+   "Live by dharma",
+   "Practise yoga",
+   "Remember God"
+  ],
+  "guide": [
+   "Learn about Jagannath",
+   "Visit a river or temple mindfully",
+   "Meditate weekly",
+   "Read the Vishnu Purana next",
+   "Protect local water bodies"
+  ],
+  "next": [
+   "vishnu-purana",
+   "padma-purana",
+   "skanda-purana"
+  ]
+ }
+}

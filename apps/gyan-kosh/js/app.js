@@ -151,7 +151,7 @@ async function bookPage(id, tab = "contents") {
 const BOOK_TABS = {
   contents(b) {
     const done = store.s.progress[b.id]?.done || [];
-    const item = c => `<a href="#/read/${b.id}/${c.id}"><span class="n">${esc(c.num.replace(/^Mantras? /, ""))}</span><span class="grow"><span class="t">${esc(c.english)}</span><br><span class="s">${esc(c.original)} · ${esc(c.size || "")}</span></span>${done.includes(c.id) ? '<span class="badge done">Read</span>' : ""}</a>`;
+    const item = c => `<a href="#/read/${b.id}/${c.id}"><span class="n">${esc(c.num.replace(/^[A-Za-z]+\s+(?=\d)/, ""))}</span><span class="grow"><span class="t">${esc(c.english)}</span><br><span class="s">${esc(c.original)} · ${esc(c.size || "")}</span></span>${done.includes(c.id) ? '<span class="badge done">Read</span>' : ""}</a>`;
     const body = b.parts ? b.parts.map(p => `<div class="part">${esc(p.title)}</div>${p.chapters.map(id => item(C.chapter(b, id))).join("")}`).join("") : b.chapters.map(item).join("");
     return `<p class="small muted" style="margin:14px 0 0">${esc(b.structure)}</p><div class="list">${body}</div>${b.numbering ? `<div class="notice">${esc(b.numbering)}</div>` : ""}`;
   },
@@ -451,7 +451,7 @@ async function about() {
   <div class="prose"><p>Gyan Kosh makes Hindu scriptures approachable through chapter-by-chapter guides, authentic verses, clear explanations and practical lessons — while respecting the depth of the original texts and the diversity of Hindu traditions.</p>
   <h3>Sources & copyright</h3>${C.lib.sources.map(s => `<p><b>${esc(s.label)}.</b> ${esc(s.note)}</p>`).join("")}
   <h3>How we handle interpretation</h3><p>Traditional accounts (such as authorship by Vyasa) are labelled as traditional. Where Advaita, Vishishtadvaita, Dvaita and other schools differ, we say so rather than presenting them as one view.</p>
-  <h3>Library status</h3><p>${C.complete().length} complete editions: ${C.complete().map(b => esc(b.title)).join(", ")}. ${C.lib.books.length - C.complete().length} further scriptures have overviews, with full editions in preparation.</p>
+  <h3>Library status</h3><p>${C.complete().length} of ${C.lib.books.length} scriptures have complete chapter-wise editions. Very large works (the Puranas, epics and Vedas) are summarised by their traditional books — skandhas, parvas, kandas, mandalas — rather than every one of their hundreds of chapters.</p>
   <h3>A note on use</h3><p>Summaries are an introduction and do not replace reading the original scriptures with a qualified teacher. Spiritual teachings here are not medical or psychological advice.</p></div>`;
 }
 

@@ -24,7 +24,7 @@ export async function retrieve(question, k = 7) {
   return { hits: out, reliable };
 }
 
-const NO_ANSWER = `The library doesn't contain a reliable answer to this yet. It currently holds complete editions of the Bhagavad Gita, Isha, Katha and Mandukya Upanishads and the Ashtavakra Gita, plus a concept glossary. Try rephrasing, or ask about a teaching found in those texts.`;
+const NO_ANSWER = `The library doesn't contain a reliable answer to this. It covers the Gita, Upanishads, Puranas, epics, Vedas, sutras and Advaita texts in summary form — try rephrasing, or ask about a teaching, story or concept from one of them.`;
 
 function snippet(d, question, max = 260) {
   if (d.verse) return d.verse.translation;

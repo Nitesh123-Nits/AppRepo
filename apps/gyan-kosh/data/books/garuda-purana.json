@@ -1,0 +1,412 @@
+{
+ "id": "garuda-purana",
+ "title": "Garuda Purana",
+ "sanskrit": "garuḍapurāṇa",
+ "subtitle": "Vishnu's Teaching to Garuda on Life and Death",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Khanda",
+ "structure": "2 main parts: the Purva Khanda (Achara Kanda, about 240 chapters) and the Uttara Khanda, whose Preta Kalpa (Dharma Kanda) deals with death and the afterlife; some editions add a Brahma Kanda. The sections below follow these parts.",
+ "numbering": "References use part and chapter; the Preta Kalpa is often printed separately with its own numbering.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Garuda Purana is Vishnu's teaching to his eagle-mount Garuda. Its first part is encyclopaedic — worship, medicine, gems, astrology, ethics (the Garuda Niti) — while its Preta Kalpa describes dying, the soul's journey after death, the realm of Yama, the hells and the funeral and ancestral rites.",
+  "composition": "Attributed to Vyasa. Its date is uncertain; scholars place much of it in the late first millennium CE, with later additions.",
+  "background": "The Preta Kalpa is traditionally read in many Hindu households during the thirteen days of mourning after a death.",
+  "importance": "It is central to Hindu funeral customs and beliefs about the afterlife.",
+  "message": "Life is brief; live with dharma and devotion, for deeds shape the soul's journey after death, while remembrance of Vishnu brings liberation.",
+  "approach": "Read the Preta Kalpa as a moral and religious text about mortality. Its vivid descriptions of hells are meant to encourage ethical living; read them with care, especially when grieving."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Pūrva Khaṇḍa: Pūjā",
+   "english": "Worship and Devotion",
+   "size": "part 1",
+   "verses": [],
+   "intro": "The first part opens with worship of Vishnu and devotional teaching.",
+   "events": [
+    "Garuda asks Vishnu about creation and worship",
+    "Methods of worshipping Vishnu and other deities",
+    "The thousand names of Vishnu and mantras",
+    "Vows and festivals"
+   ],
+   "concepts": [
+    "Vishnu-puja",
+    "Mantra",
+    "Devotion"
+   ],
+   "message": "Worship of Vishnu purifies and protects.",
+   "explanation": "The opening establishes the Purana's devotional framework.",
+   "lessons": [
+    "Practise daily worship",
+    "Chant divine names",
+    "Keep vows"
+   ],
+   "takeaways": [
+    "Garuda asks Vishnu",
+    "Worship methods",
+    "Divine names",
+    "Vows"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Pūrva Khaṇḍa: Vidyā",
+   "english": "Medicine, Gems and Astrology",
+   "size": "part 1",
+   "verses": [],
+   "intro": "Encyclopaedic chapters on traditional sciences.",
+   "events": [
+    "Ayurvedic medicine and remedies",
+    "Gemology and the qualities of gems",
+    "Astrology and auspicious signs",
+    "Grammar and metre"
+   ],
+   "concepts": [
+    "Ayurveda",
+    "Ratna",
+    "Jyotisha"
+   ],
+   "message": "Traditional sciences seek health and harmony.",
+   "explanation": "These chapters are of historical interest and are not a substitute for modern medical care.",
+   "lessons": [
+    "Value traditional knowledge historically",
+    "Care for health",
+    "Seek qualified advice"
+   ],
+   "takeaways": [
+    "Medicine",
+    "Gems",
+    "Astrology",
+    "Grammar"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Pūrva Khaṇḍa: Nīti",
+   "english": "The Garuda Niti — Practical Ethics",
+   "size": "part 1",
+   "verses": [],
+   "intro": "Practical wisdom on conduct, friendship and governance.",
+   "events": [
+    "Advice on choosing friends and avoiding the wicked",
+    "Wise conduct in speech and action",
+    "Duties of rulers",
+    "The value of learning and virtue"
+   ],
+   "concepts": [
+    "Niti",
+    "Friendship",
+    "Virtue"
+   ],
+   "message": "Wise conduct, good company and virtue lead to a good life.",
+   "explanation": "The Garuda Niti is a collection of practical maxims, similar in spirit to the Chanakya Niti.",
+   "lessons": [
+    "Choose friends wisely",
+    "Speak and act with care",
+    "Value learning and virtue"
+   ],
+   "takeaways": [
+    "Choose good friends",
+    "Act wisely",
+    "Rulers' duties",
+    "Learning and virtue"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Preta Kalpa: Maraṇa",
+   "english": "Signs of Death and Dying",
+   "size": "part 2",
+   "verses": [],
+   "intro": "The Preta Kalpa begins with the process of dying.",
+   "events": [
+    "Garuda asks why beings suffer after death",
+    "Signs that death is near are described",
+    "The soul's departure from the body",
+    "Rites to be performed at the time of death, such as remembering Vishnu"
+   ],
+   "concepts": [
+    "Death",
+    "Departure of the soul",
+    "Remembrance"
+   ],
+   "message": "Remembering God at the time of death brings peace.",
+   "explanation": "The emphasis on remembering Vishnu at death echoes the Bhagavad Gita (8.5–6).",
+   "lessons": [
+    "Reflect on mortality",
+    "Prepare for death with remembrance",
+    "Care for the dying with compassion"
+   ],
+   "takeaways": [
+    "Garuda asks about suffering after death",
+    "Signs of death",
+    "The soul departs",
+    "Remembrance at death"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Preta Kalpa: Yātrā",
+   "english": "The Soul's Journey and Yama's Realm",
+   "size": "part 2",
+   "verses": [],
+   "intro": "The journey of the soul after death to the realm of Yama.",
+   "events": [
+    "The soul takes a subtle body formed by the funeral offerings",
+    "The journey to Yama's city, which may be easy or hard according to deeds",
+    "The river Vaitarani must be crossed",
+    "Chitragupta reads the record of deeds before Yama"
+   ],
+   "concepts": [
+    "Preta",
+    "Yama",
+    "Karma"
+   ],
+   "message": "Our deeds shape the soul's journey after death.",
+   "explanation": "The vivid journey teaches moral accountability: good deeds ease the way, harmful ones make it hard.",
+   "lessons": [
+    "Act knowing deeds have consequences",
+    "Live ethically",
+    "Practise kindness daily"
+   ],
+   "takeaways": [
+    "The soul takes a subtle body",
+    "It journeys to Yama",
+    "It crosses the Vaitarani",
+    "Deeds are judged"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Preta Kalpa: Naraka",
+   "english": "Hells and Their Lessons",
+   "size": "part 2",
+   "verses": [],
+   "intro": "The hells and the results of wrongdoing are described.",
+   "events": [
+    "Different hells correspond to different wrongs",
+    "Cruelty, deceit and harm to others bring suffering",
+    "The hells are temporary; the soul is reborn according to remaining karma",
+    "Devotion and good deeds protect from them"
+   ],
+   "concepts": [
+    "Naraka",
+    "Karma",
+    "Rebirth"
+   ],
+   "message": "Wrongdoing brings suffering; devotion and goodness protect.",
+   "explanation": "The descriptions are vivid and frightening; their purpose is moral exhortation. Many teachers read them symbolically as states of mind.",
+   "lessons": [
+    "Avoid cruelty and deceit",
+    "Do good deeds",
+    "Read these descriptions as moral warnings"
+   ],
+   "takeaways": [
+    "Hells correspond to wrongs",
+    "Cruelty brings suffering",
+    "Hells are temporary",
+    "Devotion protects"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Preta Kalpa: Saṃskāra",
+   "english": "Funeral and Ancestral Rites",
+   "size": "part 2",
+   "verses": [],
+   "intro": "The rites after death, including the thirteen days of mourning.",
+   "events": [
+    "Cremation and the rites that follow",
+    "Offerings (pinda) on each of the days after death",
+    "The sapindikarana rite uniting the departed with the ancestors",
+    "Annual rites (shraddha) and gifts in the name of the departed"
+   ],
+   "concepts": [
+    "Antyeshti",
+    "Pinda",
+    "Shraddha"
+   ],
+   "message": "Rites after death honour the departed and support the soul's journey.",
+   "explanation": "These chapters are the basis of many Hindu funeral customs, which vary by community.",
+   "lessons": [
+    "Honour the departed",
+    "Follow family traditions with understanding",
+    "Support grieving families"
+   ],
+   "takeaways": [
+    "Cremation rites",
+    "Daily offerings",
+    "Uniting with the ancestors",
+    "Annual rites"
+   ]
+  },
+  {
+   "id": "8",
+   "num": "8",
+   "original": "Preta Kalpa: Mokṣa",
+   "english": "The Way to Liberation",
+   "size": "part 2",
+   "verses": [],
+   "intro": "The final chapters describe how to be free from the cycle of death and rebirth.",
+   "events": [
+    "Good deeds and charity lead to higher worlds",
+    "Devotion to Vishnu and knowledge of the Self lead to liberation",
+    "The fortunate die remembering God",
+    "Those who are liberated do not return"
+   ],
+   "concepts": [
+    "Moksha",
+    "Bhakti",
+    "Jnana"
+   ],
+   "message": "Devotion and self-knowledge free the soul from the cycle of death.",
+   "explanation": "The Purana ends by pointing beyond heaven and hell to liberation.",
+   "lessons": [
+    "Practise devotion",
+    "Seek self-knowledge",
+    "Live so as to die in peace"
+   ],
+   "takeaways": [
+    "Good deeds lead upward",
+    "Devotion and knowledge liberate",
+    "Remember God at death",
+    "The liberated do not return"
+   ]
+  }
+ ],
+ "concepts": [
+  "karma",
+  "punarjanma",
+  "samsara",
+  "moksha",
+  "bhakti",
+  "dharma"
+ ],
+ "teachings": [
+  {
+   "principle": "Worship daily",
+   "ref": "1",
+   "simple": "Vishnu-puja",
+   "example": "Daily prayer",
+   "apply": "Pray daily"
+  },
+  {
+   "principle": "Value tradition, seek proper care",
+   "ref": "2",
+   "simple": "Ayurveda",
+   "example": "Health",
+   "apply": "Consult qualified doctors"
+  },
+  {
+   "principle": "Choose friends wisely",
+   "ref": "3",
+   "simple": "Garuda Niti",
+   "example": "Good company",
+   "apply": "Review your friendships"
+  },
+  {
+   "principle": "Speak with care",
+   "ref": "3",
+   "simple": "Wise speech",
+   "example": "Thoughtful words",
+   "apply": "Pause before speaking"
+  },
+  {
+   "principle": "Reflect on mortality",
+   "ref": "4",
+   "simple": "Signs of death",
+   "example": "Living fully",
+   "apply": "Reflect weekly"
+  },
+  {
+   "principle": "Remember God at the end",
+   "ref": "4",
+   "simple": "Remembrance at death",
+   "example": "Daily remembrance",
+   "apply": "Build the habit now"
+  },
+  {
+   "principle": "Deeds shape the journey",
+   "ref": "5",
+   "simple": "The soul's journey",
+   "example": "Accountability",
+   "apply": "Act ethically"
+  },
+  {
+   "principle": "Avoid cruelty",
+   "ref": "6",
+   "simple": "Hells for cruelty",
+   "example": "Kindness",
+   "apply": "Be kind"
+  },
+  {
+   "principle": "Honour the departed",
+   "ref": "7",
+   "simple": "Shraddha",
+   "example": "Remembering ancestors",
+   "apply": "Remember loved ones"
+  },
+  {
+   "principle": "Seek liberation",
+   "ref": "8",
+   "simple": "Devotion and knowledge",
+   "example": "Spiritual practice",
+   "apply": "Practise daily"
+  }
+ ],
+ "practical": {
+  "mind": "Daily worship and remembrance (1, 4).",
+  "fear": "Devotion and good deeds protect (6, 8).",
+  "anger": "Cruelty brings suffering; restraint is advised (6).",
+  "attachment": "Reflection on death loosens attachment (4).",
+  "purpose": "Liberation through devotion and knowledge (8).",
+  "discipline": "Vows and worship (1).",
+  "success": "Wise conduct leads to prosperity (3).",
+  "relationships": "Choose good friends (3); honour ancestors (7).",
+  "awareness": "Remembrance of God (4).",
+  "death": "The whole Preta Kalpa addresses death and the afterlife (4–8)."
+ },
+ "summary": {
+  "points": [
+   "Garuda asks Vishnu about worship and death",
+   "Worship methods are taught",
+   "Traditional sciences are described",
+   "The Garuda Niti gives practical ethics",
+   "Signs of death are described",
+   "The soul journeys to Yama",
+   "Deeds are judged",
+   "Hells teach moral lessons",
+   "Funeral and ancestral rites are explained",
+   "Devotion and knowledge bring liberation"
+  ],
+  "message": "Live with dharma and devotion, for deeds shape the soul's journey after death; remembrance of Vishnu brings liberation.",
+  "lessons": [
+   "Reflect on mortality",
+   "Act ethically",
+   "Remember God daily",
+   "Honour the departed",
+   "Seek liberation"
+  ],
+  "guide": [
+   "Read the Preta Kalpa with understanding",
+   "Practise daily remembrance",
+   "Support grieving families",
+   "Choose good company",
+   "Read the Katha Upanishad next"
+  ],
+  "next": [
+   "katha-upanishad",
+   "bhagavad-gita",
+   "varaha-purana"
+  ]
+ }
+}

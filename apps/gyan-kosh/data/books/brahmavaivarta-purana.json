@@ -1,0 +1,277 @@
+{
+ "id": "brahmavaivarta-purana",
+ "title": "Brahmavaivarta Purana",
+ "sanskrit": "brahmavaivartapurāṇa",
+ "subtitle": "The Purana of Krishna and Radha",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Khanda",
+ "structure": "4 khandas (books): Brahma, Prakriti, Ganesha and Krishna Janma; about 270 chapters.",
+ "numbering": "References use khanda and chapter.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Brahmavaivarta Purana presents Krishna as the supreme Being, dwelling in Goloka with Radha, who is his inseparable power. It describes creation from Krishna, the forms of the Goddess, the birth of Ganesha and the life of Krishna in Vrindavan.",
+  "composition": "Attributed to Vyasa. Scholars consider it relatively late in its present form, perhaps compiled around the 15th–16th centuries CE in Bengal from older material.",
+  "background": "It is closely tied to the Radha-Krishna devotional movements of eastern India and gives Radha a supreme place.",
+  "importance": "Important for Radha-Krishna devotion and for its stories of the Goddess and Ganesha.",
+  "message": "Krishna and Radha are the supreme reality, inseparable as Being and its power; love for them is the highest devotion.",
+  "approach": "Read the Prakriti Khanda for the forms of the Goddess and the Krishna Janma Khanda for Radha and Krishna."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Brahma Khaṇḍa",
+   "english": "Creation from Krishna",
+   "size": "book 1",
+   "verses": [],
+   "intro": "Creation begins from Krishna in Goloka.",
+   "events": [
+    "Krishna, the supreme Being, dwells in Goloka",
+    "From him emerge Narayana, Shiva, Brahma and the Goddess",
+    "Creation unfolds from the supreme",
+    "Stories of sages and devotees are told"
+   ],
+   "concepts": [
+    "Goloka",
+    "Krishna as source",
+    "Creation"
+   ],
+   "message": "Krishna is the source of all deities and of creation.",
+   "explanation": "This Purana's theology places Krishna above even Vishnu-Narayana, unlike some other Vaishnava texts.",
+   "lessons": [
+    "Reflect on the source of all",
+    "Respect different theological views",
+    "Seek the highest"
+   ],
+   "takeaways": [
+    "Krishna dwells in Goloka",
+    "Deities emerge from him",
+    "Creation unfolds"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Prakṛti Khaṇḍa",
+   "english": "The Forms of the Goddess",
+   "size": "book 2",
+   "verses": [],
+   "intro": "The forms of Prakriti, the divine feminine, are described.",
+   "events": [
+    "Five principal forms: Durga, Lakshmi, Saraswati, Savitri and Radha",
+    "Stories of Ganga, Tulasi and Manasa",
+    "Savitri wins back Satyavan from Yama",
+    "All goddesses are forms of one Prakriti"
+   ],
+   "concepts": [
+    "Prakriti",
+    "Goddess forms",
+    "Savitri"
+   ],
+   "message": "The divine feminine appears in many forms, all expressions of one power.",
+   "explanation": "This khanda shares much material with the Devi Bhagavatam's ninth skandha.",
+   "lessons": [
+    "Honour the divine feminine",
+    "Persevere in love",
+    "See unity in diversity"
+   ],
+   "takeaways": [
+    "Five forms of the Goddess",
+    "Ganga, Tulasi and Manasa",
+    "Savitri and Satyavan",
+    "All forms are one"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Gaṇeśa Khaṇḍa",
+   "english": "The Birth and Glory of Ganesha",
+   "size": "book 3",
+   "verses": [],
+   "intro": "The birth of Ganesha and the stories of Parashurama.",
+   "events": [
+    "Parvati performs a vow and Ganesha is born as Krishna's grace",
+    "Shani's glance causes Ganesha's head to be lost; an elephant head is given",
+    "Ganesha becomes the remover of obstacles",
+    "Parashurama's fight with Ganesha breaks one of his tusks"
+   ],
+   "concepts": [
+    "Ganesha",
+    "Obstacles",
+    "Grace"
+   ],
+   "message": "Ganesha, born of grace, removes obstacles.",
+   "explanation": "This version of Ganesha's birth differs from the Shiva Purana's — a reminder that Puranas preserve variant traditions.",
+   "lessons": [
+    "Begin tasks by remembering Ganesha",
+    "Accept that stories vary",
+    "Turn obstacles into opportunities"
+   ],
+   "takeaways": [
+    "Ganesha is born",
+    "He receives an elephant head",
+    "He removes obstacles",
+    "Parashurama breaks his tusk"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Kṛṣṇa Janma Khaṇḍa",
+   "english": "Krishna's Life with Radha",
+   "size": "book 4",
+   "verses": [],
+   "intro": "The longest khanda tells of Krishna's birth and life, centred on Radha.",
+   "events": [
+    "Radha and Krishna descend from Goloka to Vrindavan",
+    "Krishna's birth and childhood",
+    "The love of Radha and Krishna",
+    "Krishna's departure to Mathura and Radha's longing",
+    "Their eternal union in Goloka"
+   ],
+   "concepts": [
+    "Radha",
+    "Prema",
+    "Viraha — longing in separation"
+   ],
+   "message": "Radha's love for Krishna is the highest devotion, even in separation.",
+   "explanation": "Radha's longing in separation (viraha) is central to Bengal Vaishnavism, expressing the soul's yearning for God.",
+   "lessons": [
+    "Love God wholeheartedly",
+    "Let longing deepen devotion",
+    "See love as spiritual"
+   ],
+   "takeaways": [
+    "Radha and Krishna descend",
+    "Krishna's childhood",
+    "Radha's love",
+    "Separation and eternal union"
+   ]
+  }
+ ],
+ "concepts": [
+  "bhakti",
+  "shakti",
+  "avatara",
+  "ishvara"
+ ],
+ "teachings": [
+  {
+   "principle": "Krishna is the source",
+   "ref": "1",
+   "simple": "Creation from Goloka",
+   "example": "Reverence",
+   "apply": "Reflect on the source"
+  },
+  {
+   "principle": "Respect differing theologies",
+   "ref": "1",
+   "simple": "Krishna above Narayana here",
+   "example": "Open-mindedness",
+   "apply": "Learn other views"
+  },
+  {
+   "principle": "Honour the feminine divine",
+   "ref": "2",
+   "simple": "Five forms of Prakriti",
+   "example": "Respect for women",
+   "apply": "Honour women"
+  },
+  {
+   "principle": "Persevere in love",
+   "ref": "2",
+   "simple": "Savitri and Satyavan",
+   "example": "Commitment",
+   "apply": "Stand by loved ones"
+  },
+  {
+   "principle": "Remove obstacles",
+   "ref": "3",
+   "simple": "Ganesha",
+   "example": "Beginning tasks well",
+   "apply": "Pray before starting"
+  },
+  {
+   "principle": "Stories vary",
+   "ref": "3",
+   "simple": "Different birth accounts",
+   "example": "Accepting variety",
+   "apply": "Compare versions"
+  },
+  {
+   "principle": "Love wholeheartedly",
+   "ref": "4",
+   "simple": "Radha's love",
+   "example": "Devotion",
+   "apply": "Pray with love"
+  },
+  {
+   "principle": "Longing deepens love",
+   "ref": "4",
+   "simple": "Viraha",
+   "example": "Missing loved ones",
+   "apply": "Let longing inspire devotion"
+  },
+  {
+   "principle": "See unity",
+   "ref": "2",
+   "simple": "All goddesses are one",
+   "example": "Unity in diversity",
+   "apply": "Look for common ground"
+  },
+  {
+   "principle": "Seek eternal union",
+   "ref": "4",
+   "simple": "Goloka",
+   "example": "Spiritual aspiration",
+   "apply": "Keep the goal in view"
+  }
+ ],
+ "practical": {
+  "mind": "Devotion to Radha-Krishna steadies the mind (4).",
+  "fear": "Krishna's grace protects (3).",
+  "anger": "Devotion transforms emotions into love (4).",
+  "attachment": "Love for God transcends worldly attachment (4).",
+  "purpose": "Prema for Radha-Krishna (4).",
+  "discipline": "Parvati's vow (3).",
+  "success": "Ganesha removes obstacles (3).",
+  "relationships": "Savitri's devotion to Satyavan (2).",
+  "awareness": "Krishna as supreme Being (1).",
+  "death": "Savitri wins back Satyavan (2); eternal Goloka (4)."
+ },
+ "summary": {
+  "points": [
+   "Krishna dwells in Goloka",
+   "Deities emerge from him",
+   "The Goddess has five principal forms",
+   "Savitri wins back Satyavan",
+   "Ganesha is born and given an elephant head",
+   "Ganesha removes obstacles",
+   "Radha and Krishna descend to Vrindavan",
+   "Radha's love is the highest devotion",
+   "They unite eternally in Goloka"
+  ],
+  "message": "Krishna and Radha are the supreme reality, inseparable as Being and power; love for them is the highest devotion.",
+  "lessons": [
+   "Love God wholeheartedly",
+   "Honour the divine feminine",
+   "Persevere",
+   "Begin tasks with prayer",
+   "Respect varied traditions"
+  ],
+  "guide": [
+   "Read about Radha",
+   "Pray to Ganesha before tasks",
+   "Honour women",
+   "Reflect on Savitri",
+   "Read the Bhagavata tenth skandha next"
+  ],
+  "next": [
+   "bhagavata-purana",
+   "devi-bhagavatam",
+   "narada-bhakti-sutras"
+  ]
+ }
+}

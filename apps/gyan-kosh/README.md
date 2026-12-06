@@ -6,10 +6,19 @@ Android app + web/PWA. No backend: all content ships as JSON, and user data stay
 
 ## Library status
 
-| Status | Scriptures |
-|---|---|
-| **Complete editions** (every chapter, all 7 sections) | Bhagavad Gita (18 ch.), Isha Upanishad, Katha Upanishad (6 vallis), Mandukya Upanishad, Ashtavakra Gita (20 ch.) |
-| **Overview** (structure, attribution, summary; full edition in preparation) | the other 47: remaining Upanishads, all 18 Mahapuranas, Ramayana, Ramcharitmanas, Mahabharata, the 4 Vedas, Yoga Sutras, Narada Bhakti Sutras, Brahma Sutras, Tirukkural, Manusmriti (critical context), Devi Bhagavatam, Soundarya Lahari, Bhaja Govindam, Advaita texts |
+All **52 scriptures** have complete editions with the standard 7 sections (introduction, every division,
+concepts, 10–20 teachings, practical wisdom, key verses, final summary): 332 divisions, 154 verses, 33 concepts.
+
+- **By chapter / section:** Bhagavad Gita, all 11 principal Upanishads, Ashtavakra & Avadhuta Gita, Yoga Sutras,
+  Narada Bhakti Sutras, Brahma Sutras, Bhagavata Dharma, Bhaja Govindam, Soundarya Lahari, Vivekachudamani,
+  Tirukkural (9 iyals, Tamil kurals), Manusmriti (historical-critical), Yoga Vasistha.
+- **By traditional books** (texts with hundreds of chapters): Ramayana (7 kandas), Ramcharitmanas (7 kands),
+  Mahabharata (18 parvas), Rigveda (10 mandalas), Yajurveda, Samaveda, Atharvaveda, the 18 Mahapuranas
+  (skandhas, amshas, samhitas, khandas, padas) and Devi Bhagavatam (12 skandhas). Puranas without fixed larger
+  books are divided by subject, and say so.
+- **Thematic:** Ribhu Gita (Sanskrit and Tamil chapter divisions differ) and the Upanishadic Philosophy guide.
+
+Sanskrit verses are included only where checked; divisions without one say so.
 
 ## Architecture
 
@@ -41,8 +50,10 @@ tools/build_content.py       adds Devanagari from IAST and validates the whole c
 
 ### Adding a scripture
 
-1. Write `data/books/<id>.json` following an existing book (Sanskrit only as IAST; never hand-type Devanagari).
-2. Set its catalogue entry in `library.json` to `"status": "complete"`.
+1. Write `content/<id>.gk` (compact format documented at the top of `tools/gk_compile.py`) and run
+   `python3 tools/gk_compile.py <id>` — or write `data/books/<id>.json` directly. Sanskrit only as IAST; never
+   hand-type Devanagari. Non-Devanagari originals (Tamil) use the `o` verse line.
+2. Run `python3 tools/mark_complete.py` to mark it complete in `library.json`.
 3. Run `pip install indic_transliteration && python3 tools/build_content.py` — it fills Devanagari and fails on any missing field or broken reference.
 
 No code changes are needed; search, Ask, Daily Wisdom and reading paths pick it up automatically.

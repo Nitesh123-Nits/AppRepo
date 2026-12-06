@@ -1,0 +1,342 @@
+{
+ "id": "agni-purana",
+ "title": "Agni Purana",
+ "sanskrit": "agnipurāṇa",
+ "subtitle": "The Encyclopaedic Purana",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Section",
+ "structure": "About 380 chapters (varies by edition), covering a very wide range of subjects. The sections below group its contents by subject in roughly the order they appear.",
+ "numbering": "Chapter numbers vary by edition; sections are given by subject.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Agni Purana, narrated by Agni (fire) to the sage Vasishtha, is an encyclopaedia of traditional knowledge: the avatars, summaries of the Ramayana and Mahabharata, temple building and image-making, worship, pilgrimage, law, statecraft, warfare, medicine, astrology, poetics, grammar and metre.",
+  "composition": "Attributed to Vyasa, narrated by Agni. It is a late compilation, generally dated to around the 8th–11th centuries CE.",
+  "background": "It shows how Puranas served as repositories of practical knowledge as well as religion. Its sections on architecture, iconography and poetics are important for historians.",
+  "importance": "Valued as a compendium of classical Indian knowledge.",
+  "message": "All knowledge — sacred and practical — can serve dharma and devotion.",
+  "approach": "Read it as a reference work; dip into topics of interest rather than reading straight through."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Avatāra",
+   "english": "The Avatars and the Epics",
+   "size": "section",
+   "verses": [],
+   "intro": "The Purana opens with the avatars of Vishnu and summaries of the epics.",
+   "events": [
+    "Agni teaches Vasishtha, who passes it to Vyasa",
+    "The ten avatars of Vishnu are described",
+    "The Ramayana is summarised",
+    "The Mahabharata and Harivamsha are summarised"
+   ],
+   "concepts": [
+    "Avatara",
+    "Epics",
+    "Transmission"
+   ],
+   "message": "The avatars and epics summarise the history of dharma.",
+   "explanation": "Its brief summaries of the Ramayana and Mahabharata show how these stories were condensed for teaching.",
+   "lessons": [
+    "Know the stories of the avatars",
+    "Read the epics",
+    "Value transmission of knowledge"
+   ],
+   "takeaways": [
+    "Agni teaches Vasishtha",
+    "Ten avatars are described",
+    "The epics are summarised"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Pūjā and Pratiṣṭhā",
+   "english": "Worship, Temples and Images",
+   "size": "section",
+   "verses": [],
+   "intro": "Many chapters describe worship, temple architecture and the making and consecration of images.",
+   "events": [
+    "Rituals of daily and festival worship",
+    "Building temples: site, plan and proportions",
+    "Iconography: how deities should be depicted",
+    "Consecration (pratishtha) of images"
+   ],
+   "concepts": [
+    "Puja",
+    "Vastu",
+    "Iconography"
+   ],
+   "message": "Temples and images are built with care to support worship.",
+   "explanation": "These chapters are an important source for the history of Indian temple architecture and sculpture.",
+   "lessons": [
+    "Treat sacred spaces with care",
+    "Learn the symbolism of images",
+    "Worship with understanding"
+   ],
+   "takeaways": [
+    "Worship rituals are described",
+    "Temple building is explained",
+    "Iconography is detailed",
+    "Images are consecrated"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tīrtha and Vrata",
+   "english": "Pilgrimage and Vows",
+   "size": "section",
+   "verses": [],
+   "intro": "Pilgrimage sites and religious vows are described.",
+   "events": [
+    "Sacred places such as Gaya, Prayaga and Kashi",
+    "Vows (vratas) and fasts throughout the year",
+    "Gifts (dana) and their merit",
+    "Rites for ancestors"
+   ],
+   "concepts": [
+    "Tirtha",
+    "Vrata",
+    "Dana"
+   ],
+   "message": "Pilgrimage, vows and giving purify the mind.",
+   "explanation": "These chapters show the rhythm of religious life in the year.",
+   "lessons": [
+    "Keep simple vows",
+    "Give generously",
+    "Honour ancestors"
+   ],
+   "takeaways": [
+    "Pilgrimage sites are described",
+    "Vows are listed",
+    "Giving is praised",
+    "Ancestral rites are explained"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Rājadharma",
+   "english": "Statecraft, Law and War",
+   "size": "section",
+   "verses": [],
+   "intro": "The duties of kings, administration, law and warfare are discussed.",
+   "events": [
+    "Duties and qualities of a king",
+    "Appointment of ministers and administration",
+    "Law and punishment",
+    "Dhanurveda — the science of archery and warfare"
+   ],
+   "concepts": [
+    "Rajadharma",
+    "Vyavahara",
+    "Dhanurveda"
+   ],
+   "message": "Good governance protects people through justice and preparedness.",
+   "explanation": "The material on statecraft parallels the Arthashastra and dharmashastras.",
+   "lessons": [
+    "Lead with justice",
+    "Prepare carefully",
+    "Protect the weak"
+   ],
+   "takeaways": [
+    "Duties of kings",
+    "Administration",
+    "Law",
+    "Warfare"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Āyurveda and Jyotiṣa",
+   "english": "Medicine and Astrology",
+   "size": "section",
+   "verses": [],
+   "intro": "Medicine, gems and astrology are described.",
+   "events": [
+    "Ayurvedic treatments and herbs",
+    "Treatment of animals and plants",
+    "Gemology",
+    "Astrology and auspicious times"
+   ],
+   "concepts": [
+    "Ayurveda",
+    "Ratna",
+    "Jyotisha"
+   ],
+   "message": "Traditional sciences seek health and harmony with nature.",
+   "explanation": "These chapters reflect pre-modern knowledge; their medical content is of historical interest and is not a substitute for modern medical care.",
+   "lessons": [
+    "Value traditional knowledge historically",
+    "Care for health",
+    "Rely on qualified medical advice"
+   ],
+   "takeaways": [
+    "Ayurveda is described",
+    "Gems are discussed",
+    "Astrology is explained"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Kāvya and Vyākaraṇa",
+   "english": "Poetics, Grammar and Metre",
+   "size": "section",
+   "verses": [],
+   "intro": "The final sections treat poetics, grammar, prosody and lexicography, ending with the Self.",
+   "events": [
+    "Theory of poetry and aesthetic emotion (rasa)",
+    "Sanskrit grammar",
+    "Prosody and metres",
+    "Yoga and knowledge of Brahman as the final topic"
+   ],
+   "concepts": [
+    "Alankara",
+    "Vyakarana",
+    "Brahma-vidya"
+   ],
+   "message": "All learning culminates in knowledge of Brahman.",
+   "explanation": "Ending an encyclopaedia with knowledge of Brahman shows the traditional view that all sciences lead towards the highest knowledge.",
+   "lessons": [
+    "Appreciate language and art",
+    "Study widely",
+    "Let learning lead to self-knowledge"
+   ],
+   "takeaways": [
+    "Poetics and rasa",
+    "Grammar",
+    "Metre",
+    "Knowledge of Brahman"
+   ]
+  }
+ ],
+ "concepts": [
+  "avatara",
+  "dharma",
+  "yoga",
+  "brahman"
+ ],
+ "teachings": [
+  {
+   "principle": "Know the avatars",
+   "ref": "1",
+   "simple": "Ten avatars",
+   "example": "Learning stories",
+   "apply": "Read one avatar story"
+  },
+  {
+   "principle": "Value transmission",
+   "ref": "1",
+   "simple": "Agni to Vasishtha to Vyasa",
+   "example": "Learning from teachers",
+   "apply": "Thank teachers"
+  },
+  {
+   "principle": "Build with care",
+   "ref": "2",
+   "simple": "Temple architecture",
+   "example": "Craftsmanship",
+   "apply": "Do work carefully"
+  },
+  {
+   "principle": "Understand symbols",
+   "ref": "2",
+   "simple": "Iconography",
+   "example": "Learning meaning",
+   "apply": "Learn a symbol's meaning"
+  },
+  {
+   "principle": "Keep vows",
+   "ref": "3",
+   "simple": "Vratas",
+   "example": "Discipline",
+   "apply": "Keep one vow"
+  },
+  {
+   "principle": "Give generously",
+   "ref": "3",
+   "simple": "Dana",
+   "example": "Charity",
+   "apply": "Give regularly"
+  },
+  {
+   "principle": "Lead justly",
+   "ref": "4",
+   "simple": "Rajadharma",
+   "example": "Fair leadership",
+   "apply": "Be fair"
+  },
+  {
+   "principle": "Care for health",
+   "ref": "5",
+   "simple": "Ayurveda",
+   "example": "Healthy habits",
+   "apply": "Seek proper medical care"
+  },
+  {
+   "principle": "Appreciate art",
+   "ref": "6",
+   "simple": "Poetics",
+   "example": "Enjoying literature",
+   "apply": "Read poetry"
+  },
+  {
+   "principle": "All learning leads to Brahman",
+   "ref": "6",
+   "simple": "Brahma-vidya",
+   "example": "Integrating knowledge",
+   "apply": "Reflect on purpose"
+  }
+ ],
+ "practical": {
+  "mind": "Yoga is taught at the end (6).",
+  "fear": "Worship and vows give steadiness (2–3).",
+  "anger": "Kings must govern without anger (4).",
+  "attachment": "Giving loosens attachment (3).",
+  "purpose": "Knowledge of Brahman (6).",
+  "discipline": "Vows and rituals (3).",
+  "success": "Good governance (4).",
+  "relationships": "Ancestral rites honour family (3).",
+  "awareness": "Brahma-vidya (6).",
+  "death": "Rites for ancestors (3)."
+ },
+ "summary": {
+  "points": [
+   "Agni teaches Vasishtha",
+   "The avatars are described",
+   "The epics are summarised",
+   "Worship and temple building are explained",
+   "Iconography is detailed",
+   "Pilgrimage and vows are described",
+   "Statecraft and law are discussed",
+   "Medicine and astrology are covered",
+   "Poetics and grammar are taught",
+   "Knowledge of Brahman crowns all"
+  ],
+  "message": "All branches of knowledge, sacred and practical, can serve dharma and lead to knowledge of Brahman.",
+  "lessons": [
+   "Learn widely",
+   "Build and work carefully",
+   "Give generously",
+   "Lead justly",
+   "Seek self-knowledge"
+  ],
+  "guide": [
+   "Read about one avatar",
+   "Learn one temple's symbolism",
+   "Keep a vow",
+   "Read classical poetry",
+   "Read the Garuda Purana next"
+  ],
+  "next": [
+   "garuda-purana",
+   "matsya-purana",
+   "vishnu-purana"
+  ]
+ }
+}

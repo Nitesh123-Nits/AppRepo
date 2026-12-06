@@ -1,0 +1,420 @@
+{
+ "id": "avadhuta-gita",
+ "title": "Avadhuta Gita",
+ "sanskrit": "avadhūtagītā",
+ "subtitle": "The Song of the Free One",
+ "category": "advaita",
+ "status": "complete",
+ "division": "Chapter",
+ "structure": "8 chapters (some editions 7), about 270–290 verses. Chapters 1–7 return again and again to the same insight; chapter 8 explains the meaning of the word 'avadhuta'.",
+ "numbering": "Verse numbers vary between editions; chapter summaries describe each chapter's main themes.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Avadhuta Gita is a song of the avadhuta — one who has 'shaken off' all worldly bonds and distinctions. In ecstatic, often paradoxical verses, it declares that the Self is pure, formless, all-pervading consciousness, beyond bondage and liberation, worship and worshipper.",
+  "composition": "Tradition attributes it to Dattatreya, the sage revered as a combined form of Brahma, Vishnu and Shiva. Its date is uncertain; scholars generally place it in the medieval period. Tradition says it was recorded by his disciples Svami and Kartika.",
+  "background": "It belongs to radical Advaita and is honoured in the Natha and Dattatreya traditions. Like the Ashtavakra Gita, it speaks from realisation rather than giving step-by-step practice.",
+  "importance": "Swami Vivekananda admired it greatly. It is valued as one of the boldest expressions of non-duality.",
+  "message": "You are the infinite, stainless Self, like the sky; all distinctions — even between bound and free, worshipper and worshipped — dissolve in it.",
+  "approach": "Read it as poetry from the summit of realisation. It assumes ethical preparation; its dismissal of rituals and rules is the view of one who has gone beyond them, not a licence for carelessness."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Adhyāya",
+   "english": "The Self Alone Is",
+   "size": "chapter 1",
+   "verses": [
+    {
+     "ref": "1.1",
+     "iast": "īśvarānugrahādeva puṃsāmadvaitavāsanā | mahadbhayaparitrāṇāt viprāṇāmupajāyate",
+     "translation": "Only by the grace of God does the inclination towards non-duality arise in the wise, protecting them from great fear.",
+     "explanation": "The text opens by crediting grace, not effort, for the very wish to know the non-dual Self — and calls this inclination a protection from the great fear of samsara.",
+     "lesson": "Be grateful for any longing you feel for truth; it is itself a gift.",
+     "key": true,
+     "significance": "The opening verse, linking non-duality with grace.",
+     "deva": "ईश्वरानुग्रहादेव पुंसामद्वैतवासना । महद्भयपरित्राणात् विप्राणामुपजायते"
+    }
+   ],
+   "intro": "The first chapter declares the Self as the one, all-pervading reality.",
+   "events": [
+    "By the grace of God alone does the inclination towards non-duality arise",
+    "The Self is all-pervading, pure, like the sky",
+    "How can I bow to the Self, when I am that Self?",
+    "There is neither bondage nor liberation, neither knower nor known",
+    "All distinctions are seen as appearances in the one consciousness"
+   ],
+   "concepts": [
+    "Advaita",
+    "Self as sky",
+    "Beyond worship and worshipper"
+   ],
+   "message": "The Self alone is; it is infinite, pure and free.",
+   "explanation": "The first chapter sets the tone: everything is the Self, so even worship of the Self becomes paradoxical. This is not irreverence but the language of non-dual experience.",
+   "lessons": [
+    "Value the longing for truth as grace",
+    "Contemplate the Self as sky-like",
+    "Let go of rigid distinctions in meditation"
+   ],
+   "takeaways": [
+    "Grace inspires non-duality",
+    "The Self is like the sky",
+    "Bowing to oneself is paradoxical",
+    "There is neither bondage nor liberation"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Adhyāya",
+   "english": "The Teacher and the Teaching",
+   "size": "chapter 2",
+   "verses": [],
+   "intro": "The second chapter speaks of accepting wisdom regardless of its source.",
+   "events": [
+    "Wisdom should be accepted even if the teacher is young, unlettered or worldly",
+    "One should not judge the teaching by the teacher's appearance",
+    "The Self is beyond the mind and senses",
+    "Knowledge of the Self removes the illusion of the world"
+   ],
+   "concepts": [
+    "Guru",
+    "Discernment",
+    "Self beyond mind"
+   ],
+   "message": "Take truth from wherever it comes; do not judge it by appearances.",
+   "explanation": "The insistence on accepting wisdom from any source, like a boat that ferries one across regardless of its looks, is a striking teaching on humility.",
+   "lessons": [
+    "Learn from anyone with wisdom",
+    "Judge teachings by their truth, not the teacher's status",
+    "Look beyond the mind for the Self"
+   ],
+   "takeaways": [
+    "Accept wisdom from any source",
+    "Do not judge by appearance",
+    "The Self is beyond mind",
+    "Knowledge removes illusion"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Adhyāya",
+   "english": "I Am the Nectar of Knowledge",
+   "size": "chapter 3",
+   "verses": [],
+   "intro": "The third chapter repeats in refrain that the Self is the nectar of knowledge, equal everywhere, like the sky.",
+   "events": [
+    "The Self is described as formless, untouched by qualities",
+    "Verses end with the refrain: I am the nectar of knowledge, the same everywhere, like the sky",
+    "The Self is neither one nor many in any ordinary sense",
+    "Distinctions of caste, stage of life and duty do not belong to the Self"
+   ],
+   "concepts": [
+    "Jnana-amrita",
+    "Samarasa — sameness",
+    "Self beyond social categories"
+   ],
+   "message": "The Self is the nectar of knowledge, equal everywhere, beyond all categories.",
+   "explanation": "The refrain 'jnanamritam samarasam gaganopamo'ham' gives the chapter a meditative rhythm. Its rejection of caste for the Self has egalitarian significance.",
+   "lessons": [
+    "Repeat a meditative refrain in practice",
+    "See the same Self in everyone",
+    "Hold social labels lightly"
+   ],
+   "takeaways": [
+    "The Self is formless",
+    "I am the nectar of knowledge",
+    "The Self is like the sky",
+    "Social categories do not touch the Self"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Adhyāya",
+   "english": "Beyond Ritual and Doing",
+   "size": "chapter 4",
+   "verses": [],
+   "intro": "The fourth chapter says the Self needs no invocation or dismissal, no ritual and no doing.",
+   "events": [
+    "There is no invoking or dismissing the Self, for it is everywhere",
+    "Flowers and offerings cannot be offered to it",
+    "It is neither the doer nor the enjoyer",
+    "The world of names and forms has no independent reality"
+   ],
+   "concepts": [
+    "Beyond ritual",
+    "Non-doership",
+    "Name and form"
+   ],
+   "message": "The all-pervading Self cannot be invoked, offered to or made to act.",
+   "explanation": "This is the perspective of realisation. It does not mean ritual is worthless for others; it shows what ritual points to.",
+   "lessons": [
+    "Understand what rituals point towards",
+    "Practise acting without the sense of 'I am the doer'",
+    "See names and forms as appearances"
+   ],
+   "takeaways": [
+    "The Self cannot be invoked",
+    "It needs no offerings",
+    "It is neither doer nor enjoyer"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Pañcama Adhyāya",
+   "english": "Why Do You Grieve, O Mind?",
+   "size": "chapter 5",
+   "verses": [],
+   "intro": "The fifth chapter addresses the mind, asking why it grieves when the Self is ever free.",
+   "events": [
+    "Om is said to be beyond even the distinction of Om and non-Om",
+    "The mind is questioned: why do you grieve, when you are the Self?",
+    "The Self is beyond pleasure and pain",
+    "All is the one Self, equal and undivided"
+   ],
+   "concepts": [
+    "Om",
+    "Addressing the mind",
+    "Equality"
+   ],
+   "message": "Remind the mind that it is the free Self, and grief loses its ground.",
+   "explanation": "Speaking directly to one's own mind is a practical device: it creates distance from passing sorrow.",
+   "lessons": [
+    "Speak kindly but firmly to your own mind",
+    "Remember your deeper nature in sorrow",
+    "See all as equal"
+   ],
+   "takeaways": [
+    "Om transcends opposites",
+    "The mind is asked why it grieves",
+    "The Self is beyond pleasure and pain"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Ṣaṣṭha Adhyāya",
+   "english": "Neither Bound nor Free",
+   "size": "chapter 6",
+   "verses": [],
+   "intro": "The sixth chapter denies all limiting attributes to the Self.",
+   "events": [
+    "The Self is neither bound nor free, neither pure nor impure",
+    "It is neither existent nor non-existent in the ordinary sense",
+    "It has no birth, death, or change",
+    "All descriptions fall short"
+   ],
+   "concepts": [
+    "Neti neti",
+    "Beyond attributes",
+    "Unchanging"
+   ],
+   "message": "The Self transcends every description, even 'bound' and 'free'.",
+   "explanation": "The method is negation: by denying every attribute, the text points to what cannot be described.",
+   "lessons": [
+    "Notice the limits of concepts",
+    "Rest in what remains when descriptions fall away",
+    "Meditate without labels"
+   ],
+   "takeaways": [
+    "The Self is neither bound nor free",
+    "It has no birth or death",
+    "All descriptions fall short"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Saptama Adhyāya",
+   "english": "The Life of the Avadhuta",
+   "size": "chapter 7",
+   "verses": [],
+   "intro": "The seventh chapter describes the free, simple life of the avadhuta.",
+   "events": [
+    "The avadhuta wears a garment of rags gathered from the street",
+    "He is free of merit and demerit, living without plans",
+    "He wanders, content, in empty places",
+    "He is beyond the stages of life and social rules"
+   ],
+   "concepts": [
+    "Avadhuta",
+    "Simplicity",
+    "Freedom"
+   ],
+   "message": "The free one lives simply, beyond rules, content in the Self.",
+   "explanation": "This idealised portrait describes a rare state; it is not advice to abandon responsibilities. Its value for most readers lies in its picture of contentment and simplicity.",
+   "lessons": [
+    "Simplify your needs",
+    "Find contentment within",
+    "Do not mistake outward unconventionality for freedom"
+   ],
+   "takeaways": [
+    "The avadhuta wears rags",
+    "He is free of merit and demerit",
+    "He wanders content",
+    "He is beyond social rules"
+   ]
+  },
+  {
+   "id": "8",
+   "num": "8",
+   "original": "Aṣṭama Adhyāya",
+   "english": "The Meaning of 'Avadhuta'",
+   "size": "chapter 8",
+   "verses": [],
+   "intro": "The final chapter explains the syllables of the word 'avadhuta'.",
+   "events": [
+    "Dattatreya asks forgiveness for limiting the infinite with words and worship",
+    "The syllable 'a' means one free from desire",
+    "'Va' means one in whom desires are cast off; 'dhu' means one free of dust (impurity); 'ta' means one absorbed in truth",
+    "The avadhuta is one who lives in this freedom"
+   ],
+   "concepts": [
+    "Etymology of avadhuta",
+    "Freedom from desire",
+    "Absorption in truth"
+   ],
+   "message": "The avadhuta is one free from desire and impurity, absorbed in truth.",
+   "explanation": "Explaining each syllable is a traditional way of summarising a teaching. The chapter ends the song by naming the ideal it has described.",
+   "lessons": [
+    "Reflect on freedom from desire",
+    "Seek inner purity",
+    "Let truth absorb your attention"
+   ],
+   "takeaways": [
+    "Dattatreya asks forgiveness for limiting the infinite",
+    "Each syllable has a meaning",
+    "The avadhuta is free and absorbed in truth"
+   ]
+  }
+ ],
+ "concepts": [
+  "advaita",
+  "atman",
+  "brahman",
+  "guru",
+  "vairagya",
+  "moksha"
+ ],
+ "teachings": [
+  {
+   "principle": "Longing for truth is grace",
+   "ref": "1.1",
+   "simple": "Non-duality arises by grace",
+   "example": "Gratitude for inspiration",
+   "apply": "Value your spiritual longing"
+  },
+  {
+   "principle": "See the Self as sky",
+   "ref": "1",
+   "simple": "All-pervading and pure",
+   "example": "Spacious awareness",
+   "apply": "Meditate on open space"
+  },
+  {
+   "principle": "Learn from anyone",
+   "ref": "2",
+   "simple": "Accept wisdom from any source",
+   "example": "Learning from juniors",
+   "apply": "Be open to all teachers"
+  },
+  {
+   "principle": "Do not judge by appearance",
+   "ref": "2",
+   "simple": "The teacher's status does not matter",
+   "example": "Valuing ideas on merit",
+   "apply": "Judge by content"
+  },
+  {
+   "principle": "Use a meditative refrain",
+   "ref": "3",
+   "simple": "I am the nectar of knowledge",
+   "example": "Mantra repetition",
+   "apply": "Repeat a phrase in meditation"
+  },
+  {
+   "principle": "See the same Self in all",
+   "ref": "3",
+   "simple": "Beyond caste and status",
+   "example": "Equality",
+   "apply": "Treat all equally"
+  },
+  {
+   "principle": "Act without doership",
+   "ref": "4",
+   "simple": "The Self is not the doer",
+   "example": "Working without ego",
+   "apply": "Notice the sense of 'I did it'"
+  },
+  {
+   "principle": "Speak to your mind",
+   "ref": "5",
+   "simple": "Why do you grieve?",
+   "example": "Self-talk in sorrow",
+   "apply": "Remind yourself of your deeper nature"
+  },
+  {
+   "principle": "Simplify",
+   "ref": "7",
+   "simple": "The avadhuta's simple life",
+   "example": "Minimalism",
+   "apply": "Reduce one need"
+  },
+  {
+   "principle": "Freedom from desire",
+   "ref": "8",
+   "simple": "The meaning of 'avadhuta'",
+   "example": "Contentment",
+   "apply": "Release one desire"
+  }
+ ],
+ "practical": {
+  "mind": "Speak to the mind and remind it of the Self (5).",
+  "fear": "The inclination to non-duality protects from great fear (1.1).",
+  "anger": "The Self is beyond pleasure and pain (5).",
+  "attachment": "The avadhuta is free of desire (7–8).",
+  "purpose": "To realise the Self as infinite and free (1).",
+  "discipline": "Simplicity of life (7).",
+  "success": "Merit and demerit do not touch the free one (7).",
+  "relationships": "Accept wisdom from anyone (2).",
+  "awareness": "The Self is sky-like awareness (1, 3).",
+  "death": "The Self has no birth or death (6)."
+ },
+ "summary": {
+  "points": [
+   "Grace inspires the longing for non-duality",
+   "The Self is all-pervading like the sky",
+   "Wisdom should be accepted from any source",
+   "I am the nectar of knowledge",
+   "Social categories do not touch the Self",
+   "The Self needs no ritual",
+   "The mind need not grieve",
+   "The Self is neither bound nor free",
+   "The avadhuta lives simply and freely",
+   "'Avadhuta' means one free of desire and absorbed in truth"
+  ],
+  "message": "You are the infinite, pure Self like the sky; all distinctions dissolve in it, and the free one lives simply, content in truth.",
+  "lessons": [
+   "Value longing for truth",
+   "Learn from anyone",
+   "See the same Self in all",
+   "Simplify life",
+   "Release desire"
+  ],
+  "guide": [
+   "Read a chapter slowly",
+   "Meditate on sky-like awareness",
+   "Repeat the chapter 3 refrain",
+   "Reduce one need",
+   "Read the Ashtavakra Gita alongside"
+  ],
+  "next": [
+   "ashtavakra-gita",
+   "ribhu-gita",
+   "vivekachudamani"
+  ]
+ }
+}

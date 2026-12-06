@@ -1,0 +1,308 @@
+{
+ "id": "narada-purana",
+ "title": "Narada Purana",
+ "sanskrit": "nāradapurāṇa",
+ "subtitle": "The Purana of the Sage Narada",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Bhaga",
+ "structure": "2 parts: Purva Bhaga (about 125 chapters, in 4 padas) and Uttara Bhaga (about 82 chapters). The sections below follow the padas of the first part and the second part.",
+ "numbering": "References use part and pada; chapter numbers vary by edition.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Narada Purana (also called Naradiya Purana) is a Vaishnava Purana in which the Sanaka brothers teach the sage Narada about devotion, the Vedic sciences, mantras and vows; its second part tells the story of King Rukmangada's devotion to Ekadashi and describes sacred places.",
+  "composition": "Attributed to Vyasa. It is considered relatively late among the Mahapuranas.",
+  "background": "It is notable for containing a summary of all eighteen Puranas — a kind of index — and for its chapters on the Vedangas (phonetics, grammar, astronomy and other auxiliary sciences).",
+  "importance": "Valued for its teaching on devotion, Ekadashi and its encyclopedic material.",
+  "message": "Devotion to Vishnu, supported by knowledge and vows like Ekadashi, leads to liberation.",
+  "approach": "Read the first part for teaching and the second for the stories of Ekadashi and pilgrimage."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Pūrva Bhāga: Pravṛtti",
+   "english": "Devotion and Dharma",
+   "size": "pada 1",
+   "verses": [],
+   "intro": "The Sanaka brothers teach Narada about devotion and righteous action.",
+   "events": [
+    "Narada asks the Sanaka brothers how to attain the highest good",
+    "They teach the greatness of devotion to Vishnu",
+    "Stories of devotees and the power of the divine name are told",
+    "Duties of the stages of life are explained"
+   ],
+   "concepts": [
+    "Bhakti",
+    "Dharma",
+    "Divine name"
+   ],
+   "message": "Devotion to Vishnu is the highest path, supported by righteous living.",
+   "explanation": "The Sanaka brothers, eternal child-sages, are classic teachers of devotion and knowledge.",
+   "lessons": [
+    "Practise devotion daily",
+    "Live by dharma",
+    "Chant the divine name"
+   ],
+   "takeaways": [
+    "Narada asks the Sanakas",
+    "Devotion is supreme",
+    "The name is powerful",
+    "Duties are taught"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Pūrva Bhāga: Mokṣa",
+   "english": "The Path to Liberation",
+   "size": "pada 2",
+   "verses": [],
+   "intro": "The second pada discusses knowledge, yoga and liberation.",
+   "events": [
+    "The nature of the Self and the world is explained",
+    "Yoga and meditation are taught",
+    "Detachment and the means to liberation",
+    "The glory of Vishnu as the goal"
+   ],
+   "concepts": [
+    "Moksha",
+    "Yoga",
+    "Jnana"
+   ],
+   "message": "Knowledge and yoga, joined with devotion, lead to liberation.",
+   "explanation": "This section combines Vedantic and yogic teachings within a devotional framework.",
+   "lessons": [
+    "Practise meditation",
+    "Cultivate detachment",
+    "Keep the highest goal in view"
+   ],
+   "takeaways": [
+    "The Self is explained",
+    "Yoga is taught",
+    "Detachment leads to freedom"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Pūrva Bhāga: Vedāṅga and Mantra",
+   "english": "Sacred Sciences and Mantras",
+   "size": "padas 3–4",
+   "verses": [],
+   "intro": "The third and fourth padas teach the auxiliary sciences of the Veda and the use of mantras.",
+   "events": [
+    "Phonetics, ritual, grammar, etymology, metre and astronomy are summarised",
+    "Mantras of various deities and their use in worship",
+    "Rules for initiation and worship",
+    "A summary of all eighteen Puranas is given"
+   ],
+   "concepts": [
+    "Vedangas",
+    "Mantra",
+    "Index of Puranas"
+   ],
+   "message": "Sacred knowledge and mantras support worship and understanding.",
+   "explanation": "The Purana index (anukramani) here is valuable for understanding how Puranas were viewed in their time.",
+   "lessons": [
+    "Value traditional learning",
+    "Learn mantras from a teacher",
+    "Explore the wider Puranic tradition"
+   ],
+   "takeaways": [
+    "The Vedangas are summarised",
+    "Mantras are taught",
+    "The eighteen Puranas are indexed"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Uttara Bhāga: Rukmāṅgada",
+   "english": "The King Devoted to Ekadashi",
+   "size": "part 2",
+   "verses": [],
+   "intro": "The second part tells of King Rukmangada's devotion to Ekadashi.",
+   "events": [
+    "King Rukmangada makes his whole kingdom observe Ekadashi",
+    "The enchantress Mohini tests his vow",
+    "Faced with a terrible choice, he keeps his vow",
+    "Vishnu appears and blesses him and his family"
+   ],
+   "concepts": [
+    "Ekadashi",
+    "Vrata — vow",
+    "Faithfulness"
+   ],
+   "message": "Faithfulness to a sacred vow is rewarded by divine grace.",
+   "explanation": "The story dramatises the importance of keeping vows, even under extreme pressure.",
+   "lessons": [
+    "Keep your commitments",
+    "Practise discipline through fasting",
+    "Trust in grace"
+   ],
+   "takeaways": [
+    "Rukmangada observes Ekadashi",
+    "Mohini tests him",
+    "He keeps his vow",
+    "Vishnu blesses him"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Uttara Bhāga: Tīrtha",
+   "english": "Sacred Places",
+   "size": "part 2",
+   "verses": [],
+   "intro": "The final chapters describe pilgrimage sites.",
+   "events": [
+    "Prayaga, Kashi, Gaya, Puri and other holy places are praised",
+    "Rivers such as the Ganga and Narmada are glorified",
+    "The proper way to undertake pilgrimage is explained",
+    "The merit of pilgrimage is described"
+   ],
+   "concepts": [
+    "Tirtha-yatra",
+    "Sacred rivers",
+    "Pilgrimage conduct"
+   ],
+   "message": "Pilgrimage undertaken with devotion purifies.",
+   "explanation": "The emphasis is on inner attitude: pilgrimage without devotion yields little.",
+   "lessons": [
+    "Travel to sacred places with devotion",
+    "Honour rivers",
+    "Value inner attitude over outward travel"
+   ],
+   "takeaways": [
+    "Holy cities are praised",
+    "Rivers are glorified",
+    "Pilgrimage conduct is taught"
+   ]
+  }
+ ],
+ "concepts": [
+  "bhakti",
+  "dharma",
+  "moksha",
+  "yoga",
+  "guru"
+ ],
+ "teachings": [
+  {
+   "principle": "Devotion is supreme",
+   "ref": "1",
+   "simple": "The Sanakas teach bhakti",
+   "example": "Daily prayer",
+   "apply": "Pray daily"
+  },
+  {
+   "principle": "Live by dharma",
+   "ref": "1",
+   "simple": "Duties of life stages",
+   "example": "Responsible conduct",
+   "apply": "Fulfil duties"
+  },
+  {
+   "principle": "Chant the name",
+   "ref": "1",
+   "simple": "The name is powerful",
+   "example": "Japa",
+   "apply": "Chant regularly"
+  },
+  {
+   "principle": "Meditate",
+   "ref": "2",
+   "simple": "Yoga leads to freedom",
+   "example": "Daily sitting",
+   "apply": "Meditate ten minutes"
+  },
+  {
+   "principle": "Cultivate detachment",
+   "ref": "2",
+   "simple": "Detachment frees",
+   "example": "Letting go",
+   "apply": "Release one attachment"
+  },
+  {
+   "principle": "Value learning",
+   "ref": "3",
+   "simple": "The Vedangas",
+   "example": "Studying traditions",
+   "apply": "Learn something new"
+  },
+  {
+   "principle": "Learn mantras properly",
+   "ref": "3",
+   "simple": "Initiation and teachers",
+   "example": "Learning from a guru",
+   "apply": "Seek proper guidance"
+  },
+  {
+   "principle": "Keep your vows",
+   "ref": "4",
+   "simple": "Rukmangada's faithfulness",
+   "example": "Honouring commitments",
+   "apply": "Keep promises"
+  },
+  {
+   "principle": "Fasting as discipline",
+   "ref": "4",
+   "simple": "Ekadashi",
+   "example": "Mindful fasting",
+   "apply": "Try a simple fast"
+  },
+  {
+   "principle": "Pilgrimage with devotion",
+   "ref": "5",
+   "simple": "Inner attitude matters",
+   "example": "Mindful travel",
+   "apply": "Visit sacred places reverently"
+  }
+ ],
+ "practical": {
+  "mind": "Meditation and yoga (2).",
+  "fear": "Devotion to Vishnu gives refuge (1).",
+  "anger": "Self-control in dharma (1).",
+  "attachment": "Detachment leads to liberation (2).",
+  "purpose": "Liberation through devotion (2).",
+  "discipline": "Ekadashi fasting (4).",
+  "success": "Rukmangada values his vow over comfort (4).",
+  "relationships": "Faithfulness to commitments (4).",
+  "awareness": "Knowledge of the Self (2).",
+  "death": "Devotion leads to Vishnu's abode (1–2)."
+ },
+ "summary": {
+  "points": [
+   "The Sanakas teach Narada",
+   "Devotion is supreme",
+   "Dharma supports devotion",
+   "Yoga and knowledge lead to freedom",
+   "The Vedangas are summarised",
+   "Mantras are taught",
+   "All eighteen Puranas are indexed",
+   "Rukmangada keeps his Ekadashi vow",
+   "Sacred places are described"
+  ],
+  "message": "Devotion to Vishnu, with knowledge, discipline and vows like Ekadashi, leads to liberation.",
+  "lessons": [
+   "Practise devotion",
+   "Meditate",
+   "Keep vows",
+   "Value learning",
+   "Travel with devotion"
+  ],
+  "guide": [
+   "Chant daily",
+   "Try an Ekadashi fast",
+   "Meditate weekly",
+   "Learn about one Purana",
+   "Read the Padma Purana next"
+  ],
+  "next": [
+   "padma-purana",
+   "bhagavata-purana",
+   "vishnu-purana"
+  ]
+ }
+}

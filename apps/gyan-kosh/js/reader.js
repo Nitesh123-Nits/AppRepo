@@ -32,7 +32,7 @@ export async function renderReader(main, bookId, chId, query) {
   const showInvocation = i === 0 && book.invocation;
 
   main.innerHTML = `<article class="reader ${store.s.settings.showDeva ? "" : "hide-deva"} ${store.s.settings.showIast ? "" : "hide-iast"}">
-  <header class="chhead"><div class="num">${esc(unit)} ${esc(ch.num)} · ${esc(ch.size || "")}</div><h2>${esc(ch.english)}</h2><div class="orig">${esc(ch.original)}</div></header>
+  <header class="chhead"><div class="num">${esc(unit)} ${esc(ch.num.replace(/^[A-Za-z]+\s+(?=\d)/, ""))}${ch.size && !/^(book|part) \d+$/i.test(ch.size) ? ` · ${esc(ch.size)}` : ""}</div><h2>${esc(ch.english)}</h2><div class="orig">${esc(ch.original)}</div></header>
   <p class="lead" data-pid="${P()}">${esc(ch.intro)}</p>
   ${showInvocation ? `<h3>Invocation</h3>${verseHTML(book.invocation, book, { pid: P() })}` : ""}
   <h3>What happens</h3>${list(ch.events)}
@@ -212,7 +212,7 @@ export function readingSettings() {
 
 export function tocSheet(book, current) {
   const done = store.s.progress[book.id]?.done || [];
-  const item = c => `<a href="#/read/${book.id}/${c.id}" style="${c.id === current ? "background:var(--goldsoft);border-radius:10px" : ""}"><span class="n">${esc(c.num.replace(/^Mantras? /, ""))}</span><span class="grow"><span class="t">${esc(c.english)}</span><br><span class="s">${esc(c.original)}</span></span>${done.includes(c.id) ? '<span class="badge done">Read</span>' : ""}${store.isBookmarked(book.id, c.id) ? `<span class="badge">Bookmarked</span>` : ""}</a>`;
+  const item = c => `<a href="#/read/${book.id}/${c.id}" style="${c.id === current ? "background:var(--goldsoft);border-radius:10px" : ""}"><span class="n">${esc(c.num.replace(/^[A-Za-z]+\s+(?=\d)/, ""))}</span><span class="grow"><span class="t">${esc(c.english)}</span><br><span class="s">${esc(c.original)}</span></span>${done.includes(c.id) ? '<span class="badge done">Read</span>' : ""}${store.isBookmarked(book.id, c.id) ? `<span class="badge">Bookmarked</span>` : ""}</a>`;
   const body = book.parts ? book.parts.map(p => `<div class="part">${esc(p.title)}</div>${p.chapters.map(id => item(C.chapter(book, id))).join("")}`).join("") : book.chapters.map(item).join("");
   sheet(`<h3>${esc(book.title)}</h3><div class="list">${body}</div>`, sh => $$("a", sh).forEach(a => a.addEventListener("click", closeSheet)));
 }

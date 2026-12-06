@@ -1,0 +1,275 @@
+{
+ "id": "vamana-purana",
+ "title": "Vamana Purana",
+ "sanskrit": "vāmanapurāṇa",
+ "subtitle": "The Purana of the Dwarf Avatar",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Section",
+ "structure": "About 95 chapters in the surviving text (varies by edition), with a separate 'Saro-mahatmya' on Kurukshetra. The sections below follow its main subjects.",
+ "numbering": "Chapter numbers vary between editions; sections are given by subject.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Vamana Purana tells of Vishnu's Vamana (dwarf) incarnation and King Bali, praises the sacred region of Kurukshetra, and includes Shaiva stories such as the marriage of Shiva and Parvati and the deeds of Prahlada.",
+  "composition": "Attributed to Vyasa, narrated by Pulastya to Narada. Its date is uncertain; it is generally considered a later Purana.",
+  "background": "It combines Vaishnava and Shaiva material, showing the harmony of the two traditions in Puranic literature.",
+  "importance": "Important for the Vamana-Bali story, celebrated in Kerala's Onam festival, and for the sanctity of Kurukshetra.",
+  "message": "True greatness lies in generosity and humility; the divine humbles pride and honours sincere devotion.",
+  "approach": "Read the Vamana-Bali story and the Kurukshetra section; note the blend of Vaishnava and Shaiva stories."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Vāmana and Bali",
+   "english": "Three Steps",
+   "size": "section",
+   "verses": [],
+   "intro": "The central story of Vamana and the demon king Bali.",
+   "events": [
+    "Bali, grandson of Prahlada, conquers the three worlds through his virtue and power",
+    "Vishnu is born as Vamana, a dwarf brahmin, son of Aditi",
+    "Vamana asks Bali for three steps of land; Bali agrees despite his guru's warning",
+    "Vamana grows cosmic and covers earth and heaven in two steps; Bali offers his head for the third and is sent to rule the netherworld, blessed by Vishnu"
+   ],
+   "concepts": [
+    "Vamana avatara",
+    "Dana — generosity",
+    "Humility"
+   ],
+   "message": "Bali's generosity is honoured; pride in power is humbled.",
+   "explanation": "In Kerala, Bali (Mahabali) is remembered as a beloved, just king who returns each year at Onam — showing how a 'demon' king can be revered.",
+   "lessons": [
+    "Keep your word generously",
+    "Use power humbly",
+    "Honour the virtuous in all groups"
+   ],
+   "takeaways": [
+    "Bali conquers the worlds",
+    "Vamana asks for three steps",
+    "Vamana covers the worlds",
+    "Bali is blessed"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Kurukṣetra",
+   "english": "The Sacred Field",
+   "size": "section",
+   "verses": [],
+   "intro": "The sanctity of Kurukshetra and its sacred lake.",
+   "events": [
+    "King Kuru ploughs the land with austerity, making it sacred",
+    "The holy lakes and sites of Kurukshetra are described",
+    "The merit of pilgrimage there",
+    "Its role as the field of dharma"
+   ],
+   "concepts": [
+    "Dharmakshetra",
+    "Tirtha",
+    "Austerity"
+   ],
+   "message": "Kurukshetra is made sacred by austerity and dharma.",
+   "explanation": "Kurukshetra, the battlefield of the Mahabharata and setting of the Gita, is presented as sacred long before the war.",
+   "lessons": [
+    "Honour places of dharma",
+    "Value austerity",
+    "Connect history and sanctity"
+   ],
+   "takeaways": [
+    "King Kuru sanctifies the land",
+    "Holy sites are described",
+    "Pilgrimage merit",
+    "Field of dharma"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Śiva and Pārvatī",
+   "english": "Shaiva Stories",
+   "size": "section",
+   "verses": [],
+   "intro": "Stories of Shiva, Parvati and Daksha's sacrifice.",
+   "events": [
+    "Daksha's sacrifice and Sati's self-sacrifice",
+    "Parvati's austerity and marriage to Shiva",
+    "The birth of Skanda",
+    "Shiva's victories over demons"
+   ],
+   "concepts": [
+    "Shiva-Parvati",
+    "Tapas",
+    "Skanda"
+   ],
+   "message": "Love, austerity and devotion unite Shiva and Parvati.",
+   "explanation": "Including Shaiva stories in a Vaishnava-named Purana shows the shared heritage of the traditions.",
+   "lessons": [
+    "Pursue goals with determination",
+    "Respect all traditions",
+    "Honour love and commitment"
+   ],
+   "takeaways": [
+    "Daksha's sacrifice",
+    "Parvati's austerity",
+    "Skanda is born",
+    "Shiva defeats demons"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Prahlāda and Devotion",
+   "english": "The Devotee's Path",
+   "size": "section",
+   "verses": [],
+   "intro": "Stories of Prahlada and teachings on devotion and dharma.",
+   "events": [
+    "Prahlada's devotion and pilgrimage",
+    "Teachings on dharma and conduct",
+    "Worship of Vishnu and Shiva",
+    "The merit of vows and devotion"
+   ],
+   "concepts": [
+    "Bhakti",
+    "Dharma",
+    "Vows"
+   ],
+   "message": "Devotion and dharma lead to grace.",
+   "explanation": "Prahlada appears here as a pilgrim and teacher, linking to his grandson Bali.",
+   "lessons": [
+    "Practise devotion",
+    "Live by dharma",
+    "Keep vows"
+   ],
+   "takeaways": [
+    "Prahlada's devotion",
+    "Dharma is taught",
+    "Vishnu and Shiva are worshipped"
+   ]
+  }
+ ],
+ "concepts": [
+  "avatara",
+  "bhakti",
+  "dharma",
+  "ishvara"
+ ],
+ "teachings": [
+  {
+   "principle": "Be generous",
+   "ref": "1",
+   "simple": "Bali gives three steps",
+   "example": "Generosity",
+   "apply": "Give freely"
+  },
+  {
+   "principle": "Keep your word",
+   "ref": "1",
+   "simple": "Bali honours his promise",
+   "example": "Integrity",
+   "apply": "Keep promises"
+  },
+  {
+   "principle": "Use power humbly",
+   "ref": "1",
+   "simple": "Vamana humbles pride",
+   "example": "Humility",
+   "apply": "Stay humble"
+  },
+  {
+   "principle": "Virtue in all",
+   "ref": "1",
+   "simple": "Mahabali is beloved",
+   "example": "Respect for others",
+   "apply": "Avoid labels"
+  },
+  {
+   "principle": "Honour places of dharma",
+   "ref": "2",
+   "simple": "Kurukshetra",
+   "example": "Heritage",
+   "apply": "Visit historic places mindfully"
+  },
+  {
+   "principle": "Value austerity",
+   "ref": "2",
+   "simple": "King Kuru's ploughing",
+   "example": "Hard work",
+   "apply": "Work diligently"
+  },
+  {
+   "principle": "Determination",
+   "ref": "3",
+   "simple": "Parvati's austerity",
+   "example": "Persistence",
+   "apply": "Keep going"
+  },
+  {
+   "principle": "Respect traditions",
+   "ref": "3",
+   "simple": "Shaiva and Vaishnava stories",
+   "example": "Harmony",
+   "apply": "Learn about others"
+  },
+  {
+   "principle": "Practise devotion",
+   "ref": "4",
+   "simple": "Prahlada",
+   "example": "Prayer",
+   "apply": "Pray daily"
+  },
+  {
+   "principle": "Keep vows",
+   "ref": "4",
+   "simple": "Merit of vows",
+   "example": "Discipline",
+   "apply": "Keep one vow"
+  }
+ ],
+ "practical": {
+  "mind": "Devotion steadies the mind (4).",
+  "fear": "Vishnu protects Bali even in defeat (1).",
+  "anger": "Bali accepts Vamana calmly (1).",
+  "attachment": "Bali gives everything (1).",
+  "purpose": "Devotion and dharma (4).",
+  "discipline": "King Kuru's austerity (2).",
+  "success": "Power is humbled (1).",
+  "relationships": "Shiva and Parvati's union (3).",
+  "awareness": "Recognising the divine in the dwarf (1).",
+  "death": "Devotion leads to grace (4)."
+ },
+ "summary": {
+  "points": [
+   "Bali conquers the three worlds",
+   "Vamana asks for three steps",
+   "Vamana covers the worlds",
+   "Bali is blessed",
+   "Kurukshetra is sacred",
+   "Shiva and Parvati marry",
+   "Skanda is born",
+   "Prahlada models devotion"
+  ],
+  "message": "Generosity and humility are true greatness; the divine humbles pride and honours devotion.",
+  "lessons": [
+   "Be generous",
+   "Keep your word",
+   "Stay humble",
+   "Respect traditions",
+   "Practise devotion"
+  ],
+  "guide": [
+   "Read the Vamana story",
+   "Learn about Onam",
+   "Keep a promise",
+   "Give generously",
+   "Read the Bhagavata eighth skandha next"
+  ],
+  "next": [
+   "bhagavata-purana",
+   "vishnu-purana",
+   "kurma-purana"
+  ]
+ }
+}

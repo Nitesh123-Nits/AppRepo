@@ -1,0 +1,279 @@
+{
+ "id": "kurma-purana",
+ "title": "Kurma Purana",
+ "sanskrit": "kūrmapurāṇa",
+ "subtitle": "The Tortoise Avatar and the Ishvara Gita",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Bhaga",
+ "structure": "2 parts: Purva Vibhaga (about 51 chapters) and Uttara Vibhaga (about 46 chapters). The Uttara Vibhaga opens with the Ishvara Gita (chapters 1–11) and the Vyasa Gita.",
+ "numbering": "References use part and chapter of the Venkateshvara edition.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Kurma Purana is narrated by Vishnu in his tortoise (Kurma) form, who supported Mount Mandara during the churning of the ocean. It teaches the unity of Vishnu and Shiva, and contains the Ishvara Gita, in which Shiva teaches knowledge and yoga.",
+  "composition": "Attributed to Vyasa. Scholars date it roughly to the 7th–8th centuries CE, with a Pashupata Shaiva layer over Vaishnava material.",
+  "background": "It is notable for harmonising Vaishnava and Shaiva theology: Vishnu tells the sages that he and Shiva are one.",
+  "importance": "Its Ishvara Gita is an important Shaiva parallel to the Bhagavad Gita.",
+  "message": "Vishnu and Shiva are one supreme reality; knowledge, yoga and devotion to the Lord lead to liberation.",
+  "approach": "Read the Ishvara Gita in the second part for philosophy, and the first part for the churning and creation."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Pūrva Vibhāga: Kūrma",
+   "english": "The Tortoise and Creation",
+   "size": "part 1",
+   "verses": [],
+   "intro": "The frame story and creation.",
+   "events": [
+    "During the churning of the ocean, Vishnu as Kurma supports Mount Mandara",
+    "Lakshmi appears; the sage Indradyumna (reborn as a king) asks Vishnu about the highest knowledge",
+    "Vishnu as Kurma begins to teach the sages",
+    "Creation, the ages and the stages of life are described"
+   ],
+   "concepts": [
+    "Kurma avatara",
+    "Churning",
+    "Creation"
+   ],
+   "message": "The Lord supports the world, and knowledge is his highest gift.",
+   "explanation": "Kurma's role as the steady foundation of the churning is a symbol of divine support beneath all effort.",
+   "lessons": [
+    "Be a steady foundation for others",
+    "Seek knowledge",
+    "Reflect on creation"
+   ],
+   "takeaways": [
+    "Kurma supports Mandara",
+    "Lakshmi appears",
+    "Vishnu teaches the sages",
+    "Creation is described"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Pūrva Vibhāga: Hari-Hara",
+   "english": "The Unity of Vishnu and Shiva",
+   "size": "part 1",
+   "verses": [],
+   "intro": "Vishnu teaches that he and Shiva are one.",
+   "events": [
+    "Vishnu declares that he and Shiva are not different",
+    "Those who see difference are deluded",
+    "Stories of devotees of both deities",
+    "The avatars and the dynasties are described"
+   ],
+   "concepts": [
+    "Hari-Hara",
+    "Unity",
+    "Avatars"
+   ],
+   "message": "Vishnu and Shiva are one; seeing them as rivals is delusion.",
+   "explanation": "This teaching countered sectarian rivalry and is central to the Kurma Purana's message.",
+   "lessons": [
+    "Respect all forms of the divine",
+    "Avoid sectarian rivalry",
+    "See unity in diversity"
+   ],
+   "takeaways": [
+    "Vishnu and Shiva are one",
+    "Seeing difference is delusion",
+    "Devotees of both are honoured"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Uttara Vibhāga: Īśvara Gītā",
+   "english": "Shiva's Teaching",
+   "size": "part 2, chapters 1–11",
+   "verses": [],
+   "intro": "Shiva teaches the sages knowledge, yoga and devotion.",
+   "events": [
+    "The sages and Vishnu ask Shiva about the Self and liberation",
+    "Shiva teaches that the Self is pure consciousness, distinct from the body",
+    "He describes the Pashupata yoga and meditation",
+    "He reveals his cosmic form",
+    "Devotion and knowledge lead to liberation"
+   ],
+   "concepts": [
+    "Ishvara Gita",
+    "Self as consciousness",
+    "Pashupata yoga"
+   ],
+   "message": "The Self is pure consciousness, realised through yoga, knowledge and devotion to Shiva.",
+   "explanation": "The Ishvara Gita closely parallels the Bhagavad Gita in structure and themes, with Shiva as teacher.",
+   "lessons": [
+    "Practise meditation",
+    "See yourself as consciousness",
+    "Combine knowledge with devotion"
+   ],
+   "takeaways": [
+    "Shiva teaches the sages",
+    "The Self is consciousness",
+    "Yoga is taught",
+    "The cosmic form is revealed"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Uttara Vibhāga: Vyāsa Gītā and Tīrtha",
+   "english": "Dharma and Sacred Places",
+   "size": "part 2",
+   "verses": [],
+   "intro": "Vyasa teaches dharma, and sacred places are described.",
+   "events": [
+    "Vyasa teaches the duties of the stages of life",
+    "Rules of conduct, purity and penance",
+    "Sacred places such as Prayaga and Kashi are glorified",
+    "The dissolution of the world is described"
+   ],
+   "concepts": [
+    "Vyasa Gita",
+    "Dharma",
+    "Tirtha"
+   ],
+   "message": "Right conduct and pilgrimage prepare the soul for liberation.",
+   "explanation": "The Vyasa Gita gives practical ethics, balancing the Ishvara Gita's philosophy.",
+   "lessons": [
+    "Live by dharma",
+    "Practise purity",
+    "Visit sacred places"
+   ],
+   "takeaways": [
+    "Vyasa teaches dharma",
+    "Rules of conduct",
+    "Sacred places",
+    "Dissolution"
+   ]
+  }
+ ],
+ "concepts": [
+  "avatara",
+  "ishvara",
+  "yoga",
+  "atman",
+  "dharma",
+  "bhakti"
+ ],
+ "teachings": [
+  {
+   "principle": "Be a steady support",
+   "ref": "1",
+   "simple": "Kurma supports Mandara",
+   "example": "Reliability",
+   "apply": "Support someone today"
+  },
+  {
+   "principle": "Seek knowledge",
+   "ref": "1",
+   "simple": "Indradyumna asks for the highest",
+   "example": "Curiosity",
+   "apply": "Study daily"
+  },
+  {
+   "principle": "Vishnu and Shiva are one",
+   "ref": "2",
+   "simple": "Hari-Hara",
+   "example": "Respecting all paths",
+   "apply": "Avoid rivalry"
+  },
+  {
+   "principle": "Avoid sectarianism",
+   "ref": "2",
+   "simple": "Seeing difference is delusion",
+   "example": "Interfaith respect",
+   "apply": "Learn about others"
+  },
+  {
+   "principle": "You are consciousness",
+   "ref": "3",
+   "simple": "Ishvara Gita",
+   "example": "Witness meditation",
+   "apply": "Meditate daily"
+  },
+  {
+   "principle": "Practise yoga",
+   "ref": "3",
+   "simple": "Pashupata yoga",
+   "example": "Discipline",
+   "apply": "Sit regularly"
+  },
+  {
+   "principle": "Combine paths",
+   "ref": "3",
+   "simple": "Knowledge and devotion",
+   "example": "Holistic practice",
+   "apply": "Balance study and prayer"
+  },
+  {
+   "principle": "Live by dharma",
+   "ref": "4",
+   "simple": "Vyasa Gita",
+   "example": "Ethics",
+   "apply": "Fulfil duties"
+  },
+  {
+   "principle": "Practise purity",
+   "ref": "4",
+   "simple": "Rules of purity",
+   "example": "Clean habits",
+   "apply": "Keep body and space clean"
+  },
+  {
+   "principle": "Visit sacred places",
+   "ref": "4",
+   "simple": "Prayaga and Kashi",
+   "example": "Pilgrimage",
+   "apply": "Visit mindfully"
+  }
+ ],
+ "practical": {
+  "mind": "Yoga and meditation (3).",
+  "fear": "The Self is consciousness, beyond the body (3).",
+  "anger": "Rules of conduct (4).",
+  "attachment": "Knowledge of the Self loosens attachment (3).",
+  "purpose": "Liberation through knowledge and devotion (3).",
+  "discipline": "Pashupata yoga (3) and dharma (4).",
+  "success": "Kurma's steady support beneath all effort (1).",
+  "relationships": "Harmony between traditions (2).",
+  "awareness": "The Self as pure consciousness (3).",
+  "death": "Dissolution and liberation (4)."
+ },
+ "summary": {
+  "points": [
+   "Kurma supports Mount Mandara",
+   "Vishnu teaches the sages",
+   "Creation is described",
+   "Vishnu and Shiva are one",
+   "Shiva teaches the Ishvara Gita",
+   "The Self is consciousness",
+   "Yoga and devotion lead to liberation",
+   "Vyasa teaches dharma",
+   "Sacred places are glorified"
+  ],
+  "message": "Vishnu and Shiva are one supreme reality; knowledge, yoga and devotion lead to liberation.",
+  "lessons": [
+   "Respect all forms of the divine",
+   "Meditate",
+   "Combine knowledge and devotion",
+   "Live by dharma",
+   "Be a steady support"
+  ],
+  "guide": [
+   "Read the Ishvara Gita",
+   "Compare it with the Bhagavad Gita",
+   "Meditate daily",
+   "Visit a Shiva and a Vishnu temple",
+   "Read the Linga Purana next"
+  ],
+  "next": [
+   "bhagavad-gita",
+   "linga-purana",
+   "shiva-purana"
+  ]
+ }
+}

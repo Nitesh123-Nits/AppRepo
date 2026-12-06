@@ -1,0 +1,375 @@
+{
+ "id": "skanda-purana",
+ "title": "Skanda Purana",
+ "sanskrit": "skandapurāṇa",
+ "subtitle": "The Largest Purana: Skanda and the Sacred Places",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Khanda",
+ "structure": "The largest of the Puranas (traditionally 81,000 verses). The common Venkateshvara edition has 7 khandas: Maheshvara, Vaishnava, Brahma, Kashi, Avanti, Nagara and Prabhasa, each with sub-sections. An older, shorter 'Skandapurana' survives separately in Nepalese manuscripts.",
+ "numbering": "References use khanda and sub-section; chapters vary greatly between editions.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Skanda Purana, named after Skanda (Kartikeya), son of Shiva, is a vast collection of stories and pilgrimage texts describing hundreds of sacred places across India — from Kedarnath and Kashi to Jagannath Puri, Tirupati, Ujjain and Somnath — along with the birth of Skanda and many teachings.",
+  "composition": "Attributed to Vyasa. It is a huge compilation built up over many centuries; the oldest core may date to around the 6th–8th centuries CE, with much later material.",
+  "background": "It is primarily Shaiva but includes extensive Vaishnava sections. Many local temple traditions trace their sacred history (sthala-purana) to it, and the popular Satyanarayana Katha is attributed to its Reva Khanda.",
+  "importance": "It is the great map of Hindu sacred geography, underpinning pilgrimage across India.",
+  "message": "The divine is present throughout the land; pilgrimage, devotion and right conduct purify the soul.",
+  "approach": "Treat it as an encyclopaedia of sacred places; read the sections for places you know or plan to visit."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Māheśvara Khaṇḍa",
+   "english": "Kedara, Skanda's Birth and Arunachala",
+   "size": "book 1",
+   "verses": [],
+   "intro": "The first khanda includes Kedarnath, the birth of Skanda and the holy hill of Arunachala.",
+   "events": [
+    "The glory of Kedara in the Himalayas",
+    "Daksha's sacrifice and the birth of Skanda to defeat the demon Taraka",
+    "The Kaumarika section on Kumari (Kanyakumari) and the south",
+    "The Arunachala section describes Shiva as the column of fire at Tiruvannamalai"
+   ],
+   "concepts": [
+    "Skanda",
+    "Kedara",
+    "Arunachala"
+   ],
+   "message": "Skanda is born to defeat evil, and Shiva is present in sacred mountains.",
+   "explanation": "The Arunachala section is cherished in the Tiruvannamalai tradition, later associated with Ramana Maharshi.",
+   "lessons": [
+    "Honour sacred mountains",
+    "Draw courage from Skanda",
+    "Visit holy places mindfully"
+   ],
+   "takeaways": [
+    "Kedara is glorified",
+    "Skanda defeats Taraka",
+    "Kanyakumari is described",
+    "Arunachala is praised"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Vaiṣṇava Khaṇḍa",
+   "english": "Tirupati, Puri, Badrinath and Ayodhya",
+   "size": "book 2",
+   "verses": [],
+   "intro": "The second khanda describes major Vaishnava pilgrimage sites.",
+   "events": [
+    "Venkatachala (Tirupati) and its glory",
+    "Purushottama Kshetra (Jagannath Puri)",
+    "Badarikashrama (Badrinath)",
+    "Months of Kartika and Margashirsha, the Bhagavata Mahatmya, and the glory of Ayodhya"
+   ],
+   "concepts": [
+    "Vaishnava tirthas",
+    "Kartika",
+    "Bhagavata Mahatmya"
+   ],
+   "message": "The great Vaishnava shrines are places of Vishnu's grace.",
+   "explanation": "Many temple traditions of Tirupati and Puri draw on this khanda.",
+   "lessons": [
+    "Visit shrines with devotion",
+    "Keep the sacred months",
+    "Read the Bhagavata"
+   ],
+   "takeaways": [
+    "Tirupati is glorified",
+    "Puri is described",
+    "Badrinath is praised",
+    "Ayodhya is glorified"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Brahma Khaṇḍa",
+   "english": "Rameshvaram and Dharmaranya",
+   "size": "book 3",
+   "verses": [],
+   "intro": "The third khanda includes Rameshvaram (Setu) and other sacred regions.",
+   "events": [
+    "Setu Mahatmya: the bridge to Lanka and Rameshvaram",
+    "Dharmaranya, a sacred region of Gujarat",
+    "The four months of Chaturmasya and their vows",
+    "Stories of devotion and dharma"
+   ],
+   "concepts": [
+    "Setu",
+    "Chaturmasya",
+    "Dharma"
+   ],
+   "message": "Sacred places and holy seasons sanctify life.",
+   "explanation": "Rameshvaram's sanctity as the place where Rama worshipped Shiva is central here.",
+   "lessons": [
+    "Observe sacred seasons",
+    "Visit places tied to great stories",
+    "Keep vows"
+   ],
+   "takeaways": [
+    "Rameshvaram is glorified",
+    "Dharmaranya is described",
+    "Chaturmasya vows",
+    "Stories of dharma"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Kāśī Khaṇḍa",
+   "english": "The Glory of Varanasi",
+   "size": "book 4",
+   "verses": [],
+   "intro": "The fourth khanda describes Kashi (Varanasi), the city of Shiva.",
+   "events": [
+    "Kashi is described as never abandoned by Shiva",
+    "Its many temples and ghats are described",
+    "Dying in Kashi is said to grant liberation through Shiva's teaching of the saving mantra",
+    "Stories of devotees in Kashi"
+   ],
+   "concepts": [
+    "Kashi",
+    "Moksha",
+    "Shiva's grace"
+   ],
+   "message": "Kashi is the city of liberation, never abandoned by Shiva.",
+   "explanation": "The Kashi Khanda is a key source for Varanasi's sacred geography and its tradition as a place to die.",
+   "lessons": [
+    "Reflect on mortality",
+    "Honour sacred cities",
+    "Seek liberation"
+   ],
+   "takeaways": [
+    "Kashi is Shiva's city",
+    "Its temples are described",
+    "Dying there grants liberation",
+    "Devotees' stories"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Avantī Khaṇḍa",
+   "english": "Ujjain and the Narmada",
+   "size": "book 5",
+   "verses": [],
+   "intro": "The fifth khanda describes Ujjain (Avanti) and the Narmada river (Reva).",
+   "events": [
+    "Mahakala in Ujjain is glorified",
+    "The Reva Khanda praises the Narmada and its holy places",
+    "The Satyanarayana Katha is attributed to this khanda",
+    "Stories of devotion along the river"
+   ],
+   "concepts": [
+    "Mahakala",
+    "Narmada",
+    "Satyanarayana"
+   ],
+   "message": "The Narmada and Mahakala are sources of grace.",
+   "explanation": "The Satyanarayana Katha, performed in many homes, is traditionally ascribed to the Reva Khanda, though its present form is late.",
+   "lessons": [
+    "Honour rivers",
+    "Practise simple devotional rites at home",
+    "Remember Shiva as Mahakala, lord of time"
+   ],
+   "takeaways": [
+    "Mahakala is glorified",
+    "The Narmada is praised",
+    "Satyanarayana Katha",
+    "River stories"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Nāgara Khaṇḍa",
+   "english": "Hatakeshvara and Gujarat",
+   "size": "book 6",
+   "verses": [],
+   "intro": "The sixth khanda describes Hatakeshvara and sacred places in Gujarat.",
+   "events": [
+    "Hatakeshvara and its legends",
+    "Sacred places in western India",
+    "Origins of communities and their traditions",
+    "Stories of gods and devotees"
+   ],
+   "concepts": [
+    "Hatakeshvara",
+    "Local traditions",
+    "Sacred history"
+   ],
+   "message": "Local sacred histories preserve the memory of communities.",
+   "explanation": "This khanda preserves local histories that matter to particular communities.",
+   "lessons": [
+    "Value local sacred history",
+    "Respect community traditions",
+    "Learn your own heritage"
+   ],
+   "takeaways": [
+    "Hatakeshvara is described",
+    "Western sacred places",
+    "Community origins"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Prabhāsa Khaṇḍa",
+   "english": "Somnath and Dwarka",
+   "size": "book 7",
+   "verses": [],
+   "intro": "The final khanda describes Prabhasa (Somnath) and Dwarka.",
+   "events": [
+    "Somnath, the first jyotirlinga, is glorified",
+    "Dwarka, Krishna's city, is described",
+    "The place of Krishna's departure from the world",
+    "Stories of pilgrimage and devotion"
+   ],
+   "concepts": [
+    "Somnath",
+    "Dwarka",
+    "Krishna's departure"
+   ],
+   "message": "Somnath and Dwarka remind us of Shiva's presence and Krishna's life.",
+   "explanation": "Prabhasa is where, according to tradition, Krishna left the world.",
+   "lessons": [
+    "Visit sacred places with reverence",
+    "Reflect on impermanence",
+    "Honour both Shiva and Krishna"
+   ],
+   "takeaways": [
+    "Somnath is glorified",
+    "Dwarka is described",
+    "Krishna departs at Prabhasa"
+   ]
+  }
+ ],
+ "concepts": [
+  "ishvara",
+  "avatara",
+  "moksha",
+  "bhakti",
+  "dharma"
+ ],
+ "teachings": [
+  {
+   "principle": "Courage against evil",
+   "ref": "1",
+   "simple": "Skanda defeats Taraka",
+   "example": "Facing challenges",
+   "apply": "Act bravely"
+  },
+  {
+   "principle": "Honour sacred mountains",
+   "ref": "1",
+   "simple": "Arunachala",
+   "example": "Respect for nature",
+   "apply": "Visit nature mindfully"
+  },
+  {
+   "principle": "Visit shrines with devotion",
+   "ref": "2",
+   "simple": "Tirupati and Puri",
+   "example": "Pilgrimage",
+   "apply": "Pray sincerely"
+  },
+  {
+   "principle": "Keep sacred seasons",
+   "ref": "3",
+   "simple": "Chaturmasya",
+   "example": "Seasonal discipline",
+   "apply": "Keep a seasonal practice"
+  },
+  {
+   "principle": "Reflect on mortality",
+   "ref": "4",
+   "simple": "Kashi and liberation",
+   "example": "Living fully",
+   "apply": "Reflect weekly"
+  },
+  {
+   "principle": "Honour rivers",
+   "ref": "5",
+   "simple": "The Narmada",
+   "example": "Clean water",
+   "apply": "Protect rivers"
+  },
+  {
+   "principle": "Simple home devotion",
+   "ref": "5",
+   "simple": "Satyanarayana Katha",
+   "example": "Family prayer",
+   "apply": "Pray together"
+  },
+  {
+   "principle": "Learn local heritage",
+   "ref": "6",
+   "simple": "Community histories",
+   "example": "Cultural roots",
+   "apply": "Learn your history"
+  },
+  {
+   "principle": "Honour all traditions",
+   "ref": "7",
+   "simple": "Shiva and Krishna",
+   "example": "Respect diversity",
+   "apply": "Visit different shrines"
+  },
+  {
+   "principle": "Remember impermanence",
+   "ref": "7",
+   "simple": "Krishna's departure",
+   "example": "Perspective",
+   "apply": "Hold life lightly"
+  }
+ ],
+ "practical": {
+  "mind": "Pilgrimage and devotion focus the mind (2, 4).",
+  "fear": "Skanda as protector (1).",
+  "anger": "Devotion transforms emotion (5).",
+  "attachment": "Kashi teaches liberation (4).",
+  "purpose": "Liberation through devotion and pilgrimage (4).",
+  "discipline": "Chaturmasya vows (3).",
+  "success": "Skanda's victory over Taraka (1).",
+  "relationships": "Family rites like Satyanarayana Katha (5).",
+  "awareness": "Sacred places awaken reverence (all).",
+  "death": "Kashi as the city of liberation (4)."
+ },
+ "summary": {
+  "points": [
+   "The Skanda Purana is the largest Purana",
+   "Skanda defeats Taraka",
+   "Kedara and Arunachala are glorified",
+   "Tirupati, Puri and Badrinath are described",
+   "Rameshvaram is praised",
+   "Kashi grants liberation",
+   "Ujjain and the Narmada are glorified",
+   "Satyanarayana Katha is attributed to it",
+   "Somnath and Dwarka close the work"
+  ],
+  "message": "The divine is present throughout the land; pilgrimage, devotion and right conduct purify the soul.",
+  "lessons": [
+   "Visit sacred places reverently",
+   "Honour rivers and mountains",
+   "Keep sacred seasons",
+   "Reflect on mortality",
+   "Respect all traditions"
+  ],
+  "guide": [
+   "Read about a temple you know",
+   "Visit a sacred place",
+   "Protect a local river",
+   "Keep a seasonal vow",
+   "Read the Shiva Purana next"
+  ],
+  "next": [
+   "shiva-purana",
+   "linga-purana",
+   "brahma-purana"
+  ]
+ }
+}

@@ -1,0 +1,564 @@
+{
+ "id": "devi-bhagavatam",
+ "title": "Shrimad Devi Bhagavatam",
+ "sanskrit": "śrīmaddevībhāgavata",
+ "subtitle": "The Purana of the Divine Mother",
+ "category": "other",
+ "status": "complete",
+ "division": "Skandha",
+ "structure": "12 skandhas (books), about 318 chapters and 18,000 verses.",
+ "numbering": "References use skandha.chapter.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Devi Bhagavatam presents the Goddess (Devi, Bhagavati) as the supreme reality, the source of Brahma, Vishnu and Shiva. It retells many Puranic stories from a Shakta perspective and contains the Devi Gita, the Goddess's own philosophical teaching.",
+  "composition": "Tradition attributes it to Vyasa. Scholars generally date it to roughly the 9th–14th centuries CE. Some Shakta traditions count it among the eighteen Mahapuranas in place of the Bhagavata Purana; others treat it as an upapurana.",
+  "background": "It closely parallels the Bhagavata Purana in structure — twelve skandhas and about 18,000 verses — but centres the Goddess as the highest. Its philosophy combines Vedanta with Shakta devotion.",
+  "importance": "Central to Shakta devotion, especially Navaratri. Its Devi Gita and the vision of Manidvipa, the Goddess's jewelled island, are especially cherished.",
+  "message": "The Divine Mother is the supreme reality, both beyond form and the power behind all forms; devotion to her and knowledge of her as one's own Self bring liberation.",
+  "approach": "Read the seventh skandha (Devi Gita) for philosophy and the fifth for the great battles. Compare its stories with the versions in other Puranas."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Skandha",
+   "english": "The Supremacy of the Goddess",
+   "size": "book 1",
+   "verses": [],
+   "intro": "The first skandha establishes the Goddess as supreme and tells of Vyasa and Shuka.",
+   "events": [
+    "Suta narrates the Devi Bhagavatam to the sages at Naimisharanya",
+    "The Goddess is praised as the source of the trinity",
+    "Vyasa's longing for a son leads to the birth of Shuka",
+    "Shuka is sent to King Janaka to learn detachment in the midst of royal life",
+    "The power of the Goddess is shown in the creation of the world"
+   ],
+   "concepts": [
+    "Devi as supreme",
+    "Shuka's detachment",
+    "Janaka as teacher"
+   ],
+   "message": "The Goddess is the source of all; detachment is possible even in worldly life.",
+   "explanation": "Shuka's visit to Janaka — a renunciate learning from a king — shows that inner detachment, not outward circumstances, matters most.",
+   "lessons": [
+    "Recognise the Divine Mother as source",
+    "Practise detachment in daily life",
+    "Learn from unexpected teachers"
+   ],
+   "takeaways": [
+    "The Goddess is source of the trinity",
+    "Shuka is born",
+    "Shuka learns from Janaka",
+    "The Goddess creates the world"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Skandha",
+   "english": "Origins of the Epic Heroes",
+   "size": "book 2",
+   "verses": [],
+   "intro": "The second skandha tells of the ancestry of the Mahabharata's heroes.",
+   "events": [
+    "The birth of Satyavati and Vyasa",
+    "Shantanu, Ganga and Bhishma's vow",
+    "The births of the Kauravas and Pandavas",
+    "Parikshit's curse and the snake sacrifice",
+    "The power of the Goddess behind these events"
+   ],
+   "concepts": [
+    "Destiny",
+    "Lineage",
+    "The Goddess behind history"
+   ],
+   "message": "The Goddess's power is at work behind the events of history.",
+   "explanation": "This skandha reframes familiar Mahabharata stories, showing the Goddess's will at work in them.",
+   "lessons": [
+    "See history through a spiritual lens",
+    "Reflect on how choices shape generations",
+    "Honour ancestry"
+   ],
+   "takeaways": [
+    "Satyavati and Vyasa are born",
+    "Bhishma takes his vow",
+    "The epic heroes are born",
+    "The Goddess works behind events"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Skandha",
+   "english": "The Goddess and Navaratri",
+   "size": "book 3",
+   "verses": [],
+   "intro": "The third skandha describes the Goddess's revelation to the trinity and the Navaratri festival.",
+   "events": [
+    "Brahma, Vishnu and Shiva are taken to Manidvipa, where they see the Goddess and realise their dependence on her",
+    "The Goddess explains her nature as the power behind all",
+    "The story of Sudarshana, protected by the Goddess, is told",
+    "Navaratri, the nine nights of worship, is described",
+    "Rama worships the Goddess before fighting Ravana"
+   ],
+   "concepts": [
+    "Manidvipa",
+    "Navaratri",
+    "Grace"
+   ],
+   "message": "The trinity depends on the Goddess; her nine-night worship brings protection and success.",
+   "explanation": "The account of Rama performing Navaratri worship before battle links the Rama story to the Goddess — a Shakta reading.",
+   "lessons": [
+    "Honour the Goddess during Navaratri",
+    "Remember that all power is borrowed",
+    "Seek grace before great tasks"
+   ],
+   "takeaways": [
+    "The trinity sees the Goddess in Manidvipa",
+    "She explains her power",
+    "Navaratri is described",
+    "Rama worships the Goddess"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Skandha",
+   "english": "Why Avatars Come",
+   "size": "book 4",
+   "verses": [],
+   "intro": "The fourth skandha explains the causes of the avatars and Krishna's birth.",
+   "events": [
+    "The question of why Vishnu takes birth is asked",
+    "The burden of the Earth and the curses that cause avatars are explained",
+    "Nara-Narayana's austerity is described",
+    "Krishna's birth is told",
+    "The Goddess's role in the avatars is emphasised"
+   ],
+   "concepts": [
+    "Avatara",
+    "Karma of gods",
+    "Divine play"
+   ],
+   "message": "Even the avatars act within the Goddess's power.",
+   "explanation": "The Devi Bhagavatam presents the avatars as subject to the law of karma, with the Goddess as the ultimate power — a contrast with Vaishnava views.",
+   "lessons": [
+    "Respect different theological views",
+    "See the divine at work in history",
+    "Reflect on karma's reach"
+   ],
+   "takeaways": [
+    "Causes of avatars are explained",
+    "Nara-Narayana practise austerity",
+    "Krishna is born",
+    "The Goddess is the ultimate power"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Pañcama Skandha",
+   "english": "The Great Battles",
+   "size": "book 5",
+   "verses": [],
+   "intro": "The fifth skandha tells of the Goddess's victories over Mahishasura, Shumbha and Nishumbha.",
+   "events": [
+    "The buffalo demon Mahishasura defeats the gods",
+    "From the gods' combined energies the Goddess appears and slays Mahishasura",
+    "Shumbha and Nishumbha seek to possess her and are destroyed",
+    "Chanda, Munda and Raktabija are slain by Kali",
+    "The story of King Suratha and the merchant Samadhi is told"
+   ],
+   "concepts": [
+    "Durga",
+    "Kali",
+    "Victory of good"
+   ],
+   "message": "The Goddess, formed from the united power of the gods, destroys evil.",
+   "explanation": "These battles parallel the Devi Mahatmya. They are read both as cosmic events and as the inner overcoming of ego and desire.",
+   "lessons": [
+    "Unite strengths to face challenges",
+    "Confront inner demons",
+    "Trust in protective grace"
+   ],
+   "takeaways": [
+    "Mahishasura is slain",
+    "Shumbha and Nishumbha fall",
+    "Kali slays Raktabija",
+    "Suratha's story is told"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Ṣaṣṭha Skandha",
+   "english": "Vritra, Nahusha and Other Stories",
+   "size": "book 6",
+   "verses": [],
+   "intro": "The sixth skandha tells stories of gods and kings and the effects of karma.",
+   "events": [
+    "Indra slays Vritra and suffers the sin of killing",
+    "King Nahusha rises to Indra's throne and falls through pride",
+    "The Haihaya kings and other dynasties are described",
+    "Even gods are subject to karma",
+    "The Goddess grants refuge"
+   ],
+   "concepts": [
+    "Karma",
+    "Pride",
+    "Refuge"
+   ],
+   "message": "Even gods suffer the results of their actions; pride brings a fall.",
+   "explanation": "Nahusha's fall — from Indra's throne to being a serpent — is a classic warning against arrogance in power.",
+   "lessons": [
+    "Use power humbly",
+    "Accept consequences of actions",
+    "Seek refuge in the Divine"
+   ],
+   "takeaways": [
+    "Indra slays Vritra",
+    "Nahusha falls through pride",
+    "Gods are subject to karma"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Saptama Skandha",
+   "english": "The Devi Gita",
+   "size": "book 7",
+   "verses": [],
+   "intro": "The seventh skandha tells of Sati and Parvati and contains the Devi Gita, the Goddess's teaching to Himalaya.",
+   "events": [
+    "Daksha's sacrifice and Sati's self-sacrifice are described",
+    "The Goddess is born as Parvati, daughter of Himalaya",
+    "In the Devi Gita, she teaches Himalaya about her nature as pure consciousness",
+    "She teaches yoga, knowledge and devotion as paths to her",
+    "She reveals her cosmic form"
+   ],
+   "concepts": [
+    "Devi Gita",
+    "Brahman as the Goddess",
+    "Yoga, jnana, bhakti"
+   ],
+   "message": "The Goddess is pure consciousness, the Self of all, realised through yoga, knowledge and devotion.",
+   "explanation": "The Devi Gita parallels the Bhagavad Gita, with the Goddess as teacher. It teaches that she is identical with Brahman and with the Self — a Shakta Advaita.",
+   "lessons": [
+    "Recognise the Divine as your own Self",
+    "Practise yoga, knowledge and devotion together",
+    "Honour the Goddess as teacher"
+   ],
+   "takeaways": [
+    "Sati gives up her body",
+    "Parvati is born",
+    "The Devi Gita teaches the Goddess as consciousness",
+    "Her cosmic form is revealed"
+   ]
+  },
+  {
+   "id": "8",
+   "num": "8",
+   "original": "Aṣṭama Skandha",
+   "english": "The Cosmos",
+   "size": "book 8",
+   "verses": [],
+   "intro": "The eighth skandha describes the geography and structure of the universe.",
+   "events": [
+    "The earth, continents, oceans and Mount Meru are described",
+    "The movements of the sun, moon and planets",
+    "The lower worlds and hells",
+    "The Goddess's presence in all realms",
+    "Worship of the Goddess in different worlds"
+   ],
+   "concepts": [
+    "Cosmography",
+    "Divine presence",
+    "Hells"
+   ],
+   "message": "The Goddess pervades the entire cosmos.",
+   "explanation": "Like other Puranas, its cosmography is symbolic. The point is that the Goddess is present throughout creation.",
+   "lessons": [
+    "Wonder at the cosmos",
+    "See the divine everywhere",
+    "Act knowing consequences follow"
+   ],
+   "takeaways": [
+    "The earth and cosmos are described",
+    "Planets move by divine order",
+    "Hells are described",
+    "The Goddess pervades all"
+   ]
+  },
+  {
+   "id": "9",
+   "num": "9",
+   "original": "Navama Skandha",
+   "english": "The Forms of the Goddess",
+   "size": "book 9",
+   "verses": [],
+   "intro": "The ninth skandha describes the many forms of the Goddess.",
+   "events": [
+    "The five principal forms of Prakriti — Durga, Lakshmi, Saraswati, Savitri and Radha — are described",
+    "Stories of Ganga, Tulasi and Manasa are told",
+    "The story of Savitri and Satyavan shows devotion conquering death",
+    "Lakshmi's departure and return explain prosperity and misfortune",
+    "All goddesses are forms of the one Devi"
+   ],
+   "concepts": [
+    "Prakriti's forms",
+    "Savitri",
+    "Lakshmi"
+   ],
+   "message": "All goddesses are forms of the one Divine Mother.",
+   "explanation": "This skandha shares much material with the Brahmavaivarta Purana. Savitri's story, in which she wins her husband back from Yama by wisdom and devotion, is celebrated in the Vat Savitri observance.",
+   "lessons": [
+    "Honour the divine in its many forms",
+    "Persevere in love and wisdom",
+    "Live in ways that welcome prosperity"
+   ],
+   "takeaways": [
+    "Five principal forms are described",
+    "Ganga, Tulasi and Manasa are honoured",
+    "Savitri wins Satyavan from Yama",
+    "All goddesses are one Devi"
+   ]
+  },
+  {
+   "id": "10",
+   "num": "10",
+   "original": "Daśama Skandha",
+   "english": "The Manus and Vindhya",
+   "size": "book 10",
+   "verses": [],
+   "intro": "The tenth skandha describes the Manus and how they worshipped the Goddess.",
+   "events": [
+    "Each Manu's worship of the Goddess is described",
+    "The Vindhya mountain grows in pride until humbled by the sage Agastya",
+    "The Goddess's forms in each age are listed",
+    "Devotion sustains each era",
+    "The power of the Goddess guides history"
+   ],
+   "concepts": [
+    "Manvantara",
+    "Pride of Vindhya",
+    "Devotion"
+   ],
+   "message": "Every age is sustained by devotion to the Goddess; pride is always humbled.",
+   "explanation": "The Vindhya story — a mountain that grows to block the sun until Agastya asks it to bow — is a playful lesson in humility.",
+   "lessons": [
+    "Practise humility",
+    "See continuity of devotion through time",
+    "Honour the sages"
+   ],
+   "takeaways": [
+    "The Manus worship the Goddess",
+    "Vindhya is humbled",
+    "Her forms in each age are listed"
+   ]
+  },
+  {
+   "id": "11",
+   "num": "11",
+   "original": "Ekādaśa Skandha",
+   "english": "Daily Conduct and Worship",
+   "size": "book 11",
+   "verses": [],
+   "intro": "The eleventh skandha describes daily religious conduct (sadachara).",
+   "events": [
+    "Rules for rising early, purity and daily worship",
+    "The significance of rudraksha and sacred ash",
+    "The Gayatri mantra and its daily recitation",
+    "Rites of worship of the Goddess",
+    "Ethical conduct in everyday life"
+   ],
+   "concepts": [
+    "Sadachara",
+    "Gayatri",
+    "Daily worship"
+   ],
+   "message": "Daily discipline and worship sanctify ordinary life.",
+   "explanation": "This practical skandha describes a devout daily routine. Its ritual details reflect traditional practice.",
+   "lessons": [
+    "Begin the day early with prayer",
+    "Recite the Gayatri",
+    "Live ethically every day"
+   ],
+   "takeaways": [
+    "Daily conduct is described",
+    "Rudraksha and ash are explained",
+    "The Gayatri is recited",
+    "Worship of the Goddess is taught"
+   ]
+  },
+  {
+   "id": "12",
+   "num": "12",
+   "original": "Dvādaśa Skandha",
+   "english": "Gayatri and Manidvipa",
+   "size": "book 12",
+   "verses": [],
+   "intro": "The final skandha glorifies the Gayatri and describes Manidvipa, the Goddess's realm.",
+   "events": [
+    "The Gayatri mantra and its deities are explained",
+    "The Gayatri Sahasranama is given",
+    "Manidvipa, the jewelled island where the Goddess dwells, is described",
+    "The Goddess's supreme abode is beyond all worlds",
+    "The Purana ends with the merit of hearing it"
+   ],
+   "concepts": [
+    "Gayatri",
+    "Manidvipa",
+    "Supreme abode"
+   ],
+   "message": "The Goddess, honoured through the Gayatri, dwells in her supreme abode beyond all worlds.",
+   "explanation": "The vision of Manidvipa gives the Goddess's devotees an image of her supreme realm, comparable to Vaikuntha or Kailasa in other traditions.",
+   "lessons": [
+    "Honour the Gayatri",
+    "Hold the highest goal in view",
+    "Meditate on the Divine Mother's abode"
+   ],
+   "takeaways": [
+    "The Gayatri is glorified",
+    "Her thousand names are given",
+    "Manidvipa is described",
+    "The Purana concludes"
+   ]
+  }
+ ],
+ "concepts": [
+  "shakti",
+  "brahman",
+  "karma",
+  "avatara",
+  "bhakti",
+  "yoga",
+  "jnana"
+ ],
+ "teachings": [
+  {
+   "principle": "The Goddess is supreme",
+   "ref": "1",
+   "simple": "Source of the trinity",
+   "example": "Reverence for the feminine divine",
+   "apply": "Honour the Divine Mother"
+  },
+  {
+   "principle": "Detachment in daily life",
+   "ref": "1",
+   "simple": "Shuka learns from Janaka",
+   "example": "Calm amid busy work",
+   "apply": "Practise inner detachment"
+  },
+  {
+   "principle": "All power is borrowed",
+   "ref": "3",
+   "simple": "The trinity depends on the Goddess",
+   "example": "Humility in success",
+   "apply": "Thank the source"
+  },
+  {
+   "principle": "Unite strengths",
+   "ref": "5",
+   "simple": "The gods' energies form Durga",
+   "example": "Teamwork",
+   "apply": "Combine efforts with others"
+  },
+  {
+   "principle": "Pride brings a fall",
+   "ref": "6",
+   "simple": "Nahusha falls",
+   "example": "Arrogance at work",
+   "apply": "Stay humble"
+  },
+  {
+   "principle": "The Divine is your Self",
+   "ref": "7",
+   "simple": "Devi Gita",
+   "example": "Inner reflection",
+   "apply": "Meditate on the Self"
+  },
+  {
+   "principle": "Combine paths",
+   "ref": "7",
+   "simple": "Yoga, knowledge, devotion",
+   "example": "Holistic practice",
+   "apply": "Balance practices"
+  },
+  {
+   "principle": "Love conquers death",
+   "ref": "9",
+   "simple": "Savitri and Satyavan",
+   "example": "Perseverance in love",
+   "apply": "Persist for those you love"
+  },
+  {
+   "principle": "Humility",
+   "ref": "10",
+   "simple": "Vindhya bows to Agastya",
+   "example": "Yielding gracefully",
+   "apply": "Practise humility"
+  },
+  {
+   "principle": "Sanctify daily life",
+   "ref": "11",
+   "simple": "Sadachara",
+   "example": "Morning routine",
+   "apply": "Begin the day with prayer"
+  },
+  {
+   "principle": "Honour the Gayatri",
+   "ref": "12",
+   "simple": "Gayatri's glory",
+   "example": "Daily mantra",
+   "apply": "Recite the Gayatri"
+  }
+ ],
+ "practical": {
+  "mind": "Daily worship and the Gayatri steady the mind (11, 12).",
+  "fear": "The Goddess protects devotees, as she protected Sudarshana (3).",
+  "anger": "The battles are read as overcoming inner demons (5).",
+  "attachment": "Shuka learns detachment from Janaka (1).",
+  "purpose": "Devotion to and knowledge of the Goddess (7).",
+  "discipline": "Sadachara — daily conduct (11).",
+  "success": "Nahusha's fall warns against pride (6).",
+  "relationships": "Savitri's devotion to Satyavan (9).",
+  "awareness": "The Devi Gita teaches the Goddess as pure consciousness (7).",
+  "death": "Savitri wins Satyavan back from Yama (9)."
+ },
+ "summary": {
+  "points": [
+   "The Goddess is the source of the trinity",
+   "Shuka learns detachment from Janaka",
+   "The trinity sees the Goddess in Manidvipa",
+   "Navaratri is described",
+   "Avatars act within her power",
+   "Durga and Kali defeat the demons",
+   "Even gods suffer karma",
+   "The Devi Gita teaches her as consciousness",
+   "All goddesses are her forms",
+   "Savitri wins Satyavan from Yama",
+   "Daily conduct and the Gayatri are taught",
+   "Manidvipa is her supreme abode"
+  ],
+  "message": "The Divine Mother is the supreme reality, pure consciousness and the power behind all; devotion and self-knowledge lead to her.",
+  "lessons": [
+   "Honour the Divine Mother",
+   "Practise detachment",
+   "Unite strengths",
+   "Stay humble",
+   "Sanctify daily life"
+  ],
+  "guide": [
+   "Read the Devi Gita",
+   "Observe Navaratri",
+   "Recite the Gayatri daily",
+   "Reflect on Savitri's story",
+   "Read the Soundarya Lahari next"
+  ],
+  "next": [
+   "soundarya-lahari",
+   "markandeya-purana",
+   "brahmanda-purana"
+  ]
+ }
+}

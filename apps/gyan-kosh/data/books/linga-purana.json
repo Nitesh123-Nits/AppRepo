@@ -1,0 +1,278 @@
+{
+ "id": "linga-purana",
+ "title": "Linga Purana",
+ "sanskrit": "liṅgapurāṇa",
+ "subtitle": "The Purana of the Shiva Linga",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Bhaga",
+ "structure": "2 parts: Purva Bhaga (108 chapters) and Uttara Bhaga (55 chapters) — 163 chapters. The sections below divide the first part by theme.",
+ "numbering": "References use part and chapter.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Linga Purana explains the meaning and worship of the Shiva Linga, tells the story of the infinite pillar of fire, describes creation and Shiva's forms and devotees, and gives detailed rules of Shaiva worship.",
+  "composition": "Attributed to Vyasa. Scholars date its present form to roughly the second half of the first millennium CE.",
+  "background": "It presents the linga as a symbol of the formless Shiva, the source of creation, and expounds Pashupata and Shaiva teachings.",
+  "importance": "A key Shaiva Purana for understanding linga worship.",
+  "message": "The linga is the symbol of Shiva, the infinite and formless source of all; devotion and right worship lead to liberation.",
+  "approach": "Read the first part for the stories and theology, the second for ritual."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Pūrva Bhāga: Liṅgodbhava",
+   "english": "The Infinite Pillar",
+   "size": "part 1",
+   "verses": [],
+   "intro": "The origin of the linga as the endless pillar of fire.",
+   "events": [
+    "Brahma and Vishnu dispute who is greater",
+    "A boundless column of fire appears between them",
+    "Brahma flies up as a swan, Vishnu digs down as a boar; neither finds an end",
+    "Shiva appears from the pillar and both bow to him"
+   ],
+   "concepts": [
+    "Lingodbhava",
+    "Infinite",
+    "Humility"
+   ],
+   "message": "Shiva is the infinite that no power can measure.",
+   "explanation": "The story establishes the linga as a sign of the infinite, beyond form and measure.",
+   "lessons": [
+    "Approach the infinite humbly",
+    "Let go of competition",
+    "Reflect on the limitless"
+   ],
+   "takeaways": [
+    "Brahma and Vishnu dispute",
+    "A pillar of fire appears",
+    "Neither finds its end",
+    "Shiva appears"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Pūrva Bhāga: Sṛṣṭi",
+   "english": "Creation and the Cosmos",
+   "size": "part 1",
+   "verses": [],
+   "intro": "Creation from Shiva and the structure of the cosmos.",
+   "events": [
+    "Creation from the unmanifest, with Shiva as the source",
+    "The cosmic egg and the elements",
+    "The ages and the Manus",
+    "The geography of the world"
+   ],
+   "concepts": [
+    "Srishti",
+    "Shiva as source",
+    "Cosmos"
+   ],
+   "message": "The cosmos arises from Shiva and returns to him.",
+   "explanation": "Its cosmology parallels other Puranas but centres Shiva as source.",
+   "lessons": [
+    "See creation as sacred",
+    "Reflect on cycles",
+    "Honour the source"
+   ],
+   "takeaways": [
+    "Creation from Shiva",
+    "The cosmic egg",
+    "Ages and Manus",
+    "World geography"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Pūrva Bhāga: Bhakta",
+   "english": "Shiva's Forms and Devotees",
+   "size": "part 1",
+   "verses": [],
+   "intro": "Shiva's forms, incarnations and the stories of his devotees.",
+   "events": [
+    "The twenty-eight incarnations of Shiva as yogis in each age",
+    "Shiva as Lakulisha, founder of the Pashupata tradition",
+    "Stories of devotees such as Dadhichi",
+    "The power of the panchakshara mantra"
+   ],
+   "concepts": [
+    "Shiva's avatars",
+    "Pashupata",
+    "Devotees"
+   ],
+   "message": "Shiva appears to teach and protect his devotees in every age.",
+   "explanation": "The list of yogic incarnations ending with Lakulisha connects the Purana to the Pashupata Shaiva tradition.",
+   "lessons": [
+    "Learn from great devotees",
+    "Chant 'namah shivaya'",
+    "Seek teachers in every age"
+   ],
+   "takeaways": [
+    "Shiva has twenty-eight yogic forms",
+    "Lakulisha founds the Pashupata path",
+    "Devotees are protected",
+    "The panchakshara is praised"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Uttara Bhāga",
+   "english": "Worship and Rituals",
+   "size": "part 2",
+   "verses": [],
+   "intro": "The second part gives rules of Shaiva worship and the meaning of the linga.",
+   "events": [
+    "Methods of linga worship and offerings",
+    "Initiation and mantras",
+    "Festivals and vows for Shiva",
+    "The meaning of the linga as Shiva and Shakti together"
+   ],
+   "concepts": [
+    "Linga-puja",
+    "Diksha",
+    "Shiva-Shakti"
+   ],
+   "message": "Worship of the linga honours Shiva and Shakti as one.",
+   "explanation": "The linga and its base (yoni/pitha) are understood as Shiva and Shakti together — consciousness and power.",
+   "lessons": [
+    "Worship with understanding",
+    "Seek proper initiation",
+    "Honour the union of consciousness and power"
+   ],
+   "takeaways": [
+    "Methods of worship",
+    "Initiation",
+    "Festivals",
+    "Linga as Shiva-Shakti"
+   ]
+  }
+ ],
+ "concepts": [
+  "ishvara",
+  "shakti",
+  "yoga",
+  "guru",
+  "moksha"
+ ],
+ "teachings": [
+  {
+   "principle": "Approach the infinite humbly",
+   "ref": "1",
+   "simple": "No one finds the pillar's end",
+   "example": "Humility",
+   "apply": "Practise humility"
+  },
+  {
+   "principle": "Let go of rivalry",
+   "ref": "1",
+   "simple": "Brahma and Vishnu's dispute",
+   "example": "Ending competition",
+   "apply": "Collaborate"
+  },
+  {
+   "principle": "Creation is sacred",
+   "ref": "2",
+   "simple": "Shiva as source",
+   "example": "Respect for nature",
+   "apply": "Protect nature"
+  },
+  {
+   "principle": "Learn from devotees",
+   "ref": "3",
+   "simple": "Dadhichi's sacrifice",
+   "example": "Inspiring examples",
+   "apply": "Read devotees' stories"
+  },
+  {
+   "principle": "Chant the panchakshara",
+   "ref": "3",
+   "simple": "'Namah shivaya'",
+   "example": "Japa",
+   "apply": "Chant daily"
+  },
+  {
+   "principle": "Seek teachers",
+   "ref": "3",
+   "simple": "Shiva's yogic forms teach",
+   "example": "Mentors",
+   "apply": "Find a guide"
+  },
+  {
+   "principle": "Worship with understanding",
+   "ref": "4",
+   "simple": "Linga-puja",
+   "example": "Meaningful ritual",
+   "apply": "Learn rituals' meaning"
+  },
+  {
+   "principle": "Honour union",
+   "ref": "4",
+   "simple": "Shiva and Shakti",
+   "example": "Balance",
+   "apply": "Balance mind and energy"
+  },
+  {
+   "principle": "Seek proper initiation",
+   "ref": "4",
+   "simple": "Diksha",
+   "example": "Learning correctly",
+   "apply": "Learn from qualified teachers"
+  },
+  {
+   "principle": "Reflect on cycles",
+   "ref": "2",
+   "simple": "Ages and Manus",
+   "example": "Perspective",
+   "apply": "Take the long view"
+  }
+ ],
+ "practical": {
+  "mind": "Chanting 'namah shivaya' (3).",
+  "fear": "Shiva protects devotees (3).",
+  "anger": "The dispute of Brahma and Vishnu shows ego's futility (1).",
+  "attachment": "The infinite cannot be possessed (1).",
+  "purpose": "Devotion to Shiva and liberation (4).",
+  "discipline": "Worship and vows (4).",
+  "success": "Even gods are humbled before the infinite (1).",
+  "relationships": "Shiva and Shakti in union (4).",
+  "awareness": "The linga as symbol of the formless (1).",
+  "death": "Shiva as the source and end of all (2)."
+ },
+ "summary": {
+  "points": [
+   "Brahma and Vishnu dispute",
+   "The infinite pillar appears",
+   "Shiva emerges from it",
+   "Creation arises from Shiva",
+   "Shiva has many yogic forms",
+   "Lakulisha founds the Pashupata path",
+   "Devotees are protected",
+   "Worship and initiation are described",
+   "The linga is Shiva and Shakti together"
+  ],
+  "message": "The linga is the sign of Shiva, the infinite source of all; humble devotion and worship lead to liberation.",
+  "lessons": [
+   "Be humble",
+   "Let go of rivalry",
+   "Chant 'namah shivaya'",
+   "Worship with understanding",
+   "Honour Shiva and Shakti"
+  ],
+  "guide": [
+   "Chant daily",
+   "Learn the lingodbhava story",
+   "Visit a Shiva temple",
+   "Reflect on humility",
+   "Read the Shiva Purana next"
+  ],
+  "next": [
+   "shiva-purana",
+   "skanda-purana",
+   "kurma-purana"
+  ]
+ }
+}

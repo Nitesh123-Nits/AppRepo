@@ -1,0 +1,307 @@
+{
+ "id": "padma-purana",
+ "title": "Padma Purana",
+ "sanskrit": "padmapurāṇa",
+ "subtitle": "The Lotus Purana",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Khanda",
+ "structure": "One of the largest Puranas. In the common Bengal/Anandashrama recension it has 5 khandas (books): Srishti, Bhumi, Svarga, Patala and Uttara; another recension has 6. The divisions below follow the 5-khanda arrangement.",
+ "numbering": "References use khanda and chapter; recensions differ greatly.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Padma Purana, named after the lotus from which Brahma was born, covers creation, the sacred lake of Pushkara, stories of devotees, the heavens, the Rama and Krishna stories, and extensive Vaishnava teaching — including the Gita Mahatmya and the glory of Ekadashi.",
+  "composition": "Attributed to Vyasa. It is a large, layered compilation; scholars date its parts across many centuries.",
+  "background": "It is predominantly Vaishnava, though it includes Shaiva material. Some recensions include a version of the Shakuntala story and many pilgrimage texts.",
+  "importance": "Important for Vaishnava worship and festivals; its Uttara Khanda contains the Gita Mahatmya (the glory of each Gita chapter) and Shiva's teaching to Parvati on the name of Rama.",
+  "message": "Devotion to Vishnu, pilgrimage, vows and right conduct lead the soul to liberation.",
+  "approach": "Read it as a collection: the Srishti Khanda for creation, the Patala for Rama and Krishna, and the Uttara for devotional teaching."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Sṛṣṭi Khaṇḍa",
+   "english": "The Book of Creation",
+   "size": "book 1",
+   "verses": [],
+   "intro": "Creation and the sacred lake of Pushkara.",
+   "events": [
+    "Brahma is born from the lotus springing from Vishnu's navel",
+    "Creation of the worlds and beings",
+    "Brahma's sacrifice at Pushkara and the sanctity of the lake",
+    "Stories of gods, sages and dynasties"
+   ],
+   "concepts": [
+    "Lotus of creation",
+    "Pushkara",
+    "Sacrifice"
+   ],
+   "message": "Creation flows from Vishnu through Brahma, and Pushkara is a place of grace.",
+   "explanation": "Pushkara in Rajasthan, with its rare temple to Brahma, draws on these traditions.",
+   "lessons": [
+    "Reflect on creation's source",
+    "Visit sacred places mindfully",
+    "Value sacrifice for the common good"
+   ],
+   "takeaways": [
+    "Brahma is born from the lotus",
+    "The worlds are created",
+    "Pushkara is sanctified"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Bhūmi Khaṇḍa",
+   "english": "The Book of the Earth",
+   "size": "book 2",
+   "verses": [],
+   "intro": "Stories of devotees and the sacred earth.",
+   "events": [
+    "Stories of devotion to parents, teachers and spouses as forms of worship",
+    "Tales of righteous kings and devotees",
+    "Pilgrimage sites on earth are praised",
+    "The importance of virtue in everyday life"
+   ],
+   "concepts": [
+    "Duty to parents and teachers",
+    "Virtue",
+    "Tirtha"
+   ],
+   "message": "Serving parents, teachers and spouses with love is itself a sacred pilgrimage.",
+   "explanation": "The Bhumi Khanda stresses that devotion includes ethical duties at home.",
+   "lessons": [
+    "Serve your parents and teachers",
+    "Live virtuously at home",
+    "Honour sacred places"
+   ],
+   "takeaways": [
+    "Service to parents is worship",
+    "Righteous kings are praised",
+    "Sacred places are described"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Svarga Khaṇḍa",
+   "english": "The Book of Heaven",
+   "size": "book 3",
+   "verses": [],
+   "intro": "The heavens, the cosmos and conduct leading to them.",
+   "events": [
+    "The heavenly worlds and their inhabitants are described",
+    "The structure of the cosmos",
+    "Conduct and duties that lead to higher worlds",
+    "Stories illustrating dharma"
+   ],
+   "concepts": [
+    "Svarga",
+    "Dharma",
+    "Cosmos"
+   ],
+   "message": "Right conduct leads to higher worlds, but devotion leads beyond them.",
+   "explanation": "The descriptions of heavens teach that results of action are temporary, preparing for the Vaishnava emphasis on devotion.",
+   "lessons": [
+    "Live by dharma",
+    "See heavens as temporary",
+    "Aim beyond rewards"
+   ],
+   "takeaways": [
+    "Heavens are described",
+    "Conduct leads to higher worlds",
+    "Devotion leads beyond"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Pātāla Khaṇḍa",
+   "english": "The Book of the Netherworld",
+   "size": "book 4",
+   "verses": [],
+   "intro": "The netherworlds, and the stories of Rama and Krishna.",
+   "events": [
+    "The netherworlds and their beings are described",
+    "A version of the Rama story, including the horse sacrifice",
+    "The glory of Vrindavan and Krishna's life",
+    "Devotional practices to Krishna"
+   ],
+   "concepts": [
+    "Rama",
+    "Krishna",
+    "Vrindavan"
+   ],
+   "message": "Rama and Krishna, forms of Vishnu, are the refuge of devotees.",
+   "explanation": "Its Rama narrative includes episodes not in Valmiki, showing how Puranas developed the epic stories.",
+   "lessons": [
+    "Read the Rama and Krishna stories devotionally",
+    "Honour Vrindavan's tradition",
+    "Practise devotion"
+   ],
+   "takeaways": [
+    "The netherworlds are described",
+    "Rama's horse sacrifice is told",
+    "Vrindavan is glorified"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Uttara Khaṇḍa",
+   "english": "The Final Book",
+   "size": "book 5",
+   "verses": [],
+   "intro": "The last book contains much devotional teaching, including the Gita Mahatmya.",
+   "events": [
+    "The glory of Vishnu, his avatars and his abode, Vaikuntha",
+    "The Gita Mahatmya: the merit of each chapter of the Bhagavad Gita, illustrated by stories",
+    "The importance of Ekadashi and other vows",
+    "Shiva teaches Parvati that the name of Rama equals a thousand names of Vishnu"
+   ],
+   "concepts": [
+    "Gita Mahatmya",
+    "Ekadashi",
+    "Rama-nama"
+   ],
+   "message": "Reading the Gita, keeping vows and repeating the Lord's name bring grace.",
+   "explanation": "The Gita Mahatmya stories encouraged daily reading of the Gita. The verse in which Shiva praises Rama's name ('sri rama rama rameti') is recited at the end of the Vishnu Sahasranama.",
+   "lessons": [
+    "Read a Gita chapter daily",
+    "Keep vows like Ekadashi",
+    "Repeat the Lord's name"
+   ],
+   "takeaways": [
+    "Vishnu and Vaikuntha are glorified",
+    "The Gita Mahatmya is told",
+    "Ekadashi is praised",
+    "Rama's name is glorified"
+   ]
+  }
+ ],
+ "concepts": [
+  "bhakti",
+  "avatara",
+  "dharma",
+  "ishvara",
+  "karma"
+ ],
+ "teachings": [
+  {
+   "principle": "Creation flows from the divine",
+   "ref": "1",
+   "simple": "Brahma from the lotus",
+   "example": "Wonder",
+   "apply": "Reflect on origins"
+  },
+  {
+   "principle": "Serve parents",
+   "ref": "2",
+   "simple": "Service at home is worship",
+   "example": "Caring for elders",
+   "apply": "Help your parents"
+  },
+  {
+   "principle": "Virtue at home",
+   "ref": "2",
+   "simple": "Devotion includes ethics",
+   "example": "Kindness in family",
+   "apply": "Practise kindness at home"
+  },
+  {
+   "principle": "Rewards are temporary",
+   "ref": "3",
+   "simple": "Heavens end",
+   "example": "Not chasing rewards",
+   "apply": "Aim beyond rewards"
+  },
+  {
+   "principle": "Devotion to Rama and Krishna",
+   "ref": "4",
+   "simple": "Refuge of devotees",
+   "example": "Prayer",
+   "apply": "Read their stories"
+  },
+  {
+   "principle": "Read the Gita",
+   "ref": "5",
+   "simple": "Gita Mahatmya",
+   "example": "Daily reading",
+   "apply": "Read one chapter"
+  },
+  {
+   "principle": "Keep vows",
+   "ref": "5",
+   "simple": "Ekadashi",
+   "example": "Mindful fasting",
+   "apply": "Keep a simple vow"
+  },
+  {
+   "principle": "Repeat the name",
+   "ref": "5",
+   "simple": "Rama-nama",
+   "example": "Japa",
+   "apply": "Chant daily"
+  },
+  {
+   "principle": "Visit holy places",
+   "ref": "1",
+   "simple": "Pushkara",
+   "example": "Pilgrimage",
+   "apply": "Visit mindfully"
+  },
+  {
+   "principle": "Honour teachers",
+   "ref": "2",
+   "simple": "Service to teachers",
+   "example": "Gratitude to mentors",
+   "apply": "Thank a teacher"
+  }
+ ],
+ "practical": {
+  "mind": "Repeating the Lord's name (5).",
+  "fear": "Rama and Krishna as refuge (4).",
+  "anger": "Virtue at home (2).",
+  "attachment": "Heavenly rewards are temporary (3).",
+  "purpose": "Devotion to Vishnu (5).",
+  "discipline": "Vows like Ekadashi (5).",
+  "success": "Rewards end; devotion endures (3).",
+  "relationships": "Service to parents and spouses (2).",
+  "awareness": "Reading the Gita (5).",
+  "death": "Vaikuntha as the devotee's goal (5)."
+ },
+ "summary": {
+  "points": [
+   "Brahma is born from the lotus",
+   "Pushkara is sanctified",
+   "Serving parents is worship",
+   "Heavens are temporary",
+   "Rama's and Krishna's stories are told",
+   "Vrindavan is glorified",
+   "The Gita Mahatmya praises each chapter",
+   "Ekadashi is praised",
+   "Rama's name is glorified"
+  ],
+  "message": "Devotion to Vishnu, expressed through service, vows, the Gita and the divine name, leads to liberation.",
+  "lessons": [
+   "Serve parents",
+   "Read the Gita",
+   "Keep vows",
+   "Repeat the name",
+   "Aim beyond rewards"
+  ],
+  "guide": [
+   "Read one Gita chapter daily",
+   "Help your parents",
+   "Keep Ekadashi",
+   "Chant the name",
+   "Read the Bhagavata next"
+  ],
+  "next": [
+   "bhagavata-purana",
+   "vishnu-purana",
+   "bhagavad-gita"
+  ]
+ }
+}

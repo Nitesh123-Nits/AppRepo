@@ -1,0 +1,308 @@
+{
+ "id": "matsya-purana",
+ "title": "Matsya Purana",
+ "sanskrit": "matsyapurāṇa",
+ "subtitle": "The Fish Avatar and the Flood",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Section",
+ "structure": "About 290 chapters (varies by edition). The text has no larger formal books; the sections below follow its main subjects in order.",
+ "numbering": "Chapter numbers vary between editions; sections are given by subject.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Matsya Purana is narrated by Vishnu in his fish (Matsya) form to Manu, whom he saved from the great flood. It covers creation, genealogies, vows, the destruction of Tripura, the story of Savitri, and detailed chapters on temple architecture and image-making.",
+  "composition": "Attributed to Vyasa. It is considered one of the older Puranas, with material from roughly the early centuries CE onward.",
+  "background": "It closely follows the classic five topics of a Purana and is an important source for the history of Indian architecture and iconography.",
+  "importance": "Its flood story is one of the oldest in Indian tradition; its architecture chapters are valued by historians.",
+  "message": "The divine saves the righteous through every catastrophe; devotion, dharma and sacred art sustain the world.",
+  "approach": "Read the flood story, the Savitri story, and the chapters on temple building."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Matsya and Manu",
+   "english": "The Great Flood",
+   "size": "section",
+   "verses": [],
+   "intro": "Vishnu as a small fish saves Manu from the flood.",
+   "events": [
+    "King Manu finds a tiny fish in his hands during worship",
+    "The fish grows until it fills the ocean, and reveals itself as Vishnu",
+    "It warns of a coming flood and tells Manu to build a boat with seeds and the seven sages",
+    "Manu ties the boat to the fish's horn and is saved; the fish teaches him"
+   ],
+   "concepts": [
+    "Matsya avatara",
+    "Pralaya",
+    "Protection"
+   ],
+   "message": "The divine saves the righteous and preserves life through catastrophe.",
+   "explanation": "The flood story appears earlier in the Shatapatha Brahmana. Manu's preservation of seeds and sages symbolises the preservation of life and knowledge.",
+   "lessons": [
+    "Prepare wisely for crises",
+    "Preserve what is precious",
+    "Trust in guidance"
+   ],
+   "takeaways": [
+    "Manu finds a tiny fish",
+    "The fish grows and warns of the flood",
+    "Manu builds a boat",
+    "The fish saves him"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Sṛṣṭi and Vaṃśa",
+   "english": "Creation and Dynasties",
+   "size": "section",
+   "verses": [],
+   "intro": "Creation, the Manus and royal genealogies.",
+   "events": [
+    "Creation from the supreme is described",
+    "The fourteen Manus and their ages",
+    "The solar and lunar dynasties",
+    "Stories of famous kings"
+   ],
+   "concepts": [
+    "Srishti",
+    "Manvantara",
+    "Dynasties"
+   ],
+   "message": "Creation and history unfold under divine guidance.",
+   "explanation": "These sections follow the standard Puranic topics closely.",
+   "lessons": [
+    "Reflect on history",
+    "Learn from rulers",
+    "Take the long view"
+   ],
+   "takeaways": [
+    "Creation is described",
+    "Manus are listed",
+    "Dynasties are traced"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Vrata and Dāna",
+   "english": "Vows and Gifts",
+   "size": "section",
+   "verses": [],
+   "intro": "Vows, fasts and charitable gifts are described.",
+   "events": [
+    "Vows for different deities and seasons",
+    "Rules for fasting",
+    "Great gifts (mahadana) and their merit",
+    "Rites for ancestors"
+   ],
+   "concepts": [
+    "Vrata",
+    "Dana",
+    "Shraddha"
+   ],
+   "message": "Vows and generosity purify and bring merit.",
+   "explanation": "These chapters reflect the ritual calendar of their time.",
+   "lessons": [
+    "Keep simple vows",
+    "Give generously",
+    "Honour ancestors"
+   ],
+   "takeaways": [
+    "Vows are described",
+    "Fasting rules",
+    "Great gifts",
+    "Ancestral rites"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Tripura and Sāvitrī",
+   "english": "Shiva's Victory and Savitri's Devotion",
+   "size": "section",
+   "verses": [],
+   "intro": "Two famous stories: Shiva's destruction of Tripura and Savitri's devotion.",
+   "events": [
+    "Three demons build three flying cities (Tripura) and terrorise the worlds",
+    "Shiva destroys them with a single arrow when they align",
+    "Savitri marries Satyavan knowing he will die within a year",
+    "She follows Yama and by wisdom and devotion wins back her husband's life"
+   ],
+   "concepts": [
+    "Tripura",
+    "Savitri",
+    "Devotion and wisdom"
+   ],
+   "message": "Divine power overcomes evil, and devotion with wisdom can overcome even death.",
+   "explanation": "Savitri's story is told in several texts, including the Mahabharata; here it is a model of wise devotion.",
+   "lessons": [
+    "Persist with wisdom",
+    "Stand by those you love",
+    "Trust that evil can be overcome"
+   ],
+   "takeaways": [
+    "Shiva destroys Tripura",
+    "Savitri marries Satyavan",
+    "She follows Yama",
+    "She wins back his life"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Vāstu and Pratimā",
+   "english": "Temple Architecture and Images",
+   "size": "section",
+   "verses": [],
+   "intro": "The Purana's chapters on architecture, iconography and town planning.",
+   "events": [
+    "Principles of temple architecture and site selection",
+    "Proportions and types of temples",
+    "Rules for making images of deities",
+    "Town and house planning"
+   ],
+   "concepts": [
+    "Vastu",
+    "Pratima",
+    "Silpa"
+   ],
+   "message": "Sacred art and architecture are built with care to support worship.",
+   "explanation": "These chapters are an important source for historians of Indian temple architecture and sculpture.",
+   "lessons": [
+    "Build and create with care",
+    "Learn the symbolism of sacred art",
+    "Value craftsmanship"
+   ],
+   "takeaways": [
+    "Temple architecture",
+    "Proportions",
+    "Image-making",
+    "Town planning"
+   ]
+  }
+ ],
+ "concepts": [
+  "avatara",
+  "dharma",
+  "bhakti",
+  "ishvara"
+ ],
+ "teachings": [
+  {
+   "principle": "Prepare for crises",
+   "ref": "1",
+   "simple": "Manu builds the boat",
+   "example": "Emergency planning",
+   "apply": "Make a contingency plan"
+  },
+  {
+   "principle": "Preserve what is precious",
+   "ref": "1",
+   "simple": "Seeds and sages on the boat",
+   "example": "Protecting knowledge",
+   "apply": "Save what matters"
+  },
+  {
+   "principle": "Trust guidance",
+   "ref": "1",
+   "simple": "The fish guides Manu",
+   "example": "Mentorship",
+   "apply": "Seek guidance"
+  },
+  {
+   "principle": "Take the long view",
+   "ref": "2",
+   "simple": "Ages of Manu",
+   "example": "Perspective",
+   "apply": "Think long-term"
+  },
+  {
+   "principle": "Keep vows",
+   "ref": "3",
+   "simple": "Vratas",
+   "example": "Discipline",
+   "apply": "Keep one vow"
+  },
+  {
+   "principle": "Give generously",
+   "ref": "3",
+   "simple": "Mahadana",
+   "example": "Charity",
+   "apply": "Give regularly"
+  },
+  {
+   "principle": "Evil can be overcome",
+   "ref": "4",
+   "simple": "Shiva destroys Tripura",
+   "example": "Hope",
+   "apply": "Persist against wrong"
+  },
+  {
+   "principle": "Wise devotion",
+   "ref": "4",
+   "simple": "Savitri and Yama",
+   "example": "Steadfast love",
+   "apply": "Stand by loved ones"
+  },
+  {
+   "principle": "Create with care",
+   "ref": "5",
+   "simple": "Temple architecture",
+   "example": "Craftsmanship",
+   "apply": "Work carefully"
+  },
+  {
+   "principle": "Value sacred art",
+   "ref": "5",
+   "simple": "Image-making",
+   "example": "Appreciating heritage",
+   "apply": "Visit a temple's art"
+  }
+ ],
+ "practical": {
+  "mind": "Vows give structure (3).",
+  "fear": "The fish saves Manu (1).",
+  "anger": "Savitri's calm wisdom with Yama (4).",
+  "attachment": "Generosity (3).",
+  "purpose": "Preserving life and dharma (1).",
+  "discipline": "Vows and fasting (3).",
+  "success": "Shiva's victory over Tripura (4).",
+  "relationships": "Savitri's devotion to Satyavan (4).",
+  "awareness": "Recognising the divine in the small fish (1).",
+  "death": "Savitri wins back Satyavan (4)."
+ },
+ "summary": {
+  "points": [
+   "Manu finds a tiny fish",
+   "The fish warns of the flood",
+   "Manu is saved with seeds and sages",
+   "Creation and dynasties are described",
+   "Vows and gifts are taught",
+   "Shiva destroys Tripura",
+   "Savitri wins back Satyavan",
+   "Temple architecture and images are described"
+  ],
+  "message": "The divine saves the righteous through every crisis; devotion, dharma and sacred art sustain the world.",
+  "lessons": [
+   "Prepare for crises",
+   "Preserve what matters",
+   "Stand by loved ones",
+   "Give generously",
+   "Create with care"
+  ],
+  "guide": [
+   "Read the flood story",
+   "Reflect on Savitri",
+   "Visit a temple to see its architecture",
+   "Give to a cause",
+   "Read the Garuda Purana next"
+  ],
+  "next": [
+   "garuda-purana",
+   "agni-purana",
+   "bhagavata-purana"
+  ]
+ }
+}

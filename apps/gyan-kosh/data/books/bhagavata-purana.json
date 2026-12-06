@@ -1,0 +1,618 @@
+{
+ "id": "bhagavata-purana",
+ "title": "Bhagavata Purana",
+ "sanskrit": "śrīmadbhāgavatapurāṇa",
+ "subtitle": "The Purana of Devotion to Krishna",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Skandha",
+ "structure": "12 skandhas (cantos), 335 chapters, traditionally 18,000 verses.",
+ "numbering": "References use skandha.chapter.verse.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Bhagavata Purana, also called Srimad Bhagavatam, tells the stories of Vishnu's avatars and devotees and, above all, the life of Krishna. It teaches that loving devotion (bhakti) to God is the highest path and the essence of all scripture.",
+  "composition": "Tradition attributes it to Vyasa, who composed it after feeling unfulfilled despite compiling the Vedas and the Mahabharata; it was narrated by his son Shuka to King Parikshit, who had seven days to live. Scholars generally date its composition to around the 9th–10th centuries CE, probably in South India.",
+  "background": "It blends Vedanta philosophy with intense devotion, drawing on the Alvar saints of Tamil Nadu. Its frame story — Suta narrating to sages in the Naimisha forest what Shuka told Parikshit — gives it a layered structure.",
+  "importance": "It is the central scripture of Vaishnava traditions, especially those devoted to Krishna (including the Chaitanya, Vallabha and Nimbarka schools). Its tenth skandha is among the most loved texts in India, inspiring music, dance and art.",
+  "message": "Krishna is the Lord himself; hearing, singing and remembering him with love frees the soul, and devotion is open to all.",
+  "approach": "Read the tenth skandha for Krishna's life and the eleventh for its philosophy. Its stories of devotees — Dhruva, Prahlada, Gajendra, Ambarisha — are the heart of its teaching."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Skandha",
+   "english": "The Setting",
+   "size": "19 chapters",
+   "verses": [
+    {
+     "ref": "1.1.1",
+     "iast": "janmādyasya yato'nvayāditarataścārtheṣvabhijñaḥ svarāṭ tene brahma hṛdā ya ādikavaye muhyanti yatsūrayaḥ | tejovārimṛdāṃ yathā vinimayo yatra trisargo'mṛṣā dhāmnā svena sadā nirastakuhakaṃ satyaṃ paraṃ dhīmahi",
+     "translation": "We meditate on the Supreme Truth, from whom the origin, maintenance and dissolution of this world proceed; who is conscious of all, self-luminous, who revealed the Veda to Brahma through the heart, about whom even sages are bewildered; in whom the threefold creation is real, as fire, water and earth appear in one another; who by his own light is ever free from illusion.",
+     "explanation": "The opening verse echoes the Brahma Sutras (1.1.2) and the Gayatri ('we meditate'), linking the Bhagavata to Vedanta.",
+     "lesson": "Begin study with reverence for the source of all knowledge.",
+     "key": true,
+     "significance": "The famous opening verse, linking the Bhagavata to the Vedanta tradition.",
+     "deva": "जन्माद्यस्य यतोऽन्वयादितरतश्चार्थेष्वभिज्ञः स्वराट् तेने ब्रह्म हृदा य आदिकवये मुह्यन्ति यत्सूरयः । तेजोवारिमृदां यथा विनिमयो यत्र त्रिसर्गोऽमृषा धाम्ना स्वेन सदा निरस्तकुहकं सत्यं परं धीमहि"
+    },
+    {
+     "ref": "1.3.28",
+     "iast": "ete cāṃśakalāḥ puṃsaḥ kṛṣṇastu bhagavān svayam | indrāriṃ vyākulaṃ lokaṃ mṛḍayanti yuge yuge",
+     "translation": "These are portions or partial manifestations of the Supreme Person, but Krishna is the Lord himself. They come age after age to protect the world when it is troubled by enemies of the gods.",
+     "explanation": "After listing the avatars, the Bhagavata singles out Krishna as the Lord himself — a central claim of Krishna-devotional traditions.",
+     "lesson": "Let your devotion focus on what you hold highest.",
+     "key": true,
+     "significance": "The key verse for Krishna as 'svayam bhagavan' in Vaishnava theology.",
+     "deva": "एते चांशकलाः पुंसः कृष्णस्तु भगवान् स्वयम् । इन्द्रारिं व्याकुलं लोकं मृडयन्ति युगे युगे"
+    }
+   ],
+   "intro": "The sages at Naimisharanya ask Suta for the essence of all scripture; the story of Vyasa's composition and Parikshit's curse follows.",
+   "events": [
+    "Sages ask Suta what is best for people in the Kali age",
+    "Vyasa, unsatisfied after compiling the Vedas and Mahabharata, is told by Narada to describe the glories of the Lord",
+    "The avatars are listed, and Krishna is called the Lord himself",
+    "Bhishma praises Krishna before dying; Kunti prays for adversity so she may always remember Krishna",
+    "King Parikshit is cursed to die in seven days and sits by the Ganga; Shuka arrives"
+   ],
+   "concepts": [
+    "Bhakti",
+    "Avatara",
+    "The value of adversity"
+   ],
+   "message": "Remembering God is the essence of all scripture, and adversity can deepen devotion.",
+   "explanation": "The first skandha explains why the Bhagavata exists: knowledge without devotion leaves even Vyasa unsatisfied. Kunti's prayer for difficulties, because they make her remember God, is a striking view of suffering.",
+   "lessons": [
+    "Make remembrance of God central",
+    "See difficulties as chances to deepen faith",
+    "Use limited time wisely, like Parikshit"
+   ],
+   "takeaways": [
+    "The sages ask for the essence of scripture",
+    "Vyasa finds fulfilment in describing the Lord",
+    "Krishna is the Lord himself",
+    "Parikshit prepares for death by hearing the Bhagavata"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Skandha",
+   "english": "The Cosmic Form and Creation",
+   "size": "10 chapters",
+   "verses": [],
+   "intro": "Shuka begins teaching Parikshit how to prepare for death and how creation unfolds.",
+   "events": [
+    "Shuka teaches meditation on the Lord's universal form (virat-rupa)",
+    "He explains the stages of creation from the Lord",
+    "Brahma, seeking the source, performs austerity and sees the Lord",
+    "The Lord teaches Brahma the essence of the Bhagavata in four verses (chatuh-shloki)",
+    "The ten topics of a Purana are listed"
+   ],
+   "concepts": [
+    "Virat-rupa",
+    "Creation",
+    "Chatuh-shloki Bhagavata"
+   ],
+   "message": "Meditation on the Lord in the cosmos prepares the mind for the end of life.",
+   "explanation": "The four essential verses (2.9.32–35) are regarded by Vaishnava teachers as the seed of the whole Bhagavata: the Lord alone existed before creation, exists in it and remains after it.",
+   "lessons": [
+    "Meditate on the divine in nature",
+    "Prepare for death through daily remembrance",
+    "Seek the essence of teachings"
+   ],
+   "takeaways": [
+    "Shuka teaches meditation on the cosmic form",
+    "Creation unfolds from the Lord",
+    "Brahma receives four essential verses"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Skandha",
+   "english": "Creation and Kapila's Teaching",
+   "size": "33 chapters",
+   "verses": [],
+   "intro": "Vidura learns from Uddhava and Maitreya about creation; Kapila teaches his mother Devahuti.",
+   "events": [
+    "Vidura, Krishna's devotee, meets Uddhava and then the sage Maitreya",
+    "Creation from the Lord and the work of Brahma are described",
+    "Vishnu as Varaha rescues the Earth from the ocean and defeats Hiranyaksha",
+    "The sage Kardama and Devahuti marry; Kapila is born to them",
+    "Kapila teaches Devahuti Samkhya philosophy and devotion, and she attains liberation"
+   ],
+   "concepts": [
+    "Varaha avatara",
+    "Samkhya",
+    "Kapila's bhakti yoga"
+   ],
+   "message": "Knowledge of nature and the Self, joined with devotion, leads to liberation.",
+   "explanation": "Kapila's teaching to his mother (3.25–33) is a classic dialogue on Samkhya and devotion; it presents bhakti as the culmination of knowledge.",
+   "lessons": [
+    "Learn the difference between nature and Self",
+    "Teach with love, as Kapila did",
+    "Join knowledge with devotion"
+   ],
+   "takeaways": [
+    "Vidura learns from Maitreya",
+    "Varaha rescues the Earth",
+    "Kapila teaches Devahuti",
+    "Devahuti attains liberation"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Skandha",
+   "english": "Dhruva, Prithu and the Prachetas",
+   "size": "31 chapters",
+   "verses": [],
+   "intro": "Stories of devotion and kingship: Sati, Dhruva, Prithu and the Prachetas.",
+   "events": [
+    "Daksha insults Shiva; Sati gives up her body; Daksha's sacrifice is destroyed",
+    "The child Dhruva, hurt by his stepmother's words, meditates on Vishnu and gains the eternal pole star",
+    "King Prithu milks the earth for her resources and rules justly",
+    "The allegory of Puranjana describes the soul in the city of the body",
+    "The Prachetas worship Vishnu and are taught by Narada"
+   ],
+   "concepts": [
+    "Determination of Dhruva",
+    "Ideal kingship",
+    "Allegory of the soul"
+   ],
+   "message": "Sincere devotion, even from a child, reaches God; just rule cares for the earth.",
+   "explanation": "Dhruva's story teaches that sincere, steady effort brings grace. The Puranjana allegory is an early, detailed picture of the soul's entanglement in the body.",
+   "lessons": [
+    "Turn hurt into steady devotion",
+    "Govern and work with care for the earth",
+    "Understand the body as the soul's dwelling"
+   ],
+   "takeaways": [
+    "Sati's sacrifice and Daksha's fall",
+    "Dhruva gains the pole star",
+    "Prithu rules justly",
+    "Puranjana's allegory describes the soul"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Pañcama Skandha",
+   "english": "Rishabha, Bharata and the Cosmos",
+   "size": "26 chapters",
+   "verses": [],
+   "intro": "The fifth skandha tells of royal sages and describes the cosmos and hells.",
+   "events": [
+    "King Priyavrata divides the earth into seven islands",
+    "Rishabha, a king and avatar, teaches his sons and becomes a wandering ascetic",
+    "King Bharata, attached to a deer, is reborn as a deer, then as the silent sage Jada Bharata",
+    "Jada Bharata teaches King Rahugana about the Self",
+    "The structure of the universe and the hells are described"
+   ],
+   "concepts": [
+    "Rishabha's renunciation",
+    "Attachment and rebirth",
+    "Cosmography"
+   ],
+   "message": "Even a small attachment can bind; the Self is beyond social roles.",
+   "explanation": "Bharata's story is a gentle warning: his compassion for a fawn became attachment, which shaped his rebirth. As Jada Bharata, he teaches that labels like 'king' and 'bearer' belong to the body, not the Self.",
+   "lessons": [
+    "Practise compassion without clinging",
+    "Remember that roles do not define the Self",
+    "Reflect on the universe's vastness"
+   ],
+   "takeaways": [
+    "Rishabha teaches renunciation",
+    "Bharata's attachment leads to rebirth",
+    "Jada Bharata teaches the Self",
+    "The cosmos and hells are described"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Ṣaṣṭha Skandha",
+   "english": "Ajamila and Vritra",
+   "size": "19 chapters",
+   "verses": [],
+   "intro": "Stories on the power of God's name and on devotion even in an enemy.",
+   "events": [
+    "Ajamila, a fallen man, calls his son 'Narayana' at death and is saved by Vishnu's messengers",
+    "The messengers explain the power of the Lord's name",
+    "The Narayana Kavacha, a protective prayer, is taught",
+    "Vritra, an asura, fights Indra but is a great devotee and prays to Vishnu",
+    "Chitraketu's story shows detachment and the cycle of birth"
+   ],
+   "concepts": [
+    "Power of the Name",
+    "Devotion beyond category",
+    "Protection"
+   ],
+   "message": "The name of God has power to save, and devotion can be found even in an apparent enemy.",
+   "explanation": "Ajamila's story is central to the Bhagavata's teaching on the Name. Vritra's devotion shows that labels like 'demon' do not decide a soul's worth.",
+   "lessons": [
+    "Repeat the Divine name",
+    "Do not judge by labels",
+    "Seek protection through prayer"
+   ],
+   "takeaways": [
+    "Ajamila is saved by the Name",
+    "Vishnu's messengers explain its power",
+    "Vritra is a devotee",
+    "Chitraketu learns detachment"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Saptama Skandha",
+   "english": "Prahlada and Narasimha",
+   "size": "15 chapters",
+   "verses": [
+    {
+     "ref": "7.5.23",
+     "iast": "śravaṇaṃ kīrtanaṃ viṣṇoḥ smaraṇaṃ pādasevanam | arcanaṃ vandanaṃ dāsyaṃ sakhyamātmanivedanam",
+     "translation": "Hearing about Vishnu, singing his glories, remembering him, serving his feet, worship, prayer, servitude, friendship and complete self-offering.",
+     "explanation": "Prahlada lists the nine forms of devotion (navadha bhakti), each a way to relate to God.",
+     "lesson": "Choose one form of devotion to practise this week.",
+     "key": true,
+     "significance": "The classic list of nine forms of devotion.",
+     "deva": "श्रवणं कीर्तनं विष्णोः स्मरणं पादसेवनम् । अर्चनं वन्दनं दास्यं सख्यमात्मनिवेदनम्"
+    }
+   ],
+   "intro": "The story of the child devotee Prahlada and the Narasimha avatar.",
+   "events": [
+    "The demon king Hiranyakashipu gains a boon that seems to make him invincible",
+    "His son Prahlada is devoted to Vishnu and teaches devotion to other children",
+    "Hiranyakashipu tries to kill Prahlada in many ways, but he is protected",
+    "Vishnu appears as Narasimha, half-man half-lion, from a pillar and kills Hiranyakashipu at twilight on a threshold",
+    "Prahlada asks for no boon except devotion and his father's liberation"
+   ],
+   "concepts": [
+    "Nine forms of devotion",
+    "Narasimha avatara",
+    "Unwavering faith"
+   ],
+   "message": "Unwavering faith is protected, and the true devotee asks only for devotion.",
+   "explanation": "Prahlada's refusal to ask for anything except devotion — and his request that his father be forgiven — shows devotion free of selfishness and resentment. The Narasimha story is celebrated at Holi (through Holika) and Narasimha Jayanti.",
+   "lessons": [
+    "Hold to faith under pressure",
+    "Pray without asking for rewards",
+    "Forgive those who harm you"
+   ],
+   "takeaways": [
+    "Hiranyakashipu persecutes Prahlada",
+    "Prahlada teaches nine forms of devotion",
+    "Narasimha appears",
+    "Prahlada asks only for devotion"
+   ]
+  },
+  {
+   "id": "8",
+   "num": "8",
+   "original": "Aṣṭama Skandha",
+   "english": "Gajendra, the Churning and Vamana",
+   "size": "24 chapters",
+   "verses": [],
+   "intro": "Stories of rescue and the churning of the ocean, and the avatars Kurma, Mohini, Vamana and Matsya.",
+   "events": [
+    "Gajendra, the elephant king caught by a crocodile, prays to Vishnu with full surrender and is rescued",
+    "The gods and demons churn the ocean of milk; Vishnu as Kurma supports the mountain",
+    "Poison appears and Shiva drinks it; nectar appears and Vishnu as Mohini gives it to the gods",
+    "Vishnu as Vamana asks King Bali for three steps of land and covers the worlds",
+    "Matsya, the fish, saves Manu from the flood"
+   ],
+   "concepts": [
+    "Surrender (Gajendra)",
+    "Churning of the ocean",
+    "Bali's generosity"
+   ],
+   "message": "Complete surrender brings rescue; generosity, like Bali's, is honoured by God.",
+   "explanation": "Gajendra's prayer is recited for help in crisis. Bali, though a demon king, is honoured for keeping his word and surrendering everything to Vamana.",
+   "lessons": [
+    "Surrender completely when your own strength fails",
+    "Keep your word even at a cost",
+    "Expect both poison and nectar in great efforts"
+   ],
+   "takeaways": [
+    "Gajendra is rescued",
+    "The ocean is churned",
+    "Shiva drinks the poison",
+    "Vamana takes three steps",
+    "Matsya saves Manu"
+   ]
+  },
+  {
+   "id": "9",
+   "num": "9",
+   "original": "Navama Skandha",
+   "english": "The Royal Dynasties",
+   "size": "24 chapters",
+   "verses": [],
+   "intro": "The solar and lunar dynasties, including Ambarisha and a short Rama story.",
+   "events": [
+    "The descendants of Manu are listed",
+    "King Ambarisha, a devotee, is protected from the sage Durvasa's anger by Vishnu's discus",
+    "The story of Rama is told briefly",
+    "Parashurama's campaign against the kshatriyas is recounted",
+    "The lunar dynasty leads to the Yadavas and Krishna"
+   ],
+   "concepts": [
+    "Ambarisha's devotion",
+    "Dynasties",
+    "Rama-katha"
+   ],
+   "message": "Devotion protects; the dynasties lead to the birth of Krishna.",
+   "explanation": "Ambarisha's story shows that even a powerful sage's curse cannot harm a sincere devotee, and that the sage must seek forgiveness from the devotee himself.",
+   "lessons": [
+    "Practise devotion in daily duties",
+    "Stay humble before others",
+    "See history as leading towards grace"
+   ],
+   "takeaways": [
+    "Manu's dynasty begins",
+    "Ambarisha is protected",
+    "Rama's story is told",
+    "The lunar line leads to Krishna"
+   ]
+  },
+  {
+   "id": "10",
+   "num": "10",
+   "original": "Daśama Skandha",
+   "english": "The Life of Krishna",
+   "size": "90 chapters",
+   "verses": [],
+   "intro": "The longest skandha tells of Krishna's birth, childhood in Vrindavan, and life in Mathura and Dvaraka.",
+   "events": [
+    "Krishna is born in Kamsa's prison and carried to Gokula",
+    "He grows up among cowherds, stealing butter, defeating demons and lifting Govardhana hill to protect Vraja",
+    "The rasa-lila with the gopis expresses the soul's love for God",
+    "Krishna kills Kamsa in Mathura and later builds Dvaraka",
+    "He marries Rukmini and others; his friend Sudama is welcomed with love"
+   ],
+   "concepts": [
+    "Lila — divine play",
+    "Love of the gopis",
+    "Govardhana",
+    "Friendship of Sudama"
+   ],
+   "message": "God's play reveals love; the gopis' devotion is the highest love for God.",
+   "explanation": "The tenth skandha is the heart of Krishna devotion. Its stories are read devotionally, symbolically and philosophically; the rasa-lila is understood in the tradition as the union of the soul with God, not ordinary romance.",
+   "lessons": [
+    "Love God as the gopis did — wholeheartedly",
+    "Protect the vulnerable, as Krishna did with Govardhana",
+    "Honour true friendship, like Sudama's"
+   ],
+   "takeaways": [
+    "Krishna is born in prison",
+    "He protects Vraja and lifts Govardhana",
+    "The rasa-lila expresses divine love",
+    "He kills Kamsa and builds Dvaraka",
+    "He honours Sudama"
+   ]
+  },
+  {
+   "id": "11",
+   "num": "11",
+   "original": "Ekādaśa Skandha",
+   "english": "The Uddhava Gita",
+   "size": "31 chapters",
+   "verses": [],
+   "intro": "Krishna gives his final teaching to Uddhava before departing from the world.",
+   "events": [
+    "The nine Yogendras teach King Nimi Bhagavata dharma (11.2–5)",
+    "The Yadavas are cursed and destroy themselves",
+    "Krishna teaches Uddhava (the Uddhava Gita), including the avadhuta's twenty-four teachers from nature",
+    "He teaches renunciation, devotion, knowledge and yoga",
+    "Krishna leaves the world; the Kali age begins"
+   ],
+   "concepts": [
+    "Uddhava Gita",
+    "Twenty-four gurus",
+    "Synthesis of paths"
+   ],
+   "message": "Learn from everything in nature, and let devotion crown knowledge and renunciation.",
+   "explanation": "The avadhuta learned from earth (patience), air (detachment), the ocean (depth), the honeybee (taking only what is needed) and others. The Uddhava Gita is often called Krishna's final teaching.",
+   "lessons": [
+    "Learn from nature's examples",
+    "Combine knowledge with devotion",
+    "Accept the passing of all things"
+   ],
+   "takeaways": [
+    "Bhagavata dharma is taught to Nimi",
+    "The Yadavas perish",
+    "Krishna teaches Uddhava",
+    "The avadhuta learns from 24 teachers"
+   ]
+  },
+  {
+   "id": "12",
+   "num": "12",
+   "original": "Dvādaśa Skandha",
+   "english": "The Kali Age and Conclusion",
+   "size": "13 chapters",
+   "verses": [
+    {
+     "ref": "12.13.23",
+     "iast": "nāmasaṅkīrtanaṃ yasya sarvapāpapraṇāśanam | praṇāmo duḥkhaśamanastaṃ namāmi hariṃ param",
+     "translation": "I bow to the supreme Hari, the singing of whose names destroys all sins, and bowing to whom removes all sorrow.",
+     "explanation": "The final verse of the Bhagavata. It closes with the practice it recommends most: singing God's names.",
+     "lesson": "End your day by remembering or singing a divine name.",
+     "key": true,
+     "significance": "The concluding verse of the Bhagavata Purana.",
+     "deva": "नामसङ्कीर्तनं यस्य सर्वपापप्रणाशनम् । प्रणामो दुःखशमनस्तं नमामि हरिं परम्"
+    }
+   ],
+   "intro": "The final skandha describes the Kali age, Parikshit's death and the glory of the Bhagavata.",
+   "events": [
+    "The dynasties and decline of the Kali age are predicted",
+    "Parikshit, having heard the Bhagavata, dies peacefully",
+    "The sage Markandeya's vision of the Lord as a child on a banyan leaf",
+    "The structure of the Vedas and Puranas is described",
+    "The Bhagavata ends by praising the singing of God's names"
+   ],
+   "concepts": [
+    "Kali yuga",
+    "Peaceful death",
+    "Nama-sankirtana"
+   ],
+   "message": "In the Kali age, the singing of God's names is the simplest path to freedom.",
+   "explanation": "Parikshit's peaceful death completes the frame: hearing about God prepared him to face death without fear. The closing praise of the Name sums up the Bhagavata's practical message.",
+   "lessons": [
+    "Prepare for death through remembrance",
+    "Make singing of divine names a habit",
+    "Face decline with faith"
+   ],
+   "takeaways": [
+    "The Kali age is described",
+    "Parikshit dies peacefully",
+    "Markandeya sees the Lord on a banyan leaf",
+    "The Name is praised"
+   ]
+  }
+ ],
+ "concepts": [
+  "bhakti",
+  "avatara",
+  "ishvara",
+  "maya",
+  "guru",
+  "moksha"
+ ],
+ "teachings": [
+  {
+   "principle": "Remember God constantly",
+   "ref": "1",
+   "simple": "Remembrance is the essence of scripture",
+   "example": "Brief prayers through the day",
+   "apply": "Set reminders to remember"
+  },
+  {
+   "principle": "Adversity can deepen faith",
+   "ref": "1.8",
+   "simple": "Kunti's prayer",
+   "example": "Finding strength in hardship",
+   "apply": "Look for meaning in difficulty"
+  },
+  {
+   "principle": "Meditate on the divine in nature",
+   "ref": "2",
+   "simple": "The cosmic form",
+   "example": "Awe in nature",
+   "apply": "Spend time outdoors mindfully"
+  },
+  {
+   "principle": "Persist like Dhruva",
+   "ref": "4",
+   "simple": "Steady effort brings grace",
+   "example": "Long-term goals",
+   "apply": "Keep going daily"
+  },
+  {
+   "principle": "Avoid clinging",
+   "ref": "5",
+   "simple": "Bharata's attachment to a deer",
+   "example": "Compassion without possessiveness",
+   "apply": "Love without clinging"
+  },
+  {
+   "principle": "The Name saves",
+   "ref": "6",
+   "simple": "Ajamila is saved",
+   "example": "Chanting in crisis",
+   "apply": "Repeat a divine name"
+  },
+  {
+   "principle": "Nine forms of devotion",
+   "ref": "7.5.23",
+   "simple": "Prahlada's list",
+   "example": "Hearing, singing, serving",
+   "apply": "Practise one form weekly"
+  },
+  {
+   "principle": "Ask only for devotion",
+   "ref": "7",
+   "simple": "Prahlada wants nothing else",
+   "example": "Prayer without bargaining",
+   "apply": "Pray for love, not things"
+  },
+  {
+   "principle": "Surrender in crisis",
+   "ref": "8",
+   "simple": "Gajendra's prayer",
+   "example": "Letting go when stuck",
+   "apply": "Pray sincerely in difficulty"
+  },
+  {
+   "principle": "Keep your word",
+   "ref": "8",
+   "simple": "Bali gives three steps",
+   "example": "Honouring promises",
+   "apply": "Keep commitments"
+  },
+  {
+   "principle": "Learn from nature",
+   "ref": "11",
+   "simple": "The avadhuta's 24 teachers",
+   "example": "Patience from the earth",
+   "apply": "Notice one lesson daily"
+  },
+  {
+   "principle": "Sing the Name",
+   "ref": "12.13.23",
+   "simple": "Nama-sankirtana",
+   "example": "Group kirtan",
+   "apply": "Sing or chant daily"
+  }
+ ],
+ "practical": {
+  "mind": "Hearing and singing about God (7.5.23) keep the mind absorbed.",
+  "fear": "Parikshit faces death calmly by hearing the Bhagavata (1, 12).",
+  "anger": "Prahlada forgives his father (7); Ambarisha stays humble before Durvasa (9).",
+  "attachment": "Bharata's story shows how attachment binds (5).",
+  "purpose": "Devotion to Krishna is the goal of life (1.2).",
+  "discipline": "Dhruva's austerity (4); daily devotional practice (7.5.23).",
+  "success": "Bali's generosity is honoured over his power (8).",
+  "relationships": "Krishna's friendship with Sudama and love for devotees (10).",
+  "awareness": "Jada Bharata teaches the Self beyond roles (5).",
+  "death": "Parikshit's peaceful death after hearing the Lord's glories (12)."
+ },
+ "summary": {
+  "points": [
+   "Vyasa finds fulfilment in describing the Lord",
+   "Krishna is the Lord himself",
+   "Parikshit prepares for death by hearing",
+   "Kapila teaches knowledge and devotion",
+   "Dhruva's devotion wins the pole star",
+   "Bharata's attachment leads to rebirth",
+   "Ajamila is saved by the Name",
+   "Prahlada teaches nine forms of devotion",
+   "Gajendra is rescued",
+   "Vamana humbles Bali",
+   "Krishna's life reveals divine love",
+   "Krishna teaches Uddhava",
+   "The Name is the path in the Kali age"
+  ],
+  "message": "Krishna is the Lord himself; loving devotion — hearing, singing and remembering him — frees the soul and is open to all.",
+  "lessons": [
+   "Remember God constantly",
+   "Practise the nine forms of devotion",
+   "Surrender in crisis",
+   "Avoid clinging",
+   "Sing the Divine name"
+  ],
+  "guide": [
+   "Read one story from skandhas 4–8 each week",
+   "Read the tenth skandha slowly",
+   "Chant a divine name daily",
+   "Practise one form of devotion",
+   "Read the Narada Bhakti Sutras next"
+  ],
+  "next": [
+   "narada-bhakti-sutras",
+   "bhagavata-dharma",
+   "bhagavad-gita"
+  ]
+ }
+}

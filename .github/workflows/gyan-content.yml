@@ -4,9 +4,9 @@ name: Gyan Kosh content check
 # Devanagari generated from IAST, and every cross-reference (concepts, Explore, reading paths).
 on:
   push:
-    paths: ['apps/gyan-kosh/data/**', 'apps/gyan-kosh/tools/**', '.github/workflows/gyan-content.yml']
+    paths: ['apps/gyan-kosh/data/**', 'apps/gyan-kosh/content/**', 'apps/gyan-kosh/tools/**', '.github/workflows/gyan-content.yml']
   pull_request:
-    paths: ['apps/gyan-kosh/data/**', 'apps/gyan-kosh/tools/**']
+    paths: ['apps/gyan-kosh/data/**', 'apps/gyan-kosh/content/**', 'apps/gyan-kosh/tools/**']
 
 jobs:
   validate:
@@ -16,4 +16,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install indic_transliteration
+      - name: .gk sources compile to the committed JSON
+        run: python3 apps/gyan-kosh/tools/gk_compile.py && git diff --exit-code apps/gyan-kosh/data
       - run: python3 apps/gyan-kosh/tools/build_content.py --check

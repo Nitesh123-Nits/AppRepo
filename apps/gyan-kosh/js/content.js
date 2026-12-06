@@ -69,7 +69,7 @@ export async function index() {
     }
     for (const t of b.teachings) {
       const ch = resolveRef(b, t.ref);
-      add({ type: "Teaching", title: `${b.title}: ${t.principle}`, text: `${t.simple} ${t.example} ${t.apply}`, href: ch ? `#/read/${b.id}/${ch}` : `#/book/${b.id}/teachings`, book: b.id, ch, cite: `${b.title} ${t.ref}`, chunk: true });
+      add({ type: "Teaching", title: `${b.title}: ${t.principle}`, text: `${t.simple} ${t.example} ${t.apply}`, href: ch ? `#/read/${b.id}/${ch}` : `#/book/${b.id}/teachings`, book: b.id, ch, cite: `${b.title} ${ch && ch === t.ref ? C.chapter(b, ch).num : t.ref}`, chunk: true });
     }
     for (const [k, v] of Object.entries(b.practical)) {
       add({ type: "Practical wisdom", title: `${b.title} on ${PRACTICAL[k] || k}`, text: v, href: `#/book/${b.id}/practical`, book: b.id, cite: `${b.title} — practical wisdom`, chunk: true, quiet: true });

@@ -1,0 +1,389 @@
+{
+ "id": "shiva-purana",
+ "title": "Shiva Purana",
+ "sanskrit": "śivapurāṇa",
+ "subtitle": "The Purana of Shiva",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Samhita",
+ "structure": "Commonly printed in 7 samhitas (books): Vidyeshvara, Rudra (in 5 sections), Shatarudra, Kotirudra, Uma, Kailasa and Vayaviya; about 24,000 verses. Other recensions arrange it differently.",
+ "numbering": "References use samhita and chapter in the common 7-samhita edition.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Shiva Purana is the principal Purana of Shiva worship. It tells of Shiva's nature and forms, his marriage to Sati and then Parvati, the births of Ganesha and Kartikeya, the twelve jyotirlingas and the path of devotion to Shiva.",
+  "composition": "Tradition attributes it to Vyasa, narrated by Suta. Scholars regard it as compiled over many centuries; its present form is relatively late among the Puranas.",
+  "background": "It presents Shiva as the supreme reality — beyond form yet manifest as the linga and in many forms — and teaches the Shaiva path of worship, the panchakshara mantra 'namah shivaya', and philosophy related to the Pashupata and Shaiva Siddhanta traditions.",
+  "importance": "It is central to Shaiva devotion across India, read especially during Shravan and Mahashivaratri.",
+  "message": "Shiva is the supreme Lord, formless and with form; devotion to him through the linga, the mantra 'namah shivaya' and pure living brings liberation.",
+  "approach": "Read the Rudra Samhita for the great stories, the Kotirudra for the jyotirlingas, and the Vayaviya for philosophy."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Vidyeśvara Saṃhitā",
+   "english": "The Linga and Its Worship",
+   "size": "book 1",
+   "verses": [],
+   "intro": "The first samhita explains the meaning and worship of the Shiva linga.",
+   "events": [
+    "Sages ask Suta for the best path in the Kali age; listening to and reflecting on Shiva is taught",
+    "Brahma and Vishnu quarrel over supremacy; a column of fire appears whose ends neither can find",
+    "Shiva emerges from the column, establishing the linga as his formless-form",
+    "The worship of the linga, the panchakshara mantra, rudraksha and sacred ash are explained",
+    "Mahashivaratri is said to commemorate this manifestation"
+   ],
+   "concepts": [
+    "Linga",
+    "Panchakshara — namah shivaya",
+    "Rudraksha and bhasma"
+   ],
+   "message": "Shiva is the infinite beyond form, worshipped through the linga.",
+   "explanation": "The story of the endless column of fire teaches that the infinite cannot be measured by any god's power or pride. The linga is a symbol of the formless, not an image of a form.",
+   "lessons": [
+    "Approach the infinite with humility",
+    "Use simple symbols as aids to devotion",
+    "Repeat 'namah shivaya'"
+   ],
+   "takeaways": [
+    "Brahma and Vishnu cannot find the column's ends",
+    "Shiva appears from the column of fire",
+    "The linga represents the formless",
+    "Panchakshara and rudraksha are taught"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Rudra Saṃhitā",
+   "english": "Sati, Parvati, Kartikeya and Tripura",
+   "size": "5 sections",
+   "verses": [],
+   "intro": "The longest samhita tells the great stories of Shiva's family and battles.",
+   "events": [
+    "Shiva marries Sati, daughter of Daksha; Daksha insults Shiva and Sati gives up her body at his sacrifice",
+    "Shiva in grief and anger sends Virabhadra to destroy Daksha's sacrifice",
+    "Sati is reborn as Parvati, who wins Shiva through intense austerity",
+    "Kartikeya is born to defeat the demon Taraka; Ganesha is created by Parvati and given an elephant head",
+    "Shiva destroys the three cities of the demons (Tripura)"
+   ],
+   "concepts": [
+    "Sati and Parvati",
+    "Tapas",
+    "Ganesha and Kartikeya"
+   ],
+   "message": "Love and austerity unite Parvati with Shiva; pride, like Daksha's, brings ruin.",
+   "explanation": "Parvati's austerity is one of the great models of determination. The birth of Ganesha and his elephant head, and Daksha's fall through pride, are among the most loved Puranic stories.",
+   "lessons": [
+    "Pursue worthy goals with determination",
+    "Avoid pride and contempt",
+    "Honour family bonds"
+   ],
+   "takeaways": [
+    "Sati gives up her body at Daksha's sacrifice",
+    "Parvati wins Shiva by austerity",
+    "Kartikeya defeats Taraka",
+    "Ganesha is born",
+    "Tripura is destroyed"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Śatarudra Saṃhitā",
+   "english": "The Forms and Avatars of Shiva",
+   "size": "book 3",
+   "verses": [],
+   "intro": "The third samhita describes Shiva's many forms and incarnations.",
+   "events": [
+    "Shiva's five faces and their meanings are described",
+    "His avatars include Bhairava, Virabhadra, Sharabha and others",
+    "Ardhanarishvara, half Shiva and half Parvati, shows the unity of masculine and feminine",
+    "Hanuman is described as an incarnation of Shiva",
+    "Shiva appears to devotees in many forms"
+   ],
+   "concepts": [
+    "Avatars of Shiva",
+    "Ardhanarishvara",
+    "Unity of opposites"
+   ],
+   "message": "Shiva takes many forms, and in Ardhanarishvara the masculine and feminine are one.",
+   "explanation": "Ardhanarishvara is a powerful image of balance: consciousness and energy, Shiva and Shakti, are inseparable.",
+   "lessons": [
+    "Balance strength and gentleness",
+    "See the divine in many forms",
+    "Respect the feminine and masculine equally"
+   ],
+   "takeaways": [
+    "Shiva has five faces",
+    "He takes many avatars",
+    "Ardhanarishvara unites Shiva and Shakti",
+    "Hanuman is seen as Shiva's form"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Koṭirudra Saṃhitā",
+   "english": "The Twelve Jyotirlingas",
+   "size": "book 4",
+   "verses": [],
+   "intro": "The fourth samhita describes the twelve jyotirlingas and the glory of worship.",
+   "events": [
+    "The twelve jyotirlingas — including Somnath, Mallikarjuna, Mahakaleshvar, Omkareshvar, Kedarnath, Bhimashankar, Vishvanath, Tryambakeshvar, Vaidyanath, Nageshvar, Rameshvaram and Grishneshvar — are described",
+    "The stories of their origin are told",
+    "Pilgrimage and worship at these sites are praised",
+    "The thousand names of Shiva are given",
+    "Vows and fasts for Shiva are described"
+   ],
+   "concepts": [
+    "Jyotirlinga",
+    "Pilgrimage",
+    "Shiva Sahasranama"
+   ],
+   "message": "Shiva is present in the twelve jyotirlingas, places of light.",
+   "explanation": "The jyotirlingas map Shiva's presence across India. The list has variant traditions for one or two sites, notably Vaidyanath and Nageshvar.",
+   "lessons": [
+    "Visit sacred places with devotion",
+    "Use the names of God in prayer",
+    "Keep vows sincerely"
+   ],
+   "takeaways": [
+    "Twelve jyotirlingas are described",
+    "Their origins are told",
+    "Pilgrimage is praised",
+    "Shiva's thousand names are given"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Umā Saṃhitā",
+   "english": "The Glory of Uma and the Ethics of Life",
+   "size": "book 5",
+   "verses": [],
+   "intro": "The fifth samhita praises the Goddess and teaches on karma, hells and right conduct.",
+   "events": [
+    "The glory of Uma, Shiva's consort, is described",
+    "Karma and its results, including hells, are explained",
+    "The value of giving, truth and devotion is taught",
+    "Stories of the Goddess's victories over demons are told",
+    "Yoga and the means to liberation are discussed"
+   ],
+   "concepts": [
+    "Uma",
+    "Karma",
+    "Dana and satya"
+   ],
+   "message": "Right conduct and devotion to Shiva and Uma free the soul from suffering.",
+   "explanation": "This samhita links Shaiva devotion with ethics: karma has consequences, and giving, truth and devotion lead upward.",
+   "lessons": [
+    "Act knowing actions have consequences",
+    "Give generously and speak truthfully",
+    "Honour the divine feminine"
+   ],
+   "takeaways": [
+    "Uma is glorified",
+    "Karma and hells are explained",
+    "Giving and truth are praised",
+    "The Goddess defeats demons"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Kailāsa Saṃhitā",
+   "english": "Om and the Path of Renunciation",
+   "size": "book 6",
+   "verses": [],
+   "intro": "The sixth samhita teaches the meaning of Om and the rites of renunciation.",
+   "events": [
+    "Shiva teaches Parvati the meaning of Om (pranava)",
+    "The rites and discipline of sannyasa are described",
+    "The identity of Shiva and the Self is taught",
+    "Meditation on Shiva as pure consciousness is explained",
+    "The liberated person's state is described"
+   ],
+   "concepts": [
+    "Pranava",
+    "Sannyasa",
+    "Shiva as the Self"
+   ],
+   "message": "Om is Shiva, and meditation on Shiva as the Self leads to freedom.",
+   "explanation": "This samhita is philosophical and close to Vedanta: Shiva is identified with the Self and with Om.",
+   "lessons": [
+    "Meditate on Om",
+    "Simplify life",
+    "Seek Shiva within as consciousness"
+   ],
+   "takeaways": [
+    "Shiva teaches the meaning of Om",
+    "Sannyasa is described",
+    "Shiva is the Self",
+    "Meditation leads to freedom"
+   ]
+  },
+  {
+   "id": "7",
+   "num": "7",
+   "original": "Vāyavīya Saṃhitā",
+   "english": "Shaiva Philosophy and Yoga",
+   "size": "2 parts",
+   "verses": [],
+   "intro": "The final samhita, narrated by Vayu, gives Shaiva philosophy and yoga.",
+   "events": [
+    "Vayu teaches the sages the nature of Shiva, the soul and bondage",
+    "The Pashupata doctrine of Pati (Lord), Pashu (soul) and Pasha (bonds) is explained",
+    "Initiation (diksha) and the role of the guru are described",
+    "Shaiva yoga and meditation are taught",
+    "Liberation is the soul's freedom from bonds through Shiva's grace"
+   ],
+   "concepts": [
+    "Pati, pashu, pasha",
+    "Diksha",
+    "Grace of Shiva"
+   ],
+   "message": "The soul, bound by fetters, is freed by Shiva's grace through devotion, initiation and yoga.",
+   "explanation": "The Pati-Pashu-Pasha framework is central to Shaiva Siddhanta: God, souls and bonds are distinct, and grace frees the soul. It differs from Advaita's identity view.",
+   "lessons": [
+    "Recognise your bonds — ego, karma, illusion",
+    "Seek guidance from a teacher",
+    "Rely on grace as well as effort"
+   ],
+   "takeaways": [
+    "Vayu teaches Shaiva philosophy",
+    "God, soul and bonds are explained",
+    "Initiation and guru are important",
+    "Grace frees the soul"
+   ]
+  }
+ ],
+ "concepts": [
+  "ishvara",
+  "shakti",
+  "om",
+  "guru",
+  "karma",
+  "moksha",
+  "bhakti"
+ ],
+ "teachings": [
+  {
+   "principle": "The infinite is beyond pride",
+   "ref": "1",
+   "simple": "Neither Brahma nor Vishnu finds the column's end",
+   "example": "Humility before the vast",
+   "apply": "Approach the divine humbly"
+  },
+  {
+   "principle": "Use symbols as aids",
+   "ref": "1",
+   "simple": "The linga represents the formless",
+   "example": "A simple focus for prayer",
+   "apply": "Choose one sacred symbol"
+  },
+  {
+   "principle": "Repeat the panchakshara",
+   "ref": "1",
+   "simple": "'Namah shivaya'",
+   "example": "Japa in daily life",
+   "apply": "Chant 108 times"
+  },
+  {
+   "principle": "Pride ruins",
+   "ref": "2",
+   "simple": "Daksha's contempt for Shiva",
+   "example": "Arrogance at work",
+   "apply": "Respect everyone"
+  },
+  {
+   "principle": "Determination wins",
+   "ref": "2",
+   "simple": "Parvati's austerity",
+   "example": "Steady pursuit of goals",
+   "apply": "Keep going despite setbacks"
+  },
+  {
+   "principle": "Balance opposites",
+   "ref": "3",
+   "simple": "Ardhanarishvara",
+   "example": "Balancing strength and gentleness",
+   "apply": "Practise balance"
+  },
+  {
+   "principle": "Visit sacred places",
+   "ref": "4",
+   "simple": "The twelve jyotirlingas",
+   "example": "Pilgrimage with devotion",
+   "apply": "Visit a temple mindfully"
+  },
+  {
+   "principle": "Actions have consequences",
+   "ref": "5",
+   "simple": "Karma and hells",
+   "example": "Thinking before acting",
+   "apply": "Weigh consequences"
+  },
+  {
+   "principle": "Meditate on Om",
+   "ref": "6",
+   "simple": "Om is Shiva",
+   "example": "Om meditation",
+   "apply": "Chant Om daily"
+  },
+  {
+   "principle": "Grace frees",
+   "ref": "7",
+   "simple": "Shiva's grace removes bonds",
+   "example": "Receiving help humbly",
+   "apply": "Pray for grace"
+  }
+ ],
+ "practical": {
+  "mind": "Chanting 'namah shivaya' and meditating on Om (1, 6) steady the mind.",
+  "fear": "Shiva is the destroyer of fear and death (Mahamrityunjaya tradition).",
+  "anger": "Shiva's anger at Daksha's insult shows its destructive power; Parvati's calm determination wins (2).",
+  "attachment": "Sannyasa teaches simplicity (6).",
+  "purpose": "Liberation through Shiva's grace (7).",
+  "discipline": "Parvati's austerity (2); vows and fasts (4).",
+  "success": "Daksha's pride warns against arrogance (2).",
+  "relationships": "Shiva and Parvati's marriage, Ganesha and Kartikeya (2).",
+  "awareness": "Shiva as pure consciousness, the Self (6).",
+  "death": "Shiva is Mahakala, beyond time and death (4, 6)."
+ },
+ "summary": {
+  "points": [
+   "The linga reveals Shiva as infinite",
+   "Brahma and Vishnu cannot measure him",
+   "The panchakshara, rudraksha and ash are taught",
+   "Sati gives up her body at Daksha's sacrifice",
+   "Parvati wins Shiva by austerity",
+   "Ganesha and Kartikeya are born",
+   "Tripura is destroyed",
+   "Shiva takes many forms",
+   "The twelve jyotirlingas are described",
+   "Om is Shiva",
+   "Grace frees the bound soul"
+  ],
+  "message": "Shiva is the supreme Lord, infinite and yet present in the linga; devotion, the mantra and grace free the soul.",
+  "lessons": [
+   "Approach the infinite humbly",
+   "Avoid pride",
+   "Pursue goals with determination",
+   "Chant 'namah shivaya'",
+   "Seek grace"
+  ],
+  "guide": [
+   "Chant 'namah shivaya' daily",
+   "Read the story of Parvati's austerity",
+   "Visit a Shiva temple mindfully",
+   "Meditate on Om",
+   "Read the Linga Purana next"
+  ],
+  "next": [
+   "linga-purana",
+   "skanda-purana",
+   "shvetashvatara-upanishad"
+  ]
+ }
+}

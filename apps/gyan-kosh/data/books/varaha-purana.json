@@ -1,0 +1,306 @@
+{
+ "id": "varaha-purana",
+ "title": "Varaha Purana",
+ "sanskrit": "varāhapurāṇa",
+ "subtitle": "The Teaching of the Boar Avatar to the Earth",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Section",
+ "structure": "About 218 chapters (varies by edition). The text has no larger formal books; the sections below follow its main subjects in order.",
+ "numbering": "Chapter numbers vary between editions; sections are given by subject.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Varaha Purana is framed as the teaching of Vishnu, in his boar (Varaha) incarnation, to the Earth goddess (Bhudevi), whom he rescued from the cosmic ocean. It covers creation, vows, worship, the glory of Mathura and other sacred places, and the afterlife.",
+  "composition": "Attributed to Vyasa. It is considered a relatively late Purana, with material added over centuries.",
+  "background": "It is Vaishnava but includes some Shaiva and Shakta material. It contains a version of the Nachiketa story, connecting it to the Katha Upanishad.",
+  "importance": "Important for Vaishnava vows, temple worship and the sacred geography of Mathura.",
+  "message": "Vishnu protects the Earth and her beings; devotion, vows and right conduct bring his grace.",
+  "approach": "Read the opening for the Varaha story, the vrata chapters for practice, and the Mathura section for sacred geography."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Varāha and Bhūdevī",
+   "english": "The Rescue of the Earth",
+   "size": "section",
+   "verses": [],
+   "intro": "The frame story: Varaha rescues the Earth and she asks him to teach her.",
+   "events": [
+    "The demon Hiranyaksha drags the Earth into the cosmic ocean",
+    "Vishnu as Varaha dives in, slays him and lifts the Earth on his tusk",
+    "The Earth asks Varaha about creation, dharma and worship",
+    "Varaha begins his teaching"
+   ],
+   "concepts": [
+    "Varaha avatara",
+    "Bhudevi",
+    "Protection"
+   ],
+   "message": "The divine rescues and sustains the Earth.",
+   "explanation": "The image of Varaha lifting the Earth is a powerful symbol of divine protection of the world, now often invoked in environmental thought.",
+   "lessons": [
+    "Protect the Earth",
+    "Ask sincere questions",
+    "Trust in divine protection"
+   ],
+   "takeaways": [
+    "Hiranyaksha takes the Earth",
+    "Varaha rescues her",
+    "She asks for teaching",
+    "Varaha begins"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Sṛṣṭi and Dharma",
+   "english": "Creation and Duty",
+   "size": "section",
+   "verses": [],
+   "intro": "Creation and the duties of life are explained.",
+   "events": [
+    "Creation and the ages are described",
+    "Duties of the stages of life",
+    "The importance of truth and compassion",
+    "Stories of virtuous kings"
+   ],
+   "concepts": [
+    "Srishti",
+    "Dharma",
+    "Satya"
+   ],
+   "message": "Creation is ordered, and humans uphold it through dharma.",
+   "explanation": "As in other Puranas, cosmology leads to ethics.",
+   "lessons": [
+    "Live by dharma",
+    "Practise truth and compassion",
+    "Learn from good rulers"
+   ],
+   "takeaways": [
+    "Creation is described",
+    "Duties are explained",
+    "Truth and compassion are praised"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Vrata",
+   "english": "Vows and Fasts",
+   "size": "section",
+   "verses": [],
+   "intro": "Many vows dedicated to Vishnu are described.",
+   "events": [
+    "Ekadashi and dvadashi vows",
+    "Vows for each month",
+    "Stories illustrating their power",
+    "The importance of devotion in vows"
+   ],
+   "concepts": [
+    "Vrata",
+    "Ekadashi",
+    "Devotion"
+   ],
+   "message": "Vows kept with devotion purify and please Vishnu.",
+   "explanation": "The Purana emphasises devotion over mechanical observance.",
+   "lessons": [
+    "Keep simple vows",
+    "Fast mindfully",
+    "Let devotion guide practice"
+   ],
+   "takeaways": [
+    "Ekadashi vows",
+    "Monthly vows",
+    "Stories of vows",
+    "Devotion matters"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Mathurā Māhātmya",
+   "english": "The Glory of Mathura",
+   "size": "section",
+   "verses": [],
+   "intro": "The sacred places of Mathura and Vraja are described.",
+   "events": [
+    "Mathura, Krishna's birthplace, is glorified",
+    "Holy sites around Vraja are described",
+    "Pilgrimage rituals are explained",
+    "The merit of visiting these places"
+   ],
+   "concepts": [
+    "Mathura",
+    "Vraja",
+    "Tirtha"
+   ],
+   "message": "Mathura and Vraja are sacred to Krishna and purify pilgrims.",
+   "explanation": "This section is an important source for the sacred geography of Krishna's land.",
+   "lessons": [
+    "Visit sacred places with devotion",
+    "Learn local sacred history",
+    "Value pilgrimage"
+   ],
+   "takeaways": [
+    "Mathura is glorified",
+    "Vraja's sites are described",
+    "Pilgrimage rituals are given"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Naciketa and the Afterlife",
+   "english": "Death and Its Lessons",
+   "size": "section",
+   "verses": [],
+   "intro": "A version of the Nachiketa story describes the afterlife and the results of actions.",
+   "events": [
+    "Nachiketa visits Yama's realm",
+    "He describes what he saw: the fates of the good and the wicked",
+    "The hells and heavens are described",
+    "Good conduct and devotion lead to a good destiny"
+   ],
+   "concepts": [
+    "Nachiketa",
+    "Yama",
+    "Karma"
+   ],
+   "message": "Our deeds determine our fate after death.",
+   "explanation": "This Puranic version emphasises the results of good and bad deeds, unlike the Katha Upanishad's focus on the Self.",
+   "lessons": [
+    "Act knowing deeds have results",
+    "Compare with the Katha Upanishad",
+    "Live ethically"
+   ],
+   "takeaways": [
+    "Nachiketa visits Yama",
+    "He sees the fates of the dead",
+    "Deeds decide destiny"
+   ]
+  }
+ ],
+ "concepts": [
+  "avatara",
+  "dharma",
+  "karma",
+  "bhakti",
+  "punarjanma"
+ ],
+ "teachings": [
+  {
+   "principle": "Protect the Earth",
+   "ref": "1",
+   "simple": "Varaha lifts the Earth",
+   "example": "Environmental care",
+   "apply": "Reduce waste"
+  },
+  {
+   "principle": "Ask sincerely",
+   "ref": "1",
+   "simple": "The Earth questions Varaha",
+   "example": "Curiosity",
+   "apply": "Ask good questions"
+  },
+  {
+   "principle": "Live by dharma",
+   "ref": "2",
+   "simple": "Duties of life",
+   "example": "Responsibility",
+   "apply": "Fulfil duties"
+  },
+  {
+   "principle": "Practise compassion",
+   "ref": "2",
+   "simple": "Compassion is praised",
+   "example": "Kindness",
+   "apply": "Be kind daily"
+  },
+  {
+   "principle": "Keep vows with devotion",
+   "ref": "3",
+   "simple": "Devotion over mechanics",
+   "example": "Mindful fasting",
+   "apply": "Keep a simple vow"
+  },
+  {
+   "principle": "Fast mindfully",
+   "ref": "3",
+   "simple": "Ekadashi",
+   "example": "Self-discipline",
+   "apply": "Try a simple fast"
+  },
+  {
+   "principle": "Visit sacred places",
+   "ref": "4",
+   "simple": "Mathura",
+   "example": "Pilgrimage",
+   "apply": "Visit mindfully"
+  },
+  {
+   "principle": "Learn sacred history",
+   "ref": "4",
+   "simple": "Vraja's sites",
+   "example": "Heritage",
+   "apply": "Learn local history"
+  },
+  {
+   "principle": "Deeds have results",
+   "ref": "5",
+   "simple": "Nachiketa's vision",
+   "example": "Accountability",
+   "apply": "Act ethically"
+  },
+  {
+   "principle": "Compare traditions",
+   "ref": "5",
+   "simple": "Katha and Varaha versions",
+   "example": "Critical thinking",
+   "apply": "Compare versions"
+  }
+ ],
+ "practical": {
+  "mind": "Vows and devotion steady the mind (3).",
+  "fear": "Varaha's protection of the Earth (1).",
+  "anger": "Compassion is praised (2).",
+  "attachment": "Vows train detachment (3).",
+  "purpose": "Devotion to Vishnu (3).",
+  "discipline": "Ekadashi and other vows (3).",
+  "success": "Virtuous kings are praised (2).",
+  "relationships": "Duties of life stages (2).",
+  "awareness": "Reflection on deeds and their results (5).",
+  "death": "Nachiketa's account of the afterlife (5)."
+ },
+ "summary": {
+  "points": [
+   "Varaha rescues the Earth",
+   "The Earth asks for teaching",
+   "Creation and duties are explained",
+   "Vows to Vishnu are described",
+   "Mathura is glorified",
+   "Nachiketa describes the afterlife",
+   "Deeds decide destiny"
+  ],
+  "message": "Vishnu protects the Earth and her beings; devotion, vows and dharma bring his grace.",
+  "lessons": [
+   "Protect the Earth",
+   "Live by dharma",
+   "Keep vows",
+   "Visit sacred places",
+   "Act knowing deeds have results"
+  ],
+  "guide": [
+   "Do one act for the environment",
+   "Keep a simple vow",
+   "Read the Katha Upanishad",
+   "Visit a sacred place",
+   "Read the Matsya Purana next"
+  ],
+  "next": [
+   "matsya-purana",
+   "katha-upanishad",
+   "vishnu-purana"
+  ]
+ }
+}

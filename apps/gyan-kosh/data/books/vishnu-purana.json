@@ -1,0 +1,353 @@
+{
+ "id": "vishnu-purana",
+ "title": "Vishnu Purana",
+ "sanskrit": "viṣṇupurāṇa",
+ "subtitle": "The Purana of the All-Pervading Lord",
+ "category": "puranas",
+ "status": "complete",
+ "division": "Amsha",
+ "structure": "6 amshas (parts), about 126 chapters and some 7,000 verses in the surviving text (traditionally said to be 23,000).",
+ "numbering": "References use amsha.chapter.",
+ "source": "Sanskrit: traditional text (public domain). Summaries, translations and explanations are original to Gyan Kosh.",
+ "intro": {
+  "what": "The Vishnu Purana is a classic Vaishnava Purana in which the sage Parashara teaches his disciple Maitreya about creation, the world, the ages, the royal dynasties, the life of Krishna and the dissolution of the universe. It presents Vishnu as the supreme reality.",
+  "composition": "Tradition attributes it to Parashara, father of Vyasa. It is considered one of the oldest and best-preserved Puranas; scholars date it roughly to the early or middle first millennium CE.",
+  "background": "It closely follows the classical definition of a Purana — creation, re-creation, genealogies of gods and sages, the ages of Manu, and dynasties — and is concise compared with other Puranas.",
+  "importance": "Ramanuja relied heavily on it in developing Vishishtadvaita. Its stories of Prahlada and Dhruva and its account of Krishna's life are among the earliest systematic Puranic versions.",
+  "message": "Vishnu pervades and sustains everything; devotion to him and right conduct lead to liberation.",
+  "approach": "Read the first amsha for the devotional stories and the fifth for Krishna; the sixth gives its final teaching on yoga and liberation."
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "num": "1",
+   "original": "Prathama Aṃśa",
+   "english": "Creation and the Great Devotees",
+   "size": "22 chapters",
+   "verses": [],
+   "intro": "Maitreya asks Parashara about the origin of the world; stories of Dhruva and Prahlada follow.",
+   "events": [
+    "Parashara explains creation from Vishnu through prakriti and the elements",
+    "Brahma creates the worlds and beings",
+    "The churning of the ocean and the emergence of Lakshmi are described",
+    "The child Dhruva meditates on Vishnu and attains the pole star",
+    "Prahlada remains devoted to Vishnu despite his father's persecution and is protected"
+   ],
+   "concepts": [
+    "Vishnu as source",
+    "Lakshmi",
+    "Devotion of Dhruva and Prahlada"
+   ],
+   "message": "Vishnu is the source of all, and sincere devotion is protected.",
+   "explanation": "This amsha sets the theology and gives the two most famous child devotees. Prahlada's teaching that Vishnu is present in all beings — including his persecutors — is central.",
+   "lessons": [
+    "See the divine as source of all",
+    "Persist in devotion",
+    "Look for the divine even in those who oppose you"
+   ],
+   "takeaways": [
+    "Creation arises from Vishnu",
+    "Lakshmi emerges from the ocean",
+    "Dhruva wins the pole star",
+    "Prahlada is protected"
+   ]
+  },
+  {
+   "id": "2",
+   "num": "2",
+   "original": "Dvitīya Aṃśa",
+   "english": "The Earth and the Cosmos",
+   "size": "16 chapters",
+   "verses": [],
+   "intro": "The second amsha describes the geography of the world and the cosmos, and tells the story of Bharata.",
+   "events": [
+    "The seven continents and seas around Mount Meru are described",
+    "Bharatavarsha, the land of action, is praised as the place where liberation can be won",
+    "The lower worlds, hells and heavenly bodies are described",
+    "The movement of the sun and planets is explained",
+    "The story of Bharata, reborn as a deer and then as Jada Bharata, teaches the Self"
+   ],
+   "concepts": [
+    "Cosmography",
+    "Karma-bhumi",
+    "Jada Bharata"
+   ],
+   "message": "Human birth in the land of action is precious, for here liberation can be gained.",
+   "explanation": "The cosmography is symbolic rather than scientific. Its key point is ethical: Bharatavarsha is praised because here people can act and seek liberation.",
+   "lessons": [
+    "Value your opportunity to act rightly",
+    "Study the cosmos with wonder",
+    "Remember that roles do not define the Self"
+   ],
+   "takeaways": [
+    "The world is described around Meru",
+    "Bharatavarsha is the land of action",
+    "Hells and heavens are described",
+    "Jada Bharata teaches the Self"
+   ]
+  },
+  {
+   "id": "3",
+   "num": "3",
+   "original": "Tṛtīya Aṃśa",
+   "english": "The Ages and Social Duties",
+   "size": "18 chapters",
+   "verses": [],
+   "intro": "The third amsha covers the Manus, the arrangement of the Vedas, and duties of social life.",
+   "events": [
+    "The fourteen Manus and their ages (manvantaras) are listed",
+    "Vyasa divides the Veda into four, and the lineages of teachers are given",
+    "The duties of varnas and stages of life are described",
+    "Rites for ancestors (shraddha) are explained",
+    "The Lord sends Mayamoha to delude the demons with false teachings"
+   ],
+   "concepts": [
+    "Manvantara",
+    "Division of the Vedas",
+    "Varnashrama"
+   ],
+   "message": "Society and sacred knowledge are ordered through the ages by divine arrangement.",
+   "explanation": "The account of Vyasa dividing the Vedas explains the traditional organisation of scripture. Its social rules reflect its time and should be read historically.",
+   "lessons": [
+    "Respect the transmission of knowledge",
+    "Honour ancestors",
+    "Read social rules in context"
+   ],
+   "takeaways": [
+    "The Manus are listed",
+    "Vyasa divides the Veda",
+    "Social duties are described",
+    "Ancestral rites are explained"
+   ]
+  },
+  {
+   "id": "4",
+   "num": "4",
+   "original": "Caturtha Aṃśa",
+   "english": "The Royal Dynasties",
+   "size": "24 chapters",
+   "verses": [],
+   "intro": "The fourth amsha traces the solar and lunar dynasties.",
+   "events": [
+    "The solar dynasty from Ikshvaku to Rama and beyond",
+    "The lunar dynasty from Soma and Pururavas",
+    "The Yadava line leading to Krishna",
+    "Kings of the Kali age are foretold",
+    "The passing of kings is a lesson in impermanence"
+   ],
+   "concepts": [
+    "Dynasties",
+    "Impermanence",
+    "Kali yuga"
+   ],
+   "message": "Great kings pass away; only the Lord endures.",
+   "explanation": "After listing mighty kings, the text reflects that all of them have gone, and the earth laughs at kings who think they own her — a lesson in humility.",
+   "lessons": [
+    "Remember the impermanence of power",
+    "Stay humble in success",
+    "Learn from history"
+   ],
+   "takeaways": [
+    "The solar dynasty is traced",
+    "The lunar dynasty is traced",
+    "The Yadavas lead to Krishna",
+    "All kings pass away"
+   ]
+  },
+  {
+   "id": "5",
+   "num": "5",
+   "original": "Pañcama Aṃśa",
+   "english": "The Life of Krishna",
+   "size": "38 chapters",
+   "verses": [],
+   "intro": "The longest amsha narrates Krishna's life from birth to departure.",
+   "events": [
+    "Krishna is born in Mathura and taken to Gokula",
+    "His childhood deeds in Vraja and the love of the gopis",
+    "He lifts Govardhana and defeats many demons",
+    "He kills Kamsa and establishes Dvaraka",
+    "The destruction of the Yadavas and Krishna's departure"
+   ],
+   "concepts": [
+    "Krishna's lila",
+    "Govardhana",
+    "Divine love"
+   ],
+   "message": "Krishna's life reveals the Lord's love and protection.",
+   "explanation": "This is one of the earliest full Puranic accounts of Krishna's life, simpler than the Bhagavata's tenth skandha but covering the same arc.",
+   "lessons": [
+    "Protect those in your care",
+    "Love God wholeheartedly",
+    "Accept the endings of all things"
+   ],
+   "takeaways": [
+    "Krishna is born and raised in Vraja",
+    "He lifts Govardhana",
+    "He kills Kamsa",
+    "He departs after the Yadavas' end"
+   ]
+  },
+  {
+   "id": "6",
+   "num": "6",
+   "original": "Ṣaṣṭha Aṃśa",
+   "english": "Dissolution and Liberation",
+   "size": "8 chapters",
+   "verses": [],
+   "intro": "The final amsha describes the Kali age, the dissolution of the world and the path of yoga.",
+   "events": [
+    "The Kali age is described, with its decline and the ease of devotion in it",
+    "Different kinds of dissolution (pralaya) are explained",
+    "The threefold suffering of beings is described",
+    "Khandikya teaches King Keshidhvaja yoga and the knowledge of the Self",
+    "Liberation is attained through knowledge of Vishnu"
+   ],
+   "concepts": [
+    "Pralaya",
+    "Kali yuga",
+    "Yoga and liberation"
+   ],
+   "message": "Seeing the suffering of the world, turn to yoga and the knowledge of Vishnu.",
+   "explanation": "The teaching to Keshidhvaja describes yoga with Vishnu as the object of meditation, joining knowledge and devotion — a summary of the Purana's message.",
+   "lessons": [
+    "Reflect on impermanence",
+    "Practise meditation on the divine",
+    "Seek knowledge that liberates"
+   ],
+   "takeaways": [
+    "The Kali age is described",
+    "Dissolution is explained",
+    "Khandikya teaches yoga",
+    "Liberation comes through knowledge of Vishnu"
+   ]
+  }
+ ],
+ "concepts": [
+  "ishvara",
+  "avatara",
+  "bhakti",
+  "moksha",
+  "dharma",
+  "yoga"
+ ],
+ "teachings": [
+  {
+   "principle": "Vishnu is the source",
+   "ref": "1",
+   "simple": "All arises from Vishnu",
+   "example": "Seeing unity",
+   "apply": "Reflect on the one source"
+  },
+  {
+   "principle": "Devotion is protected",
+   "ref": "1",
+   "simple": "Prahlada is saved",
+   "example": "Faith under pressure",
+   "apply": "Hold firm in values"
+  },
+  {
+   "principle": "Persist like Dhruva",
+   "ref": "1",
+   "simple": "Steady meditation wins grace",
+   "example": "Long-term commitment",
+   "apply": "Keep practice steady"
+  },
+  {
+   "principle": "Human life is precious",
+   "ref": "2",
+   "simple": "Bharatavarsha is the land of action",
+   "example": "Using opportunities",
+   "apply": "Act on what matters"
+  },
+  {
+   "principle": "Roles are not the Self",
+   "ref": "2",
+   "simple": "Jada Bharata's teaching",
+   "example": "Not identifying with titles",
+   "apply": "Hold roles lightly"
+  },
+  {
+   "principle": "Respect the lineage of knowledge",
+   "ref": "3",
+   "simple": "Vyasa divides the Veda",
+   "example": "Thanking teachers",
+   "apply": "Honour your sources"
+  },
+  {
+   "principle": "Power is temporary",
+   "ref": "4",
+   "simple": "All kings pass away",
+   "example": "Humility in leadership",
+   "apply": "Stay humble"
+  },
+  {
+   "principle": "Protect the vulnerable",
+   "ref": "5",
+   "simple": "Krishna lifts Govardhana",
+   "example": "Sheltering others",
+   "apply": "Help someone in need"
+  },
+  {
+   "principle": "Reflect on suffering",
+   "ref": "6",
+   "simple": "Threefold suffering",
+   "example": "Compassion for others",
+   "apply": "Let suffering inspire seeking"
+  },
+  {
+   "principle": "Meditate on the divine",
+   "ref": "6",
+   "simple": "Yoga taught to Keshidhvaja",
+   "example": "Daily meditation",
+   "apply": "Sit quietly each day"
+  }
+ ],
+ "practical": {
+  "mind": "Meditation on Vishnu is taught as yoga (6).",
+  "fear": "Prahlada is fearless because Vishnu is in all (1).",
+  "anger": "Prahlada does not hate his persecutors (1).",
+  "attachment": "Bharata's attachment leads to rebirth (2); kings pass away (4).",
+  "purpose": "Liberation through knowledge of and devotion to Vishnu (6).",
+  "discipline": "Dhruva's meditation (1) and yoga (6).",
+  "success": "The passing of all kings warns against pride (4).",
+  "relationships": "Krishna's love for devotees (5).",
+  "awareness": "Jada Bharata's teaching on the Self (2).",
+  "death": "Dissolution and liberation are explained (6)."
+ },
+ "summary": {
+  "points": [
+   "Parashara teaches Maitreya",
+   "Creation arises from Vishnu",
+   "Lakshmi emerges from the churned ocean",
+   "Dhruva and Prahlada model devotion",
+   "The cosmos is described",
+   "Bharatavarsha is the land of action",
+   "Vyasa divides the Veda",
+   "Dynasties rise and fall",
+   "Krishna's life is told",
+   "The Kali age and dissolution are described",
+   "Yoga leads to liberation"
+  ],
+  "message": "Vishnu pervades and sustains all; devotion, right conduct and the knowledge of Vishnu lead to liberation.",
+  "lessons": [
+   "See the divine in all",
+   "Persist in devotion",
+   "Value human life",
+   "Stay humble",
+   "Meditate daily"
+  ],
+  "guide": [
+   "Read the Dhruva and Prahlada stories",
+   "Reflect on impermanence weekly",
+   "Meditate on the divine daily",
+   "Read the Bhagavata next",
+   "Thank your teachers"
+  ],
+  "next": [
+   "bhagavata-purana",
+   "bhagavad-gita",
+   "padma-purana"
+  ]
+ }
+}

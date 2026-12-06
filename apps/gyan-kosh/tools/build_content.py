@@ -8,7 +8,7 @@
 Usage:  pip install indic_transliteration && python3 tools/build_content.py        (from apps/gyan-kosh)
         python3 tools/build_content.py --check   (validate only, fail if Devanagari is stale)
 """
-import json, sys, pathlib
+import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "data"
 CHECK = "--check" in sys.argv
@@ -18,10 +18,16 @@ REQUIRED_VERSE = ["ref", "iast", "translation", "explanation", "lesson"]
 errors = []
 
 
+MATRA = {"अ": "", "आ": "ा", "इ": "ि", "ई": "ी", "उ": "ु", "ऊ": "ू", "ऋ": "ृ", "ए": "े", "ऐ": "ै", "ओ": "ो", "औ": "ौ"}
+
+
 def deva(iast):
     from indic_transliteration import sanscript
-    text = iast.replace("ṁ", "ṃ").replace("||", "॥").replace("|", "।")
-    return sanscript.transliterate(text, sanscript.IAST, sanscript.DEVANAGARI)
+    # Vedic ḷ is the consonant ळ (as in agnimīḷe), not vocalic ऌ: protect it, then reattach its vowel.
+    text = iast.replace("ṁ", "ṃ").replace("||", "॥").replace("|", "।").replace("ḷ", "\ue000")
+    out = sanscript.transliterate(text, sanscript.IAST, sanscript.DEVANAGARI)
+    out = re.sub("\ue000([अआइईउऊऋएऐओऔ])", lambda m: "ळ" + MATRA[m.group(1)], out)
+    return out.replace("\ue000", "ळ्")
 
 
 def load(p):
