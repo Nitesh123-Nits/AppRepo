@@ -26,6 +26,13 @@ const P = {
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  headphones: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="7" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.5"/>',
+  play: '<path d="M7 4.5v15l12.5-7.5z"/>',
+  pause: '<path d="M8 4.5v15M16 4.5v15"/>',
+  prev: '<path d="M18 5l-9 7 9 7z"/><path d="M6 5v14"/>',
+  next: '<path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>',
   lotus: '<path d="M12 20c-4 0-8-2-9-6 3 0 6 1 9 4 3-3 6-4 9-4-1 4-5 6-9 6z"/><path d="M12 18c-2-3-2-8 0-12 2 4 2 9 0 12z"/><path d="M12 18c-3-1-6-5-6-9 3 1 5 4 6 7M12 18c3-1 6-5 6-9-3 1-5 4-6 7"/>'
 };
 export const icon = (n, cls = "") => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${P[n] || ""}</svg>`;

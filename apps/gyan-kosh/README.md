@@ -67,6 +67,16 @@ when the question names a scripture ("What does Krishna…" → Gita) or a conce
   sent to Claude, with instructions to answer only from them, cite `[n]`, never invent quotations, and describe
   differing schools fairly. The key stays on the device and is excluded from backups.
 
+### Audiobook (`js/audio.js`)
+Headphones icon in the reader (or **Listen** on a book page) reads the chapter aloud: header, intro, every list item and
+paragraph, then moves on to the next chapter by itself. The current paragraph is highlighted and followed on screen.
+- **Voices:** every English voice on the device (India first, then UK/US/…, plus Hindi voices for an Indian accent),
+  labelled female/male from the voice name (a best guess; each has a preview). Tone (pitch) and speed 0.75–2×.
+- **Engine:** Android app → native text-to-speech via `@capacitor-community/text-to-speech` (the WebView has no speech of
+  its own); web → the browser's `speechSynthesis`. The whole chapter is queued up front so playback can continue with the
+  screen off. Pause restarts the current paragraph on resume (the native engine has no pause).
+- **Sleep timer:** 15–60 minutes or end of chapter. Voice, speed and tone are saved in settings.
+
 ## Content principles
 
 All summaries and explanations are original, and no scripture text is quoted.

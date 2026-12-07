@@ -4,6 +4,7 @@ import { store } from "./store.js";
 import { esc, icon, $, $$, cover, toast, sheet, closeSheet, timeAgo, shareText, LOGO } from "./ui.js";
 import { renderReader, teachingHTML, applyTheme, readingSettings, tocSheet } from "./reader.js";
 import { retrieve, libraryAnswer, aiAnswer } from "./ask.js";
+import { listenHere, audioSupported } from "./audio.js";
 
 const main = $("#main"), top = $("#top");
 let cleanup = null;
@@ -133,6 +134,7 @@ async function bookPage(id, tab = "contents") {
   main.innerHTML = `${head}
   <p class="prose" style="margin-top:16px">${esc(m.blurb)}</p>
   <div class="row"><a class="btn" href="#/read/${id}/${startCh}${p ? "?resume=1" : ""}">${p ? "Continue reading" : "Start reading"}</a>
+  ${audioSupported() ? `<a class="btn ghost" href="#/read/${id}/${startCh}?listen=1">${icon("headphones")} Listen</a>` : ""}
   <button class="btn ghost" id="offline">${icon("down")} <span>Save offline</span></button></div>
   ${p ? `<div class="bar" style="margin-top:14px"><i style="width:${Math.round(100 * (p.done.length / b.chapters.length))}%"></i></div><div class="small muted" style="margin-top:4px">${p.done.length} of ${b.chapters.length} ${b.division.toLowerCase()}s read</div>` : ""}
   <div class="tabbar" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-tab="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("")}</div>
@@ -206,6 +208,7 @@ async function read(bookId, chId, q) {
   const r = await renderReader(main, bookId, chId, q);
   const bm = () => store.isBookmarked(r.book.id, r.ch.id);
   setTop({ title: r.book.title, back: true, actions: [
+    ...(audioSupported() ? [{ id: "listen", icon: "headphones", label: "Listen (audiobook)", run: listenHere }] : []),
     { id: "toc", icon: "toc", label: "Contents", run: () => tocSheet(r.book, r.ch.id) },
     { id: "aa", icon: "aa", label: "Reading settings", run: readingSettings },
     { id: "bm", icon: "bookmark", label: "Bookmark chapter", on: bm(), run: () => { const on = store.toggleBookmark(r.book.id, r.ch.id); $("#tb-bm").classList.toggle("on", on); toast(on ? "Bookmarked" : "Bookmark removed"); } }

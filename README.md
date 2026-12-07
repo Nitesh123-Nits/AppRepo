@@ -10,7 +10,7 @@ A new release is published automatically on every push that changes an app.
 |---|---|
 | 📈 **Market Pulse** | Daily Indian market briefing: Nifty call from a transparent signal model, India/world indices, FII/DII, IPOs with GMP and apply/avoid verdicts, stock search with charts and fundamentals. Android only |
 | 🛒 **Kirana Khata** | Billing, stock and udhaar for a kirana shop: quick sale with barcode scan, FIFO profit, stock in, expiry alerts, PDF/WhatsApp bills, Hindi/English. Android + web |
-| 🪔 **Gyan Kosh** | Hindu scripture library: complete guides to 52 scriptures (Gita, all principal Upanishads, 18 Puranas, epics, 4 Vedas, sutras, Advaita texts), plain-English chapter summaries, Explore Wisdom, Daily Wisdom, bookmarks/highlights/notes, search and source-cited Ask the Scriptures. Android + web |
+| 🪔 **Gyan Kosh** | Hindu scripture library: complete guides to 52 scriptures (Gita, all principal Upanishads, 18 Puranas, epics, 4 Vedas, sutras, Advaita texts), plain-English chapter summaries, Explore Wisdom, Daily Wisdom, bookmarks/highlights/notes, search, source-cited Ask the Scriptures, and an audiobook mode that reads chapters aloud with your choice of female/male voices. Android + web |
 | 😂 **Chuckle & Chisel** | Endless memes (8 categories, NSFW filtered), wisdom wall of attributed quotes by mood, swipe-up motivation reel, Java/Spring/system-design code bytes, daily dose + streak. Android + web |
 | 🤖 **AI Engineering** | Ebook *AI Engineering: From Tokens to Production*: 10 parts, 43 chapters (LLM fundamentals, prompting, embeddings, RAG, agents/MCP/A2A, evals, safety, LLMOps, fine-tuning, advanced) with diagrams, Java/Spring AI code, search, progress and dark mode. PDF edition downloadable from the web version. Android + web |
 

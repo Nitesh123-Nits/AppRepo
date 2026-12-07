@@ -2,6 +2,7 @@
 import { C } from "./content.js";
 import { store } from "./store.js";
 import { esc, icon, $, $$, toast, sheet, closeSheet, shareText } from "./ui.js";
+import { attachAudio, detachAudio } from "./audio.js";
 
 // Daily-teaching card: a teaching with its source, used on Home and Daily Wisdom.
 export function teachingHTML(item, opts = {}) {
@@ -74,10 +75,11 @@ export async function renderReader(main, bookId, chId, query) {
     const m = e.target.closest("mark.hl"); if (m) highlightSheet(main, book, ch, m.dataset.id);
   });
   $("#add-note", main).onclick = () => noteSheet(main, book.id, ch.id);
+  attachAudio({ root: main, book, ch, next, query });
 
   return {
     title: book.title, book, ch,
-    cleanup() { removeEventListener("scroll", onScroll); document.removeEventListener("selectionchange", onSel); bar.remove(); $(".seltool")?.remove(); }
+    cleanup() { detachAudio(); removeEventListener("scroll", onScroll); document.removeEventListener("selectionchange", onSel); bar.remove(); $(".seltool")?.remove(); }
   };
 }
 

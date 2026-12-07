@@ -1,11 +1,11 @@
 // Gyan Kosh service worker.
 // Shell + catalogue are precached. Book files are cached when read or when "Save offline" is used
 // (the page writes them into gk-books-v1), so saved books open without a connection.
-const SHELL_CACHE = "gk-shell-v1";
+const SHELL_CACHE = "gk-shell-v2";
 const BOOKS = "gk-books-v1";
 const FONTS = "gk-fonts-v1";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./css/app.css",
-  "./js/app.js", "./js/content.js", "./js/store.js", "./js/ui.js", "./js/reader.js", "./js/ask.js",
+  "./js/app.js", "./js/content.js", "./js/store.js", "./js/ui.js", "./js/reader.js", "./js/ask.js", "./js/audio.js",
   "./data/library.json", "./data/concepts.json", "./data/explore.json"];
 
 self.addEventListener("install", e => {

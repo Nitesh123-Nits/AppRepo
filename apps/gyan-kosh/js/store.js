@@ -2,7 +2,7 @@
 // Stored on the device (localStorage) and exportable as a JSON backup.
 const KEY = "gyankosh:v1";
 const DEFAULTS = {
-  settings: { theme: "auto", size: 18, readFont: "sans", aiMode: "library", apiKey: "", model: "claude-sonnet-5-5" },
+  settings: { theme: "auto", size: 18, readFont: "sans", aiMode: "library", apiKey: "", model: "claude-sonnet-5-5", voice: "", audioRate: 1, audioPitch: 1 },
   bookmarks: {},   // "book/chapter" -> { at }
   highlights: [],  // { id, book, ch, pid, start, end, text, note, at }
   notes: [],       // chapter notes { id, book, ch, text, at }
