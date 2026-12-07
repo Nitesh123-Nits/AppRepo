@@ -148,7 +148,7 @@ export async function statement(customerId, refreshList = () => {}) {
           data.entries.length ? [...data.entries].reverse().map((e) => e.kind === 'BILL'
             ? h('div', { class: 'item', style: 'align-items:flex-start' },
               h('div', { class: 'grow' },
-                h('div', { class: 'title' }, `${t('billNo')} #${e.sale.id}`, h('span', { class: `badge ${e.udhaar ? 'accent' : 'ok'}`, style: 'margin-left:6px' }, e.mode === 'UDHAAR' ? t('udhaar') : e.mode === 'CASH' ? t('cash') : 'UPI')),
+                h('div', { class: 'title' }, `${t('billNo')} #${e.sale.id}`, h('span', { class: `badge ${e.udhaar ? 'accent' : 'ok'}`, style: 'margin-left:6px' }, e.mode === 'UDHAAR' ? t('udhaar') : e.mode === 'CASH' ? t('cash') : e.mode === 'SPLIT' ? t('split') : 'UPI')),
                 h('div', { class: 'sub' }, formatDateTime(e.at)),
                 h('div', { class: 'small', style: 'margin-top:4px' }, e.sale.lines.map((l) => h('div', { class: 'muted' }, `• ${l.name} — ${lineQty(l)} · ${inr(l.net)}`)))),
               h('div', { class: 'end' },
