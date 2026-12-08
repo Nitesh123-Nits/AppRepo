@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Backend Forge – Hardcore Backend + AI Engineer</title>
+  <meta name="description" content="The complete checklist and 30-day, 60-day and 6-month roadmaps to become a hardcore Java/Spring Boot backend and AI engineer.">
+  <meta name="theme-color" content="#0c0e11">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Backend Forge">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash
+    try { document.documentElement.dataset.theme = (JSON.parse(localStorage.getItem("bf.v1")) || {}).settings?.theme || "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/"><img src="icons/icon.svg" alt=""><span>Backend <b>Forge</b></span></a>
+    <button class="ib" id="theme" aria-label="Toggle dark mode"></button>
+    <button class="ib" id="settings" aria-label="Settings"></button>
+  </header>
+  <main id="main"></main>
+  <nav class="nav" id="nav" aria-label="Main"></nav>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p style="padding:20px">Backend Forge needs JavaScript.</p></noscript>
+  <script src="js/checklist.js"></script>
+  <script src="js/roadmaps.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

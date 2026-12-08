@@ -1,0 +1,24 @@
+{
+  "name": "Backend Forge – Hardcore Backend + AI Engineer",
+  "short_name": "Backend Forge",
+  "description": "Complete checklist plus 30-day, 60-day and 6-month roadmaps for Java/Spring Boot backend and AI engineering.",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0e11",
+  "theme_color": "#0c0e11",
+  "lang": "en-IN",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Today's roadmap", "url": "./#/road" },
+    { "name": "Review", "url": "./#/review" }
+  ]
+}

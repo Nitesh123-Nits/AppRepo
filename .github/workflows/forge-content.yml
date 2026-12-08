@@ -1,0 +1,19 @@
+name: Backend Forge content check
+
+# Validates the checklist and roadmaps: topic format, unique ids, and that each roadmap covers every section exactly once.
+on:
+  push:
+    paths: ['apps/backend-forge/js/**', 'apps/backend-forge/tools/**', '.github/workflows/forge-content.yml']
+  pull_request:
+    paths: ['apps/backend-forge/js/**', 'apps/backend-forge/tools/**']
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node apps/backend-forge/tools/validate.mjs
+      - name: Scripts parse
+        run: for f in apps/backend-forge/js/*.js apps/backend-forge/sw.js; do node --check "$f"; done

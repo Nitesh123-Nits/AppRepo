@@ -1,6 +1,6 @@
-# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow
+# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge
 
-Six offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse is Android only).
+Seven offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse is Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -14,6 +14,7 @@ A new release is published automatically on every push that changes an app.
 | 😂 **Chuckle & Chisel** | Endless memes (8 categories, NSFW filtered), wisdom wall of attributed quotes by mood, swipe-up motivation reel, Java/Spring/system-design code bytes, daily dose + streak. Android + web |
 | 🤖 **AI Engineering** | Ebook *AI Engineering: From Tokens to Production*: 10 parts, 43 chapters (LLM fundamentals, prompting, embeddings, RAG, agents/MCP/A2A, evals, safety, LLMOps, fine-tuning, advanced) with diagrams, Java/Spring AI code, search, progress and dark mode. PDF edition downloadable from the web version. Android + web |
 | 🌿 **Glow & Grow** | Personal hair, beard & skin care companion: daily checklist that resets at midnight, phased introduction of actives, weekly treatment calendar, streaks and weekly history, India product list with Using/Planned/Stopped status, monthly progress scores with private before/after photos, evidence-graded guide, and the downloadable *Hair, Beard & Skin Care Playbook* PDF. Android + web |
+| ⚡ **Backend Forge** | Hardcore backend + AI engineer checklist: 494 topics in 16 domains (OS, networking, Java/JVM, Spring Boot, databases, APIs, Kafka/messaging, microservices, distributed systems, scalability, production failure modes, observability, cloud/Kubernetes, security, HLD/LLD, AI engineering, polyglot + quick-learner skills) with To learn / Learning / Mastered tracking, notes, AI quiz prompts and "Prove it" drills; 30-day, 60-day and 6-month roadmaps that each cover the full syllabus and grow one capstone project; active-recall review. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
@@ -22,6 +23,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/gyan-kosh/
 - https://nitesh123-nits.github.io/AppRepo/ai-engineering/
 - https://nitesh123-nits.github.io/AppRepo/glow-grow/
+- https://nitesh123-nits.github.io/AppRepo/backend-forge/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -42,6 +44,7 @@ scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ 
 `apps/kirana-khata` has its own unit and IndexedDB tests (`cd apps/kirana-khata && npm ci && npm test`), run in CI by `kirana-tests.yml`.
 `apps/gyan-kosh` content is JSON in `apps/gyan-kosh/data/`; `python3 apps/gyan-kosh/tools/build_content.py` adds Devanagari and validates every reference (run in CI by `gyan-content.yml`).
 `apps/glow-grow` content (routines, products, guide, sources) lives in `apps/glow-grow/js/data.js`; `node apps/glow-grow/tools/build_pdf.mjs` regenerates `playbook.pdf` from it so the app and PDF never drift.
+`apps/backend-forge` content (checklist, roadmaps, guide) lives in `apps/backend-forge/js/`; `node apps/backend-forge/tools/validate.mjs` checks ids and that every roadmap covers every section (run in CI by `forge-content.yml`).
 `apps/storefront` (nk.books) is web-only for now and is not built as a native app.
 
 ## Build locally (optional, Node 24+)

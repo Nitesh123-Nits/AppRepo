@@ -4,5 +4,6 @@
   {"id": "chuckle-chisel", "name": "Chuckle and Chisel", "file": "Chuckle-Chisel", "appId": "io.github.nitesh123nits.chucklechisel", "glyph": "CC", "c1": "#ffd60a", "c2": "#2b59ff", "platforms": ["android"], "nativeHttp": true},
   {"id": "gyan-kosh", "name": "Gyan Kosh", "file": "Gyan-Kosh", "appId": "io.github.nitesh123nits.gyankosh", "glyph": "GK", "c1": "#7a2430", "c2": "#c9772a", "platforms": ["android"]},
   {"id": "ai-engineering", "name": "AI Engineering", "file": "AI-Engineering", "appId": "io.github.nitesh123nits.aiengineering", "glyph": "AI", "c1": "#2c2a6e", "c2": "#c8892b", "platforms": ["android"]},
-  {"id": "glow-grow", "name": "Glow and Grow", "file": "Glow-Grow", "appId": "io.github.nitesh123nits.glowgrow", "glyph": "GG", "c1": "#4f8a68", "c2": "#3f6f8f", "platforms": ["android"]}
+  {"id": "glow-grow", "name": "Glow and Grow", "file": "Glow-Grow", "appId": "io.github.nitesh123nits.glowgrow", "glyph": "GG", "c1": "#4f8a68", "c2": "#3f6f8f", "platforms": ["android"]},
+  {"id": "backend-forge", "name": "Backend Forge", "file": "Backend-Forge", "appId": "io.github.nitesh123nits.backendforge", "glyph": "BF", "c1": "#ff6a2b", "c2": "#ffb23f", "platforms": ["android"]}
 ]
