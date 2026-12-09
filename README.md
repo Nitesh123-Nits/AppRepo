@@ -1,6 +1,6 @@
-# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge
+# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa
 
-Seven offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse is Android only).
+Eight offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -15,6 +15,7 @@ A new release is published automatically on every push that changes an app.
 | 🤖 **AI Engineering** | Ebook *AI Engineering: From Tokens to Production*: 10 parts, 43 chapters (LLM fundamentals, prompting, embeddings, RAG, agents/MCP/A2A, evals, safety, LLMOps, fine-tuning, advanced) with diagrams, Java/Spring AI code, search, progress and dark mode. PDF edition downloadable from the web version. Android + web |
 | 🌿 **Glow & Grow** | Personal hair, beard & skin care companion: daily checklist that resets at midnight, phased introduction of actives, weekly treatment calendar, streaks and weekly history, India product list with Using/Planned/Stopped status, monthly progress scores with private before/after photos, evidence-graded guide, and the downloadable *Hair, Beard & Skin Care Playbook* PDF. Android + web |
 | ⚡ **Backend Forge** | Hardcore backend + AI engineer checklist: 494 topics in 16 domains (OS, networking, Java/JVM, Spring Boot, databases, APIs, Kafka/messaging, microservices, distributed systems, scalability, production failure modes, observability, cloud/Kubernetes, security, HLD/LLD, AI engineering, polyglot + quick-learner skills) with To learn / Learning / Mastered tracking, notes, AI quiz prompts and "Prove it" drills; 30-day, 60-day and 6-month roadmaps that each cover the full syllabus and grow one capstone project; active-recall review. Android + web |
+| ₹ **Paisa** | Private finance tracker: log spending and earnings in seconds (category, date, UPI/cash/card, note), then see what you spent and earned today, this week, this month, this year or between any two dates (with Indian FY and quick-range presets). Trend charts, category donut, payment-method split, comparison with the same days of the previous period, projected month-end spend, no-spend days, monthly and per-category budgets with a daily allowance, recurring entries (salary, rent, SIPs, subscriptions), search and filters, CSV export, JSON backup/restore, PIN app lock, dark/light themes. Android only |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
@@ -45,6 +46,7 @@ scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ 
 `apps/gyan-kosh` content is JSON in `apps/gyan-kosh/data/`; `python3 apps/gyan-kosh/tools/build_content.py` adds Devanagari and validates every reference (run in CI by `gyan-content.yml`).
 `apps/glow-grow` content (routines, products, guide, sources) lives in `apps/glow-grow/js/data.js`; `node apps/glow-grow/tools/build_pdf.mjs` regenerates `playbook.pdf` from it so the app and PDF never drift.
 `apps/backend-forge` content (checklist, roadmaps, guide) lives in `apps/backend-forge/js/`; `node apps/backend-forge/tools/validate.mjs` checks ids and that every roadmap covers every section (run in CI by `forge-content.yml`).
+`apps/paisa` logic (money, periods, aggregation, recurring, CSV) is pure JS in `apps/paisa/js/core.js`, tested with `node --test apps/paisa/tests/*.test.js` (run in CI by `paisa-tests.yml`). Data lives in IndexedDB on the phone.
 `apps/storefront` (nk.books) is web-only for now and is not built as a native app.
 
 ## Build locally (optional, Node 24+)

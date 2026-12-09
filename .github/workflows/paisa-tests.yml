@@ -1,0 +1,23 @@
+name: Paisa tests
+
+# Unit tests for Paisa's money, date-range, aggregation, recurring and CSV logic (apps/paisa/js/core.js).
+on:
+  push:
+    paths: ['apps/paisa/**', '.github/workflows/paisa-tests.yml']
+  pull_request:
+    paths: ['apps/paisa/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tz: [Asia/Kolkata, America/New_York]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/paisa/tests/*.test.js
+        env: { TZ: "${{ matrix.tz }}" }
+      - name: Scripts parse
+        run: for f in apps/paisa/js/*.js; do node --check "$f"; done

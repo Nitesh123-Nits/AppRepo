@@ -1,6 +1,6 @@
 name: Build native apps
 
-# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow and Backend Forge
+# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge and Paisa
 # (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
@@ -57,8 +57,8 @@ jobs:
       - name: Release notes
         run: |
           {
-          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge: $VERSION"
-          echo "Seven Android apps. Pick the APK:"
+          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa: $VERSION"
+          echo "Eight Android apps. Pick the APK:"
           echo
           echo "| App | 📱 Android |"
           echo "|---|---|"
@@ -69,6 +69,7 @@ jobs:
           echo "| **AI Engineering** | \`AI-Engineering-Android-$VERSION.apk\` |"
           echo "| **Glow & Grow** | \`Glow-Grow-Android-$VERSION.apk\` |"
           echo "| **Backend Forge** | \`Backend-Forge-Android-$VERSION.apk\` |"
+          echo "| **Paisa** | \`Paisa-Android-$VERSION.apk\` |"
           echo
           echo "**Install**"
           echo "- **Android:** open the APK on your phone → allow \"Install unknown apps\" → Install. Later versions install over it and keep your data."
@@ -79,7 +80,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge ${{ env.VERSION }}
+          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*

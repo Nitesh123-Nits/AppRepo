@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paisa – Finance Tracker</title>
+  <meta name="description" content="Private, offline expense and income tracker: daily, weekly, monthly, yearly and any-date-range reports.">
+  <meta name="theme-color" content="#0a0c11">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Apply the saved theme before first paint (mirrored to localStorage by the app) to avoid a flash
+    try { const t = localStorage.getItem("paisa.theme") || "dark";
+      document.documentElement.dataset.theme = t === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t; } catch {}
+  </script>
+</head>
+<body>
+  <header class="top" id="top"></header>
+  <main id="main"></main>
+  <button class="fab" id="fab" aria-label="Add entry"></button>
+  <nav class="nav" id="nav" aria-label="Main"></nav>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="lock" id="lock" hidden></div>
+  <noscript><p style="padding:20px">Paisa needs JavaScript.</p></noscript>
+  <script src="js/core.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
