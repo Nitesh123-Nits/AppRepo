@@ -169,3 +169,13 @@ textarea.note:focus { border-color: var(--ember); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .empty { text-align: center; padding: 30px 10px; color: var(--ink2); }
 @media (min-width: 700px) { h1 { font-size: 31px; } .flash h2 { font-size: 27px; } }
+
+/* Short answers */
+.answer { display: grid; gap: 0; background: var(--card2); border: 1px solid var(--line); border-radius: var(--r2); overflow: hidden; }
+.answer .a-row { padding: 11px 14px; border-top: 1px solid var(--line); }
+.answer .a-row:first-child { border-top: 0; }
+.answer .a-h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 3px; }
+.answer p { margin: 0; font-size: 14px; line-height: 1.55; }
+.answer .a-row.key { background: var(--ember-s); }
+.answer .a-row.key .a-h { color: var(--ember); }
+.answer .a-row.key p { font-weight: 600; }

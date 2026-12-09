@@ -5,6 +5,9 @@
   const main = $("#main");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+  // Short answer card: what it is · in real systems · remember
+  const ANS = [["What it is", ""], ["In real systems", ""], ["Remember", "key"]];
+  const answer = id => { const a = BF.answers?.[id]; return a ? `<div class="answer">${a.map((x, i) => `<div class="a-row ${ANS[i][1]}"><div class="a-h">${ANS[i][0]}</div><p>${md(x)}</p></div>`).join("")}</div>` : ""; };
   const LV = ["", "Core", "Advanced", "Expert"];
   const ST = ["To learn", "Learning", "Mastered"];
   const I = {
@@ -65,6 +68,7 @@
     openSheet(`<div class="stack">
       <div><div class="kicker">${t.dom.icon} ${esc(t.dom.name)} · ${esc(t.sec.name)}</div><h2 style="margin-top:6px">${esc(t.title)} <span class="lv l${t.level}">${LV[t.level]}</span></h2></div>
       <p class="muted" style="margin:0">${md(t.detail)}</p>
+      ${answer(id)}
       <div class="seg" id="stseg">${ST.map((s, i) => `<button class="${i === v ? "on" : ""}" data-v="${i}">${i === 2 ? "<b>●</b> " : i === 1 ? "◐ " : "○ "}${s}</button>`).join("")}</div>
       <div class="card" style="background:var(--card2)"><div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">Mastered means you can</div>
         <div class="small" style="margin-top:4px">explain it in 2 minutes · use it in code · debug it in production · name the trade-offs</div></div>
@@ -133,7 +137,7 @@
       query = q.value.trim();
       if (query.length >= 2) {
         const words = query.toLowerCase().split(/\s+/);
-        const hits = Store.topics.filter(t => { const h = `${t.title} ${t.detail} ${t.sec.name} ${t.dom.name}`.toLowerCase(); return words.every(w => h.includes(w)); });
+        const hits = Store.topics.filter(t => { const h = `${t.title} ${t.detail} ${t.sec.name} ${t.dom.name} ${(BF.answers?.[t.id] || []).join(" ")}`.toLowerCase(); return words.every(w => h.includes(w)); });
         res.innerHTML = hits.length ? `<div class="tiny mono" style="margin-bottom:8px">${hits.length} matches</div><div class="card sec open" style="padding:0"><div class="body">${hits.slice(0, 80).map(t => topicRow(t, true)).join("")}</div></div>`
           : `<div class="empty">No topics match "${esc(query)}".</div>`;
         return;
@@ -249,7 +253,7 @@
       main.innerHTML = `<div class="stack">${head}
         <div class="tiny mono">Card ${rIdx + 1} of ${rq.length} · ${ST[v]}${lr ? ` · last seen ${new Date(lr).toLocaleDateString()}` : ""}</div>
         <div class="card flash"><div class="kicker">${t.dom.icon} ${esc(t.dom.name)} · ${esc(t.sec.name)}</div><h2>${esc(t.title)}</h2>
-          ${revealed ? `<div class="ans"><p style="margin:0 0 10px">${md(t.detail)}</p>${Store.note(t.id) ? `<p class="small muted" style="margin:0;white-space:pre-wrap">📝 ${esc(Store.note(t.id))}</p>` : ""}</div>`
+          ${revealed ? `<div class="ans"><p class="small muted" style="margin:0 0 10px">${md(t.detail)}</p>${answer(t.id)}${Store.note(t.id) ? `<p class="small muted" style="margin:0;white-space:pre-wrap">📝 ${esc(Store.note(t.id))}</p>` : ""}</div>`
             : `<p class="muted small" style="margin:0">Explain it out loud: what problem, how it works, a real example, trade-offs. Then reveal.</p>`}</div>
         ${revealed ? `<div class="btns"><button class="btn" id="shaky">😬 Shaky</button><button class="btn ok" id="got">💪 Got it</button></div>
           <button class="btn block" id="open">Open topic & notes</button>` : `<button class="btn pri block" id="reveal">Reveal</button>`}

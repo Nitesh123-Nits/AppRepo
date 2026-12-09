@@ -7,8 +7,9 @@ import vm from 'node:vm';
 const dir = fileURLToPath(new URL('../js/', import.meta.url));
 const ctx = { window: {} };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['checklist.js', 'roadmaps.js', 'guide.js']) vm.runInContext(readFileSync(dir + f, 'utf8'), ctx, { filename: f });
-const { domains, roadmaps, guide } = ctx.BF;
+for (const f of ['checklist.js', 'answers.js', 'roadmaps.js', 'guide.js']) vm.runInContext(readFileSync(dir + f, 'utf8'), ctx, { filename: f });
+const { domains, roadmaps, guide, answers } = ctx.BF;
+const topicIds = new Set();
 
 const errors = [];
 const sections = new Map();
@@ -24,6 +25,9 @@ for (const d of domains) for (const s of d.sections) {
     if (p.length !== 4 || !/^[a-z0-9-]+$/.test(p[0]) || !/^[123]$/.test(p[3]) || !p[1] || !p[2]) errors.push(`bad topic in ${s.id}: ${t}`);
     if (slugs.has(p[0])) errors.push(`duplicate topic ${s.id}.${p[0]}`);
     slugs.add(p[0]);
+    topicIds.add(`${s.id}.${p[0]}`);
+    const a = answers?.[`${s.id}.${p[0]}`];
+    if (!Array.isArray(a) || a.length !== 3 || a.some(x => typeof x !== 'string' || !x.trim())) errors.push(`topic ${s.id}.${p[0]} needs a 3-part answer in answers.js`);
   }
 }
 const expectLen = { r30: 30, r60: 60, r180: 26 };
@@ -41,6 +45,7 @@ for (const r of roadmaps) {
   for (const id of sections.keys()) if (!seen.has(id)) errors.push(`${r.id} never covers ${id}`);
 }
 if (!guide?.length) errors.push('guide is empty');
+for (const k of Object.keys(answers || {})) if (!topicIds.has(k)) errors.push(`answers.js has unknown topic ${k}`);
 
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`OK: ${domains.length} domains, ${sections.size} sections, ${topics} topics; roadmaps ${roadmaps.map(r => `${r.id}=${r.items.length}`).join(', ')} each cover every section; ${guide.length} guide chapters.`);
+console.log(`OK: ${domains.length} domains, ${sections.size} sections, ${topics} topics (all answered); roadmaps ${roadmaps.map(r => `${r.id}=${r.items.length}`).join(', ')} each cover every section; ${guide.length} guide chapters.`);
