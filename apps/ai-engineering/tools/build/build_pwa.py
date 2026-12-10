@@ -4,7 +4,7 @@ from build_pdf import code_css, TITLE, SUB, TAG, AUTHOR
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "out", "pwa")
-VERSION = "v1-2026-12-06"
+VERSION = "v2-2026-12-10"
 
 def plain(h): return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 
@@ -28,7 +28,7 @@ def main():
                .replace("__AUTHOR__", AUTHOR).replace("__VERSION__", VERSION))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
     manifest = {"name": f"{TITLE}: {SUB}", "short_name": "AI Engineering", "start_url": "./", "scope": "./",
-                "display": "standalone", "background_color": "#FBF8F1", "theme_color": "#2C2A6E",
+                "display": "standalone", "background_color": "#F6F5F1", "theme_color": "#4C47C9",
                 "description": TAG, "icons": [
                     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
