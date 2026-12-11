@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Design Codex – System Design & LLD Interview Atlas</title>
+  <meta name="description" content="System design (HLD) and low-level design (LLD) interview handbook: frameworks, building blocks, distributed systems, microservices, design patterns, and the questions top companies ask, solved end to end.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Design Codex">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Apply saved theme + text size before first paint
+    try {
+      const s = (JSON.parse(localStorage.getItem("dc.v1")) || {}).settings || {};
+      const t = s.theme || "auto";
+      document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t;
+      document.documentElement.dataset.size = s.size || "m";
+    } catch { document.documentElement.dataset.theme = "dark"; }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="top">
+    <a class="brand" href="#/"><img src="icons/icon.svg" alt=""><span>Design <b>Codex</b></span></a>
+    <button class="ib" id="search-btn" aria-label="Search"></button>
+    <button class="ib" id="theme" aria-label="Toggle dark mode"></button>
+    <button class="ib" id="settings" aria-label="Settings"></button>
+  </header>
+  <main id="main"></main>
+  <nav class="nav" id="nav" aria-label="Main"></nav>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p style="padding:20px">Design Codex needs JavaScript.</p></noscript>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
