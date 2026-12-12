@@ -10,6 +10,7 @@ Algo trading lab for NSE stocks: backtest, optimise, scan and run strategy bots 
 | **Scanner** | One strategy across the watchlist: fresh signals plus each stock's backtest |
 | **Bots** | Deploy a Lab strategy as a bot. It decides on each **closed** candle and trades the paper account; SL/TP/trailing on the live price; MIS square-off; daily-loss kill switch, max open positions, max position size; activity log; keep-screen-on |
 | **Portfolio** | Equity, day/total P&L, positions, open LIMIT/SL orders, order book, trade book, equity history, reset |
+| **Guide** | *The Complete Guide* PDF (`guide.pdf`, 46 pages): every indicator, strategy and screen, risk, costs, buy/sell framework. Opens from Markets, Lab and Settings; on Android it opens via the share sheet in a PDF viewer |
 
 ## Honest limits
 - **Paper only.** Live API trading in India needs a broker API subscription, a server that signs requests and, under SEBI's retail algo rules, a registered static IP. The engine is broker-agnostic, so the path to live is a small server running the same `engine.js`.

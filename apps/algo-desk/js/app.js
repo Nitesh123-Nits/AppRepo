@@ -25,6 +25,7 @@
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5v-2z"/><path d="M8 7h8M8 11h6"/></svg>',
   };
 
   /* ---------------- state ---------------- */
@@ -78,13 +79,14 @@
       <div class="card flush"><ul class="wl">${stocks.map(s => `<li data-sym="${esc(s)}"><div class="grow"><div class="sym">${esc(disp(s))}</div><div class="nm ellipsis">${esc(name(s))}</div></div><span data-sp="${esc(s)}"></span>
         <div class="px"><b class="num" data-p="${esc(s)}">—</b><span class="chg num" data-c="${esc(s)}">…</span></div>${ui.editWl ? `<button class="btn sm danger" data-rm="${esc(s)}">✕</button>` : ''}</li>`).join('') || '<div class="empty"><b>Empty watchlist</b>Add symbols to track them.</div>'}</ul></div>
       <div class="section-title"><h2>Try it</h2></div>
+      <button class="card idx" id="goGuide" style="text-align:left;width:100%;margin-bottom:10px;display:flex;gap:12px;align-items:center"><div class="logo" style="width:40px;height:40px;border-radius:11px;flex:none">${I.book}</div><div class="grow"><div class="b">The Complete Guide (PDF)</div><div class="small muted">Every indicator, strategy and screen explained, with buy and sell rules</div></div></button>
       <div class="grid2"><button class="card idx" id="goDemo" style="text-align:left"><div class="b">Demo data</div><div class="small muted">Synthetic candles that work offline</div></button>
       <button class="card idx" id="goCsv" style="text-align:left"><div class="b">Import CSV</div><div class="small muted">Backtest your own OHLC data</div></button></div>`;
     $$('[data-sym]', el).forEach(n => n.onclick = e => { if (e.target.closest('[data-rm]')) return; openSymbol(n.dataset.sym); });
     $$('[data-rm]', el).forEach(b => b.onclick = () => { S.settings.watchlist = S.settings.watchlist.filter(x => x !== b.dataset.rm); save(); render(); });
     $('#wlEdit').onclick = () => { ui.editWl = !ui.editWl; render(); };
     $('#wlAdd').onclick = () => symbolPicker(s => { if (!S.settings.watchlist.includes(s)) { S.settings.watchlist.push(s); save(); } render(); });
-    $('#goDemo').onclick = () => openSymbol('DEMO'); $('#goCsv').onclick = importCSV;
+    $('#goDemo').onclick = () => openSymbol('DEMO'); $('#goCsv').onclick = importCSV; $('#goGuide').onclick = openGuide;
     paintQuotes(el);
     try { const q = await D.quotes(wl); Object.assign(ui.quotes, q); if (mainIs('markets') && !ui.sym) paintQuotes(el); }
     catch (e) { /* offline */ }
@@ -214,7 +216,7 @@
   async function viewLab(el) {
     if (!ui.lab) labFor(S.settings.watchlist.find(s => !s.startsWith('^')) || 'RELIANCE', '1d', 'ema_cross');
     const L = ui.lab, st = E.STRATEGIES[L.strategy], mis = L.cfg.product === 'MIS';
-    el.innerHTML = `<h1>Strategy Lab</h1><p class="small muted" style="margin:0 0 12px">Backtest on real NSE candles with Zerodha charges, slippage, stops and intraday square-off. Signals act on the next candle's open, so there's no look-ahead.</p>
+    el.innerHTML = `<h1>Strategy Lab</h1><p class="small muted" style="margin:0 0 12px">Backtest on real NSE candles with Zerodha charges, slippage, stops and intraday square-off. Signals act on the next candle's open, so there's no look-ahead. <a href="#" id="labGuide">New to this? Read the guide</a></p>
       <div class="card stack">
         <div class="grid2"><label class="f"><span>Symbol</span><button class="inp" id="lSym" style="text-align:left">${esc(disp(L.sym))}</button></label>
         <label class="f"><span>Timeframe</span><select class="inp" id="lTf" ${L.sym.startsWith('CSV:') ? 'disabled' : ''}>${tfOptions(L.tf)}</select></label></div>
@@ -226,6 +228,7 @@
         <div class="grid3"><button class="btn primary" id="run">${I.play}Run</button><button class="btn" id="opt" ${L.strategy === 'custom' ? 'disabled' : ''}>Optimize</button><button class="btn" id="savep">Save</button></div>
       </div>
       <div id="res"></div>`;
+    $('#labGuide').onclick = e => { e.preventDefault(); openGuide(); };
     $('#lSym').onclick = () => symbolPicker(s => { L.sym = s; L.result = null; if (s === 'DEMO' && L.tf === '1m') L.tf = '15m'; render(); }, { includeSpecial: true });
     $('#lTf').onchange = e => { readForm(el, L); L.tf = e.target.value; const intra = L.tf !== '1d'; L.cfg.product = intra ? 'MIS' : 'CNC'; L.result = null; render(); };
     $$('[data-st]', el).forEach(b => b.onclick = () => { readForm(el, L); L.strategy = b.dataset.st; L.params = E.defaults(L.strategy); L.result = null; L.opt = null; render(); });
@@ -539,6 +542,7 @@
       <div class="card"><h3>Data</h3><div class="small">${D.isNative() ? '<b class="up">Live</b>: candles straight from Yahoo Finance for any NSE/BSE symbol.' : `<b>Snapshot</b>: ${idx ? `${Object.keys(idx.symbols).length} symbols, updated ${ago(Date.parse(idx.generatedAt))}` : 'not reachable right now'}. Install the Android app for live candles.`}</div>
         <p class="tiny dim">Prices can be delayed and may differ slightly from the exchange. Exchange holidays aren't modelled.</p>
         <div class="grid2" style="margin-top:8px"><button class="btn sm" id="csvI">Import CSV candles</button><button class="btn sm" id="clrC">Clear candle cache</button></div></div>
+      <div class="card row between"><div><h3 style="margin:0 0 4px">Guide</h3><div class="small muted">The Complete Guide: indicators, strategies, risk, every screen (PDF, 46 pages)</div></div><button class="btn sm" id="guideB">${I.book}Open</button></div>
       <div class="card"><h3>Backup</h3><div class="grid2"><button class="btn sm" id="bkE">Export backup</button><button class="btn sm" id="bkI">Import backup</button></div><input type="file" id="bkF" accept="application/json,.json" hidden></div>
       <div class="card prose"><h3>Going live with real money</h3>
         <p>AlgoDesk trades a <b>paper account</b> only. Live API trading in India needs things a phone app can't provide on its own: since SEBI's retail algo framework, broker APIs require a <b>registered static IP</b>, a broker-issued API subscription (e.g. Zerodha Kite Connect) and a server that signs requests with your secret. Algos above the exchange's orders-per-second threshold must also be registered by the broker.</p>
@@ -548,6 +552,7 @@
       <p class="tiny dim center">AlgoDesk · by Nitesh Kumar Sah · data on this device only</p></div>`, sh => {
       $$('#th button', sh).forEach(b => { b.classList.toggle('on', b.dataset.v === st.theme); b.onclick = () => { st.theme = b.dataset.v; applyTheme(); $$('#th button', sh).forEach(x => x.classList.toggle('on', x === b)); save(); }; });
       $$('[data-st]', sh).forEach(n => n.onchange = () => { st[n.dataset.st] = Math.max(+n.min || 0, +n.value || 0); save(); if (n.dataset.st === 'pollSec') startLoop(); });
+      $('#guideB', sh).onclick = () => { closeSheet(); openGuide(); };
       $('#csvI', sh).onclick = () => { closeSheet(); importCSV(); };
       $('#clrC', sh).onclick = async () => { const d = await D.KV.get('state'); void d; try { const db = await new Promise((res, rej) => { const r = indexedDB.open('algodesk', 1); r.onsuccess = () => res(r.result); r.onerror = rej; }); const t = db.transaction('kv', 'readwrite'), os = t.objectStore('kv'); const keys = await new Promise(r => { const q = os.getAllKeys(); q.onsuccess = () => r(q.result); }); keys.filter(k => String(k).startsWith('c:')).forEach(k => os.delete(k)); } catch (e) { /* ignore */ } toast('Candle cache cleared'); };
       $('#bkE', sh).onclick = () => exportText(`algodesk-backup-${E.dayKey(Date.now())}.json`, 'AlgoDesk backup', JSON.stringify({ app: 'algodesk', v: 1, at: Date.now(), state: S }));
@@ -567,6 +572,21 @@
         } catch (e) { toast(e.message, 3500); }
       };
     });
+  }
+  // The guide PDF ships inside the app (guide.pdf). Web: the browser's PDF viewer. Android: the WebView can't show PDFs,
+  // so it is written to the app cache and handed to the share sheet (open in a PDF viewer, or save to Drive / Files).
+  async function openGuide() {
+    const cap = window.Capacitor;
+    if (!cap?.isNativePlatform?.()) { window.open('guide.pdf', '_blank', 'noopener'); return; }
+    if (!cap.Plugins?.Filesystem || !cap.Plugins?.Share) return toast('PDF viewer not available on this device');
+    toast('Opening the guide…');
+    try {
+      const get = window.CapacitorWebFetch || fetch;   // local asset: skip the native-HTTP patch
+      const blob = await (await get('guide.pdf')).blob();
+      const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+      const w = await cap.Plugins.Filesystem.writeFile({ path: 'AlgoDesk-Complete-Guide.pdf', data: b64, directory: 'CACHE' });
+      await cap.Plugins.Share.share({ title: 'AlgoDesk – The Complete Guide', dialogTitle: 'Open the guide with…', url: w.uri });
+    } catch (e) { if (!/cancel/i.test(e.message || '')) toast("Couldn't open the guide: " + (e.message || e)); }
   }
   async function exportText(file, title, text) {
     const cap = window.Capacitor;
