@@ -69,7 +69,10 @@ final class Engine {
     /** @return true if a newer yt-dlp was installed. */
     boolean update() throws Exception {
         YoutubeDL.getInstance().init(context);
-        lock.writeLock().lockInterruptibly();
+        // never queue for the write lock: a waiting writer would also stall new lookups behind a long download
+        if (!lock.writeLock().tryLock()) {
+            throw new IllegalStateException("Wait for running downloads to finish, then update");
+        }
         try {
             YoutubeDL.UpdateStatus status =
                     YoutubeDL.getInstance().updateYoutubeDL(context, YoutubeDL.UpdateChannel._STABLE);
@@ -88,7 +91,7 @@ final class Engine {
         prepare();
         lock.readLock().lockInterruptibly();
         try {
-            return YoutubeDL.getInstance().execute(request(url, Rules.INFO_ARGS, cookies), null, null).getOut();
+            return YoutubeDL.getInstance().execute(request(url, Rules.infoArgs(url), cookies), null, null).getOut();
         } finally {
             lock.readLock().unlock();
         }

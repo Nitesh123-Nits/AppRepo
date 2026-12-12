@@ -17,8 +17,6 @@ import java.util.regex.Pattern;
  * arguments each quality maps to, and which hosts images may be fetched from. Plain Java only.
  */
 public final class Rules {
-    public static final List<String> INFO_ARGS =
-            List.of("--dump-single-json", "--ignore-no-formats-error", "--no-playlist");
     public static final String OUTPUT_TEMPLATE = "%(title).80B [%(id)s].%(ext)s";
 
     private static final int MAX_IMAGE_BYTES = 30 * 1024 * 1024;
@@ -49,6 +47,15 @@ public final class Rules {
 
     public static boolean isInstagram(String url) {
         return INSTAGRAM.contains(parse(url).getHost().toLowerCase(Locale.ROOT));
+    }
+
+    /** yt-dlp arguments that describe a link as JSON. */
+    public static List<String> infoArgs(String url) {
+        List<String> args = new ArrayList<>(List.of("--dump-single-json", "--no-playlist"));
+        if (isInstagram(url)) {
+            args.add("--ignore-no-formats-error");   // keeps image-only slides; on YouTube it would hide real failures
+        }
+        return args;
     }
 
     /**

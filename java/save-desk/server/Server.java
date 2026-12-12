@@ -186,7 +186,7 @@ public final class Server implements AutoCloseable {
         String url = Rules.requireMediaUrl(query.get("url"));
         Path dir = Files.createTempDirectory("savedesk-info");
         try {
-            byte[] json = Files.readAllBytes(run(dir, Rules.INFO_ARGS, url, 2));
+            byte[] json = Files.readAllBytes(run(dir, Rules.infoArgs(url), url, 2));
             send(exchange, 200, "application/json", json);
         } finally {
             delete(dir);

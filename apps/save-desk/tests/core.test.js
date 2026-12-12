@@ -65,6 +65,6 @@ test('buildPdf has one page per image and a correct xref table', () => {
 });
 
 test('friendlyError', () => {
-  assert.match(C.friendlyError('ERROR: [Instagram] x: Instagram sent an empty media response', 'instagram'), /Sign in/);
+  assert.match(C.friendlyError('ERROR: [Instagram] x: Instagram sent an empty media response', 'instagram'), /sign in/);
   assert.equal(C.friendlyError('WARNING: y\nERROR: Unsupported URL', 'youtube'), 'Unsupported URL');
 });
