@@ -104,3 +104,35 @@ test("skin quiz: any reactivity wins", () => {
   assert.equal(skinType(["oily", "oily", "dry"]), "oily");
   assert.equal(skinType(["oily", "oily", "sensitive"]), "sensitive");
 });
+
+// ---------- Hindi ----------
+const content = [DIETS, CONDITIONS, GOALS, CUISINES, QUIZ, SKIN, CONCERNS, PRODUCTS, AYUR, AYUR_DOSHA, NEVER, SKIN_WEEK, MASKS, SKIN_FOOD, DINCHARYA, DESK, RITU, AHARA, HERBS, REMEDIES, AYU_SAFETY, PRAKRITI_Q, DOSHA, ING, SWAPS, CHANNELS];
+const hi = s => I18N.translate(s, "hi");
+test("every recipe name, step and tip has Hindi", () => {
+  for (const r of RECIPES) for (const s of [r.name, r.tip, ...r.method]) assert.notEqual(hi(s), s, `no Hindi for: ${s}`);
+});
+test("every content string has Hindi, including the pieces of bullet lists", () => {
+  // Keys and values the screen never prints as words.
+  const hidden = new Set(["id", "diets", "dishes", "meds", "not", "color", "flags", "ev", "from", "sk"]);
+  // Names that stay as written in Hindi too: brands, channels, acronyms.
+  const asIs = new Set([...CHANNELS.flatMap(([, list]) => list.map(([name]) => name)), ...PRODUCTS.map(p => p[3]), "PCOS", "ORS"]);
+  const missing = [];
+  const walk = (v, key) => {
+    if (hidden.has(key)) return;
+    if (typeof v === "string") { if (/[a-z]{3}/i.test(v) && !/^#|^[a-z0-9_-]+$/.test(v) && !asIs.has(v) && hi(v) === v) missing.push(v); }
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, k);
+  };
+  content.forEach(c => walk(c));
+  for (const x of [...DIETS, ...CONDITIONS, ...GOALS, ...RITU, ...Object.values(DOSHA), ...REMEDIES])
+    for (const key of ["eat", "avoid", "limit"]) if (typeof x[key] === "string")
+      for (const part of x[key].split(",")) if (!asIs.has(part.trim()) && hi(part.trim()) === part.trim()) missing.push(part.trim());
+  assert.deepEqual([...new Set(missing)].slice(0, 15), []);
+});
+test("sentences with numbers translate; unknown text is left alone", () => {
+  assert.equal(hi("35 min"), "35 मिनट");
+  assert.equal(hi("2 servings"), "2 सर्विंग");
+  assert.equal(hi("354 kcal · 12 g protein"), "354 kcal · 12 ग्राम प्रोटीन");
+  assert.match(hi("Contains dairy, gluten"), /डेयरी, ग्लूटेन/);
+  assert.equal(hi("something nobody wrote"), "something nobody wrote");
+  assert.equal(I18N.translate("Vegetarian", "en"), "Vegetarian");
+});

@@ -4,9 +4,11 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = $("#main");
 const KEY = "aahar.v2";
-let state = { profile: null, skin: null, dosha: null, fav: [], done: {}, swaps: {}, bought: [], food: "all", theme: "" };
+let state = { profile: null, skin: null, dosha: null, fav: [], done: {}, swaps: {}, bought: [], food: "all", theme: "", lang: "" };
 try { const old = JSON.parse(localStorage.getItem("aahar.v1")) || {}; state = { ...state, profile: old.profile || null, skin: old.skin || null, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+if (!I18N.LANGS[state.lang]) state.lang = (navigator.language || "").startsWith("hi") ? "hi" : "en";
+const t = s => I18N.translate(s, state.lang);
 // Page-level choices that need not survive a restart
 const ui = { tab: "options", slot: "l", day: (new Date().getDay() + 6) % 7, planTab: "meals", servings: 1, q: "", rslot: "", rcuisine: "", limit: 24, explore: "goal" };
 
@@ -173,8 +175,8 @@ const views = {
       ${panel("", `<div class="shead"><h3>Ingredients</h3><div class="step"><button data-serv="-1" aria-label="Fewer servings">−</button><b>${n} serving${n > 1 ? "s" : ""}</b><button data-serv="1" aria-label="More servings">+</button></div></div>
         <ul class="ings">${r.items.map(({ key, g: grams }) => `<li><i style="background:${ING[key].color}"></i><span>${esc(ING[key].name)}</span><small>${measure(ING[key], grams * n)}</small></li>`).join("")}</ul>`)}
       ${panel("How to make it", `<ol class="steps">${r.method.map(m => `<li>${esc(m)}</li>`).join("")}</ol><p class="tip"><b>Cook's tip:</b> ${esc(r.tip)}</p><p class="fine">Steps also use everyday pantry items such as salt, oil and aromatics; check those for allergies. Bigger batches can take longer.</p>`)}
-      <a class="watch" href="${yt(r.name + " healthy recipe")}" target="_blank" rel="noopener"><span>▶</span><div><b>Watch videos for this dish</b><small>Opens a YouTube search. Videos may use other ingredients.</small></div></a>
-      ${swaps.length ? panel("Ingredient alternatives", swaps.map(k => `<p class="swap">${icon("swap")}<span><b>${esc(ING[k].name)}</b> → ${esc(SWAPS[k])}</span></p>`).join("") + `<p class="fine">A swap can change allergens and suitability for a diet.</p>`) : ""}
+      <a class="watch" href="${yt(r.name + (state.lang === "hi" ? " recipe in Hindi" : " healthy recipe"))}" target="_blank" rel="noopener"><span>▶</span><div><b>Watch videos for this dish</b><small>Opens a YouTube search. Videos may use other ingredients.</small></div></a>
+      ${swaps.length ? panel("Ingredient alternatives", swaps.map(k => `<p class="swap">${icon("swap")}<span><b>${esc(ING[k].name)}</b> → <span>${esc(SWAPS[k])}</span></span></p>`).join("") + `<p class="fine">A swap can change allergens and suitability for a diet.</p>`) : ""}
       ${head("Similar dishes to have instead")}${rail(similar.map(o => card(o)).join(""))}`;
   },
   watch() {
@@ -230,7 +232,7 @@ const views = {
       ${warn("Patch test new products for a few days. Add one active at a time. No retinoids and acids on the same night. Pregnant or breastfeeding: ask your doctor before using actives.")}
       ${head("Concerns")}<div class="two">${CONCERNS.map(([n, w, c]) => panel(esc(n), `<p>${esc(w)}</p><p class="fine">${esc(c)}</p>`)).join("")}</div>
       ${head("Creams and ingredients")}<p class="fine">Examples sold in India, not endorsements. Check the current label and price.</p><div class="two">${PRODUCTS.map(([n, w, h, e], i) => `<section class="panel product">${bottle(["#a9cfc0", "#c9b8e6", "#f5d36b", "#f3b98a", "#f2a7a0"][i % 5], ["pump", "jar", "tube", "serum", "serum"][Math.min(i, 4)])}<div><h3>${esc(n)}</h3><p>${esc(w)} · ${esc(h)}</p><p class="fine">${esc(e)}</p></div></section>`).join("")}</div>
-      ${head("Eat for your skin", "#/c/goal/skin", "Skin recipes")}${panel("", SKIN_FOOD.map(([a, b]) => `<p class="swap">${icon("check")}<span><b>${a}</b> · ${b}</span></p>`).join(""))}
+      ${head("Eat for your skin", "#/c/goal/skin", "Skin recipes")}${panel("", SKIN_FOOD.map(([a, b]) => `<p class="swap">${icon("check")}<span><b>${a}</b> · <span>${b}</span></span></p>`).join(""))}
       <a class="banner" href="#/ayurveda/mask"><div><small>Traditional care</small><b>Ayurveda-style masks and herbs</b><span>With evidence and safety labels</span></div>${bottle("#d9b26f", "jar")}</a>${DISCLAIMER}`;
   },
   ayurveda(tabArg) {
@@ -295,8 +297,13 @@ function herbCard(h) {
 function results() {
   const q = ui.q.trim().toLowerCase();
   const found = RECIPES.filter(r => (!ui.rslot || r.slots.includes(ui.rslot)) && RULES.matchesFood(r, state.food) && (!ui.rcuisine || r.cuisines.includes(ui.rcuisine)) &&
-    (!q || (r.name + " " + r.keys.map(k => ING[k].name).join(" ")).toLowerCase().includes(q)));
+    (!q || searchText(r).includes(q)));
   return `<p class="count">${found.length} recipes</p><div class="rgrid">${found.slice(0, ui.limit).map(r => card(r)).join("")}</div>${found.length > ui.limit ? `<button class="btn ghost more" data-more>Show more</button>` : ""}`;
+}
+// Matches English always, and the chosen language too.
+function searchText(r) {
+  const words = [r.name, ...r.keys.map(k => ING[k].name)];
+  return [...words, ...words.map(t)].join(" ").toLowerCase();
 }
 // Tiny original product and face illustrations
 function bottle(col, kind) {
@@ -329,9 +336,18 @@ function render() {
   $("#back").hidden = !name;
   if (fresh) window.scrollTo(0, 0); else $$(".seg,.chips").forEach((e, i) => e.scrollLeft = scrolls[i] || 0);
   bind();
+  localise();
+}
+function localise() {
+  const next = state.lang === "en" ? "hi" : "en";
+  document.documentElement.lang = state.lang;
+  $("#lang").textContent = I18N.LANGS[next].short;
+  $("#lang").setAttribute("aria-label", `Language: ${I18N.LANGS[next].name}`);
+  document.title = t("Aahar – Diet & Skin Guide");
+  [$(".top .brand"), $(".top #back"), $(".top #savedlink"), $(".top #aboutlink"), $(".top #theme"), main, $("#nav")].forEach(el => I18N.apply(el, state.lang));
 }
 function bind() {
-  const q = $("#q"), refresh = () => { $("#results").innerHTML = results(); };
+  const q = $("#q"), refresh = () => { $("#results").innerHTML = results(); I18N.apply($("#results"), state.lang); };
   if (q) { q.oninput = () => { ui.q = q.value; ui.limit = 24; refresh(); }; $("#rcuisine").onchange = e => { ui.rcuisine = e.target.value; ui.limit = 24; refresh(); }; }
   const pf = $("#pf");
   if (pf) pf.onsubmit = e => { e.preventDefault(); const f = new FormData(pf);
@@ -351,7 +367,7 @@ main.addEventListener("click", e => {
   else if (d.swap) { const k = `${ui.day}:${d.swap}`; state.swaps[k] = (state.swaps[k] || 0) + 1; }
   else if (d.skin) state.skin = d.skin;
   else if ("more" in d) ui.limit += 24;
-  else if (t.id === "reset") { if (!confirm("Delete your saved details and recipes?")) return; try { localStorage.removeItem(KEY); localStorage.removeItem("aahar.v1"); } catch {} location.hash = "#/"; location.reload(); return; }
+  else if (t.id === "reset") { if (!confirm(t("Delete your saved details and recipes?"))) return; try { localStorage.removeItem(KEY); localStorage.removeItem("aahar.v1"); } catch {} location.hash = "#/"; location.reload(); return; }
   else return;
   save(); render();
 });
@@ -359,6 +375,7 @@ main.addEventListener("change", e => { const k = e.target.dataset.buy; if (!k) r
 const theme = () => document.documentElement.dataset.theme = state.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 $("#theme").innerHTML = icon("moon"); $("#savedlink").innerHTML = icon("heart"); $("#aboutlink").innerHTML = icon("info"); $("#back").innerHTML = icon("back");
 $("#back").onclick = () => history.length > 1 ? history.back() : location.hash = "#/";
+$("#lang").onclick = () => { state.lang = state.lang === "en" ? "hi" : "en"; save(); render(); };
 $("#theme").onclick = () => { state.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; save(); theme(); };
 theme(); addEventListener("hashchange", render); render();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !/nkApp/.test(navigator.userAgent)) navigator.serviceWorker.register("sw.js").catch(() => {});
