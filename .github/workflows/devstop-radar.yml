@@ -1,0 +1,40 @@
+name: Devstop engineering radar
+
+on:
+  schedule:
+    - cron: '30 0 * * 1'     # every Monday 06:00 IST
+    - cron: '30 0 * * 4'     # and Thursday 06:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: devstop-radar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - name: Fetch, classify and summarise new engineering stories
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: enables AI summaries
+          RADAR_OUT: apps/devstop/data/radar.json
+        run: node scripts/devstop/update-radar.mjs
+      - name: Commit and redeploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- apps/devstop/data/radar.json; then echo "No changes"; exit 0; fi
+          git config user.name "devstop-radar[bot]"
+          git config user.email "devstop-radar@users.noreply.github.com"
+          git add apps/devstop/data/radar.json
+          git commit -m "Devstop radar: new engineering stories"
+          git pull --rebase && git push
+          gh workflow run pages.yml   # pushes made with the workflow token do not trigger it by themselves

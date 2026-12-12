@@ -9,5 +9,6 @@
   {"id": "paisa", "name": "Paisa", "file": "Paisa", "appId": "io.github.nitesh123nits.paisa", "glyph": "₹", "c1": "#5b3fd1", "c2": "#1fb5a5", "platforms": ["android"]},
   {"id": "design-codex", "name": "Design Codex", "file": "Design-Codex", "appId": "io.github.nitesh123nits.designcodex", "glyph": "DC", "c1": "#38bdf8", "c2": "#818cf8", "platforms": ["android"]},
   {"id": "algo-desk", "name": "AlgoDesk", "file": "AlgoDesk", "appId": "io.github.nitesh123nits.algodesk", "glyph": "AD", "c1": "#7c3aed", "c2": "#0891b2", "platforms": ["android"], "nativeHttp": true},
-  {"id": "save-desk", "name": "SaveDesk", "file": "SaveDesk", "appId": "io.github.nitesh123nits.savedesk", "glyph": "SD", "c1": "#ff4d6d", "c2": "#7c5cff", "platforms": ["android"]}
+  {"id": "save-desk", "name": "SaveDesk", "file": "SaveDesk", "appId": "io.github.nitesh123nits.savedesk", "glyph": "SD", "c1": "#ff4d6d", "c2": "#7c5cff", "platforms": ["android"]},
+  {"id": "devstop", "name": "Devstop", "file": "Devstop", "appId": "io.github.nitesh123nits.devstop", "glyph": "D", "c1": "#1c2229", "c2": "#74c29a", "platforms": ["android"]}
 ]
