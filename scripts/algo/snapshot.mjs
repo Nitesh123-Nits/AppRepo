@@ -36,15 +36,27 @@ async function chart(sym, iv, range) {
 const index = { generatedAt: new Date().toISOString(), source: 'Yahoo Finance (delayed)', tfs: Object.keys(U.SNAPSHOT_TF), symbols: {} };
 const all = [...U.INDICES, ...U.STOCKS].map(([s]) => s);
 let ok = 0, fail = 0;
+const istDay = t => new Date(t * 1000 + 330 * 60000).toISOString().slice(0, 10);
 for (const sym of all) {
-  const entry = { tfs: [] };
+  const entry = { tfs: [] }; let five = null;
   for (const [tf, range] of Object.entries(U.SNAPSHOT_TF)) {
     try {
       const { meta, bars } = await chart(sym, U.TF[tf].iv, range);
+      if (tf === '5m') five = bars;
+      // Yahoo's daily series can lag a session behind the intraday one: rebuild the missing day from 5-minute bars
+      if (tf === '1d' && five?.t.length) {
+        const lastD = istDay(bars.t.at(-1)), day5 = istDay(five.t.at(-1));
+        if (day5 > lastD) {
+          const ix = five.t.map((t, i) => i).filter(i => istDay(five.t[i]) === day5);
+          bars.t.push(five.t[ix[0]]); bars.o.push(five.o[ix[0]]); bars.h.push(Math.max(...ix.map(i => five.h[i]))); bars.l.push(Math.min(...ix.map(i => five.l[i])));
+          bars.c.push(five.c[ix.at(-1)]); bars.v.push(ix.reduce((a, i) => a + five.v[i], 0));
+          console.log(`  ${sym}: added ${day5} daily bar from 5m data`);
+        }
+      }
       writeFileSync(`${OUT}/c/${U.fileKey(sym)}_${tf}.json`, JSON.stringify({ sym, tf, at: Date.now(), ...bars }));
       entry.tfs.push(tf);
       // previous close = the daily bar before the latest one (chartPreviousClose is the close before the whole 10y range)
-      if (tf === '1d') Object.assign(entry, { ltp: meta.regularMarketPrice ?? bars.c.at(-1), prev: bars.c.at(-2), high: meta.regularMarketDayHigh, low: meta.regularMarketDayLow, at: meta.regularMarketTime });
+      if (tf === '1d') Object.assign(entry, { ltp: bars.c.at(-1), prev: bars.c.at(-2), high: meta.regularMarketDayHigh, low: meta.regularMarketDayLow, at: meta.regularMarketTime });
       ok++;
     } catch (e) { fail++; console.log(`  ${sym} ${tf}: ${e.message}`); }
     await new Promise(s => setTimeout(s, 150));
