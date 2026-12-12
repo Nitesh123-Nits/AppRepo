@@ -144,7 +144,8 @@
     $('#ltp').textContent = nf(q.ltp ?? cs.at(-1).c); $('#chg').innerHTML = q.prev ? `<span class="${cls(ch)}">${sInr(q.ltp - q.prev, 2)} (${pct(ch)})</span>` : '';
     $('#src').textContent = `${r.source} · ${cs.length} candles · times in IST`;
     const sig = E.STRATEGIES[ui.symStrat].run(r.closed, E.defaults(ui.symStrat));
-    const marks = []; for (let i = 0; i < r.closed.length; i++) { if (sig.long[i]) marks.push({ i, side: 'BUY', kind: 'entry' }); else if (sig.longExit[i]) marks.push({ i, side: 'SELL', kind: 'exit' }); }
+    // mark an exit only after an entry: exit rules such as "close above the middle band" stay true for many bars
+    const marks = []; let inPos = false; for (let i = 0; i < r.closed.length; i++) { if (!inPos && sig.long[i]) { inPos = true; marks.push({ i, side: 'BUY', kind: 'entry' }); } else if (inPos && sig.longExit[i]) { inPos = false; marks.push({ i, side: 'SELL', kind: 'exit' }); } }
     const ch1 = C.Candles($('#cv'), { cs, plots: sig.plots || [], osc: sig.osc || [], marks });
     ui.charts.push(ch1); $('#zin').onclick = () => ch1.zoom(1 / 1.3); $('#zout').onclick = () => ch1.zoom(1.3);
     const last = E.lastSignal(r.closed, ui.symStrat, {}, 5), st = E.STRATEGIES[ui.symStrat];
