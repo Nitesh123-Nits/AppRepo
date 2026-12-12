@@ -1,0 +1,35 @@
+:root { --bg:#0a0c11; --card:#141821; --line:#252b38; --text:#eef1f7; --muted:#8f98ab; --accent:#ff4d6d; --accent2:#7c5cff; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, -apple-system, Roboto, sans-serif; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+header, main { max-width:640px; margin:0 auto; padding:16px; }
+header { padding-bottom:0; }
+h1 { margin:0; font-size:28px; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+header p { margin:0; color:var(--muted); }
+h2 { font-size:16px; margin:0; overflow-wrap:anywhere; }
+input, select, button { font:inherit; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; min-height:46px; }
+input, select { width:100%; }
+input[type=checkbox] { width:auto; min-height:0; }
+button { background:linear-gradient(90deg,var(--accent),var(--accent2)); border:0; font-weight:600; cursor:pointer; }
+button.ghost { background:var(--card); border:1px solid var(--line); }
+button:disabled { opacity:.5; }
+.row { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.row > * { flex:1; }
+.card, details, .note { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:14px; }
+details > * + * { margin-top:10px; }
+summary { cursor:pointer; font-weight:600; }
+label { display:block; }
+.muted { color:var(--muted); margin:4px 0; overflow-wrap:anywhere; }
+.error { color:#ff8a8a; }
+.foot { text-align:center; font-size:13px; margin-top:20px; }
+.hero { width:100%; max-height:320px; object-fit:contain; border-radius:12px; margin-top:10px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-top:10px; }
+.tile { display:flex; flex-direction:column; gap:6px; }
+.tile img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:10px; }
+.tile button { padding:6px; min-height:36px; }
+.job { display:flex; flex-direction:column; gap:6px; }
+progress { width:100%; accent-color:var(--accent); }
+.loading { color:var(--muted); animation:pulse 1.2s infinite alternate; }
+@keyframes pulse { to { opacity:.4; } }
+#toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#222838; padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s; max-width:90vw; }
+#toast.on { opacity:1; }
