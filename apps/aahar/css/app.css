@@ -1,0 +1,30 @@
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1c2620;--mute:#5d6b62;--line:#e3e0d6;--acc:#1f7a4d;--soft:#e6f2ea;--warn:#fff2dc}
+[data-theme=dark]{--bg:#0f1512;--card:#18201c;--ink:#e8efe9;--mute:#9bab9f;--line:#28332d;--acc:#4cc38a;--soft:#17301f;--warn:#38290f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:inherit;font-weight:700;font-size:19px}
+.top button,.top .info{background:none;border:0;font-size:20px;color:var(--ink);cursor:pointer;margin-left:12px}
+main{max-width:860px;margin:auto;padding:8px 16px calc(92px + env(safe-area-inset-bottom))}
+h1{font-size:25px;line-height:1.25}h2{font-size:18px;margin:22px 0 10px}h3{font-size:16px;margin:0 0 4px}
+.hero{background:linear-gradient(135deg,#1f7a4d,#d97b29);color:#fff;border-radius:18px;padding:18px;margin-top:10px}.hero h1{margin:0 0 4px}.hero .btn{background:#fff;color:#14533a}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.tile{text-align:center}.tile span{font-size:28px}.tile h3{font-size:13px}
+.card,.box{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;color:inherit;text-decoration:none}
+.grid .card{margin:0}.card p{margin:0 0 6px;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.box h2{margin-top:0}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 15px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+input[type=search],input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+#pf{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:12px}#pf fieldset,#pf .btn,#pf .note{grid-column:1/-1}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 10px}.checks{display:flex;flex-wrap:wrap;gap:8px 16px}.radio{display:block;padding:4px 0}
+summary{cursor:pointer;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chip{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}.chip.on{background:var(--acc);color:#fff}
+.ev{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--soft)}.ev-limited,.ev-none{background:var(--warn)}
+.warn{background:var(--warn);border-radius:10px;padding:10px 12px}.note,small{color:var(--mute);font-size:13px}small{display:block}
+.day{list-style:none;padding:0;margin:0}.day li{padding:7px 0;border-bottom:1px solid var(--line)}.day li:last-child{border:0}.day b{display:block;font-size:13px;color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.stats div{background:var(--soft);border-radius:12px;padding:12px}.stats b{display:block;font-size:17px}.stats span{font-size:12px;color:var(--mute)}
+.meal{display:flex;gap:12px;align-items:center}.meal input{width:20px;height:20px;accent-color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav a{flex:1;text-align:center;padding:8px 0;font-size:12px;text-decoration:none;color:var(--mute)}.nav span{display:block;font-size:19px}.nav a.on{color:var(--acc);font-weight:700}

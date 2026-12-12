@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar
 
-Eleven apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Thirteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -19,6 +19,7 @@ A new release is published automatically on every push that changes an app.
 | 🧭 **Design Codex** | System design + LLD interview atlas: the 8-step HLD framework and estimation, building blocks, distributed systems and microservices concepts, 27 HLD questions solved end to end (URL shortener, chat, news feed, Uber, payments, Kafka, BookMyShow…), the LLD/machine-coding framework with OOP, SOLID, UML and concurrency, all 23 design patterns with Java code and a "which pattern when" picker, and 21 LLD questions (Splitwise, parking lot, elevator, BookMyShow, LRU cache…) with complete Java 21 solutions that CI compiles and runs. Company and level filters, offline Mermaid diagrams, search, bookmarks, progress, dark/light. Android + web |
 | 🤖 **AlgoDesk** | Algo trading lab for NSE stocks on a paper account: 10 strategies plus a custom rule builder, backtests with Zerodha charges, slippage, stops and intraday square-off, optimizer with out-of-sample check, walk-forward test, scanner, live strategy bots with a daily-loss kill switch, paper order book with market/limit/stop orders. Live candles on Android; delayed snapshot on web. Android + web |
 | ⬇️ **SaveDesk** | Saves YouTube videos (up to 4K, or MP3/M4A) and Instagram reels and posts, and turns carousels or your own images into PDFs. On Android everything runs on the phone; the web version needs the small Java server in `java/save-desk`. [Details](apps/save-desk/README.md). Android + web |
+| 🥗 **Aahar** | Indian-first diet and skin guide: diet types (keto, paleo, Mediterranean, DASH, sattvic, Jain…), diets for health conditions, goal guides (fat loss, weight gain, digestion, skin…), a personal plan with BMI, calorie and protein targets and a filtered meal plan, Indian regional and world cuisines, skincare routines by skin type, ingredient guide and Ayurveda-style care with evidence labels. Educational, not medical advice. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
@@ -31,6 +32,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/design-codex/
 - https://nitesh123-nits.github.io/AppRepo/algo-desk/
 - https://nitesh123-nits.github.io/AppRepo/save-desk/
+- https://nitesh123-nits.github.io/AppRepo/aahar/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).

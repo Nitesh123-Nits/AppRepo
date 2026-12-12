@@ -1,0 +1,28 @@
+// Regional day plans: [breakfast, lunch, snack, dinner] for veg and non-veg, plus smart swaps.
+(g => {
+const k = (id, region, name, veg, nonveg, swaps) => ({ id, region, name, veg: veg.split("|"), nonveg: nonveg.split("|"), swaps });
+g.CUISINES = [
+k("north","India","North Indian","Veg paratha (little oil) + curd|Roti, dal, seasonal sabzi, salad|Roasted chana + chaas|Roti, paneer bhurji, lauki","Egg bhurji + roti|Roti, chicken curry, salad|Curd + fruit|Fish tikka, dal, sabzi","Roti over naan; tawa paratha over puri."),
+k("punjabi","India","Punjabi","Missi roti + curd|Rajma-chawal + salad|Lassi (unsweetened) + nuts|Sarson saag, makki/wheat roti","Omelette + roti|Tandoori chicken, roti, salad|Chaas + chana|Egg curry, roti, greens","Saag with less butter; salted or plain lassi in small amounts."),
+k("tamil","India","Tamil","Idli-sambar|Rice (measured), sambar, poriyal, curd|Sundal|Dosa/ragi dosa + chutney","Egg dosa|Rice, fish kuzhambu, poriyal|Sundal|Chicken pepper fry, chapati, rasam","More sundal and poriyal, less white rice."),
+k("kerala","India","Kerala","Puttu + kadala curry|Red rice, sambar, thoran, buttermilk|Fruit + few nuts|Appam + vegetable stew","Appam + egg curry|Red rice, fish curry, thoran|Buttermilk|Chapati + chicken stew","Fish curry over fries; watch coconut oil quantity."),
+k("karnataka","India","Karnataka","Ragi dosa + chutney|Ragi mudde, soppu saaru, palya|Kosambari|Jowar roti, ennegai, curd","Egg + ragi roti|Ragi mudde, chicken saaru|Kosambari|Fish curry, rice (small)","Millets are the star; keep them."),
+k("andhra","India","Andhra / Telangana","Pesarattu + chutney|Rice, pappu, vegetable fry, curd|Guggillu|Jowar roti + curry","Egg pesarattu|Rice, chicken curry, pappu|Buttermilk|Jowar roti + fish","Cut back pickle and podi salt."),
+k("bengali","India","Bengali","Chirer pulao with vegetables|Rice, dal, shukto, sabzi|Muri + chana|Roti, chhana curry","Egg + roti|Rice, macher jhol, greens|Muri + peanuts|Roti, chicken stew","Steamed or jhol fish over deep fried; mishti as an occasional treat."),
+k("gujarati","India","Gujarati","Thepla + curd|Rotli, dal, shaak, kachumber|Khakhra + chaas|Vaghareli khichdi + kadhi","Egg + thepla|Rotli, chicken curry, kachumber|Chaas|Fish + khichdi","Less sugar in dal and kadhi; dhokla over fafda."),
+k("marathi","India","Maharashtrian","Kanda poha + peanuts|Bhakri, varan, bhaji, koshimbir|Sprouts usal|Jwari bhakri + pithla","Egg + bhakri|Bhakri, fish curry, koshimbir|Matki usal|Chicken rassa, rice (small)","Usal and bhakri are excellent; limit farsan."),
+k("rajasthani","India","Rajasthani","Bajra khichdi + curd|Bajra roti, gatte/ker sangri, chaas|Roasted chana|Missi roti, mixed dal","Egg + bajra roti|Roti, chicken curry, salad|Chaas|Laal maas (small), roti, salad","Ghee in teaspoons, not ladles."),
+k("east","India","Bihari / Odia","Sattu drink + fruit|Rice, dal, saag, chokha|Chuda + curd|Roti, ghugni, sabzi","Egg + roti|Rice, fish curry, saag|Sattu chaas|Roti, chicken, salad","Sattu is a cheap, strong protein-fibre food."),
+k("ne","India","North-East","Black rice / oats + fruit|Rice, dal, boiled greens|Fruit|Vegetable thukpa + tofu","Egg + rice|Rice, fish with herbs, greens|Fruit|Chicken thukpa","Boiled and steamed dishes are a strength; watch salt in ferments."),
+k("american","World","American","Oatmeal, berries, Greek yoghurt|Bean-and-vegetable salad wrap|Apple + peanut butter|Veggie chili + brown rice","Eggs + whole-grain toast|Turkey/chicken salad bowl|Yoghurt|Grilled salmon, potato, broccoli","Water over soda; grilled over fried."),
+k("medit","World","Mediterranean","Yoghurt, fruit, walnuts|Lentil soup, salad, bread|Hummus + vegetables|Vegetable and chickpea stew","Eggs + tomato|Tuna-bean salad|Fruit + nuts|Baked fish, vegetables, olive oil","Olive oil in place of butter."),
+k("mexican","World","Mexican","Beans on corn tortilla|Burrito bowl: beans, rice, salsa|Jicama/cucumber + lime|Vegetable and bean tacos","Huevos rancheros|Chicken burrito bowl|Fruit|Fish tacos","Salsa over sour cream; whole beans over refried in lard."),
+k("chinese","World","Chinese","Soy milk + vegetable bun|Tofu stir-fry, rice, greens|Fruit|Vegetable-tofu soup + noodles","Egg congee|Chicken, vegetables, rice|Fruit|Steamed fish, greens","Ask for less sauce: sodium adds up fast."),
+k("japanese","World","Japanese","Rice, miso soup, natto|Tofu, soba, vegetables|Edamame|Vegetable nabe","Grilled fish, rice, miso|Sushi/sashimi set + salad|Edamame|Chicken nabe","Watch soy sauce and pickles."),
+k("korean","World","Korean","Vegetable juk|Tofu bibimbap|Fruit|Sundubu jjigae (tofu)","Egg rice roll|Chicken bibimbap|Fruit|Grilled mackerel, namul","Kimchi in moderate portions."),
+k("thai","World","Thai / South-East Asian","Rice porridge + vegetables|Tofu basil stir-fry + rice|Fruit|Tom yum with tofu","Egg + rice|Chicken larb + greens|Fruit|Steamed fish with herbs","Curries with coconut milk are occasional."),
+k("mideast","World","Middle Eastern","Ful medames + bread|Falafel (baked) + tabbouleh|Dates + nuts|Lentil mujadara + salad","Eggs + labneh|Grilled chicken, tabbouleh|Fruit|Fish, hummus, salad","Grill or bake; mind bread portions."),
+k("european","World","British / European","Porridge + fruit|Jacket potato with beans|Nuts|Vegetable and lentil pie","Poached eggs on toast|Chicken and barley soup|Yoghurt|Baked cod, vegetables","More beans and vegetables, less processed meat."),
+k("african","World","West / East African","Millet porridge + groundnut|Bean stew + sweet potato|Fruit|Vegetable stew + small ugali","Eggs + plantain|Grilled fish, greens, ugali|Groundnuts|Chicken groundnut soup","Leafy greens and legumes are strengths."),
+];
+})(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,0 +1,14 @@
+name: Aahar tests
+on:
+  push:
+    paths: ['apps/aahar/**', '.github/workflows/aahar-tests.yml']
+  pull_request:
+    paths: ['apps/aahar/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/aahar/tests/*.test.js
