@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SaveDesk – Video & Post Saver</title>
+  <meta name="description" content="Save YouTube videos and Instagram reels and posts, and turn carousel posts into PDFs.">
+  <meta name="theme-color" content="#0a0c11">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header><h1>SaveDesk</h1><p>YouTube · Instagram · PDF</p></header>
+  <main>
+    <p class="note" id="notice" hidden></p>
+    <form id="form" autocomplete="off">
+      <input id="url" type="url" inputmode="url" placeholder="Paste a YouTube or Instagram link" aria-label="Link">
+      <div class="row">
+        <button type="button" id="paste" class="ghost">Paste</button>
+        <button type="submit" id="go">Fetch</button>
+      </div>
+    </form>
+    <section id="result" aria-live="polite"></section>
+
+    <section id="jobs"></section>
+
+    <details>
+      <summary>Images → PDF</summary>
+      <p class="muted">Pick screenshots or saved pages; they go into the PDF in the order selected.</p>
+      <input type="file" id="files" accept="image/*" multiple>
+    </details>
+
+    <details id="settings">
+      <summary>Settings</summary>
+      <label>PDF page size
+        <select id="layout"><option value="fit">Match each image</option><option value="a4">A4</option></select>
+      </label>
+      <div id="nativeSettings" hidden>
+        <button type="button" class="ghost" id="update">Update download engine</button>
+        <button type="button" class="ghost" id="login">Sign in to Instagram</button>
+        <button type="button" class="ghost" id="logout">Sign out of Instagram</button>
+        <p class="muted" id="engine"></p>
+      </div>
+      <div id="webSettings" hidden>
+        <label>Server address <input id="server" type="url" placeholder="Empty = this site"></label>
+        <label>Access token <input id="token" type="password" placeholder="Only if the server needs one"></label>
+      </div>
+    </details>
+    <p class="muted foot">Download only content you own or have permission to save.</p>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="js/core.js"></script>
+  <script src="js/backend.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

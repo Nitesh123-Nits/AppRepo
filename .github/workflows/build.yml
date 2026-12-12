@@ -1,11 +1,11 @@
 name: Build native apps
 
-# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge, Paisa, Design Codex and AlgoDesk
+# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge, Paisa, Design Codex, AlgoDesk and SaveDesk
 # (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
     branches: [main]
-    paths: ['apps/**', 'native/**', 'scripts/**', '!scripts/market/**', '!scripts/algo/**', 'package*.json', '.github/workflows/build.yml']
+    paths: ['apps/**', 'native/**', 'java/**', 'scripts/**', '!scripts/market/**', '!scripts/algo/**', 'package*.json', '.github/workflows/build.yml']
   workflow_dispatch:
 
 permissions:
@@ -57,8 +57,8 @@ jobs:
       - name: Release notes
         run: |
           {
-          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk: $VERSION"
-          echo "Ten Android apps. Pick the APK:"
+          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · SaveDesk: $VERSION"
+          echo "Eleven Android apps. Pick the APK:"
           echo
           echo "| App | 📱 Android |"
           echo "|---|---|"
@@ -72,6 +72,7 @@ jobs:
           echo "| **Paisa** | \`Paisa-Android-$VERSION.apk\` |"
           echo "| **Design Codex** | \`Design-Codex-Android-$VERSION.apk\` |"
           echo "| **AlgoDesk** | \`AlgoDesk-Android-$VERSION.apk\` |"
+          echo "| **SaveDesk** | \`SaveDesk-Android-$VERSION.apk\` |"
           echo
           echo "**Install**"
           echo "- **Android:** open the APK on your phone → allow \"Install unknown apps\" → Install. Later versions install over it and keep your data."

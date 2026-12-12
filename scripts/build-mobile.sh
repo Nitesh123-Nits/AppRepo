@@ -35,6 +35,7 @@ JSON
       sed -i 's#</manifest>#    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
       sed -i 's#<application#<application android:requestLegacyExternalStorage="true"#' android/app/src/main/AndroidManifest.xml
     fi
+    if [ -d "native/android/$ID" ]; then node scripts/android-native.mjs "$ID" "$APPID"; fi
     sed -i "s/versionCode 1$/versionCode $CODE/; s/versionName \"1.0\"/versionName \"$VERSION\"/" android/app/build.gradle
     (cd android && chmod +x gradlew && if [ -n "${KS_PATH:-}" ]; then ./gradlew assembleRelease --no-daemon -q; else ./gradlew assembleDebug --no-daemon -q; fi)
     if [ -n "${KS_PATH:-}" ]; then

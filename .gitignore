@@ -2,7 +2,7 @@ node_modules/
 www/
 dist/
 out/
-android/
+/android/
 ios/
 assets/
 capacitor.config.json
