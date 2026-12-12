@@ -4,7 +4,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = $("#main");
 const KEY = "aahar.v2";
-let state = { profile: null, skin: null, fav: [], done: {}, swaps: {}, bought: [], food: "all", theme: "" };
+let state = { profile: null, skin: null, dosha: null, fav: [], done: {}, swaps: {}, bought: [], food: "all", theme: "" };
 try { const old = JSON.parse(localStorage.getItem("aahar.v1")) || {}; state = { ...state, profile: old.profile || null, skin: old.skin || null, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 // Page-level choices that need not survive a restart
@@ -34,6 +34,7 @@ const I = {
   back: '<path d="m14 18-6-6 6-6"/>',
   swap: '<path d="M4 8h13l-3.500-3.500M20 16H7l3.500 3.500"/>',
   alert: '<path d="M12 4 2.500 20h19zM12 10v4M12 17h.01"/>',
+  leaf: '<path d="M5 19C4 9 11 4 20 4c0 10-5 16-15 15zM5 19 14 10"/>',
   check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
 };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -99,6 +100,7 @@ const views = {
       ${head("Your goal", "#/explore/goal")}${rail(GOALS.map(x => cat("goal", x)).join(""))}
       ${head(`${SLOT_NAME[slot]} ideas`, "#/recipes")}${rail(RULES.pick("diet", "balanced", slot, state.food).slice(0, 10).map(r => card(r)).join(""))}
       ${head("For your health", "#/explore/condition")}${rail(CONDITIONS.map(x => cat("condition", x)).join(""))}
+      <a class="banner ayu" href="#/ayurveda"><div><small>Ayurveda</small><b>Dinacharya and home remedies</b><span>${season(new Date()).name} routine, ${REMEDIES.length} remedy guides, medicines with cautions</span></div>${bottle("#d9b26f", "jar")}</a>
       ${head("Popular diets", "#/explore/diet")}${rail(DIETS.filter(d => d.ev !== "none").map(x => cat("diet", x)).join(""))}
       ${head("Across India and the world", "#/explore/cuisine")}${rail(CUISINES.map(x => cat("cuisine", x)).join(""))}
       <a class="banner" href="#/skin"><div><small>Skin studio</small><b>A routine made for your skin type</b><span>Morning, night, weekly plan and Ayurveda-style care</span></div>${bottle("#f3b98a", "serum")}${bottle("#a9cfc0", "tube")}</a>
@@ -217,14 +219,40 @@ const views = {
       ${head("Concerns")}<div class="two">${CONCERNS.map(([n, w, c]) => panel(esc(n), `<p>${esc(w)}</p><p class="fine">${esc(c)}</p>`)).join("")}</div>
       ${head("Creams and ingredients")}<p class="fine">Examples sold in India, not endorsements. Check the current label and price.</p><div class="two">${PRODUCTS.map(([n, w, h, e], i) => `<section class="panel product">${bottle(["#a9cfc0", "#c9b8e6", "#f5d36b", "#f3b98a", "#f2a7a0"][i % 5], ["pump", "jar", "tube", "serum", "serum"][Math.min(i, 4)])}<div><h3>${esc(n)}</h3><p>${esc(w)} · ${esc(h)}</p><p class="fine">${esc(e)}</p></div></section>`).join("")}</div>
       ${head("Eat for your skin", "#/c/goal/skin", "Skin recipes")}${panel("", SKIN_FOOD.map(([a, b]) => `<p class="swap">${icon("check")}<span><b>${a}</b> · ${b}</span></p>`).join(""))}
-      <a class="banner" href="#/ayurveda"><div><small>Traditional care</small><b>Ayurveda-style masks and herbs</b><span>With evidence and safety labels</span></div>${bottle("#d9b26f", "jar")}</a>${DISCLAIMER}`;
+      <a class="banner" href="#/ayurveda/mask"><div><small>Traditional care</small><b>Ayurveda-style masks and herbs</b><span>With evidence and safety labels</span></div>${bottle("#d9b26f", "jar")}</a>${DISCLAIMER}`;
   },
-  ayurveda() {
-    return `${title("Traditional care", "Ayurveda-style rituals", "Pleasant extras alongside sunscreen and moisturiser. Most have little clinical evidence.")}
-      ${head("Home masks")}<div class="two">${MASKS.map(([n, who, ing, steps, care, col]) => `<section class="panel mask">${bottle(col, "jar")}<h3>${esc(n)}</h3><small>${esc(who)}</small><ul class="ticks">${ing.split("|").map(x => `<li>${esc(x)}</li>`).join("")}</ul><ol class="steps">${steps.split("|").map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="fine">${esc(care)}</p></section>`).join("")}</div>
-      ${head("Herbs and oils")}<div class="two">${AYUR.map(([n, e, h, c]) => panel(esc(n), `${ev(e)}<p>${esc(h)}</p><p class="fine">${esc(c)}</p>`)).join("")}</div>
-      ${head("By constitution (traditional idea)")}${panel("", AYUR_DOSHA.map(([n, v]) => `<p><b>${esc(n)}:</b> ${esc(v)}</p>`).join(""))}
-      ${panel("Never do this", `<ul class="cross">${NEVER.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`, "amber")}${DISCLAIMER}`;
+  ayurveda(tabArg) {
+    const tabs = [["routine", "Dinacharya"], ["season", "Seasons"], ["remedy", "Remedies"], ["herb", "Medicines"], ["dosha", "Prakriti"], ["mask", "Skin & hair"]];
+    const tab = tabs.some(t => t[0] === tabArg) ? tabArg : "routine";
+    let body;
+    if (tab === "routine") body = `<ol class="day-line">${DINCHARYA.map(d => `<li><time>${d.time}</time><div><b>${esc(d.name)}</b><small>${esc(d.sk)}</small><p>${esc(d.how)}</p>${d.care ? `<p class="care">${esc(d.care)}</p>` : ""}</div></li>`).join("")}</ol>
+      ${panel("For long desk days", `<ul class="ticks">${DESK.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
+      ${head("Ahara: how to eat")}<div class="two">${AHARA.map(([n, t]) => panel(esc(n), `<p>${esc(t)}</p>`)).join("")}</div>`;
+    if (tab === "season") { const now = season(new Date());
+      body = [now, ...RITU.filter(r => r !== now)].map(r => `<section class="panel season ${r.id}${r === now ? " now" : ""}"><small>${r === now ? "Now · " : ""}${r.months}</small><h3>${r.name}</h3><p>${esc(r.feel)}</p><div class="two"><div><b>Eat</b>${list(r.eat)}</div><div><b>Avoid</b>${list(r.avoid, "cross")}</div></div><p class="fine">${esc(r.routine)}</p></section>`).join(""); }
+    if (tab === "remedy") body = `<p class="count">Choose what is troubling you. Each guide says when home care is not enough.</p>${[...new Set(REMEDIES.map(r => r.group))].map(grp => `${head(grp)}<div class="tiles">${REMEDIES.filter(r => r.group === grp).map(r => `<a class="tile" href="#/remedy/${r.id}">${RECIPE[r.dishes[0]] ? img(RECIPE[r.dishes[0]]) : ""}<b>${esc(r.name)}</b></a>`).join("")}</div>`).join("")}`;
+    if (tab === "herb") body = `${warn("Tablets and powders are medicines. Take the dose on the label or from a registered Ayurvedic practitioner, and tell your doctor.")}<div class="two">${HERBS.map(herbCard).join("")}</div>`;
+    if (tab === "dosha") { const res = state.dosha, top = res && DOSHA[res[0].k];
+      body = `<p class="count">Prakriti is a traditional idea of constitution. It is not a medical test.</p>
+        ${res ? `<section class="targets"><small>Your leaning</small><div><b>${top.name}</b></div><span>${esc(top.trait)}</span><div class="bars">${res.map(x => `<p><span>${DOSHA[x.k].name}</span><b>${x.pct}%</b><i><u style="width:${x.pct}%"></u></i></p>`).join("")}</div></section>
+        <div class="two">${panel("Eat", list(top.eat))}${panel("Avoid", list(top.avoid, "cross"))}${panel("Routine", `<p>${esc(top.routine)}</p>`)}${panel("Movement", `<p>${esc(top.move)}</p>`)}</div>` : ""}
+        <details class="panel"${res ? "" : " open"}><summary>${res ? "Retake the quiz" : "Find your prakriti"}</summary><form id="dq">${PRAKRITI_Q.map(([q, a], i) => `<fieldset><legend>${esc(q)}</legend>${a.map((t, v) => `<label class="radio"><input type="radio" name="d${i}" value="${v}" required> ${esc(t)}</label>`).join("")}</fieldset>`).join("")}<button class="btn">See result</button></form></details>`; }
+    if (tab === "mask") body = `${head("Home masks")}<div class="two">${MASKS.map(([n, who, ing, steps, care, col]) => `<section class="panel mask">${bottle(col, "jar")}<h3>${esc(n)}</h3><small>${esc(who)}</small><ul class="ticks">${ing.split("|").map(x => `<li>${esc(x)}</li>`).join("")}</ul><ol class="steps">${steps.split("|").map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="fine">${esc(care)}</p></section>`).join("")}</div>
+      ${head("Herbs and oils for skin and hair")}<div class="two">${AYUR.map(([n, e, h, c]) => panel(esc(n), `${ev(e)}<p>${esc(h)}</p><p class="fine">${esc(c)}</p>`)).join("")}</div>
+      ${panel("Never do this", `<ul class="cross">${NEVER.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`, "amber")}`;
+    return `${title("Ayurveda", "Live in rhythm", "Daily routine, seasonal eating and traditional remedies, with honest cautions.")}
+      <div class="seg">${tabs.map(([v, t]) => `<a class="${v === tab ? "on" : ""}" href="#/ayurveda/${v}">${t}</a>`).join("")}</div>${body}
+      ${panel("Before you use any remedy", `<ul class="ticks">${AYU_SAFETY.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`, "amber")}${DISCLAIMER}`;
+  },
+  remedy(id) {
+    const r = REMEDIES.find(x => x.id === id); if (!r) return views.ayurveda("remedy");
+    const meds = r.meds.map(m => HERBS.find(h => h.id === m)).filter(Boolean), dishes = r.dishes.map(d => RECIPE[d]).filter(Boolean);
+    return `${title(r.group, esc(r.name), esc(r.about))}${warn(`<b>See a doctor:</b> ${esc(r.doc)}`)}
+      ${panel("Home care", `<ol class="steps">${r.home.map(h => `<li>${esc(h)}</li>`).join("")}</ol>`)}
+      <div class="two">${panel("Eat", list(r.eat))}${panel("Avoid", list(r.avoid, "cross"))}${panel("Daily habits", `<p>${esc(r.routine)}</p>`, "wide")}</div>
+      ${dishes.length ? head("What to cook") + rail(dishes.map(d => card(d)).join("")) : ""}
+      ${meds.length ? `${head("Traditional medicines and herbs")}<p class="fine">Options to discuss, not all to take together. Follow the label or your practitioner for dose.</p><div class="two">${meds.map(herbCard).join("")}</div>` : ""}
+      ${panel("Safety", `<ul class="ticks">${AYU_SAFETY.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`, "amber")}${DISCLAIMER}`;
   },
   about() {
     return `${title("About", "Sources and privacy")}${panel("Guidance drawn from", `<ul class="ticks">
@@ -232,7 +260,12 @@ const views = {
       <li><a href="https://pubmed.ncbi.nlm.nih.gov/19582986/" target="_blank" rel="noopener">Consensus BMI cut-offs for Asian Indians, 2009</a></li>
       <li><a href="https://pubmed.ncbi.nlm.nih.gov/39814628/" target="_blank" rel="noopener">Revised definition of obesity in Asian Indians, 2025</a></li>
       <li><a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf" target="_blank" rel="noopener">KDIGO 2024 kidney guideline</a></li>
-      <li><a href="https://www.aad.org/skin-care-basics/skin-care-tips-dermatologists-use" target="_blank" rel="noopener">American Academy of Dermatology skin care tips</a></li></ul>`)}
+      <li><a href="https://www.aad.org/skin-care-basics/skin-care-tips-dermatologists-use" target="_blank" rel="noopener">American Academy of Dermatology skin care tips</a></li>
+      <li><a href="https://vikaspedia.in/health/ayush/ayurveda-1/a-healthy-daily-routine" target="_blank" rel="noopener">CCRAS / Ministry of AYUSH daily routine</a></li>
+      <li><a href="https://vikaspedia.in/health/ayush/ayush-iec-material-for-frontline-workers/preventive-and-promotive-measures-in-ayush-for-healthy-living" target="_blank" rel="noopener">Ministry of AYUSH seasonal regimen</a></li>
+      <li><a href="https://nccih.nih.gov/health/ashwagandha" target="_blank" rel="noopener">NCCIH: ashwagandha safety</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/35037744/" target="_blank" rel="noopener">Giloy and liver injury, Indian multicentre study</a></li>
+      <li><a href="https://www.fda.gov/drugs/information-consumers-and-patients-drugs/fda-warns-about-heavy-metal-poisoning-associated-certain-unapproved-ayurvedic-drug-products" target="_blank" rel="noopener">FDA: heavy metals in some Ayurvedic products</a></li></ul>`)}
       ${panel("About the content", `<p>Recipes, guides and illustrations were made for this app. Nutrition values are estimates from typical ingredient averages. No clinician has reviewed the content. Your details are stored only on this device.</p><button class="btn ghost" id="reset">Delete my data</button>`)}`;
   },
 };
@@ -240,6 +273,12 @@ function meal(m, label, o = {}) {
   const r = m.recipe;
   return `<article class="meal${o.done ? " done" : ""}"><a href="#/r/${r.id}">${img(r)}</a><a class="info" href="#/r/${r.id}"><small>${label}</small><b>${esc(r.name)}</b><span>${m.x !== 1 ? m.x + "× serving · " : ""}${Math.round(r.kcal * m.x)} kcal · ${Math.round(r.p * m.x)} g protein</span></a>
     ${"done" in o ? `<div class="act"><button data-done="${m.slot}" class="${o.done ? "on" : ""}" aria-label="Mark as eaten">${icon("check")}</button>${o.swap ? `<button data-swap="${m.slot}" aria-label="Swap this meal">${icon("swap")}</button>` : ""}</div>` : ""}</article>`;
+}
+// Flags medicines that clash with conditions saved in the user's plan.
+function herbCard(h) {
+  const clash = (state.profile?.conditions || []).filter(c => h.not.includes(c)).map(c => CONDITIONS.find(x => x.id === c).name);
+  return `<section class="panel herb${clash.length ? " clash" : ""}">${bottle(/Tablet|tablet/.test(h.form) ? "#c9b8e6" : /Powder|Husk|Seeds/.test(h.form) ? "#d9b26f" : "#a9cfc0", /^(Tablet)/.test(h.form) ? "pump" : "jar")}<h3>${esc(h.name)}</h3><small>${esc(h.form)}</small>${ev(h.ev)}
+    ${clash.length ? `<p class="stop">Not suitable for you: ${esc(clash.join(", "))}</p>` : ""}<p><b>Used for:</b> ${esc(h.use)}</p><p><b>Usually taken:</b> ${esc(h.how)}</p><p class="fine"><b>Cautions:</b> ${esc(h.care)}</p></section>`;
 }
 function results() {
   const q = ui.q.trim().toLowerCase();
@@ -265,7 +304,7 @@ function face(type) {
   return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="#eab892"/><path d="M8 32C6 4 58 4 56 32 50 18 40 15 32 14c-9 1-19 6-24 18z" fill="#3d2a22"/>${mark}<path d="M22 31q3-3 6 0M36 31q3-3 6 0M26 45q6 5 12 0" stroke="#3d2a22" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 }
 
-const NAV = [["", "home", "Home"], ["explore", "grid", "Explore"], ["recipes", "book", "Recipes"], ["plan", "cal", "My plan"], ["skin", "drop", "Skin"]];
+const NAV = [["", "home", "Home"], ["explore", "grid", "Explore"], ["recipes", "book", "Recipes"], ["plan", "cal", "My plan"], ["skin", "drop", "Skin"], ["ayurveda", "leaf", "Ayurveda"]];
 let lastRoute = "";
 function render() {
   const [name = "", a, b] = location.hash.replace(/^#\/?/, "").split("/");
@@ -273,7 +312,7 @@ function render() {
   if (fresh) { lastRoute = route; if (name === "c") { ui.tab = "options"; ui.slot = "l"; } if (name === "r") ui.servings = 1; if (name === "recipes") ui.limit = 24; }
   const scrolls = fresh ? [] : $$(".seg,.chips").map(e => e.scrollLeft);
   main.innerHTML = (views[name || "home"] || views.home)(a, b);
-  const section = { c: "explore", r: "recipes", ayurveda: "skin" }[name] || name;
+  const section = { c: "explore", r: "recipes", remedy: "ayurveda" }[name] || name;
   $("#nav").innerHTML = NAV.map(([r, i, t]) => `<a href="#/${r}" class="${r === section ? "on" : ""}">${icon(i)}<span>${t}</span></a>`).join("");
   $("#back").hidden = !name;
   if (fresh) window.scrollTo(0, 0); else $$(".seg,.chips").forEach((e, i) => e.scrollLeft = scrolls[i] || 0);
@@ -286,6 +325,7 @@ function bind() {
   if (pf) pf.onsubmit = e => { e.preventDefault(); const f = new FormData(pf);
     state.profile = { sex: f.get("sex"), age: +f.get("age"), cm: +f.get("cm"), kg: +f.get("kg"), activity: f.get("activity"), goal: f.get("goal"), food: f.get("food"), cuisine: f.get("cuisine"), conditions: f.getAll("conditions"), avoid: f.getAll("avoid") };
     state.swaps = {}; state.done = {}; save(); render(); window.scrollTo(0, 0); };
+  const dq = $("#dq"); if (dq) dq.onsubmit = e => { e.preventDefault(); state.dosha = prakriti([...new FormData(dq).values()]); save(); render(); window.scrollTo(0, 0); };
   const qz = $("#quiz"); if (qz) qz.onsubmit = e => { e.preventDefault(); state.skin = ENGINE.skinType([...new FormData(qz).values()]); save(); render(); };
 }
 main.addEventListener("click", e => {

@@ -77,6 +77,20 @@ test("grocery list adds up quantities", () => {
   const rice = Object.values(groceries([{ recipe: r, x: 1 }, { recipe: r, x: 2 }])).flat().find(i => i.key === "rice");
   assert.equal(rice.grams, 180);
 });
+test("ayurveda: links resolve, every remedy says when to see a doctor, risky herbs are flagged", () => {
+  const herbs = new Set(HERBS.map(h => h.id));
+  for (const r of REMEDIES) {
+    assert.ok(r.doc.length > 20 && r.home.length >= 2, r.id);
+    for (const m of r.meds) assert.ok(herbs.has(m), `${r.id} -> ${m}`);
+    for (const d of r.dishes) assert.ok(RECIPE[d], `${r.id} -> ${d}`);
+  }
+  for (const h of HERBS) for (const c of h.not) assert.ok(CONDITIONS.some(x => x.id === c), `${h.id} -> ${c}`);
+  for (const id of ["ashwagandha", "neem", "giloy", "mulethi", "guggulu"]) assert.ok(HERBS.find(h => h.id === id).not.includes("pregnancy"), id);
+  assert.equal(season(new Date(2026, 11, 12)).id, "hemant");
+  assert.equal(season(new Date(2026, 0, 5)).id, "hemant");
+  assert.equal(season(new Date(2026, 4, 20)).id, "grishma");
+  assert.equal(prakriti(["1", "1", "0"])[0].k, "pitta");
+});
 test("skin quiz: any reactivity wins", () => {
   assert.equal(skinType(["oily", "oily", "dry"]), "oily");
   assert.equal(skinType(["oily", "oily", "sensitive"]), "sensitive");
