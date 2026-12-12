@@ -54,7 +54,7 @@ test('Donchian uses only prior bars (no look-ahead)', () => {
 test('Zerodha delivery charges on a ₹1,00,000 buy', () => {
   const c = E.charges('BUY', 100000, 'CNC');
   close(c.stt, 100); close(c.stamp, 15); close(c.brokerage, 0); assert.equal(c.dp, 0);
-  close(c.txn, 2.97); close(c.sebi, 0.1); close(c.gst, 0.18 * (2.97 + 0.1));
+  close(c.txn, 3.07); close(c.sebi, 0.1); close(c.gst, 0.18 * (3.07 + 0.1));
   const s = E.charges('SELL', 100000, 'CNC'); close(s.dp, 15.34); close(s.stamp, 0);
   const m = E.charges('BUY', 100000, 'MIS'); close(m.brokerage, 20); close(m.stt, 0); close(m.stamp, 3);
   const ms = E.charges('SELL', 10000, 'MIS'); close(ms.brokerage, 3); close(ms.stt, 2.5);

@@ -249,13 +249,13 @@
 
   /* ------------------------------------------------------------------ costs (Zerodha equity, NSE) */
   // Delivery: ₹0 brokerage, STT 0.1% both sides, stamp 0.015% buy. Intraday: 0.03% or ₹20 (lower), STT 0.025% sell,
-  // stamp 0.003% buy. Both: NSE txn 0.00297%, SEBI ₹10/crore, GST 18% on brokerage+txn+SEBI. DP ₹15.34 per delivery sell.
+  // stamp 0.003% buy. Both: NSE txn 0.00307% (zerodha.com/charges, Dec 2026), SEBI ₹10/crore, GST 18% on brokerage+txn+SEBI. DP ₹15.34 per delivery sell.
   function charges(side, value, product, on = true) {
     if (!on || value <= 0) return { total: 0 };
     const mis = product === 'MIS';
     const brokerage = mis ? Math.min(20, value * 0.0003) : 0;
     const stt = mis ? (side === 'SELL' ? value * 0.00025 : 0) : value * 0.001;
-    const txn = value * 0.0000297, sebi = value * 1e-6;
+    const txn = value * 0.0000307, sebi = value * 1e-6;
     const stamp = side === 'BUY' ? value * (mis ? 0.00003 : 0.00015) : 0;
     const gst = 0.18 * (brokerage + txn + sebi);
     const dp = !mis && side === 'SELL' ? 15.34 : 0;
