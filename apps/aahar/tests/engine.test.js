@@ -91,6 +91,15 @@ test("ayurveda: links resolve, every remedy says when to see a doctor, risky her
   assert.equal(season(new Date(2026, 4, 20)).id, "grishma");
   assert.equal(prakriti(["1", "1", "0"])[0].k, "pitta");
 });
+test("every recipe has a full method, timings and a tip; no unflagged garlic or onion", () => {
+  assert.equal(Object.keys(METHODS).length, RECIPES.length);
+  for (const r of RECIPES) {
+    assert.ok(r.method.length >= 4, r.id);
+    assert.ok(r.method.every(s => s.length > 3) && r.tip.length > 10, r.id);
+    assert.ok(Number.isFinite(r.prep) && Number.isFinite(r.cook) && Number.isFinite(r.wait) && r.prep + r.cook > 0, r.id);
+    if (!r.has("O")) assert.ok(!/garlic|onion/i.test(r.method.join(" ").replace(/(without|no) onion( or garlic)?|in place of onion/gi, "")), r.id);
+  }
+});
 test("skin quiz: any reactivity wins", () => {
   assert.equal(skinType(["oily", "oily", "dry"]), "oily");
   assert.equal(skinType(["oily", "oily", "sensitive"]), "sensitive");

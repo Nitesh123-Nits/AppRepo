@@ -43,7 +43,10 @@ const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const EV = { strong: "Strong evidence", moderate: "Moderate evidence", limited: "Traditional / limited", none: "Not recommended" };
 const ev = l => `<span class="ev ev-${l}">${EV[l]}</span>`;
 const dot = r => `<i class="dot ${r.type === 3 ? "nv" : r.type === 2 ? "eg" : ""}" title="${r.type === 3 ? "Non-vegetarian" : r.type === 2 ? "Contains egg" : r.type === 1 ? "Vegetarian" : "Vegan"}"></i>`;
-const card = (r, x = 1) => `<a class="rcard" href="#/r/${r.id}">${img(r)}<div>${dot(r)}<h3>${esc(r.name)}</h3><p><b>${Math.round(r.kcal * x)}</b> kcal<span><b>${Math.round(r.p * x)} g</b> protein</span></p></div></a>`;
+const card = (r, x = 1) => `<a class="rcard" href="#/r/${r.id}">${img(r)}<div>${dot(r)}<h3>${esc(r.name)}</h3><p><b>${Math.round(r.kcal * x)}</b> kcal<span><b>${Math.round(r.p * x)} g</b> protein</span><span>${mins(r.prep + r.cook)}</span></p></div></a>`;
+const mins = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`;
+const level = r => r.prep + r.cook <= 25 ? "Easy" : r.prep + r.cook <= 55 ? "Medium" : "Takes time";
+const yt = q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 const cat = (kind, x) => `<a class="cat" href="#/c/${kind}/${x.id}">${img(cover(kind, x.id))}<span><b>${esc(x.name)}</b></span></a>`;
 const rail = items => `<div class="rail">${items}</div>`;
 const head = (title, href, label = "See all") => `<div class="shead"><h2>${title}</h2>${href ? `<a href="${href}">${label}</a>` : ""}</div>`;
@@ -101,6 +104,7 @@ const views = {
       ${head(`${SLOT_NAME[slot]} ideas`, "#/recipes")}${rail(RULES.pick("diet", "balanced", slot, state.food).slice(0, 10).map(r => card(r)).join(""))}
       ${head("For your health", "#/explore/condition")}${rail(CONDITIONS.map(x => cat("condition", x)).join(""))}
       <a class="banner ayu" href="#/ayurveda"><div><small>Ayurveda</small><b>Dinacharya and home remedies</b><span>${season(new Date()).name} routine, ${REMEDIES.length} remedy guides, medicines with cautions</span></div>${bottle("#d9b26f", "jar")}</a>
+      <a class="banner watchb" href="#/watch"><div><small>Videos</small><b>Learn from good cooks</b><span>Indian, sattvic, Japanese, Chinese, Mediterranean and more</span></div><span class="play">▶</span></a>
       ${head("Popular diets", "#/explore/diet")}${rail(DIETS.filter(d => d.ev !== "none").map(x => cat("diet", x)).join(""))}
       ${head("Across India and the world", "#/explore/cuisine")}${rail(CUISINES.map(x => cat("cuisine", x)).join(""))}
       <a class="banner" href="#/skin"><div><small>Skin studio</small><b>A routine made for your skin type</b><span>Morning, night, weekly plan and Ayurveda-style care</span></div>${bottle("#f3b98a", "serum")}${bottle("#a9cfc0", "tube")}</a>
@@ -143,7 +147,8 @@ const views = {
     return `${hero}${caution}<div class="tabs">${[["options", "Meal options"], ["week", "7-day plan"], ["shop", "Groceries"], ["guide", "Guide"]].map(([v, t]) => `<button class="${ui.tab === v ? "on" : ""}" data-set="tab" data-v="${v}">${t}</button>`).join("")}</div>${body}${DISCLAIMER}`;
   },
   recipes() {
-    return `${title("Recipe library", "What shall we cook?", `${RECIPES.length} dishes with quantities and method.`)}
+    return `${title("Recipe library", "What shall we cook?", `${RECIPES.length} dishes with quantities, timings and full method.`)}
+      <p class="count"><a href="#/watch">▶ Cooking video channels</a></p>
       <label class="search">${icon("search")}<input id="q" type="search" placeholder="Search dish or ingredient: paneer, ragi, fish…" value="${esc(ui.q)}" aria-label="Search recipes"></label>
       ${chips("rslot", [["", "Any meal"], ...ENGINE.SLOTS.map(([k, n]) => [k, n])], ui.rslot)}
       ${chips("food", FOODS_PREF, state.food)}
@@ -164,11 +169,18 @@ const views = {
       <section class="macros"><div class="ring" style="background:${ring}"><span><b>${r.kcal}</b>kcal</span></div>
         <ul><li class="p"><b>${r.p} g</b>Protein</li><li class="c"><b>${r.c} g</b>Carbs</li><li class="f"><b>${r.f} g</b>Fat</li><li><b>${r.fib} g</b>Fibre</li></ul></section>
       <p class="fine">Per serving, estimated from ingredient averages.</p>
+      <dl class="times"><div><dt>Prep</dt><dd>${mins(r.prep)}</dd></div><div><dt>Cook</dt><dd>${r.cook ? mins(r.cook) : "No cooking"}</dd></div>${r.wait ? `<div><dt>Soak / rest</dt><dd>${mins(r.wait)}</dd></div>` : ""}<div><dt>Total</dt><dd>${mins(r.prep + r.cook + r.wait)}</dd></div><div><dt>Level</dt><dd>${level(r)}</dd></div></dl>
       ${panel("", `<div class="shead"><h3>Ingredients</h3><div class="step"><button data-serv="-1" aria-label="Fewer servings">−</button><b>${n} serving${n > 1 ? "s" : ""}</b><button data-serv="1" aria-label="More servings">+</button></div></div>
         <ul class="ings">${r.items.map(({ key, g: grams }) => `<li><i style="background:${ING[key].color}"></i><span>${esc(ING[key].name)}</span><small>${measure(ING[key], grams * n)}</small></li>`).join("")}</ul>`)}
-      ${panel("Method", `<ol class="steps">${r.method.map(m => `<li>${esc(m)}</li>`).join("")}</ol>`)}
+      ${panel("How to make it", `<ol class="steps">${r.method.map(m => `<li>${esc(m)}</li>`).join("")}</ol><p class="tip"><b>Cook's tip:</b> ${esc(r.tip)}</p><p class="fine">Steps also use everyday pantry items such as salt, oil and aromatics; check those for allergies. Bigger batches can take longer.</p>`)}
+      <a class="watch" href="${yt(r.name + " healthy recipe")}" target="_blank" rel="noopener"><span>▶</span><div><b>Watch videos for this dish</b><small>Opens a YouTube search. Videos may use other ingredients.</small></div></a>
       ${swaps.length ? panel("Ingredient alternatives", swaps.map(k => `<p class="swap">${icon("swap")}<span><b>${esc(ING[k].name)}</b> → ${esc(SWAPS[k])}</span></p>`).join("") + `<p class="fine">A swap can change allergens and suitability for a diet.</p>`) : ""}
       ${head("Similar dishes to have instead")}${rail(similar.map(o => card(o)).join(""))}`;
+  },
+  watch() {
+    return `${title("Watch and learn", "Cooking channels", "Channels by cuisine and style. Each opens on YouTube.")}
+      ${CHANNELS.map(([grp, items]) => `${head(grp)}<div class="two">${items.map(([n, about]) => `<a class="watch" href="${yt(n + " healthy recipes")}" target="_blank" rel="noopener"><span>▶</span><div><b>${esc(n)}</b><small>${esc(about)}</small></div></a>`).join("")}</div>`).join("")}
+      <p class="fine">These are independent channels, not part of Aahar. Not every video on them is healthy or suits your diet, so check ingredients, oil, sugar and salt.</p>`;
   },
   plan() {
     const p = state.profile || { sex: "male", age: 26, cm: 170, kg: 70, activity: "sedentary", goal: "longevity", food: "veg", cuisine: "indian", conditions: [], avoid: [] };
@@ -312,7 +324,7 @@ function render() {
   if (fresh) { lastRoute = route; if (name === "c") { ui.tab = "options"; ui.slot = "l"; } if (name === "r") ui.servings = 1; if (name === "recipes") ui.limit = 24; }
   const scrolls = fresh ? [] : $$(".seg,.chips").map(e => e.scrollLeft);
   main.innerHTML = (views[name || "home"] || views.home)(a, b);
-  const section = { c: "explore", r: "recipes", remedy: "ayurveda" }[name] || name;
+  const section = { c: "explore", r: "recipes", remedy: "ayurveda", watch: "recipes" }[name] || name;
   $("#nav").innerHTML = NAV.map(([r, i, t]) => `<a href="#/${r}" class="${r === section ? "on" : ""}">${icon(i)}<span>${t}</span></a>`).join("");
   $("#back").hidden = !name;
   if (fresh) window.scrollTo(0, 0); else $$(".seg,.chips").forEach((e, i) => e.scrollLeft = scrolls[i] || 0);
