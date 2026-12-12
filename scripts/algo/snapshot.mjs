@@ -43,7 +43,8 @@ for (const sym of all) {
       const { meta, bars } = await chart(sym, U.TF[tf].iv, range);
       writeFileSync(`${OUT}/c/${U.fileKey(sym)}_${tf}.json`, JSON.stringify({ sym, tf, at: Date.now(), ...bars }));
       entry.tfs.push(tf);
-      if (tf === '1d') Object.assign(entry, { ltp: meta.regularMarketPrice, prev: meta.chartPreviousClose ?? meta.previousClose, high: meta.regularMarketDayHigh, low: meta.regularMarketDayLow, at: meta.regularMarketTime });
+      // previous close = the daily bar before the latest one (chartPreviousClose is the close before the whole 10y range)
+      if (tf === '1d') Object.assign(entry, { ltp: meta.regularMarketPrice ?? bars.c.at(-1), prev: bars.c.at(-2), high: meta.regularMarketDayHigh, low: meta.regularMarketDayLow, at: meta.regularMarketTime });
       ok++;
     } catch (e) { fail++; console.log(`  ${sym} ${tf}: ${e.message}`); }
     await new Promise(s => setTimeout(s, 150));

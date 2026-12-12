@@ -55,6 +55,15 @@
     return last.t + U.TF[tf].ms <= now + 1000 ? cs : cs.slice(0, -1);
   }
 
+  // Previous session's close from the candles themselves: the last candle of an earlier IST day (daily: the bar before the last).
+  // (Yahoo's chartPreviousClose is the close before the start of the requested RANGE, so it's only "yesterday" for range=1d.)
+  function prevClose(cs) {
+    if (cs.length < 2) return null;
+    const day = t => new Date(t + 330 * 60000).toISOString().slice(0, 10), last = day(cs[cs.length - 1].t);
+    for (let i = cs.length - 2; i >= 0; i--) if (day(cs[i].t) !== last) return cs[i].c;
+    return null;
+  }
+
   /* ---------------- sources ---------------- */
   async function yahoo(sym, tf, range) {
     const T = U.TF[tf]; let err;
@@ -65,7 +74,7 @@
         const q = r.indicators.quote[0], cs = [];
         r.timestamp.forEach((t, i) => { if (q.close[i] != null && q.open[i] != null) cs.push({ t: t * 1000, o: q.open[i], h: q.high[i], l: q.low[i], c: q.close[i], v: q.volume[i] || 0 }); });
         const m = r.meta;
-        return { cs, quote: { ltp: m.regularMarketPrice, prev: m.chartPreviousClose ?? m.previousClose, high: m.regularMarketDayHigh, low: m.regularMarketDayLow, name: m.longName || m.shortName, at: (m.regularMarketTime || 0) * 1000 }, source: 'Yahoo live' };
+        return { cs, quote: { ltp: m.regularMarketPrice ?? cs.at(-1)?.c, prev: prevClose(cs) ?? m.previousClose, high: m.regularMarketDayHigh, low: m.regularMarketDayLow, name: m.longName || m.shortName, at: (m.regularMarketTime || 0) * 1000 }, source: 'Yahoo live' };
       } catch (e) { err = e; }
     }
     throw err;
@@ -144,7 +153,7 @@
     for (const f of tries) { try { res = await f(); if (res.cs.length) break; } catch (e) { errs.push(e.message); res = null; } }
     if (res) {
       res.at = Date.now(); res.closed = closedOnly(res.cs, tf);
-      if (!res.quote) { const l = res.cs.at(-1), daily = tf === '1d' ? res.cs.at(-2) : null; res.quote = { ltp: l.c, prev: daily?.c }; }
+      if (!res.quote) res.quote = { ltp: res.cs.at(-1).c, prev: prevClose(res.cs) };
       mem.set(key, res); KV.set(key, { cs: res.cs.slice(-3000), quote: res.quote, source: res.source, at: res.at });
       return res;
     }
@@ -167,5 +176,5 @@
   }
   async function saveCSV(name, text) { const cs = parseCSV(text); const id = name.replace(/\.[^.]+$/, '').replace(/[^\w-]/g, '_').slice(0, 24) || 'data'; await KV.set('csv:' + id, { cs, at: Date.now(), name }); return { id: 'CSV:' + id, n: cs.length }; }
 
-  root.Data = { KV, candles, quotes, snapshotIndex, marketState, closedOnly, demo, parseCSV, saveCSV, isNative };
+  root.Data = { KV, prevClose, candles, quotes, snapshotIndex, marketState, closedOnly, demo, parseCSV, saveCSV, isNative };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -185,3 +185,14 @@ test('100% sizing never overdraws cash', () => {
   let ok = true; for (const t of r.trades) { const cost = t.entry * t.qty; if (cost > 100000 * 3) ok = false; }
   assert.ok(ok); assert.ok(r.trades.length > 0);
 });
+
+test('data: previous close comes from the prior IST session', () => {
+  globalThis.Universe = require('../js/universe.js');
+  require('../js/data.js'); const D = globalThis.Data;
+  const cs = intraday(3), lastDay = E.dayKey(cs.at(-1).t);
+  const prior = cs.filter(c => E.dayKey(c.t) !== lastDay).at(-1);
+  assert.equal(D.prevClose(cs), prior.c);
+  const d = daily(10); assert.equal(D.prevClose(d), d.at(-2).c);
+  const csv = D.parseCSV('Date,Open,High,Low,Close,Volume\n01-02-2024,10,11,9,10.5,100\n02-02-2024,10.5,12,10,11,200\n05-02-2024,11,11.5,10,10.2,150');
+  assert.equal(csv.length, 3); assert.equal(E.dayKey(csv[0].t), '2024-02-01'); assert.equal(csv[2].c, 10.2);
+});
