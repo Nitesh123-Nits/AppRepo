@@ -28,7 +28,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir site && cp -r apps/storefront apps/kirana-khata apps/chuckle-chisel apps/gyan-kosh apps/ai-engineering apps/glow-grow apps/backend-forge apps/design-codex apps/algo-desk apps/save-desk apps/devstop apps/aahar site/
-          rm -rf site/gyan-kosh/tools site/gyan-kosh/content site/ai-engineering/tools site/glow-grow/tools site/backend-forge/tools site/design-codex/tools site/algo-desk/tests site/save-desk/tests site/aahar/tests
+          rm -rf site/gyan-kosh/tools site/gyan-kosh/content site/ai-engineering/tools site/glow-grow/tools site/backend-forge/tools site/design-codex/tools site/algo-desk/tests site/save-desk/tests site/aahar/tests site/aahar/tools
           touch site/.nojekyll
           echo '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=kirana-khata/"><title>Apps</title>' > site/index.html
       - uses: actions/configure-pages@v5

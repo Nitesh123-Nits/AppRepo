@@ -73,3 +73,22 @@ g.AYUR_DOSHA = [
 ];
 g.NEVER = ["Lemon or lime on skin (burns and dark patches in sunlight)","Baking soda, toothpaste or raw garlic on pimples","Unlabelled 'herbal' fairness creams (may hide steroids or mercury)","Replacing sunscreen with any home remedy"];
 })(typeof globalThis !== "undefined" ? globalThis : this);
+(g => {
+// Weekly rhythm of actives: Mon..Sun
+g.SKIN_WEEK = {
+  oily: ["Salicylic acid","Niacinamide","Adapalene / retinol","Niacinamide","Salicylic acid","Clay mask","Rest: cleanse + moisturise"],
+  dry: ["Ceramide cream","Hyaluronic acid","Gentle retinol","Ceramide cream","Lactic acid","Hydrating mask","Rest: rich moisturiser"],
+  combination: ["Salicylic acid (T-zone)","Niacinamide","Retinol","Niacinamide","Salicylic acid (T-zone)","Clay mask (T-zone)","Rest"],
+  normal: ["Retinol","Moisturise","Retinol","Moisturise","Retinol","Gentle exfoliation","Rest"],
+  sensitive: ["Barrier cream","Barrier cream","Panthenol","Barrier cream","Panthenol","Barrier cream","Rest"],
+};
+// name, for, ingredients, steps, caution, colour
+g.MASKS = [
+ ["Multani mitti & rose water","Oily, combination","1 tbsp multani mitti|1–2 tbsp rose water","Mix to a smooth paste|Apply a thin layer, avoiding eyes|Rinse after 8–10 minutes, before it cracks|Moisturise","Skip on dry or sensitive skin.","#b98a5e"],
+ ["Curd & honey","Dry, normal","1 tbsp fresh curd|1 tsp honey","Stir together|Apply for 10 minutes|Rinse with cool water|Moisturise","Patch test; skip with dairy or bee allergy.","#f1d9a4"],
+ ["Aloe & cucumber cooler","Sensitive, sun-warmed skin","2 tbsp aloe gel|2 tbsp grated cucumber","Blend until smooth|Chill 10 minutes|Apply for 10–15 minutes|Rinse gently","Patch test first. Not for blistered burns.","#a9d18e"],
+ ["Besan & curd ubtan","Normal, oily","1 tbsp besan|1 tbsp curd|a pinch of turmeric","Make a soft paste|Apply and leave 8 minutes|Wet your fingers and lift off without scrubbing|Rinse and moisturise","Do not rub over pimples.","#e4b84a"],
+ ["Oat soothing mask","Sensitive, dry","1 tbsp ground oats|2 tbsp warm water","Soak 5 minutes|Apply the creamy paste|Rinse after 10 minutes","Stop if it stings.","#d9c6a0"],
+];
+g.SKIN_FOOD = [["Vitamin C","amla, guava, citrus, capsicum"],["Carotenoids","carrot, papaya, pumpkin, greens"],["Healthy fats","walnut, flax, fish, seeds"],["Protein","dal, paneer, curd, eggs"],["Water","steady sips through the day"]];
+})(typeof globalThis !== "undefined" ? globalThis : this);

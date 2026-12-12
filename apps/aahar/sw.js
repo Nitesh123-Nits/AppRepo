@@ -1,6 +1,7 @@
 // Offline support. Bump VERSION when shipping changes.
-const VERSION = "aahar-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./css/app.css", ...["diets", "conditions", "goals", "cuisines", "foods", "skin", "engine", "app"].map(f => `./js/${f}.js`), "./icons/icon.svg", "./icons/icon-192.png"];
+const VERSION = "aahar-v2";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./css/app.css", "./fonts/fraunces.woff2", "./fonts/jakarta.woff2",
+  ...["diets", "conditions", "goals", "cuisines", "skin", "ingredients", "recipes-breakfast", "recipes-mains", "recipes-small", "recipes-special", "recipes-regional", "model", "rules", "engine", "app"].map(f => `./js/${f}.js`), "./icons/icon.svg", "./icons/icon-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("aahar-") && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
