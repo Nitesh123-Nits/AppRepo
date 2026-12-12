@@ -288,6 +288,8 @@ figure.diagram .svgv { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
+<link rel="stylesheet" href="listen.css">
+<style>:root { --lx-card: var(--surface); --lx-ink: var(--ink); --lx-mute: var(--muted); --lx-accent: var(--accent); --lx-on: var(--accent-ink); --lx-line: var(--line); } #toTop { margin-bottom: 62px; } body.lx-on #toTop { margin-bottom: 150px; }</style>
 </head>
 <body>
 <header class="bar" id="bar">
@@ -302,6 +304,7 @@ figure.diagram .svgv { display: none; }
 <button class="totop" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
 <div id="overlay"></div>
 
+<script src="listen.js"></script>
 <script>
 const BOOK = __DATA__;
 const VERSION = "__VERSION__";
@@ -506,7 +509,7 @@ addEventListener("scroll", onScroll, { passive: true });
 
 // swipe between chapters
 let sx = null, sy = null;
-addEventListener("touchstart", e => { if (e.touches.length === 1 && !$("#overlay").innerHTML && !e.target.closest(".tbl,pre")) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+addEventListener("touchstart", e => { if (e.touches.length === 1 && !$("#overlay").innerHTML && !e.target.closest(".tbl,pre,.lx-sheet,.lx-bar")) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
 addEventListener("touchend", e => {
   if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
   if (Math.abs(dx) < 90 || Math.abs(dy) > 50 || !inChapter()) return;
@@ -521,6 +524,14 @@ addEventListener("keydown", e => {
 
 addEventListener("hashchange", route);
 route();
+const audioIds = [...BOOK.front, ...allIds, ...BOOK.back];
+Listen.init({
+  app: "aieng",
+  items: () => audioIds.map(id => ({ id, title: CH[byId[id]].title, group: partOf(id)?.title || (BOOK.front.includes(id) ? "Start here" : "Appendix") })),
+  currentId: () => (inChapter() ? location.hash.slice(1) : null),
+  open: go,
+  root: () => (inChapter() && $(".prose") ? $("#app") : null)
+});
 if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
 </script>
 </body>

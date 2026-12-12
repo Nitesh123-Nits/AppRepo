@@ -4,7 +4,7 @@ from build_pdf import code_css, TITLE, SUB, TAG, AUTHOR
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "out", "pwa")
-VERSION = "v2-2026-12-10"
+VERSION = "v3-2026-12-12"
 
 def plain(h): return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 
@@ -35,7 +35,7 @@ def main():
                     {"src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
     json.dump(manifest, open(os.path.join(OUT, "manifest.webmanifest"), "w"), indent=1)
     sw = f"""const CACHE='ai-eng-{VERSION}';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./Lora-Variable.ttf','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png'];
+const ASSETS=['./','./index.html','./manifest.webmanifest','./listen.js','./listen.css','./Lora-Variable.ttf','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png'];
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));}});
 self.addEventListener('fetch',e=>{{if(e.request.method!=='GET')return;

@@ -192,6 +192,7 @@
         </div>
         ${h2s.length > 2 ? `<details class="outline"><summary>In this chapter <span class="tiny">${h2s.filter(h => h.d === 2).length} sections</span></summary><ol>${h2s.map(h => `<li class="h${h.d}"><a href="#/c/${id}/${h.id}">${esc(h.t)}</a></li>`).join("")}</ol></details>` : ""}
       </div>
+      ${window.SCENES[id] ? `<div id="vx"></div>` : ""}
       <div class="prose" id="prose">${c.html}</div>
       <div class="card done-box">
         ${isDone(id) ? `<div class="muted small">You've completed this chapter.</div>` : `<button class="btn pri" id="done-bot">${icon("check")}Mark as done${next ? " & continue" : ""}</button>`}
@@ -211,10 +212,32 @@
       try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; } catch { b.textContent = "Select & copy"; }
       setTimeout(() => (b.textContent = "Copy"), 1500);
     });
+    if (window.SCENES[id]) window.CodexVideo.mount($("#vx"), id, { autoplay: anchor === "video" && videoChain, onFinished: () => nextVideo(id) });
     renderDiagrams();
-    if (anchor) { const el = document.getElementById(anchor); if (el) setTimeout(() => el.scrollIntoView(), 30); }
+    if (anchor === "video") setTimeout(() => $("#vx")?.scrollIntoView(), 30);
+    else if (anchor) { const el = document.getElementById(anchor); if (el) setTimeout(() => el.scrollIntoView(), 30); }
     else if (S.pos[id] && !isDone(id)) setTimeout(() => scrollTo(0, S.pos[id]), 30);
     else scrollTo(0, 0);
+  }
+
+  // ---------- Videos ----------
+  let videoChain = false; // "Play all": move on to the next video when one finishes
+  const videoIds = () => order.filter(id => window.SCENES[id]);
+  function nextVideo(id) {
+    const ids = videoIds(), n = ids[ids.indexOf(id) + 1];
+    if (videoChain && n) go(`#/c/${n}/video`);
+  }
+  function videos() {
+    const groups = parts.map(p => ({ p, ids: p.chapters.filter(id => window.SCENES[id]) })).filter(g => g.ids.length);
+    main.innerHTML = `<div class="stack"><div><div class="kicker">Watch</div><h1 style="margin-top:6px">Video walkthroughs</h1>
+      <p class="muted small" style="margin:6px 0 0">${videoIds().length} animated, narrated request flows. Each one is also at the top of its chapter.</p></div>
+      <button class="btn pri" id="playall">${icon("play")}Play all, one after another</button>
+      ${groups.map(g => `<div class="sec-h"><h2>${esc(g.p.title)}</h2><span class="tiny">${g.ids.length}</span></div><div class="list">${g.ids.map(id => {
+        const c = byId.get(id), sc = window.SCENES[id];
+        return `<a class="item" href="#/c/${id}/video" data-one><span class="ix">${icon("play")}</span><span class="grow"><b>${esc(c.title)}</b><span class="sub">${esc(sc.flows.map(f => f.title).join(" · "))}</span></span><span class="chev">${icon("chev")}</span></a>`;
+      }).join("")}</div>`).join("")}</div>`;
+    $("#playall").onclick = () => { videoChain = true; go(`#/c/${videoIds()[0]}/video`); };
+    $$("[data-one]").forEach(a => a.onclick = () => (videoChain = false));
   }
 
   // Reading progress bar + remember scroll position
@@ -373,13 +396,14 @@
   }
 
   // ---------- Router ----------
-  const NAV = [["#/", "home", "Home"], ["#/hld", "hld", "HLD"], ["#/lld", "lld", "LLD"], ["#/co", "co", "Companies"], ["#/saved", "saved", "Saved"]];
+  const NAV = [["#/", "home", "Home"], ["#/hld", "hld", "HLD"], ["#/lld", "lld", "LLD"], ["#/videos", "play", "Videos"], ["#/co", "co", "Companies"], ["#/saved", "saved", "Saved"]];
   $("#nav").innerHTML = NAV.map(([h, ic, l]) => `<a href="${h}" data-nav="${h}">${icon(ic)}<span>${l}</span></a>`).join("");
   const go = h => { location.hash = h; };
   function route() {
     closeSheet();
+    window.CodexVideo.unmount();
     const seg = (location.hash.slice(2) || "").split("/").map(decodeURIComponent);
-    let top = { "": "#/", hld: "#/hld", lld: "#/lld", co: "#/co", saved: "#/saved" }[seg[0]];
+    let top = { "": "#/", hld: "#/hld", lld: "#/lld", co: "#/co", saved: "#/saved", videos: "#/videos" }[seg[0]];
     if (seg[0] === "part" || seg[0] === "c") { const c = seg[0] === "c" ? byId.get(seg[1]) : null; const p = partById.get(c ? c.part : seg[1]); top = p ? `#/${p.track}` : "#/"; }
     $$("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === top));
     if (seg[0] !== "c") { currentId = null; $("#progress").style.width = "0"; }
@@ -390,6 +414,7 @@
       case "co": companies(seg[1]); break;
       case "saved": saved(); break;
       case "search": search(); break;
+      case "videos": videos(); break;
       default: home();
     }
     scrollTo(0, 0);
@@ -397,7 +422,18 @@
   addEventListener("hashchange", route);
   applyTheme(); route();
 
+  const screenId = () => { const s = location.hash.split("/"); return s[1] === "c" && byId.has(s[2]) ? s[2] : null; };
+  window.Listen.init({
+    app: "dc",
+    items: () => order.map(id => ({ id, title: byId.get(id).title, group: partById.get(byId.get(id).part).title })),
+    currentId: screenId,
+    open: id => go(`#/c/${id}`),
+    root: () => (screenId() && $("#prose") ? $("article", main) : null),
+  });
+  window.Listen.hooks.onTakeover = () => { videoChain = false; window.CodexVideo.pause(); };
+
   window.Capacitor?.Plugins?.App?.addListener("backButton", () => {
+    if (window.Listen.back() || window.CodexVideo.exitFull()) return;
     if (!sheet.hidden) return closeSheet();
     if (location.hash && location.hash !== "#/") history.back(); else window.Capacitor.Plugins.App.exitApp();
   });

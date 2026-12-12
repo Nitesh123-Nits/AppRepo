@@ -4,6 +4,7 @@ Ebook reader (PWA + Android). Content: 10 parts and 43 chapters following the AI
 
 - `index.html`: the whole reader with the book content embedded. It has chapter screens with prev/next and swipe, search, per-part progress, a "continue reading" card, an "In this chapter" outline, copyable code blocks, and reading settings (text size, sans/serif typeface, auto/light/dark theme).
 - **Design** (edition v2): Inter for UI and headings, sans body text by default (Lora serif optional), and warm-paper light and deep-ink dark palettes tuned for contrast. Key, Pitfall and TL;DR callouts, diagrams, tables and syntax-highlighted code all have their own colours in both modes, with no inverted images.
+- `listen.js`, `listen.css`: audio mode. Read any chapter aloud, playlists, speed, tone, female/male/Indian voices (uses the device's voices).
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline + install
 - `AI-Engineering-From-Tokens-to-Production.pdf`: PDF edition, linked from the web home screen (hidden in the Android app)
 

@@ -15,6 +15,11 @@ Offline handbook (PWA + Android) for system design (HLD) and low-level design (L
 
 Questions carry company tags (filter by company and level), chapters have outlines, Mermaid diagrams (rendered offline), copyable highlighted code, search, bookmarks, done-tracking, reading position, text size and light/dark themes. Progress can be exported/imported as JSON.
 
+## Audio and video
+- **Listen** (bottom-right button): reads any chapter aloud, with playlists, shuffle/repeat, sleep timer, resume, speed, tone and a female/male/Indian voice picker (`js/listen.js`; the same file is used by AI Engineering and DevStop).
+- **Videos**: 40 animated, narrated request/response walkthroughs covering every building block and HLD question (`js/video.js`, scripts in `tools/scenes/`). "Play all" runs them one after another.
+- Voices are the device's text-to-speech voices. The Android app plays with the screen off; browsers may pause speech when the screen locks.
+
 ## Editing content
 Chapters are Markdown in `tools/content/<NN-part>/<NN-slug>.md` with front matter (`id`, `title`, `summary`, optional `level`, `companies`). Extras: ```` ```mermaid ```` diagrams, `> [!TIP]` / `[!NOTE]` / `[!WARN]` / `[!INTERVIEW]` / `[!KEY]` callouts, and `[[chapter-id]]` cross-links.
 

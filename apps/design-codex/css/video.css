@@ -1,0 +1,46 @@
+/* Video walkthrough player */
+.vx { margin: 4px 0 18px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 70px; }
+.vx svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.vx-head { display: flex; justify-content: space-between; align-items: center; }
+.vx-head button { width: 36px; height: 32px; color: var(--ink2); } .vx-head svg { width: 18px; height: 18px; }
+.vx-flows { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+.vx-flows button { flex: none; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.vx-flows button.on { background: var(--a-s); border-color: var(--a1); color: var(--a1); }
+.vx-screen { border-radius: var(--r2); background: var(--bg); border: 1px solid var(--line); padding: 4px; }
+svg.vx-stage { display: block; width: 100%; max-width: 480px; margin: 0 auto; }
+.vx-edge { stroke: var(--line); stroke-width: 2 !important; }
+.vx-hot { stroke: var(--a1); stroke-width: 2.6 !important; stroke-dasharray: 7 6; animation: vx-dash .7s linear infinite; animation-play-state: paused; }
+.vx.playing .vx-hot { animation-play-state: running; }
+.vx-hot.res { stroke: var(--ok); } .vx-hot.async { stroke: var(--warn); stroke-dasharray: 2 7; }
+@keyframes vx-dash { to { stroke-dashoffset: -13; } }
+.vx-node rect { fill: var(--card2); stroke: var(--line); stroke-width: 1.4; transition: stroke .2s; }
+.vx-node text { fill: var(--ink); stroke: none; font: 600 11px var(--sans); text-anchor: middle; }
+.vx-ico { color: var(--a2); }
+.vx-node.cache .vx-ico, .vx-node.queue .vx-ico { color: var(--warn); }
+.vx-node.db .vx-ico, .vx-node.store .vx-ico, .vx-node.search .vx-ico { color: var(--ok); }
+.vx-node.client .vx-ico, .vx-node.cdn .vx-ico, .vx-node.ext .vx-ico { color: var(--a1); }
+.vx-node.on rect { stroke: var(--a1); stroke-width: 2.4; fill: color-mix(in srgb, var(--a1) 14%, var(--card2)); }
+.vx-node.off { opacity: .28; }
+.vx-pkt { fill: var(--a1); stroke: var(--card) !important; stroke-width: 1.5 !important; }
+.vx-pkt.res { fill: var(--ok); } .vx-pkt.async { fill: var(--warn); }
+.vx-tag rect { fill: var(--card); stroke: var(--a1); stroke-width: 1.2; }
+.vx-tag.res rect { stroke: var(--ok); } .vx-tag.async rect { stroke: var(--warn); }
+.vx-tag text { fill: var(--ink); stroke: none; font: 600 10.5px var(--mono); text-anchor: middle; dominant-baseline: central; }
+.vx-bar { height: 3px; background: var(--card2); margin: 8px 0; border-radius: 3px; overflow: hidden; }
+.vx-bar i { display: block; height: 100%; background: var(--a1); transition: width .3s; }
+.vx-say { margin: 0; min-height: 6em; font-size: 14.5px; line-height: 1.5; }
+.vx-say b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+.vx-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.vx-ctrl button { min-width: 62px; height: 40px; display: grid; place-items: center; border-radius: 12px; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.vx-ctrl svg { width: 20px; height: 20px; }
+.vx-ctrl .vx-play { min-width: 52px; height: 52px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2)); }
+.vx-legend { display: flex; gap: 14px; justify-content: center; margin-top: 8px; font-size: 11px; color: var(--ink3); }
+.vx-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--a1); }
+.vx-legend .res::before { background: var(--ok); } .vx-legend .async::before { background: var(--warn); }
+.vx-script summary { margin-top: 8px; font-size: 13px; color: var(--ink2); cursor: pointer; }
+.vx-steps { padding-left: 20px; margin: 8px 0 0; }
+.vx-steps button { text-align: left; font-size: 13.5px; line-height: 1.45; padding: 4px 0; color: var(--ink2); }
+.vx-steps button.on { color: var(--a1); font-weight: 600; }
+.vx.full { position: fixed; inset: 0; z-index: 45; margin: 0; border-radius: 0; overflow-y: auto; padding-top: calc(12px + env(safe-area-inset-top)); }
+.vx.full svg.vx-stage { max-height: 56vh; }
+body.vx-lock { overflow: hidden; }

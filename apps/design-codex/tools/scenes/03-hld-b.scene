@@ -1,0 +1,244 @@
+@ticket-booking
+nodes: u client 1,0 Users; wr gw 1,1 Waiting room; bk svc 1,2 Booking service; inv db 0,3 Seat inventory; pay ext 2,2 Payment gateway; k queue 2,3 Booking events; exp worker 0,2 Expiry worker
+# Hold a seat
+u>wr | join sale | For a hot event, users queue in a virtual waiting room.
+wr>bk | admit a few | Only as many as the system can serve are let through.
+u>bk | hold seat A12 | A user picks a seat.
+bk>inv | UPDATE if AVAILABLE | A conditional update changes available to held, with an expiry. Exactly one user can win.
+inv~>bk | 1 row updated | The hold succeeded.
+bk~>u | held for 8 minutes | The user has a few minutes to pay.
+# Pay and confirm
+u>bk | confirm, idempotency key | The user checks out.
+bk>pay | create payment | The service asks the payment gateway.
+pay*>bk | signed webhook | The gateway confirms with a signed webhook, which may arrive twice.
+bk>inv | HELD to BOOKED | In one transaction the seat becomes booked, only if the hold is still yours.
+bk*>k | booking confirmed | An event triggers the ticket and notification.
+k*>u | ticket | The user receives the ticket.
+# Hold expires
+exp>inv | release expired | If payment never happens, a worker returns expired holds to available.
+
+@payment-system
+nodes: c client 0,0 Checkout; ps svc 1,1 Payment service; db db 0,1 Payments DB; psp ext 2,0 PSP; wh gw 2,1 Webhook handler; led db 0,2 Ledger; k queue 1,2 Outbox events; rec worker 2,2 Reconciliation
+# Take a payment
+c>ps | POST /payments + key | Checkout sends the order with an idempotency key.
+ps>db | intent CREATED | A payment intent is saved, unique on that key, so a retry cannot charge twice.
+ps>psp | create payment | The provider is called, passing our payment id as its idempotency key.
+psp~>ps | client secret | The provider returns a token for the client.
+ps~>c | continue with PSP | Card details go straight to the provider, so they never touch your servers.
+c>psp | pay, 3DS or UPI | The user authorises the payment.
+psp*>wh | succeeded, signed | The provider sends a signed webhook.
+wh>ps | verify, transition | The signature is checked and the state moves from pending to succeeded only once.
+ps>led | debit and credit | A double entry is appended to the ledger. Entries are never edited.
+ps*>k | payment succeeded | The outbox publishes an event for the order service.
+# When a reply is lost
+ps>psp | create payment | The call to the provider times out. You do not know if it worked.
+ps | stay PENDING | Never assume failure. Keep it pending.
+ps>psp | query status | Ask the provider, using the same id.
+psp~>ps | succeeded | The truth is recovered.
+rec>psp | settlement file | Each day, reconciliation compares the provider's records with yours.
+rec>led | compare | Any mismatch is flagged for correction.
+
+@distributed-message-queue
+nodes: p svc 1,0 Producer; l db 1,1 Leader broker; f1 db 0,2 Follower 1; f2 db 2,2 Follower 2; c worker 1,3 Consumer; ctl store 0,0 Controller
+# Produce
+p>ctl | who leads partition 0? | The producer fetches metadata and caches it.
+p>l | batch of records | It sends a compressed batch to the partition leader.
+l | append to log | The leader appends to the end of a segment file. Sequential writes are very fast.
+f1>l | fetch | Followers pull new records.
+f2>l | fetch | Each keeps its own copy.
+l~>p | ack | Once the in-sync replicas have it, the producer is acknowledged.
+# Consume
+c>l | fetch from offset 120 | A consumer asks for records from its offset.
+l~>c | records | The broker streams from the page cache with zero copy.
+c | process | The consumer does its work.
+c>l | commit offset 170 | Then it commits. Crash before this and the records are read again.
+# Leader dies
+ctl>l | heartbeat lost | The controller notices the leader is gone.
+ctl>f1 | you are leader | An in-sync follower is promoted.
+p>f1 | retry batch | The producer refreshes metadata and retries. Idempotent producers prevent duplicates.
+
+@hotel-reservation
+nodes: u client 1,0 Guest; gw gw 1,1 API gateway; s svc 0,2 Search service; r svc 2,2 Reservation service; es search 0,3 Search index; db db 2,3 Inventory DB; k queue 1,3 Change events; pay ext 2,1 Payment
+# Search
+u>gw | hotels in Goa | A guest searches by city and dates.
+gw>s | route | Search is a separate read path.
+s>es | filter | It queries the index with cached availability.
+es~>s | matches | Results may be slightly stale.
+s~>u | hotel list | The guest sees options.
+# Book
+u>gw | reserve, idempotency key | The guest books a room type.
+gw>r | route | The reservation service takes over.
+r>db | decrement if rooms left | For every night, one conditional update increases booked only while below capacity. This prevents overbooking.
+db~>r | ok | All nights succeeded in one transaction.
+r>pay | charge | Payment is taken, and a failure releases the rooms.
+r~>u | confirmed | The guest gets a confirmation.
+db*>k | change data capture | The change is published.
+k*>es | refresh availability | The search index catches up.
+
+@leaderboard
+nodes: g svc 0,0 Game server; ss svc 0,1 Score service; db db 0,2 Score history; r cache 1,2 Redis sorted set; api svc 2,1 Leaderboard API; c client 2,0 Player
+# Record a score
+g>ss | match result, signed | Only trusted game servers report scores, never the player's device.
+ss>db | append | The result is saved as the source of truth.
+ss>r | ZINCRBY | The player's score is updated in a sorted set, in logarithmic time.
+# Read the ranks
+c>api | top 10 and my rank | A player opens the leaderboard.
+api>r | ZREVRANGE, ZREVRANK | The sorted set answers both without scanning.
+r~>api | ranks | Results return in about a millisecond.
+api~>c | leaderboard | If Redis is lost, the set is rebuilt from the history table.
+
+@metrics-monitoring
+nodes: s svc 1,0 Services; col worker 1,1 Collectors; k queue 1,2 Kafka; ing worker 1,3 Ingesters; ts store 1,4 Time series blocks; q svc 2,3 Query service; d client 2,2 Grafana; al worker 2,4 Alert manager; on ext 2,1 On-call
+# Ingest
+col>s | scrape /metrics | Collectors pull metrics from each service.
+col*>k | buffer | Samples are buffered so a slow store does not lose data.
+k*>ing | consume | Ingesters compress points in memory and write a log for safety.
+ing*>ts | flush blocks | Every couple of hours they write compressed blocks to object storage.
+# Dashboard and alert
+d>q | PromQL query | A dashboard runs a query.
+q>ing | recent data | Fresh points come from the ingesters.
+q>ts | older data | History comes from the blocks, often downsampled.
+q~>d | series | The graph is drawn.
+q*>al | rule fired | Alert rules are evaluated the same way.
+al*>on | page | The alert manager removes duplicates, groups and routes to the person on call.
+
+@ad-click-aggregation
+nodes: u client 1,0 User; cl svc 1,1 Click server; k queue 1,2 Raw clicks; f worker 1,3 Flink job; o db 1,4 OLAP store; lake store 0,3 Raw archive; b worker 0,4 Daily recompute; q svc 2,4 Dashboard API
+# Stream path
+u>cl | click ad | A user clicks an advertisement.
+cl~>u | redirect | The user is redirected at once.
+cl*>k | click event | The click is published, partitioned by ad id.
+k*>f | consume | The stream job removes duplicate click ids.
+f | window by event time | It counts per minute using event time, and watermarks handle late events.
+f>o | write counts | Counts are written so that replay does not double count.
+q>o | clicks for ad 7 | Advertisers query the aggregated store.
+o~>q | counts | Results are fresh within about a minute.
+# Correct the numbers
+k*>lake | archive raw | Every raw event is archived.
+lake*>b | recompute | A daily batch job recounts from scratch.
+b>o | fix differences | Billing uses the reconciled figures.
+
+@job-scheduler
+nodes: api svc 1,0 Job API; db db 1,1 Jobs DB; sch svc 1,2 Scheduler nodes; co store 0,2 Coordination; q queue 1,3 Ready queue; w worker 1,4 Workers; t ext 2,4 Target system
+# Schedule a job
+api>db | store job, next_run_at | A job is saved with its next run time.
+co>sch | lease partitions | Coordination gives each scheduler its own partitions, so two do not pick up the same job.
+sch>db | due jobs? | Schedulers poll the index for jobs that are due.
+db~>sch | jobs | Due jobs are returned.
+sch*>q | enqueue | They are queued by priority.
+# Execute
+q*>w | take job | A worker receives it.
+w>db | run: RUNNING | It records an attempt.
+w>t | execute, run id | It calls the target with a run id, so a repeat can be ignored.
+t~>w | result | The result comes back.
+w>db | SUCCEEDED, next time | For recurring jobs, the next run time is set.
+# Worker dies
+q*>w | take job | A worker picks up a job and crashes before finishing.
+q | visibility timeout | The message is not acknowledged, so it becomes visible again.
+q*>w | redeliver | Another worker runs it. That is at least once delivery, so jobs must be idempotent.
+
+@ecommerce-flash-sale
+nodes: u client 1,0 Users; e cdn 0,0 CDN sale page; gw gw 1,1 Gateway; fs svc 1,2 Flash sale service; r cache 0,3 Redis stock; q queue 2,3 sale-orders; ow worker 2,2 Order workers; db db 2,1 Orders DB
+# Before the sale
+u>e | load sale page | The static page and countdown come from the CDN, so refreshes do not reach your servers.
+# Buy now
+u>gw | BUY | At the start, the gateway applies per user limits and bot checks.
+gw>fs | admitted | Requests are admitted at a controlled rate.
+fs>r | Lua: check and DECR | One atomic script checks the user has not bought, then decrements stock.
+r~>fs | success | A unit is reserved.
+fs*>q | order message | The order is queued, and the database is not hit in the request path.
+fs~>u | you are in | The user is told the order is being placed.
+q*>ow | consume | Workers drain at the database's pace.
+ow>db | create order | They create the order and start payment. Unpaid orders return stock later.
+# Sold out
+u>gw | BUY | Later users arrive.
+gw>fs | admitted | The request is forwarded.
+fs>r | DECR | Stock is zero.
+r~>fs | none left | Nothing is reserved.
+fs~>u | sold out | This answer is cached, so the rest of the traffic is cheap.
+
+@google-docs
+nodes: a client 0,0 Editor A; b client 2,0 Editor B; rt gw 1,0 Doc router; cs svc 1,1 Collab server; log db 0,2 Operation log; snap store 1,2 Snapshots; pr cache 2,2 Presence
+# Concurrent edits
+a>rt | open doc | A connection is routed by document id, so one server owns each document.
+rt>cs | same owner | Both editors reach that server.
+a>cs | insert X, base rev 10 | Alice types a character, based on revision ten.
+b>cs | delete 3, base rev 10 | At the same moment Bob deletes one, also based on revision ten.
+cs>log | rev 11: insert | The server orders them and commits Alice's first.
+cs | transform delete | Bob's operation is transformed against revision eleven so it still means the same thing.
+cs>log | rev 12: delete | It is committed as revision twelve.
+cs~>a | ack 11, op 12 | Alice receives Bob's transformed edit.
+cs~>b | op 11, ack 12 | Bob receives Alice's. Both documents converge.
+cs*>snap | snapshot | Periodic snapshots make opening a long document fast.
+cs*>pr | cursor positions | Cursors are short lived presence data.
+
+@stock-exchange
+nodes: t client 1,0 Trader; gw gw 1,1 Order gateway; rk svc 1,2 Risk check; sq svc 1,3 Sequencer; me svc 1,4 Matching engine; j store 0,3 Event journal; sb svc 0,4 Hot standby; md ext 2,4 Market data
+# Place an order
+t>gw | buy 100 at 250 | A broker sends an order with a client order id.
+gw>rk | authenticated | The gateway validates and rate limits it.
+rk>sq | funds reserved | The risk check reserves funds or limits.
+sq>j | journal, seq 9001 | A single sequencer gives it a global number and records it.
+sq>me | in order | The engine processes events one at a time, in memory.
+me | price-time priority | It matches the best price first, then the earliest order.
+me~>sq | trade | The execution is emitted.
+sq~>gw | execution report | It flows back through the gateway.
+gw~>t | filled | The trader sees the fill.
+me*>md | price update | Market data is published to everyone.
+# Failover
+j*>sb | replay | A standby replays the same journal, so it holds the same order book.
+sq>sb | take over | If the primary fails, the standby continues from the last sequence number.
+
+@food-delivery
+nodes: c client 0,0 Customer; rs client 2,0 Restaurant; d client 2,3 Delivery partner; gw gw 1,0 API gateway; o svc 1,1 Order service; db db 0,1 Orders DB; pay ext 0,2 Payment; k queue 1,2 Order events; dp svc 1,3 Dispatch; geo cache 0,3 Partner geo index
+# Place an order
+c>gw | place order | The customer checks out.
+gw>o | route | The order service handles it.
+o>db | CREATED | The order is saved as a state machine.
+o>pay | charge | Payment is taken, moving it to paid.
+o*>k | order paid | An event is published.
+k*>rs | new order | The restaurant tablet is notified and accepts.
+# Dispatch
+d>geo | location stream | Delivery partners send their position continuously.
+k*>dp | accepted | Dispatch starts while the food is being prepared.
+dp>geo | partners near restaurant | It finds nearby partners.
+geo~>dp | candidates | Candidates are returned.
+dp | time the pickup | It picks one so arrival matches preparation time, and can batch orders.
+dp*>d | offer | The partner accepts the job.
+k*>c | status updates | The customer tracks every step live.
+
+@top-k-trending
+nodes: e client 1,0 Events; k queue 1,1 Kafka by item id; s worker 1,2 Window counters; m worker 1,3 Merger; st cache 1,4 Top-k store; api svc 2,4 Trending API; lake store 0,2 Data lake; b worker 0,3 Batch job
+# Stream path
+e*>k | plays and views | Every event is published, partitioned by item id.
+k*>s | consume | Each partition owns its items.
+s | count per window | It counts in sliding windows, with a count-min sketch if memory is tight.
+s*>m | local top k | Each sends only its local leaders.
+m | merge with a heap | A merger builds the global list.
+m>st | store per region | The answer is precomputed.
+api>st | GET trending | Readers never compute anything.
+st~>api | top 100 | They get the list instantly.
+# Exact daily numbers
+k*>lake | archive | Raw events are kept.
+lake*>b | recount | A batch job computes exact counts.
+b>st | overwrite | Exact results replace the approximate ones.
+
+@pastebin
+nodes: c client 1,0 Client; lb lb 1,1 Load balancer; api svc 1,2 Paste service; s3 store 0,3 Object storage; db db 1,3 Metadata DB; ca cache 2,3 Redis; cdn cdn 2,1 CDN; cl worker 0,2 Expiry cleaner
+# Create a paste
+c>lb | POST /pastes | The client sends text and an expiry.
+lb>api | route | The paste service handles it.
+api>s3 | store content | The content goes to object storage.
+api>db | id, key, expiry | Only small metadata goes into the database.
+api~>c | paste URL | The link is returned.
+# Read a paste
+c>cdn | GET /raw/id | Public pastes are served through the CDN.
+cdn>api | on miss | A miss reaches the service.
+api>ca | hot paste? | Popular pastes come from Redis.
+api>db | metadata, check expiry | Otherwise it checks visibility and expiry.
+api>s3 | fetch content | Then it reads the body.
+api~>cdn | content | The response is cached.
+cdn~>c | paste | The reader gets it.
+# Cleanup
+cl>db | find expired | A background job finds expired pastes.
+cl>s3 | delete | It removes content and metadata lazily.

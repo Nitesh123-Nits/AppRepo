@@ -1,0 +1,225 @@
+@url-shortener
+nodes: c client 1,0 Client; lb lb 1,1 Load balancer; w svc 0,2 Shorten service; r svc 2,2 Redirect service; kgs store 0,1 Key ranges; db db 1,3 URL store; ca cache 2,3 Redis; k queue 2,1 Click events
+# Create a short link
+c>lb | POST /urls | The client sends a long URL to be shortened.
+lb>w | route write | The load balancer forwards it to the shorten service.
+w>kgs | lease a range | Each instance leases a block of numbers, so most requests need no extra call.
+w | base62 encode | The next number is encoded in base sixty two. Seven characters give about three and a half trillion codes.
+w>db | put code to URL | The mapping is stored in a key value store.
+w~>lb | short URL | The short link is returned.
+lb~>c | 201 Created | The client receives it.
+# Redirect
+c>lb | GET /abc1234 | Reads far outnumber writes, so this path must be very fast.
+lb>r | route read | It goes to a separate, independently scaled redirect service.
+r>ca | get abc1234 | The service checks Redis first.
+ca~>r | miss | Say the code is not cached.
+r>db | get by key | It reads the database.
+db~>r | long URL | The long URL comes back.
+r>ca | cache it | It is cached for next time.
+r*>k | click event | A click event is published without delaying the user.
+r~>lb | 301 or 302 | Use 302 if you want to count every click, or 301 to let browsers cache it.
+lb~>c | redirect | The browser follows the Location header.
+
+@rate-limiter
+nodes: c client 1,0 Client; gw gw 1,1 API gateway; r cache 0,2 Redis counters; s svc 2,2 Backend service; rs svc 0,0 Rules service; m worker 2,0 Monitoring
+# Request allowed
+rs*>gw | push rules | Limits are loaded into the gateways ahead of time.
+c>gw | GET /search | A request arrives and the gateway identifies the user or API key.
+gw>r | Lua: refill and take | It refills and takes a token in one atomic script, so two gateways cannot both spend the last token.
+r~>gw | allowed, 41 left | A token was available.
+gw>s | forward | The request reaches the backend.
+s~>gw | 200 | The backend responds.
+gw~>c | 200 + remaining | Headers tell the client how much quota is left.
+# Request rejected
+c>gw | request 101 | The client has used its quota.
+gw>r | take token | The same atomic check runs.
+r~>gw | denied | The bucket is empty.
+gw~>c | 429 Retry-After | The gateway rejects early, protecting the backend.
+gw*>m | 429 metric | Rejections are counted per rule so limits can be tuned.
+
+@key-value-store
+nodes: c client 1,0 Client; co svc 1,1 Coordinator; a db 0,2 Node A; b db 1,2 Node B; d db 2,2 Node C
+# Quorum write
+c>co | put(k, v) | Any node can act as coordinator.
+co | hash onto ring | It hashes the key onto the consistent hash ring to find three replicas.
+co>a,b,d | replicate | The write is sent to all three in parallel. Each appends to its commit log and memtable.
+a~>co | ack | The first replica confirms.
+b~>co | ack | The second confirms, which meets a write quorum of two.
+co~>c | OK | The client is answered without waiting for the third.
+# Quorum read and repair
+c>co | get(k) | Now the key is read.
+co>a,b,d | read | The coordinator asks the replicas.
+a~>co | v2 | One returns the newest version.
+d~>co | v1 stale | Another is behind. Because read plus write quorum exceeds three, at least one reply is current.
+co~>c | v2 | The newest value is returned.
+co*>d | read repair | The stale replica is updated in the background.
+
+@web-crawler
+nodes: fr queue 1,0 URL frontier; f worker 1,1 Fetchers; dns dns 0,0 DNS + robots cache; web ext 2,0 Websites; cs store 0,2 Content store; pa worker 1,2 Parser; seen cache 2,2 Seen URL filter
+# Crawl one page
+fr*>f | next URL | The frontier hands out a URL, keeping priority and politeness so one host is not hammered.
+f>dns | resolve, robots.txt | The fetcher resolves the host and checks the robots rules, both cached.
+f>web | GET page | It downloads the page with a timeout and size limit.
+web~>f | HTML | The HTML arrives.
+f>cs | store raw page | The raw content is saved.
+f*>pa | parse | A parser extracts text and links, and skips pages whose content hash was seen before.
+pa>seen | new links? | Each link is normalised and checked against a Bloom filter of visited URLs.
+seen~>pa | unseen only | Only new URLs survive.
+pa*>fr | enqueue | They go back into the frontier, and the loop continues.
+
+@notification-system
+nodes: p svc 1,0 Producer services; api gw 1,1 Notification API; pref db 0,1 Preferences; q queue 1,2 Priority queues; w worker 1,3 Channel workers; ext ext 2,3 APNs, SMS, email; u client 2,2 User; log db 0,3 Delivery log
+# Send a notification
+p>api | send, with key | A service requests a notification with an idempotency key.
+api>pref | prefs and tokens | The API removes duplicates, then reads preferences, device tokens and templates.
+api*>q | enqueue by priority | It puts one message per channel on a queue. One time passwords never wait behind marketing.
+api~>p | 202 Accepted | The caller is not blocked on delivery.
+q*>w | consume | Channel workers pull messages at the rate each provider allows.
+w>ext | send | They call Apple, Google, SMS or email providers, retrying with backoff.
+ext*>u | deliver | The provider delivers to the user.
+w>log | record status | Every attempt is logged, and provider callbacks update the final status.
+
+@news-feed
+nodes: u client 1,0 Client; gw gw 1,1 API gateway; ps svc 0,2 Post service; fs svc 2,2 Feed service; pdb db 0,3 Posts store; k queue 0,4 post-created; fo worker 1,4 Fan-out workers; fc cache 2,3 Feed cache
+# Publish a post
+u>gw | POST /posts | A user publishes a post.
+gw>ps | route | The post service handles it.
+ps>pdb | save post | The post is stored durably.
+ps*>k | post created | An event is published and the user gets an immediate response.
+k*>fo | consume | Fan out workers read the author's followers.
+fo>fc | push post id | They push the post id into each follower's feed list. Celebrities are skipped to avoid millions of writes.
+# Read the feed
+u>gw | GET /feed | A follower opens the app.
+gw>fs | route | The feed service handles it.
+fs>fc | read post ids | It reads the precomputed list of ids.
+fs>pdb | add celebrity posts | It merges recent posts from followed celebrities and fetches the post bodies.
+fs | rank and filter | It ranks, removes duplicates and drops blocked content.
+fs~>gw | 20 items + cursor | One page is returned.
+gw~>u | feed | This hybrid of push and pull is the key idea of the design.
+
+@chat-system
+nodes: a client 0,0 Alice; b client 2,0 Bob; g1 gw 0,1 Gateway 1; g2 gw 2,1 Gateway 2; ms svc 1,2 Message service; db db 0,3 Message store; reg cache 1,3 Session registry; push ext 2,2 APNs, FCM
+# Both online
+a>g1 | send (clientMsgId) | Alice sends a message over her WebSocket with a client generated id.
+g1>ms | forward | The gateway forwards it to the message service.
+ms>db | persist with seq | The service removes duplicates, assigns the next sequence number in that conversation and saves it.
+ms~>a | sent tick | Only after saving does Alice see the sent tick.
+ms>reg | where is Bob? | It looks up Bob's gateway.
+reg~>ms | gateway 2 | Bob is connected to gateway two.
+ms>g2 | route | The message is routed there.
+g2>b | deliver | Bob receives it.
+b~>g2 | delivered | His device acknowledges, which becomes Alice's double tick.
+# Bob is offline
+a>g1 | send | Alice sends another message.
+g1>ms | forward | It reaches the message service.
+ms>db | persist | It is stored first, so nothing is lost.
+ms>reg | where is Bob? | No session is found.
+ms*>push | push notification | A push notification is sent.
+b>g2 | reconnect, last seq 41 | When Bob returns, he sends the last sequence number he has.
+g2>ms | sync | The service reads everything after it.
+ms>g2 | missed messages | Bob catches up in order.
+
+@typeahead
+nodes: u client 1,0 Client; cdn cdn 1,1 Edge cache; as svc 1,2 Autocomplete; tr cache 1,3 Trie shards; log queue 2,1 Query logs; agg worker 2,2 Aggregation; snap store 2,3 Trie snapshots
+# Suggest as you type
+u>cdn | GET ?q=sys | The client waits about fifty milliseconds of no typing, then asks for suggestions.
+cdn>as | miss | Popular short prefixes are served at the edge. Misses reach the service.
+as>tr | walk s, y, s | The service walks the trie for that prefix, where each node already stores its top results.
+tr~>as | top 10 | No search over the subtree is needed.
+as~>cdn | cacheable | The result can be cached for a short time.
+cdn~>u | suggestions | The answer arrives within about a hundred milliseconds.
+# Rebuild the suggestions
+u*>log | searched query | Submitted searches are logged.
+log*>agg | count | Batch and streaming jobs count query frequency, with recent queries weighted more.
+agg*>snap | build new trie | A new trie is built offline and saved as a snapshot.
+snap*>tr | load and swap | Servers load it and swap atomically, so reads are never blocked.
+
+@youtube
+nodes: cr client 0,0 Creator; up svc 1,0 Upload service; raw store 0,1 Raw bucket; tw worker 0,2 Transcoders; enc store 0,3 Segments; v client 2,0 Viewer; api svc 1,1 Playback API; meta db 1,2 Metadata DB; cdn cdn 2,2 CDN
+# Upload and transcode
+cr>up | start upload | The creator asks to upload a video.
+up~>cr | presigned URLs | The service returns signed URLs for each part.
+cr>raw | upload parts | Parts go straight to object storage and can resume after a failure.
+raw*>tw | upload event | An event starts the transcoding pipeline.
+tw | split, encode, merge | The video is split into chunks and encoded in parallel into several resolutions.
+tw>enc | segments + manifest | Short segments and a manifest are stored.
+tw>meta | status READY | The video is marked ready.
+# Watch
+v>api | GET /videos/id/play | The viewer presses play.
+api>meta | look up | The service checks permissions.
+api~>v | signed manifest URL | It returns where the manifest lives.
+v>cdn | get manifest | The player fetches it from the CDN.
+cdn>enc | on miss | Only the first viewer in a region reaches origin storage.
+cdn~>v | segments | The player downloads a few seconds at a time and switches quality to match bandwidth.
+
+@google-drive
+nodes: c client 0,0 Device A; d client 2,0 Device B; api gw 1,0 API gateway; bs svc 0,1 Block service; obj store 0,2 Block store; ms svc 1,1 Metadata service; mdb db 1,2 Metadata DB; ns queue 2,1 Change notifier
+# Upload a change
+c | chunk and hash | The desktop client detects a change, splits the file into blocks and hashes each.
+c>api | commit intent | It sends the list of block hashes.
+api>ms | which are new? | The metadata service checks which blocks already exist.
+ms~>c | need block h3 | Only the changed block is needed.
+c>bs | PUT h3 | Just that block is uploaded.
+bs>obj | store by hash | Identical blocks are stored once.
+c>ms | commit version 8 | The client commits the new version.
+ms>mdb | version + journal | It is written in one transaction. A stale base version is reported as a conflict.
+# Sync the other device
+ms*>ns | namespace changed | The change is announced.
+ns*>d | changes available | Device B is waiting on a long poll or WebSocket.
+d>ms | changes since cursor | It asks what changed since its cursor.
+ms~>d | new block list | The service returns the metadata.
+d>bs | GET missing blocks | It downloads only the blocks it lacks.
+d | rebuild file | The file is reassembled locally.
+
+@instagram
+nodes: app client 1,0 Mobile app; gw gw 1,1 API gateway; raw store 0,0 Media bucket; mp worker 0,1 Image processing; cdn cdn 2,0 CDN; post svc 0,2 Post service; feed svc 2,2 Feed service; k queue 0,3 Post events; fc cache 2,3 Feed cache
+# Post a photo
+app>raw | presigned upload | The app uploads the photo directly to object storage.
+raw*>mp | process | Workers create several sizes and modern formats and run moderation.
+mp>cdn | publish variants | The variants are made available through the CDN.
+app>gw | create post | The app then creates the post with its caption.
+gw>post | route | The post service saves it.
+post*>k | post created | An event is published.
+k*>fc | fan out | Workers add the post id to followers' cached feeds.
+# Scroll the feed
+app>gw | GET /feed | A follower opens the feed.
+gw>feed | route | The feed service handles it.
+feed>fc | post ids | It reads ids from the cache and hydrates them.
+feed~>app | posts + media URLs | It returns metadata only, not images.
+app>cdn | fetch images | The app loads the size that fits its screen from the CDN.
+cdn~>app | images | This keeps heavy traffic away from your services.
+
+@uber
+nodes: d client 0,0 Driver app; r client 2,0 Rider app; loc svc 0,1 Location service; trip svc 2,1 Trip service; geo cache 0,2 Geo index; m svc 1,2 Matching; eta svc 2,2 ETA and pricing; db db 1,1 Trips DB
+# Driver location stream
+d>loc | position every 4s | Drivers stream their location over a persistent connection.
+loc>geo | update H3 cell | The location service keeps each driver in the right cell, with a short expiry. It is write heavy and stays in memory.
+# Request a ride
+r>trip | request ride | The rider asks for a ride with an idempotency key.
+trip>eta | price and time | Fare and surge are computed.
+trip>db | REQUESTED | A trip is created as a state machine.
+trip>m | find a driver | Matching begins.
+m>geo | nearby cells | It reads drivers in the pickup cell and its neighbours.
+geo~>m | candidates | A small candidate set returns.
+m | rank and lock | It ranks by arrival time and atomically marks one driver as offered, so two riders cannot get the same driver.
+m*>d | offer, 15s | The driver gets an offer. On timeout, the next candidate is tried.
+d~>m | accept | The driver accepts.
+m>trip | assigned | The trip moves to assigned.
+trip*>r | driver on the way | The rider is notified and sees the car move.
+
+@proximity-service
+nodes: c client 1,0 Client; lb lb 1,1 Load balancer; s svc 0,2 Search service; b svc 2,2 Business service; gi cache 0,3 Geo index; bc cache 1,3 Business cache; db db 2,3 Business DB
+# Search nearby
+c>lb | GET /search?lat,lng,radius | A user searches for places nearby.
+lb>s | read path | The stateless search service handles it.
+s>gi | cell + neighbours | It converts the point to a geohash and reads that cell and its neighbours.
+gi~>s | business ids | It gets candidate ids. If too few, it widens to a larger cell.
+s>bc | hydrate details | Details come from the cache.
+s | distance and rank | It filters by true distance and ranks.
+s~>lb | results | The page is returned.
+lb~>c | places | The user sees nearby places.
+# Business update
+c>lb | POST /business | An owner adds or edits a business.
+lb>b | write path | The business service handles writes.
+b>db | save | It writes the primary database.
+db*>gi | CDC or nightly | The geo index catches up later, which is acceptable because places rarely move.

@@ -1,0 +1,198 @@
+@dns-cdn
+nodes: b client 1,0 Browser; r dns 1,1 Recursive resolver; root dns 0,2 Root server; tld dns 1,2 TLD server; auth dns 2,2 Authoritative DNS; edge cdn 0,0 CDN edge; o svc 2,0 Origin
+# DNS lookup
+b>r | api.example.com? | The browser does not know the address, so after checking its own cache it asks a recursive resolver.
+r>root | where is .com? | On a cache miss, the resolver starts at the root, which points it to the dot com servers.
+r>tld | where is example.com? | The top level domain server replies with the authoritative name servers for example dot com.
+r>auth | api.example.com? | The authoritative server holds the real record and returns the IP address with a time to live.
+r~>b | IP, TTL 60s | The resolver caches the answer and returns it. A short TTL allows faster failover but means more lookups.
+# CDN delivery
+b>edge | GET /logo.png | With the edge address in hand, the browser requests the file from the closest CDN location.
+edge>o | cache miss | On a miss, the edge pulls the object from your origin server.
+o~>edge | object + Cache-Control | The origin responds, and its cache headers tell the edge how long to keep the copy.
+edge~>b | served from edge | Every later user nearby is served straight from the edge, with lower latency and no load on the origin.
+
+@load-balancing
+nodes: c client 1,0 Clients; lb lb 1,1 Load balancer; a1 svc 0,2 App 1; a2 svc 1,2 App 2; a3 svc 2,2 App 3; db db 1,3 Database
+# Request and response
+c>lb | HTTPS request | A client connects to one virtual address. The load balancer terminates TLS and reads the request.
+lb>a2 | pick a healthy node | It chooses a healthy instance using round robin, least connections or a hash of a key.
+a2>db | query | The stateless app server reads or writes the database.
+db~>a2 | rows | The database returns the result.
+a2~>lb | 200 OK | The response goes back through the load balancer.
+lb~>c | 200 OK | The client never knows which server did the work.
+# A server fails
+lb>a1,a2,a3 | health checks | The balancer probes every instance, for example on the actuator health endpoint.
+a3~>lb | 503 or timeout | App three fails several checks in a row.
+lb | remove App 3 | It is taken out of rotation. No user code changes.
+lb>a1,a2 | traffic shared | New requests spread across the remaining servers, so keep enough spare capacity for one failure.
+
+@caching
+nodes: c client 1,0 Client; s svc 1,1 Service; r cache 0,2 Redis cache; db db 2,2 Database
+# Cache hit
+c>s | GET /products/42 | A read request arrives at the service.
+s>r | GET product:42 | Using cache aside, the service looks in Redis first.
+r~>s | hit | The value is there, so it returns in about a millisecond.
+s~>c | 200 OK | The database is never touched.
+# Cache miss
+c>s | GET /products/7 | This key has not been read recently.
+s>r | GET product:7 | Redis is checked first.
+r~>s | miss | Nothing is found.
+s>db | SELECT by id | The service reads the source of truth. For hot keys, let only one request do this, to avoid a stampede.
+db~>s | row | The row comes back.
+s*>r | SET with TTL | The service stores it with a time to live, plus a little jitter so keys do not expire together.
+s~>c | 200 OK | The response is returned.
+# Write and invalidate
+c>s | PUT /products/42 | A write arrives.
+s>db | UPDATE | Write the database first.
+s>r | DEL product:42 | Then delete the cached key rather than updating it. The next read refills it with fresh data.
+s~>c | 200 OK | A short TTL bounds how stale a missed invalidation can be.
+
+@sql-vs-nosql
+nodes: app svc 1,0 Service; wal store 0,1 Commit log; mem cache 2,1 Memtable; sst store 2,2 SSTables; bf cache 0,2 Bloom filter
+# LSM write path
+app>wal | append | In an LSM store such as Cassandra, a write is first appended to a commit log, so a crash cannot lose it.
+app>mem | insert sorted | It is also inserted into an in-memory sorted table.
+mem~>app | ack | The write is acknowledged. No random disk seek was needed, which is why writes are fast.
+mem*>sst | flush when full | Later, the full memtable is flushed to disk as an immutable sorted file.
+sst | compaction | Background compaction merges files and drops overwritten and deleted values.
+# LSM read path
+app>mem | get(key) | A read checks the memtable first.
+app>bf | might it be on disk? | A Bloom filter per file says either definitely not here, or maybe here.
+app>sst | read the maybe files | Only the possible files are read, and the newest version wins. A B-tree instead follows one path down the index, which favours reads.
+sst~>app | value | The value is returned.
+
+@sharding-partitioning
+nodes: s svc 1,0 Service; rt gw 1,1 Shard router; map store 0,0 Shard map; s1 db 0,2 Shard 1; s2 db 1,2 Shard 2; s3 db 2,2 Shard 3
+# Single shard request
+s>rt | orders of user 981 | The service sends the query with the shard key, here the user id.
+rt>map | which shard? | The router consults the shard map, usually cached locally.
+map~>rt | shard 2 | The key belongs to shard two.
+rt>s2 | query | Only one shard does the work. This is what makes sharding scale.
+s2~>rt | rows | The rows come back.
+rt~>s | result | The service gets its answer.
+# Scatter gather
+s>rt | top orders overall | A query without the shard key has no single home.
+rt>s1,s2,s3 | fan out | The router must ask every shard.
+s1~>rt | partial | Each returns its own top results.
+rt | merge and sort | Latency is set by the slowest shard, so design the shard key around your most frequent queries.
+
+@message-queues
+nodes: p svc 1,0 Order service; t queue 1,1 Kafka topic; b worker 0,2 Billing consumer; an worker 2,2 Analytics consumer; dlq queue 0,3 Dead letter topic; db db 1,3 Billing DB
+# Publish and consume
+p>t | key = orderId | The producer writes an event. The key chooses the partition, so all events of one order stay in order.
+t | replicate | The partition leader appends to its log and followers copy it.
+t~>p | ack all | With acks all, the producer is told only after the in-sync replicas have it.
+t*>b,an | poll | Each consumer group reads at its own pace and tracks its own offset.
+b>db | process | Billing writes its result. Make this idempotent, because a message can be delivered twice.
+b>t | commit offset | The offset is committed only after processing succeeds.
+# Poison message
+t*>b | bad message | One message fails every time it is processed.
+b | retry with backoff | The consumer retries a limited number of times.
+b*>dlq | move aside | Then it publishes the message to a dead letter topic, so the partition keeps flowing and someone can inspect it.
+
+@blob-storage
+nodes: c client 1,0 Client; api svc 0,1 Upload API; s3 store 2,1 Object store; q queue 2,2 Event queue; w worker 1,2 Workers; db db 0,2 Metadata DB; cdn cdn 2,0 CDN
+# Upload
+c>api | POST /uploads | The client asks to upload, sending only the name, size and type.
+api>db | row: PENDING | The service checks quota and records the upload.
+api~>c | presigned URL | It returns a short lived signed URL.
+c>s3 | PUT bytes | The client sends the file directly to object storage, in parts if it is large. Your servers never carry the bytes.
+s3*>q | object created | Storage raises an event.
+q*>w | process | Workers scan for viruses, make thumbnails or transcode.
+w>db | status READY | They mark the file ready.
+# Download
+c>cdn | GET file | Downloads go through the CDN.
+cdn>s3 | on miss | Only a miss reaches object storage.
+cdn~>c | bytes | Private files use signed URLs that expire.
+
+@search-indexing
+nodes: c client 0,0 Client; app svc 1,0 Product service; db db 1,1 PostgreSQL; cdc worker 1,2 Debezium CDC; k queue 1,3 Kafka; ix worker 0,3 Indexer; es search 0,2 Search shards; co gw 0,1 Coordinator
+# Keep the index in sync
+app>db | write product | The database stays the source of truth.
+db*>cdc | change log | Change data capture reads the write ahead log, so no change is missed and there is no risky dual write.
+cdc*>k | product changed | Each change becomes an event.
+k*>ix | consume | The indexer builds the search document.
+ix>es | index | It updates the inverted index, which maps each word to the documents containing it. Search is therefore slightly behind the database.
+# Run a search
+c>co | q = red shoes | A query reaches a coordinating node.
+co>es | scatter | It asks one copy of every shard.
+es~>co | local top k | Each shard scores its documents, for example with BM25.
+co | merge | The coordinator merges the lists into one ranking.
+co~>c | results | The client gets the top results.
+
+@unique-id-generation
+nodes: c client 1,0 Client; s1 svc 0,1 Service A; s2 svc 2,1 Service B; zk store 1,1 Worker id registry; db db 1,2 Database
+# Snowflake id
+s1>zk | give me a worker id | At startup, each instance leases a unique worker id.
+s2>zk | give me a worker id | No two live instances may share one.
+c>s1 | create order | A request arrives.
+s1 | time + worker + sequence | The id is built locally: forty one bits of milliseconds, ten bits of worker id and twelve bits of sequence.
+s1>db | insert with id | No central call is needed, and ids sort roughly by time, which keeps indexes compact.
+s1~>c | 201 with id | If the clock moves backwards, the generator must wait or refuse, or it could repeat ids.
+
+@realtime-communication
+nodes: a client 0,0 User A; b client 2,0 User B; g1 gw 0,1 Gateway 1; g2 gw 2,1 Gateway 2; cs svc 1,2 Chat service; reg cache 1,3 Session registry; bus queue 1,1 Pub/sub
+# Open a connection
+b>g2 | upgrade to WebSocket | User B opens a long lived connection to one gateway.
+g2>cs | B connected | The gateway reports the connection.
+cs>reg | B is on gateway 2 | The registry remembers which gateway holds each user.
+# Push a message
+a>g1 | send to B | User A sends a message.
+g1>cs | forward | The gateway passes it to the chat service.
+cs>reg | where is B? | The service looks up the session.
+reg~>cs | gateway 2 | B is on gateway two.
+cs*>bus | publish for gateway 2 | The message goes to that gateway's channel.
+bus*>g2 | deliver | Gateway two receives it.
+g2*>b | push | The server pushes it down the open socket, with no polling.
+
+@probabilistic-data-structures
+nodes: c client 1,0 Request; s svc 1,1 Service; bf cache 0,2 Bloom filter; db db 2,2 Database
+# Key definitely absent
+c>s | does user x exist? | A lookup arrives for a name that was never registered.
+s>bf | check k bits | The service hashes the key a few times and checks those bits.
+bf~>s | a bit is 0 | Any zero means definitely not present.
+s~>c | not found | The expensive database read is skipped entirely.
+# Key possibly present
+c>s | does user y exist? | Another lookup arrives.
+s>bf | check k bits | The same hashes are checked.
+bf~>s | all bits 1 | All ones means maybe. False positives happen, false negatives never do.
+s>db | verify | So the service confirms with the database.
+db~>s | answer | The database gives the truth.
+s~>c | response | A little memory has removed most of the wasted reads.
+
+@geospatial-indexing
+nodes: d client 0,0 Driver app; ls svc 0,1 Location service; r cache 1,2 Cell index; k queue 0,2 Kafka stream; m svc 2,1 Matching service; u client 2,0 Rider
+# Drivers report location
+d>ls | lat, lng every 4s | Each driver sends its position every few seconds.
+ls | compute cell | The service turns latitude and longitude into a cell id, using geohash or H3.
+ls>r | move driver to cell | It updates the in memory set for that cell, with a time to live.
+ls*>k | history | The raw stream is kept for analytics and arrival estimates.
+# Find drivers nearby
+u>m | drivers near me | A rider opens the app.
+m>r | my cell + neighbours | The matcher reads the rider's cell and its neighbours, because a close driver may sit just across a border.
+r~>m | candidates | Only a few hundred candidates come back, not millions.
+m | filter by real distance | It computes exact distance or road time and ranks them.
+m~>u | nearest drivers | The rider sees cars on the map.
+
+@api-design
+nodes: c client 1,0 Client; gw gw 1,1 API gateway; s svc 1,2 Order service; idem cache 0,3 Idempotency store; db db 2,3 Orders DB
+# Safe create
+c>gw | POST /orders + Idempotency-Key | The client sends a unique key with the create request.
+gw>s | authenticated | The gateway checks the token and rate limit, then forwards.
+s>idem | insert key if absent | The service claims the key atomically.
+s>db | create order | It is new, so the order is created.
+s>idem | save response | The result is stored against the key.
+s~>c | 201 Created | The response goes back.
+# Client retries
+c>gw | same key again | The first response was lost, so the client retries.
+gw>s | forward | The request reaches the service again.
+s>idem | key exists | The key is already there.
+idem~>s | saved response | The original result is read back.
+s~>c | 201, same order | No duplicate order is created.
+# Cursor pagination
+c>gw | GET /orders?limit=20&cursor=abc | Lists are paged with a cursor, not an offset.
+gw>s | forward | The service decodes the cursor.
+s>db | WHERE id < last LIMIT 20 | The index seeks straight to the position, so page one thousand is as fast as page one.
+db~>s | 20 rows | Twenty rows come back.
+s~>c | items + next cursor | The client uses the next cursor for the following page.
