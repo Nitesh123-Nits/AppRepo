@@ -42,6 +42,8 @@ public final class ServerTest {
         }
         check(Rules.downloadArgs("1080", 0).contains("res:1080,fps,vcodec:h264,acodec:aac"), "height cap");
         check(Rules.downloadArgs("mp3", 3).containsAll(List.of("--playlist-items", "3", "mp3")), "audio slide");
+        check(Rules.infoArgs("https://instagram.com/p/a/").contains("--ignore-no-formats-error"), "image slides");
+        check(!Rules.infoArgs("https://youtu.be/a").contains("--ignore-no-formats-error"), "youtube errors surface");
         rejects(() -> Rules.downloadArgs("1;rm -rf /", 0), "bad quality");
     }
 

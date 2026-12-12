@@ -126,7 +126,7 @@
   function friendlyError(raw, site) {
     const s = String((raw && raw.message) || raw || 'Something went wrong');
     if (/login|logged-in|empty media response|rate-limit|restricted video/i.test(s) && site === 'instagram')
-      return 'Instagram wants a signed-in session for this post. Sign in under Settings, then try again.';
+      return 'Instagram wants a signed-in session for this post. In the Android app, sign in under Settings and try again.';
     if (/sign in to confirm|not a bot/i.test(s)) return 'YouTube is challenging this network. Try again later or switch between Wi-Fi and mobile data.';
     if (/private video|is private/i.test(s)) return 'This content is private.';
     if (/unable to (download|resolve)|getaddrinfo|timed out|network/i.test(s)) return 'Network problem. Check the connection and retry.';
