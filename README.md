@@ -1,6 +1,6 @@
-# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex
+# Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk
 
-Nine offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Ten offline-first apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -17,6 +17,7 @@ A new release is published automatically on every push that changes an app.
 | ⚡ **Backend Forge** | Hardcore backend + AI engineer checklist: 494 topics in 16 domains (OS, networking, Java/JVM, Spring Boot, databases, APIs, Kafka/messaging, microservices, distributed systems, scalability, production failure modes, observability, cloud/Kubernetes, security, HLD/LLD, AI engineering, polyglot + quick-learner skills) with To learn / Learning / Mastered tracking, notes, AI quiz prompts and "Prove it" drills; 30-day, 60-day and 6-month roadmaps that each cover the full syllabus and grow one capstone project; active-recall review. Android + web |
 | ₹ **Paisa** | Private finance tracker: log spending and earnings in seconds (category, date, UPI/cash/card, note), then see what you spent and earned today, this week, this month, this year or between any two dates (with Indian FY and quick-range presets). Trend charts, category donut, payment-method split, comparison with the same days of the previous period, projected month-end spend, no-spend days, monthly and per-category budgets with a daily allowance, recurring entries (salary, rent, SIPs, subscriptions), search and filters, CSV export, JSON backup/restore, PIN app lock, dark/light themes. Android only |
 | 🧭 **Design Codex** | System design + LLD interview atlas: the 8-step HLD framework and estimation, building blocks, distributed systems and microservices concepts, 27 HLD questions solved end to end (URL shortener, chat, news feed, Uber, payments, Kafka, BookMyShow…), the LLD/machine-coding framework with OOP, SOLID, UML and concurrency, all 23 design patterns with Java code and a "which pattern when" picker, and 21 LLD questions (Splitwise, parking lot, elevator, BookMyShow, LRU cache…) with complete Java 21 solutions that CI compiles and runs. Company and level filters, offline Mermaid diagrams, search, bookmarks, progress, dark/light. Android + web |
+| 🤖 **AlgoDesk** | Algo trading lab for NSE stocks on a paper account: 10 strategies plus a custom rule builder, backtests with Zerodha charges, slippage, stops and intraday square-off, optimizer with out-of-sample check, walk-forward test, scanner, live strategy bots with a daily-loss kill switch, paper order book with market/limit/stop orders. Live candles on Android; delayed snapshot on web. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
@@ -27,6 +28,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/glow-grow/
 - https://nitesh123-nits.github.io/AppRepo/backend-forge/
 - https://nitesh123-nits.github.io/AppRepo/design-codex/
+- https://nitesh123-nits.github.io/AppRepo/algo-desk/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -41,8 +43,8 @@ Without them, CI builds `-test` APKs that can't update in place. Never commit th
 apps/<app>/            web app (HTML/CSS/JS, PWA). Source of truth for every platform
 native/apps.json       which apps get native builds (name, file name, app id, icon colours)
 native/icons/<app>/    icon + splash sources per app
-scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ is the Market Pulse data job
-.github/workflows/     build.yml → APKs + Release · pages.yml → web versions · market-data.yml → Market Pulse data
+scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ is the Market Pulse data job, scripts/algo/ the AlgoDesk candle snapshot
+.github/workflows/     build.yml → APKs + Release · pages.yml → web versions · market-data.yml → Market Pulse data · algo-data.yml → AlgoDesk web candles
 ```
 `apps/kirana-khata` has its own unit and IndexedDB tests (`cd apps/kirana-khata && npm ci && npm test`), run in CI by `kirana-tests.yml`.
 `apps/gyan-kosh` content is JSON in `apps/gyan-kosh/data/`; `python3 apps/gyan-kosh/tools/build_content.py` adds Devanagari and validates every reference (run in CI by `gyan-content.yml`).
@@ -50,6 +52,7 @@ scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ 
 `apps/backend-forge` content (checklist, roadmaps, guide) lives in `apps/backend-forge/js/`; `node apps/backend-forge/tools/validate.mjs` checks ids and that every roadmap covers every section (run in CI by `forge-content.yml`).
 `apps/paisa` logic (money, periods, aggregation, recurring, CSV) is pure JS in `apps/paisa/js/core.js`, tested with `node --test apps/paisa/tests/*.test.js` (run in CI by `paisa-tests.yml`). Data lives in IndexedDB on the phone.
 `apps/design-codex` content is Markdown in `apps/design-codex/tools/content/`; `node apps/design-codex/tools/build.mjs` builds `js/content.js` and `node apps/design-codex/tools/check-java.mjs` compiles and runs every LLD solution (both run in CI by `codex-content.yml`).
+`apps/algo-desk` engine (indicators, strategies, backtester, optimizer, paper broker) is pure JS in `apps/algo-desk/js/engine.js`, with the bot runtime in `runtime.js`; tested with `node --test apps/algo-desk/tests/*.test.js` (run in CI by `algodesk-tests.yml`). It trades a paper account only.
 `apps/storefront` (nk.books) is web-only for now and is not built as a native app.
 
 ## Build locally (optional, Node 24+)

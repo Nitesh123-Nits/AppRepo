@@ -1,0 +1,24 @@
+name: AlgoDesk tests
+
+# Engine (indicators, backtester, optimizer, Zerodha charges, paper broker) and bot runtime tests.
+# Two time zones, because all session logic must work in IST whatever the machine's clock says.
+on:
+  push:
+    paths: ['apps/algo-desk/**', 'scripts/algo/**', '.github/workflows/algodesk-tests.yml']
+  pull_request:
+    paths: ['apps/algo-desk/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tz: [Asia/Kolkata, America/New_York]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/algo-desk/tests/*.test.js
+        env: { TZ: "${{ matrix.tz }}" }
+      - name: Scripts parse
+        run: for f in apps/algo-desk/js/*.js apps/algo-desk/sw.js scripts/algo/*.mjs; do node --check "$f"; done
