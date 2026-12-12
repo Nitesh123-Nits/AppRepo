@@ -22,6 +22,8 @@
   const ui = n => `<svg viewBox="0 0 24 24">${UI[n]}</svg>`;
 
   let V = null; // the mounted player
+  let pending = null; // where to continue when the dock reopens a video
+  let left = null; // where the video that is paused in the dock was left
 
   const center = n => ({ x: COL[n.x], y: 46 + n.y * ROW });
   const hits = (p, c) => Math.abs(p.x - c.x) < BW / 2 + 3 && Math.abs(p.y - c.y) < BH / 2 + 3;
@@ -91,24 +93,32 @@
     tag.setAttribute("transform", `translate(${x} ${y})`);
     const rect = tag.querySelector("rect"); rect.setAttribute("x", -tw / 2); rect.setAttribute("y", -10); rect.setAttribute("width", tw);
 
-    V.anim = { hot: [...hot], pk: [...el.querySelectorAll(".vx-pkt")], t0: performance.now() };
+    V.anim = { hot: [...hot], pk: [...el.querySelectorAll(".vx-pkt")] };
+    V.clock = V.playing ? 0 : 0.5 * period();
     animate();
 
     V.el.querySelector(".vx-say").innerHTML = `<b>Step ${V.s + 1} of ${flow.steps.length}</b>${esc(step.say)}`;
     V.el.querySelectorAll("[data-flow]").forEach(b => b.classList.toggle("on", +b.dataset.flow === V.f));
     V.el.querySelector(".vx-bar i").style.width = ((V.s + 1) / flow.steps.length) * 100 + "%";
     V.el.querySelector(".vx-steps").innerHTML = flow.steps.map((st, i) => `<li><button data-step="${i}" class="${i === V.s ? "on" : ""}">${esc(st.say)}</button></li>`).join("");
-    V.el.querySelector('[data-v="toggle"]').innerHTML = ui(V.playing ? "pause" : "play");
-    V.el.classList.toggle("playing", V.playing);
+    sync();
   }
 
-  // Packets travel along the hop again and again while the step is on screen.
+  // Play/pause state only: never redraws the stage, so a pause freezes the frame on screen.
+  function sync() {
+    V.el.querySelector('[data-v="toggle"]').innerHTML = ui(V.playing ? "pause" : "play");
+    V.el.classList.toggle("playing", V.playing);
+    window.Listen.refresh();
+  }
+
+  const period = () => 1500 / Math.min(1.5, window.Listen.rate);
+
+  // Packets travel along the hop again and again, only while the video is playing.
   function animate() {
     cancelAnimationFrame(V.raf);
-    const tick = now => {
-      if (!V) return;
-      const { hot, pk, t0 } = V.anim;
-      const k = ((now - t0) / (1500 / Math.min(1.5, window.Listen.rate))) % 1;
+    let last = performance.now();
+    const frame = () => {
+      const { hot, pk } = V.anim, k = (V.clock / period()) % 1;
       for (const c of pk) {
         const path = hot[+c.dataset.p];
         if (!path) continue;
@@ -116,39 +126,79 @@
         const pt = path.getPointAtLength(path.getTotalLength() * t);
         c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
       }
-      V.raf = requestAnimationFrame(tick);
     };
-    V.raf = requestAnimationFrame(tick);
+    const tick = now => {
+      if (!V?.playing) return;
+      V.clock += Math.max(0, now - last); last = now;
+      frame(); V.raf = requestAnimationFrame(tick);
+    };
+    frame();
+    if (V.playing) V.raf = requestAnimationFrame(tick);
   }
 
   const seconds = text => 0.9 + text.split(/\s+/).length / (2.6 * window.Listen.rate);
+  const narration = () => (V.s === 0 ? V.scene.flows[V.f].title + ". " : "") + V.scene.flows[V.f].steps[V.s].say;
 
-  function halt() { if (V) { V.token++; clearTimeout(V.timer); } }
-  function pause() { if (!V || !V.playing) return; halt(); V.playing = false; window.Listen.hush(); release(); draw(); }
+  function halt() { if (V) { V.token++; clearTimeout(V.timer); cancelAnimationFrame(V.raf); } }
+  function pause() {
+    if (!V || !V.playing) return;
+    halt(); V.playing = false; window.Listen.hush(); release(); sync();
+  }
 
+  // What the dock shows and controls while this video is the thing playing.
+  function source(player) {
+    return {
+      get title() { return player.title; },
+      get sub() { return `Video · step ${player.s + 1} of ${player.scene.flows[player.f].steps.length}`; },
+      get playing() { return player.playing; },
+      get progress() { return (player.s + 1) / player.scene.flows[player.f].steps.length; },
+      get hidden() { return player.onScreen; }, // the card has its own controls
+      toggle: () => (player.playing ? pause() : play()),
+      pause, restart: () => { player.pos = 0; play(); },
+      prev: () => move(-1), next: () => move(1),
+      goto: () => player.el.scrollIntoView({ behavior: "smooth", block: "start" }),
+      close: () => { pause(); player.src = null; }
+    };
+  }
+
+  // fresh: start the current step over. Otherwise continue from the word where it was paused.
   function play() {
-    halt(); V.playing = true; acquire(); draw();
-    const token = V.token, flow = V.scene.flows[V.f], step = flow.steps[V.s];
-    const started = Date.now(), min = 1800 / Math.min(1.5, window.Listen.rate);
-    const next = () => { if (!V || token !== V.token) return; halt(); V.timer = setTimeout(advance, Math.max(350, min - (Date.now() - started))); };
-    const text = (V.s === 0 ? flow.title + ". " : "") + step.say;
+    const resumed = V.started && !V.playing;
+    halt(); V.playing = true; V.started = true; acquire();
+    if (!V.src) V.src = source(V);
+    window.Listen.source(V.src);
+    if (resumed) { sync(); animate(); } else draw();
+    const token = V.token, player = V, full = narration();
+    const from = player.pos < full.length ? player.pos : 0, text = full.slice(from);
+    const began = Date.now(), min = from ? 300 : 1800 / Math.min(1.5, window.Listen.rate);
+    const next = () => { if (V !== player || token !== V.token) return; clearTimeout(V.timer); V.timer = setTimeout(advance, Math.max(350, min - (Date.now() - began))); };
     if (V.muted || !window.Listen.supported()) { V.timer = setTimeout(next, seconds(text) * 1000); return; }
-    window.Listen.say(text, next, () => { if (V && token === V.token) { V.muted = true; soundLabel(); play(); } });
-    V.timer = setTimeout(next, seconds(text) * 2000 + 6000); // some engines never report "end"
+    window.Listen.speak(text, {
+      boundary: i => { if (V === player && token === V.token) V.pos = from + i; },
+      end: next,
+      error: () => { if (V === player && token === V.token) { V.muted = true; soundLabel(); play(); } }
+    });
   }
 
   function advance() {
     if (!V || !V.playing) return;
+    V.pos = 0;
     if (V.s + 1 < V.scene.flows[V.f].steps.length) V.s++;
     else if (V.f + 1 < V.scene.flows.length) { V.f++; V.s = 0; }
-    else { halt(); V.playing = false; release(); draw(); V.onFinished?.(); return; }
+    else { halt(); V.playing = false; V.started = false; release(); sync(); V.onFinished?.(); return; }
     play();
   }
 
   function jump(f, s) {
     const was = V.playing;
-    halt(); window.Listen.hush(); V.f = f; V.s = s;
+    halt(); window.Listen.hush(); V.f = f; V.s = s; V.pos = 0; V.started = false;
     if (was) play(); else draw();
+  }
+
+  function move(d) {
+    const flows = V.scene.flows;
+    if (d < 0) return V.s ? jump(V.f, V.s - 1) : V.f ? jump(V.f - 1, flows[V.f - 1].steps.length - 1) : jump(0, 0);
+    if (V.s + 1 < flows[V.f].steps.length) jump(V.f, V.s + 1); else if (V.f + 1 < flows.length) jump(V.f + 1, 0);
   }
 
   async function acquire() { if (V && !V.lock) try { V.lock = await navigator.wakeLock?.request("screen"); V.lock?.addEventListener("release", () => V && (V.lock = null)); } catch {} }
@@ -165,9 +215,9 @@
       if (V.f === flows.length - 1 && V.s === flows[V.f].steps.length - 1) { V.f = 0; V.s = 0; }
       return play();
     }
-    if (d.v === "prev") return V.s ? jump(V.f, V.s - 1) : V.f ? jump(V.f - 1, flows[V.f - 1].steps.length - 1) : jump(0, 0);
-    if (d.v === "next") return V.s + 1 < flows[V.f].steps.length ? jump(V.f, V.s + 1) : V.f + 1 < flows.length ? jump(V.f + 1, 0) : null;
-    if (d.v === "mute") { V.muted = !V.muted; soundLabel(); window.Listen.hush(); if (V.playing) play(); }
+    if (d.v === "prev") return move(-1);
+    if (d.v === "next") return move(1);
+    if (d.v === "mute") { V.muted = !V.muted; V.pos = 0; soundLabel(); window.Listen.hush(); if (V.playing) play(); }
     if (d.v === "voice") { pause(); window.Listen.open("voice"); }
     if (d.v === "full") { V.el.classList.toggle("full"); document.body.classList.toggle("vx-lock", V.el.classList.contains("full")); }
   }
@@ -186,17 +236,33 @@
       <div class="vx-legend"><span class="req">Request</span><span class="res">Response</span><span class="async">Async</span></div>
       <details class="vx-script"><summary>All steps as text</summary><ol class="vx-steps"></ol></details>`;
     el.onclick = onClick;
-    V = { el, scene, f: 0, s: 0, playing: false, muted: false, token: 0, onFinished: opts.onFinished };
+    const reopen = pending?.id === id;
+    const at = reopen ? pending : left?.id === id ? left : null;
+    pending = null;
+    V = { el, scene, id, open: opts.open, title: opts.title || "Video", f: at?.f || 0, s: at?.s || 0, pos: at?.pos || 0, clock: 0, started: false, playing: false, muted: at?.muted || false, onScreen: true, src: null, token: 0, onFinished: opts.onFinished };
+    const player = V;
+    V.watch = new IntersectionObserver(([e]) => { player.onScreen = e.intersectionRatio >= 0.35; window.Listen.refresh(); }, { threshold: [0, 0.35, 0.7] });
+    V.watch.observe(el);
+    if (at) { left = null; V.src = source(V); window.Listen.source(V.src); } // the dock now follows this card again
     draw();
-    if (opts.autoplay) play();
+    if (opts.autoplay || reopen) play();
   }
 
+  // Leaving the page pauses the video. It stays in the dock, so one tap brings it back where it was.
   function unmount() {
     if (!V) return;
-    const was = V.playing;
-    halt(); cancelAnimationFrame(V.raf); release();
+    const was = V;
+    pause(); halt(); release(); was.watch.disconnect();
     V = null; document.body.classList.remove("vx-lock");
-    if (was) window.Listen.hush();
+    if (!window.Listen.owns(was.src)) return; // the reader has taken over since
+    const at = { id: was.id, f: was.f, s: was.s, pos: was.pos, muted: was.muted };
+    left = at;
+    const back = () => {
+      if (V?.id === at.id) { V.f = at.f; V.s = at.s; V.pos = at.pos; V.started = false; play(); return V.el.scrollIntoView({ behavior: "smooth" }); }
+      pending = at; window.Listen.source(null); was.open?.();
+    };
+    window.Listen.source({ title: was.title, sub: "Video", playing: false, progress: (was.s + 1) / was.scene.flows[was.f].steps.length, hidden: false,
+      toggle: back, goto: back, prev: back, next: back, restart() {}, pause() {}, close() { left = null; } });
   }
 
   function exitFull() { if (!V?.el.classList.contains("full")) return false; V.el.classList.remove("full"); document.body.classList.remove("vx-lock"); return true; }

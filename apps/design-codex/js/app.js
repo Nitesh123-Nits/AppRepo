@@ -212,7 +212,7 @@
       try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; } catch { b.textContent = "Select & copy"; }
       setTimeout(() => (b.textContent = "Copy"), 1500);
     });
-    if (window.SCENES[id]) window.CodexVideo.mount($("#vx"), id, { autoplay: anchor === "video" && videoChain, onFinished: () => nextVideo(id) });
+    if (window.SCENES[id]) window.CodexVideo.mount($("#vx"), id, { title: c.title, autoplay: anchor === "video" && videoChain, onFinished: () => nextVideo(id), open: () => go(`#/c/${id}/video`) });
     renderDiagrams();
     if (anchor === "video") setTimeout(() => $("#vx")?.scrollIntoView(), 30);
     else if (anchor) { const el = document.getElementById(anchor); if (el) setTimeout(() => el.scrollIntoView(), 30); }
@@ -430,7 +430,7 @@
     open: id => go(`#/c/${id}`),
     root: () => (screenId() && $("#prose") ? $("article", main) : null),
   });
-  window.Listen.hooks.onTakeover = () => { videoChain = false; window.CodexVideo.pause(); };
+  window.Listen.hooks.onTakeover = () => { videoChain = false; };
 
   window.Capacitor?.Plugins?.App?.addListener("backButton", () => {
     if (window.Listen.back() || window.CodexVideo.exitFull()) return;

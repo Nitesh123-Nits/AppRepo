@@ -1,6 +1,6 @@
 // Design Codex service worker: the whole handbook works offline.
 // Bump VERSION when shipping changes so phones pick up the new content.
-const VERSION = "dc-v2";
+const VERSION = "dc-v3";
 const FONTS = "dc-fonts-v1";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./css/app.css", "./js/content.js", "./js/app.js", "./js/scenes.js", "./js/listen.js", "./js/video.js", "./css/listen.css", "./css/video.css", "./js/vendor/mermaid.min.js",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];

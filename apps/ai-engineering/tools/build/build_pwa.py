@@ -4,7 +4,7 @@ from build_pdf import code_css, TITLE, SUB, TAG, AUTHOR
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "out", "pwa")
-VERSION = "v3-2026-12-12"
+VERSION = "v4-2026-12-12"
 
 def plain(h): return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 
