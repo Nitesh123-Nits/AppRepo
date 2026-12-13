@@ -1,7 +1,6 @@
 (function () {
   "use strict";
-  const { SECTIONS, TONES, topics, byId, segments, search, hike, isQuestion, assignVoices } = window.CO;
-  const A = window.COAudio;
+  const { SECTIONS, topics, byId, search, hike, isQuestion } = window.CO;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -31,7 +30,7 @@
 
   // ---------- saved state ----------
   const KEY = "corner-office-v1";
-  let state = { saved: [], done: [], theme: "", rate: 1, voice: "f1", tone: "natural" };
+  let state = { saved: [], done: [], theme: "" };
   try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { /* storage blocked */ }
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked */ } };
   const has = (k, id) => state[k].includes(id);
@@ -48,7 +47,6 @@
   // ---------- views ----------
   const view = $("#view");
   const inSection = id => topics.filter(t => t.section === id);
-  const playable = list => list.map(t => ({ id: t.id, title: t.title, segs: segments(t) }));
   const examples = list => list.reduce((n, t) => n + t.blocks.filter(b => b.type === "say").length, 0);
 
   const row = t => `<li class="row ${has("done", t.id) ? "done" : ""}" data-topic="${t.id}">
@@ -113,12 +111,12 @@
   const HEAD = { why: "Why they ask", avoid: "Avoid", tip: "Tip" };
   function blockHtml(t, b, i) {
     const tap = `data-block="${i}" tabindex="0" role="button"`;
-    if (b.type === "say" || b.type === "bad") return `<article class="answer ${b.type}" ${tap}><header><span>${b.type === "bad" ? "Don't say this" : esc(b.label)}</span><button class="round sm" data-only="${i}" aria-label="Listen to this ${b.type === "bad" ? "warning" : "answer"}">${icon("play")}</button></header><p>“${esc(b.text)}”</p></article>`;
-    if (b.type === "follow") return `<article class="answer follow" ${tap}><header><span>Follow-up</span><button class="round sm" data-only="${i}" aria-label="Listen to this follow-up">${icon("play")}</button></header><h4>${esc(b.label)}</h4><p>“${esc(b.text)}”</p></article>`;
+    if (b.type === "say" || b.type === "bad") return `<article class="answer ${b.type}" ${tap}><header><h5>${b.type === "bad" ? "Don't say this" : esc(b.label)}</h5><button class="round sm" data-from="${i}" aria-label="Listen from here">${icon("play")}</button></header><p>“${esc(b.text)}”</p></article>`;
+    if (b.type === "follow") return `<article class="answer follow" ${tap}><header><h5>Follow-up question</h5><button class="round sm" data-from="${i}" aria-label="Listen from here">${icon("play")}</button></header><h4>${esc(b.label)}</h4><p>“${esc(b.text)}”</p></article>`;
     if (b.type === "h") return `<h3 ${tap}>${esc(b.text)}</h3>`;
     if (b.type === "li") return `<p class="li" ${tap}>${esc(b.text)}</p>`;
     if (b.type === "p") return `<p class="lead" ${tap}>${esc(b.text)}</p>`;
-    return `<div class="note ${b.type}" ${tap}><b>${HEAD[b.type]}</b> ${esc(b.text)}</div>`;
+    return `<p class="note ${b.type}" ${tap}><b>${HEAD[b.type]}:</b> ${esc(b.text)}</p>`;
   }
 
   function topic(id) {
@@ -157,7 +155,7 @@
     <div class="body" id="answers" hidden>${t.blocks.map((b, k) => blockHtml(t, b, k)).join("")}</div>
     <button class="btn wide ghost" id="nextq">${icon("next")} Next question</button>`;
     $("#go").onclick = () => {
-      A.stop(); clearInterval(timer);
+      window.Listen.pause(); clearInterval(timer);
       const until = Date.now() + 90000;
       timer = setInterval(() => {
         const c = $("#clock");
@@ -168,7 +166,7 @@
       }, 250);
     };
     $("#reveal").onclick = () => { clearInterval(timer); $("#answers").hidden = false; $("#reveal").hidden = true; flipOn("done", t.id); };
-    $("#nextq").onclick = () => { A.stop(); practice(true); scrollTo(0, 0); };
+    $("#nextq").onclick = () => { window.Listen.stop(); practice(true); scrollTo(0, 0); };
   }
   const flipOn = (k, id) => { if (!has(k, id)) flip(k, id); };
 
@@ -188,116 +186,51 @@
     view.innerHTML = `${top("Bookmarks", "#/")}${list.length ? `<button class="btn wide" data-playsec="saved">${icon("play")} Play bookmarks</button><ul class="list">${list.map(row).join("")}</ul>` : `<p class="empty">Bookmark a topic with the ribbon at the top of its page and it appears here.</p>`}`;
   }
 
-  async function settings() {
+  function settings() {
     view.innerHTML = `${top("Settings", "#/")}
     <h2>Theme</h2><div class="seg">${[["", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(([v, l]) => `<button data-theme-set="${v}" class="${state.theme === v ? "on" : ""}">${l}</button>`).join("")}</div>
-    <h2>Reading speed</h2><div class="seg">${A.RATES.map(r => `<button data-rate="${r}" class="${state.rate === r ? "on" : ""}">${r}×</button>`).join("")}</div>
-    <h2 id="voices-head">Voice</h2><div id="voices"><p class="fine">Loading voices…</p></div>
-    <h2>Tone</h2><div class="seg">${TONES.map(t => `<button data-tone="${t.id}" class="${state.tone === t.id ? "on" : ""}">${t.name}</button>`).join("")}</div>
-    <p class="fine">Audio uses your phone's or browser's text-to-speech. For more natural voices on Android, open Settings → Text-to-speech and install English (India) voice data, then reopen this app.</p>
+    <h2>Audio</h2><button class="btn wide" data-audio="voice">${icon("play")} Voice, style and speed</button>
+    <p class="fine">Choose a female or male voice, a style and a tone, and tap Hear to try each one. Playlists, sleep timer and background reading are in the same place.</p>
     <h2>Progress</h2><p class="fine">${state.done.length} practised · ${state.saved.length} bookmarked. Stored only on this device.</p>
     <button class="btn wide ghost" id="reset">Reset progress</button>`;
     $("#reset").onclick = () => { if (confirm("Clear practised marks and bookmarks?")) { state.done = []; state.saved = []; persist(); settings(); } };
-    const slots = assignVoices(await A.voices());
-    if (!$("#voices")) return;
-    const choice = v => `<div class="vrow ${state.voice === v.id ? "on" : ""}">
-      <button class="vpick" data-voice="${v.id}" aria-pressed="${state.voice === v.id}"><span class="radio"></span><span><b>${v.name}</b><small>${v.style}${v.real ? "" : " · made by changing pitch"}</small></span></button>
-      <button class="round sm" data-preview="${v.id}" aria-label="Preview ${v.name}">${icon("play")}</button></div>`;
-    $("#voices").innerHTML = [["f", "Female"], ["m", "Male"]].map(([g, l]) => `<h3>${l}</h3>${slots.filter(v => v.gender === g).map(choice).join("")}`).join("");
   }
-
-  // ---------- player bar ----------
-  const player = $("#player");
-  let followed = "";
-  function renderPlayer() {
-    const s = A.state();
-    document.body.classList.toggle("listening", s.active);
-    player.hidden = !s.active;
-    if (s.active) {
-      player.innerHTML = `<div class="bar"><i style="width:${s.total ? (100 * s.idx) / s.total : 0}%"></i></div>
-      <a class="now" href="${byId.has(s.id) ? "#/t/" + s.id : "#/settings"}"><b>${esc(s.title)}</b><span>${s.count > 1 ? `${s.at + 1} of ${s.count} · ` : ""}${s.playing ? "Playing" : "Paused"}</span></a>
-      <a class="ib" href="#/settings" aria-label="Change voice">${icon("mic")}</a>
-      <button class="ib" data-pl="rate" aria-label="Speed">${state.rate}×</button>
-      <button class="ib" data-pl="prev" aria-label="Previous">${icon("prev")}</button>
-      <button class="round" data-pl="toggle" aria-label="${s.playing ? "Pause" : "Play"}">${icon(s.playing ? "pause" : "play")}</button>
-      <button class="ib" data-pl="next" aria-label="Next">${icon("next")}</button>
-      <button class="ib" data-pl="close" aria-label="Stop">${icon("x")}</button>`;
-    }
-    mark();
-  }
-  // Highlight the text being read, and follow it on screen.
-  function mark() {
-    $$(".speaking").forEach(e => e.classList.remove("speaking"));
-    const s = A.state();
-    if (!s.active || !s.seg) { followed = ""; return; }
-    // Play-all moves from topic to topic: keep the open page in step.
-    if (s.playing && s.count > 1 && location.hash.startsWith("#/t/") && location.hash !== "#/t/" + s.id) { history.replaceState(null, "", "#/t/" + s.id); route(); return; }
-    if (location.hash !== "#/t/" + s.id && !location.hash.startsWith("#/practice")) return;
-    if (location.hash.startsWith("#/practice") && s.id !== practiceState.id) return;
-    const el = $(`[data-block="${s.seg.block}"]`, view);
-    if (!el) return;
-    el.classList.add("speaking");
-    const key = s.id + ":" + s.seg.block;
-    if (s.playing && key !== followed) { followed = key; el.scrollIntoView({ block: "center", behavior: "smooth" }); }
-  }
-  player.onclick = e => {
-    const a = e.target.closest("[data-pl]")?.dataset.pl;
-    if (a === "toggle") A.toggle();
-    if (a === "prev") A.step(-1);
-    if (a === "next") A.step(1);
-    if (a === "close") A.stop();
-    if (a === "rate") { state.rate = A.RATES[(A.RATES.indexOf(state.rate) + 1) % A.RATES.length]; persist(); A.setOptions({ rate: state.rate }); renderPlayer(); }
-  };
 
   // ---------- events ----------
-  function preview(voice) {
-    A.play([{ id: "test", title: "Voice preview", voice, segs: [
-      { block: -2, voice: "q", text: "Can you tell me about yourself?" },
-      { block: -2, voice: "a", text: "Sure. I enjoy solving hard problems, and I like to explain them clearly." }
-    ] }]);
-  }
-  function playTopic(id, block, only) {
-    const t = byId.get(id);
-    if (!t) return;
-    const segs = segments(t);
-    let from = 0, to;
-    if (block !== undefined) from = Math.max(0, segs.findIndex(s => s.block === block));
-    if (only) to = segs.reduce((end, s, i) => (s.block === block ? i + 1 : end), from);
-    followed = "";
-    A.play([{ id, title: t.title, segs }], { from, to });
-  }
-  const currentTopic = () => (location.hash.startsWith("#/practice") ? practiceState.id : location.hash.replace("#/t/", ""));
+  const L = () => window.Listen;
+  const playList = (ids, name) => L().play(ids, 0, name);
+  const onPractice = () => location.hash.startsWith("#/practice");
+  // The page the player reads: a topic, or the sample answers once revealed in a mock interview.
+  const currentId = () => {
+    if (onPractice()) return $("#answers") && !$("#answers").hidden ? practiceState.id : null;
+    const id = location.hash.startsWith("#/t/") ? location.hash.slice(4) : "";
+    return byId.has(id) ? id : null;
+  };
 
   view.addEventListener("click", e => {
     const el = q => e.target.closest(q);
     let b;
-    if ((b = el("[data-only]"))) return playTopic(currentTopic(), +b.dataset.only, true);
-    if ((b = el("[data-play]"))) return playTopic(b.dataset.play);
-    if ((b = el("[data-ask]"))) { const t = byId.get(b.dataset.ask); return A.play([{ id: t.id, title: t.title, segs: segments(t).filter(s => s.block === -1) }]); }
+    if ((b = el("[data-from]"))) return L().playAt($(`[data-block="${b.dataset.from}"]`, view));
+    if ((b = el("[data-play]"))) {
+      const t = byId.get(b.dataset.play), ids = inSection(t.section).map(x => x.id);
+      return L().play(ids, ids.indexOf(t.id), SECTIONS.find(s => s.id === t.section).name);
+    }
+    if ((b = el("[data-ask]"))) { L().pause(); return L().speak(byId.get(b.dataset.ask).title); }
     if ((b = el("[data-playsec]"))) {
       const k = b.dataset.playsec;
       const list = k === "saved" ? state.saved.map(id => byId.get(id)).filter(Boolean) : inSection(k);
-      if (!list.length) return;
-      A.play(playable(list));
-      location.hash = "#/t/" + list[0].id;
-      return;
+      return playList(list.map(t => t.id), k === "saved" ? "Bookmarks" : SECTIONS.find(s => s.id === k).name);
     }
-    if ((b = el("[data-block]")) && !String(getSelection())) return playTopic(currentTopic(), +b.dataset.block);
+    if ((b = el("[data-audio]"))) return L().open(b.dataset.audio);
+    // Once the player is open it handles taps on text itself.
+    if ((b = el("[data-block]")) && !L().isOpen && !String(getSelection())) return L().playAt(b);
     if ((b = el("[data-save]"))) { flip("saved", b.dataset.save); b.classList.toggle("on"); b.setAttribute("aria-pressed", has("saved", b.dataset.save)); return toast(has("saved", b.dataset.save) ? "Bookmarked" : "Bookmark removed"); }
     if ((b = el("[data-done]"))) { flip("done", b.dataset.done); const on = has("done", b.dataset.done); b.classList.toggle("on", on); b.classList.toggle("ghost", !on); b.innerHTML = `${icon("check")} ${on ? "Practised" : "Mark as practised"}`; return; }
-    if ((b = el("[data-pool]"))) { practiceState.pool = b.dataset.pool; A.stop(); return practice(true); }
+    if ((b = el("[data-pool]"))) { practiceState.pool = b.dataset.pool; L().stop(); return practice(true); }
     if ((b = el("[data-theme-set]"))) { state.theme = b.dataset.themeSet; persist(); theme(); return settings(); }
-    if ((b = el("[data-voice]"))) {
-      state.voice = b.dataset.voice; persist(); A.setOptions({ voice: state.voice });
-      $$(".vrow", view).forEach(r => { const on = !!$(`[data-voice="${state.voice}"]`, r); r.classList.toggle("on", on); $(".vpick", r).setAttribute("aria-pressed", on); });
-      return preview(state.voice);
-    }
-    if ((b = el("[data-preview]"))) return preview(b.dataset.preview);
-    if ((b = el("[data-tone]"))) { state.tone = b.dataset.tone; persist(); A.setOptions({ tone: state.tone }); $$("[data-tone]", view).forEach(x => x.classList.toggle("on", x === b)); return preview(state.voice); }
-    if ((b = el("[data-rate]"))) { state.rate = +b.dataset.rate; persist(); A.setOptions({ rate: state.rate }); $$("[data-rate]", view).forEach(x => x.classList.toggle("on", x === b)); return; }
   });
   view.addEventListener("keydown", e => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-block]")) { e.preventDefault(); playTopic(currentTopic(), +e.target.dataset.block); }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-block]")) { e.preventDefault(); L().playAt(e.target); }
   });
 
   function theme() {
@@ -312,19 +245,24 @@
     const [, page = "", arg] = location.hash.split("/");
     ({ "": home, s: () => section(arg), t: () => topic(arg), practice: () => practice(false), search: searchView, saved, settings }[page] || home)();
     $$("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === page));
-    mark();
   }
 
   $("#tabs").innerHTML = [["", "home", "Home"], ["practice", "mic", "Practice"], ["search", "search", "Search"], ["saved", "save", "Saved"], ["settings", "gear", "Settings"]]
     .map(([p, i, l]) => `<a href="#/${p}" data-tab="${p}">${icon(i)}<span>${l}</span></a>`).join("");
 
-  A.setOptions({
-    rate: state.rate, voice: state.voice, tone: state.tone, onChange: renderPlayer,
-    onError: () => toast("Could not read aloud. Check that a text-to-speech voice is installed, or pick another in Settings.")
+  addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+  window.Capacitor?.Plugins?.App?.addListener("backButton", () => {
+    if (window.Listen.back()) return;
+    if (location.hash && location.hash !== "#/") history.back(); else window.Capacitor.Plugins.App.exitApp();
   });
-  addEventListener("hashchange", () => { followed = ""; route(); scrollTo(0, 0); });
-  addEventListener("pagehide", () => A.stop());
-  window.Capacitor?.Plugins?.App?.addListener("backButton", () => { if (location.hash && location.hash !== "#/") history.back(); else window.Capacitor.Plugins.App.exitApp(); });
   theme(); route();
+  window.Listen.init({
+    app: "corner-office",
+    items: () => SECTIONS.flatMap(s => inSection(s.id).map(t => ({ id: t.id, title: t.title, group: s.name }))),
+    currentId,
+    queueFor: id => (onPractice() ? [id] : inSection(byId.get(id).section).map(t => t.id)),
+    open: id => { location.hash = "#/t/" + id; },
+    root: () => (onPractice() ? $("#answers") : view)
+  });
   if ("serviceWorker" in navigator && !window.Capacitor?.isNativePlatform?.()) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

@@ -30,21 +30,6 @@ test("each interview question has at least two sample answers", () => {
   }
 });
 
-test("audio segments cover the title and every block in short chunks", () => {
-  for (const t of CO.topics) {
-    const segs = CO.segments(t);
-    assert.ok(segs.every(s => s.text && s.text.length <= 220), t.title);
-    assert.deepStrictEqual([...new Set(segs.map(s => s.block))], [-1, ...t.blocks.map((_, i) => i)], t.title);
-  }
-});
-
-test("chunks keeps all words, even in a very long sentence", () => {
-  const text = "word ".repeat(120).trim() + ". Next one.";
-  const out = CO.chunks(text, 100);
-  assert.ok(out.every(c => c.length <= 100));
-  assert.strictEqual(out.join(" "), text);
-});
-
 test("search and hike calculator", () => {
   assert.match(CO.search("notice period")[0].title, /notice period/i);
   assert.deepStrictEqual(CO.search(""), []);
@@ -52,25 +37,9 @@ test("search and hike calculator", () => {
   assert.strictEqual(CO.hike(0, 10), null);
 });
 
-test("always offers three female and three male voices that sound different", () => {
-  const phone = ["en-in-x-ena-local", "en-in-x-ena-network", "en-in-x-enc-local", "en-in-x-end-local", "en-in-x-ene-local", "en-us-x-sfg-local"]
-    .map(id => ({ id, name: id, lang: id.startsWith("en-in") ? "en-IN" : "en-US", offline: id.endsWith("local") }));
-  for (const device of [phone, [{ id: "only", name: "Default", lang: "en-US" }], []]) {
-    const slots = CO.assignVoices(device);
-    assert.deepStrictEqual(slots.map(s => s.id), ["f1", "f2", "f3", "m1", "m2", "m3"]);
-    assert.strictEqual(new Set(slots.map(s => `${s.voice?.id}|${s.pitch}`)).size, 6);
-  }
-  const slots = CO.assignVoices(phone);
-  assert.deepStrictEqual(slots.map(s => s.voice.id), ["en-in-x-ena-local", "en-in-x-enc-local", "en-us-x-sfg-local", "en-in-x-end-local", "en-in-x-ene-local", "en-in-x-end-local"]);
-  assert.ok(slots.every(s => s.real));
-});
-
-test("tone and sentence type change pitch and speed within limits", () => {
-  const slot = CO.VOICES[0];
-  const [natural, , , lively] = CO.TONES;
-  const say = { voice: "a", text: "Yes." };
-  assert.deepStrictEqual(CO.delivery(say, slot, natural, 1), { pitch: 1, rate: 1 });
-  assert.ok(CO.delivery({ voice: "a", text: "Why?" }, slot, natural, 1).pitch > 1);
-  assert.ok(CO.delivery(say, slot, lively, 1).rate > 1);
-  assert.ok(CO.delivery(say, slot, lively, 3).rate <= 2);
+test("uses the same audio player as the other apps", () => {
+  const mine = fs.readFileSync(path.join(root, "js/listen.js"), "utf8");
+  const shared = fs.readFileSync(path.join(root, "../devstop/js/listen.js"), "utf8");
+  const added = mine.slice(mine.indexOf("  // Corner Office:"), mine.indexOf("  window.Listen = {"));
+  assert.strictEqual(mine.replace(added, "").replace("    playAt, play: playQueue, get isOpen() { return P.open; },\n", ""), shared);
 });

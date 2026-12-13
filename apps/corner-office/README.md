@@ -4,7 +4,7 @@ Career communication guide: HR and managerial rounds, salary negotiation, office
 everyday workplace conversations and email templates, with tap-to-listen audio.
 
 - Content: `js/content/*.js` (plain text; format parsed by `js/core.js`).
-- Audio: `js/audio.js`. Web uses `speechSynthesis`; Android uses `@capacitor-community/text-to-speech`.
+- Audio: `js/listen.js`, the player shared with Devstop, Design Codex and AI Engineering (plus `playAt`).
 - Tests: `node --test apps/corner-office/tests/*.test.js`
 - Run: `python3 -m http.server -d apps/corner-office`
 
