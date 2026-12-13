@@ -4,10 +4,8 @@
   "use strict";
   const RATES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
   const native = () => (window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.TextToSpeech : null);
-  const PITCH = { q: 1.12, a: 1, n: 0.95 }; // questions sound slightly different from answers
-
   const P = { list: [], at: 0, segs: [], idx: 0, end: 0, playing: false, gen: 0, lock: null, keep: [] };
-  let opts = { rate: 1, voice: "", onChange() {}, onError() {} };
+  let opts = { rate: 1, voice: "f1", tone: "natural", onChange() {}, onError() {} };
 
   let voiceCache = null;
   async function voices() {
@@ -15,7 +13,7 @@
     let list = [];
     const n = native();
     if (n) {
-      try { list = (await n.getSupportedVoices()).voices.map((v, index) => ({ id: v.voiceURI, name: v.name || v.voiceURI, lang: (v.lang || "").replace("_", "-"), index })); }
+      try { list = (await n.getSupportedVoices()).voices.map((v, index) => ({ id: v.voiceURI, name: v.name || v.voiceURI, lang: (v.lang || "").replace("_", "-"), offline: v.localService, index })); }
       catch { list = []; }
     } else if ("speechSynthesis" in window) {
       let raw = speechSynthesis.getVoices();
@@ -23,10 +21,9 @@
         const t = setTimeout(() => res(speechSynthesis.getVoices()), 1200);
         speechSynthesis.addEventListener("voiceschanged", () => { clearTimeout(t); res(speechSynthesis.getVoices()); }, { once: true });
       });
-      list = raw.map(v => ({ id: v.voiceURI || v.name, name: v.name, lang: v.lang.replace("_", "-"), web: v }));
+      list = raw.map(v => ({ id: v.voiceURI || v.name, name: v.name, lang: v.lang.replace("_", "-"), offline: v.localService, web: v }));
     }
-    const rank = v => (v.lang === "en-IN" ? 0 : 1);
-    voiceCache = list.filter(v => v.lang.startsWith("en")).sort((a, b) => rank(a) - rank(b) || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
+    voiceCache = list;
     return voiceCache;
   }
 
@@ -46,7 +43,12 @@
     lockScreen(true);
     const all = await voices();
     if (my !== P.gen) return;
-    const v = all.find(x => x.id === opts.voice) || all.find(x => x.lang === "en-IN") || null;
+    const slots = window.CO.assignVoices(all);
+    const want = P.list[P.at]?.voice || opts.voice; // a preview names its own voice
+    const slot = slots.find(x => x.id === want) || slots[0];
+    const v = slot.voice;
+    const tone = window.CO.TONES.find(x => x.id === opts.tone) || window.CO.TONES[0];
+    const how = s => window.CO.delivery(s, slot, tone, opts.rate);
     const part = P.segs.slice(i, P.end);
     const done = k => {
       if (my !== P.gen) return;
@@ -57,7 +59,7 @@
     const n = native();
     if (n) {
       part.forEach((s, k) => {
-        n.speak({ text: s.text, lang: v?.lang || "en-IN", voice: v ? v.index : undefined, rate: opts.rate, pitch: PITCH[s.voice], queueStrategy: k ? 1 : 0 })
+        n.speak({ text: s.text, lang: v?.lang || "en-IN", voice: v ? v.index : undefined, ...how(s), queueStrategy: k ? 1 : 0 })
           .then(() => done(k)).catch(fail);
       });
       return;
@@ -66,7 +68,7 @@
     part.forEach((s, k) => {
       const u = new SpeechSynthesisUtterance(s.text);
       if (v?.web) u.voice = v.web;
-      u.lang = v?.lang || "en-IN"; u.rate = opts.rate; u.pitch = PITCH[s.voice];
+      u.lang = v?.lang || "en-IN"; Object.assign(u, how(s));
       u.onend = () => done(k);
       u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled") fail(new Error(e.error)); };
       P.keep.push(u); // Chrome drops onend if the utterance is garbage collected
@@ -102,7 +104,7 @@
     const to = Math.max(0, Math.min(P.segs.length - 1, P.idx + d));
     P.end = P.segs.length; speakFrom(to);
   }
-  function setOptions(o) { Object.assign(opts, o); if (P.playing && ("rate" in o || "voice" in o)) speakFrom(P.idx); }
+  function setOptions(o) { Object.assign(opts, o); if (P.playing && ("rate" in o || "voice" in o || "tone" in o)) speakFrom(P.idx); }
 
   async function lockScreen(on) {
     try {

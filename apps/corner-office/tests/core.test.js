@@ -51,3 +51,26 @@ test("search and hike calculator", () => {
   assert.deepStrictEqual(CO.hike(1200000, 1500000), { percent: 25, monthly: 25000 });
   assert.strictEqual(CO.hike(0, 10), null);
 });
+
+test("always offers three female and three male voices that sound different", () => {
+  const phone = ["en-in-x-ena-local", "en-in-x-ena-network", "en-in-x-enc-local", "en-in-x-end-local", "en-in-x-ene-local", "en-us-x-sfg-local"]
+    .map(id => ({ id, name: id, lang: id.startsWith("en-in") ? "en-IN" : "en-US", offline: id.endsWith("local") }));
+  for (const device of [phone, [{ id: "only", name: "Default", lang: "en-US" }], []]) {
+    const slots = CO.assignVoices(device);
+    assert.deepStrictEqual(slots.map(s => s.id), ["f1", "f2", "f3", "m1", "m2", "m3"]);
+    assert.strictEqual(new Set(slots.map(s => `${s.voice?.id}|${s.pitch}`)).size, 6);
+  }
+  const slots = CO.assignVoices(phone);
+  assert.deepStrictEqual(slots.map(s => s.voice.id), ["en-in-x-ena-local", "en-in-x-enc-local", "en-us-x-sfg-local", "en-in-x-end-local", "en-in-x-ene-local", "en-in-x-end-local"]);
+  assert.ok(slots.every(s => s.real));
+});
+
+test("tone and sentence type change pitch and speed within limits", () => {
+  const slot = CO.VOICES[0];
+  const [natural, , , lively] = CO.TONES;
+  const say = { voice: "a", text: "Yes." };
+  assert.deepStrictEqual(CO.delivery(say, slot, natural, 1), { pitch: 1, rate: 1 });
+  assert.ok(CO.delivery({ voice: "a", text: "Why?" }, slot, natural, 1).pitch > 1);
+  assert.ok(CO.delivery(say, slot, lively, 1).rate > 1);
+  assert.ok(CO.delivery(say, slot, lively, 3).rate <= 2);
+});

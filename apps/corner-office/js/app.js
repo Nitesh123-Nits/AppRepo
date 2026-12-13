@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const { SECTIONS, topics, byId, segments, search, hike, isQuestion } = window.CO;
+  const { SECTIONS, TONES, topics, byId, segments, search, hike, isQuestion, assignVoices } = window.CO;
   const A = window.COAudio;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -31,7 +31,7 @@
 
   // ---------- saved state ----------
   const KEY = "corner-office-v1";
-  let state = { saved: [], done: [], theme: "", rate: 1, voice: "" };
+  let state = { saved: [], done: [], theme: "", rate: 1, voice: "f1", tone: "natural" };
   try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { /* storage blocked */ }
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked */ } };
   const has = (k, id) => state[k].includes(id);
@@ -192,19 +192,18 @@
     view.innerHTML = `${top("Settings", "#/")}
     <h2>Theme</h2><div class="seg">${[["", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(([v, l]) => `<button data-theme-set="${v}" class="${state.theme === v ? "on" : ""}">${l}</button>`).join("")}</div>
     <h2>Reading speed</h2><div class="seg">${A.RATES.map(r => `<button data-rate="${r}" class="${state.rate === r ? "on" : ""}">${r}×</button>`).join("")}</div>
-    <h2>Voice</h2><select id="voice" class="input"><option value="">Device default (Indian English if installed)</option></select>
-    <button class="btn wide ghost" id="test">${icon("play")} Test the voice</button>
-    <p class="fine">Audio uses your phone's or browser's own text-to-speech voices. For more voices on Android, open Settings → Text-to-speech and install English (India) voice data.</p>
+    <h2 id="voices-head">Voice</h2><div id="voices"><p class="fine">Loading voices…</p></div>
+    <h2>Tone</h2><div class="seg">${TONES.map(t => `<button data-tone="${t.id}" class="${state.tone === t.id ? "on" : ""}">${t.name}</button>`).join("")}</div>
+    <p class="fine">Audio uses your phone's or browser's text-to-speech. For more natural voices on Android, open Settings → Text-to-speech and install English (India) voice data, then reopen this app.</p>
     <h2>Progress</h2><p class="fine">${state.done.length} practised · ${state.saved.length} bookmarked. Stored only on this device.</p>
     <button class="btn wide ghost" id="reset">Reset progress</button>`;
-    $("#test").onclick = () => A.play([{ id: "test", title: "Voice test", segs: [{ block: -2, voice: "a", text: "Hello. This is how your answers will sound in Corner Office." }] }]);
     $("#reset").onclick = () => { if (confirm("Clear practised marks and bookmarks?")) { state.done = []; state.saved = []; persist(); settings(); } };
-    const list = await A.voices();
-    const sel = $("#voice");
-    if (!sel) return;
-    sel.insertAdjacentHTML("beforeend", list.map(v => `<option value="${esc(v.id)}">${esc(v.lang)} · ${esc(v.name)}</option>`).join(""));
-    sel.value = list.some(v => v.id === state.voice) ? state.voice : "";
-    sel.onchange = () => { state.voice = sel.value; persist(); A.setOptions({ voice: state.voice }); };
+    const slots = assignVoices(await A.voices());
+    if (!$("#voices")) return;
+    const choice = v => `<div class="vrow ${state.voice === v.id ? "on" : ""}">
+      <button class="vpick" data-voice="${v.id}" aria-pressed="${state.voice === v.id}"><span class="radio"></span><span><b>${v.name}</b><small>${v.style}${v.real ? "" : " · made by changing pitch"}</small></span></button>
+      <button class="round sm" data-preview="${v.id}" aria-label="Preview ${v.name}">${icon("play")}</button></div>`;
+    $("#voices").innerHTML = [["f", "Female"], ["m", "Male"]].map(([g, l]) => `<h3>${l}</h3>${slots.filter(v => v.gender === g).map(choice).join("")}`).join("");
   }
 
   // ---------- player bar ----------
@@ -217,6 +216,7 @@
     if (s.active) {
       player.innerHTML = `<div class="bar"><i style="width:${s.total ? (100 * s.idx) / s.total : 0}%"></i></div>
       <a class="now" href="${byId.has(s.id) ? "#/t/" + s.id : "#/settings"}"><b>${esc(s.title)}</b><span>${s.count > 1 ? `${s.at + 1} of ${s.count} · ` : ""}${s.playing ? "Playing" : "Paused"}</span></a>
+      <a class="ib" href="#/settings" aria-label="Change voice">${icon("mic")}</a>
       <button class="ib" data-pl="rate" aria-label="Speed">${state.rate}×</button>
       <button class="ib" data-pl="prev" aria-label="Previous">${icon("prev")}</button>
       <button class="round" data-pl="toggle" aria-label="${s.playing ? "Pause" : "Play"}">${icon(s.playing ? "pause" : "play")}</button>
@@ -250,6 +250,12 @@
   };
 
   // ---------- events ----------
+  function preview(voice) {
+    A.play([{ id: "test", title: "Voice preview", voice, segs: [
+      { block: -2, voice: "q", text: "Can you tell me about yourself?" },
+      { block: -2, voice: "a", text: "Sure. I enjoy solving hard problems, and I like to explain them clearly." }
+    ] }]);
+  }
   function playTopic(id, block, only) {
     const t = byId.get(id);
     if (!t) return;
@@ -281,7 +287,14 @@
     if ((b = el("[data-done]"))) { flip("done", b.dataset.done); const on = has("done", b.dataset.done); b.classList.toggle("on", on); b.classList.toggle("ghost", !on); b.innerHTML = `${icon("check")} ${on ? "Practised" : "Mark as practised"}`; return; }
     if ((b = el("[data-pool]"))) { practiceState.pool = b.dataset.pool; A.stop(); return practice(true); }
     if ((b = el("[data-theme-set]"))) { state.theme = b.dataset.themeSet; persist(); theme(); return settings(); }
-    if ((b = el("[data-rate]"))) { state.rate = +b.dataset.rate; persist(); A.setOptions({ rate: state.rate }); return settings(); }
+    if ((b = el("[data-voice]"))) {
+      state.voice = b.dataset.voice; persist(); A.setOptions({ voice: state.voice });
+      $$(".vrow", view).forEach(r => { const on = !!$(`[data-voice="${state.voice}"]`, r); r.classList.toggle("on", on); $(".vpick", r).setAttribute("aria-pressed", on); });
+      return preview(state.voice);
+    }
+    if ((b = el("[data-preview]"))) return preview(b.dataset.preview);
+    if ((b = el("[data-tone]"))) { state.tone = b.dataset.tone; persist(); A.setOptions({ tone: state.tone }); $$("[data-tone]", view).forEach(x => x.classList.toggle("on", x === b)); return preview(state.voice); }
+    if ((b = el("[data-rate]"))) { state.rate = +b.dataset.rate; persist(); A.setOptions({ rate: state.rate }); $$("[data-rate]", view).forEach(x => x.classList.toggle("on", x === b)); return; }
   });
   view.addEventListener("keydown", e => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-block]")) { e.preventDefault(); playTopic(currentTopic(), +e.target.dataset.block); }
@@ -306,7 +319,7 @@
     .map(([p, i, l]) => `<a href="#/${p}" data-tab="${p}">${icon(i)}<span>${l}</span></a>`).join("");
 
   A.setOptions({
-    rate: state.rate, voice: state.voice, onChange: renderPlayer,
+    rate: state.rate, voice: state.voice, tone: state.tone, onChange: renderPlayer,
     onError: () => toast("Could not read aloud. Check that a text-to-speech voice is installed, or pick another in Settings.")
   });
   addEventListener("hashchange", () => { followed = ""; route(); scrollTo(0, 0); });
