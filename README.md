@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office
 
-Thirteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Fourteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -20,6 +20,7 @@ A new release is published automatically on every push that changes an app.
 | 🤖 **AlgoDesk** | Algo trading lab for NSE stocks on a paper account: 10 strategies plus a custom rule builder, backtests with Zerodha charges, slippage, stops and intraday square-off, optimizer with out-of-sample check, walk-forward test, scanner, live strategy bots with a daily-loss kill switch, paper order book with market/limit/stop orders. Live candles on Android; delayed snapshot on web. Android + web |
 | ⬇️ **SaveDesk** | Saves YouTube videos (up to 4K, or MP3/M4A) and Instagram reels and posts, and turns carousels or your own images into PDFs. On Android everything runs on the phone; the web version needs the small Java server in `java/save-desk`. [Details](apps/save-desk/README.md). Android + web |
 | 🥗 **Aahar** | Indian-first diet, skin and Ayurveda guide: dinacharya, seasonal routine, remedies by complaint and medicines with cautions; 278 illustrated recipes with quantities, method, macros and alternatives; many meal options, sample 7-day plans and grocery lists for every diet, health condition, goal and cuisine; a personal week plan with meal swapping; skin studio with routines, concerns and home masks. English and Hindi. Educational, not medical advice. Android + web |
+| 💼 **Corner Office** | Career communication guide: HR and managerial rounds, salary negotiation, office politics, visibility, talking to colleagues and managers, and email templates, with sample answers you can tap to hear, play-all, mock interview timer, search and bookmarks. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
@@ -33,6 +34,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/algo-desk/
 - https://nitesh123-nits.github.io/AppRepo/save-desk/
 - https://nitesh123-nits.github.io/AppRepo/aahar/
+- https://nitesh123-nits.github.io/AppRepo/corner-office/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).

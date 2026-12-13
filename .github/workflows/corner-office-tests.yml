@@ -1,0 +1,14 @@
+name: Corner Office tests
+on:
+  push:
+    paths: ['apps/corner-office/**', '.github/workflows/corner-office-tests.yml']
+  pull_request:
+    paths: ['apps/corner-office/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/corner-office/tests/*.test.js
