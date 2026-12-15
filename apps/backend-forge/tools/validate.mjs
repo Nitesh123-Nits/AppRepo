@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const dir = fileURLToPath(new URL('../js/', import.meta.url));
 const ctx = { window: {} };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['checklist.js', 'answers.js', 'roadmaps.js', 'guide.js']) vm.runInContext(readFileSync(dir + f, 'utf8'), ctx, { filename: f });
+for (const f of ['checklist.js', 'answers.js', 'roadmaps.js', 'guide.js', 'fde.js']) vm.runInContext(readFileSync(dir + f, 'utf8'), ctx, { filename: f });
 const { domains, roadmaps, guide, answers } = ctx.BF;
 const topicIds = new Set();
 
@@ -30,7 +30,7 @@ for (const d of domains) for (const s of d.sections) {
     if (!Array.isArray(a) || a.length !== 3 || a.some(x => typeof x !== 'string' || !x.trim())) errors.push(`topic ${s.id}.${p[0]} needs a 3-part answer in answers.js`);
   }
 }
-const expectLen = { r30: 30, r60: 60, r180: 26 };
+const expectLen = { r30: 30, r60: 60, r180: 26, fde: 12 };
 for (const r of roadmaps) {
   if (r.items.length !== expectLen[r.id]) errors.push(`${r.id} has ${r.items.length} entries, expected ${expectLen[r.id]}`);
   const seen = new Map();
@@ -42,8 +42,11 @@ for (const r of roadmaps) {
       seen.set(id, i + 1);
     }
   });
-  for (const id of sections.keys()) if (!seen.has(id)) errors.push(`${r.id} never covers ${id}`);
+  // Core roadmaps cover every core section; a track roadmap covers every section of its own track.
+  const required = domains.filter(d => d.track === r.track).flatMap(d => d.sections.map(s => s.id));
+  for (const id of required) if (!seen.has(id)) errors.push(`${r.id} never covers ${id}`);
 }
+for (const s of sections.values()) for (const x of s.qa || []) if (x.length !== 2 || !x[0].trim() || !x[1].trim()) errors.push(`section ${s.id} has a question without an answer`);
 if (!guide?.length) errors.push('guide is empty');
 for (const k of Object.keys(answers || {})) if (!topicIds.has(k)) errors.push(`answers.js has unknown topic ${k}`);
 

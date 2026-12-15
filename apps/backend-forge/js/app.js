@@ -8,6 +8,10 @@
   // Short answer card: what it is · in real systems · remember
   const ANS = [["What it is", ""], ["In real systems", ""], ["Remember", "key"]];
   const answer = id => { const a = BF.answers?.[id]; return a ? `<div class="answer">${a.map((x, i) => `<div class="a-row ${ANS[i][1]}"><div class="a-h">${ANS[i][0]}</div><p>${md(x)}</p></div>`).join("")}</div>` : ""; };
+  // Section drill; questions that carry a short answer (s.qa) reveal it on tap.
+  const drill = s => s.qa ? `<div class="qa">${s.qa.map(([q, ans]) => `<details><summary>${md(q)}</summary><p>${md(ans)}</p></details>`).join("")}</div>`
+    : `<ul class="drill">${s.drill.map(x => `<li>${md(x)}</li>`).join("")}</ul>`;
+  const coreCount = () => Store.topics.filter(t => !t.dom.track).length;
   const LV = ["", "Core", "Advanced", "Expert"];
   const ST = ["To learn", "Learning", "Mastered"];
   const I = {
@@ -72,7 +76,7 @@
       <div class="seg" id="stseg">${ST.map((s, i) => `<button class="${i === v ? "on" : ""}" data-v="${i}">${i === 2 ? "<b>●</b> " : i === 1 ? "◐ " : "○ "}${s}</button>`).join("")}</div>
       <div class="card" style="background:var(--card2)"><div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">Mastered means you can</div>
         <div class="small" style="margin-top:4px">explain it in 2 minutes · use it in code · debug it in production · name the trade-offs</div></div>
-      <div><h3>Section drill</h3><ul class="small muted" style="margin:6px 0 0;padding-left:20px">${t.sec.drill.map(x => `<li>${md(x)}</li>`).join("")}</ul></div>
+      <div><h3>Section drill</h3>${drill(t.sec)}</div>
       <div><h3 style="margin-bottom:6px">Your notes</h3><textarea class="note" id="note" placeholder="Key points, links, gotchas…">${esc(Store.note(id))}</textarea></div>
       <button class="btn block" id="quiz">${icon("spark")} Copy an AI quiz prompt</button>
       <p class="tiny" style="margin:0">Paste it into Claude or any assistant: it will quiz you on this topic one question at a time.</p>
@@ -108,7 +112,7 @@
       }
     } else {
       today = `<a class="card tap hot" href="#/road" style="display:block;color:inherit;text-decoration:none"><div class="kicker">Start here</div>
-        <h2 style="margin:6px 0">Pick your roadmap</h2><p class="small muted" style="margin:0">30-day sprint, 60-day deep dive or 6-month mastery. All three cover all ${Store.topics.length} topics.</p></a>`;
+        <h2 style="margin:6px 0">Pick your roadmap</h2><p class="small muted" style="margin:0">30-day sprint, 60-day deep dive or 6-month mastery, each covering all ${coreCount()} core topics. Or take the 12-week Forward Deployed Engineer path.</p></a>`;
     }
     const next = Store.topics.filter(t => Store.st(t.id) === 1).slice(0, 3);
     main.innerHTML = `<div class="stack">
@@ -167,7 +171,7 @@
         return `<div class="card sec ${open.has(s.id) || filter.st >= 0 || filter.lv ? "open" : ""}" data-sec="${s.id}">
           <header><div class="grow"><h3>${esc(s.name)}</h3><div style="margin-top:8px" data-p="sec:${s.id}"></div></div>${icon("chev", "i chev")}</header>
           <div class="body">${items.map(t => topicRow(t)).join("")}
-            <div class="drill-h kicker">Prove it</div><ul class="drill">${s.drill.map(x => `<li>${md(x)}</li>`).join("")}</ul></div></div>`; }).join("") || '<div class="empty">Nothing matches this filter.</div>'}
+            <div class="drill-h kicker">Prove it</div>${drill(s)}</div></div>`; }).join("") || '<div class="empty">Nothing matches this filter.</div>'}
     </div>`;
     refreshProgress();
     $$("[data-st]").forEach(b => b.onclick = () => { filter.st = +b.dataset.st; domain(id); });
@@ -190,7 +194,7 @@
           <div class="row" style="margin-top:12px;gap:8px">${Store.active() !== rid ? `<button class="btn pri" id="act">Make active</button>` : ""}<button class="btn" id="restart">Restart from today</button><button class="btn" id="stop">Stop</button></div>`
         : `<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" id="go">Start today</button><label class="btn" style="cursor:pointer">Pick start date <input id="date" type="date" style="width:0;height:0;opacity:0;position:absolute"></label></div>`}
       </div>
-      <div class="card" style="background:var(--card2)"><div class="kicker">Capstone · ${esc(BF.capstone.name)}</div><p class="small muted" style="margin:6px 0 0">${esc(BF.capstone.pitch)}</p></div>
+      <div class="card" style="background:var(--card2)"><div class="kicker">Capstone · ${esc((r.capstone || BF.capstone).name)}</div><p class="small muted" style="margin:6px 0 0">${esc((r.capstone || BF.capstone).pitch)}</p></div>
       ${r.items.map((e, i) => { const done = Store.entryDone(rid, i), d = Store.dateOf(rid, i);
         return `<a class="card tap entry ${done ? "done" : ""} ${i === ti && !done ? "today" : ""}" href="#/road/${rid}/${i}" style="color:inherit;text-decoration:none">
           <div class="num"><div>${done ? "✓" : i + 1}<small>${r.unit === "Week" ? "WK" : "DAY"}</small></div></div>
@@ -219,10 +223,11 @@
           <div class="row" style="gap:4px">${i > 0 ? `<a class="ib" href="#/road/${rid}/${i - 1}" aria-label="Previous">${icon("back")}</a>` : ""}${i < r.items.length - 1 ? `<a class="ib" href="#/road/${rid}/${i + 1}" aria-label="Next">${icon("chev")}</a>` : ""}</div></div>
         <div><div class="kicker">${r.unit} ${i + 1} of ${r.items.length}</div><h1 style="margin-top:4px">${esc(e.t)}</h1></div>
         ${sections.length ? `<div class="card" data-p="entry:${rid}:${i}"></div>` : ""}
+        ${e.goal ? `<div class="card"><div class="kicker">Goal</div><p style="margin:4px 0 0">${md(e.goal)}</p>${e.done ? `<div class="kicker" style="margin-top:10px">Done when</div><p style="margin:4px 0 0">${md(e.done)}</p>` : ""}</div>` : ""}
         <div class="card"><div class="check" id="built"><div class="box ${b ? "on" : ""}"></div><div><div class="kicker" style="color:var(--ink3)">Build / practice</div><div style="margin-top:2px">${md(e.b)}</div></div></div></div>
         ${e.ai ? `<div class="ai-box"><b>AI angle:</b> ${md(e.ai)}</div>` : ""}
         ${sections.map(s => `<div class="card sec open"><header><div class="grow"><div class="tiny mono">${Store.domainOfSection[s.id].icon} ${esc(Store.domainOfSection[s.id].name)}</div><h3>${esc(s.name)}</h3></div>${icon("chev", "i chev")}</header>
-          <div class="body">${s.items.map(t => topicRow(t)).join("")}<div class="drill-h kicker">Prove it</div><ul class="drill">${s.drill.map(x => `<li>${md(x)}</li>`).join("")}</ul></div></div>`).join("")}
+          <div class="body">${s.items.map(t => topicRow(t)).join("")}<div class="drill-h kicker">Prove it</div>${drill(s)}</div></div>`).join("")}
         ${!sections.length ? `<div class="card"><p class="muted" style="margin:0">Project / review ${r.unit.toLowerCase()}: no new topics. Integrate what you learned, then use Review to re-test anything still marked Learning.</p></div>` : ""}
         <button class="btn block ${done ? "ok" : "pri"}" id="done">${done ? `✓ ${r.unit} completed` : `Mark ${r.unit.toLowerCase()} ${i + 1} complete`}</button>
         ${sections.length ? `<button class="btn block" id="allm">Mark all ${Store.sectionTopics(e.s).length} topics as Learning</button>` : ""}
@@ -277,7 +282,7 @@
     }
     main.innerHTML = `<div class="stack"><div><div class="kicker">The playbook</div><h1>How to become one</h1></div>
       ${BF.guide.map(x => `<a class="card tap row" href="#/guide/${x.id}" style="color:inherit;text-decoration:none"><span style="font-size:24px">${x.icon}</span><h3 class="grow">${esc(x.title)}</h3>${icon("chev")}</a>`).join("")}
-      <div class="card" style="background:var(--card2)"><div class="kicker">Syllabus</div><p class="small muted" style="margin:6px 0 0">${BF.domains.length} domains · ${Object.keys(Store.sectionById).length} sections · ${Store.topics.length} topics · 3 roadmaps. Everything works offline; your progress stays on this device (back it up from ⚙️).</p></div></div>`;
+      <div class="card" style="background:var(--card2)"><div class="kicker">Syllabus</div><p class="small muted" style="margin:6px 0 0">${BF.domains.length} domains · ${Object.keys(Store.sectionById).length} sections · ${Store.topics.length} topics · ${BF.roadmaps.length} roadmaps. Everything works offline; your progress stays on this device (back it up from ⚙️).</p></div></div>`;
   }
 
   // ---------- Settings ----------

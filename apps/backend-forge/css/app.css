@@ -179,3 +179,10 @@ textarea.note:focus { border-color: var(--ember); }
 .answer .a-row.key { background: var(--ember-s); }
 .answer .a-row.key .a-h { color: var(--ember); }
 .answer .a-row.key p { font-weight: 600; }
+
+/* Questions with tap-to-reveal short answers */
+.qa details { border: 1px solid var(--line); border-radius: var(--r2); background: var(--card2); margin-top: 8px; }
+.qa summary { cursor: pointer; padding: 10px 12px; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.qa details p { margin: 0; padding: 0 12px 12px; font-size: 13.5px; color: var(--ink2); }
+.sec .qa { padding: 4px 12px 14px; background: var(--card2); }
+.sec .qa details { background: var(--card); }
