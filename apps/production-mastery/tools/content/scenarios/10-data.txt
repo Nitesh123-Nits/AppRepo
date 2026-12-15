@@ -1,0 +1,277 @@
+## data-eventual-consistency | Eventual consistency surprises | data | 2 | common | intermediate
+kw: eventual consistency, stale read, read your writes, asynchronous replication, CQRS lag, projection delay, event propagation delay, consistency window, user sees old data
+comps: Write model, Events, Read models, Caches
+tech: Kafka, CQRS, Elasticsearch, replicas
+sym.user: Just-created items do not appear; counts and lists disagree between screens
+sym.app: Different components return different versions of the same data
+sym.logs: Read before event applied; projection lag warnings
+sym.metrics: Projection lag, consumer lag, replica lag; mismatch counts
+sym.traces: Write span followed by read that misses
+sym.infra: Lagging consumers or indexers
+imp: Users of read paths @@ Looks healthy @@ Temporary wrong views @@ Moderate @@ Path-specific
+flow: User>Service:POST /orders ; Service>DB:write (primary) ; Service>Broker:OrderCreated ; User>Service:GET /orders (read model) ; Service>>User:missing (projection lag)
+flow.note: Eventual consistency is a design decision with a window. The incident is that the window became too long, or the UI assumed it was zero.
+f5: How long is the lag now vs the agreed window? @@ Which projection or replica? @@ Event pipeline and consumers @@ Lag trend @@ Slow consumers, backlog, failures @@ Does the UI handle the window? @@ Fix lag; add read-your-writes for key flows
+tree:
+  Is the lag within the designed window?
+    YES: A UX/design problem: make the UI tolerate it
+    NO: Pipeline problem: find the slow stage (consumer lag, index, replica)
+step: Measure end-to-end propagation delay @@ Quantifies the window @@ Metrics @@ Prometheus/probe @@ synthetic: write a marker, poll the read side, record time to visibility @@ Seconds @@ Compare with the SLO @@ Lag known @@ Locate stage
+step: Check each stage's lag @@ The slow stage is the culprit @@ Dashboards @@ Grafana @@ kafka consumer lag, replica lag, indexing queue size @@ Per-stage lag @@ One stage with growth @@ Stage found @@ Fix it
+step: Review read-your-writes handling @@ Key flows need a consistent read @@ Code @@ review @@ grep -R "readOnly\|replica\|ReadModel" src/main | head @@ Read routing @@ Post-write reads served by lagging replicas/read models @@ Gap @@ Route
+cause: Pipeline stage slow or backlogged @@ Lag metrics rising @@ Lag small @@ Stage metrics @@ Fix consumer/index capacity @@ See Kafka/DB scenarios
+cause: UI or API assumes immediate consistency @@ Failures only right after writes @@ UI handles delay @@ Trace write→read @@ Return created entity, optimistic UI, version tokens @@ Mobile retries
+cause: Failed event delivery (lost or dead-lettered) @@ Some entities never appear @@ All arrive eventually @@ Compare counts; DLQ @@ Replay events, fix handling @@ Poison messages
+mit: Replay/fix the stuck stage; route critical reads to the source of truth @@ Load on the primary @@ Restore
+fix: code @@ Read-your-writes (return the write result, session consistency, wait for version), idempotent and ordered projections
+fix: arch @@ Document consistency windows; monitor projection lag; rebuild tools
+ver: metric @@ Propagation delay below the SLO
+ver: regression @@ Write-then-read tests of critical flows
+prev: slo @@ Freshness SLO per read model
+prev: alert @@ Alert on projection and replica lag
+prev: review @@ Consistency model in design docs
+rel: db-replication-lag, kafka-consumer-lag, redis-stale-data
+
+## data-duplicate-records | Duplicate records in the database | data | 2 | common | intermediate
+kw: duplicate rows, duplicate records, unique constraint missing, double insert, upsert, dedup, DuplicateKeyException, duplicate customer, race condition insert, unique index
+comps: Writers, Database, Constraints
+tech: JPA/Hibernate, SQL, ETL jobs
+sym.user: Customers appear twice; double orders or invoices; reports overcount
+sym.app: Inserts succeed twice for the same business entity; or unique violations appear intermittently
+sym.logs: DuplicateKeyException (sometimes); no errors when constraint is missing
+sym.metrics: Duplicate counts from audit queries
+sym.traces: Two inserts for the same key
+sym.infra: Retries, double submits, parallel jobs
+imp: Customers and finance @@ Looks healthy @@ Wrong data @@ Moderate to high @@ Entity-specific
+flow: ClientA>Service:create customer X ; ClientB>Service:create customer X ; Service>DB:SELECT exists? (none) ; Service>DB:INSERT ; Service>DB:INSERT (duplicate)
+flow.note: Check-then-insert is a race. Only a database unique constraint (or an atomic upsert) guarantees uniqueness.
+f5: Quantify duplicates and their business key @@ When did they start? @@ Writers and constraints @@ Duplicate rate over time @@ New writer, retry change, job overlap @@ Downstream copies @@ Stop the source; add the constraint; clean up
+tree:
+  Does the table have a unique constraint on the business key?
+    NO: Add one after cleanup
+    YES: Duplicates differ in key formatting (case, whitespace)?
+      YES: Normalise keys
+step: Find duplicates and the time pattern @@ Sizes the clean-up and reveals source @@ Database @@ SQL @@ SELECT lower(email) e, count(*), min(created_at), max(created_at) FROM customer GROUP BY 1 HAVING count(*)>1 ORDER BY 2 DESC LIMIT 20; @@ Duplicate groups with time ranges @@ Close timestamps imply races or retries; far apart imply ingestion issues @@ Pattern @@ Source
+step: Identify the writers @@ Find which path created them @@ Logs/DB @@ audit columns @@ SELECT created_by, source, count(*) FROM customer WHERE lower(email) IN (<dups>) GROUP BY 1,2; @@ Source distribution @@ A single job or endpoint dominates @@ Source @@ Fix it
+step: Check constraints and key normalisation @@ Constraints prevent recurrence @@ Database @@ psql @@ \d customer @@ Indexes @@ No unique index, or index on a differently normalised column @@ Gap @@ Add constraint
+cause: Missing unique constraint with check-then-insert race @@ Close-time duplicates @@ Unique index present @@ \d table @@ Constraint plus upsert @@ Hibernate validation isn't a constraint
+cause: Retries or double submits creating twice @@ Pairs seconds apart with identical payload @@ Single submissions @@ Time diffs @@ Idempotency keys @@ Gateways retry
+cause: ETL/import or overlapping jobs @@ Bursts at job times @@ Single job @@ Match job schedule @@ Locking and upsert @@ Reruns
+mit: Pause the source and merge/delete duplicates carefully @@ Risky merges @@ Backups first
+fix: db @@ Unique constraints on business keys (with normalisation), atomic upserts (ON CONFLICT)
+fix: code @@ Idempotency keys; single-writer or locks for jobs
+ver: metric @@ Duplicate audit query returns zero; constraint violations handled
+ver: regression @@ Concurrent insert test
+prev: test @@ Concurrency tests on create paths
+prev: alert @@ Periodic duplicate audit
+prev: review @@ Constraint review for all business keys
+rel: dist-duplicate-requests, db-isolation-anomaly
+
+## data-lost-update | Lost updates and overwritten data | data | 1 | occasional | advanced
+kw: lost update, overwritten, last write wins, optimistic locking, @Version, stale write, concurrent edit, read-modify-write, ETag, If-Match, ObjectOptimisticLockingFailureException
+comps: Entities, Concurrent writers, Database
+tech: JPA, REST, MongoDB
+sym.user: Edits silently disappear; one user's change overwrites another's
+sym.app: Updates succeed with no error but data is wrong
+sym.logs: Usually none; or OptimisticLockException when protected
+sym.metrics: Reconciliation mismatches; support complaints
+sym.traces: Two overlapping read-modify-write sequences
+sym.infra: None
+imp: Users editing the same record @@ Looks healthy @@ Lost data @@ Moderate to high @@ Contention-specific
+flow: UserA>API:GET profile v5 ; UserB>API:GET profile v5 ; UserA>API:PUT name=Ann (v5) ; UserB>API:PUT phone=123 (v5, full object) ; API>>UserB:ok (overwrites Ann)
+flow.note: Whole-object updates built from stale reads silently erase concurrent changes. Version checks turn silent loss into a detectable conflict.
+f5: Show the timeline of reads and writes for one record @@ How often? @@ Update endpoints and entity versioning @@ Concurrent write frequency @@ New editor UI, batch job, partial updates @@ Audit trail available? @@ Restore from audit; add versioning
+tree:
+  Do writes send whole objects based on an earlier read?
+    YES: Add version checks (ETag/@Version) or patch only changed fields
+    NO: Are two systems writing the same field?
+      YES: Define ownership; use events or merge rules
+step: Reconstruct the write timeline @@ Proves overlapping updates @@ Logs/audit @@ SQL on audit table @@ SELECT version, changed_by, changed_at, diff FROM profile_audit WHERE profile_id=42 ORDER BY changed_at; @@ Ordered history @@ A write based on an older version erased a newer value @@ Race proven @@ Protect
+step: Check whether versioning exists @@ No version column = no protection @@ Schema/code @@ psql, grep @@ \d profile; grep -R "@Version\|If-Match" src/main @@ Columns/annotations @@ Absent @@ Gap @@ Add
+step: Look for multi-writer designs @@ Multiple services updating the same field are a conflict source @@ Architecture @@ review @@ grep -R "UPDATE profile" -r . | head @@ Writers @@ More than one writer @@ Ownership gap @@ Define
+cause: No optimistic locking on read-modify-write @@ Overwrites without conflicts @@ @Version present @@ Code/schema @@ Add @Version/ETag @@ ORM defaults none
+cause: Whole-object PUT instead of partial updates @@ Unrelated fields reset @@ PATCH semantics @@ Request payloads @@ PATCH or field-level updates @@ Mobile caches old state
+cause: Multiple writers without ownership rules @@ Two systems alternately overwrite @@ Single owner @@ Writer inventory @@ Define ownership or merge @@ Batch syncs
+mit: Restore overwritten values from audit logs and warn editors @@ Manual @@ None
+fix: code @@ Optimistic locking (@Version, If-Match ETags) with conflict handling in UI, PATCH semantics
+fix: arch @@ Single writer per field, event-sourced or CRDT-style merging where needed
+ver: regression @@ Concurrent-edit test now yields a conflict instead of overwrite
+ver: metric @@ Conflict rate visible; no silent overwrites
+prev: test @@ Concurrent update tests
+prev: review @@ API conventions: ETags on mutable resources
+prev: alert @@ Audit comparison jobs
+rel: db-isolation-anomaly, data-race-condition
+
+## data-race-condition | Race conditions in business logic | data | 1 | common | advanced
+kw: race condition, concurrency bug, check-then-act, double spend, oversell, inventory race, nondeterministic bug, thread safety, SimpleDateFormat, HashMap concurrent, non-atomic, only under load
+comps: Application logic, Shared state, Database
+tech: Java concurrency, Spring, SQL
+sym.user: Rare wrong results that cannot be reproduced; more often under load @@ Two users get the last item
+sym.app: Results depend on timing; single-threaded tests pass
+sym.logs: Sometimes ConcurrentModificationException or inconsistent state messages
+sym.metrics: Mismatch counts correlated with concurrency
+sym.traces: Overlapping spans on the same entity
+sym.infra: None
+imp: Customers and finance @@ Looks healthy @@ Incorrect state @@ High @@ Concurrency-dependent
+flow: ThreadA>State:read balance=100 ; ThreadB>State:read balance=100 ; ThreadA>State:write balance=50 ; ThreadB>State:write balance=70 ; State>>State:final=70 (one withdrawal lost)
+flow.note: Races live in unsynchronised shared state: singletons with fields, caches, static helpers, and check-then-act sequences. They appear under load and vanish under debuggers.
+f5: Find the invariant that is violated @@ How often under which load? @@ Shared mutable state and read-modify-write @@ Frequency vs concurrency @@ New async path, shared field, cache @@ DB-level constraints? @@ Serialise the critical section or use atomic operations
+tree:
+  Is there shared mutable state in a singleton or static?
+    YES: Make it thread-safe (immutable, atomic, locks) or remove it
+    NO: Is it a read-then-write on the database?
+      YES: Use atomic SQL, locks or optimistic versioning
+step: Reproduce with concurrency @@ Races need parallel stress to appear @@ Test @@ test/stress @@ Run the operation from 50 threads 1000 times in a test and assert the invariant @@ Pass/fail counts @@ Violations prove a race @@ Reproduced @@ Fix
+step: Inspect the code for shared state and non-atomic sequences @@ Races have recognisable shapes @@ Code @@ grep/review @@ grep -R "static.*Map\|private .* [a-z]*;.*@Service\|SimpleDateFormat\|HashMap<" src/main | head -30 @@ Candidates @@ Mutable fields in singleton beans, non-concurrent collections @@ Suspects @@ Fix
+step: Use tools to detect races @@ Tools help find hidden ones @@ Tests/JVM @@ jcstress, thread sanitiser, thread dumps @@ run with a stress harness and -Xcheck:jni plus review of synchronized blocks @@ Failing runs @@ Reveals exact interleavings @@ Evidence @@ Fix
+cause: Shared mutable state in singletons/statics @@ Fields mutated by request threads @@ State per request @@ Code review @@ Stateless beans, immutable objects @@ SimpleDateFormat etc.
+cause: Check-then-act on shared data (cache, DB) @@ Invariant violated at high concurrency @@ Atomic operations @@ Stress test @@ Atomic updates, locks, constraints @@ "Exists then insert"
+cause: Visibility/ordering bugs (missing volatile/synchronisation) @@ Stale values seen by other threads @@ Proper happens-before @@ Code review @@ volatile/locks/atomics @@ Double-checked locking
+mit: Serialise the operation (lock/queue) or disable it; reconcile damaged data @@ Throughput drop @@ Remove
+fix: code @@ Stateless services, immutable data, java.util.concurrent atomics and concurrent collections, atomic DB updates and constraints
+fix: arch @@ Single-writer or partitioned processing per entity
+ver: regression @@ Stress test passes repeatedly with the invariant intact
+ver: metric @@ Mismatch counts zero in production
+prev: test @@ Concurrency tests (jcstress/stress loops)
+prev: review @@ Review shared-state usage in PRs
+prev: alert @@ Invariant checks and reconciliation jobs
+rel: db-isolation-anomaly, data-lost-update, jvm-deadlock
+
+## data-corruption | Data corruption and bad writes | data | 1 | rare | expert
+kw: data corruption, bad data, corrupted records, invalid state, wrong values written, bad migration data, encoding issue, charset, truncated, null where not allowed, partial writes, restore from backup, point-in-time recovery
+comps: Writers, Database, Backups
+tech: SQL, backups, PITR, CDC
+sym.user: Wrong amounts, garbled text, missing associations, broken pages
+sym.app: Validation failures on read; exceptions on previously valid rows
+sym.logs: Constraint/validation errors on read; parse errors; encoding exceptions
+sym.metrics: Error rate on specific entities; audit mismatch
+sym.traces: Failures at record access
+sym.infra: Recent bad deploy, script, manual SQL, migration, or failover
+imp: Customers and finance @@ Looks healthy then breaks @@ HIGH: bad data @@ Very high @@ Entity-wide
+flow: Writer>DB:UPDATE ... WHERE (missing condition) ; DB>>Writer:1,000,000 rows updated ; App>DB:read rows ; App!>App:invalid state
+flow.note: First stop the bleeding (halt the writer), then size the blast radius, then decide the recovery: fix forward, restore from backup, or replay from events.
+f5: Stop the writer or feature causing bad writes @@ Which tables/columns and time range? @@ Audit history, backups, binlog/WAL @@ Count of affected rows @@ Deploy, script, migration, manual SQL, bug @@ Downstream copies (caches, warehouse, events) @@ Freeze writes to affected data; preserve evidence; plan recovery
+tree:
+  Is the corruption still being created?
+    YES: Stop the source (flag, rollback, disable job) immediately
+    NO: Size the blast radius with queries, then choose recovery
+step: Contain: stop the writer @@ Prevents more damage @@ App @@ feature flag / rollback @@ kubectl rollout undo deploy/orders # or flip the kill switch @@ Writes of bad data stop @@ Invalid-row counts stop growing @@ Containment @@ Assess
+step: Determine the affected range @@ Defines the recovery scope @@ Database @@ SQL @@ SELECT date_trunc('hour', updated_at) h, count(*) FROM orders WHERE <invalid condition> GROUP BY 1 ORDER BY 1; @@ Rows per hour @@ Start time matches a deploy/job; counts show the extent @@ Scope known @@ Plan
+step: Compare with a backup or replica snapshot @@ Backups hold the pre-damage state @@ Backup environment @@ restore to temp @@ restore the point-in-time snapshot to a scratch instance and diff keys and columns @@ Differences @@ The original values for affected rows @@ Recovery data @@ Repair
+cause: Faulty release or migration writing wrong values @@ Start time matches a deploy; code path identified @@ No change @@ Time correlation @@ Fix and repair the data @@ Type/encoding changes
+cause: Manual or bulk SQL mistake @@ Huge single-statement updates; audit shows user/session @@ No manual changes @@ Audit/log review @@ Restore from backup/PITR @@ Missing WHERE
+cause: Encoding/serialisation or integration bug @@ Garbled text, truncated values @@ Consistent encoding @@ Inspect raw values @@ Fix serialisation and repair @@ Charset defaults
+mit: Freeze affected data, route around it, and restore from PITR or repair via scripts reviewed by two people @@ Downtime on that data @@ None
+fix: db @@ Constraints and validation at the DB, least-privilege access, PITR enabled, tested backups
+fix: code @@ Dry-run mode for bulk jobs, preview of affected rows, audit trails
+ver: metric @@ Invalid-row audit returns zero
+ver: recovery @@ Downstream systems re-synced
+prev: test @@ Backup restore drills
+prev: review @@ Two-person review for production data changes
+prev: alert @@ Data quality checks and anomaly alerts
+rel: data-reconciliation, deploy-migration-failure
+
+## data-outbox-failure | Outbox and event publishing failures | data | 1 | occasional | advanced
+kw: transactional outbox, outbox pattern, dual write, event not published, Debezium, CDC, outbox poller, message published but DB rolled back, DB committed but message lost, relay lag
+comps: Service DB, Outbox table, Relay/CDC, Broker
+tech: Outbox, Debezium, Kafka, Spring
+sym.user: Orders exist but downstream systems never learned about them (or the reverse)
+sym.app: DB state and published events disagree
+sym.logs: Outbox relay errors; publish failures; replication slot issues
+sym.metrics: Outbox table size growing; oldest unsent event age; Debezium lag
+sym.traces: Trace ends at the DB commit
+sym.infra: CDC connector failed; broker unavailable; poller stopped
+imp: Downstream consumers @@ Looks healthy @@ Missing/ghost events @@ High @@ Flow-wide
+flow: Service>DB:BEGIN; INSERT order; INSERT outbox ; Service>DB:COMMIT ; Relay>DB:poll outbox ; Relay!>Broker:publish fails ; Relay>>DB:retry later (events delayed)
+flow.note: Writing to DB and broker in one flow without an outbox is a dual write that will eventually disagree. With an outbox, failures show as relay lag, not lost data.
+f5: Count unsent outbox rows and oldest age @@ Is the relay running? @@ Relay/CDC and broker @@ Backlog growth @@ Connector failure, broker outage, large payloads @@ Replication slot lag @@ Restart the relay; drain the backlog carefully
+tree:
+  Is the outbox backlog growing?
+    YES: Relay stuck or failing: fix connector/poller and broker
+    NO: Is there no outbox (dual write)?
+      YES: Implement the outbox; reconcile missing events
+step: Measure the outbox backlog @@ Shows relay health @@ Database @@ SQL @@ SELECT count(*), min(created_at), now()-min(created_at) AS oldest FROM outbox WHERE published_at IS NULL; @@ Count and age @@ Growing count and old rows mean the relay is stuck @@ Backlog size @@ Check relay
+step: Check relay and connector status @@ Failures are visible in the connector @@ Relay @@ Debezium REST/logs @@ curl -s connect:8083/connectors/outbox/status | jq @@ Connector and task state @@ FAILED task or restarts @@ Relay failure @@ Restart after fixing
+step: Check the broker and slot lag @@ Broker issues or slot bloat back up the relay @@ Broker/DB @@ Kafka/Postgres @@ SELECT slot_name, active, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)) FROM pg_replication_slots; @@ Slot lag size @@ Large lag means the connector is behind or dead @@ Backlog impact @@ Recover
+cause: Relay/CDC connector stopped or failing @@ FAILED task; old unsent events @@ Relay healthy @@ Status @@ Restart and fix cause @@ Schema changes
+cause: Broker unavailable or rejecting messages @@ Publish errors; size limits @@ Broker healthy @@ Relay logs @@ Fix broker or message size @@ Max message size
+cause: No outbox (dual write inconsistency) @@ DB rows without events or events without rows @@ Events always follow commits @@ Compare counts @@ Introduce transactional outbox @@ Hidden for months
+mit: Restart the relay, then reconcile and republish missing events idempotently @@ Duplicates (consumers must dedup) @@ None
+fix: arch @@ Transactional outbox with relay/CDC, idempotent consumers, monitoring of relay lag and DLQ
+fix: code @@ Never publish inside DB transactions directly; payload size limits
+ver: metric @@ Outbox backlog near zero; event age below SLO
+ver: recovery @@ Reconciliation shows no missing events
+prev: alert @@ Alert on oldest unsent event age and connector failures
+prev: test @@ Failure tests for broker/relay outages
+prev: review @@ Dual-write check in design review
+rel: kafka-message-loss, kafka-producer-failures, data-reconciliation
+
+## data-saga-compensation | Saga failures and compensation problems | data | 1 | occasional | expert
+kw: saga, compensation, distributed transaction, rollback across services, orchestrator, choreography, stuck saga, compensating action failed, partial completion, payment captured but order failed, timeouts in saga
+comps: Saga orchestrator/participants, Events, State store
+tech: Orchestrated sagas, Temporal, Camunda, Kafka
+sym.user: Customers charged but orders not fulfilled; stuck pending states; refunds missing
+sym.app: Multi-step flows end half-complete @@ Orchestrator shows stuck or failed steps
+sym.logs: Saga step failed; compensation failed; timeout waiting for reply
+sym.metrics: Sagas in pending state; failed compensation count; saga age
+sym.traces: Trace stops mid-flow
+sym.infra: A participant outage during a flow
+imp: Customers and finance @@ Looks healthy @@ Partial transactions @@ High @@ Flow-wide
+flow: Orchestrator>Payments:charge ; Orchestrator>Inventory:reserve ; Inventory!>Orchestrator:out of stock ; Orchestrator>Payments:refund (compensate) ; Payments!>Orchestrator:refund timeout (stuck)
+flow.note: Sagas replace ACID with forward steps and compensations. Each must be idempotent, retriable and observable; compensations can fail too.
+f5: List stuck sagas by state and age @@ Which step fails? @@ Orchestrator and participant health @@ Pending saga count and age @@ Participant outage, timeout changes, schema changes @@ Money moved without goods? @@ Resume or compensate stuck sagas safely
+tree:
+  Are sagas stuck waiting for a participant?
+    YES: Restore the participant; then resume/retry
+    NO: Did a compensation fail?
+      YES: Retry the compensation idempotently; manual review if repeated
+step: List sagas by state and age @@ Defines scope @@ Orchestrator DB @@ SQL @@ SELECT state, current_step, count(*), min(started_at) FROM saga_instance WHERE state NOT IN ('COMPLETED','COMPENSATED') GROUP BY 1,2 ORDER BY 3 DESC; @@ Counts per state/step @@ Many stuck at the same step names the failing participant @@ Failing step @@ Check participant
+step: Check the failing participant @@ Participant failures stall sagas @@ Service @@ health/logs @@ kubectl logs deploy/payments --tail=100 | grep -i 'refund\|timeout\|error' @@ Errors @@ Errors/timeouts on that step @@ Participant cause @@ Fix and retry
+step: Verify idempotency of step and compensation @@ Retries must be safe @@ Code and tests @@ Code review @@ grep -R "Idempotency-Key" src/main @@ Idempotency keys on charge and refund APIs, or none @@ Missing keys risk double charges or refunds on retry @@ Idempotency status known @@ Add keys before resuming
+cause: Participant outage or timeout stalls the flow @@ Many sagas at one step @@ Participant healthy @@ Step distribution @@ Restore and resume @@ Timeouts too short
+cause: Non-idempotent steps or compensations @@ Duplicate charges/refunds on retry @@ Idempotent @@ Review/audit @@ Idempotency keys @@ At-least-once messaging
+cause: Missing timeout/escalation handling @@ Sagas pending for days @@ Timeouts handled @@ Saga age distribution @@ Timeouts, dead-letter and manual queues @@ Silent stuck states
+mit: Resume or compensate stuck sagas via admin tooling with finance review @@ Manual effort @@ None
+fix: arch @@ Idempotent steps and compensations, durable orchestrator state, timeouts, DLQ with manual resolution, observability per saga
+fix: code @@ Explicit state machine; semantic locks and pending states
+ver: metric @@ Pending sagas under threshold; reconciliation clean
+ver: recovery @@ Money/inventory balance
+prev: test @@ Failure-injection tests per saga step
+prev: alert @@ Alert on saga age and failed compensations
+prev: review @@ Saga design review: compensation for every step
+rel: data-reconciliation, dist-duplicate-requests
+
+## data-reconciliation | Data reconciliation: finding and fixing mismatches | data | 2 | common | intermediate
+kw: reconciliation, data mismatch, counts differ, system of record, ledger mismatch, drift between systems, audit, backfill, repair script, source of truth, data discrepancy
+comps: Systems of record, Downstream copies
+tech: SQL, ETL, Kafka, data warehouse
+sym.user: Reports disagree between systems; balances or counts do not match
+sym.app: Copies of data differ from the source
+sym.logs: Reconciliation job reports differences
+sym.metrics: Mismatch counts per entity/day
+sym.traces: Missing or delayed sync events
+sym.infra: Failed sync jobs, DLQs, outages
+imp: Finance and operations @@ Looks healthy @@ Incorrect reporting @@ Moderate to high @@ Dataset-wide
+flow: Source>Pipeline:events ; Pipeline!>Target:some dropped (DLQ) ; Recon>Source:count by day ; Recon>Target:count by day ; Recon>>Recon:differences listed
+flow.note: Decide the source of truth first. Then find the first day the systems diverged, since the cause is usually an event on that day.
+f5: Which system is the source of truth? @@ First date of divergence? @@ The pipeline between systems @@ Mismatch counts per day @@ Deploys, outages, schema changes that day @@ Missing, extra or different records @@ Fix the pipeline first, then repair data idempotently
+tree:
+  Are records missing, extra, or different?
+    Missing: Dropped events/DLQ/outage: replay
+    Extra: Duplicates/deleted-at-source: dedup or tombstone handling
+    Different: Out-of-order or lost updates: compare versions
+step: Compare aggregates per day to find the divergence start @@ Narrow the window @@ Both systems @@ SQL @@ SELECT date(created_at) d, count(*), sum(amount) FROM payments GROUP BY 1 ORDER BY 1; @@ Daily counts and sums in each system @@ The first day with a difference @@ Window found @@ Drill down
+step: Diff keys within that window @@ Identifies exact records @@ Both systems @@ SQL/script @@ comm -3 <(psql -At -c "select id from src where d='2026-12-01' order by 1") <(psql -At target -c "select id from tgt where d='2026-12-01' order by 1") @@ Keys only in one side @@ Missing or extra IDs @@ Records known @@ Cause
+step: Explain each category and repair idempotently @@ Repairs must be safe to rerun @@ Scripts @@ dry run first @@ run repair with --dry-run, review counts, then apply in batches @@ Counts and results @@ Dry-run counts match expectations @@ Safe repair @@ Verify
+cause: Dropped or dead-lettered events/syncs @@ Missing keys in the target; DLQ non-empty @@ DLQs empty @@ Key diff and DLQ @@ Replay @@ Consumer bugs
+cause: Transformation or ordering bugs (differences in values) @@ Same keys, different fields @@ Identical values @@ Field diffs @@ Fix transform and re-sync @@ Rounding/timezone
+cause: Deletes/updates not propagated or duplicates created @@ Extra keys or duplicates in target @@ Deletes propagate @@ Tombstone check @@ Delete handling and dedup @@ Soft vs hard deletes
+mit: Fix the pipeline first, then run an idempotent repair/backfill @@ Short-lived inconsistency @@ None
+fix: arch @@ Continuous reconciliation jobs with alerts, idempotent sync, DLQ monitoring and replay tooling
+fix: code @@ Version fields and ordered updates
+ver: metric @@ Reconciliation shows zero differences for N days
+ver: recovery @@ Reports match the source
+prev: alert @@ Alerts on reconciliation drift
+prev: dashboard @@ Daily diff dashboards
+prev: review @@ Document the source of truth per dataset
+rel: data-outbox-failure, data-corruption, kafka-message-loss

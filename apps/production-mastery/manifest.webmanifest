@@ -1,0 +1,25 @@
+{
+  "name": "Production Mastery",
+  "short_name": "Prod Mastery",
+  "description": "Production troubleshooting, debugging, observability and incident response for backend engineers.",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f6f3",
+  "theme_color": "#f6f6f3",
+  "lang": "en-IN",
+  "categories": ["education", "productivity", "developer"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Search production issues", "url": "./#/search" },
+    { "name": "Scenarios", "url": "./#/scenarios" },
+    { "name": "Simulator", "url": "./#/sim" }
+  ]
+}

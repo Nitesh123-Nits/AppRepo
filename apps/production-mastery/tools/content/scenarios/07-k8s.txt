@@ -1,0 +1,353 @@
+## k8s-crashloopbackoff | CrashLoopBackOff | k8s | 1 | common | beginner
+kw: CrashLoopBackOff, pod restarting, back-off restarting failed container, exit code 1, exit code 137, exit code 143, crash loop, container keeps restarting, kubectl logs --previous, Error status
+comps: Pod, Container, Probes, Config
+tech: Kubernetes, Docker, Helm
+sym.user: Service unavailable or capacity reduced; new deploy never becomes healthy
+sym.app: The container starts, then exits; Kubernetes restarts it with growing back-off
+sym.logs: Back-off restarting failed container @@ Application startup exception in the previous logs @@ Exit Code: 1 (or 137, 143)
+sym.metrics: kube_pod_container_status_restarts_total rising; pods not ready; deployment unavailable replicas
+sym.traces: No traces: the app never serves
+sym.infra: Pod status CrashLoopBackOff; events show restarts
+imp: Users of the service when capacity is low @@ Degradation to outage @@ None @@ Moderate to high @@ Service-specific
+flow: Kubelet>Container:start ; Container!>Kubelet:exit code 1 after 3s ; Kubelet>>Kubelet:back-off 10s, 20s, 40s ... ; Kubelet>Container:restart ; Container!>Kubelet:exits again
+flow.note: The exit code and the logs from the previous container instance tell you almost everything: 1 = app error, 137 = SIGKILL (often OOM), 143 = SIGTERM (stopped by someone or a failing probe).
+f5: Read pod status, exit code and last state @@ All replicas or one? @@ The container logs (previous), events, config @@ Restart count and time between restarts @@ Deploy, config/secret change, image change @@ Dependencies at startup @@ Roll back to the last good revision
+tree:
+  What is the exit code in the last state?
+    137: Killed: OOM or liveness kill: check OOMKilled and limits
+    1: Application error: read previous logs (config, secrets, dependency)
+    143: Terminated by SIGTERM: probe failures or rollout
+step: Get the exit code and reason @@ Directs the investigation @@ Cluster @@ kubectl @@ kubectl describe pod <pod> | sed -n '/Last State/,/Ready:/p' @@ Reason, exit code, timestamps @@ OOMKilled means memory; Error with exit 1 means application failure @@ Failure class @@ Logs
+step: Read the previous container's logs @@ The crash message is in the instance that died @@ Cluster @@ kubectl logs @@ kubectl logs <pod> --previous --tail=100 @@ Final log lines @@ Stack trace, missing env var, failed DB connection, port in use @@ Root error @@ Fix config/code
+step: Check events and config @@ Config, secrets and probes are frequent causes @@ Cluster @@ kubectl @@ kubectl get events --sort-by=.lastTimestamp | tail -15; kubectl get deploy <d> -o yaml | grep -A8 'livenessProbe\|env:' @@ Events and probe/env settings @@ Probe too aggressive, missing secret, bad image @@ Config issue @@ Fix
+cause: Application fails on startup (config, dependency, bug) @@ Exit 1; stack trace in previous logs @@ App starts locally @@ Previous logs @@ Correct config/dependency fixes @@ Missing secret or env var
+cause: OOM kill (exit 137, OOMKilled) @@ Last State reason OOMKilled @@ Reason Error @@ describe pod @@ Raise memory or fix leak @@ Heap larger than the limit
+cause: Liveness probe kills a slow-starting app (exit 143) @@ Probe failures in events; killed before ready @@ Probes pass @@ Events @@ startupProbe or longer delays @@ Slow cold start
+mit: Roll back the deployment to the last good revision @@ Loses the new version @@ Re-apply fix
+mit: Temporarily relax probes or raise limits to get the pod stable @@ Slower failure detection @@ Revert
+fix: config @@ Correct env/secrets/config maps; startupProbe for slow starts; right-sized resources
+fix: code @@ Fail with clear messages and retries for dependencies at startup
+ver: metric @@ Restart count flat; pods Ready; deployment fully available
+ver: log @@ Application started message without errors
+prev: test @@ Config validation and smoke tests in CI/CD
+prev: alert @@ Alert on restarts and unavailable replicas
+prev: review @@ Probe and resource review in Helm charts
+rel: k8s-oomkilled, k8s-readiness-failures, deploy-startup-failure
+
+## k8s-oomkilled | OOMKilled containers | k8s | 1 | common | intermediate
+kw: OOMKilled, exit code 137, memory limit, container killed, cgroup OOM, working set, memory request, limits too low, kernel oom-killer, container_memory_working_set_bytes
+comps: Container memory limit, JVM/process, Node
+tech: Kubernetes, cgroups, JVM
+sym.user: Sudden restarts; failed requests during restarts @@ Pattern of restarts under load
+sym.app: The process is killed with no application-level error @@ Memory climbs then drops at kill
+sym.logs: No OutOfMemoryError in logs; last line abrupt @@ Last State: Terminated Reason: OOMKilled Exit Code: 137
+sym.metrics: container_memory_working_set_bytes near limit before kill; restarts increase
+sym.traces: Errors during restarts
+sym.infra: kubectl describe shows OOMKilled; node dmesg shows oom-killer
+imp: Users on restarted pods @@ Partial @@ In-flight work lost @@ Moderate @@ Per pod
+flow: Container>Cgroup:memory use grows ; Cgroup!>Kernel:limit reached ; Kernel>>Container:SIGKILL (137) ; Kubelet>Container:restart
+flow.note: OOMKilled is kernel-level and does not give the app a chance to log. The limit applies to the whole container: heap, metaspace, threads, buffers, page cache.
+f5: Confirm OOMKilled and how often @@ Which containers? @@ Memory vs limit over time @@ Working set trend @@ Traffic, config, version change @@ Node pressure vs container limit @@ Raise limit temporarily; capture memory breakdown
+tree:
+  Is it the container limit (OOMKilled) rather than node pressure?
+    YES: Compare working set with limit over time
+    NO: Node eviction: see node pressure scenario
+step: Confirm the reason and timing @@ Separates OOMKilled from other exits @@ Cluster @@ kubectl @@ kubectl get pod <pod> -o jsonpath='{.status.containerStatuses[0].lastState.terminated}' @@ reason, exitCode, finishedAt @@ reason OOMKilled @@ Confirmed @@ Memory trend
+step: See memory over time against the limit @@ Shows gradual leak vs spike @@ Prometheus @@ Grafana @@ container_memory_working_set_bytes{pod=~"orders-.*"} / on(pod) kube_pod_container_resource_limits{resource="memory"} @@ Ratio per pod @@ Approaching 1.0 before kills @@ Pattern known @@ Break down
+step: Break down JVM memory vs limit @@ Heap is only part of container memory @@ Pod @@ jcmd @@ kubectl exec <pod> -- jcmd 1 VM.native_memory summary @@ Heap, Metaspace, Thread, Code, GC @@ Heap max + non-heap close to limit @@ Budget wrong @@ Resize
+cause: Memory limit lower than the total footprint (heap + non-heap) @@ Working set plateaus near limit then killed @@ Large headroom @@ NMT and metrics @@ Right-sized limit and MaxRAMPercentage @@ Heap set to 100% of limit
+cause: Leak or growth in native/direct memory @@ Gradual growth, heap flat @@ Heap leak instead @@ NMT diff @@ Fix leak @@ Netty buffers
+cause: Burst workload (large requests or batch) @@ Kills at specific operations @@ Even load @@ Match kill times @@ Bound payloads @@ Concurrency spikes
+mit: Raise memory limit and request, restart; reduce concurrency @@ Cost, scheduling @@ Revert
+fix: config @@ Use -XX:MaxRAMPercentage (about 60-75%), set requests=limits for memory, leave non-heap headroom
+fix: code @@ Fix leaks; bound buffers and payloads
+ver: metric @@ Working set stays under 80% of the limit; no OOMKilled for a week
+ver: load @@ Load test with production-like data
+prev: alert @@ Alert on working set above 85% of limit
+prev: dashboard @@ Memory breakdown per container
+prev: review @@ Memory budget in service docs
+rel: jvm-native-memory, jvm-oom-heap, k8s-node-pressure
+
+## k8s-cpu-throttling | CPU throttling causing latency | k8s | 2 | common | advanced
+kw: CPU throttling, container_cpu_cfs_throttled_seconds_total, CFS quota, cpu limits, latency spikes low CPU usage, cpu limit, throttled periods, burst, GC threads throttled
+comps: Container CPU limit, CFS scheduler
+tech: Kubernetes, cgroups, JVM
+sym.user: Latency spikes and timeouts although CPU usage looks modest
+sym.app: Threads stall in 100ms periods @@ GC pauses stretch
+sym.logs: Slow requests; long GC pause durations; probe timeouts
+sym.metrics: container_cpu_cfs_throttled_periods_total / periods high @@ Latency p99 spikes @@ CPU usage averages below limit
+sym.traces: Short stalls inside otherwise fast spans
+sym.infra: Throttling on pods with limits; liveness timeouts
+imp: Users of throttled services @@ Degradation @@ None @@ Moderate @@ Pod-specific
+flow: Container>Cgroup:use 4 cores for 30ms (limit 1 core) ; Cgroup>Container:quota used, throttle 70ms ; Request>Container:waits ; Container>>Request:late response
+flow.note: A CPU limit is enforced per 100ms window. Multi-threaded bursts exhaust the quota early in the window, and all threads stop until the next one, even if average CPU is low.
+f5: Check throttled ratio per pod @@ Which pods? @@ CPU limits vs actual burst demand @@ Throttling % vs latency @@ Limit change, new thread usage, JVM ergonomics @@ Node has idle CPU? @@ Raise or remove limits for latency-sensitive services
+tree:
+  Is throttled periods / total periods above a few percent?
+    YES: Throttling is plausible: raise limit or remove it; check JVM thread counts
+    NO: Look elsewhere: GC, dependencies, locks
+step: Measure throttling @@ Direct evidence @@ Prometheus @@ Grafana @@ rate(container_cpu_cfs_throttled_periods_total[5m]) / rate(container_cpu_cfs_periods_total[5m]) @@ Ratio 0-1 @@ Over 0.05-0.1 is meaningful @@ Throttled @@ Correlate
+step: Compare usage to limit and requests @@ Average usage hides bursts @@ Prometheus @@ Grafana @@ rate(container_cpu_usage_seconds_total[1m]) vs kube_pod_container_resource_limits{resource="cpu"} @@ Series @@ Spikes touching the limit @@ Limit binds @@ Raise
+step: Check JVM thread/CPU ergonomics @@ JVM sizes pools from visible CPUs @@ Pod @@ jcmd @@ kubectl exec <pod> -- jcmd 1 VM.flags | tr ' ' '\n' | grep -i 'ActiveProcessorCount\|ParallelGCThreads'; nproc @@ Visible CPUs and GC threads @@ Many GC threads vs small quota @@ Mismatch @@ Set ActiveProcessorCount
+cause: CPU limit lower than burst demand @@ High throttling ratio; spikes align with latency @@ Little throttling @@ Throttling metrics @@ Raising or removing limits fixes @@ Requests too must reflect typical use
+cause: Too many threads for the quota (JVM GC/compiler/pools sized on node cores) @@ Throttling during GC/startup @@ Pools sized sensibly @@ JVM flags @@ Limit processors, tune pools @@ Older JVMs ignore cgroups
+cause: Node CPU contention (requests too low, noisy neighbours) @@ Steal/contention on node @@ Idle node @@ Node metrics @@ Rebalance, set requests @@ Overcommit
+mit: Raise the CPU limit (or remove it) for the affected service @@ Higher node use @@ Revert
+fix: config @@ Requests = typical use, limits generous or none for latency-critical; -XX:ActiveProcessorCount where needed
+fix: infra @@ Node sizing and fair requests; CPU manager for guaranteed pods
+ver: metric @@ Throttling under about 1%; p99 stabilises
+ver: load @@ Peak test
+prev: alert @@ Alert on throttling
+prev: dashboard @@ Throttling panel beside latency
+prev: review @@ Resource-setting review
+rel: jvm-cpu-hot-thread, api-latency-spike
+
+## k8s-readiness-failures | Readiness and liveness probe failures | k8s | 1 | common | intermediate
+kw: readiness probe failed, liveness probe failed, startup probe, probe timeout, pod not ready, no endpoints, restarts by liveness, Unhealthy, health check, actuator health, connection refused probe
+comps: Probes, Application health endpoints, Service endpoints
+tech: Kubernetes, Spring Boot Actuator
+sym.user: Intermittent 503s; capacity drops during load; rollouts stall
+sym.app: Pods flip between Ready and NotReady; or restart repeatedly @@ Health endpoint slow or failing
+sym.logs: Readiness probe failed: HTTP probe failed with statuscode: 503 @@ Liveness probe failed: context deadline exceeded @@ Container failed liveness probe, will be restarted
+sym.metrics: kube_pod_status_ready flaps; restarts increase; endpoints count drops
+sym.traces: Gaps as pods leave rotation
+sym.infra: Events show Unhealthy warnings; Service has fewer endpoints
+imp: Users when too few pods remain ready @@ Degradation to outage @@ In-flight cuts on restart @@ High @@ Service-level
+flow: Kubelet>Pod:GET /actuator/health (timeout 1s) ; Pod!>Kubelet:slow (GC pause or deps) ; Kubelet>Service:remove endpoint (readiness) ; Kubelet>Pod:kill (liveness) ; Pod>>Pod:restart loop
+flow.note: Liveness answers "should I restart this?" and readiness answers "should I send traffic?" Putting dependencies in liveness turns a dependency outage into a restart storm.
+f5: Which probe fails, with what status? @@ All pods or some? @@ Probe config and the health endpoint @@ Failure count and timing @@ Slow startup, dependency issues, load, GC @@ Probe thresholds @@ Stop liveness restarts first by relaxing thresholds; keep readiness honest
+tree:
+  Is the failing probe liveness (restarts) or readiness (removed from Service)?
+    Liveness: Does the health check depend on external systems or slow startup?
+      YES: Make liveness shallow; add startupProbe
+      NO: App stalls (GC, deadlock, CPU throttle): fix that
+    Readiness: Dependency down or app overloaded?
+      YES: Expected: protect with load shedding; fix dependency
+      NO: Timeout too tight or slow endpoint
+step: Read probe failures from events @@ Gives probe type, status and message @@ Cluster @@ kubectl @@ kubectl describe pod <pod> | grep -A5 'Liveness\|Readiness\|Events'; kubectl get events --field-selector reason=Unhealthy | tail @@ Probe config and recent failures @@ Timeouts vs 5xx vs connection refused @@ Failure type @@ Test endpoint
+step: Call the health endpoint yourself @@ Reproduces what kubelet sees @@ Pod @@ curl @@ kubectl exec <pod> -- curl -s -m 2 -w "\n%{http_code} %{time_total}\n" localhost:8080/actuator/health/liveness @@ Body, status, time @@ Slow responses (>timeout) or 503 with DOWN components @@ Cause category @@ Fix endpoint
+step: Review probe settings against startup and load behaviour @@ Aggressive settings kill healthy-but-busy pods @@ Manifest @@ kubectl @@ kubectl get deploy <d> -o jsonpath='{.spec.template.spec.containers[0].livenessProbe}' @@ Probe config @@ initialDelay/timeouts shorter than startup or GC pauses @@ Mismatch @@ Tune
+cause: Liveness check includes dependencies or is too tight @@ Restarts when DB/Redis are slow @@ Shallow liveness @@ Health groups @@ Shallow liveness + startupProbe @@ Spring health groups
+cause: Slow startup killed before ready @@ Failures at startup only @@ Failures later @@ Startup time vs initialDelay @@ startupProbe or longer delay @@ Cold CPU
+cause: App stalls under load (GC, throttling, thread starvation) @@ Probes time out during stalls @@ Always fast @@ Dumps, throttle metrics @@ Fix root stall @@ See related
+mit: Relax liveness thresholds temporarily and stop restarts @@ Slower dead-pod detection @@ Revert
+fix: config @@ startupProbe for slow starts; liveness checks only internal state; readiness reflects ability to serve; sensible timeouts and failureThreshold
+fix: code @@ Separate liveness/readiness health groups; lightweight endpoints
+ver: metric @@ Ready pods stable; restarts flat
+ver: log @@ No Unhealthy events
+prev: test @@ Rollout and failure tests
+prev: review @@ Probe design guidelines
+prev: alert @@ Alert on readiness flapping
+rel: k8s-crashloopbackoff, deploy-rolling-problems, jvm-thread-starvation
+
+## k8s-hpa-problems | Autoscaling problems (HPA) | k8s | 2 | common | advanced
+kw: HPA, horizontal pod autoscaler, not scaling, flapping, scale up delay, metrics server, unknown metric, target utilization, maxReplicas, cooldown, scaling lag, KEDA
+comps: HPA, Metrics, Deployments, Cluster autoscaler
+tech: Kubernetes, HPA, KEDA, metrics-server
+sym.user: Slowness during traffic peaks; autoscaler does not help or reacts late
+sym.app: Replica count flat while load rises, or oscillates
+sym.logs: HPA events: FailedGetResourceMetric, unable to get metrics @@ DesiredReplicas capped at maxReplicas
+sym.metrics: CPU/utilization over target but replicas unchanged; replicas flapping
+sym.traces: Latency rising during scale lag
+sym.infra: Pending pods (no capacity); metrics-server errors
+imp: Users at peak @@ Degradation @@ None @@ Moderate to high @@ Service-level
+flow: Load>Pods:CPU rises ; HPA>Metrics:fetch utilization ; Metrics!>HPA:unavailable ; HPA>Deployment:no scale ; Pods!>Load:saturated
+flow.note: Autoscaling is a delayed control loop: metric scrape, HPA sync (15s), pod scheduling, image pull, startup and warm-up. Total reaction time can be minutes.
+f5: Read HPA status and events @@ Why is desired != current? @@ HPA, metrics, scheduler @@ Current vs desired replicas @@ Config, metrics outage, capacity limits @@ Pending pods @@ Scale manually to cover the peak
+tree:
+  Does the HPA report valid metrics?
+    NO: Fix metrics (metrics-server, custom metrics adapter)
+    YES: Desired replicas above current?
+      YES: Pods pending or slow to start: capacity, image pull, startup
+      NO: Target/metric choice wrong or maxReplicas reached
+step: Inspect HPA status @@ Shows metrics, targets and decisions @@ Cluster @@ kubectl @@ kubectl describe hpa orders; kubectl get hpa orders -w @@ Targets, current/desired, conditions, events @@ "unknown" targets or AbleToScale False point to metric problems @@ Cause class @@ Next
+step: Check pods created by scaling @@ Scaling works only if pods become ready @@ Cluster @@ kubectl @@ kubectl get pods -l app=orders; kubectl get events --sort-by=.lastTimestamp | tail @@ Pending/ContainerCreating pods @@ Pending with Insufficient cpu means cluster capacity @@ Capacity bound @@ Node scaling
+step: Review metric choice and thresholds @@ CPU may not reflect load for I/O bound services @@ HPA spec @@ kubectl @@ kubectl get hpa orders -o yaml | sed -n '/metrics:/,/status:/p' @@ Targets @@ CPU target of 80% reacts late; queue length or RPS may fit better @@ Metric mismatch @@ Change
+cause: Metrics unavailable (metrics-server, adapter, missing requests) @@ Targets "unknown" @@ Metrics fine @@ HPA describe @@ Fix metrics; set resource requests @@ HPA needs CPU requests
+cause: Capacity or startup delay (Pending pods, slow image pull, long warm-up) @@ Desired > current for minutes @@ Pods ready quickly @@ Pod events @@ Pre-provision headroom, faster startup @@ Cluster autoscaler lag
+cause: Wrong metric/threshold or limits (maxReplicas, flapping windows) @@ Scales too late or oscillates @@ Stable @@ Replica timeline @@ Better metric, stabilisation windows @@ CPU lags real load
+mit: Manually scale up the deployment and raise minReplicas for the peak @@ Cost @@ Scale back
+fix: config @@ Right metric (RPS/queue/latency via custom metrics or KEDA), proper requests, stabilisationWindow, minReplicas for baseline
+fix: infra @@ Cluster autoscaler headroom (overprovisioning pods), faster images
+ver: metric @@ Replica count tracks load; latency within SLO at peaks
+ver: load @@ Ramp load test shows timely scale-out
+prev: test @@ Scale tests before major events
+prev: alert @@ Alert on HPA at max and on unknown metrics
+prev: capacity @@ Headroom policy
+rel: dist-load-imbalance, k8s-node-pressure
+
+## k8s-node-pressure | Node pressure and evictions | k8s | 1 | occasional | advanced
+kw: node pressure, MemoryPressure, DiskPressure, PIDPressure, pod eviction, Evicted, node NotReady, kubelet, ephemeral storage, inode, taints, node out of resources
+comps: Node, Kubelet, Pods
+tech: Kubernetes, containerd, Linux
+sym.user: Pods vanish and restart on other nodes; brief errors; capacity shrinks
+sym.app: Pods Evicted; Pending pods; nodes NotReady
+sym.logs: The node was low on resource: memory/ephemeral-storage @@ Evicted @@ NodeNotReady
+sym.metrics: node_memory_MemAvailable_bytes low; node_filesystem_avail_bytes low; kube_node_status_condition pressure=true
+sym.traces: Errors during pod rescheduling
+sym.infra: Node conditions MemoryPressure/DiskPressure/PIDPressure true; kubelet logs eviction manager
+imp: Pods on that node @@ Partial @@ In-flight lost @@ Moderate to high @@ Node-level
+flow: Pods>Node:consume memory/disk ; Kubelet>Kubelet:threshold crossed ; Kubelet>Pods:evict lowest QoS first ; Scheduler>Pods:reschedule elsewhere
+flow.note: Kubelet evicts pods when nodes run low. BestEffort and Burstable pods go first. Log floods and image layers commonly fill disks.
+f5: Which node and which condition? @@ One node or many? @@ Node resources, biggest consumers @@ Condition and trend @@ New workload, log growth, image garbage, leak @@ Evicted pods' QoS @@ Cordon the node; free space; reschedule
+tree:
+  Which pressure condition is true?
+    DiskPressure: Find big files: container logs, images, emptyDir
+    MemoryPressure: Find pods using more than requested; fix requests
+    PIDPressure: Fork bombs or thread leaks
+step: Check node conditions and resource use @@ Names the pressure @@ Cluster @@ kubectl @@ kubectl describe node <node> | sed -n '/Conditions:/,/Addresses:/p'; kubectl top node <node> @@ Condition list and usage @@ DiskPressure/MemoryPressure True @@ Pressure type @@ Find consumers
+step: Find what uses the resource on the node @@ Biggest consumers are the targets @@ Node @@ shell on node @@ df -h /var/lib; du -xh /var/log/pods --max-depth=2 2>/dev/null | sort -h | tail; crictl images | head @@ Directories and images @@ Giant container logs or many unused images @@ Consumer known @@ Clean
+step: List evicted pods and why @@ Shows blast radius and QoS issues @@ Cluster @@ kubectl @@ kubectl get pods -A --field-selector=status.phase=Failed | grep Evicted | head; kubectl describe pod <p> | grep -i 'evict\|Message' @@ Evicted pods with messages @@ Messages name resource and threshold @@ Impact known @@ Requests/limits
+cause: Disk filled by logs, images or emptyDir @@ DiskPressure; big log files @@ Disk fine @@ du on node @@ Log rotation, image GC, limits @@ Debug logging left on
+cause: Memory overcommit with pods above requests @@ MemoryPressure; Burstable pods evicted @@ Memory fine @@ Compare usage vs requests @@ Set accurate requests/limits @@ Missing requests
+cause: PID or inode exhaustion @@ PIDPressure; many threads/processes @@ Normal counts @@ Process counts @@ Fix leak; raise limits @@ Thread leaks
+mit: Cordon and drain the node, clean disk, delete evicted pods @@ Reduced capacity @@ Uncordon
+fix: config @@ Accurate requests/limits, ephemeral-storage limits, log rotation, image GC thresholds
+fix: infra @@ Right-sized nodes, separate pools for noisy workloads, node alerts
+ver: metric @@ Conditions False; no evictions for a week
+ver: recovery @@ Pods rescheduled and healthy
+prev: alert @@ Alert on node disk, memory, PIDs at 80%
+prev: capacity @@ Node headroom policy
+prev: review @@ Ephemeral storage and log volume limits
+rel: k8s-oomkilled, jvm-native-memory, kafka-broker-unavailable
+
+## k8s-pending-imagepull | Pods Pending, ImagePullBackOff and scheduling failures | k8s | 1 | common | beginner
+kw: Pending, FailedScheduling, ImagePullBackOff, ErrImagePull, Insufficient cpu, Insufficient memory, taints tolerations, node selector, PVC pending, unschedulable, registry unauthorized
+comps: Scheduler, Registry, Nodes, Storage
+tech: Kubernetes, container registries, PVC
+sym.user: New version or scale-out never arrives @@ Capacity stays low
+sym.app: Pods stay Pending or cannot pull images @@ Rollout stuck
+sym.logs: 0/10 nodes are available: 3 Insufficient cpu, 7 node(s) had untolerated taint @@ Failed to pull image: unauthorized / not found @@ pod has unbound immediate PersistentVolumeClaims
+sym.metrics: kube_pod_status_phase Pending; deployment unavailable replicas
+sym.traces: None
+sym.infra: Events from scheduler or kubelet
+imp: Users when capacity is needed @@ Degradation @@ None @@ Moderate @@ Service-specific
+flow: Controller>Scheduler:new pod ; Scheduler!>Controller:no node fits ; Controller>Registry:pull image ; Registry!>Controller:401 unauthorized ; Pod>>Pod:ImagePullBackOff
+flow.note: Pending is a scheduling problem; ImagePullBackOff is a registry or credential problem. The event message names the exact reason.
+f5: Read pod events @@ Pending or pull error? @@ Scheduler, registry, node capacity @@ Events and timestamps @@ New image tag, secret rotation, quota, taints @@ Namespace quotas @@ Fix image reference/credentials or free capacity
+tree:
+  Does the pod event show FailedScheduling?
+    YES: Insufficient resources, taints, selectors, PVC: fix capacity or constraints
+    NO: Does it show pull errors?
+      YES: Wrong tag, missing credentials, registry rate limit or outage
+step: Read the pod's events @@ The message states the reason @@ Cluster @@ kubectl @@ kubectl describe pod <pod> | sed -n '/Events:/,$p' @@ Scheduler/kubelet events @@ Insufficient cpu, untolerated taint, ErrImagePull and the reason @@ Class known @@ Fix
+step: Check node capacity and constraints @@ Resources, taints and selectors decide placement @@ Cluster @@ kubectl @@ kubectl describe nodes | grep -A6 'Allocated resources'; kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints @@ Allocation and taints @@ Requests close to allocatable @@ Capacity issue @@ Scale or reduce requests
+step: Verify image and pull secret @@ Wrong tags and expired credentials block pulls @@ Cluster/registry @@ kubectl, docker @@ kubectl get secret regcred -o yaml | head; docker manifest inspect registry/app:1.4.2 @@ Secret and manifest @@ Missing tag or wrong credentials @@ Registry problem @@ Fix
+cause: Not enough cluster resources or quota @@ Insufficient cpu/memory; quota exceeded @@ Capacity available @@ Events, quotas @@ Scale nodes or lower requests @@ Oversized requests
+cause: Scheduling constraints (taints, selectors, affinity, PVC zone) @@ Untolerated taint; volume node affinity conflict @@ No constraints @@ Pod spec @@ Fix tolerations/storage @@ Zonal volumes
+cause: Image pull failure (tag, credentials, registry limits) @@ ErrImagePull messages @@ Pull works @@ Manual pull @@ Fix tag/secret @@ Docker Hub rate limits
+mit: Scale up node pool or free capacity; fix image reference or secret @@ Cost @@ Scale down
+fix: config @@ Right-sized requests, pinned immutable tags, rotated and monitored pull secrets, pod disruption and priority classes
+fix: infra @@ Cluster autoscaler with headroom; private registry mirror
+ver: metric @@ All replicas Ready; no Pending pods
+ver: log @@ No scheduling/pull warnings
+prev: alert @@ Alert on Pending pods over 5 minutes
+prev: test @@ Deploy preflight checks for image existence
+prev: capacity @@ Quota and capacity reviews
+rel: k8s-node-pressure, deploy-rolling-problems
+
+## k8s-pod-networking | Pod-to-pod and service networking problems | k8s | 1 | occasional | expert
+kw: pod networking, CNI, NetworkPolicy, kube-proxy, service not reachable, connection timed out between pods, DNS, iptables, conntrack, MTU, cross-node traffic, endpoints
+comps: CNI, kube-proxy, NetworkPolicy, Services
+tech: Kubernetes, Calico, Cilium, kube-proxy
+sym.user: Calls between services time out or reset @@ Only some nodes or namespaces affected
+sym.app: Connect timeouts to a Service or a pod IP @@ DNS works but connections fail
+sym.logs: connect timed out @@ no route to host @@ Connection reset by peer
+sym.metrics: Network errors/retransmits; conntrack table full; dropped packets
+sym.traces: Client spans fail at connect
+sym.infra: NetworkPolicy changes; CNI pod issues; node-specific
+imp: Traffic across affected paths @@ Partial to outage @@ None @@ High @@ Path-specific
+flow: PodA>Service:connect 10.96.0.15:8080 ; Service>kube-proxy:iptables DNAT ; kube-proxy>PodB:forward ; PodB!>PodA:dropped by NetworkPolicy or node issue
+flow.note: Test in layers: pod IP to pod IP, Service IP, DNS name. Whichever layer first fails names the component to examine.
+f5: Which source and destination fail? @@ Same node or cross-node? @@ NetworkPolicy, CNI, kube-proxy @@ When did it start? @@ Policy change, CNI upgrade, node change @@ Endpoints exist for the Service? @@ Revert recent network changes; isolate the bad node
+tree:
+  Does the call work to the pod IP directly?
+    NO: Network path between pods: CNI, policy or node
+    YES: Does it work to the Service IP?
+      NO: kube-proxy or endpoints problem
+      YES: DNS or app-level problem
+step: Test the layers from a client pod @@ The first failing layer is the suspect @@ Client pod @@ curl, nslookup @@ kubectl exec <pod> -- sh -c 'curl -sm3 http://10.1.2.3:8080/health; curl -sm3 http://orders.default.svc:8080/health; nslookup orders.default.svc' @@ Three results @@ Pod IP ok but Service not = kube-proxy/endpoints; DNS only = CoreDNS @@ Layer found @@ Dig
+step: Check endpoints and policies @@ No endpoints or deny policies break paths @@ Cluster @@ kubectl @@ kubectl get endpoints orders; kubectl get networkpolicy -A | head @@ Endpoint list and policies @@ Empty endpoints (selector or readiness) or deny-all policies @@ Config cause @@ Fix selectors/policies
+step: Check node-level health @@ A single bad node often explains partial failures @@ Nodes @@ kubectl, node shell @@ kubectl get pods -A -o wide | grep <bad-node>; conntrack -S | head; dmesg | grep -i 'nf_conntrack: table full' @@ Pod locations and conntrack stats @@ Errors localised to one node or conntrack full @@ Node issue @@ Drain
+cause: NetworkPolicy blocking traffic @@ Traffic dropped; policies applied recently @@ No relevant policy @@ Test with policy removed in staging @@ Correct policy @@ Default deny namespaces
+cause: Service has no ready endpoints (selector mismatch, readiness) @@ Empty endpoints @@ Endpoints present @@ get endpoints @@ Fix labels/readiness @@ Typos in selector
+cause: CNI/kube-proxy/node network fault (MTU, conntrack, iptables) @@ Failures tied to one node or large packets @@ Uniform @@ Node tests @@ Drain/repair, MTU/conntrack tuning @@ Overlay MTU mismatch
+mit: Cordon/drain the bad node; roll back network policy changes @@ Capacity @@ Re-add
+fix: config @@ Reviewed NetworkPolicies with explicit allows; correct selectors; conntrack and MTU settings
+fix: infra @@ CNI version management and node health automation
+ver: metric @@ Connect success 100% across nodes
+ver: log @@ No connect timeouts
+prev: test @@ Connectivity tests in CI/CD and per node
+prev: review @@ Network policy change review
+prev: alert @@ Alert on conntrack and dropped packets
+rel: net-connection-refused-reset, dist-service-discovery, net-firewall-blocking
+
+## k8s-ingress-failure | Ingress and load balancer failures | k8s | 1 | common | intermediate
+kw: ingress 502, ingress 503, ingress 504, nginx ingress, ALB, load balancer, 404 default backend, TLS ingress, upstream timed out, no healthy upstream, path routing, ingress controller
+comps: Ingress controller, Load balancer, Services
+tech: NGINX Ingress, AWS ALB, Traefik, Istio Gateway
+sym.user: Whole site or one path returns 502/503/504 or 404 @@ Failures at the edge but internal calls work
+sym.app: Edge returns errors without reaching the app, or reaching a wrong backend
+sym.logs: upstream timed out (110: Connection timed out) while reading response header @@ no live upstreams while connecting to upstream @@ 503 Service Temporarily Unavailable
+sym.metrics: Ingress 5xx rate; upstream response time; backend healthy count at the LB
+sym.traces: Edge spans with errors, no downstream span
+sym.infra: Ingress controller restarts; target group unhealthy; config reloads
+imp: Edge users @@ Partial to outage @@ None @@ Very high @@ Broad
+flow: Client>LB:HTTPS request ; LB>Ingress:forward ; Ingress>Service:route by host/path ; Service!>Ingress:no ready endpoints ; Ingress>>Client:503
+flow.note: Check each hop: DNS to LB, LB target health, ingress rules, Service endpoints, pod readiness. Edge 5xx with no app logs means the request never reached the app.
+f5: Which status and which hosts/paths? @@ All or some? @@ Edge, ingress, backend health @@ Error rate vs normal @@ Ingress change, certificate, deploy, scaling @@ Backend readiness @@ Roll back ingress change; restore healthy backends
+tree:
+  Do edge errors have matching app logs?
+    NO: Request not reaching the app: ingress rules, endpoints, LB health
+    YES: App-side errors: use API error scenarios
+step: Read ingress controller logs @@ Controller logs name upstream and error @@ Cluster @@ kubectl @@ kubectl -n ingress-nginx logs deploy/ingress-nginx-controller --tail=100 | grep -E ' 50[234] | 404 ' @@ Access and error lines @@ upstream timed out, no live upstreams, connect refused @@ Error class @@ Check backend
+step: Check the Ingress rule, Service and endpoints @@ A wrong rule or empty endpoints cause 404/503 @@ Cluster @@ kubectl @@ kubectl describe ingress web; kubectl get endpoints web-svc @@ Rules, backends, endpoint IPs @@ Empty endpoints or wrong path/host @@ Routing issue @@ Fix
+step: Check LB target health and TLS @@ Unhealthy targets and expired certs fail at the LB @@ Cloud/CLI @@ aws, openssl @@ aws elbv2 describe-target-health --target-group-arn <arn>; echo | openssl s_client -connect site:443 -servername site 2>/dev/null | openssl x509 -noout -dates @@ Target states and certificate dates @@ unhealthy targets or expired cert @@ Edge issue @@ Fix
+cause: No ready endpoints behind the Service @@ 503 with "no live upstreams" @@ Endpoints ready @@ Endpoints and readiness @@ Restore pods/readiness @@ Rollouts with maxUnavailable misconfig
+cause: Ingress rule, class or TLS misconfiguration @@ 404/default backend; handshake errors @@ Rules correct @@ describe ingress @@ Fix rule/cert @@ Annotation typos
+cause: Backend timeouts shorter than app response time @@ 504/upstream timed out @@ Fast apps @@ Timeout settings @@ Align timeouts or speed up @@ Large uploads
+mit: Roll back the ingress/config change; restore healthy backends @@ Loses the change @@ Re-apply
+fix: config @@ Correct rules, timeouts and health checks; validated manifests; cert automation
+fix: infra @@ Multiple ingress replicas across zones with PDBs
+ver: metric @@ Edge 5xx and 404 at baseline
+ver: trace @@ Edge-to-app traces complete
+prev: alert @@ Alert on edge 5xx and certificate expiry
+prev: test @@ Synthetic checks per host/path
+prev: review @@ Ingress changes via PR with linting
+rel: api-http-502-503, net-certificate-expiry, k8s-readiness-failures
+
+## k8s-config-secret | Config and secret problems | k8s | 1 | common | beginner
+kw: ConfigMap, Secret, env var missing, CreateContainerConfigError, secret not found, config not updating, mounted config stale, wrong environment, base64, rotated secret, Helm values
+comps: ConfigMaps, Secrets, Pods, Helm
+tech: Kubernetes, Helm, External Secrets, Spring Cloud Config
+sym.user: A deploy fails or the service behaves like a different environment
+sym.app: Pods fail to start or use wrong/default configuration @@ Authentication to dependencies fails after rotation
+sym.logs: CreateContainerConfigError: secret "db-creds" not found @@ Could not resolve placeholder 'DB_URL' @@ Access denied for user (stale password)
+sym.metrics: Pods not ready; restarts; auth failures to dependencies
+sym.traces: Errors at dependency calls
+sym.infra: Events show missing config or secret
+imp: The service @@ Partial to outage @@ None @@ Moderate to high @@ Service-specific
+flow: Helm>Cluster:apply values ; Cluster>Pod:inject env and mounts ; Pod!>Kubelet:Secret db-creds missing ; Kubelet>>Pod:CreateContainerConfigError
+flow.note: Configuration errors show up as startup failures or silent wrong behaviour. Env vars are read at start; mounted files update but apps may not reload them.
+f5: Is the pod failing at creation or at runtime? @@ Which config/secret keys? @@ Manifests, values, secret store @@ Diff vs last working deploy @@ Helm change, secret rotation, environment mix-up @@ Dependencies that use the secret @@ Roll back config or restore the secret
+tree:
+  Is the pod stuck at CreateContainerConfigError?
+    YES: Missing ConfigMap/Secret or key: create or fix reference
+    NO: Does the app run with wrong values (defaults, other env)?
+      YES: Compare rendered manifests and live config
+      NO: Rotated credential not picked up: reload or restart
+step: Read pod events and status @@ States which reference is missing @@ Cluster @@ kubectl @@ kubectl describe pod <pod> | sed -n '/Events:/,$p' @@ Events @@ secret/configmap "x" not found or key missing @@ Reference known @@ Create it
+step: Compare rendered config with the cluster @@ Drift between Helm values and live objects @@ Helm/cluster @@ helm, kubectl @@ helm get values orders -o yaml; kubectl get configmap orders-config -o yaml @@ Values and live objects @@ Differences in keys or environment-specific values @@ Drift found @@ Redeploy
+step: Verify what the app actually sees @@ Confirms effective runtime configuration @@ Pod @@ env, actuator @@ kubectl exec <pod> -- sh -c 'env | grep -i DB_'; curl -s localhost:8080/actuator/env | jq '.propertySources[0]' @@ Env values and property sources @@ Wrong URL/user or missing property @@ Effective config @@ Fix
+cause: Missing or misnamed ConfigMap/Secret/key @@ CreateContainerConfigError @@ Objects exist @@ describe pod @@ Create/rename reference @@ Namespace mismatch
+cause: Wrong environment values or drift @@ App uses another env's endpoints @@ Matching values @@ Helm values diff @@ Correct values and promote through pipeline @@ Copy-pasted values
+cause: Rotated secret not reloaded @@ Auth failures after rotation @@ Old secret still valid @@ Compare secret age and pod start @@ Rolling restart or live reload @@ Env var secrets need restart
+mit: Roll back the Helm release or restore the secret; restart pods to pick up rotated secrets @@ Brief restarts @@ None
+fix: config @@ Validated Helm values per environment, secret management with versioning and rotation process, readiness gated on config
+fix: code @@ Fail fast with explicit messages for missing properties; config reload support
+ver: metric @@ Pods Ready; dependency auth success
+ver: log @@ No placeholder or access-denied errors
+prev: test @@ Config linting and dry-run in CI
+prev: review @@ Rotation runbooks with restarts
+prev: alert @@ Alert on failed auth rates after rotation
+rel: deploy-startup-failure, deploy-works-locally

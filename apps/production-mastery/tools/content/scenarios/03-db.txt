@@ -1,0 +1,474 @@
+## db-slow-query | Slow SQL queries suddenly degrade the service | db | 1 | common | intermediate
+kw: slow query, slow SQL, query latency, pg_stat_statements, slow query log, long running query, execution time, full table scan, database slow, queries suddenly slow
+comps: Application, Connection pool, Database, Storage
+tech: PostgreSQL, MySQL, Oracle, SQL Server, Hibernate, HikariCP
+sym.user: Pages and APIs backed by the database are slow or time out @@ Reports and searches hit hardest
+sym.app: Threads wait on JDBC calls; the pool drains @@ Requests pile up behind slow queries
+sym.logs: Slow query log: Query_time: 12.4 @@ HikariPool-1 - Connection is not available, request timed out @@ org.postgresql.util.PSQLException: ERROR: canceling statement due to statement timeout
+sym.metrics: DB CPU or IOPS high; active sessions up @@ pg_stat_statements mean_exec_time up for a query @@ hikaricp_connections_pending > 0
+sym.traces: DB spans dominate and grew by 10x for one statement
+sym.infra: Disk read latency up; buffer cache hit ratio down
+imp: Users of DB-backed features @@ Degradation to outage @@ None directly @@ High @@ Broad because the DB is shared
+flow: Client>Service:request ; Service>Pool:borrow connection ; Pool>DB:SELECT ... ; DB!>Pool:seq scan on 80M rows ; Pool>>Service:12s later ; Service>>Client:timeout
+flow.note: Find the statement first. A query that was fast yesterday is slow today because data, plan, load or locks changed.
+f5: Confirm DB latency from DB-side metrics, not only app-side @@ One query or all? One table? @@ The DB and the application that issues the query @@ Top queries by total time vs yesterday @@ Deploy, new query, data load, index drop, stats change, batch job @@ Locks, replication, storage, other tenants of the DB @@ Kill runaway queries and stop batch jobs; roll back a query-introducing deploy
+tree:
+  Is one statement responsible for most DB time?
+    YES: EXPLAIN it: scan, bad join or plan change?
+    NO: Is the database saturated (CPU, IO, connections)?
+      YES: See saturation scenario; find the heaviest workloads
+      NO: Are sessions waiting on locks?
+        YES: Lock contention scenario
+step: List the most expensive statements @@ Totals show what to fix first @@ Database @@ pg_stat_statements @@ SELECT left(query,80) q, calls, round(total_exec_time) total_ms, round(mean_exec_time::numeric,1) mean_ms FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10; @@ Ten rows; top rows often dominate @@ A query with huge total time or a jump in mean time is the target @@ Offender found @@ EXPLAIN
+step: See what is running right now @@ Reveals long-running and blocked sessions @@ Database @@ pg_stat_activity @@ SELECT pid, now()-query_start AS runtime, state, wait_event_type, wait_event, left(query,80) FROM pg_stat_activity WHERE state <> 'idle' ORDER BY runtime DESC LIMIT 10; @@ Active sessions with runtimes @@ Minutes-long runtimes or Lock wait events identify culprits @@ Long runner found @@ Cancel or explain it
+step: Inspect the execution plan @@ Shows why the statement is slow @@ Database @@ EXPLAIN (ANALYZE, BUFFERS) @@ EXPLAIN (ANALYZE, BUFFERS) SELECT ... ; @@ A plan tree with actual rows and timings @@ Seq Scan on a large table, row estimate far from actual, or sort spilling to disk @@ Plan problem identified @@ Index, rewrite or statistics
+cause: Missing or unusable index (full scan) @@ Seq Scan on a big table; row filter selective @@ Index scan already used @@ EXPLAIN ANALYZE @@ Creating the index makes the plan switch and latency drop @@ Small tables legitimately scan
+cause: Plan regression (stale statistics, parameter sniffing, version change) @@ Same query, new plan; estimates far from actual @@ Plan unchanged @@ Compare plans before/after; ANALYZE @@ Updating stats or hint fixes @@ Plans differ by parameter values
+cause: Data growth or a new access pattern (big IN lists, deep pagination, unbounded reports) @@ Latency grows with table size; OFFSET large @@ Constant data size @@ Check row counts and the new query @@ Keyset pagination, filters and limits help @@ Seasonal volume
+mit: Cancel the runaway query (pg_cancel_backend) and stop the batch job feeding it @@ The cancelled job must be re-run @@ Re-run later
+mit: Add a statement timeout and fail fast for non-critical callers @@ Some requests fail @@ Remove timeout
+fix: db @@ Add the right composite index (CONCURRENTLY on PostgreSQL), refresh statistics, rewrite the query (no function on indexed columns, keyset pagination)
+fix: code @@ Set query timeouts, page results, and avoid ORM-generated mega-queries
+fix: infra @@ Move reports to a replica or warehouse
+ver: metric @@ Query mean time and total time drop; DB CPU/IO back to baseline
+ver: trace @@ DB span for the operation returns to expected duration
+ver: regression @@ Plan test with production-sized data uses the index
+prev: alert @@ Alert on query mean-time regression from pg_stat_statements
+prev: test @@ Run EXPLAIN checks on critical queries in CI with realistic data
+prev: review @@ Review every new query's plan and index in the PR
+rel: db-missing-index, db-bad-plan, db-saturation
+
+## db-missing-index | Missing or wrong index causing full table scans | db | 2 | common | beginner
+kw: missing index, full table scan, seq scan, index scan, composite index, index cardinality, covering index, Using filesort, type ALL, index not used
+comps: Query, Table, Index
+tech: PostgreSQL, MySQL, Hibernate/JPA
+sym.user: A feature slows steadily as data grows @@ Search or list endpoints time out
+sym.app: One query dominates DB time; CPU and IO high @@ Fast in dev with small data
+sym.logs: Slow query log entries with Rows_examined in millions @@ statement timeout errors
+sym.metrics: Rows read per query high; buffer cache misses @@ DB CPU high
+sym.traces: One DB span grows with data volume
+sym.infra: Disk IO read high
+imp: Users of that feature; other tenants via shared DB load @@ Degradation @@ None @@ Moderate @@ Feature-specific
+flow: Service>DB:SELECT ... WHERE customer_id=? AND status='OPEN' ; DB>Table:read every row ; Table!>DB:80M rows scanned ; DB>>Service:response after 9s
+flow.note: An index only helps if its leading columns match your filters and its selectivity is good. Check before and after with EXPLAIN.
+f5: Identify the slow query and table @@ Is it growing with time? @@ DB and the repository code @@ Mean time vs last month @@ New filters, data growth, dropped index @@ Replication and locks from index builds @@ Build the index online (CONCURRENTLY) during low traffic
+tree:
+  Does EXPLAIN show a Seq Scan or type ALL on a large table?
+    YES: Which columns are filtered, joined and ordered on?
+      YES: Create a composite index matching equality columns first, then range/sort
+      NO: Check for functions or casts on the column that defeat indexes
+    NO: Index exists but not used?
+      YES: Statistics, selectivity, type mismatch or low cardinality
+step: Run EXPLAIN on the slow statement @@ Confirms scan versus index use @@ Database @@ EXPLAIN @@ EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE customer_id = 42 AND status = 'OPEN'; @@ Plan with node types and timings @@ Seq Scan with "Rows Removed by Filter" in the millions @@ No usable index @@ Design one
+step: Check existing indexes and their use @@ An index may exist but be wrong or unused @@ Database @@ pg_indexes, pg_stat_user_indexes @@ SELECT indexrelname, idx_scan FROM pg_stat_user_indexes WHERE relname='orders'; @@ Index names with scan counts @@ idx_scan = 0 means never used; missing columns means a new composite index is needed @@ Gap found @@ Create index
+step: Create the index without blocking writes @@ Normal CREATE INDEX locks writes @@ Database @@ SQL @@ CREATE INDEX CONCURRENTLY idx_orders_customer_status ON orders (customer_id, status); @@ Completes without blocking @@ Then re-run EXPLAIN: an Index Scan should appear @@ Plan improved @@ Verify latency
+cause: No index on filter/join columns @@ Seq Scan on large table with selective predicate @@ Predicate matches most rows @@ EXPLAIN, count distinct @@ New index flips the plan @@ Small tables
+cause: Index exists but cannot be used (function, cast, leading column mismatch, LIKE '%x') @@ Index present, plan still scans @@ Query matches index order @@ Compare predicate and index definition @@ Rewriting the predicate or the index enables use @@ Data type mismatch from the ORM
+cause: Low selectivity or stale statistics @@ Planner prefers scan; estimates off @@ Estimates accurate @@ ANALYZE and compare @@ Refreshing stats or partial index helps @@ Most rows match legitimately
+mit: Create the index concurrently or cap the query with LIMIT/timeouts @@ Index builds use IO @@ DROP INDEX CONCURRENTLY
+fix: db @@ Composite index ordered equality → range → sort; consider covering (INCLUDE) and partial indexes
+fix: code @@ Remove function calls on indexed columns, fix type mismatches, use keyset pagination
+ver: metric @@ Rows read per query and p99 drop sharply
+ver: regression @@ EXPLAIN in CI on production-sized data shows Index Scan
+prev: review @@ Index checklist for each new query path
+prev: alert @@ Alert on seq-scan counts on big tables
+prev: test @@ Performance tests with realistic row counts
+rel: db-slow-query, db-bad-plan
+
+## db-bad-plan | Execution plan regression | db | 2 | occasional | advanced
+kw: execution plan, plan regression, bad plan, stale statistics, parameter sniffing, ANALYZE, optimizer, cardinality estimate, nested loop vs hash join, join order, plan flip
+comps: Query optimizer, Statistics, Database
+tech: PostgreSQL, SQL Server, Oracle, MySQL
+sym.user: A feature that was fine becomes slow without a deploy @@ Fast for some customers, slow for others
+sym.app: Same SQL text, wildly different durations by parameter @@ DB CPU spikes
+sym.logs: Slow query entries for a previously fast query @@ auto_explain plans with large row-estimate errors
+sym.metrics: Query mean time jump at a specific hour (after autovacuum or statistics refresh)
+sym.traces: A single DB span jumped
+sym.infra: High DB CPU or temp file usage
+imp: Users of the feature @@ Degradation @@ None @@ Moderate @@ Partial
+flow: Service>DB:SELECT with param X ; DB>Planner:estimate 10 rows (actual 2M) ; Planner!>DB:nested loop instead of hash join ; DB>>Service:minutes later
+flow.note: The optimizer chooses from estimates. When estimates are badly wrong (stale stats, skew, correlation), a plan that is good on average can be disastrous.
+f5: Capture the slow query and its parameters @@ Parameter-specific or all? @@ Optimizer and statistics @@ Previous plan vs current plan @@ Stats refresh, data load, version upgrade, config change @@ Table bloat or lock effects @@ Force a safe plan temporarily or ANALYZE
+tree:
+  Did the plan change compared with a known good one?
+    YES: Compare estimated vs actual rows at each node
+    NO: Is it parameter-specific (skewed values)?
+      YES: Parameter sniffing/generic plans: consider custom plans
+      NO: Check locks and resource contention instead
+step: Get the actual plan with row estimates @@ Estimate vs actual error shows where the optimizer was wrong @@ Database @@ EXPLAIN ANALYZE @@ EXPLAIN (ANALYZE, BUFFERS, VERBOSE) <query with real params>; @@ Plan with rows=est and actual rows @@ A node where estimate and actual differ by 100x or more @@ Bad estimate located @@ Fix stats
+step: Check statistics freshness @@ Stale stats cause bad estimates @@ Database @@ pg_stat_user_tables @@ SELECT relname, last_analyze, last_autoanalyze, n_mod_since_analyze FROM pg_stat_user_tables WHERE relname='orders'; @@ Recent timestamps and small modification counts @@ Large n_mod_since_analyze or old timestamps mean stale stats @@ Stale @@ ANALYZE
+step: Test the effect of fresh stats or a plan hint @@ Confirms the cause before changing production behaviour @@ Staging or a replica @@ SQL @@ ANALYZE orders; EXPLAIN (ANALYZE) <query>; @@ Plan returns to a hash join / index scan @@ Plan flips back after ANALYZE = stats problem @@ Confirmed @@ Schedule stats, extended stats
+cause: Stale or insufficient statistics @@ Large estimate errors; recent bulk load @@ Estimates accurate @@ ANALYZE and compare @@ Plan returns to normal @@ Autovacuum lagging on huge tables
+cause: Skewed data or correlated columns (parameter sniffing) @@ Fast for common values, slow for rare/huge ones @@ Uniform performance @@ Run with different params @@ Extended statistics or custom plan fix @@ Cached generic plans
+cause: Version, config or index change altering costs @@ Started after upgrade, parameter change or index add/drop @@ No recent change @@ Diff settings and indexes @@ Reverting restores plan @@ Planner cost settings tuned for another disk type
+mit: Run ANALYZE on the table; as a stop-gap, add a hint/plan guide or disable the offending join type for the session @@ Hints can rot @@ Remove hint
+fix: db @@ Increase statistics targets, create extended statistics, schedule ANALYZE after bulk loads
+fix: code @@ Avoid server-side generic plans for skewed queries (plan_cache_mode), or split queries by access pattern
+ver: metric @@ Query latency stable across parameter values
+ver: regression @@ Plan-stability test of critical queries after loads/upgrades
+prev: alert @@ Alert on query-time regressions per queryid
+prev: test @@ Capture baseline plans and compare after upgrades
+prev: review @@ Review stats strategy for large tables
+rel: db-slow-query, db-missing-index
+
+## db-pool-exhaustion | Connection pool exhausted (HikariCP) | db | 1 | common | intermediate
+kw: HikariCP, connection pool exhausted, Connection is not available, request timed out, pool exhausted, active connections max, pending threads, connectionTimeout, maximumPoolSize, pool starvation
+comps: Application threads, HikariCP, Database
+tech: HikariCP, Spring Boot, PostgreSQL, MySQL
+sym.user: Requests hang for exactly the connection timeout (30s) then fail @@ Whole service appears frozen
+sym.app: Threads blocked in getConnection; DB itself may be calm or busy @@ Pool active = max, pending > 0
+sym.logs: HikariPool-1 - Connection is not available, request timed out after 30000ms @@ Possibly leaked connection detected @@ Unable to acquire JDBC Connection
+sym.metrics: hikaricp_connections_active == max; hikaricp_connections_pending > 0 @@ hikaricp_connections_acquire_seconds p99 = timeout
+sym.traces: Long wait span before the first DB span
+sym.infra: DB shows many sessions "idle in transaction" or sleeping
+imp: All users hitting DB-backed paths @@ Degradation to outage @@ None @@ High @@ Broad
+flow: Request>Thread:handle ; Thread>Pool:getConnection ; Pool!>Thread:all 10 busy, wait 30s ; Thread>>Request:SQLTransientConnectionException
+flow.note: Exhaustion has three families: connections held too long (slow queries, long transactions), connections never returned (leaks) and too much concurrency for the pool size.
+f5: Confirm pool active = max with pending > 0 @@ All pods or one? @@ Service pool, then what holds connections @@ Active connections vs normal @@ New code path, transaction scope change, slow dependency inside a transaction @@ DB active vs idle-in-transaction sessions @@ Kill the oldest idle-in-transaction sessions; restart only after capturing evidence; do not simply raise the pool
+tree:
+  Are DB sessions mostly "idle in transaction" or sleeping while the pool shows active?
+    YES: Application holds connections without working: leak or long transaction with external calls
+    NO: Are queries slow (DB busy)?
+      YES: Slow SQL or locks are holding connections: fix those
+      NO: Is concurrency simply higher than pool capacity?
+        YES: Size pool from DB capacity and use queueing/limits
+step: Read Hikari metrics @@ Distinguishes saturation from waiting @@ Prometheus/Grafana @@ Micrometer @@ hikaricp_connections_active, hikaricp_connections_idle, hikaricp_connections_pending, hikaricp_connections_usage_seconds @@ active = max; pending rising; usage time per connection @@ Long usage time means connections are held too long @@ Held-too-long confirmed @@ Find holders
+step: See what the DB sessions are doing @@ Shows whether holders are running queries or idling @@ Database @@ pg_stat_activity @@ SELECT state, count(*), max(now()-state_change) FROM pg_stat_activity WHERE datname='app' GROUP BY state; @@ Counts per state @@ Many "idle in transaction" with old state_change = application holding transactions open @@ Idle in transaction @@ Find code
+step: Find holders in a thread dump and enable leak detection @@ Names the code that keeps connections @@ App @@ jcmd + Hikari @@ jcmd <pid> Thread.print | grep -B2 -A12 'HikariPool\|Transactional' | head -60 @@ Stacks of threads holding connections @@ Threads inside a transaction doing HTTP calls or sleeps are the holders @@ Holder found @@ Shrink transaction scope
+cause: Transactions held open around slow external calls @@ idle in transaction; dumps show HTTP calls inside @Transactional @@ Sessions active with queries @@ Dumps and pg_stat_activity @@ Moving calls out of the transaction frees the pool @@ Looks like pool too small
+cause: Connection leak (not closed) @@ Active count climbs to max and never drops; leak detection warnings @@ Counts return to idle @@ Set leakDetectionThreshold, check stack @@ Fix close() and the leak ends @@ Occasional long job
+cause: Slow queries or locks hold connections longer @@ DB wait events, slow query log @@ DB idle @@ DB activity @@ Fixing the query frees the pool @@ Slow DB is the real incident
+cause: Pool too small for concurrency, or too large and crushing the DB @@ Pending during peaks only; DB CPU fine @@ Pending at low traffic @@ Compare concurrency to pool @@ Right-sizing helps @@ Bigger pools often make it worse
+mit: Terminate idle-in-transaction sessions older than N minutes and restart stuck pods @@ Rolled-back work for those sessions @@ None
+mit: Temporarily raise the pool only if DB has headroom @@ Can overload DB @@ Revert
+fix: code @@ Keep transactions short; no remote calls inside @Transactional; always use try-with-resources
+fix: config @@ Size maximumPoolSize from DB max_connections divided by instances; set connectionTimeout, maxLifetime and leakDetectionThreshold
+fix: db @@ Set idle_in_transaction_session_timeout and statement_timeout
+ver: metric @@ Pending stays at 0 and active well below max at peak
+ver: load @@ Peak load test with realistic concurrency
+prev: alert @@ Alert on pending > 0 for 1 minute and on usage time p99
+prev: dashboard @@ HikariCP panel with active/idle/pending/usage
+prev: review @@ Transaction boundary review
+rel: db-connection-leak, db-long-transaction, jvm-thread-starvation
+
+## db-connection-leak | JDBC connection leak | db | 2 | occasional | intermediate
+kw: connection leak, leaked connection, Possibly leaked connection detected, leakDetectionThreshold, unclosed connection, EntityManager not closed, Session not closed, too many connections
+comps: Application code, Pool, Database
+tech: JDBC, HikariCP, Hibernate, Spring
+sym.user: The service degrades over hours and recovers on restart @@ Specific feature triggers the slowdown
+sym.app: Active connection count climbs steadily and never returns to baseline @@ Error paths skip cleanup
+sym.logs: Connection leak detection triggered for connection ... stack trace @@ FATAL: sorry, too many clients already @@ Connection is not available
+sym.metrics: hikaricp_connections_active creeping upward between restarts @@ DB connection count rising
+sym.traces: Missing "release" after error branches
+sym.infra: DB max_connections near limit
+imp: All users after enough leaks @@ Gradual then sudden @@ None @@ High @@ Broad
+flow: Service>Pool:borrow ; Pool>>Service:connection ; Service!>Service:exception, close() skipped ; Pool!>Service:connection never returned ; Pool>>Pool:active climbs to max
+flow.note: Leaks usually sit on error paths: exceptions, early returns, streams or result sets consumed lazily after the transaction ended.
+f5: Confirm growth of active connections with flat traffic @@ One pod or all @@ Pool and the feature that triggers it @@ Active count slope vs restarts @@ New code with manual JDBC/EntityManager, streaming results @@ DB max_connections headroom @@ Restart pods on a rolling basis while fixing
+tree:
+  Does leak detection show a stack trace of the borrower?
+    YES: Go to that code and check close paths
+    NO: Enable leakDetectionThreshold in one pod and wait
+step: Enable leak detection @@ Hikari prints the stack of the code that borrowed a connection and did not return it @@ Config @@ HikariCP @@ spring.datasource.hikari.leak-detection-threshold=20000 @@ WARN lines with a stack trace @@ The top frames of your code are the leak site @@ Site found @@ Fix cleanup
+step: Correlate connections with application and user @@ Sees which client holds many DB connections @@ DB @@ pg_stat_activity @@ SELECT application_name, client_addr, state, count(*) FROM pg_stat_activity GROUP BY 1,2,3 ORDER BY 4 DESC; @@ Counts by pod and state @@ One pod holding most, mostly idle @@ Leaking pod @@ Dump it
+step: Review code for unclosed resources and lazy streams @@ Typical leak sites are known @@ Code @@ grep @@ grep -R "getConnection()\|createEntityManager()\|Stream<" src | head -30 @@ Manual acquisitions without try-with-resources @@ Any acquisition without a finally/try-with-resources @@ Candidate @@ Fix
+cause: Manual JDBC or EntityManager without close on error paths @@ Leak stack points to code that borrows manually @@ All access via @Transactional repositories @@ Leak detection stack @@ try-with-resources fixes @@ Long but legal jobs trigger warnings
+cause: Streaming query results used after the transaction ended or never closed @@ Connections held by Stream<T> from repositories @@ Results fully consumed @@ Check Stream returns @@ Close streams in try-with-resources @@ Cursor-based reads
+cause: Thread killed mid-transaction or timeouts not set @@ Held connections from abandoned work @@ Normal termination @@ Check thread pool shutdown and timeouts @@ Transaction and statement timeouts @@ Interrupted tasks
+mit: Rolling restart pods and kill orphaned sessions @@ Short capacity dip @@ None
+fix: code @@ Use try-with-resources or Spring-managed transactions; close streams; never return open results
+fix: config @@ leakDetectionThreshold in all environments, maxLifetime, idle-in-transaction timeout
+ver: metric @@ Active connections return to baseline after load drops
+ver: regression @@ Test that forces an exception and asserts the pool is back at full
+prev: test @@ Pool-count assertions in integration tests
+prev: alert @@ Alert on active-connection slope with flat traffic
+prev: review @@ Avoid manual JDBC in new code
+rel: db-pool-exhaustion, db-long-transaction
+
+## db-deadlock | Database deadlocks | db | 2 | common | advanced
+kw: deadlock detected, deadlock, SQLState 40P01, ERROR 1213, Deadlock found when trying to get lock, ORA-00060, lock order, innodb status, transaction rollback, victim
+comps: Transactions, Row locks, Database
+tech: PostgreSQL, MySQL InnoDB, Oracle, SQL Server
+sym.user: Occasional "try again" errors on updates, especially under load @@ A few operations fail with errors and succeed on retry
+sym.app: Transaction rolled back as the deadlock victim @@ Retry logic succeeds or fails depending on design
+sym.logs: ERROR: deadlock detected, Process 123 waits for ShareLock on transaction 456 @@ Deadlock found when trying to get lock; try restarting transaction @@ CannotAcquireLockException
+sym.metrics: pg_stat_database.deadlocks increasing @@ Error rate small but nonzero
+sym.traces: Failed DB spans with deadlock
+sym.infra: None
+imp: A few users or batch jobs @@ Partial @@ Rolled back safely @@ Low to moderate @@ Small share, grows with concurrency
+flow: TxA>DB:UPDATE row 1 ; TxB>DB:UPDATE row 2 ; TxA!>DB:UPDATE row 2 (wait B) ; TxB!>DB:UPDATE row 1 (wait A) ; DB>>TxB:deadlock detected, abort B
+flow.note: The DB detects cycles and aborts one victim. The fix is to remove the cycle: consistent lock order and shorter transactions.
+f5: Count deadlocks and which statements @@ Same tables/operations each time? @@ DB logs and app logs @@ Deadlocks per hour vs last week @@ New concurrent job, changed update order, new index @@ Batch jobs overlapping with online traffic @@ Add safe retries and stagger the batch while you fix ordering
+tree:
+  Do the deadlock reports show the same two statements?
+    YES: Find the lock order in each code path and unify it
+    NO: Multiple pairs: look for broad scans or gap locks (isolation level)
+step: Read the deadlock report @@ The DB prints both statements and the locks @@ DB logs @@ PostgreSQL log, InnoDB status @@ SHOW ENGINE INNODB STATUS\G  -- section LATEST DETECTED DEADLOCK @@ Two transactions with statements and locks held/waited @@ Rows touched in opposite order or an index/gap lock conflict @@ Pair identified @@ Map to code
+step: Map each statement to application code @@ You can only fix what you can locate @@ Code and traces @@ trace ID, SQL grep @@ grep -R "UPDATE inventory" src | head @@ Two methods updating the same tables @@ Different row order or different table order @@ Code paths found @@ Unify order
+step: Check isolation level and scan breadth @@ Broad range scans and gap locks widen conflicts @@ DB settings @@ SQL @@ SELECT @@transaction_isolation; -- MySQL; SHOW transaction_isolation; -- PostgreSQL @@ REPEATABLE-READ / read committed @@ Statements without a good index lock many rows @@ Wider locks @@ Add index / reduce scope
+cause: Inconsistent update order across code paths @@ Report shows opposite row order @@ Same order everywhere @@ Compare code paths @@ Sorting keys before updates removes cycles @@ Batch updates of unsorted IDs
+cause: Missing index causing broad locks (MySQL gap/next-key) @@ Locks on many rows for a narrow update @@ Index exists @@ EXPLAIN the statement @@ Adding index narrows the locks @@ Low-cardinality indexes
+cause: Long transactions mixing reads and writes across tables @@ Transactions with several statements and slow external calls @@ Short transactions @@ Transaction duration histogram @@ Shorter transactions reduce overlap @@ Application retries amplify
+mit: Retry the transaction with backoff on deadlock error codes @@ Duplicated side effects if non-idempotent @@ Remove retry
+mit: Pause the conflicting batch job @@ Delays the batch @@ Resume
+fix: code @@ Always lock/update rows in a consistent order (e.g., sorted by id); keep transactions short; use SELECT ... FOR UPDATE on the same set first
+fix: db @@ Add indexes to narrow locking; consider lower isolation levels when business rules allow; use SKIP LOCKED for queues
+ver: metric @@ Deadlock counter flat for a week of peak traffic
+ver: log @@ No deadlock reports in DB logs
+prev: alert @@ Alert on deadlocks per hour
+prev: test @@ Concurrency test hammering both code paths
+prev: review @@ Documented lock order for shared tables
+rel: db-lock-contention, jvm-deadlock, db-long-transaction
+
+## db-lock-contention | Lock contention and blocking sessions | db | 2 | common | intermediate
+kw: lock wait, lock contention, blocking query, blocked sessions, Lock wait timeout exceeded, ShareLock, row lock, table lock, pg_locks, ALTER TABLE blocking, lock queue
+comps: Sessions, Locks, Database
+tech: PostgreSQL, MySQL, SQL Server
+sym.user: Writes hang or time out; reads fine @@ A single record or table is "stuck"
+sym.app: Threads waiting on UPDATE/DELETE; pool fills @@ One session blocks many others
+sym.logs: Lock wait timeout exceeded; try restarting transaction @@ ERROR: canceling statement due to lock timeout @@ Many queries waiting on the same transaction ID
+sym.metrics: Sessions waiting on Lock; lock wait time up @@ Pool pending
+sym.traces: DB spans with long waits and no work
+sym.infra: DB CPU low while latency is high
+imp: Users writing to the contended data @@ Partial to complete @@ None @@ High if hot rows @@ Hot-table scope
+flow: SessionA>DB:BEGIN; UPDATE accounts ... (holds lock) ; SessionA>App:waits for HTTP call ; SessionB!>DB:UPDATE same row (blocked) ; SessionC!>DB:ALTER TABLE queued behind B ; DB>>SessionB:lock timeout
+flow.note: One idle-in-transaction session or a long DDL can create a queue that blocks everything behind it.
+f5: Find if sessions wait on locks, not CPU @@ Which table or row? @@ DB lock views @@ Blocked count vs normal @@ DDL/migration, batch job, new write path @@ App transactions that hold locks across calls @@ Terminate the blocker (not the victims) after checking what it is
+tree:
+  Is there a blocking session at the root of the wait chain?
+    YES: Identify it: long transaction, idle in transaction, DDL
+    NO: Many short conflicts on a hot row?
+      YES: Redesign hot-row access (sharding counters, queues)
+step: Find blockers and the blocked @@ The root blocker is the one to deal with @@ Database @@ pg_locks, pg_stat_activity @@ SELECT blocked.pid AS blocked, blocking.pid AS blocking, now()-blocking.xact_start AS held, left(blocking.query,60) q FROM pg_stat_activity blocked JOIN pg_stat_activity blocking ON blocking.pid = ANY(pg_blocking_pids(blocked.pid)); @@ Pairs of blocked and blocking pids @@ One blocking pid with large 'held' is the root @@ Root blocker found @@ Inspect it
+step: Inspect the blocker @@ Decide whether it is safe to terminate @@ Database @@ pg_stat_activity @@ SELECT pid, state, xact_start, query FROM pg_stat_activity WHERE pid = <blocking_pid>; @@ State and query text @@ idle in transaction = app forgot to commit; a DDL at the front blocks all new queries @@ Nature known @@ Cancel or fix
+step: MySQL equivalent @@ Same question on InnoDB @@ Database @@ information_schema, sys @@ SELECT * FROM sys.innodb_lock_waits\G @@ Waiting and blocking rows @@ blocking_pid and wait_age show the chain @@ Root found @@ KILL <id> if safe
+cause: Long or idle-in-transaction session holding row locks @@ Blocker idle in transaction, old xact_start @@ Blocker actively working @@ Check blocker state @@ Ending it frees the queue @@ Needs app fix to stop recurrence
+cause: DDL or migration waiting for locks and blocking others @@ ALTER TABLE at the head of the queue @@ No DDL running @@ pg_stat_activity for DDL @@ Cancelling DDL clears queue @@ Use lock_timeout in migrations
+cause: Hot row updated by many transactions (counters, inventory) @@ Many short waits on same key @@ Evenly spread keys @@ Check key distribution @@ Redesign access @@ Looks like contention but is design
+mit: Terminate the root blocker (pg_terminate_backend / KILL) @@ Its transaction rolls back @@ Re-run business operation
+mit: Cancel the DDL and retry in a quiet window with lock_timeout @@ Delayed schema change @@ Retry
+fix: code @@ Short transactions, no remote calls inside, commit promptly
+fix: db @@ Set lock_timeout and idle_in_transaction_session_timeout; online schema change tools
+fix: arch @@ Avoid single hot rows: sharded counters, append-only logs, queues
+ver: metric @@ Lock wait events near zero; blocked-session count zero
+ver: log @@ No lock timeout errors
+prev: alert @@ Alert on sessions waiting on locks > N seconds
+prev: review @@ Migration safety checks (lock_timeout, concurrent index)
+prev: dashboard @@ Lock wait time panel
+rel: db-deadlock, db-long-transaction, deploy-migration-failure
+
+## db-long-transaction | Long-running and idle-in-transaction sessions | db | 2 | common | intermediate
+kw: long running transaction, idle in transaction, xact_start, bloat, vacuum blocked, old transaction, snapshot too old, undo log, history list length, transaction open
+comps: Transactions, MVCC, Vacuum/Undo
+tech: PostgreSQL, MySQL InnoDB, Spring @Transactional
+sym.user: Gradual slowdowns, bigger tables, slow queries over days @@ Occasional lock timeouts
+sym.app: Sessions with xact_start hours ago; app code holds transactions across work @@ Disk use growing
+sym.logs: idle-in-transaction timeouts if enabled @@ autovacuum cannot remove dead rows
+sym.metrics: max(now()-xact_start) large @@ dead tuples growing; InnoDB history list length large
+sym.traces: Spans of transactional methods covering HTTP calls
+sym.infra: Disk and IO growing from bloat
+imp: All users over time @@ Gradual degradation @@ None @@ Moderate @@ Broad
+flow: Service>DB:BEGIN ; Service>Partner:HTTP call (5s) ; Partner>>Service:response ; Service>DB:UPDATE ; DB!>DB:old row versions cannot be vacuumed ; Service>DB:COMMIT (late)
+flow.note: With MVCC, an old open transaction pins old row versions. Vacuum cannot clean them, tables bloat, queries slow and locks are held longer.
+f5: Find the oldest transaction age @@ Which app and queries? @@ Database sessions @@ Transaction age vs normal @@ New @Transactional scope, batch jobs, forgotten commits @@ Replication slots and prepared transactions also hold back cleanup @@ End the oldest idle-in-transaction sessions
+tree:
+  Is there a very old transaction (hours)?
+    YES: Who owns it: app, batch job, replication slot, prepared transaction?
+    NO: Are many mid-age idle-in-transaction sessions present?
+      YES: App holds transactions around remote calls
+step: List the oldest transactions @@ Shows who pins old versions @@ Database @@ pg_stat_activity @@ SELECT pid, usename, application_name, now()-xact_start AS age, state, left(query,60) FROM pg_stat_activity WHERE xact_start IS NOT NULL ORDER BY xact_start LIMIT 10; @@ Top rows by age @@ Hours-old entries or idle in transaction rows stand out @@ Culprit @@ Find owner
+step: Check for other pins @@ Replication slots and prepared transactions block cleanup too @@ Database @@ catalog views @@ SELECT slot_name, active, restart_lsn FROM pg_replication_slots; SELECT * FROM pg_prepared_xacts; @@ Rows if present @@ An inactive slot or old prepared transaction holds WAL and row versions @@ Pin found @@ Drop slot / rollback
+step: Measure bloat and vacuum health @@ Confirms the damage @@ Database @@ pg_stat_user_tables @@ SELECT relname, n_live_tup, n_dead_tup, last_autovacuum FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10; @@ Tables with dead tuples @@ High dead tuples with old last_autovacuum means vacuum is blocked @@ Bloat @@ Fix pin then vacuum
+cause: Application holds transactions open (remote calls inside transactions, missing commit) @@ idle in transaction sessions from the app @@ Idle sessions absent @@ State of old sessions @@ Shrinking scope stops it @@ Open-session-in-view patterns
+cause: Long batch or report transaction @@ One active long query/tx; scheduled job @@ None @@ Match with cron @@ Chunk the work or use a replica @@ Backups can be long transactions
+cause: Abandoned replication slot or prepared transaction @@ Inactive slot, growing WAL @@ None exist @@ pg_replication_slots @@ Dropping it frees cleanup @@ Check consumer first
+mit: Terminate idle-in-transaction sessions and abandoned slots, then VACUUM @@ Terminated work rolls back @@ None
+fix: code @@ Narrow @Transactional to DB work only; disable open-in-view; chunk batches
+fix: db @@ idle_in_transaction_session_timeout, statement_timeout and autovacuum tuning
+ver: metric @@ Oldest transaction age stays under a few minutes; dead tuples fall
+ver: log @@ No idle-in-transaction terminations
+prev: alert @@ Alert on transaction age and idle-in-transaction count
+prev: dashboard @@ Dead tuples and vacuum lag
+prev: review @@ Transaction boundary review
+rel: db-pool-exhaustion, db-lock-contention
+
+## db-isolation-anomaly | Transaction isolation anomalies: lost updates and phantom reads | db | 2 | occasional | advanced
+kw: isolation level, read committed, repeatable read, serializable, write skew, phantom read, non-repeatable read, lost update, SELECT FOR UPDATE, optimistic locking, @Version, serialization failure
+comps: Transactions, Isolation levels, Application logic
+tech: PostgreSQL, MySQL, JPA, Spring
+sym.user: Balances, stock or counters are slightly wrong under load @@ Two users both succeed where only one should
+sym.app: Check-then-act logic passes for both transactions @@ No exceptions at all
+sym.logs: Possibly none; or could not serialize access due to concurrent update @@ OptimisticLockException
+sym.metrics: Reconciliation diffs; oversell counts
+sym.traces: Overlapping transactions on the same entity
+sym.infra: None
+imp: Customers and finance @@ Looks healthy @@ HIGH: incorrect data @@ High @@ Correlated with concurrency
+flow: TxA>DB:SELECT stock = 1 ; TxB>DB:SELECT stock = 1 ; TxA>DB:UPDATE stock = 0 ; TxB>DB:UPDATE stock = 0 ; DB>>TxB:both commit, two orders for one item
+flow.note: Isolation levels trade performance for protection. Read Committed (default for PostgreSQL) does not stop check-then-act races.
+f5: Reproduce the anomaly with two concurrent requests @@ Which entity and operation? @@ The business rule involved @@ Mismatch counts vs expected @@ Changed isolation, new concurrent path @@ Other writers (batch, admin tools) @@ Stop the operation or serialize access; start reconciliation
+tree:
+  Is the logic read-then-write based on a condition?
+    YES: Add a lock (FOR UPDATE), version column or atomic UPDATE
+    NO: Do reads inside one transaction see changing data?
+      YES: Consider Repeatable Read or snapshot semantics
+      NO: Look at write skew across rows: constraints or Serializable
+step: Reproduce with concurrent requests @@ Race conditions are provable only when reproduced @@ Test environment @@ k6/curl in parallel @@ seq 20 | xargs -P20 -I{} curl -s -X POST https://staging/api/orders -d '{"sku":"A1","qty":1}' @@ More successes than stock @@ Oversell proves a race @@ Reproduced @@ Pick fix
+step: Inspect the transaction code @@ Look for read-modify-write @@ Code @@ IDE @@ grep -R "findById\|getStock" src | head @@ Read-check-write sequences @@ Reads without locks followed by writes are racy @@ Race located @@ Choose locking
+step: Check the isolation and constraints in the DB @@ Constraints are the last line of defence @@ DB @@ SQL @@ SHOW transaction_isolation; \d+ stock @@ Isolation and CHECK/UNIQUE constraints @@ No check constraint (stock >= 0) means the DB cannot stop the anomaly @@ Constraint missing @@ Add one
+cause: Check-then-act race (lost update) @@ Both transactions read the same value @@ Atomic operations used @@ Concurrent reproduction @@ Atomic UPDATE ... WHERE stock>0 or version check stops it @@ Cache read-modify-write has the same problem
+cause: Isolation level lower than the logic requires (write skew/phantoms) @@ Constraints across rows violated @@ Serializable already @@ Review invariants @@ Serializable or explicit locks fix it @@ Needs retry handling
+cause: Missing DB constraints @@ Invalid state stored @@ Constraints in place @@ Query for violations @@ Adding constraints after cleanup @@ ORM validation alone is insufficient
+mit: Serialize the operation (lock, queue) or disable it; reconcile affected records @@ Throughput drops @@ Remove lock
+fix: code @@ Atomic UPDATE with condition, optimistic locking (@Version) with retry, or SELECT ... FOR UPDATE
+fix: db @@ CHECK and UNIQUE constraints; Serializable with retries where invariants span rows
+ver: regression @@ Concurrency test (N parallel requests) never oversells
+ver: metric @@ Reconciliation shows zero drift
+prev: test @@ Concurrent integration tests for money/stock paths
+prev: alert @@ Reconciliation job alerts on invariant violations
+prev: review @@ Review read-modify-write patterns
+rel: data-lost-update, data-race-condition
+
+## db-failover | Database failover and application reconnection | db | 1 | occasional | advanced
+kw: failover, primary down, switchover, read-only transaction, cannot execute in a read-only transaction, connection reset, DNS TTL, Multi-AZ, replica promotion, Aurora failover, split brain
+comps: Primary, Replica, Proxy/DNS, Application pools
+tech: PostgreSQL, MySQL, AWS RDS/Aurora, HikariCP, Patroni
+sym.user: A burst of errors for 30–120 seconds, then recovery, or no recovery @@ Writes fail but reads work
+sym.app: Pools hold connections to the old primary @@ Some pods recover, others keep failing
+sym.logs: The connection attempt failed / Connection reset @@ ERROR: cannot execute INSERT in a read-only transaction @@ FATAL: terminating connection due to administrator command
+sym.metrics: DB connection errors spike; write errors continue after failover @@ Replica lag before event
+sym.traces: Failing DB spans, then timeouts
+sym.infra: DB event log: failover initiated; DNS endpoint changed
+imp: All users of write paths @@ Outage for failover window, then partial if pools stale @@ Possible loss of last transactions (async replication) @@ High @@ Complete during failover
+flow: Service>Primary:writes ; Primary!>Service:fails ; Orchestrator>Replica:promote ; Service!>OldPrimary:stale connections ; Service>Pool:evict and reconnect ; Pool>>NewPrimary:resume
+flow.note: Failover succeeding in the database is only half of it. Applications must reconnect to the new primary quickly and not cache DNS or connections.
+f5: Confirm failover event and the current primary @@ All writers affected? @@ Primary, replicas, proxy/DNS, app pools @@ Time since promotion @@ Maintenance, instance failure, config change @@ Replication state and data loss window @@ Restart pods holding stale connections; verify writes go to the new primary
+tree:
+  Is there a healthy primary now?
+    NO: Database-side recovery: promote, restore, check quorum
+    YES: Are apps still failing against the old endpoint?
+      YES: Stale pools or DNS cache: evict connections, lower DNS TTL
+      NO: Check data loss window and replicas
+step: Confirm the topology @@ Know which node is primary @@ Database @@ Provider/CLI @@ psql -h <endpoint> -c "select pg_is_in_recovery();" @@ f for primary, t for replica @@ Endpoint answering t for writes means traffic is on a replica @@ Topology known @@ App side
+step: Check application connections and DNS @@ Pools may keep old IPs @@ App @@ dig, app logs @@ dig +short <db-endpoint>; kubectl logs deploy/orders | grep -i 'read-only\|connection' | tail @@ The new IP; read-only errors @@ App resolving old IP or retaining connections @@ Stale @@ Evict
+step: Assess data loss window @@ Async replication can lose the last transactions @@ Database @@ replication status @@ SELECT pg_last_wal_replay_lsn(), pg_last_xact_replay_timestamp(); @@ Last applied position/time @@ A gap between the last primary commit and replay time = lost writes @@ Window known @@ Reconcile
+cause: Pools and DNS caches pointing at the old primary @@ Errors persist on some pods; read-only errors @@ All pods recover @@ Compare per-pod behavior @@ Restarting pools fixes it @@ JVM DNS cache TTL
+cause: Failover itself slow or failed (replica lag, quorum, split brain) @@ No primary for minutes @@ New primary available @@ DB logs and orchestrator @@ Manual promotion @@ Premature failovers from flapping health checks
+cause: Application cannot handle transient errors (no retry or backoff) @@ Errors for exactly the failover window @@ Retries absorb it @@ Look for retries @@ Idempotent retries @@ Non-idempotent retries cause duplicates
+mit: Restart application pods or evict pools; point traffic at the new primary endpoint @@ Brief extra unavailability @@ None
+fix: config @@ HikariCP maxLifetime and validation, shorter DNS TTL, JVM networkaddress.cache.ttl, cluster endpoint with failover support
+fix: code @@ Retry transient errors with idempotency keys; handle read-only exceptions by reconnecting
+fix: arch @@ Run failover game days; document RPO/RTO and use synchronous replication where loss is unacceptable
+ver: metric @@ Write success rate returns to 100%; pools connected to new primary
+ver: recovery @@ Replica count and replication lag healthy
+prev: test @@ Regular failover drills including application behavior
+prev: alert @@ Alert on failover events and read-only errors
+prev: review @@ RPO/RTO documented and reviewed
+rel: db-replication-lag, net-dns-failure
+
+## db-replication-lag | Replication lag and stale reads | db | 2 | common | intermediate
+kw: replication lag, replica lag, Seconds_Behind_Master, replay lag, stale read, read replica, read-after-write, WAL, binlog, lag seconds
+comps: Primary, Replicas, Application read routing
+tech: PostgreSQL, MySQL, Aurora, Spring routing datasource
+sym.user: A just-saved change does not appear; counts go backwards @@ Reports disagree
+sym.app: Reads after writes return old values @@ Replicas fall behind during bulk jobs
+sym.logs: Replica lag warnings; replay delay @@ Application-level mismatch errors
+sym.metrics: Seconds_Behind_Master or replay_lag rising @@ WAL generation spikes
+sym.traces: Reads served by replica right after writes
+sym.infra: Replica IO/CPU saturated; network bandwidth
+imp: Users reading from replicas @@ Partial @@ Stale views; risk if decisions use them @@ Moderate @@ Replica-dependent
+flow: Service>Primary:UPDATE profile ; Primary>Replica:ship WAL (delayed) ; Service>Replica:SELECT profile ; Replica>>Service:old value ; Service>>Service:user sees stale data
+flow.note: Replicas are eventually consistent. Anything that needs read-your-writes must read from the primary (or wait for a position).
+f5: Confirm lag values on each replica @@ All replicas or one? @@ Replication stream, replica resources @@ Lag vs normal @@ Bulk update, big DDL, long query on replica, network issue @@ Replica IO and long-running queries @@ Route critical reads to the primary; pause the bulk job
+tree:
+  Is lag growing on all replicas?
+    YES: Primary write burst or network: reduce write rate, check bandwidth
+    NO: One replica: its IO/CPU, long queries causing replay conflicts
+step: Measure lag precisely @@ Quantifies the staleness window @@ Replica @@ SQL @@ SELECT now() - pg_last_xact_replay_timestamp() AS lag; -- PostgreSQL replica @@ An interval @@ Seconds or more is significant @@ Lag known @@ Cause
+step: Find what is slowing apply @@ Long queries or IO limit replay @@ Replica @@ Database views @@ SELECT pid, now()-query_start, left(query,60) FROM pg_stat_activity WHERE state='active' ORDER BY 2 DESC LIMIT 5; @@ Active queries on the replica @@ A long analytic query can delay replay @@ Blocker @@ Cancel or tune
+step: Check primary write volume @@ Bulk operations produce WAL bursts @@ Primary @@ Metrics @@ SELECT pg_current_wal_lsn(); sample twice and diff @@ Byte growth per second @@ Large bursts coincide with lag @@ Source @@ Throttle the job
+cause: Burst of writes (bulk update/import) exceeding apply rate @@ Lag rises with WAL volume @@ Quiet primary @@ WAL rate vs apply rate @@ Throttling the job drains lag @@ Single-threaded apply in MySQL
+cause: Long-running queries on the replica or IO saturation @@ Replay conflicts; busy replica @@ Idle replica @@ Replica load @@ Cancelling or resourcing helps @@ Backups
+cause: Application reads from replicas where read-your-writes is needed @@ Stale only after writes @@ Stale persists @@ Trace reads after writes @@ Route those reads to primary @@ Short lag amplified by caching
+mit: Route critical reads to the primary and pause bulk jobs @@ More load on the primary @@ Restore routing
+fix: code @@ Read-your-writes strategy (sticky primary after write, LSN wait, or version tokens)
+fix: db @@ Batch bulk writes in small chunks; size replicas like the primary; move analytics to a dedicated replica
+ver: metric @@ Lag below the staleness budget during bulk jobs
+ver: regression @@ Test: write then read returns the new value
+prev: alert @@ Alert on lag over budget
+prev: slo @@ Staleness SLO per read path
+prev: review @@ Document which reads may be stale
+rel: api-incorrect-response, data-eventual-consistency
+
+## db-n-plus-one | N+1 queries and Hibernate performance problems | db | 3 | common | intermediate
+kw: N+1, n plus one, lazy loading, fetch join, EntityGraph, batch fetching, hibernate_sql, persistence context, dirty checking, LazyInitializationException, open-in-view, JPA performance
+comps: Service, JPA/Hibernate, Database
+tech: Hibernate, Spring Data JPA, datasource-proxy
+sym.user: List pages get slower with more rows; first page fast, big ones very slow @@ DB CPU rises with traffic
+sym.app: Hundreds of tiny queries per request @@ Heap grows with large persistence contexts
+sym.logs: Hibernate SQL log shows the same SELECT repeated with different ids @@ LazyInitializationException: could not initialize proxy @@ Statistics: executed 504 JDBC statements
+sym.metrics: Queries per request high; DB QPS up while request rate is flat
+sym.traces: Dozens or hundreds of sequential DB spans under one request
+sym.infra: DB connections busy with trivial queries
+imp: Users of list/detail endpoints @@ Degradation @@ None @@ Moderate @@ Feature-specific
+flow: Controller>Service:GET /orders ; Service>DB:select * from orders ; DB>>Service:100 orders ; Service>DB:select * from items where order_id=1 ; Service>DB:... where order_id=2 ... x100 ; Service>>Controller:slow response
+flow.note: N+1: one query for the parent list plus one per child. Each is fast; the sum is slow, and it scales with N.
+f5: Count queries per request for the slow endpoint @@ Which endpoints? @@ Service and repository layer @@ Statements per request vs release before @@ New association, DTO mapping or entity graph change @@ DB connection pool pressure @@ Cap page size while the fix is built
+tree:
+  Does one request issue many near-identical SELECTs?
+    YES: Fetch strategy: fetch join, @EntityGraph, batch size, or DTO projection
+    NO: Is the persistence context huge (thousands of entities)?
+      YES: Paginate, use projections, clear the context
+      NO: Look for dirty-checking cost or flush storms
+step: Count and print the statements @@ Proof of N+1 and its size @@ Test or staging @@ Hibernate statistics / datasource-proxy @@ spring.jpa.properties.hibernate.generate_statistics=true # logger org.hibernate.stat=DEBUG @@ A summary line with JDBC statement count @@ Hundreds of statements for one request @@ N+1 confirmed @@ Fix fetching
+step: Find the lazy association being traversed @@ The loop that touches the association is the source @@ Code @@ IDE @@ grep -R "getItems()\|getLines()" src/main | head @@ Streams/loops calling lazy getters @@ A getter inside a loop on lazily loaded collections @@ Source found @@ Use fetch join or batch
+step: Apply and prove the fix @@ Measure before/after statements @@ Test @@ Repository @@ @Query("select o from Order o join fetch o.items where o.status = :s")  // or @EntityGraph(attributePaths = "items") @@ Statement count drops to 1-2 @@ Collection fetch joins with paging need care (use batch size or two queries) @@ Verified @@ Add a test
+cause: Lazy association loaded per parent in a loop @@ Repeated SELECT by FK @@ Single query used @@ SQL log @@ Fetch join / EntityGraph / batch size fixes @@ Open-session-in-view hides it
+cause: Entities loaded in bulk and mapped to DTOs after the fact @@ Large persistence context; heap spikes @@ Projections in use @@ Heap histogram of entities @@ DTO projection query fixes @@ Hibernate dirty checking cost grows with context size
+cause: Eager fetching (ManyToOne EAGER) cascading joins @@ Wide queries on every load @@ LAZY defaults @@ Check mappings @@ Lazy plus explicit fetch @@ EAGER on to-one by default
+mit: Cap page size and cache the hot read model @@ Smaller pages @@ Revert
+fix: code @@ Use fetch joins, @EntityGraph, @BatchSize (hibernate.default_batch_fetch_size) or interface/record projections for read endpoints
+fix: config @@ Disable spring.jpa.open-in-view; set LAZY everywhere; add query count assertions in tests
+ver: metric @@ Queries per request drop to a small constant
+ver: trace @@ Trace shows 1-2 DB spans
+prev: test @@ Query-count assertions (datasource-proxy) in integration tests
+prev: review @@ Review mappings and fetch strategies in PRs
+prev: alert @@ Alert on DB calls per request
+rel: api-slow-serialization, db-slow-query
+
+## db-saturation | Database saturation: CPU, IO and connections | db | 1 | common | advanced
+kw: database saturation, high DB CPU, max_connections, too many connections, IOPS limit, DB overload, connection storm, noisy neighbour, IO wait, buffer cache, resource exhaustion
+comps: Database, Storage, Connections, Workloads
+tech: PostgreSQL, MySQL, RDS/Aurora, PgBouncer
+sym.user: Everything slow; multiple services complain @@ Timeouts across unrelated features
+sym.app: Query latency grows while query count may not @@ Pools exhausted everywhere
+sym.logs: FATAL: sorry, too many clients already @@ Too many connections @@ Timeouts in many services
+sym.metrics: DB CPU near 100% or IOPS at provisioned limit @@ Active sessions > vCPUs @@ Connection count near max_connections
+sym.traces: DB spans slow in all services
+sym.infra: Storage latency up; burst credits exhausted; replica lag
+imp: Every service sharing the database @@ Degradation to outage @@ Risk of timeouts mid-write @@ Very high @@ Platform-wide
+flow: ServiceA>DB:queries ; ServiceB>DB:queries ; Batch>DB:heavy report ; DB!>ServiceA:CPU/IO saturated ; DB!>ServiceB:connections refused
+flow.note: A saturated shared database turns one team's workload into everyone's outage. Find the biggest consumer first.
+f5: Which resource is saturated: CPU, IO, memory or connections? @@ All services or one workload? @@ DB host metrics and session list @@ Load vs baseline @@ New release, report, backfill, traffic spike, failover @@ Storage credits, replica lag @@ Stop or throttle the heaviest workload; shed load at the edge
+tree:
+  Which resource is saturated?
+    YES: Connections: pooling (PgBouncer), per-service quotas, kill idle
+    NO: CPU or IO: top queries by total time; identify the workload
+      YES: Throttle or move it (replica, off-peak)
+      NO: Provisioned limit hit: scale instance/IOPS
+step: Check which resource is saturated @@ Direct the investigation @@ DB metrics @@ CloudWatch/Prometheus @@ node_exporter and postgres_exporter: pg_stat_activity_count, rate(node_disk_io_time_seconds_total[5m]) @@ CPU %, IOPS, connections @@ One metric pinned at a limit @@ Resource found @@ Break down by workload
+step: Attribute the load to a workload @@ You can only shed what you can identify @@ Database @@ pg_stat_activity grouped @@ SELECT application_name, usename, count(*), count(*) FILTER (WHERE state='active') active FROM pg_stat_activity GROUP BY 1,2 ORDER BY 3 DESC; @@ Sessions per app @@ One app with hundreds of sessions or active queries dominates @@ Heaviest consumer @@ Throttle it
+step: Find top queries by total time @@ Fixing the top query often relieves the whole DB @@ Database @@ pg_stat_statements @@ SELECT left(query,80), calls, round(total_exec_time/1000) total_s FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 5; @@ Top five by total time @@ A query with huge calls or mean time @@ Offender @@ Optimise it
+cause: One heavy workload (batch, report, backfill) @@ One application_name dominates; started at a job time @@ Even spread @@ Session breakdown @@ Stopping it drops load @@ A retry loop can look like a heavy job
+cause: Connection storm (pods scaled up, pools too big, no pooler) @@ connections near max; idle sessions @@ Connections modest @@ Sum of pool sizes × replicas @@ PgBouncer or smaller pools fix @@ Deploy surge multiplies connections
+cause: Provisioned capacity or burst credits exhausted @@ IOPS or CPU credits at zero; steady workload @@ Plenty of headroom @@ Provider metrics @@ Scaling instance/storage @@ Looks like a workload spike
+mit: Stop or throttle the heavy workload; reduce pool sizes; shed non-critical traffic @@ Delays that workload @@ Resume gradually
+mit: Scale up the instance or IOPS if the cause is capacity @@ Cost, brief failover maybe @@ Scale down later
+fix: db @@ Optimise top queries/indexes; use a pooler; move reads to replicas and analytics off the OLTP primary
+fix: arch @@ Per-service connection budgets, workload isolation, rate limits on batch jobs
+fix: infra @@ Capacity planning from measured headroom, with alarms at 70%
+ver: metric @@ CPU/IO/connections below 70% at peak for a week
+ver: load @@ Peak and failover load tests
+prev: alert @@ Alert on saturation and connection budget
+prev: capacity @@ Quarterly review of DB headroom and growth
+prev: review @@ Heavy jobs scheduled off-peak with throttling
+rel: db-slow-query, db-pool-exhaustion, db-replication-lag

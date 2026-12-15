@@ -1,0 +1,244 @@
+## deploy-startup-failure | Application fails to start after deployment | deploy | 1 | common | beginner
+kw: startup failure, application failed to start, APPLICATION FAILED TO START, BeanCreationException, port already in use, NoSuchBeanDefinition, UnsatisfiedDependencyException, context initialization, flyway, ClassNotFoundException
+comps: Application, Config, Dependencies
+tech: Spring Boot, Docker, Kubernetes
+sym.user: A new release never serves traffic; old version still running or outage
+sym.app: The process exits during startup with a clear exception @@ Health checks never pass
+sym.logs: APPLICATION FAILED TO START: Description / Action @@ org.springframework.beans.factory.BeanCreationException @@ Web server failed to start. Port 8080 was already in use @@ Failed to configure a DataSource
+sym.metrics: Pods not ready; restarts; rollout stuck
+sym.traces: None
+sym.infra: CrashLoopBackOff or rollout progress deadline exceeded
+imp: Release and users depending on it @@ Blocked release or outage @@ None @@ Moderate to high @@ Service-specific
+flow: Pipeline>Cluster:deploy v2.3.0 ; Cluster>App:start ; App>DB:connect with new properties ; DB!>App:Access denied ; App!>Cluster:exit 1
+flow.note: Spring prints a precise failure analysis. Read the first caused-by that is not framework noise. Then ask what changed in this release: code, config, dependencies or environment.
+f5: Read the startup log's Description/Action @@ All environments or one? @@ Config, dependency, environment @@ Diff of this release vs last @@ New property, new bean, DB migration, secrets @@ Dependencies reachable from this env? @@ Roll back first if production impact; debug in parallel
+tree:
+  Does the log have a FAILED TO START analysis?
+    YES: Follow the Action text: missing property, bean, port, datasource
+    NO: Is it a JVM-level crash (OOM, class version)?
+      YES: Heap/limits, Java version mismatch
+      NO: Hung startup: dependency waits or migration lock
+step: Read the startup failure analysis @@ It states the cause and fix hint @@ Logs @@ kubectl logs @@ kubectl logs <pod> --tail=200 | grep -A15 'APPLICATION FAILED TO START\|Caused by' | head -50 @@ Description and Action @@ Missing property/bean/datasource, port conflict @@ Cause @@ Fix
+step: Diff the release @@ Failures start with a change @@ Repo @@ git @@ git diff v2.2.9..v2.3.0 --stat -- src/main/resources pom.xml @@ Changed config and dependencies @@ New required properties or version bumps @@ Change found @@ Provide values
+step: Verify environment dependencies @@ DB, brokers and secrets must be reachable and correct @@ Pod @@ nc, env @@ kubectl exec <running-pod> -- sh -c 'nc -zv db 5432; env | grep -i SPRING_' @@ Reachability and env @@ Closed ports or missing env @@ Env gap @@ Fix
+cause: Missing or wrong configuration (properties, secrets, profiles) @@ Could not resolve placeholder; wrong DataSource @@ Config complete @@ Log analysis @@ Provide correct config @@ Profile not active
+cause: Dependency conflict or incompatible version (NoSuchMethodError, ClassNotFound) @@ Linkage errors at startup @@ Classpath consistent @@ mvn dependency:tree @@ Align versions @@ Transitive upgrades
+cause: Environment issue (port in use, resource limits, unreachable dependency) @@ Bind errors; connect failures @@ Environment healthy @@ Connectivity checks @@ Fix environment @@ Previous instance still running
+mit: Roll back to the previous version @@ New features unavailable @@ Redeploy fix
+fix: config @@ Externalised, validated configuration with defaults and startup checks; per-environment config tested in CI
+fix: code @@ Fail fast with clear messages; startup probes
+ver: metric @@ All pods Ready; deployment complete
+ver: log @@ Started Application in N seconds
+prev: test @@ Smoke test and config validation in a staging pipeline
+prev: review @@ Release checklist for config changes
+prev: alert @@ Alert on rollout failing to progress
+rel: k8s-crashloopbackoff, deploy-works-locally, k8s-config-secret
+
+## deploy-works-locally | Works locally but fails in production | deploy | 1 | common | intermediate
+kw: works on my machine, works locally, fails in production, environment difference, config drift, production only bug, staging works, different data, different network, timezone, locale, container
+comps: Environments, Config, Data, Infrastructure
+tech: Docker, Kubernetes, Spring profiles
+sym.user: A feature works in dev/staging but breaks in production
+sym.app: Different behaviour, errors or performance only in prod @@ Not reproducible on laptops
+sym.logs: Errors specific to prod: permissions, timeouts, certificates, data
+sym.metrics: Error rates appear only in prod
+sym.traces: Production-only slow dependencies
+sym.infra: Different sizes, networking, versions, policies
+imp: Production users @@ Partial @@ Possible @@ Moderate to high @@ Feature-specific
+flow: Dev>Local:run (H2, no TLS, small data) ; Prod>App:run (Postgres, mTLS, proxies, large data) ; App!>Prod:fails on difference
+flow.note: Do not guess: diff the environments systematically. Config, data volume, dependencies' versions, network policy, identity and permissions, time zone, JDK and OS, and traffic patterns.
+f5: Capture the exact production error and context @@ Which input triggers it? @@ Environment differences @@ Prod vs staging config diff @@ Recent config/infra changes @@ Data differences @@ Reproduce with prod-like data or traces
+tree:
+  Is there a clear error in prod logs?
+    YES: Which class of difference explains it (config, network, data, permissions)?
+    NO: Silent wrong behaviour: compare inputs and outputs for one request
+step: Compare effective configuration @@ Config drift is the most common cause @@ Both environments @@ actuator/env @@ diff <(curl -s staging/actuator/env | jq -S .propertySources) <(curl -s prod/actuator/env | jq -S .propertySources) @@ Differences @@ Timeouts, URLs, feature flags, pool sizes that differ @@ Drift found @@ Align or accept
+step: Compare runtime and infrastructure @@ JDK, memory, CPU and network can change behaviour @@ Pods @@ kubectl @@ kubectl get pod <pod> -o jsonpath='{.spec.containers[0].image}{"\n"}{.spec.containers[0].resources}'; kubectl exec <pod> -- java -version @@ Image, resources, JDK @@ Different JDK/limits @@ Runtime difference @@ Align
+step: Reproduce with production-like data and inputs @@ Data volume and shape drive many prod-only bugs @@ Staging @@ replay @@ replay a sanitised production request sample using the failing payload @@ Same error in staging @@ If staging reproduces, debug there @@ Reproduction @@ Fix
+cause: Configuration or secret difference @@ Effective config diff @@ Same @@ Config diff @@ Align @@ Profile typos
+cause: Data volume or shape not present in lower environments @@ Slow/failing only on large or odd data @@ Same data profile @@ Compare data stats @@ Test with prod-like data @@ Edge-case records
+cause: Infrastructure/network/security/timezone/locale differences @@ Blocked ports, TLS, DST/locale errors @@ Same infra @@ Connectivity and runtime checks @@ Harmonise @@ Production proxies
+mit: Disable the failing feature behind a flag or roll back @@ Feature off @@ Re-enable
+fix: config @@ Environment parity via IaC and a single config model; config diff in CI; prod-like staging
+fix: code @@ Handle environment-specific edge cases explicitly; log context
+ver: regression @@ Test reproduced in prod-like environment now passes
+ver: metric @@ Prod errors disappear
+prev: test @@ Prod-like integration tests; synthetic tests in prod
+prev: review @@ Environment diff checklist before release
+prev: dashboard @@ Config/version visibility per environment
+rel: deploy-startup-failure, k8s-config-secret
+
+## deploy-dependency-conflict | Dependency and version conflicts | deploy | 2 | common | intermediate
+kw: NoSuchMethodError, ClassNotFoundException, NoClassDefFoundError, LinkageError, dependency conflict, jar hell, transitive dependency, version mismatch, shaded jar, AbstractMethodError, Maven, Gradle
+comps: Build, Classpath, Libraries
+tech: Maven, Gradle, Spring Boot BOM
+sym.user: Errors on specific features after an upgrade; app may fail to start
+sym.app: Runtime linkage errors for classes that exist at compile time @@ Behaviour differs from tests
+sym.logs: java.lang.NoSuchMethodError: ... @@ java.lang.NoClassDefFoundError @@ java.lang.IncompatibleClassChangeError @@ Multiple SLF4J bindings
+sym.metrics: Exceptions concentrated in a code path
+sym.traces: Errors from library calls
+sym.infra: A recent dependency upgrade
+imp: Users of the affected features @@ Partial to outage @@ None @@ Moderate @@ Feature-specific
+flow: Build>Maven:resolve deps ; Maven>Classpath:library A needs guava 31, library B brings guava 20 ; Classpath>>JVM:guava 20 wins ; App!>JVM:NoSuchMethodError at runtime
+flow.note: The compiler used one version; the runtime classpath uses another. The tree shows who pulled which version.
+f5: Read the error: which class and method? @@ Which jar provides it at runtime? @@ Dependency tree, BOM @@ Recent dependency changes @@ Library upgrade, new dependency @@ Duplicates on classpath @@ Pin versions via the BOM or exclude the bad transitive
+tree:
+  Does the error reference a method or class from a library?
+    YES: Find which versions are on the runtime classpath
+    NO: Look at configuration issues instead
+step: Show the dependency tree for the library @@ Reveals who requested which version @@ Repo @@ Maven/Gradle @@ mvn dependency:tree -Dincludes=com.google.guava @@ Paths to the artifact and versions @@ Two versions or a conflict marked omitted @@ Conflict found @@ Pin
+step: Find the actual jar the class loads from @@ The runtime may differ from the build @@ JVM @@ jcmd/-verbose @@ java -verbose:class -jar app.jar 2>&1 | grep 'com.google.common.collect.ImmutableList' @@ Class source jar @@ The jar path/version actually used @@ Real source @@ Align
+step: Align versions through the BOM or dependencyManagement @@ Controlled versions prevent drift @@ Build @@ pom.xml @@ mvn dependency:analyze; add dependencyManagement for the lib @@ Warnings resolved @@ Single version resolved @@ Fixed @@ Verify
+cause: Transitive version conflict @@ Tree shows several versions @@ One version @@ dependency:tree @@ Pin/exclude @@ Spring BOM overrides
+cause: Fat jar or classloader duplicates (shaded/duplicate classes) @@ Same class in two jars @@ Single copy @@ Class load source @@ Exclude duplicates @@ Application servers
+cause: Binary-incompatible upgrade (major version) @@ Error began after upgrade @@ Compatible @@ Release notes @@ Update calling code or version @@ Semantic versioning breaks
+mit: Roll back the dependency upgrade @@ Loses upgrade benefits @@ Reapply
+fix: config @@ Manage versions through BOMs and enforce with maven-enforcer/dependency convergence
+fix: code @@ Update API usage for the new version; add integration tests
+ver: regression @@ Integration tests and a smoke test pass in the packaged artifact
+ver: log @@ No linkage errors
+prev: test @@ Run integration tests against the final packaged app
+prev: review @@ Dependency upgrade review with tree diff
+prev: alert @@ Automated dependency update PRs with CI
+rel: deploy-startup-failure
+
+## deploy-migration-failure | Database migration failure during deploy | deploy | 1 | occasional | advanced
+kw: Flyway, Liquibase, migration failed, checksum mismatch, schema migration, ALTER TABLE lock, failed migration, baseline, dirty schema, validate failed, rollback migration, long migration
+comps: Migration tool, Database, Application
+tech: Flyway, Liquibase, PostgreSQL, MySQL
+sym.user: Deploy stuck; app down or old version failing on new schema @@ Writes failing after partial migration
+sym.app: The app does not start because migration validation or execution failed @@ Schema half-applied
+sym.logs: FlywayException: Validate failed: Migrations have failed validation @@ Migration checksum mismatch for migration version 12 @@ Detected failed migration to version 14 @@ lock timeout
+sym.metrics: DB lock waits; blocked queries; deployment stuck
+sym.traces: DB spans blocked during migration
+sym.infra: A DDL holding locks; long migration job
+imp: Everyone if the DDL blocks tables; the release @@ Outage or blocked deploy @@ Possible inconsistent schema @@ High @@ Table-wide
+flow: Pod>Flyway:run V14__add_index.sql ; Flyway>DB:CREATE INDEX (locks table) ; Traffic>DB:writes blocked ; DB!>Pod:timeout ; Flyway!>Pod:failed migration recorded
+flow.note: DDL on busy tables can block all traffic. Migrations and code must be compatible with both the old and the new version during a rolling deploy.
+f5: Which migration failed and how far did it get? @@ Is the schema_history dirty? @@ Migration state, locks, app compatibility @@ Applied vs pending migrations @@ New DDL, big table, concurrent deploys @@ Old app version compatible? @@ Stop blocking DDL; restore service; repair history carefully
+tree:
+  Is traffic blocked by a running DDL?
+    YES: Cancel the DDL; restore service; redo safely (online/concurrent)
+    NO: Did a migration fail or checksum mismatch?
+      YES: Inspect history table; fix script; repair with care
+step: Check migration history and state @@ Shows what was applied or failed @@ Database @@ SQL @@ SELECT installed_rank, version, description, success, installed_on FROM flyway_schema_history ORDER BY installed_rank DESC LIMIT 5; @@ History rows @@ success = false or a missing row shows a failed migration @@ State known @@ Inspect locks
+step: Check for blocking locks from the DDL @@ Blocking DDL stops production traffic @@ Database @@ pg_stat_activity @@ SELECT pid, now()-query_start, wait_event_type, left(query,60) FROM pg_stat_activity WHERE query ILIKE 'alter%' OR query ILIKE 'create index%'; @@ Running DDL @@ A long DDL with many waiting sessions @@ Blocker @@ Cancel
+step: Compare the failed script with what the DB has @@ Partial application leaves a mess @@ Database @@ psql @@ \d+ orders @@ Table definition @@ A column or index exists from the half-run @@ Cleanup plan @@ Repair
+cause: Blocking DDL on a hot table (no online strategy) @@ Lock waits and timeouts during migration @@ Quiet table @@ Locks @@ CONCURRENTLY/online tools @@ Peak hours
+cause: Script error or checksum mismatch (edited applied migration) @@ Validate failed messages @@ Unmodified @@ History vs file @@ Fix forward with a new migration; repair history @@ Never edit applied scripts
+cause: Old and new app versions incompatible with the schema during rollout @@ Errors from old pods after migration @@ Compatible @@ Errors by version @@ Expand-contract pattern @@ Renames/drops
+mit: Cancel the blocking DDL, roll back or fix forward, and re-run in a quiet window @@ Release delayed @@ None
+mit: Roll the app back only if the schema stays compatible @@ Possible data issues @@ None
+fix: db @@ Online schema changes (CONCURRENTLY, pt-osc/gh-ost), lock_timeout in migrations, backups before DDL
+fix: arch @@ Expand-contract migrations; separate migration job from app start; backwards-compatible schema
+ver: metric @@ History clean; app healthy; lock waits zero
+ver: regression @@ Migration rehearsed on a production-size copy
+prev: test @@ Rehearse migrations on production-like data
+prev: review @@ Migration review checklist (locks, compatibility)
+prev: alert @@ Alert on long-running DDL and lock waits
+rel: db-lock-contention, deploy-backward-compat
+
+## deploy-rolling-problems | Rolling update and rollout problems | deploy | 1 | common | intermediate
+kw: rolling update, rollout stuck, progress deadline exceeded, maxUnavailable, maxSurge, errors during deployment, 502 during deploy, graceful shutdown, preStop, terminationGracePeriod, PodDisruptionBudget, canary
+comps: Deployment controller, Pods, Load balancer
+tech: Kubernetes, Helm, Argo Rollouts
+sym.user: Brief errors during every deployment; or a rollout that never finishes
+sym.app: In-flight requests dropped at shutdown; new pods not ready; old pods terminated too early
+sym.logs: Connection refused/reset from clients during deploys @@ Deployment exceeded its progress deadline @@ Terminating pods still receiving traffic
+sym.metrics: 5xx spike aligned with rollouts; unavailable replicas
+sym.traces: Errors on terminating pods
+sym.infra: Endpoints updated slower than pod termination
+imp: Users during deployments @@ Intermittent errors @@ Dropped in-flight requests @@ Moderate @@ Each release
+flow: Controller>OldPod:SIGTERM ; LB>OldPod:still routing (endpoint not yet removed) ; OldPod!>LB:connection refused ; Controller>NewPod:start ; NewPod>>LB:ready
+flow.note: Endpoint removal and SIGTERM race each other. Without a preStop delay and graceful shutdown, clients hit pods that are already gone.
+f5: Do errors line up with rollouts? @@ Kind of error (reset, 502, 503)? @@ Shutdown behaviour and readiness @@ Deployment strategy and probe config @@ New probe, changed strategy, slow start @@ PDB and capacity @@ Pause or roll back a stuck rollout; add drain delay
+tree:
+  Do errors occur only at pod termination or startup?
+    Termination: Add preStop sleep and graceful shutdown
+    Startup: Readiness too early (not warmed) or traffic before ready
+step: Check rollout status and events @@ Shows why it stalls @@ Cluster @@ kubectl @@ kubectl rollout status deploy/orders --timeout=30s; kubectl describe deploy orders | sed -n '/Conditions:/,/Events:/p' @@ Progress and conditions @@ ProgressDeadlineExceeded or unavailable pods @@ Stall reason @@ Inspect pods
+step: Check graceful shutdown settings @@ Missing drain causes errors on every deploy @@ Manifest @@ kubectl @@ kubectl get deploy orders -o jsonpath='{.spec.template.spec.terminationGracePeriodSeconds}{"\n"}{.spec.template.spec.containers[0].lifecycle}' @@ Grace period and preStop @@ No preStop and default settings @@ Gap @@ Add
+step: Verify server-side graceful shutdown @@ Spring needs graceful shutdown enabled @@ Config @@ grep @@ grep -R "server.shutdown\|timeout-per-shutdown-phase" src/main/resources @@ Settings @@ Missing graceful value drops in-flight requests @@ Config gap @@ Enable
+cause: No graceful shutdown or preStop drain @@ Errors exactly at termination @@ Graceful drain in place @@ Compare error times and pod termination @@ preStop sleep, server.shutdown=graceful @@ Endpoint propagation delay
+cause: Readiness/startup misconfigured (traffic before warm, or never ready) @@ Errors/latency on new pods; stuck rollout @@ Probes accurate @@ Probe config and warm-up @@ Better readiness @@ JIT warm-up
+cause: Insufficient capacity or PDB/strategy settings @@ Rollout stalls; capacity dips @@ Headroom @@ Strategy and PDB @@ maxSurge/maxUnavailable tuning @@ Quota limits
+mit: Pause/rollback the rollout; scale up during deploys @@ Delayed release @@ Resume
+fix: config @@ server.shutdown=graceful, preStop sleep, terminationGracePeriodSeconds above drain time, readiness probes, maxUnavailable=0 with surge, PDBs
+fix: infra @@ Progressive delivery (canary/blue-green) with automated analysis
+ver: metric @@ No error spike during deploys
+ver: load @@ Deploy under load test
+prev: test @@ Deploy-under-load test in staging
+prev: review @@ Service template with shutdown defaults
+prev: alert @@ Alert on rollout stall and deploy error spikes
+rel: k8s-readiness-failures, dist-partial-failure, net-connection-refused-reset
+
+## deploy-backward-compat | Backward compatibility breaks | deploy | 1 | common | advanced
+kw: backward compatibility, breaking change, API contract, schema compatibility, old clients, mixed versions, rolling deploy compatibility, JSON field removed, event schema, consumer break, versioning
+comps: APIs, Events, Database schema, Clients
+tech: REST, OpenAPI, Protobuf, Avro, Spring
+sym.user: Old mobile clients or other services fail after a release
+sym.app: Parsing errors, 400s, missing fields; mixed versions disagree
+sym.logs: 400 Bad Request: Unrecognized field @@ JsonMappingException: missing required property @@ Unsupported API version
+sym.metrics: Client error rate up for older versions; 4xx by client version
+sym.traces: Failing spans at deserialization
+sym.infra: Mixed versions during rollout
+imp: Clients on older versions and dependent services @@ Partial to broad @@ None @@ High @@ Version-dependent
+flow: OldClient>NewService:POST /orders {customerName} ; NewService>NewService:expects customerId (required) ; NewService!>OldClient:400 Bad Request
+flow.note: Services upgrade independently of clients. Every change must work with old callers (and old callee) during the rollout window. Use expand-contract.
+f5: Which clients/versions fail? @@ What changed in the contract? @@ API diff, schema, events @@ Error rate by client version @@ Release notes and diff @@ Rollout state @@ Roll back or add a compatibility shim
+tree:
+  Do only older client versions fail?
+    YES: Contract break: restore compatibility (accept old format)
+    NO: Mixed server versions during rollout disagree?
+      YES: Make changes compatible both ways, then complete the rollout
+step: Segment errors by client version @@ Shows who is broken @@ Metrics/logs @@ Prometheus @@ sum by (client_version, status) (rate(http_server_requests_seconds_count{status=~"4.."}[5m])) @@ Error rates per version @@ Old versions spiking @@ Scope known @@ Diff
+step: Diff the contract between versions @@ Pinpoints the breaking change @@ Repo @@ openapi-diff @@ openapi-diff old.yaml new.yaml --fail-on-incompatible @@ Breaking changes listed @@ Removed/renamed fields, new required fields, type changes @@ Break found @@ Restore
+step: Check event/schema compatibility @@ Consumers may break on events and DB schema too @@ Registry/DB @@ curl, SQL @@ curl -s $SR/compatibility/subjects/orders-value/versions/latest -d @new.avsc @@ is_compatible true/false @@ false means a breaking change @@ Policy @@ Enforce
+cause: Removed/renamed/retyped field or new required input @@ Diff shows a breaking change @@ Additive only @@ API diff @@ Restore old field and deprecate @@ Internal "cleanup" refactors
+cause: Mixed-version rollout (old and new pods share data/events) @@ Errors only while versions coexist @@ Single version @@ Errors by pod version @@ Compatible in both directions @@ DB columns, cache payloads
+cause: Consumers not updated or schema registry not enforcing compatibility @@ Downstream failures after producer deploy @@ Compatibility enforced @@ Registry config @@ BACKWARD/FULL rules @@ Hidden consumers
+mit: Roll back or add a shim accepting the old format @@ Temporary complexity @@ Remove shim later
+fix: arch @@ Expand-contract (add new, migrate, remove old), API versioning, tolerant readers, contract tests (Pact), schema compatibility rules
+fix: code @@ Ignore unknown fields; defaults for new fields
+ver: metric @@ Error rate for old clients back to baseline
+ver: regression @@ Contract tests pass for supported versions
+prev: test @@ Consumer-driven contract tests in CI
+prev: review @@ Breaking-change review and deprecation policy
+prev: alert @@ Alert on 4xx by client version
+rel: api-http-4xx-client-errors, deploy-migration-failure
+
+## deploy-feature-flag | Feature flag problems | deploy | 2 | occasional | intermediate
+kw: feature flag, toggle, LaunchDarkly, Unleash, flag misconfiguration, kill switch, stale flag, flag evaluation, partial rollout, flag default, cached flags, wrong variant
+comps: Flag service, SDK, Application
+tech: LaunchDarkly, Unleash, Flagsmith, custom flags
+sym.user: A feature appears for the wrong users or not at all; inconsistent behaviour between sessions
+sym.app: Code path chosen depends on flag value; different instances differ
+sym.logs: Flag evaluation fallback to default @@ Unable to reach flag service
+sym.metrics: Error rate on the new path only; flag evaluation errors
+sym.traces: Different paths for similar requests
+sym.infra: Flag service unreachable; SDK cache stale
+imp: Users in the flagged cohort @@ Partial @@ None @@ Moderate to high @@ Cohort-specific
+flow: App>SDK:isEnabled(new-checkout, user) ; SDK>FlagService:fetch rules ; FlagService!>SDK:unreachable ; SDK>>App:default=false (or true) ; App>>User:unexpected behaviour
+flow.note: A flag is a production control surface. Defaults, targeting rules, caching and flag service outages all change behaviour without a deploy.
+f5: Which flag and which cohort? @@ Recent flag changes (audit log)? @@ Flag service and SDK state @@ Error rates by variant @@ Flag edits, SDK/cache problems @@ Dependent flags @@ Flip the flag off (kill switch); then investigate
+tree:
+  Did a flag change shortly before the problem?
+    YES: Revert that flag change (audit log) and verify
+    NO: Does behaviour differ across instances?
+      YES: SDK cache/connection differences
+      NO: Targeting rule or default misconfigured
+step: Check the flag audit log and current rules @@ Most flag incidents follow a change @@ Flag system @@ UI/API @@ Flag audit log for the last 2 hours; evaluate the flag for a failing user @@ Changes and evaluation result @@ A recent edit matches the onset @@ Change found @@ Revert
+step: Compare error rate by flag variant @@ Proves the flag path is the culprit @@ Metrics @@ Prometheus @@ sum by (variant) (rate(http_server_requests_seconds_count{status=~"5.."}[5m])) / sum by (variant) (rate(http_server_requests_seconds_count[5m])) @@ Error rate per variant @@ One variant with a high rate @@ Culprit variant @@ Disable
+step: Check SDK connectivity and caching @@ Instances may evaluate with stale rules @@ App @@ logs @@ kubectl logs deploy/app | grep -i 'flag\|launchdarkly\|unleash' | tail @@ SDK messages @@ Connection errors, using default values @@ Stale/offline SDK @@ Fix connectivity
+cause: Bad targeting rule or wrong default @@ Wrong users enabled; default value unsafe @@ Rules correct @@ Evaluate sample users @@ Fix rule; safe defaults @@ Rule precedence
+cause: The flagged code path has a bug @@ Errors only in variant on @@ Variant on is healthy @@ Compare variants @@ Fix code; keep off @@ Hidden dependencies
+cause: Flag service/SDK outage or stale cache @@ Evaluation errors and defaults @@ Flags evaluate normally @@ SDK logs @@ Resilient defaults @@ Startup without service
+mit: Turn the flag off (kill switch) or revert the last change @@ Feature disabled @@ Re-enable gradually
+fix: config @@ Safe defaults, percentage rollouts with automated monitoring, flag ownership and expiry
+fix: code @@ Remove stale flags; keep both paths tested; resilient SDK config
+ver: metric @@ Error rate by variant equal; correct cohort sizes
+ver: regression @@ Tests for both flag states
+prev: review @@ Flag lifecycle: owner, expiry, cleanup
+prev: alert @@ Alert on variant error deltas during rollouts
+prev: test @@ Test both variants in CI
+rel: deploy-rolling-problems, deploy-backward-compat

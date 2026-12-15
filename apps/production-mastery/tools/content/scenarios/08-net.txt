@@ -1,0 +1,247 @@
+## net-tls-handshake | TLS handshake failures | net | 1 | common | intermediate
+kw: TLS handshake, SSLHandshakeException, PKIX path building failed, certificate verify failed, unable to find valid certification path, protocol version, cipher mismatch, SNI, mTLS, truststore, handshake_failure
+comps: Client, Server, Truststores, Proxies
+tech: OpenSSL, Java keystores, Nginx, Envoy, curl
+sym.user: Calls to a service fail with SSL errors; browsers show certificate warnings @@ Partner integrations suddenly fail
+sym.app: Outbound HTTPS calls fail before any request is sent @@ Some clients fail, others work
+sym.logs: javax.net.ssl.SSLHandshakeException: PKIX path building failed @@ sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target @@ SSL routines:ssl3_read_bytes:sslv3 alert handshake failure
+sym.metrics: TLS handshake error counters; connect errors; 5xx at proxies
+sym.traces: Client spans failing at connect before the request
+sym.infra: Recent certificate rotation, truststore change, TLS policy update, proxy upgrade
+imp: Callers of the endpoint @@ Partial to outage @@ None @@ High @@ Per integration
+flow: Client>Server:ClientHello (TLS 1.3, SNI) ; Server>>Client:certificate chain ; Client!>Client:chain not trusted ; Client!>Server:alert, connection closed
+flow.note: Handshake failures come from trust (chain/CA), names (SNI/SAN), versions/ciphers, or mTLS client certs. The error text usually names which.
+f5: Exact error text and who fails? @@ All clients or some? @@ The certificate chain and truststore @@ Expiry dates and issuers @@ Cert rotation, JDK upgrade, new CA, proxy change @@ Both sides' TLS settings @@ Restore the previous cert or truststore; avoid disabling verification
+tree:
+  Does openssl s_client show a verify error?
+    YES: Chain or CA trust: missing intermediate or untrusted root
+    NO: Does it fail only for some clients (JDK, old OS)?
+      YES: Protocol/cipher mismatch or old truststore
+      NO: mTLS or SNI/hostname issue
+step: Inspect what the server presents @@ Shows the chain, names and expiry @@ Any host @@ openssl @@ echo | openssl s_client -connect api.partner.com:443 -servername api.partner.com -showcerts 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName @@ Subject, issuer, dates, SANs @@ Wrong SAN, expired dates, missing intermediates (chain with only the leaf) @@ Server-side issue @@ Fix cert/chain
+step: Check the client's truststore @@ Java uses its own CA store @@ Client host @@ keytool @@ keytool -list -cacerts -storepass changeit | grep -i "<issuer name>" @@ Matching entries or none @@ Missing issuer CA means PKIX failures @@ Trust gap @@ Import CA
+step: Test protocol and cipher compatibility @@ Version/cipher mismatch gives handshake_failure @@ Any host @@ openssl @@ openssl s_client -connect api.partner.com:443 -tls1_2 </dev/null 2>&1 | grep -E 'Protocol|Cipher|alert' @@ Negotiated protocol and cipher or alert @@ An alert for TLS 1.2 or 1.3 shows what the server refuses @@ Compatibility known @@ Align
+cause: Certificate chain incomplete or issuer not trusted @@ verify error 20/21; PKIX path failure @@ Chain complete and trusted @@ s_client and keytool @@ Serve full chain; import CA @@ Private CAs
+cause: Hostname/SAN mismatch or SNI missing @@ Certificate for a different name @@ SAN includes host @@ SAN output @@ Reissue with proper SANs @@ Proxies without SNI
+cause: Protocol/cipher or mTLS client certificate mismatch @@ Handshake alert; specific clients fail @@ All clients succeed @@ Test versions/ciphers @@ Update policy or client @@ Old JDK, FIPS settings
+mit: Roll back to the previous certificate/truststore; add the missing intermediate @@ Temporary @@ None
+fix: config @@ Serve full chain, correct SANs, maintain truststores centrally, align TLS policies
+fix: infra @@ Automated certificate management and monitoring (cert-manager, ACME)
+ver: metric @@ Handshake success 100%; external probes green
+ver: log @@ No SSL exceptions
+prev: alert @@ Alert on certificate expiry and handshake errors
+prev: test @@ TLS probe tests after rotations
+prev: review @@ Truststore and TLS policy ownership
+rel: net-certificate-expiry, k8s-ingress-failure
+
+## net-certificate-expiry | Expired certificates | net | 1 | common | beginner
+kw: certificate expired, SSL certificate expired, NET::ERR_CERT_DATE_INVALID, cert-manager, ACME renewal failed, Let's Encrypt, notAfter, expiry, rotation, mTLS client cert expired
+comps: Certificates, Renewal automation, Endpoints
+tech: cert-manager, Let's Encrypt, ACM, OpenSSL
+sym.user: Browser warnings, API clients refuse the connection, partners report SSL errors
+sym.app: TLS errors start at a precise time (notAfter) @@ All clients fail at once
+sym.logs: certificate has expired @@ java.security.cert.CertificateExpiredException: NotAfter @@ x509: certificate has expired or is not yet valid
+sym.metrics: Probe failures begin at a precise time; handshake errors spike
+sym.traces: Calls fail at connect
+sym.infra: Renewal job failed earlier; cert-manager events show errors
+imp: All clients of the endpoint @@ Outage @@ None @@ Very high @@ Endpoint-wide
+flow: Client>Server:TLS handshake ; Server>>Client:certificate (notAfter yesterday) ; Client!>Server:verify failed: expired ; Client>>Client:requests blocked
+flow.note: Expiry is entirely predictable and entirely avoidable. The real failure is the silent renewal failure weeks before.
+f5: Which certificate and where is it served? @@ Which endpoints share it? @@ Certificate store, renewal pipeline @@ notAfter vs now @@ Why renewal failed @@ Internal mTLS and truststore certs also expire @@ Issue and deploy a new cert immediately; then fix renewal
+tree:
+  Is notAfter in the past on the served certificate?
+    YES: Issue/deploy renewal; find why automation failed
+    NO: Other cause: chain, SAN or truststore: TLS handshake scenario
+step: Check the served certificate dates @@ Confirms expiry @@ Any host @@ openssl @@ echo | openssl s_client -connect site:443 -servername site 2>/dev/null | openssl x509 -noout -dates -subject @@ notBefore, notAfter @@ notAfter earlier than now @@ Confirmed @@ Renew
+step: Inspect renewal automation @@ Find why renewal did not happen @@ Cluster/ACME @@ cert-manager @@ kubectl describe certificate site-tls; kubectl get challenges,orders -A | head @@ Status and errors @@ Failed challenges (DNS/HTTP-01), rate limits, permission problems @@ Renewal blocker @@ Fix and reissue
+step: Find other certificates expiring soon @@ Prevent the next outage @@ Cluster @@ kubectl @@ kubectl get certificates -A -o json | jq -r '.items[] | [.metadata.namespace,.metadata.name,.status.notAfter] | @tsv' | sort -k3 | head @@ Sorted expiry list @@ Anything within 30 days @@ Next candidates @@ Renew
+cause: Renewal automation failed silently (challenge, permissions, rate limit) @@ cert-manager errors; failed orders @@ Renewal events succeeded @@ Describe certificate/order @@ Fix the challenge path @@ Changed DNS/ingress
+cause: Manual certificate with no owner or reminder @@ No automation exists @@ Automated @@ Inventory @@ Move to automation @@ Internal certs
+cause: Deployed cert not updated (renewed but not reloaded/mounted) @@ Secret new, served cert old @@ Served cert new @@ Compare secret and served dates @@ Reload/rollout @@ Apps cache certs at start
+mit: Issue and deploy a new certificate immediately; restart/reload consumers @@ Brief restart @@ None
+fix: infra @@ Automated issuance and renewal (ACME/ACM), alerting at 30/14/7 days, certificate inventory
+fix: config @@ Hot reload of certificates where supported
+ver: metric @@ External probe sees the new notAfter; handshake errors zero
+ver: log @@ No expiry errors
+prev: alert @@ Certificate expiry alerts for every endpoint and internal cert
+prev: review @@ Quarterly certificate inventory
+prev: test @@ Renewal drills
+rel: net-tls-handshake, k8s-ingress-failure
+
+## net-dns-failure | DNS resolution failures and latency | net | 1 | common | intermediate
+kw: DNS failure, UnknownHostException, NXDOMAIN, SERVFAIL, DNS timeout, slow DNS, ndots, resolv.conf, CoreDNS, stale DNS cache, TTL, name resolution, getaddrinfo
+comps: Resolvers, Clients, DNS records
+tech: CoreDNS, dig, nslookup, Route53, JVM DNS cache
+sym.user: Intermittent connection errors to external or internal hosts @@ Sudden slowness on first calls
+sym.app: Name lookups slow or failing; calls to a dependency time out at connect @@ Some hosts resolve, others not
+sym.logs: java.net.UnknownHostException: payments.partner.com @@ getaddrinfo EAI_AGAIN @@ Temporary failure in name resolution
+sym.metrics: CoreDNS request latency, SERVFAIL/NXDOMAIN rates up; DNS timeouts
+sym.traces: Spans with long connect times before the request
+sym.infra: CoreDNS CPU/throttling; upstream resolver issues; recent DNS changes
+imp: Everything that resolves names @@ Partial to outage @@ None @@ High @@ Platform-wide for resolver issues
+flow: App>Resolver:A payments.partner.com ; Resolver>Upstream:recursive lookup ; Upstream!>Resolver:timeout ; Resolver!>App:SERVFAIL ; App>>App:UnknownHostException
+flow.note: Test resolution from the failing place, with timing. Distinguish wrong answer, no answer and slow answer, and check caching in the app and the JVM.
+f5: Which names fail, from where? @@ Always or intermittent? @@ Resolver, record, client cache @@ Query latency and error type @@ DNS change, resolver overload, TTL, ndots @@ Split-horizon and search domains @@ Switch to a healthy resolver or fix the record
+tree:
+  Does dig from the failing pod return quickly with the right answer?
+    NO: Resolver or record problem (SERVFAIL, NXDOMAIN, timeout)
+    YES: Does the app still fail?
+      YES: App/JVM caching of stale or negative results
+      NO: Intermittent: resolver capacity or packet loss
+step: Query from the failing environment with timing @@ Reproduces what the app sees @@ Failing pod @@ dig @@ kubectl exec <pod> -- dig +stats payments.partner.com | egrep 'status:|Query time|SERVER|ANSWER SECTION' -A1 @@ Status, time and server @@ SERVFAIL/NXDOMAIN, or Query time in hundreds of ms @@ Failure type @@ Narrow
+step: Check resolver health and configuration @@ Overloaded resolvers cause intermittent failures @@ Cluster @@ kubectl @@ kubectl exec <pod> -- cat /etc/resolv.conf; kubectl -n kube-system top pod -l k8s-app=kube-dns @@ resolv.conf and CoreDNS CPU @@ ndots:5 with many search domains multiplies queries; CoreDNS near CPU limit @@ Config issue @@ Tune
+step: Check for stale application/JVM caching @@ Cached bad answers survive record fixes @@ App @@ JVM settings @@ kubectl exec <pod> -- jcmd 1 VM.system_properties | grep -i 'networkaddress.cache' @@ TTL values @@ cache.ttl set to forever or very long @@ Stale cache @@ Set sane TTL
+cause: Resolver overloaded or misconfigured @@ SERVFAIL/timeouts; CoreDNS CPU high; ndots amplification @@ Resolver idle @@ CoreDNS metrics @@ Scale, NodeLocal DNSCache, ndots @@ Burst deploys
+cause: Wrong or missing DNS record/propagation @@ NXDOMAIN or old IPs from specific resolvers @@ Records right everywhere @@ dig against authoritative and resolvers @@ Fix record, wait TTL @@ Split-horizon differences
+cause: Application or JVM caching stale/negative answers @@ Fixed in dig but app still fails @@ App refreshes @@ JVM props @@ Lower TTL, restart @@ Long JVM TTL
+mit: Restart clients to clear caches; scale CoreDNS; point to a healthy resolver @@ Brief impact @@ Revert
+fix: config @@ NodeLocal DNSCache, ndots 2, trailing dots for external names, JVM networkaddress.cache.ttl of 30-60s
+fix: infra @@ Resilient resolvers with monitoring; low TTLs only where needed
+ver: metric @@ DNS error rate zero; query latency under 10ms
+ver: log @@ No UnknownHost errors
+prev: alert @@ Alert on DNS error rate and latency
+prev: capacity @@ Size CoreDNS to peak queries
+prev: test @@ DNS fault injection
+rel: dist-service-discovery, db-failover
+
+## net-connection-refused-reset | Connection refused and connection reset | net | 1 | common | intermediate
+kw: Connection refused, Connection reset by peer, ECONNREFUSED, ECONNRESET, broken pipe, RST, port closed, backlog full, idle timeout, keepalive mismatch, stale pooled connection, SocketException
+comps: Client, Server socket, Load balancers, Firewalls
+tech: TCP, HTTP clients, connection pools, NLB/ALB, NAT gateways
+sym.user: Random failures that succeed on retry @@ Failures right after idle periods
+sym.app: Calls fail immediately (refused) or mid-flight (reset) @@ Reused connections die
+sym.logs: java.net.ConnectException: Connection refused @@ java.net.SocketException: Connection reset @@ Broken pipe @@ NoHttpResponseException: The target server failed to respond
+sym.metrics: Connection errors up; new connections/s high; SYN backlog overflows; retransmits
+sym.traces: Short failing client spans; retries
+sym.infra: Idle timeouts at LB/NAT shorter than client pool; server restarts; accept queue full
+imp: Callers of the endpoint @@ Intermittent to broad @@ Possible partial requests @@ Moderate to high @@ Path-specific
+flow: Client>Pool:reuse idle connection ; Pool>LB:request on connection idle 5min ; LB!>Pool:RST (idle timeout 4min) ; Pool>>Client:Connection reset ; Client>Pool:retry on a fresh connection (works)
+flow.note: Refused = nothing listening or filtered (immediate). Reset = something closed the connection abruptly. Reset after idle time is usually mismatched idle timeouts between the client and a middlebox.
+f5: Refused or reset? Immediate or after idle? @@ Which path (client→LB→server)? @@ Server listening, middlebox timeouts @@ Time since last use of the connection @@ Deploy/restart, LB change, firewall @@ Server accept queue @@ Retry safely; align timeouts
+tree:
+  Is the error "refused" (connect fails immediately)?
+    YES: Nothing listening or blocked: server down, wrong port, security rules
+    NO: Reset: does it happen on reused idle connections?
+      YES: Idle timeout mismatch: client pool vs LB/NAT/server
+      NO: Server closing under load or crashing mid-request
+step: Check whether the server is listening @@ Refused means no listener or a firewall reject @@ Server @@ ss @@ ss -ltnp | grep :8080; nc -zv server 8080 @@ LISTEN socket or open port @@ Missing listener means crash/wrong port @@ Listener status @@ Fix server/rules
+step: Compare idle timeouts along the path @@ A shorter middlebox timeout kills idle pooled connections @@ Config @@ LB/NAT/client/server config @@ grep -i "keepalive\|idle\|maxIdle\|evict" application.yml nginx.conf @@ Timeouts per hop @@ Client pool idle > LB idle timeout causes resets @@ Mismatch @@ Evict earlier
+step: Look at TCP-level evidence @@ Shows who sends the RST @@ Server/client @@ tcpdump @@ sudo tcpdump -i any -nn 'tcp[tcpflags] & tcp-rst != 0 and port 8080' -c 20 @@ RST packets with source @@ Source of RSTs identifies the closer (LB, server, firewall) @@ Closer known @@ Fix there
+cause: Idle timeout mismatch with pooled connections @@ Resets after idle; retries work @@ Resets under traffic too @@ Compare timeouts @@ Pool eviction/validation, keepalive @@ NAT gateways at 350s
+cause: Server not listening or restarting (deploys, crashes, backlog full) @@ Refused around deploys; accept queue overflow @@ Stable server @@ ss -s, restarts @@ Graceful shutdown, readiness, backlog @@ Rolling update without drain
+cause: Firewall/security group or proxy rejecting @@ Refused or reset only from certain sources @@ All sources work @@ Test from several sources @@ Fix rules @@ Recent rule changes
+mit: Retry idempotent calls on fresh connections; restart/roll the failing component @@ Retry risk for non-idempotent @@ None
+fix: config @@ Connection pool max idle/evict below the shortest middlebox timeout; TCP keepalive; graceful shutdown with connection draining; larger accept backlog
+fix: code @@ Retry idempotent requests on stale-connection errors
+ver: metric @@ Connection error rate near zero
+ver: log @@ No reset/refused errors
+prev: review @@ Document timeouts per hop
+prev: test @@ Idle-then-call tests after deployments
+prev: alert @@ Alert on connection error rate
+rel: net-tcp-retransmission, k8s-pod-networking
+
+## net-tcp-retransmission | Packet loss, retransmissions and latency | net | 2 | occasional | expert
+kw: packet loss, TCP retransmission, retransmits, latency spikes, MTU, fragmentation, mtr, ss -ti, netstat -s, congestion, bandwidth saturation, jitter, black hole, PMTU discovery
+comps: Network path, NICs, Links
+tech: Linux networking, tcpdump, mtr, cloud networking
+sym.user: Slow transfers, hangs on large responses, random timeouts
+sym.app: Small requests fine, large ones stall; throughput low @@ p99 spikes at 200ms/1s/3s multiples (TCP RTO)
+sym.logs: Read timeouts on large payloads; no app errors
+sym.metrics: node_netstat_Tcp_RetransSegs rising; interface errors/drops; RTT spikes
+sym.traces: Spans with latencies in steps of 200ms, 1s
+sym.infra: Packet loss on a link or cloud hop; MTU mismatches; saturated NIC
+imp: Traffic on the affected path @@ Degradation @@ None @@ Moderate @@ Path-specific
+flow: Client>Server:send 64KB response ; Server>Client:segments ; Net!>Client:drops 2% ; Server>Client:retransmit after RTO (200ms+) ; Client>>Client:slow completion
+flow.note: Even 1% loss multiplies latency. Large packets failing while small ones pass is the signature of an MTU/fragmentation black hole.
+f5: Measure loss and RTT along the path @@ Both directions? @@ The hop where loss begins @@ Retransmit rate vs baseline @@ Network change, MTU, saturated link @@ Specific hosts/zones @@ Move traffic off the bad path; fix MTU
+tree:
+  Do retransmissions or interface errors increase on the host?
+    YES: Loss on path: mtr to locate; check NIC and link saturation
+    NO: Do large packets fail while small ones work?
+      YES: MTU / PMTUD black hole: test with DF pings
+      NO: Not network: look at application and server
+step: Measure retransmissions on the host @@ Quantifies TCP health @@ Host @@ netstat/ss @@ netstat -s | egrep 'retransmit|segments retransmitted'; ss -ti dst <server-ip> | head -20 @@ Counters and per-connection retransmits @@ Retransmits above about 1% of segments @@ Loss confirmed @@ Locate
+step: Trace the path for loss and latency @@ Locates the lossy hop @@ Host @@ mtr @@ mtr -rwc 100 <server-ip> @@ Per-hop loss and latency @@ Loss starting at a hop and persisting to the end @@ Hop found @@ Escalate/reroute
+step: Test MTU and fragmentation @@ MTU mismatches cause large-packet black holes @@ Host @@ ping @@ ping -M do -s 1472 <server-ip> -c 3; ping -M do -s 1372 <server-ip> -c 3 @@ Replies or "message too long" @@ Small succeeds and large fails indicates MTU limit @@ MTU problem @@ Adjust
+cause: Lossy link or saturated NIC/bandwidth @@ mtr loss; interface drops; throughput at limit @@ Clean path @@ mtr, ip -s link @@ Move traffic, upgrade link @@ Noisy neighbours
+cause: MTU mismatch (overlay networks, VPN) @@ Large packets fail; ICMP blocked @@ MTU consistent @@ DF ping tests @@ Set MTU/MSS clamping @@ Overlays reduce MTU
+cause: Overloaded host or conntrack/queue drops @@ Drops at host; conntrack full @@ Host idle @@ netstat -s, dmesg @@ Capacity/tuning @@ Burst traffic
+mit: Shift traffic away from the bad path/zone; clamp MSS @@ Capacity @@ Restore
+fix: infra @@ Fix link/MTU, increase bandwidth and queue sizes, redundant paths
+fix: config @@ Consistent MTU/MSS; allow ICMP fragmentation-needed
+ver: metric @@ Retransmit rate under baseline; p99 smooth
+ver: load @@ Large-transfer test
+prev: alert @@ Alert on retransmit rate and interface errors
+prev: test @@ Network path probes
+prev: review @@ MTU documentation for overlays
+rel: net-connection-refused-reset, api-latency-spike
+
+## net-firewall-blocking | Firewall, security group and network ACL blocking | net | 1 | common | beginner
+kw: firewall, security group, NACL, connection timed out, blocked port, no route to host, egress blocked, iptables, network policy, allowlist, IP allowlist, proxy, ufw
+comps: Firewalls, Security groups, NACLs, Policies
+tech: AWS security groups, iptables, Kubernetes NetworkPolicy, Cloud Armor
+sym.user: A new integration/service cannot connect; works from other places
+sym.app: Connect timeouts (silent drop) or immediate refusals (reject) @@ Works from one subnet but not another
+sym.logs: connect timed out @@ No route to host @@ Connection refused
+sym.metrics: Connect failure rate to one destination; VPC flow logs show REJECT
+sym.traces: Spans failing at connect
+sym.infra: Recent firewall, SG, NACL or policy change; new subnet/IP; egress proxy
+imp: The blocked path @@ Partial to outage @@ None @@ Moderate to high @@ Path-specific
+flow: Service>Firewall:connect db:5432 ; Firewall!>Service:silent drop (no rule) ; Service>>Service:connect timeout after 30s
+flow.note: Silent drops show up as timeouts, rejects as refusals. Check rules at every layer: host firewall, security group, NACL, network policy, and egress controls.
+f5: From where does it fail and where does it work? @@ Timeout or refused? @@ Rules on both ends @@ Recent rule changes @@ Change tickets, new IPs, scaling to new subnets @@ Return-path (stateless NACL) rules @@ Revert the change or add the rule with the minimum scope
+tree:
+  Does a TCP test from the source time out?
+    YES: Silent drop: security group, NACL, firewall or routing
+    NO: Refused: nothing listening or an explicit reject
+step: Test TCP reachability from the source @@ Separates network from application @@ Source host @@ nc @@ nc -zv -w 5 db.internal 5432 @@ succeeded / timed out / refused @@ Timeout = dropped; refused = reachable but closed @@ Failure mode @@ Check rules
+step: Check flow logs for REJECT @@ Cloud flow logs name the rule layer @@ Cloud logs @@ CloudWatch/VPC Flow Logs @@ filter action="REJECT" and dstAddr="10.0.5.20" and dstPort=5432 @@ Rejected flows @@ REJECT entries with source and port @@ Layer blocking @@ Update rule
+step: Review recent changes and rules @@ Most outages follow a change @@ Cloud/config @@ CLI/audit @@ aws ec2 describe-security-groups --group-ids sg-123 | jq '.SecurityGroups[].IpPermissions'; check change history @@ Rules and recent edits @@ Missing source CIDR/SG or egress blocked @@ Gap found @@ Add minimal rule
+cause: Missing or removed allow rule (security group, firewall) @@ Timeouts from specific sources; flow log REJECT @@ Rules present @@ Rule review @@ Add the minimal allow @@ New subnets/IPs
+cause: Stateless NACL or asymmetric return path @@ Outbound OK, replies dropped @@ Stateful rules @@ NACL review @@ Allow ephemeral ports @@ Intermittent
+cause: Kubernetes NetworkPolicy or egress proxy restrictions @@ Failures limited to pods in a namespace @@ No policies @@ get networkpolicy @@ Adjust policy/proxy @@ Default-deny
+mit: Revert the recent change or add a narrowly scoped rule @@ Security exposure if broad @@ Remove temporary rule
+fix: config @@ Infrastructure as code for rules with review; document dependencies; avoid hard-coded IPs
+fix: infra @@ Change management with automated connectivity tests
+ver: metric @@ Connect success restored; flow logs show ACCEPT
+ver: regression @@ Connectivity test in the pipeline
+prev: test @@ Post-change connectivity checks
+prev: review @@ Peer review for firewall changes
+prev: alert @@ Alert on REJECT spikes
+rel: k8s-pod-networking, net-connection-refused-reset
+
+## net-rate-limiting | Rate limiting and throttling (429) | net | 2 | common | intermediate
+kw: 429 Too Many Requests, rate limit exceeded, throttling, quota exceeded, Retry-After, token bucket, API gateway throttle, WAF, ThrottlingException, burst limit, client rate limits
+comps: Gateways, API providers, Clients
+tech: API gateways, AWS API Gateway, Envoy, Bucket4j, Resilience4j
+sym.user: Errors during busy periods; "too many requests" messages
+sym.app: Calls to a dependency or from clients rejected with 429 @@ Retries make it worse
+sym.logs: HTTP 429 Too Many Requests @@ ThrottlingException: Rate exceeded @@ Retry-After: 30
+sym.metrics: 429 rate; limiter rejections; request rate near the quota
+sym.traces: Spans with 429 and retries
+sym.infra: Gateway limits; shared outbound IP quotas
+imp: Throttled clients @@ Partial @@ None @@ Moderate @@ Client- or tenant-specific
+flow: Client>Gateway:request #101 in second ; Gateway!>Client:429 Retry-After 1 ; Client>Gateway:immediate retry ; Gateway!>Client:429 (more)
+flow.note: Decide whether you are the limiter or the limited. Limiting protects services; being limited needs backoff, budgets, and caching to reduce calls.
+f5: Who is being limited and by which limit? @@ Per client, per IP, global? @@ Limit configs and traffic patterns @@ Request rate vs quota @@ Traffic growth, bug loops, new client, config change @@ Retries amplifying @@ Back off; raise quotas where legit; block abusers
+tree:
+  Are we receiving 429s from a provider or generating them for our clients?
+    Provider: Reduce calls, batch, cache, backoff, request quota
+    Ours: Is a legit client over limit or an abuser/bug?
+      YES: Adjust limits or fix client
+      NO: Block/penalise abuse
+step: Identify the source and limit @@ Understand who exceeds what @@ Gateway logs/metrics @@ Logs @@ awk '$9==429 {print $1,$7}' access.log | sort | uniq -c | sort -rn | head @@ Top clients and paths @@ A few clients dominate @@ Source known @@ Decide
+step: Compare request rate with the quota @@ Shows how far over the limit @@ Metrics @@ Prometheus @@ sum(rate(http_client_requests_seconds_count{client="partner",status="429"}[1m])) / sum(rate(http_client_requests_seconds_count{client="partner"}[1m])) @@ Fraction of 429 @@ Large share means sustained overuse @@ Gap measured @@ Reduce
+step: Check the retry behavior @@ Instant retries make limits worse @@ Client code @@ grep @@ grep -R "Retry-After\|backoff\|retry" src/main | head @@ Retry settings @@ Retries ignoring Retry-After @@ Amplification @@ Fix
+cause: Legitimate growth beyond quotas @@ Steady rise to the limit @@ Flat traffic @@ Traffic trend @@ Raise quota; cache @@ Marketing events
+cause: Bug or loop generating excess calls @@ Sudden jump, repeated identical calls @@ Normal patterns @@ Request logs @@ Fix bug; add client backoff @@ Retry loops
+cause: Retry amplification ignoring Retry-After @@ 429s followed by immediate retries @@ Backoff respects headers @@ Logs @@ Respect Retry-After with jitter @@ SDK defaults
+mit: Reduce request volume (cache, batch, defer), honour Retry-After, request a temporary quota increase @@ Delayed features @@ None
+fix: code @@ Client-side rate limiters, exponential backoff with jitter, caching, batching
+fix: arch @@ Queue and smooth bursty work; tiered limits per tenant
+ver: metric @@ 429 rate under 1%; stable request rate
+ver: log @@ No retry storms
+prev: alert @@ Alert at 80% of quota
+prev: dashboard @@ Quota usage per provider/client
+prev: review @@ Capacity and quota planning
+rel: dist-retry-storm, redis-penetration

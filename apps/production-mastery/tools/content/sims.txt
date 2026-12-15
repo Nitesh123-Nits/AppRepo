@@ -1,0 +1,209 @@
+## sim-bad-deploy | Orders API down after a release | beginner | 10 min
+intro: A new version of the orders service was deployed 12 minutes ago. Customers cannot place orders. Find out what broke, restore service and decide how to prevent a repeat.
+alert: [P1] orders-api: 5xx rate 100% for 8 minutes. Deployment orders v2.8.0 rollout stuck: 0 of 3 replicas available.
+act: pods @@ List the pods @@ Cluster @@ key @@ NAME READY STATUS RESTARTS AGE\norders-6c7d9-abc 0/1 CrashLoopBackOff 5 11m\norders-6c7d9-def 0/1 CrashLoopBackOff 5 11m\norders-6c7d9-ghi 0/1 CrashLoopBackOff 4 11m @@ All new pods crash. The old version is gone or scaled down, so this is a startup failure, not a load issue.
+act: describe @@ Describe a pod (events and last state) @@ Cluster @@ use @@ Last State: Terminated\n Reason: Error\n Exit Code: 1\nEvents:\n Back-off restarting failed container @@ Exit code 1 is an application error. The reason is not OOMKilled, so read the container's logs.
+act: logs-prev @@ Read the previous container logs @@ Logs @@ key @@ APPLICATION FAILED TO START\nDescription: Failed to configure a DataSource: 'url' attribute is not specified\nAction: Consider the following: If you want an embedded database, put it on the classpath. @@ The datasource URL property is empty. The new release reads a property that does not exist in production config.
+act: diff @@ Compare the release to the previous version @@ Release @@ key @@ git diff v2.7.3..v2.8.0 -- src/main/resources\n- spring.datasource.url=${DB_URL}\n+ spring.datasource.url=${ORDERS_DB_URL} @@ The property was renamed to ORDERS_DB_URL in code, but the Helm values and secret still define DB_URL.
+act: events @@ Check cluster events @@ Cluster @@ use @@ Warning BackOff pod/orders-6c7d9-abc Back-off restarting failed container @@ Confirms the crash loop but gives no new cause.
+act: cpu @@ Check node CPU and memory @@ Infra @@ noise @@ node CPU 31%, memory 48% @@ Nodes are healthy. This is not capacity.
+act: db @@ Check the database health @@ Database @@ noise @@ connections 42/500, CPU 12%, no slow queries @@ The database is healthy. The app never connects because the URL is missing.
+act: net @@ Check network policies @@ Network @@ noise @@ No policy changes in the last 7 days @@ Network is not involved.
+act: history @@ See the rollout history @@ Cluster @@ use @@ REVISION CHANGE-CAUSE\n11 v2.7.3\n12 v2.8.0 @@ The previous revision 11 is a known good version you can roll back to.
+act: helm @@ Check the Helm values for production @@ Release @@ key @@ env:\n DB_URL: jdbc:postgresql://orders-db:5432/orders\n(ORDERS_DB_URL not defined) @@ Confirms the config mismatch between code and environment.
+act: flag @@ Check feature flags @@ Release @@ noise @@ No flag changes in the last 24 hours @@ Not related.
+rc: rc1 @@ The release renamed a configuration property but the production values were not updated @@ 1 @@ Correct. The logs show the datasource URL missing, the diff shows the rename and Helm values still use the old name.
+rc: rc2 @@ The database is down or out of connections @@ 0 @@ The database is healthy and the app never reaches it. The failure happens before connecting.
+rc: rc3 @@ The pods are being OOMKilled @@ 0 @@ The exit reason is Error with code 1, not OOMKilled.
+rc: rc4 @@ A network policy blocks the pods from reaching the database @@ 0 @@ There were no network changes, and the error is a missing property, not a connection timeout.
+mit: m1 @@ Roll back the deployment to revision 11 and watch the rollout status @@ 1 @@ Correct. It restores service fastest and safely, because the previous schema and config are compatible. Fix the config before redeploying.
+mit: m2 @@ Scale the failing deployment to 10 replicas @@ 0 @@ More replicas of a crashing app do nothing.
+mit: m3 @@ Restart the database @@ 0 @@ The database is healthy. A restart would add risk.
+mit: m4 @@ Delete the pods so they get recreated @@ 0 @@ They will crash again with the same missing property.
+prev: p1 @@ Validate configuration in the pipeline: render Helm values against the app's required properties and run a smoke test in staging before production @@ 1 @@ Correct. It catches missing properties before they reach production.
+prev: p2 @@ Add more nodes to the cluster @@ 0 @@ Capacity was never the problem.
+prev: p3 @@ Increase the database connection pool @@ 0 @@ Unrelated to a startup configuration error.
+prev: p4 @@ Disable the readiness probe so pods look healthy @@ 0 @@ This hides failures and would send traffic to broken pods.
+
+## sim-oomkilled | Checkout pods keep restarting | beginner | 12 min
+intro: Checkout pods restart every 20 to 40 minutes. Customers see brief errors. There is no stack trace in the logs. Work out what kills the pods.
+alert: [P2] checkout: pod restarts > 3 in 1h. Error rate spikes every 20-40 minutes.
+act: pods @@ List the pods @@ Cluster @@ use @@ NAME READY STATUS RESTARTS AGE\ncheckout-5b8-a 1/1 Running 6 2h\ncheckout-5b8-b 1/1 Running 5 2h @@ Pods restart repeatedly but do not stay in CrashLoopBackOff, so each run lasts a while.
+act: describe @@ Describe a pod (last state) @@ Cluster @@ key @@ Last State: Terminated\n Reason: OOMKilled\n Exit Code: 137\nLimits: memory 1Gi\nRequests: memory 1Gi @@ OOMKilled with exit 137. The kernel killed the container for exceeding its 1Gi memory limit.
+act: logs @@ Read the logs before the restart @@ Logs @@ use @@ INFO Processed order 8812\nINFO Processed order 8813\n(no error, log stops) @@ No OutOfMemoryError line: the JVM did not get a chance to log. This points at the container limit rather than the Java heap.
+act: jvmflags @@ Check JVM flags @@ JVM @@ key @@ -Xmx1g (set in the Dockerfile)\n-XX:MaxMetaspaceSize not set @@ Heap max is 1g, the same as the container limit of 1Gi. Metaspace, threads, code cache and buffers also need memory, so the container exceeds its limit.
+act: memgraph @@ Chart working set vs limit @@ Metrics @@ key @@ container_memory_working_set_bytes climbs to 1.0Gi in about 25 minutes and the pod restarts @@ Memory grows to the limit and the kernel kills it, matching the restart cadence.
+act: heap @@ Check heap usage after GC @@ JVM @@ use @@ heap used after GC: about 620MB, stable @@ The heap itself is not leaking. The rest comes from non-heap memory plus a heap sized too close to the limit.
+act: nmt @@ Native memory summary @@ JVM @@ use @@ Java Heap: 1024MB committed\nThread: 210MB (420 threads)\nClass: 90MB\nCode: 60MB @@ Heap (1GB) plus 360MB of non-heap exceeds 1Gi, with 420 threads using stack memory.
+act: cpu @@ Check CPU usage @@ Metrics @@ noise @@ CPU 35% of the limit, no throttling @@ Not related.
+act: dbconn @@ Check database connections @@ Database @@ noise @@ 30 connections, healthy @@ Not related.
+act: deploy @@ Look at recent deployments @@ Release @@ use @@ v3.4.1 changed Xmx from 512m to 1g 3 days ago; memory limit was left at 1Gi @@ A configuration change moved the heap up to the container limit.
+rc: rc1 @@ Heap plus non-heap memory exceeds the 1Gi container limit, so the kernel OOMKills the pod @@ 1 @@ Correct. Xmx equals the limit, and non-heap memory adds more than 350MB.
+rc: rc2 @@ A Java heap memory leak in the application @@ 0 @@ Heap after GC is stable around 620MB. The heap is not growing.
+rc: rc3 @@ A liveness probe failing and killing the pods @@ 0 @@ The termination reason is OOMKilled, not a probe failure.
+rc: rc4 @@ Node memory pressure evicting the pods @@ 0 @@ Evictions show as Evicted. Here the container itself was OOMKilled.
+mit: m1 @@ Raise the container memory limit and set the heap to a percentage of it (MaxRAMPercentage 65-70) @@ 1 @@ Correct. It gives non-heap memory headroom and keeps the heap proportional to the limit.
+mit: m2 @@ Increase Xmx to 2g without changing the limit @@ 0 @@ That makes the OOMKill happen sooner.
+mit: m3 @@ Remove the memory limit entirely @@ 0 @@ This risks node-level memory pressure and noisy neighbours.
+mit: m4 @@ Disable the liveness probe @@ 0 @@ The probe is not the cause.
+prev: p1 @@ Define a memory budget (heap, metaspace, threads, buffers), use MaxRAMPercentage and alert when the working set exceeds 85% of the limit @@ 1 @@ Correct. It prevents the same mistake and detects it before kills.
+prev: p2 @@ Restart the pods every hour on a schedule @@ 0 @@ This hides the problem and causes needless errors.
+prev: p3 @@ Add a retry on the client side only @@ 0 @@ Retries do not fix pods being killed.
+prev: p4 @@ Switch the garbage collector @@ 0 @@ The GC is not the issue.
+
+## sim-payment-slow | Payment service is slow but CPU is normal | intermediate | 15 min
+intro: The payment service takes 20+ seconds to respond for some requests. CPU and memory look fine. Customers abandon checkout. Find the real bottleneck.
+alert: [P1] payment-api p99 latency 24s (SLO 1s). Error rate 6% (timeouts). CPU 22%.
+act: latency @@ Look at latency by endpoint @@ Metrics @@ use @@ POST /pay p99 24s; GET /pay/{id} p99 0.1s; /health p99 0.01s @@ Only the payment submit path is slow. Reads and health are fine, so the whole service is not down.
+act: threads @@ Check Tomcat and pool metrics @@ Metrics @@ key @@ tomcat busy threads 200/200\nhikaricp active 20/20, pending 85 @@ All request threads are busy and 85 requests are waiting for a database connection. The pool is exhausted.
+act: dbstate @@ See what database sessions are doing @@ Database @@ key @@ state count\nidle in transaction 17\nactive 3\nidle 0 @@ 17 sessions are idle in transaction: connections held but no query running. The application holds transactions open while waiting for something else.
+act: dump @@ Take a thread dump @@ JVM @@ key @@ "http-nio-exec-41" BLOCKED... at PartnerFraudClient.check()\n at PaymentService.pay() [@Transactional]\n at java.net.SocketInputStream.socketRead0 @@ Threads are inside the @Transactional method, waiting on a socket read to the fraud-check partner API.
+act: partner @@ Check the fraud API latency @@ Dependencies @@ key @@ fraud-partner p50 9.8s, p99 28s (normally 150ms) @@ The partner API is slow. Each request holds a DB connection while waiting for it.
+act: timeout @@ Check HTTP client timeouts @@ Config @@ use @@ fraud.client.read-timeout=0 (infinite) @@ No read timeout, so slow partner calls hold threads and connections indefinitely.
+act: cpu @@ Check CPU @@ Infra @@ noise @@ 22% @@ CPU is low because threads are waiting, not computing.
+act: gc @@ Check GC @@ JVM @@ noise @@ GC pause p99 40ms, heap 45% @@ Not the cause.
+act: dbcpu @@ Check database CPU and slow queries @@ Database @@ noise @@ DB CPU 9%, no slow queries @@ The database itself is idle.
+act: net @@ Check the network to the partner @@ Network @@ use @@ traceroute and ping to partner OK, 22ms @@ The network is fine. The partner's processing is slow.
+act: deploy @@ Check recent deploys @@ Release @@ noise @@ None in the last 3 days @@ Not related.
+rc: rc1 @@ A slow external fraud API is called inside a transaction without a timeout, holding connections until the pool and threads are exhausted @@ 1 @@ Correct: idle-in-transaction sessions, threads in the partner client and no read timeout all line up.
+rc: rc2 @@ The database is slow and needs more CPU @@ 0 @@ Database CPU is 9% and queries are fast. Connections are held idle.
+rc: rc3 @@ A memory leak causing GC pauses @@ 0 @@ Heap and GC are healthy.
+rc: rc4 @@ The connection pool is simply too small @@ 0 @@ Increasing it would only let more requests get stuck. The cause is connections held during slow calls.
+mit: m1 @@ Set a read timeout and circuit breaker on the fraud call, return a fallback (queue for review), and terminate old idle-in-transaction sessions @@ 1 @@ Correct. It frees connections quickly and protects the service while the partner recovers.
+mit: m2 @@ Raise the pool size to 200 @@ 0 @@ This can overload the database and delays the same failure.
+mit: m3 @@ Restart all payment pods repeatedly @@ 0 @@ Restarts drop in-flight payments and the problem returns immediately.
+mit: m4 @@ Scale to more pods @@ 0 @@ More pods hold more stuck connections and add database pressure.
+prev: p1 @@ Move the remote call outside the transaction, keep timeouts on every external call, add a circuit breaker with a bulkhead and alert on pool pending connections @@ 1 @@ Correct. It addresses the design cause and gives early warning.
+prev: p2 @@ Add an index on the payments table @@ 0 @@ No slow query exists.
+prev: p3 @@ Increase CPU limits @@ 0 @@ CPU is at 22%.
+prev: p4 @@ Increase the JVM heap @@ 0 @@ The heap is fine.
+
+## sim-kafka-lag | Order events are hours behind | intermediate | 15 min
+intro: Downstream teams report that order events arrive hours late. Kafka consumer lag keeps growing, but only some partitions. Find out why.
+alert: [P2] orders-consumer lag 1.8M and rising. Lag concentrated on partition 3.
+act: groups @@ Describe the consumer group @@ Kafka @@ key @@ PARTITION CURRENT LOG-END LAG\n0 9,120,331 9,120,340 9\n1 9,118,002 9,118,011 9\n2 9,121,500 9,121,512 12\n3 4,310,222 6,110,901 1,800,679\n4 9,119,990 9,120,003 13 @@ Only partition 3 is behind and its current offset is not moving. The other partitions are healthy, so this is not a capacity problem.
+act: members @@ Check group state and members @@ Kafka @@ use @@ State: Stable. 5 members, each assigned one partition. @@ The group is stable. There is no rebalance storm.
+act: logs @@ Read the logs of the consumer owning partition 3 @@ Logs @@ key @@ ERROR OrderListener - Failed processing orders-3@4310222\nSerializationException: Could not read JSON: Unrecognized field "customerRef"\n(repeats every 2 seconds) @@ The same offset fails repeatedly with a deserialization error. That record blocks the partition.
+act: record @@ Read the record at that offset @@ Kafka @@ key @@ {"orderId":"A1","customerRef":"c-9","items":[...]}\nheaders: producer=partner-import v0.9 @@ The record has a field the consumer does not know. It comes from a partner import using a different schema.
+act: handler @@ Check the error handler config @@ Config @@ key @@ DefaultErrorHandler with FixedBackOff(2000ms, unlimited attempts)\nNo dead letter publishing @@ Retries are unlimited with no DLQ, so one bad record blocks the partition forever.
+act: cpu @@ Check consumer CPU @@ Infra @@ noise @@ CPU 5% on all consumers @@ Consumers are idle or waiting. They are not saturated.
+act: brokers @@ Check broker health @@ Kafka @@ noise @@ UnderReplicated 0, Offline 0 @@ Brokers are healthy.
+act: produce @@ Compare produce rate to normal @@ Metrics @@ use @@ produce 1.2k/s on partition 3, same as before @@ Producers are normal. Lag grows behind the stuck offset.
+act: db @@ Check the database used by the consumer @@ Database @@ noise @@ healthy, 12% CPU @@ Not the bottleneck.
+act: retention @@ Check topic retention @@ Kafka @@ use @@ retention.ms=259200000 (3 days) @@ At 1.8M behind and growing, records risk expiring in a few days before they are consumed.
+rc: rc1 @@ A poison message on partition 3 fails deserialization forever because there is no dead-letter handling @@ 1 @@ Correct. One partition, same offset failing, unlimited retries and no DLQ.
+rc: rc2 @@ Consumers are too slow and need more instances @@ 0 @@ Other partitions have zero lag and CPU is 5%. Adding consumers cannot help one stuck partition.
+rc: rc3 @@ A consumer group rebalance storm @@ 0 @@ The group is Stable with no revocation logs.
+rc: rc4 @@ Broker failure causing unavailable partitions @@ 0 @@ Brokers are healthy.
+mit: m1 @@ Send the bad record to a dead-letter topic (or skip its offset), let the partition catch up and then fix the schema handling @@ 1 @@ Correct. It unblocks processing while preserving the record for repair.
+mit: m2 @@ Add more partitions to the topic @@ 0 @@ This will not unstick the failing offset and changes key mapping.
+mit: m3 @@ Reset the group offsets to latest @@ 0 @@ That skips every unprocessed event on all partitions, causing data loss.
+mit: m4 @@ Restart the consumers repeatedly @@ 0 @@ They will fail on the same record again.
+prev: p1 @@ Use ErrorHandlingDeserializer, bounded retries with a dead-letter topic, schema compatibility checks and alerts on single-partition lag and DLQ depth @@ 1 @@ Correct. It isolates bad records and detects them quickly.
+prev: p2 @@ Increase topic retention to 30 days @@ 0 @@ This buys time but does not fix the blockage.
+prev: p3 @@ Scale up consumer CPU @@ 0 @@ CPU is not limiting.
+prev: p4 @@ Use auto offset reset earliest @@ 0 @@ This is unrelated and would cause replays.
+
+## sim-periodic-spikes | Latency spikes every 10 minutes | advanced | 20 min
+intro: The catalog API gets slow for 20-40 seconds exactly every 10 minutes, then recovers. Average latency looks fine. Find the cause of the periodic pattern.
+alert: [P2] catalog-api p99 latency spikes to 9s every 10 minutes. Database CPU spikes align with them.
+act: pattern @@ Overlay latency, DB CPU and cache misses on one chart @@ Metrics @@ key @@ Every 10:00, 20:00, 30:00...: latency +9s, DB CPU 10% to 95%, cache misses +40k/s @@ All three jump together at 10-minute boundaries. Something expires in the cache and the database takes the load.
+act: ttl @@ Check cache TTL configuration @@ Config @@ key @@ catalog.cache.ttl=600s for all keys, populated by a nightly warm-up job @@ All keys share a 600 second TTL and were loaded together, so they expire at the same moment.
+act: keys @@ Check keys expiring together @@ Redis @@ use @@ redis-cli --scan | sample TTLs: 598, 598, 599, 597, 598... @@ TTLs are nearly identical across keys, confirming synchronised expiry.
+act: dbq @@ See what the database runs at the spike @@ Database @@ key @@ 140 active sessions running: SELECT ... FROM product JOIN price JOIN inventory WHERE category_id = ? (same statement) @@ Many identical expensive queries run at the same time: a cache stampede of recomputations.
+act: loader @@ Check how the cache is populated @@ Code @@ key @@ cache-aside: get(key) -> miss -> query DB -> set(key, ttl) with no locking @@ No single-flight or locking, so every request that misses runs the query.
+act: gc @@ Check GC pauses @@ JVM @@ noise @@ GC pause p99 35ms, none at 10 minute marks @@ GC does not follow the pattern.
+act: deploy @@ Check recent deploys @@ Release @@ noise @@ Last deploy 5 days ago @@ Not related to a 10-minute cycle.
+act: cron @@ Check scheduled jobs @@ Infra @@ use @@ cron: */10 * * * * reindex-search (runs 2 minutes, light) @@ A job runs every 10 minutes but is light. It matches the timing but not the DB CPU, so keep it as a red herring.
+act: net @@ Check the network @@ Network @@ noise @@ Normal, no loss @@ Not related.
+act: pool @@ Check DB pool metrics @@ Metrics @@ use @@ hikaricp pending peaks at 90 during spikes @@ Requests queue for connections as the stampede saturates the pool.
+rc: rc1 @@ Synchronised cache expiry causes a stampede: many identical queries hit the database at once @@ 1 @@ Correct. Identical TTLs, no single-flight, identical DB statements and a 10-minute cycle.
+rc: rc2 @@ Garbage collection pauses on the API servers @@ 0 @@ GC pauses are short and not aligned with the spikes.
+rc: rc3 @@ The reindex-search cron job overloads the database @@ 0 @@ It matches the schedule, but it is light and the DB load comes from identical catalog queries.
+rc: rc4 @@ Network packet loss between the API and Redis @@ 0 @@ The network is healthy.
+mit: m1 @@ Stagger expiry with TTL jitter immediately and add single-flight (locking) for cache loads @@ 1 @@ Correct. Jitter spreads expiry and single-flight collapses concurrent recomputation to one query.
+mit: m2 @@ Increase the database instance size only @@ 0 @@ This hides the stampede and the pattern will return as traffic grows.
+mit: m3 @@ Disable the cache @@ 0 @@ The database would take the full load.
+mit: m4 @@ Disable the cron job @@ 0 @@ It is not the cause.
+prev: p1 @@ Add TTL jitter, stale-while-revalidate or refresh-ahead for hot keys, and a load test that forces expiry under traffic @@ 1 @@ Correct. It removes the pattern and proves it stays fixed.
+prev: p2 @@ Raise the TTL to 24 hours @@ 0 @@ This only moves the stampede to once a day, with staler data.
+prev: p3 @@ Add more API pods @@ 0 @@ More pods create more concurrent misses.
+prev: p4 @@ Move to a larger Redis instance @@ 0 @@ Redis is not saturated.
+
+## sim-502-idle | Random 502 errors for the first request after idle | advanced | 20 min
+intro: A small percentage of requests fail with 502 or connection reset, mostly the first request after a quiet period. Retrying works. The service looks healthy otherwise.
+alert: [P3] gateway 502 rate 0.8%, concentrated overnight and at low traffic. Upstream: inventory-service.
+act: logs @@ Read gateway error logs @@ Logs @@ key @@ upstream prematurely closed connection while reading response header from upstream\nrecv() failed (104: Connection reset by peer) @@ The upstream closed an idle keep-alive connection that the gateway then reused. The error type is typical of a stale pooled connection.
+act: timing @@ Compare error rate with traffic volume @@ Metrics @@ key @@ errors 0.1% at 2k rps; 4% at 30 rps (night) @@ Errors rise as traffic falls, so connections sit idle longer between uses.
+act: timeouts @@ Compare idle timeouts along the path @@ Config @@ key @@ gateway upstream keepalive_timeout=300s\nAWS NLB idle timeout=350s\ninventory (Tomcat) keepAliveTimeout=60s @@ The service closes idle connections after 60s, but the gateway keeps them for 300s and reuses them after the server closed them.
+act: tcpdump @@ Capture RST packets @@ Network @@ use @@ 10.0.1.9.8080 > 10.0.2.4.51234: Flags [R.] seq... (after 60s of silence) @@ The server sends RST on a connection idle for 60 seconds. This confirms the server-side idle close.
+act: health @@ Check the inventory service health @@ Service @@ noise @@ CPU 18%, GC fine, no errors in logs @@ The service is healthy.
+act: pods @@ Check pod restarts and deployments @@ Cluster @@ noise @@ 0 restarts, no deploys in a week @@ No rollout-related errors.
+act: dns @@ Check DNS resolution @@ Network @@ noise @@ resolves fine, 2ms @@ DNS is not involved.
+act: retry @@ Check gateway retry config @@ Config @@ use @@ proxy_next_upstream error timeout; proxy_next_upstream_tries 2 @@ Retries mask some failures, but non-idempotent POSTs are not retried, so errors still surface.
+act: lb @@ Check load balancer target health @@ Infra @@ noise @@ All targets healthy @@ Not related.
+rc: rc1 @@ The gateway reuses keep-alive connections that the upstream already closed because its idle timeout is shorter @@ 1 @@ Correct. Resets at low traffic, 60s vs 300s timeouts, RST after 60s idle.
+rc: rc2 @@ The inventory service is overloaded at night @@ 0 @@ CPU is low and traffic is lowest at night.
+rc: rc3 @@ DNS caching is returning stale addresses @@ 0 @@ DNS resolves correctly and the connections succeed, then reset.
+rc: rc4 @@ A load balancer health check is failing intermittently @@ 0 @@ Targets are healthy.
+mit: m1 @@ Make the gateway keep-alive timeout shorter than the upstream's (for example 55s) and enable safe retries for idempotent requests @@ 1 @@ Correct. The client side must expire connections before the server closes them.
+mit: m2 @@ Increase the upstream timeout to 600s everywhere @@ 0 @@ A longer timeout at the server alone leaves other hops mismatched and wastes resources.
+mit: m3 @@ Scale the inventory service up @@ 0 @@ The service is not overloaded.
+mit: m4 @@ Restart the gateway nightly @@ 0 @@ This masks the issue and adds disruption.
+prev: p1 @@ Document and standardise timeouts per hop (client < LB < server), add connection validation or eviction in pools and test idle-then-call behaviour after changes @@ 1 @@ Correct. It prevents mismatches from returning.
+prev: p2 @@ Add more retries to all requests, including POST @@ 0 @@ Retrying non-idempotent calls can duplicate effects.
+prev: p3 @@ Disable keep-alive entirely @@ 0 @@ It adds latency and load. Aligning timeouts is better.
+prev: p4 @@ Increase gateway CPU @@ 0 @@ CPU is not limiting.
+
+## sim-cascade | Small slowdown becomes a platform outage | expert | 25 min
+intro: At 14:02 the search service got slow. By 14:09 checkout, the product pages and login were failing. Every service shows errors and CPU is rising. Find where it started and how to stop the spread.
+alert: [P1] Platform-wide errors. 5xx 38% across gateway, checkout, catalog and login. Started 14:02.
+act: timeline @@ Order first anomalies across services @@ Metrics @@ key @@ 14:02 search p99 0.2s -> 6s\n14:03 catalog error rate +\n14:05 checkout error rate +\n14:07 login error rate +\n14:09 gateway 5xx 38% @@ Search degraded first and errors spread upstream to services that call it. Search is the origin.
+act: callgraph @@ Check who calls search @@ Tracing @@ use @@ catalog -> search (sync, no timeout)\ncheckout -> catalog -> search\nlogin -> catalog (for banners) @@ Catalog calls search synchronously with no timeout, and many services depend on catalog.
+act: threads @@ Check catalog thread pools @@ Metrics @@ key @@ catalog tomcat busy 400/400; threads in SocketInputStream.read to search @@ Catalog threads are all waiting on search with no timeout, so catalog cannot serve anything.
+act: retries @@ Check request rate to search @@ Metrics @@ key @@ search inbound 2k rps (baseline 600) @@ Search receives over three times normal traffic: retries from catalog and the gateway amplify the load.
+act: retrycfg @@ Check retry configuration @@ Config @@ use @@ catalog->search: 3 retries no backoff\ngateway: 2 retries @@ Retries at two layers multiply attempts, so a slow dependency gets more load when it is already struggling.
+act: searchhealth @@ Check why search is slow @@ Service @@ use @@ search: Elasticsearch heap 94%, GC pauses 8s after a large reindex started at 14:01 @@ The reindex job caused the original slowdown in search.
+act: deploy @@ Check deployments around 14:00 @@ Release @@ noise @@ No deployments @@ No release trigger.
+act: network @@ Check the network @@ Network @@ noise @@ No loss, latency normal @@ Not network.
+act: autoscale @@ Check autoscaling behaviour @@ Cluster @@ use @@ HPA scaled catalog 6 -> 18, pods Pending (cluster full) and CPU high on starting pods @@ Autoscaling adds load and unscheduled pods but does not remove the cause.
+act: breaker @@ Check circuit breakers @@ Config @@ use @@ No circuit breaker or bulkhead between catalog and search @@ Nothing isolates the failure.
+act: db @@ Check the database @@ Database @@ noise @@ healthy, 25% CPU @@ The database is fine.
+rc: rc1 @@ A reindex slowed search, and unbounded synchronous calls with layered retries and no breaker spread the failure to every dependent service @@ 1 @@ Correct. It names the origin, the propagation path and the amplifiers.
+rc: rc2 @@ The database is saturated and slows all services @@ 0 @@ The database is healthy.
+rc: rc3 @@ A network partition between services @@ 0 @@ The network is normal and errors follow the call graph.
+rc: rc4 @@ A bad deployment across all services @@ 0 @@ There were no deployments.
+mit: m1 @@ Stop the reindex, disable retries and non-critical search calls (feature flag), shed load at the gateway and let search recover @@ 1 @@ Correct. It removes the trigger, stops amplification and protects core flows.
+mit: m2 @@ Scale all services to the maximum @@ 0 @@ Pods cannot schedule and more instances add retries and load.
+mit: m3 @@ Restart every service at once @@ 0 @@ This creates a cold-start surge and drops all in-flight work.
+mit: m4 @@ Increase thread pool sizes in catalog @@ 0 @@ More threads just wait on the same slow dependency.
+prev: p1 @@ Set timeouts on every call, add circuit breakers and bulkheads, use retry budgets with backoff at one layer, throttle heavy jobs like reindex and run chaos tests for slow dependencies @@ 1 @@ Correct. It addresses isolation, amplification and the trigger.
+prev: p2 @@ Add a bigger Elasticsearch cluster only @@ 0 @@ Capacity helps search, but the cascade design flaw would remain.
+prev: p3 @@ Remove search from the product @@ 0 @@ Not practical. Make dependencies fail safely instead.
+prev: p4 @@ Increase gateway retries to cover failures @@ 0 @@ More retries make cascades worse.
+
+## sim-double-charge | Customers are charged twice | expert | 25 min
+intro: Support reports duplicate charges for some customers since the weekend. Payments look healthy and no errors were raised. Find why duplicates occur and how to stop them.
+alert: [P1] Finance: 214 duplicate payment records in 48h. No alerts fired.
+act: sql @@ Find duplicates and their timing @@ Database @@ key @@ customer_id amount created_at\n8821 49.99 14:03:11\n8821 49.99 14:03:41\n9914 12.00 02:11:07\n9914 12.00 02:11:37 @@ Duplicates are exactly 30 seconds apart. That matches a timeout plus a retry, not a user double click.
+act: gateway @@ Check gateway timeout and retry config @@ Config @@ key @@ gateway upstream timeout=30s, retries=1 for all methods including POST @@ After 30 seconds the gateway retries POST /payments, even though the first attempt may still complete.
+act: traces @@ Open a duplicate pair in tracing @@ Tracing @@ key @@ trace A: payment-api POST /payments 33s (commit at 31s)\ntrace B: same body, started at 30s, 200 OK @@ The first request succeeded at 31s, after the gateway's 30s timeout, and the retry created another payment.
+act: slow @@ Why was the first request slow? @@ Dependencies @@ use @@ card-processor p99 31s since Saturday @@ The card processor became slow. That pushed some requests over the gateway timeout.
+act: idem @@ Check idempotency handling @@ Code @@ key @@ POST /payments: no Idempotency-Key handling; payments table has no unique constraint on (order_id) @@ The API cannot recognise a retried request, and the database allows duplicates.
+act: ui @@ Check double-click or UI duplicates @@ Client @@ noise @@ Client disables the button after the first click; gaps are 30s, not milliseconds @@ Not a UI double submit.
+act: kafka @@ Check event duplicates @@ Messaging @@ noise @@ no duplicate events for these orders @@ The duplicates are at the API, not in event delivery.
+act: failover @@ Check database failover events @@ Database @@ noise @@ none in the last 14 days @@ Not related.
+act: processor @@ Check what the processor did @@ Dependencies @@ use @@ Processor logs show two separate charges, both authorised @@ Our retry caused the processor to charge twice because the request carried no idempotency key.
+act: sla @@ Check the SLA and timeouts of the processor @@ Config @@ use @@ payment-api -> processor timeout 40s, gateway timeout 30s @@ The gateway gives up before the payment service does, so the timeouts are not aligned.
+rc: rc1 @@ A gateway timeout followed by a retry of a non-idempotent POST, with no idempotency key or unique constraint, creates a second charge @@ 1 @@ Correct. The 30 second spacing, traces and the missing idempotency protection show it.
+rc: rc2 @@ Users are double clicking the pay button @@ 0 @@ The gaps are 30 seconds and the button is disabled after the first click.
+rc: rc3 @@ Kafka delivers payment events twice @@ 0 @@ The duplicates are created before any event.
+rc: rc4 @@ A database failover replayed transactions @@ 0 @@ No failover occurred.
+mit: m1 @@ Turn off gateway retries for POST /payments, then reconcile and refund the duplicates through finance @@ 1 @@ Correct. It stops the creation of new duplicates now and cleans up the existing ones.
+mit: m2 @@ Increase the gateway timeout to 120s only @@ 0 @@ It hides the problem and users wait longer. Timeouts can still be exceeded.
+mit: m3 @@ Delete duplicate rows in the payments table directly @@ 0 @@ The customer has still been charged. Refunds and a reconciliation are needed, not just deleting rows.
+mit: m4 @@ Restart the payment service @@ 0 @@ This does not stop duplicate retries.
+prev: p1 @@ Require idempotency keys on payment writes (stored with the result), add a unique constraint, align timeouts down the chain, retry only idempotent calls and add a duplicate-detection alert @@ 1 @@ Correct. It removes the cause and detects regressions.
+prev: p2 @@ Add more payment-api replicas @@ 0 @@ Capacity is not the issue.
+prev: p3 @@ Ask customers to avoid retrying @@ 0 @@ The retries come from the gateway, not customers.
+prev: p4 @@ Switch the card processor and ignore timeouts @@ 0 @@ Any processor can be slow. The system must tolerate it safely.

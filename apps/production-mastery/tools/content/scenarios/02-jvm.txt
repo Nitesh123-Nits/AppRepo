@@ -1,0 +1,468 @@
+## jvm-oom-heap | OutOfMemoryError: Java heap space | jvm | 1 | common | intermediate
+kw: OutOfMemoryError, java.lang.OutOfMemoryError, Java heap space, heap exhaustion, OOM, heap dump, GC overhead limit exceeded, Xmx, HeapDumpOnOutOfMemoryError
+comps: JVM heap, Application code, Caches, Kubernetes limits
+tech: Java, G1GC, Spring Boot, Eclipse MAT
+sym.user: Requests fail or hang, then the instance restarts @@ Errors resume after each restart, sooner under load
+sym.app: Allocation fails and OOM is thrown on whichever thread is unlucky @@ Before OOM the JVM spends most CPU in GC
+sym.logs: java.lang.OutOfMemoryError: Java heap space @@ java.lang.OutOfMemoryError: GC overhead limit exceeded @@ Dumping heap to java_pid1.hprof @@ Exception in thread "http-nio-8080-exec-7"
+sym.metrics: jvm_memory_used_bytes{area="heap"} after GC climbing to max @@ jvm_gc_pause_seconds rate high @@ CPU high from GC threads
+sym.traces: Latency rises before failures as GC takes over
+sym.infra: Pod restarts; if the JVM dies silently, check OOMKilled separately
+imp: All users of the instance, rolling across pods @@ Partial to complete @@ In-flight work lost @@ High @@ Grows as more pods fail
+flow: Client>Service:request ; Service>Heap:allocate objects ; Heap!>Service:full, GC cannot free ; Service!>Client:500 or reset ; Service>>Service:restart
+flow.note: Heap OOM has two shapes: a leak (live set grows steadily) or a spike (one request needs more than the heap holds).
+f5: Confirm the OOM line in logs, and whether it is heap, metaspace or the container being killed @@ All pods or one? Steady or sudden? @@ The service and its largest consumers (caches, queues) @@ Heap-after-GC trend over the last days @@ New feature, bigger data, cache size, traffic, library change @@ DB result sizes, upstream payloads, message batch size @@ Restart or scale pods now to restore service, but keep a heap dump or histogram first
+tree:
+  Is heap-after-GC trending up over hours (sawtooth floor rising)?
+    YES: Leak: histogram twice, then heap dump and MAT
+    NO: Did a single request or job allocate a huge object?
+      YES: Find it via the OOM stack trace and request logs; stream or bound it
+      NO: Is Xmx simply too small for the live set or for concurrency?
+        YES: Size heap from measured live set plus headroom
+        NO: Check container limit vs heap (it may be OOMKilled instead)
+step: Read the OOM stack trace and the heap trend @@ Tells you which allocation failed and whether this is leak or spike @@ App logs, Grafana @@ kubectl logs, Prometheus @@ min_over_time(jvm_memory_used_bytes{area="heap"}[30m]) @@ A flat or sawtooth floor if healthy @@ A rising floor means a leak; a flat floor with sudden OOM means a spike or undersizing @@ Shape identified @@ Histogram or dump
+step: Take a class histogram twice @@ Cheap way to see what grows without a full dump @@ Target JVM @@ jcmd @@ jcmd <pid> GC.class_histogram | head -25 > h1.txt; sleep 300; jcmd <pid> GC.class_histogram | head -25 > h2.txt; diff h1.txt h2.txt @@ Top classes with instance counts and bytes @@ A class whose count grows between samples is the leak candidate (byte[], String, HashMap$Node, your own entity) @@ Growing class found @@ Heap dump and MAT path-to-GC-roots
+step: Capture a heap dump safely and analyse it @@ Shows who retains the memory @@ One pod removed from traffic @@ jcmd + Eclipse MAT @@ jcmd <pid> GC.heap_dump /tmp/heap.hprof @@ A .hprof about the size of the live heap @@ In MAT use Leak Suspects, Dominator Tree and Path to GC Roots: a static map, cache or ThreadLocal retaining the objects is the culprit @@ Retainer identified @@ Fix the retention
+cause: Memory leak (unbounded cache, static collection, listener or ThreadLocal) @@ Heap floor rises over hours; a class count grows steadily; dominator tree shows one owner @@ Floor is flat @@ Compare histograms; MAT dominator tree @@ Bounding or removing the retainer flattens the floor @@ Warm-up of a large cache looks like a leak for the first minutes
+cause: Request or job loads too much data at once (spike) @@ OOM at specific requests; huge byte[] or List in the dump @@ Memory stable until a big request @@ Match OOM time to request logs @@ Streaming or paging removes OOM @@ Concurrent medium requests can add up the same way
+cause: Heap undersized for real concurrency or data growth @@ Live set after full GC close to Xmx even though nothing grows @@ Plenty of free heap after GC @@ Measure live set with GC logs @@ More heap or less retained data fixes it @@ Container limit sets a smaller effective heap than assumed
+mit: Restart or scale out pods (after capturing a histogram or dump) @@ Temporary; fails again if the cause remains @@ None
+mit: Raise -Xmx or MaxRAMPercentage within the container limit @@ Longer GC pauses; may cause OOMKilled if limit is exceeded @@ Revert
+fix: code @@ Bound every cache and queue (size and TTL), remove static growth, clear ThreadLocals, stream large data
+fix: config @@ Enable -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath on a volume with space; use -XX:MaxRAMPercentage
+fix: arch @@ Move large results to pagination or external storage; add back-pressure to producers
+ver: metric @@ Heap-after-GC floor flat for 24 hours; no OOM events
+ver: load @@ Soak test with production-like data shows a stable floor
+prev: alert @@ Alert on heap-after-GC above 80% of max and on rising trend
+prev: dashboard @@ Heap, GC pause, allocation rate and cache sizes on one dashboard
+prev: review @@ Review unbounded collections and caching in every PR
+rel: jvm-memory-leak, k8s-oomkilled, jvm-gc-excessive
+
+## jvm-oom-metaspace | OutOfMemoryError: Metaspace and classloader leaks | jvm | 2 | occasional | advanced
+kw: Metaspace, OutOfMemoryError Metaspace, classloader leak, PermGen, class metadata, dynamic proxies, hot redeploy, MaxMetaspaceSize, CGLIB, groovy scripts
+comps: JVM Metaspace, ClassLoaders, Frameworks (proxies, scripting)
+tech: Java, Spring, Hibernate, Groovy/Janino, Tomcat
+sym.user: Failures after days or after repeated deploys; restart fixes it @@ Redeploys in app servers degrade the server
+sym.app: Class loading fails; startup of new features fails @@ Heap looks fine
+sym.logs: java.lang.OutOfMemoryError: Metaspace @@ Compressed class space @@ Full GC (Metadata GC Threshold)
+sym.metrics: jvm_memory_used_bytes{id="Metaspace"} rising, jvm_classes_loaded_classes rising and never falling @@ Full GCs triggered by metadata threshold
+sym.traces: Nothing specific
+sym.infra: RSS grows beyond heap; pod may be OOMKilled
+imp: Users of the instance @@ Partial to complete @@ None @@ Moderate @@ Per instance
+flow: App>ClassLoader:generate class (proxy/script) ; ClassLoader>Metaspace:store metadata ; App>App:new loader per call ; Metaspace!>App:cannot grow ; App>>App:OOM Metaspace
+flow.note: Classes live as long as their ClassLoader. Anything that creates a loader or generates classes per request leaks metadata.
+f5: Confirm "Metaspace" in the message, not "Java heap space" @@ All pods; trend over days @@ The JVM and whatever generates classes @@ Loaded-class count vs a week ago @@ New scripting/proxy feature, library upgrade, hot redeploy @@ None @@ Restart to recover; set a Metaspace limit so it fails predictably
+tree:
+  Does loaded-class count keep growing?
+    YES: Something generates classes or leaks loaders: find the class names
+    NO: Is MaxMetaspaceSize simply too low for the app?
+      YES: Raise it
+      NO: Check native or compressed class space settings
+step: Watch class count and Metaspace usage @@ Growth that never plateaus means a leak @@ JVM @@ jstat, jcmd @@ jstat -gc <pid> 5s | awk '{print $9,$10}' @@ MC/MU columns (Metaspace capacity/used) @@ Steady growth after warm-up @@ Leak suspected @@ Class stats
+step: See which classes are being generated @@ Repeated names reveal the generator @@ JVM @@ jcmd @@ jcmd <pid> VM.classloader_stats && jcmd <pid> GC.class_histogram | grep -E 'Proxy|CGLIB|Groovy|Lambda' | head @@ Many loaders or thousands of similar generated classes @@ Thousands of $$Proxy or script classes mean per-call generation @@ Generator found @@ Cache or reuse
+step: Find the owner of the leaked loaders @@ Loaders are held by a reference you can fix @@ Heap dump @@ MAT @@ jcmd <pid> GC.heap_dump /tmp/h.hprof @@ Open in MAT, list ClassLoader instances, path to GC roots @@ A thread, ThreadLocal or static holding the loader @@ Root reference identified @@ Remove it
+cause: Generated classes per call (scripting, proxies, reflection config) @@ Thousands of near-identical classes @@ Class count plateaus @@ Histogram of generated class names @@ Caching compiled scripts/proxies stops growth @@ Warm-up creates classes once
+cause: ClassLoader leak on redeploy (static or thread keeps old loader) @@ Metaspace jumps on each redeploy @@ Stable across deploys @@ Compare loaders before and after redeploy @@ Fixing the root reference lets loaders be collected @@ Library threads outliving the app
+cause: Limit too low for a large app @@ Plateaus at the limit with no growth after warm-up @@ Grows indefinitely @@ Check usage after warm-up @@ Raising the limit stops the OOM @@ Compressed class space has a separate limit
+mit: Restart and set -XX:MaxMetaspaceSize so growth fails fast instead of consuming node memory @@ Restarts stay needed until fixed @@ Remove limit
+fix: code @@ Compile and cache scripts, templates and proxies once; stop creating a ClassLoader per request
+fix: code @@ Clean up on shutdown: stop threads, deregister drivers and clear ThreadLocals
+ver: metric @@ Loaded-class count and Metaspace plateau after warm-up
+ver: regression @@ Repeated redeploy test shows no metaspace growth
+prev: alert @@ Alert on Metaspace usage trend and class count
+prev: test @@ Soak test that exercises scripting features
+prev: review @@ Review any use of dynamic class generation
+rel: jvm-oom-heap, jvm-native-memory
+
+## jvm-oom-direct-buffer | OutOfMemoryError: Direct buffer memory | jvm | 2 | occasional | advanced
+kw: Direct buffer memory, OutOfMemoryError Direct buffer, MaxDirectMemorySize, Netty, off-heap, ByteBuffer.allocateDirect, PlatformDependent, leak detector, ResourceLeakDetector
+comps: Netty/NIO, Direct buffers, Native memory
+tech: Netty, WebFlux, gRPC, Kafka clients, Elasticsearch client
+sym.user: Intermittent failures under load, mostly on I/O-heavy endpoints @@ Gets worse with large payloads
+sym.app: Heap looks fine yet allocation of ByteBuffers fails @@ Process RSS grows beyond heap
+sym.logs: java.lang.OutOfMemoryError: Direct buffer memory @@ io.netty.util.internal.OutOfDirectMemoryError: failed to allocate ... byte(s) of direct memory @@ LEAK: ByteBuf.release() was not called
+sym.metrics: jvm_buffer_memory_used_bytes{id="direct"} rising @@ RSS higher than heap + metaspace
+sym.traces: Errors in client/server I/O spans
+sym.infra: Container memory near limit
+imp: Users of I/O-heavy paths @@ Partial @@ In-flight requests @@ Moderate @@ Per instance
+flow: Client>Netty:large request ; Netty>Direct:allocate buffer ; App>App:forgets release() ; Direct!>Netty:limit reached ; Netty>>Client:error
+flow.note: Direct memory is outside the heap and capped by MaxDirectMemorySize (default about the max heap size).
+f5: Confirm "Direct buffer memory" @@ Which service and which traffic @@ Netty-based clients/servers @@ Direct buffer metric trend @@ New client library, bigger payloads, upgrades @@ Brokers, HTTP clients @@ Restart; bound payload sizes
+tree:
+  Does direct buffer usage climb steadily?
+    YES: Leak: enable Netty leak detector and find un-released buffers
+    NO: Is the limit too low for payload size and concurrency?
+      YES: Raise MaxDirectMemorySize and bound payloads
+      NO: Check for many large concurrent responses
+step: Track direct memory over time @@ Separates leak from spike @@ Metrics @@ Micrometer, jcmd @@ jcmd <pid> VM.native_memory summary | grep -A2 -i 'other\|internal' @@ Numbers in KB @@ Monotonic growth means a leak @@ Growth confirmed @@ Leak detector
+step: Turn on Netty leak detection on one instance @@ It prints where leaked buffers were allocated @@ JVM flags @@ Netty @@ -Dio.netty.leakDetection.level=advanced @@ LEAK: ByteBuf.release() was not called ... with allocation stack @@ The recorded stack shows who forgot to release @@ Code path found @@ Fix release
+step: Compare limit and payload sizes @@ Large responses times concurrency can exceed the cap @@ Config @@ JVM flags @@ jcmd <pid> VM.flags | tr ' ' '\n' | grep -i direct @@ MaxDirectMemorySize @@ Cap smaller than concurrent peak @@ Undersized @@ Raise and bound
+cause: Un-released ByteBuf or leaked buffers @@ LEAK logs; steady growth @@ No leak warnings @@ Leak detector @@ Release fixes the growth @@ Pooled allocators retain memory by design
+cause: Payloads or concurrency exceed the cap @@ Failures only at peak @@ Memory returns after peak @@ Correlate with payload sizes @@ Limits and cap resolve it @@ Compressed responses expand
+cause: Library bug or misconfiguration @@ Growth tied to one library version @@ Appears on all versions @@ Bisect versions @@ Upgrade fixes @@ Read the release notes
+mit: Restart pods and cap payload sizes at the gateway @@ Rejects large requests @@ Remove cap
+fix: code @@ Release buffers in finally blocks or use reference-counted helpers; prefer higher-level APIs that release for you
+fix: config @@ Set -XX:MaxDirectMemorySize explicitly and size container memory as heap + direct + metaspace + threads
+ver: metric @@ Direct buffer usage plateaus; no OOM at peak
+ver: load @@ Soak test with large payloads
+prev: alert @@ Alert on direct memory above 70% of the cap
+prev: test @@ Run integration tests with leak detection at paranoid level
+prev: review @@ Review manual buffer handling
+rel: jvm-native-memory, api-large-payload-memory
+
+## jvm-stackoverflow | StackOverflowError | jvm | 3 | occasional | beginner
+kw: StackOverflowError, stack overflow, infinite recursion, deep recursion, Xss, circular reference, toString recursion, bidirectional JPA, Jackson infinite recursion
+comps: Application code, JVM thread stack
+tech: Java, Jackson, Hibernate, Spring
+sym.user: A specific request always fails with 500 @@ Same input fails every time
+sym.app: One thread fails; the process stays alive @@ Stack trace shows a repeating pattern of frames
+sym.logs: java.lang.StackOverflowError @@ Repeating frames: Order.toString / Customer.toString @@ JsonMappingException: Infinite recursion (StackOverflowError)
+sym.metrics: 500 count for one endpoint
+sym.traces: Error spans on that endpoint
+sym.infra: None
+imp: Users with the triggering data @@ Partial @@ None @@ Low to moderate @@ One feature or record shape
+flow: Client>Controller:GET /order/7 ; Controller>Jackson:serialize ; Jackson>Jackson:Order → Customer → Order ... ; Jackson!>Controller:StackOverflowError ; Controller>>Client:500
+flow.note: The stack is small and fixed per thread. Recursion without a base case, or cyclic object graphs, will exhaust it.
+f5: Is it a StackOverflowError (not OOM)? @@ Only certain inputs or records? @@ The code path in the repeating frames @@ Did it work before? @@ New bidirectional mapping, new recursive logic, library upgrade @@ Data cycles (parent ↔ child) @@ Disable the failing feature or fix data for the affected records
+tree:
+  Do the repeating frames show the same two or three methods?
+    YES: Cycle or missing base case: find the recursion
+    NO: Is it a legitimately deep structure (big tree, long chain)?
+      YES: Convert to iteration or raise -Xss with care
+      NO: Check framework proxies and aspects calling themselves
+step: Read the stack trace for the repeating frames @@ The loop is visible in the repeated methods @@ Logs @@ Log viewer @@ grep -A40 StackOverflowError app.log | head -60 @@ The same 2-3 frames repeated @@ The pair of classes names the cycle @@ Cycle found @@ Fix mapping or logic
+step: Check for cyclic data or mappings @@ Bidirectional JPA associations and toString/hashCode are common @@ Code @@ IDE, grep @@ grep -R "@OneToMany\|@ManyToOne" src | head @@ Both sides referencing each other @@ Serializing both sides loops forever @@ Bidirectional mapping @@ Use DTOs or @JsonIgnore/@JsonManagedReference
+step: Consider legitimate depth @@ Very deep recursion on big inputs needs an iterative form @@ Algorithm @@ Review @@ Test with N=100000 @@ Fails past a depth @@ Depth proportional to input @@ Recursive algorithm @@ Iterate with an explicit stack
+cause: Cyclic object graph in serialization, toString or equals @@ Repeating frames in Jackson or toString @@ Frames differ @@ Inspect entity relationships @@ DTO or ignore annotation fixes @@ Lombok @Data generates toString/hashCode cycles
+cause: Recursion without a proper base case or on very deep data @@ Frames in your own recursive method @@ No recursion in frames @@ Unit test with deep input @@ Iterative rewrite fixes @@ -Xss only postpones it
+cause: Aspect or proxy calling itself @@ Frames show proxy/advice repeating @@ No proxy frames @@ Look at AOP pointcuts @@ Narrowing the pointcut or self-invocation fix @@ Logging aspects that log arguments calling toString
+mit: Disable the feature or exclude the failing records until fixed @@ Feature unavailable @@ Re-enable
+fix: code @@ Return DTOs, break cycles (@JsonIgnore, @JsonManagedReference), exclude relations from toString/hashCode
+fix: code @@ Convert deep recursion to iteration; add a depth guard
+ver: regression @@ A test using the cyclic data passes
+ver: metric @@ No StackOverflowError in logs; 500s gone
+prev: test @@ Serialization tests for entities with bidirectional links
+prev: review @@ Ban entities in controller responses
+rel: api-slow-serialization
+
+## jvm-gc-excessive | Excessive garbage collection and GC overhead | jvm | 2 | common | intermediate
+kw: GC, garbage collection, frequent GC, GC overhead, high GC time, young GC, full GC, allocation rate, jstat, GC logs, GC thrashing
+comps: JVM heap, GC threads, Application allocation
+tech: G1GC, ParallelGC, ZGC, Java, jstat
+sym.user: General slowness with periodic freezes @@ Throughput drops while CPU is high
+sym.app: Application threads often pause; GC threads consume CPU @@ Latency rises across all endpoints at once
+sym.logs: [gc] GC(412) Pause Young (Normal) 85ms every few seconds @@ Pause Full (Allocation Failure) @@ To-space exhausted / Evacuation failure
+sym.metrics: rate(jvm_gc_pause_seconds_sum[5m]) high (>5-10% of time) @@ Allocation rate high; heap-after-GC high
+sym.traces: Spans slow uniformly, not on one dependency
+sym.infra: High CPU in GC threads
+imp: All users of the instance @@ Degradation @@ None @@ Moderate @@ Broad
+flow: Request>Thread:handle ; Thread>Heap:allocate ; Heap>GC:young collection ; GC>>Thread:pause ; Thread!>Request:slow response
+flow.note: GC cost has two inputs: allocation rate and live set size. Either high rate or a nearly full heap causes too much GC.
+f5: Compute GC time share from metrics @@ All pods or one? @@ The JVM and its hottest allocation paths @@ GC time and heap floor vs last week @@ Traffic increase, new feature, flags, heap size, image change @@ DB/result sizes that raise allocations @@ Add capacity while analysing; avoid blind heap flag changes
+tree:
+  Is heap-after-GC close to max (full heap)?
+    YES: Live set too large or leak: see heap scenarios
+    NO: Is allocation rate very high (GB/s)?
+      YES: Find allocation hot spots with JFR; reduce garbage
+      NO: Are pauses long with small heaps (wrong collector, small young gen)?
+step: Compute the GC time share and pause distribution @@ Quantifies whether GC is truly the bottleneck @@ Prometheus and GC logs @@ Grafana @@ sum(rate(jvm_gc_pause_seconds_sum[5m])) @@ Fraction of each second spent paused @@ Over about 5% is noticeable; over 10% is a problem @@ GC-bound service @@ Read the GC log for the pattern
+step: Read the GC log for the pattern @@ Young vs full, causes and heap after collection tell the story @@ GC log file @@ -Xlog:gc* output @@ grep -E 'Pause (Young|Full|Remark)' gc.log | tail -20 @@ Lines with before->after sizes @@ After-GC size near max means a big live set; very frequent young GCs mean a high allocation rate @@ Pattern known @@ JFR for allocations
+step: Profile allocations with JFR @@ Shows which code allocates the most @@ JVM @@ jcmd + JMC @@ jcmd <pid> JFR.start duration=120s settings=profile filename=/tmp/alloc.jfr @@ A recording @@ In JMC open Allocation by Class and by Stack Trace @@ Top allocating methods @@ Reduce allocations
+cause: High allocation rate (boxing, string concat, large temporary collections, serialization) @@ Young GC every second; JFR hot allocators @@ Low allocation rate @@ JFR allocation profile @@ Fixing the hot path lowers GC time @@ Short-lived garbage is cheap per object
+cause: Live set near heap size (leak or undersized heap) @@ Heap floor near max; full GCs @@ Floor low @@ Measure after full GC @@ More heap or less data @@ Container limits shrink the heap
+cause: Misconfigured collector or young generation @@ Frequent long pauses with spare memory; custom flags @@ Defaults performing well @@ Compare defaults vs current flags @@ Removing odd flags helps @@ Older flags copied from Java 8 days
+mit: Scale out pods and increase heap slightly if there is memory headroom @@ Higher memory cost @@ Scale back
+fix: code @@ Reduce garbage: reuse buffers, avoid boxing in hot loops, page large queries, avoid building huge strings
+fix: config @@ Start from defaults (G1 on modern JDKs); set heap from MaxRAMPercentage; tune only with GC logs as evidence
+ver: metric @@ GC time share under 5% and pause p99 within SLO
+ver: load @@ Peak load test confirms steady GC behavior
+prev: alert @@ Alert on GC time share and heap-after-GC
+prev: dashboard @@ GC dashboard with allocation rate and pause histograms
+prev: test @@ JFR allocation check in perf tests
+rel: jvm-gc-pauses, jvm-allocation-storm, jvm-oom-heap
+
+## jvm-gc-pauses | Long stop-the-world GC pauses | jvm | 2 | occasional | advanced
+kw: stop the world, STW, long pause, GC pause, safepoint, Full GC, G1 mixed, ZGC, Shenandoah, pause time, latency spike periodic, time to safepoint
+comps: JVM, GC, Safepoints
+tech: G1GC, ZGC, Shenandoah, Java 17/21
+sym.user: Periodic freezes of seconds, then recovery @@ Timeouts at regular intervals
+sym.app: All threads stop together; health checks may fail during the pause @@ Heartbeats to brokers or the registry time out
+sym.logs: Pause Full (G1 Evacuation Pause) 3.2s @@ Total time for which application threads were stopped: 2.9 seconds @@ Kafka: member session timed out during pause
+sym.metrics: jvm_gc_pause_seconds_max spikes @@ Latency p99 periodic spikes @@ Liveness probe failures
+sym.traces: Many unrelated spans stall at the same instant
+sym.infra: Kubernetes restarts after failed liveness during the pause
+imp: Everyone on that instance during the pause @@ Intermittent freezes @@ None @@ Moderate @@ Periodic
+flow: Client>Service:request ; Service>JVM:running ; JVM!>Service:safepoint stop-the-world 3s ; Service>>Client:late response ; JVM>>Service:resume
+flow.note: A pause stops every Java thread. Long ones come from full collections, humongous allocations, huge heaps with the wrong collector, or slow time-to-safepoint.
+f5: Confirm pauses with GC logs, not guesses @@ Which pods, how long, how often? @@ The JVM GC log @@ Pause length vs target @@ Heap size change, collector change, new big allocations @@ Anything timing out during pauses @@ Spread load; raise probe tolerances only after you know the cause
+tree:
+  Are the long pauses Full GCs?
+    YES: Heap too full or humongous allocations: reduce live set or tune region size
+    NO: Are young/mixed pauses just too long?
+      YES: Consider a lower-pause collector (ZGC/Shenandoah) or smaller heap per JVM
+      NO: Is time-to-safepoint long (not GC)?
+        YES: Check safepoint logs, counted loops, large thread counts, I/O stalls
+step: Enable and read GC and safepoint logs @@ Names the exact reason and duration of each pause @@ JVM flags @@ -Xlog @@ -Xlog:gc*,safepoint:file=/var/log/gc.log:time,uptime,tags:filecount=5,filesize=20m @@ Lines with Pause reasons and durations @@ "Allocation Failure", "G1 Humongous Allocation", "Metadata GC Threshold" explain triggers @@ Pause cause found @@ Act on cause
+step: Look at heap occupancy around pauses @@ Full GCs appear when old gen is almost full @@ GC log @@ grep @@ grep -E 'Pause Full|Humongous' /var/log/gc.log | tail @@ A few lines @@ Repeated Humongous Allocation means large arrays/strings @@ Source @@ Reduce size or raise region size
+step: Measure safepoint time @@ Pauses that are not GC come from safepoint operations @@ Safepoint logs @@ grep @@ grep 'Safepoint' /var/log/gc.log | sort -t, -k3 -rn | head @@ Short syncs @@ Long "time to safepoint" means a thread is slow to reach a safepoint @@ Slow safepoints @@ Profile that thread
+cause: Full GC from a nearly full old generation @@ Pause Full lines; heap floor high @@ No Full GCs @@ GC log @@ Reducing live set or adding heap removes Full GC @@ Explicit System.gc() calls
+cause: Humongous allocations in G1 @@ Humongous Allocation reasons; large arrays @@ None @@ GC log reasons @@ Chunking or larger region size fixes @@ Large JSON strings
+cause: Collector or heap size mismatched to latency goals @@ Long young/mixed pauses on big heaps @@ Pauses short @@ Compare collectors in staging @@ ZGC/Shenandoah or more smaller instances cut pauses @@ CPU throttling stretches pauses
+mit: Remove the instance from rotation during analysis and add replicas @@ Capacity @@ Re-add
+fix: config @@ Use a low-pause collector (ZGC generational on recent JDKs) for latency-critical services; avoid explicit System.gc() (-XX:+DisableExplicitGC)
+fix: code @@ Avoid huge arrays and strings; stream and chunk data
+ver: metric @@ Max pause under the latency budget for a week
+ver: log @@ No Full GC or long safepoint lines
+prev: alert @@ Alert on jvm_gc_pause_seconds_max above budget
+prev: test @@ Latency test with GC logging on in CI perf stage
+prev: review @@ Document the collector choice and flags with rationale
+rel: jvm-gc-excessive, api-latency-spike
+
+## jvm-memory-leak | Slow memory leak: heap grows until restart | jvm | 2 | common | advanced
+kw: memory leak, heap grows, leak, retained heap, dominator tree, MAT, ThreadLocal leak, static map, listener leak, cache without eviction, growing heap
+comps: Heap, Application objects, Caches
+tech: Java, Eclipse MAT, JFR, Spring
+sym.user: Service degrades over days and recovers after a restart or deploy @@ Memory alerts at the same hour each week
+sym.app: GC runs more often as the floor rises @@ Eventually OOM or constant full GC
+sym.logs: Increasing Full GC frequency @@ OutOfMemoryError after days
+sym.metrics: Heap after GC rises linearly between restarts @@ A single class's instance count rises
+sym.traces: Latency creeping up over days
+sym.infra: Memory working set creeping up; restarts on a cadence
+imp: Users late in each instance's lifetime @@ Gradual degradation @@ None @@ Moderate @@ Grows until restart
+flow: Request>Service:handle ; Service>Cache:store entry (never evicted) ; Cache>>Service:ok ; Service>Heap:retains objects ; Heap!>Service:floor rises until OOM
+flow.note: A leak is live objects you no longer need that remain reachable. GC cannot free what something still references.
+f5: Plot heap-after-GC for 7 days: does the floor rise? @@ All pods at the same rate? @@ The JVM, then the owning component @@ Growth per day vs traffic @@ New feature, library, cache, listener or ThreadLocal use @@ DB sessions, caches, queues @@ Schedule rolling restarts while you find the leak
+tree:
+  Does the floor rise between restarts?
+    YES: Compare two class histograms hours apart
+    NO: Not a leak: look at sizing or spikes
+step: Compare class histograms over time @@ The growing class points to the leaking structure @@ One JVM @@ jcmd @@ jcmd <pid> GC.class_histogram -all | head -30 > t0.txt # repeat hours later as t1.txt @@ Top classes by bytes @@ Instance count rising steadily in a class (not just byte[]) @@ Candidate @@ Dump
+step: Take a heap dump and open it in MAT @@ Dominator tree and path to GC roots name the retainer @@ One pod out of traffic @@ jcmd and MAT @@ jcmd <pid> GC.heap_dump /tmp/leak.hprof @@ A .hprof file @@ Leak Suspects report; the dominator with huge retained heap; "Path to GC Roots, exclude weak references" shows the owner @@ Owner found @@ Fix
+step: Correlate growth with features @@ Ties the retainer to a code path @@ Metrics, code @@ Grafana @@ rate(app_cache_entries[1h]) @@ Entries up proportional to some event @@ Per-user or per-request keys without eviction are typical @@ Cause linked @@ Add bounds
+cause: Unbounded cache or map keyed by request data @@ Map/Cache dominates retained heap; entries grow with unique keys @@ Cache size flat @@ MAT dominator tree @@ Max size and TTL stop growth @@ Caffeine/Guava caches evict, a plain HashMap never does
+cause: Listener, callback or ThreadLocal not removed @@ Objects retained by thread or registry in GC-root path @@ No root in thread/registry @@ Path to GC roots @@ Deregister or remove stops growth @@ Pooled threads keep ThreadLocals forever
+cause: Resource objects not closed (sessions, streams, HTTP responses) @@ Many open resource objects; also fd growth @@ Counts stable @@ Histogram of resource classes @@ try-with-resources fixes @@ Large Hibernate sessions in long-lived scopes
+mit: Rolling restarts on a schedule and a larger heap while you fix it @@ Hides but does not remove the leak @@ Remove schedule
+fix: code @@ Bound caches (size and expiry), clear ThreadLocals, deregister listeners, close resources
+fix: code @@ Add a regression test that runs the path many times and asserts stable heap or object counts
+ver: metric @@ Heap-after-GC flat across a full week
+ver: load @@ Soak test for 24h at representative load shows a flat floor
+prev: alert @@ Predictive alert on heap floor slope
+prev: dashboard @@ Cache and queue size gauges
+prev: review @@ Review collections that grow with traffic
+rel: jvm-oom-heap, jvm-thread-leak
+
+## jvm-thread-leak | Thread leak: unable to create native thread | jvm | 2 | occasional | intermediate
+kw: unable to create native thread, thread leak, too many threads, thread count growing, ulimit nproc, pthread_create, executor per request, new Thread, thread dump
+comps: JVM threads, Executors, OS limits
+tech: Java, ExecutorService, Spring @Async, Linux
+sym.user: Failures after hours or days; restart fixes it @@ Background jobs stop running
+sym.app: New threads cannot start; pools reject work @@ Memory use (thread stacks) rises
+sym.logs: java.lang.OutOfMemoryError: unable to create native thread @@ RejectedExecutionException @@ pthread_create failed (EAGAIN)
+sym.metrics: jvm_threads_live_threads rising without bound @@ RSS rising
+sym.traces: Missing async spans
+sym.infra: Container pids limit or ulimit -u reached
+imp: Users of the instance @@ Partial to complete @@ Async work lost @@ Moderate @@ Per instance
+flow: Request>Service:handle ; Service>Executor:newFixedThreadPool() per call ; Executor>OS:start thread ; OS!>Service:limit reached ; Service>>Request:error
+flow.note: Each thread costs stack memory and an OS task. Thousands of leaked threads exhaust pids, memory or both.
+f5: Confirm "unable to create native thread" (not heap) @@ All pods? Rate of thread growth? @@ JVM and the component creating threads @@ Thread count vs a week ago @@ New async feature, library, scheduler, pool config @@ Container pids limit, node limits @@ Restart before limits break neighbours
+tree:
+  Is thread count growing monotonically?
+    YES: Group threads by name prefix in a thread dump
+    NO: Limit too low for design: size pools and limits
+step: Count threads over time @@ A staircase confirms a leak @@ Metrics and OS @@ Prometheus, ps @@ ls /proc/<pid>/task | wc -l @@ A number @@ Thousands and growing is a leak @@ Confirm @@ Dump
+step: Group the thread dump by name @@ Leaked threads share a name pattern @@ JVM @@ jcmd @@ jcmd <pid> Thread.print | grep '^"' | sed 's/-[0-9]*"/"/;s/#[0-9]*//' | cut -d'"' -f2 | sort | uniq -c | sort -rn | head @@ A ranked list of name prefixes @@ A pattern like pool-4812-thread-1 means a new pool per call @@ Source known @@ Find creator
+step: Find who creates the pools @@ A pool created per request never shuts down @@ Code @@ grep @@ grep -R "Executors.new\|new Thread(" src | head -20 @@ Hits in request paths @@ Executors created inside methods are suspect @@ Offender found @@ Use shared pools
+cause: Executor created per request or call and never shut down @@ Thread names show many pools; pool numbers climb @@ One stable set of pools @@ Thread-name census @@ Shared bounded executor stops growth @@ Timers and schedulers do this too
+cause: Blocked threads accumulating (no timeout on I/O or locks) @@ Many threads parked on the same call @@ Threads idle in pool @@ Group stacks in dumps @@ Timeouts release them @@ Slow dependency causes a transient bulge
+cause: Limits set lower than legitimate need @@ Plateau at the limit with legit names @@ Unbounded growth @@ Compare to pool sizes @@ Raise limits or reduce pools @@ Containers with low pids limits
+mit: Restart and temporarily raise the pids/ulimit @@ Larger blast radius if growth continues @@ Revert
+fix: code @@ Use shared, bounded ExecutorServices (or virtual threads), shut down owned executors, name threads for diagnosis
+fix: config @@ Set pids limits sensibly and alert before they bind
+ver: metric @@ Thread count plateaus
+ver: load @@ Soak test shows steady thread count
+prev: alert @@ Alert on thread count growth rate
+prev: review @@ Ban Executors.new* inside request paths
+prev: test @@ Test that asserts thread count after N calls
+rel: jvm-thread-starvation
+
+## jvm-thread-starvation | Thread starvation: pools exhausted, requests stuck | jvm | 1 | common | intermediate
+kw: thread starvation, thread pool exhausted, stuck requests, requests hang, thread dump, Tomcat threads busy, executor queue full, blocking calls, RejectedExecutionException, not processing requests, application stuck
+comps: Request threads, Executors, Downstream I/O
+tech: Tomcat, Spring MVC, ExecutorService, CompletableFuture, ForkJoinPool
+sym.user: Pages hang; some requests never return @@ Health endpoints may still answer
+sym.app: CPU low, latency high; threads waiting, not computing @@ Queue length grows
+sym.logs: RejectedExecutionException: Task rejected from ThreadPoolExecutor @@ Timeouts in callers @@ No obvious errors in the stuck service
+sym.metrics: tomcat_threads_busy_threads at max; executor_queued_tasks rising @@ Throughput drops while in-flight rises @@ CPU low
+sym.traces: Long spans with little work, waiting on one downstream
+sym.infra: Normal CPU and memory
+imp: All users of the service @@ Degradation to complete @@ None @@ High @@ Broad
+flow: Client>Tomcat:request ; Tomcat>Pool:take thread (200 max) ; Pool>Downstream:blocking call, no timeout ; Downstream!>Pool:hangs ; Pool!>Tomcat:no free threads ; Tomcat>>Client:hang
+flow.note: Starvation = every worker waits on something that is slow or gone. Fix the wait, not the worker count.
+f5: Confirm threads busy at max and low CPU @@ All endpoints or those using one dependency? @@ The service pool, then the blocking call @@ Busy threads vs normal @@ Deploys, new downstream call, dependency slowdown @@ The dependency the threads wait on @@ Restart after capturing three thread dumps; add timeouts
+tree:
+  Are most threads parked in the same place?
+    YES: Read that frame: socket read, pool wait or lock
+    NO: Is the queue growing while CPU is high?
+      YES: Capacity: CPU bound, scale or optimise
+      NO: Mixed blocking: look for lock contention
+step: Take three thread dumps 10 seconds apart @@ Threads stuck across dumps are the real blockers @@ JVM @@ jcmd or jstack @@ for i in 1 2 3; do jcmd <pid> Thread.print > td_$i.txt; sleep 10; done @@ Three files @@ The same threads with the same top frame in all dumps are stuck, not busy @@ Common frame identified @@ Dependency or lock
+step: Group threads by state and top frame @@ Quantifies what everyone waits for @@ Dump files @@ shell @@ grep -A2 'http-nio' td_1.txt | grep 'at ' | sort | uniq -c | sort -rn | head @@ A ranked top-frame list @@ SocketInputStream.read or Hikari getConnection dominating @@ Wait identified @@ Check that dependency
+step: Check pool and dependency metrics @@ Confirms the same story outside the dump @@ Metrics @@ Prometheus @@ hikaricp_connections_pending, http_client_requests_seconds_max @@ Pending/slow latencies @@ Pending connections or slow client calls @@ Dependency @@ Set timeouts or fix it
+cause: Blocking call without timeout on a slow dependency @@ Many threads in socketRead or HTTP client wait; dependency slow @@ Threads in lock or CPU @@ Thread dump grouping @@ Timeout frees threads @@ A DB pool wait looks identical
+cause: Connection pool exhaustion (waiting for DB connections) @@ Frames in HikariPool.getConnection; pending > 0 @@ Pool has idle connections @@ Pool metrics @@ Fixing leak or sizing helps @@ Slow DB can be the underlying cause
+cause: Nested use of the same pool (task waits for a task in the same pool) or ForkJoin common pool misuse @@ Pool full of tasks waiting on queued tasks @@ Separate pools @@ Dump shows futures waiting @@ Separate pools or async composition @@ parallelStream with blocking I/O
+mit: Capture dumps, then restart affected pods in rolling fashion; fail fast with timeouts @@ Brief capacity dip @@ None
+mit: Enable load shedding or circuit breaker on the dependency @@ Fewer features @@ Disable
+fix: code @@ Timeouts on every blocking call; separate bulkhead pools per dependency; never block inside the common pool
+fix: arch @@ Use async or virtual threads for I/O-heavy workloads, with bounded concurrency
+fix: config @@ Bounded queues with a rejection policy, so overload becomes a fast 503
+ver: metric @@ Busy threads stay below 70% of max at peak; queue near zero
+ver: load @@ Inject dependency latency in staging and confirm graceful failure
+prev: alert @@ Alert on pool utilisation, pending and queue depth
+prev: resilience @@ Bulkheads and timeouts as defaults in the service template
+prev: review @@ No blocking calls on event-loop or shared pools
+rel: db-pool-exhaustion, jvm-deadlock, api-http-504
+
+## jvm-deadlock | JVM deadlock | jvm | 1 | occasional | advanced
+kw: deadlock, Found one Java-level deadlock, BLOCKED, lock ordering, synchronized, ReentrantLock, jstack, threads waiting for each other, hung forever
+comps: Threads, Locks/monitors
+tech: Java, jstack, Concurrency
+sym.user: A subset of requests hangs forever; others work @@ Operations touching the same two resources freeze
+sym.app: Threads BLOCKED, CPU near zero, no progress @@ Pool slowly fills with stuck threads
+sym.logs: No errors; request timeouts in callers
+sym.metrics: Busy threads grow slowly; throughput of that path drops to zero
+sym.traces: Spans that never finish
+sym.infra: Normal CPU and memory
+imp: Users of that operation @@ Partial, growing @@ Possible inconsistent state @@ Moderate @@ Spreads as threads are consumed
+flow: ThreadA>LockX:acquire ; ThreadB>LockY:acquire ; ThreadA!>LockY:wait for B ; ThreadB!>LockX:wait for A ; ThreadA>>ThreadB:both blocked forever
+flow.note: Deadlock needs a cycle of waits. The JVM can detect pure monitor/ownable-synchronizer cycles in a thread dump.
+f5: Confirm threads blocked with no CPU @@ Which operations hang? @@ The code paths in the dump @@ Does it grow over time? @@ New code that locks two resources @@ DB row locks may also form cycles @@ Capture dumps, then restart; deadlocks do not self-heal
+tree:
+  Does the dump print "Found one Java-level deadlock"?
+    YES: Read the two stacks: locks held and awaited
+    NO: Are threads waiting on DB locks or external resources (not JVM monitors)?
+      YES: DB or distributed deadlock scenarios
+      NO: Livelock or starvation: threads runnable but making no progress
+step: Take a thread dump and look for the deadlock report @@ The JVM names the cycle @@ JVM @@ jcmd @@ jcmd <pid> Thread.print | grep -A30 'deadlock' @@ A block listing each thread and the lock it waits on and holds @@ Two threads each holding what the other wants @@ Cycle found @@ Order locks
+step: Map the lock objects to code @@ Lets you decide the lock order fix @@ Dump + code @@ grep @@ grep -n "locked <\|waiting to lock <" td.txt @@ Addresses linked to frames @@ Frames show which methods lock in opposite order @@ Order mismatch @@ Fix ordering
+step: Check for DB-level cycles if the JVM sees none @@ Application threads can wait on DB locks held by each other @@ Database @@ pg_locks, SHOW ENGINE INNODB STATUS @@ SELECT pid, wait_event_type, wait_event, query FROM pg_stat_activity WHERE wait_event_type='Lock'; @@ Waiting queries @@ A blocking chain means DB deadlock or long transaction @@ DB side @@ Use DB deadlock scenario
+cause: Inconsistent lock ordering @@ Dump shows A→B and B→A @@ Single order @@ Read stacks @@ A global lock order removes it @@ Different code paths locking in the same order
+cause: Nested locks plus callbacks into foreign code @@ A held lock calls code that takes another lock @@ No callbacks under lock @@ Inspect frames @@ Moving calls outside locks fixes @@ Logging frameworks as hidden lockers
+cause: Lock plus thread-pool dependency (waiting for a task that needs a free thread) @@ Task holds lock waiting on future; queue starved @@ Separate pools @@ Dump futures @@ Separate pools or timeouts @@ Looks like starvation
+mit: Capture dumps and restart the instances @@ Loses in-flight work @@ None
+fix: code @@ Define and document a global lock order; use tryLock with timeouts; avoid holding locks across calls
+fix: arch @@ Prefer immutable state, concurrent collections or single-writer designs over multiple locks
+ver: regression @@ Stress test that used to deadlock now passes for a long run
+ver: metric @@ No BLOCKED threads on the path
+prev: test @@ Concurrency tests with jcstress or stress loops
+prev: alert @@ Alert on stuck threads (ThreadMXBean findDeadlockedThreads)
+prev: review @@ Lock ordering in design review
+rel: jvm-thread-starvation, db-deadlock, dist-distributed-deadlock
+
+## jvm-cpu-hot-thread | CPU stuck at 100%: finding the hot thread | jvm | 1 | common | intermediate
+kw: high CPU, 100% CPU, CPU spike, CPU saturation, hot thread, busy loop, infinite loop, regex backtracking, top -H, flame graph, async-profiler, runaway, cpu 100
+comps: JVM threads, Application code, GC threads
+tech: Java, async-profiler, JFR, top
+sym.user: Everything slow; timeouts @@ Health checks fail on a loaded pod
+sym.app: One or several threads at 100%; the rest wait for CPU @@ Latency scales with queue behind busy threads
+sym.logs: Slow request warnings @@ Often nothing else
+sym.metrics: process_cpu_usage near 1; container CPU at limit and throttled @@ Run queue long @@ Throughput flat
+sym.traces: Spans slow in application code, not in dependencies
+sym.infra: CPU throttling; autoscaler adding pods
+imp: Everyone on affected pods @@ Degradation to complete @@ None @@ High @@ Per instance or fleet
+flow: Request>Thread:handle ; Thread>Code:loop or regex ; Code!>Thread:spins at 100% CPU ; Thread>>Request:never completes
+flow.note: First decide whether the CPU is spent by application threads, GC threads or something else (JIT, native). The fix is different.
+f5: Confirm CPU and whether container throttling is involved @@ One pod, some, or all? @@ Process, then thread @@ CPU vs normal and vs traffic @@ New code, regex, data shape, library @@ Whatever feeds the hot code @@ Add pods or restart the worst one after capturing dumps
+tree:
+  Are the hottest threads GC threads?
+    YES: GC scenarios: heap or allocation problem
+    NO: Does the same application frame appear hot across several thread dumps?
+      YES: Read the frame: loop, regex, serialization, crypto, lock spin
+      NO: Is it JIT compilation or native code? Check profiler
+step: Find the hot threads at OS level @@ Maps CPU to specific thread IDs @@ Linux host or pod @@ top, jcmd @@ top -H -b -n1 -p <pid> | head -15 @@ Thread IDs with %CPU @@ Convert hottest TID to hex and find it in the dump as nid=0x... @@ Hot thread mapped @@ Read the stack
+step: Match thread IDs to stacks over several dumps @@ A frame that stays at the top is where the CPU goes @@ JVM @@ jcmd @@ printf '%x\n' <tid>; jcmd <pid> Thread.print | grep -A15 'nid=0x<hex>' @@ A stack trace @@ Same top frame in 3 dumps means a hot loop @@ Hot frame found @@ Check the code
+step: Profile for a few seconds @@ A flame graph is conclusive and low overhead @@ JVM @@ async-profiler or JFR @@ ./profiler.sh -d 30 -e cpu -f /tmp/cpu.html <pid> @@ A flame graph @@ A wide tower is the dominant cost @@ Hot method known @@ Fix it
+cause: Infinite or very long loop, or bad algorithmic complexity on certain data @@ One thread at 100%, same frame @@ Load spread across threads @@ Dumps + profile @@ Fixing logic or bounding input fixes @@ Data size dependent
+cause: Regex catastrophic backtracking or expensive crypto/serialization @@ Frames in java.util.regex / Jackson / crypto @@ None @@ Profile @@ Safer regex or caching helps @@ Legit heavy work under traffic growth
+cause: GC thrash or JIT storm @@ GC or compiler threads on top @@ App threads on top @@ top -H names @@ GC tuning or code cache fixes @@ Warm-up after deploy
+mit: Restart or isolate the hot pod after dumps; scale out @@ Hides the bug; may recur @@ None
+mit: Block or rate-limit the input triggering it @@ Some users affected @@ Remove rule
+fix: code @@ Fix the loop or algorithm; use linear-time regex or possessive quantifiers; bound input sizes
+fix: infra @@ Right-size CPU requests/limits so throttling does not turn spikes into outages
+ver: metric @@ CPU per request returns to baseline; no throttling
+ver: load @@ Replay the triggering input in staging
+prev: alert @@ Alert on CPU and throttling per pod
+prev: test @@ Performance tests for worst-case inputs and regexes
+prev: review @@ ReDoS and complexity review for user-controlled input
+rel: jvm-gc-excessive, k8s-cpu-throttling, jvm-allocation-storm
+
+## jvm-allocation-storm | Excessive object allocation | jvm | 3 | occasional | advanced
+kw: allocation rate, excessive allocation, object churn, garbage, TLAB, boxing, string concatenation, JFR allocation, allocation profiler, young GC frequent
+comps: Application hot paths, Young generation
+tech: Java, JFR, async-profiler
+sym.user: Gradual throughput ceiling; latency jitter @@ Heavier at peaks
+sym.app: Very high allocation rate with short-lived objects @@ CPU spent in allocation and young GC
+sym.logs: Frequent short young GCs
+sym.metrics: jvm_gc_memory_allocated_bytes_total rate in GB/s @@ Young GC count high
+sym.traces: Uniform slowness
+sym.infra: CPU high; memory bandwidth bound
+imp: All users at peak @@ Degradation @@ None @@ Low to moderate @@ Broad
+flow: Request>Service:handle ; Service>Heap:allocate 5MB temp objects ; Heap>GC:young GC every 200ms ; GC>>Service:short pauses add up
+flow.note: Allocation is cheap but not free: churn raises GC frequency, evicts caches and caps throughput.
+f5: Measure allocation rate and GC frequency @@ All pods at the same rate? @@ The hottest endpoint @@ Allocation per request vs previous release @@ New mapping, logging or serialization code @@ Large DB result sets @@ Scale out while profiling
+tree:
+  Is allocation rate far above the previous release?
+    YES: Diff the release and profile allocations
+    NO: Is a few endpoints responsible?
+      YES: Profile those endpoints
+      NO: Platform-wide: logging, serialization or framework settings
+step: Quantify allocation per request @@ Sets the baseline you must reduce @@ Metrics @@ Prometheus @@ rate(jvm_gc_memory_allocated_bytes_total[1m]) / rate(http_server_requests_seconds_count[1m]) @@ Bytes per request @@ MBs per request is suspicious @@ Heavy path @@ Profile
+step: Record allocations with JFR @@ Shows top allocating stack traces @@ JVM @@ JFR + JMC @@ jcmd <pid> JFR.start duration=60s settings=profile filename=/tmp/a.jfr @@ A recording @@ Allocation in new TLAB/outside TLAB by stack @@ Hot allocators @@ Refactor
+step: Look at logging and mapping code @@ Debug logging and object mapping are frequent hidden allocators @@ Code @@ grep @@ grep -R "log.debug(.*+" src | head @@ String concat in log calls @@ Eager message building allocates even if disabled @@ Found @@ Use parameterised logging
+cause: Large intermediate collections or copies (mapping layers, JSON trees) @@ JFR shows ArrayList/byte[]/String per request @@ Small allocations @@ JFR top stacks @@ Streaming or reuse reduces it @@ ORM loading entire tables
+cause: Boxing, string concatenation and logging in hot loops @@ Integer/String/StringBuilder frames at top @@ Primitive loops @@ JFR @@ Primitives and parameterised logging fix @@ JIT can remove some of it
+cause: Query results far larger than needed @@ Big result lists per request @@ Small results @@ Check row counts @@ Pagination and projections cut it @@ Batch jobs
+mit: Scale out and reduce log level @@ Cost @@ Revert level
+fix: code @@ Remove copies, stream, use primitives and parameterised logging; page large queries
+fix: config @@ Right-size young generation only after reducing churn
+ver: metric @@ Allocation bytes per request drops; young GC rate falls
+ver: load @@ Throughput at target CPU is higher
+prev: test @@ Allocation regression check with JMH or JFR in CI
+prev: dashboard @@ Allocation per request panel
+prev: review @@ Review mapper layers for copies
+rel: jvm-gc-excessive
+
+## jvm-native-memory | Native memory growth: RSS far above heap | jvm | 2 | occasional | expert
+kw: native memory, RSS, off-heap, NMT, native memory tracking, malloc arenas, glibc fragmentation, jemalloc, memory growth not heap, OOMKilled with small heap, code cache, thread stacks
+comps: JVM native allocations, glibc malloc, JNI libraries
+tech: Java, NMT, jemalloc, Netty, Containers
+sym.user: Pods get OOMKilled although heap looks fine @@ Slow degradation then restarts
+sym.app: Heap and metaspace stable; process memory climbs @@ No Java OOM, the kernel kills the process
+sym.logs: Last log, then pod restarts with exit code 137 @@ No OutOfMemoryError in the logs
+sym.metrics: container_memory_working_set_bytes climbs; jvm heap flat @@ OOMKilled count
+sym.traces: Nothing
+sym.infra: kubectl describe pod: Reason: OOMKilled
+imp: Users of the pod; rolling restarts @@ Partial @@ In-flight work @@ Moderate @@ Fleet-wide over time
+flow: App>JVM:work ; JVM>Native:malloc (threads, code cache, buffers) ; Native>>JVM:arenas fragment ; Kernel!>JVM:OOM kill (137) ; JVM>>App:restart
+flow.note: Container memory is heap plus metaspace, code cache, thread stacks, direct buffers, GC structures, and libraries. Budget all of it.
+f5: Is it OOMKilled (kubectl describe) rather than Java OOM? @@ All pods? Time to kill? @@ Container memory vs JVM areas @@ RSS vs heap curve @@ Thread count, library, JDK or base image change @@ Native libs, Netty, compression @@ Raise limit temporarily; enable NMT in one pod
+tree:
+  Is RSS growing while heap and metaspace are flat?
+    YES: Enable NMT and compare baselines
+    NO: Heap/metaspace problem: use those scenarios
+step: Break down the container memory @@ Know which area grows @@ JVM @@ NMT @@ -XX:NativeMemoryTracking=summary at start; then: jcmd <pid> VM.native_memory summary @@ Committed per category (Java Heap, Class, Thread, Code, GC, Internal) @@ The category that grows over time is the culprit @@ Category found @@ Baseline diff
+step: Diff against a baseline @@ Shows growth rather than absolute size @@ JVM @@ jcmd @@ jcmd <pid> VM.native_memory baseline; sleep 3600; jcmd <pid> VM.native_memory summary.diff @@ + and - per category @@ Thread or Internal growing = thread leak or direct buffers; none = outside JVM tracking (malloc arenas/JNI) @@ Tracked or untracked @@ Check arenas
+step: Check for glibc arena fragmentation @@ Untracked growth is often malloc fragmentation @@ Env and OS @@ pmap, env @@ pmap -x <pid> | sort -k3 -n | tail -5; echo $MALLOC_ARENA_MAX @@ Many 64MB anonymous regions @@ Dozens of arenas mean fragmentation; MALLOC_ARENA_MAX=2 or jemalloc helps @@ Arena problem @@ Set env
+cause: Malloc arena fragmentation @@ Many 64MB regions; untracked growth @@ NMT accounts for all growth @@ pmap @@ MALLOC_ARENA_MAX or jemalloc stabilises @@ Typical on multi-core containers
+cause: Thread stacks, direct buffers or code cache @@ NMT Thread/Internal categories grow @@ Stable @@ NMT diff @@ Fix leak or cap @@ Large thread pools
+cause: JNI or native library leak (compression, TLS, image libraries) @@ Growth tied to a feature; NMT flat @@ Feature off = flat @@ Toggle the feature @@ Library upgrade fixes @@ Hard to see; confirm by elimination
+mit: Raise container limit and restart on schedule @@ Cost @@ Revert
+fix: config @@ Budget memory: limit ≈ heap + metaspace + code cache + threads×stack + direct; set MALLOC_ARENA_MAX=2 or use jemalloc
+fix: code @@ Cap thread pools and direct buffers; upgrade leaking native libraries
+ver: metric @@ Working set plateaus with headroom under the limit
+ver: load @@ 48h soak under load
+prev: alert @@ Alert on working set above 85% of limit
+prev: dashboard @@ Stacked memory breakdown by JVM area vs RSS
+prev: review @@ Memory budget table in service docs
+rel: k8s-oomkilled, jvm-oom-direct-buffer, jvm-thread-leak

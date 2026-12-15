@@ -1,0 +1,310 @@
+## redis-unavailable | Redis unavailable or timing out | redis | 1 | common | intermediate
+kw: Redis down, Redis unavailable, RedisConnectionFailureException, Lettuce timeout, Jedis, Unable to connect to Redis, command timed out, failover, Sentinel, cluster down, cache outage
+comps: Application, Redis client, Redis server or cluster
+tech: Redis, Lettuce, Jedis, Spring Data Redis, Sentinel, Redis Cluster
+sym.user: Pages slow or failing; sessions lost; rate limits misbehave @@ Everything hits the database
+sym.app: Cache calls fail or block; the fallback load hits the DB @@ Threads wait on Redis timeouts
+sym.logs: org.springframework.data.redis.RedisConnectionFailureException: Unable to connect to Redis @@ io.lettuce.core.RedisCommandTimeoutException: Command timed out after 1 second(s) @@ READONLY You can't write against a read only replica
+sym.metrics: Redis client errors/timeouts up; cache hit ratio drops; DB QPS up
+sym.traces: Redis spans long or failing; DB spans increase
+sym.infra: Redis pod/node restarts, failover events, memory/maxmemory hit, CPU 100% (single-threaded)
+imp: All users of cached or session features @@ Degradation to outage @@ Session loss possible @@ High @@ Broad
+flow: Service>Redis:GET user:1 ; Redis!>Service:timeout ; Service>DB:fallback query ; DB!>Service:overloaded by cache misses ; Service>>Client:slow or 500
+flow.note: Redis outage has two effects: the loss of the cache function and the DB overload that follows. Protect the DB while restoring Redis.
+f5: Can the application reach Redis? Can you reach it from a pod? @@ All commands or some? @@ Redis health, network, client config @@ Latency/ops vs baseline @@ Failover, memory, big keys, deploy @@ DB load as fallback @@ Restore Redis; shed load to protect the DB
+tree:
+  Does PING from an app pod succeed quickly?
+    NO: Network, DNS, auth or Redis down: check pods, failover, security
+    YES: Are commands slow (SLOWLOG, latency spikes)?
+      YES: Slow commands, big keys or memory pressure
+      NO: Client configuration (pool, timeout, topology refresh)
+step: Test connectivity and latency from an app pod @@ Separates app issues from Redis issues @@ App pod @@ redis-cli @@ kubectl exec <pod> -- redis-cli -h redis -p 6379 --latency -i 1 @@ A latency stream or error @@ Errors or ms-range spikes @@ Reachable or not @@ Next
+step: Check server health @@ Memory, CPU and persistence cause stalls @@ Redis @@ INFO @@ redis-cli INFO memory | egrep 'used_memory_human|maxmemory_human|evicted'; redis-cli INFO stats | egrep 'instantaneous_ops|rejected_connections|total_error' @@ Memory, ops/s, rejected connections @@ used near max, evictions, or rejected connections point at the cause @@ Server state @@ Mitigate
+step: Check slow commands @@ A single slow command blocks everyone @@ Redis @@ SLOWLOG @@ redis-cli SLOWLOG GET 10 @@ Commands with durations @@ KEYS *, big SMEMBERS or HGETALL, Lua scripts @@ Offender @@ Remove
+cause: Redis down, restarting or failing over @@ Connection refused, READONLY errors @@ Reachable @@ Pod/sentinel status @@ Restoring primary or refreshing clients @@ Clients with stale topology
+cause: Slow commands/big keys blocking the single thread @@ SLOWLOG entries; latency spikes @@ Fast commands @@ SLOWLOG, --bigkeys @@ Replacing commands (SCAN, pipelines) @@ KEYS in production
+cause: Memory exhaustion or persistence stalls (fork) @@ used_memory at max; latency during BGSAVE @@ Memory fine @@ INFO memory/persistence @@ More memory, eviction policy, tuning @@ Transparent huge pages
+mit: Fail over or restart Redis and enable DB protection (rate limits, request coalescing) @@ Temporary performance hit @@ Disable
+mit: Disable non-critical cache usage and shed load @@ Reduced features @@ Restore
+fix: code @@ Short client timeouts, circuit breaker with fallback, Lettuce topology refresh, avoid KEYS and big keys
+fix: infra @@ HA setup (Sentinel/Cluster), memory sizing and alerts, maxmemory-policy
+ver: metric @@ Redis latency under 1ms p99; hit ratio normal; DB QPS normal
+ver: log @@ No Redis client errors
+prev: alert @@ Alerts on latency, memory, evictions, replication
+prev: resilience @@ Cache-outage game days
+prev: review @@ Redis command review (no O(N) in hot paths)
+rel: redis-memory-eviction, redis-stampede, redis-hot-key
+
+## redis-low-hit-ratio | Low cache hit ratio | redis | 2 | common | intermediate
+kw: cache hit ratio, low hit rate, cache misses, keyspace_misses, TTL too short, cache key design, evictions, cold cache, cache not effective
+comps: Application cache layer, Redis
+tech: Redis, Caffeine, Spring Cache
+sym.user: Slower responses than expected; DB load higher than the cache should allow
+sym.app: Most reads go to the database @@ Cache populated but rarely used
+sym.logs: Cache miss logs high; evictions
+sym.metrics: keyspace_hits / (hits+misses) low @@ DB QPS high @@ evicted_keys rising
+sym.traces: DB spans where cache hits were expected
+sym.infra: Redis memory near limit
+imp: Latency of read paths @@ Degradation @@ None @@ Low to moderate @@ Feature-specific
+flow: Service>Redis:GET key v2:user:42:ts1700 ; Redis>>Service:miss ; Service>DB:query ; Service>Redis:SET with 30s TTL
+flow.note: Hit ratio depends on key design, TTL, memory and access pattern. Find out which of them is wrong before adding memory.
+f5: Compute hit ratio per cache/keyspace @@ Dropped suddenly or always low? @@ Key design and TTL, evictions @@ Hit ratio vs last week @@ Deploy changing keys, TTL change, memory pressure @@ Traffic pattern changes @@ Fix key design; avoid blind cache flushes
+tree:
+  Did hit ratio drop suddenly?
+    YES: Key format change, flush, deploy or eviction
+    NO: Always low: low reuse, short TTL or high-cardinality keys
+step: Measure hit ratio and evictions @@ Baseline numbers @@ Redis @@ INFO stats @@ redis-cli INFO stats | egrep 'keyspace_hits|keyspace_misses|evicted_keys|expired_keys' @@ Counters @@ Misses high with evictions means memory pressure; misses with expirations means short TTL @@ Direction known @@ Dig
+step: Sample keys for design problems @@ Keys with unique parts never get reused @@ Redis @@ SCAN @@ redis-cli --scan --pattern 'user:*' | head -20 @@ Key examples @@ Timestamps, request IDs or random parts in keys defeat reuse @@ Bad key found @@ Redesign
+step: Check TTL versus access interval @@ TTL shorter than reuse time guarantees misses @@ Redis @@ TTL @@ redis-cli TTL user:42 @@ Seconds left @@ TTL of 30s with reuse every few minutes gives misses @@ TTL mismatch @@ Adjust
+cause: Key design includes volatile data (timestamps, ids) @@ Unique keys per request @@ Stable keys @@ Key samples @@ Stable keys raise hits @@ Versioned keys needed
+cause: TTL too short or memory-driven eviction @@ expired_keys/evicted_keys high @@ Few expirations @@ INFO stats @@ Longer TTL or memory @@ Stale data trade-off
+cause: Naturally low reuse (long tail) @@ Access pattern random @@ Hot set small @@ Access analysis @@ Cache only hot subset @@ Not everything deserves caching
+mit: Adjust TTL and warm the hot set carefully @@ More stale data @@ Revert
+fix: code @@ Stable, normalised keys; cache the right granularity; request coalescing
+fix: infra @@ Right-size memory; eviction policy allkeys-lfu for skewed access
+ver: metric @@ Hit ratio at target (for example >90% on hot paths); DB QPS lower
+ver: load @@ Load test confirms steady hit ratio
+prev: dashboard @@ Hit ratio per cache name
+prev: alert @@ Alert on hit-ratio drop
+prev: review @@ Cache design review
+rel: redis-memory-eviction, redis-stampede
+
+## redis-stampede | Cache stampede (dogpile) | redis | 1 | common | advanced
+kw: cache stampede, dogpile, thundering herd cache, hot key expires, simultaneous misses, request coalescing, single flight, probabilistic early expiration, lock on miss
+comps: Cache, Database, Application
+tech: Redis, Caffeine, Spring Cache sync
+sym.user: Periodic latency spikes or brief outages at regular intervals @@ Hot pages become slow at TTL boundaries
+sym.app: Thousands of requests recompute the same value at once @@ DB spikes when a hot key expires
+sym.logs: Many identical queries at the same second
+sym.metrics: DB QPS and CPU spikes at fixed intervals; cache miss bursts on one key
+sym.traces: Identical DB spans in parallel
+sym.infra: DB connection pool exhaustion after key expiry
+imp: Users hitting expired hot content @@ Intermittent degradation @@ None @@ Moderate to high @@ Periodic
+flow: Client>Service:1000 requests/s for hot key ; Service>Redis:GET (expired) ; Redis>>Service:miss x1000 ; Service>DB:1000 identical expensive queries ; DB!>Service:overloaded
+flow.note: Under high concurrency, one expired key causes N simultaneous recomputations. The more expensive the recompute, the worse the spike.
+f5: Do DB spikes align with TTL expiry of one key? @@ Which key? @@ Cache population code @@ Miss rate spike per key @@ New hot content, TTL alignment @@ DB capacity @@ Manually repopulate the key; add a lock
+tree:
+  Do many identical queries run at the same instant after expiry?
+    YES: Add single-flight/locking, or refresh ahead
+    NO: Different keys missing: low hit ratio problem
+step: Confirm spikes align with expiry @@ Links symptoms to TTL @@ Metrics @@ Grafana @@ Compare DB QPS with cache misses for one key over time @@ Spikes at TTL multiples @@ Periodic spikes @@ Stampede likely @@ Verify
+step: Check for duplicate in-flight queries @@ Concurrent identical statements prove it @@ DB @@ pg_stat_activity @@ SELECT left(query,60), count(*) FROM pg_stat_activity WHERE state='active' GROUP BY 1 ORDER BY 2 DESC LIMIT 5; @@ One statement many times @@ Same query running 100+ times at once @@ Stampede confirmed @@ Add protection
+step: Inspect cache population code @@ Naive get-then-load patterns allow stampedes @@ Code @@ grep @@ grep -R "opsForValue().get\|@Cacheable" src/main | head @@ Cache usage @@ No sync=true, locking or early refresh @@ Gap @@ Add
+cause: Many concurrent misses without coalescing @@ Identical concurrent queries @@ Single-flight in place @@ DB activity @@ Locks/single-flight fix @@ Hot key
+cause: Synchronised TTLs (all expire together) @@ Spikes at the same time across keys @@ Jittered TTLs @@ TTL listing @@ Jitter spreads @@ Bulk warmup
+cause: Expensive recomputation with no refresh-ahead @@ Query takes seconds @@ Cheap recompute @@ Query time @@ Early refresh or stale-while-revalidate @@ Heavy aggregates
+mit: Manually repopulate the hot key and temporarily raise its TTL @@ Staler data @@ Revert
+fix: code @@ Single-flight per key (Spring @Cacheable(sync=true), Redis lock with timeout), TTL jitter, stale-while-revalidate, refresh-ahead
+fix: arch @@ Precompute heavy results in the background
+ver: metric @@ No DB spikes at expiry; miss bursts gone
+ver: load @@ Load test with a forced expiry shows flat DB load
+prev: test @@ Expiry-under-load test
+prev: review @@ Hot-key list with refresh strategy
+prev: alert @@ Alert on duplicate concurrent queries
+rel: redis-hot-key, redis-avalanche
+
+## redis-penetration | Cache penetration: requests for nonexistent data | redis | 2 | occasional | intermediate
+kw: cache penetration, nonexistent keys, cache miss attack, null caching, bloom filter, invalid ids, scraping, random keys bypass cache, DB queried for missing rows
+comps: Cache, Database, API
+tech: Redis, Bloom filters
+sym.user: Normal users slow while the DB is hammered by lookups that find nothing
+sym.app: Requests for missing ids always miss the cache and hit the DB
+sym.logs: Many 404s or "not found" for sequential/random IDs
+sym.metrics: DB QPS high with high empty-result ratio; hit ratio low
+sym.traces: DB spans returning zero rows
+sym.infra: DB CPU high
+imp: All users via DB load @@ Degradation @@ None @@ Moderate to high @@ Broad
+flow: Attacker>API:GET /user/999999999 ; API>Redis:GET user:999999999 ; Redis>>API:miss ; API>DB:SELECT (no row) ; DB>>API:empty (nothing to cache)
+flow.note: Missing items are not cached by default, so every request for a nonexistent key reaches the DB. Bots and bugs can use that to generate load.
+f5: What fraction of DB queries return empty? @@ From which clients? @@ API validation and cache logic @@ Empty-result rate @@ New crawler, client bug, ID scheme @@ Rate limiting state @@ Block or rate limit the source; cache negative results briefly
+tree:
+  Are many DB lookups for ids that do not exist?
+    YES: Cache negative results, validate ids, filter with Bloom, rate-limit
+    NO: Not penetration: see hit-ratio and stampede
+step: Measure the empty-result rate @@ Quantifies the problem @@ Metrics/logs @@ Prometheus or logs @@ rate(app_lookup_total{result="not_found"}[5m]) / rate(app_lookup_total[5m]) @@ A ratio @@ High ratios (tens of percent) are penetration @@ Confirmed @@ Source
+step: Identify the requesting clients @@ Attackers and buggy clients are concentrated @@ Access logs @@ awk/grep @@ awk '$9==404 {print $1}' access.log | sort | uniq -c | sort -rn | head @@ Top client IPs @@ A few sources producing most misses @@ Source known @@ Block
+step: Check id validation and negative caching @@ Basic validation removes impossible ids @@ Code @@ grep @@ grep -R "orElseThrow\|findById" src/main | head @@ Lookups @@ No format validation, no negative cache @@ Gap @@ Add
+cause: Malicious or buggy clients requesting random/nonexistent ids @@ High 404 ratio from few sources @@ Normal traffic @@ Access logs @@ Rate limiting/blocking @@ Scrapers
+cause: No negative caching @@ Same missing id queried repeatedly @@ Negative entries cached @@ Repeated ids in logs @@ Short TTL null entries @@ Danger of stale not-found after creation
+cause: Missing input validation @@ Impossible ids reach the DB @@ Validation present @@ Check id formats @@ Validate or Bloom filter @@ Bloom false positives are fine
+mit: Rate limit/block offending sources and cache negative results (30-60s) @@ Slight staleness @@ Remove
+fix: code @@ Validate ids, cache not-found results with short TTL, Bloom filter of existing ids
+fix: infra @@ WAF/rate limits at the edge
+ver: metric @@ DB empty-lookup rate falls; DB QPS back to normal
+ver: load @@ Replay the bad pattern against staging
+prev: alert @@ Alert on 404 ratio
+prev: review @@ API design: validate ids early
+prev: resilience @@ Edge rate limiting
+rel: net-rate-limiting, redis-low-hit-ratio
+
+## redis-avalanche | Cache avalanche: mass expiry or restart | redis | 1 | occasional | advanced
+kw: cache avalanche, mass expiry, cache cold start, cache flush, Redis restart, simultaneous TTL, DB overload after cache loss, warm-up, flushall
+comps: Cache, Database
+tech: Redis
+sym.user: A sudden broad slowdown right after a cache restart, flush or deploy @@ Everything slow at once
+sym.app: Cache misses everywhere, DB overwhelmed @@ Pools exhausted
+sym.logs: Cache empty; massive miss logs @@ DB timeouts
+sym.metrics: Hit ratio falls to near zero; DB QPS and CPU jump; Redis used_memory drops
+sym.traces: DB spans slow for all endpoints
+sym.infra: Redis restarted or evicted massively; DB saturated
+imp: All users @@ Degradation to outage @@ None @@ Very high @@ Platform-wide
+flow: Ops>Redis:restart or FLUSHALL ; Service>Redis:GET (all miss) ; Service>DB:full load of every read ; DB!>Service:saturated ; Service>>Client:timeouts
+flow.note: The cache usually hides most of the DB's real load. Losing it all at once can exceed what the DB can serve.
+f5: Did the cache restart, flush or mass expire? @@ DB load vs capacity @@ Cache state and DB @@ Hit ratio drop time @@ Maintenance, failure, TTL alignment @@ DB headroom @@ Throttle traffic; warm hot keys; protect the DB
+tree:
+  Did the hit ratio collapse at one moment?
+    YES: Find the trigger: restart, flush, mass TTL expiry
+    NO: Gradual: eviction or low hit ratio scenarios
+step: Find the trigger @@ Restarts and flushes are logged @@ Redis and ops history @@ INFO, events @@ redis-cli INFO server | grep uptime_in_seconds; kubectl get events | grep -i redis @@ Uptime and events @@ Uptime of seconds/minutes means a restart @@ Trigger found @@ Mitigate
+step: Check DB load against capacity @@ Know how close to failure @@ DB @@ metrics @@ pg_stat_activity count and CPU @@ Active sessions @@ Active sessions above vCPU count @@ Overload level @@ Throttle
+step: Warm the hot set safely @@ Reduces DB load progressively @@ Application @@ script/admin endpoint @@ POST /admin/cache/warm?scope=top1000 @@ Hit ratio recovering @@ Hit ratio and DB QPS trend @@ Recovering @@ Increase traffic gradually
+cause: Redis restart or FLUSHALL without protection @@ Hit ratio collapse at an exact time @@ Gradual change @@ Uptime/ops log @@ Staged warm-up and limits @@ Failover to an empty replica
+cause: Many keys with identical TTL expiring together @@ Periodic mass expiry @@ Jittered TTLs @@ TTL distribution @@ TTL jitter @@ Bulk loaded caches
+cause: Mass eviction due to memory pressure @@ evicted_keys spike @@ No evictions @@ INFO stats @@ Memory/policy @@ Sudden key growth
+mit: Rate limit and shed load; warm hot keys; scale the DB read capacity @@ Reduced traffic @@ Restore gradually
+fix: arch @@ Persistence/replicas to avoid cold restarts; staged warm-up; TTL jitter; DB protections (rate limits, bulkheads)
+fix: code @@ Single-flight loading and request coalescing
+ver: metric @@ Hit ratio restored; DB QPS normal
+ver: load @@ Restart game day under load without DB saturation
+prev: test @@ Cold-cache load tests
+prev: review @@ Runbook for Redis maintenance
+prev: alert @@ Alert on hit ratio drop and Redis uptime reset
+rel: redis-stampede, redis-unavailable
+
+## redis-stale-data | Stale cache data | redis | 2 | common | intermediate
+kw: stale cache, cache invalidation, outdated data, TTL, cache not updated, write-through, cache-aside race, old value, cache consistency, invalidate
+comps: Cache, Database, Writers
+tech: Redis, Spring Cache, CDC
+sym.user: Users see old values after updating @@ Different pages show different data
+sym.app: Cache returns outdated entries @@ Writers update DB but not cache
+sym.logs: Cache hit with older version than DB
+sym.metrics: Mismatch between cached and DB values in audit jobs
+sym.traces: Reads served from cache after writes
+sym.infra: None
+imp: Customers @@ Looks healthy @@ Wrong displayed data @@ Moderate to high @@ Entity-specific
+flow: ServiceA>DB:UPDATE price=90 ; ServiceA>Redis:DEL product:7 ; ServiceB>DB:read (old, replica lag) ; ServiceB>Redis:SET product:7 price=100 ; Client>Redis:GET price 100 (stale)
+flow.note: Cache-aside has races: a slow read can repopulate old data after an invalidation. Multiple writers and replicas widen the window.
+f5: Which entity and which path wrote it? @@ How long stale? @@ Writers, invalidation and TTL @@ Staleness duration @@ New writer, new code path, DB change outside the app @@ Replica lag @@ Invalidate the key manually; shorten TTL
+tree:
+  Does the DB hold the new value while the cache has the old?
+    YES: Invalidation missing or raced
+    NO: The DB itself is stale (replica lag): see replication lag
+step: Compare cache and DB for the same key @@ Confirms staleness @@ Redis and DB @@ redis-cli, SQL @@ redis-cli GET product:7; psql -c "select price from product where id=7" @@ Two values @@ Different values @@ Stale cache @@ Find writer
+step: Find all writers to the entity @@ Any writer not invalidating leaves stale data @@ Code @@ grep @@ grep -R "productRepository.save\|UPDATE product" src | head -20 @@ Write paths @@ Writers (batch jobs, admin tools, other services) without invalidation @@ Missing invalidation @@ Add
+step: Check TTL and race handling @@ TTL bounds staleness; races need versioning @@ Redis @@ TTL @@ redis-cli TTL product:7 @@ Seconds left @@ No TTL or very long TTL means never self-heals @@ Safety net @@ Set TTL
+cause: A writer that does not invalidate (jobs, other services, direct SQL) @@ Stale after specific operations @@ All writers invalidate @@ Writer audit @@ Central invalidation (events/CDC) @@ Manual DB fixes
+cause: Read-write race in cache-aside @@ Occasional stale after quick updates @@ Consistent @@ Timing analysis @@ Versioned values or delete-after-write with delay @@ Replica reads populate old data
+cause: TTL too long or missing @@ Stale for hours @@ Short TTL @@ Check TTL @@ Reasonable TTL as safety net @@ Business tolerance
+mit: Delete the stale keys and shorten TTL @@ Temporary load @@ Restore
+fix: code @@ Invalidate on every write path (or publish change events), version values, populate from primary after writes
+fix: arch @@ CDC-driven invalidation; TTLs as safety nets; explicit staleness budgets
+ver: regression @@ Test: update then read returns new value within the budget
+ver: metric @@ Audit mismatches zero
+prev: test @@ Write-then-read consistency tests
+prev: alert @@ Periodic cache-vs-DB audit
+prev: review @@ Documented invalidation strategy per cache
+rel: db-replication-lag, data-eventual-consistency
+
+## redis-hot-key | Hot key and big key problems | redis | 1 | occasional | advanced
+kw: hot key, big key, bigkeys, memory usage, single key traffic, redis latency, Redis cluster slot hot, HGETALL huge, large set, key skew, Redis CPU 100
+comps: Redis server, Clients
+tech: Redis, Redis Cluster
+sym.user: Intermittent slowness; some features fail while others fine
+sym.app: Commands on one key take milliseconds to seconds @@ One Redis shard saturated
+sym.logs: Slow commands; client timeouts for specific keys
+sym.metrics: Redis CPU high on one node; latency spikes; network out high on one node
+sym.traces: Redis spans slow only for some keys
+sym.infra: One cluster shard at limit while others idle
+imp: Users of features using that key @@ Partial @@ None @@ Moderate to high @@ Shard-wide
+flow: Clients>Redis:GET config:global 50k/s ; Redis!>Redis:single-threaded CPU 100% ; Clients!>Redis:timeouts for all keys on that node
+flow.note: Redis executes commands on one thread per node. A single hot key or a multi-MB value can stall everything on that node.
+f5: Which node is saturated and which keys? @@ Traffic or size? @@ Key patterns and commands @@ Per-node CPU and ops @@ New feature, flash traffic, giant collections @@ Cluster slot distribution @@ Cache hot values locally; avoid O(N) commands
+tree:
+  Is one node much busier than the rest?
+    YES: Find hot keys (--hotkeys) and big keys (--bigkeys)
+    NO: Whole-instance saturation: slow commands or ops volume
+step: Find big keys @@ Large values block and consume memory @@ Redis @@ redis-cli @@ redis-cli --bigkeys -i 0.1 @@ Largest key per type @@ Collections with millions of elements or MB values @@ Big key found @@ Split
+step: Find hot keys @@ Shows access skew @@ Redis @@ redis-cli @@ redis-cli --hotkeys   # requires maxmemory-policy *lfu* @@ Hot key list with counts @@ A few keys with extreme counts @@ Hot key found @@ Local cache
+step: Check slow commands @@ O(N) operations on big keys cause stalls @@ Redis @@ SLOWLOG @@ redis-cli SLOWLOG GET 10 @@ Commands with times @@ HGETALL, SMEMBERS, LRANGE 0 -1 on big collections @@ Offender @@ Replace
+cause: Hot key receiving extreme read volume @@ --hotkeys shows one key; one shard busy @@ Spread load @@ hotkeys/MONITOR sample @@ Local cache/replicas/key replication @@ Config keys read per request
+cause: Big key with O(N) operations @@ Slow commands on large collections @@ Small values @@ bigkeys, SLOWLOG @@ Split and paginate @@ Unbounded lists
+cause: Poor slot distribution (cluster) @@ One node holds most traffic @@ Even distribution @@ Slot/ops per node @@ Hash tags/rebalance @@ Hash tags concentrate keys
+mit: Add a short-lived in-process cache for the hot key; stop the O(N) command @@ Slightly stale values @@ Remove
+fix: code @@ Local caching (Caffeine) for hot reads, key sharding (key:{n}), SCAN/HSCAN instead of full reads, size limits
+fix: arch @@ Read replicas, split data by access patterns
+ver: metric @@ Per-node CPU balanced; slow commands absent
+ver: load @@ Load test of hot path
+prev: alert @@ Alert on per-node CPU and slow commands
+prev: review @@ Data structure review with size bounds
+prev: dashboard @@ Ops/sec and latency per node
+rel: redis-stampede, redis-unavailable
+
+## redis-memory-eviction | Memory pressure and evictions | redis | 1 | common | intermediate
+kw: maxmemory, eviction, evicted_keys, OOM command not allowed, memory fragmentation, used_memory, allkeys-lru, volatile-lru, noeviction, Redis out of memory
+comps: Redis server, Applications
+tech: Redis
+sym.user: Sessions disappear, data missing from cache, or writes failing
+sym.app: Keys evicted unexpectedly or writes rejected @@ Hit ratio falling
+sym.logs: OOM command not allowed when used memory > 'maxmemory' @@ Evicting keys @@ MISCONF Redis is configured to save RDB snapshots
+sym.metrics: used_memory near maxmemory; evicted_keys rising; mem_fragmentation_ratio high
+sym.traces: Writes fail intermittently
+sym.infra: Container memory limit; fork during RDB save
+imp: Users depending on cached/session data @@ Partial @@ Possible data loss for non-cache data @@ High @@ Broad
+flow: Service>Redis:SET large value ; Redis>Redis:used_memory = maxmemory ; Redis>Redis:evict keys by policy ; Service!>Redis:OOM command not allowed (noeviction)
+flow.note: Policy matters: allkeys-lru is for pure caches, noeviction for primary stores. Mixing session data and cache in one policy creates surprises.
+f5: Memory used vs maxmemory and the policy @@ Growth rate? @@ Largest key groups, TTL coverage @@ Memory trend over days @@ New feature, missing TTL, big values @@ Fragmentation @@ Free memory safely, set TTLs, scale
+tree:
+  Is used_memory at maxmemory with rising evictions?
+    YES: Find what grows: keys without TTL, big keys, new keyspace
+    NO: Is RSS far above used_memory (fragmentation)?
+      YES: Fragmentation: defrag or restart in a controlled way
+step: Check memory and policy @@ Basic picture @@ Redis @@ INFO @@ redis-cli INFO memory | egrep 'used_memory_human|maxmemory_human|maxmemory_policy|mem_fragmentation_ratio'; redis-cli INFO stats | grep evicted_keys @@ Numbers @@ Used near max, fragmentation ratio >1.5 @@ Pressure confirmed @@ Find consumers
+step: Find what consumes memory @@ Big keys and keyspaces @@ Redis @@ redis-cli @@ redis-cli --bigkeys; redis-cli --memkeys @@ Key types and sizes @@ Big collections or a prefix with millions of keys @@ Consumer found @@ Bound it
+step: Check TTL coverage @@ Keys without TTL accumulate forever @@ Redis @@ INFO keyspace @@ redis-cli INFO keyspace @@ keys and expires counts @@ expires much lower than keys means many keys have no TTL @@ TTL gap @@ Add TTLs
+cause: Keys without TTL or unbounded growth @@ keys >> expires; steady growth @@ TTL on all keys @@ INFO keyspace @@ TTL policy fixes @@ Session/cache mixing
+cause: Large values or big collections @@ bigkeys shows giants @@ Small values @@ bigkeys/memkeys @@ Splitting/limits @@ Serialised blobs
+cause: Fragmentation or undersized instance @@ High fragmentation ratio; steady usage @@ Ratio near 1 @@ INFO memory @@ Active defrag or resize @@ Peak load
+mit: Set TTLs, delete unneeded prefixes, raise maxmemory/scale up @@ Cache cold spots @@ Revert
+fix: config @@ Appropriate maxmemory-policy (allkeys-lfu for caches), separate instances for cache vs durable data, memory alerts
+fix: code @@ TTL on every key, bounded collections, compact serialisation
+ver: metric @@ used_memory below 75% of max; evictions near zero
+ver: load @@ Soak test
+prev: alert @@ Alert at 75% memory and on eviction rate
+prev: capacity @@ Memory growth forecast
+prev: review @@ Key TTL policy
+rel: redis-low-hit-ratio, redis-unavailable, jvm-native-memory
+
+## redis-lock-failure | Distributed lock failures | redis | 1 | occasional | expert
+kw: distributed lock, Redlock, SETNX, lock expiry, lock not released, double execution, fencing token, Redisson, lock timeout, mutual exclusion failure, two workers same job
+comps: Lock service (Redis), Workers
+tech: Redis, Redisson, Spring Integration locks
+sym.user: Jobs run twice or not at all; duplicate side effects; occasional stuck jobs
+sym.app: Two workers believe they hold the lock; or locks are never released
+sym.logs: Failed to acquire lock after N ms @@ Lock expired while still working @@ Unlock of lock not owned (IllegalMonitorStateException)
+sym.metrics: Lock wait time up; lock acquisition failures; job duplicates
+sym.traces: Overlapping spans of a "mutually exclusive" section
+sym.infra: GC pauses, failovers, clock jumps near the incident
+imp: Whatever the lock protects @@ Partial @@ Possible duplicates or corruption @@ High @@ Operation-specific
+flow: WorkerA>Redis:SET lock NX PX 10000 ; WorkerA>WorkerA:GC pause 12s ; Redis>>Redis:lock expires ; WorkerB>Redis:SET lock NX (ok) ; WorkerA>DB:resumes and writes (both inside)
+flow.note: A Redis lock with TTL is only a lease. Any pause longer than the TTL (GC, network, CPU) lets two holders work at once. Correctness needs fencing tokens, not just locks.
+f5: Is the lock held too long, never released, or doubly held? @@ Which lock key? @@ Lock library settings and holder duration @@ Hold time vs TTL @@ Slow work, pauses, failover, TTL changes @@ Redis failover (async replication loses locks) @@ Make the work idempotent; stop relying on the lock for correctness
+tree:
+  Did two holders overlap (duplicate effects)?
+    YES: Lease expired during work or failover lost the lock: add fencing/idempotency
+    NO: Did locks never release (jobs stuck)?
+      YES: Missing unlock in finally, crashed holder without TTL
+step: Inspect lock keys and TTLs @@ See who holds the lock and for how long @@ Redis @@ redis-cli @@ redis-cli GET lock:invoice-run; redis-cli PTTL lock:invoice-run @@ Owner token and ms left @@ No TTL means a stuck lock; TTL shorter than job time means expiry risk @@ Lock state @@ Compare to job time
+step: Compare hold time to the lease @@ Work longer than TTL is the common cause @@ Metrics/logs @@ app logs @@ grep -E 'lock acquired|lock released|lock expired' app.log | tail -20 @@ Timestamps @@ Hold durations near or above TTL @@ Lease issue @@ Watchdog/extend
+step: Look for pauses and failovers @@ Pauses and failovers silently drop leases @@ JVM and Redis @@ GC logs, Redis events @@ grep 'Pause' gc.log | tail; redis-cli INFO replication | head @@ Pauses and role changes @@ A pause longer than TTL or a failover at the incident time @@ Cause @@ Fencing
+cause: Lease expired while work continued (long pause or slow work) @@ Hold time > TTL; overlapping effects @@ Work shorter than TTL @@ Timestamps @@ Watchdog renewal and fencing tokens @@ GC or network pauses
+cause: Failover lost the lock (async replication) @@ Role change near duplicate execution @@ No failover @@ Redis events @@ Fencing/idempotency, or consensus-based locks @@ Redlock debates
+cause: Lock never released (missing finally, crash without TTL) @@ Keys with no TTL; stuck jobs @@ Release in finally @@ Check TTL and code @@ Always set TTL; release in finally @@ Unlock by non-owner
+mit: Delete the stuck lock after verifying no holder; pause the job and reconcile duplicates @@ Manual intervention @@ None
+fix: code @@ Idempotent operations; fencing tokens checked by the resource; TTL with renewal watchdog; release in finally by owner token
+fix: arch @@ Use DB unique constraints or leader election instead of locks for correctness-critical work
+ver: regression @@ Pause-injection test shows no double effect
+ver: metric @@ No duplicate executions; no stuck locks
+prev: test @@ Chaos tests with pauses and failovers
+prev: review @@ Lock usage review: efficiency vs correctness
+prev: alert @@ Alert on lock hold time near TTL
+rel: dist-duplicate-requests, redis-unavailable

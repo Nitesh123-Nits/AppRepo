@@ -1,0 +1,388 @@
+## kafka-consumer-lag | Kafka consumer lag keeps growing | kafka | 1 | common | intermediate
+kw: consumer lag, Kafka lag, lag increasing, records-lag-max, consumer group, slow consumer, kafka-consumer-groups, max.poll.records, partitions, backlog
+comps: Producers, Topic partitions, Consumer group, Downstream systems
+tech: Kafka, Spring Kafka, Kafka Streams, Burrow
+sym.user: Events are processed late: notifications, orders and updates arrive minutes or hours behind @@ Dashboards show stale data
+sym.app: Consumers busy but not keeping up, or idle and stuck @@ Processing time per record grew
+sym.logs: Slow processing warnings @@ max.poll.interval.ms exceeded @@ Rebalance triggered by consumer timeouts
+sym.metrics: kafka_consumergroup_lag rising @@ records-lag-max up @@ Consumer processing rate below produce rate
+sym.traces: Consumer spans longer than before; DB/API calls slow
+sym.infra: Consumer CPU high or low; downstream DB saturation
+imp: Everything downstream of the topic @@ Delay, not loss @@ None unless retention is exceeded @@ Moderate to high @@ Grows with time
+flow: Producer>Topic:publish 5k/s ; Topic>Consumer:poll ; Consumer>DB:process (slow, 2k/s) ; Consumer>>Topic:commit offset ; Topic>>Topic:lag grows 3k/s
+flow.note: Lag = produce rate minus consume rate, integrated over time. Either production rose or consumption fell. Find which, and whether the consumer is slow, stuck or capped by partitions.
+f5: Check lag per partition and the trend @@ All partitions or some? @@ Consumer group, then its downstream @@ Produce rate vs consume rate @@ Deploy, traffic spike, slow dependency, rebalances @@ Retention window vs lag size @@ Scale consumers up to the partition count; fix the slow dependency; pause non-critical producers
+tree:
+  Is lag growing on all partitions?
+    YES: Consumers too slow overall: check processing time and dependencies
+    NO: Is lag on a few partitions?
+      YES: Skew or stuck consumer: hot key, poison message, one slow instance
+      NO: Check if the group is rebalancing constantly
+step: Check lag per partition @@ Shows uniform or skewed lag @@ Kafka tooling @@ kafka-consumer-groups @@ kafka-consumer-groups.sh --bootstrap-server $BS --describe --group orders-consumer @@ Per-partition CURRENT-OFFSET, LOG-END-OFFSET, LAG, CONSUMER-ID @@ A few partitions with large lag means skew or stuck; all high means capacity @@ Pattern known @@ Narrow
+step: Compare produce and consume rates @@ Tells you whether it is a traffic or capacity problem @@ Metrics @@ Prometheus @@ sum(rate(kafka_topic_partition_current_offset{topic="orders"}[5m])) vs sum(rate(kafka_consumergroup_current_offset{topic="orders"}[5m])) @@ Two rates @@ Produce above consume means backlog grows @@ Gap measured @@ Find the bottleneck
+step: Find the consumer bottleneck @@ Usually a slow downstream call in the handler @@ Consumers @@ Thread dump, traces @@ jcmd <pid> Thread.print | grep -A12 'KafkaConsumer\|listener' | head -40 @@ Stacks of listener threads @@ Threads waiting on DB/HTTP means a slow dependency @@ Bottleneck found @@ Fix it
+cause: Slow downstream dependency in the handler @@ Processing time per record up; listener threads waiting on DB/API @@ Dependency healthy @@ Thread dumps and traces @@ Fixing or batching restores rate @@ DB saturation is common
+cause: Too few consumers or partitions for the load @@ CPU high on consumers; all partitions lagging evenly @@ Idle consumers @@ Compare consumers to partitions @@ Scale to partition count or add partitions @@ Max parallelism is the partition count
+cause: Rebalance storms or poison messages stalling partitions @@ Frequent rebalances; stuck offset on one partition @@ Stable group @@ Group state and logs @@ Fix timeouts or skip poison @@ See related scenarios
+mit: Scale consumers (up to partition count) and relieve the slow dependency @@ Cost; DB load @@ Scale down
+mit: Pause lower-priority producers or increase retention if lag nears the retention limit @@ Delayed upstream work @@ Resume
+fix: code @@ Batch processing, bounded async handlers, idempotent writes, tune max.poll.records
+fix: arch @@ Right-size partitions for target parallelism; separate slow consumers; backpressure to producers
+ver: metric @@ Lag trends down to near zero and stays there at peak
+ver: load @@ Replay at 2x peak confirms headroom
+prev: alert @@ Alert on lag and lag growth rate (time lag)
+prev: capacity @@ Partition and consumer capacity plan
+prev: dashboard @@ Lag, produce/consume rate, processing time per record
+rel: kafka-rebalance-storm, kafka-poison-message, kafka-partition-skew
+
+## kafka-rebalance-storm | Consumer group rebalance storms | kafka | 1 | common | advanced
+kw: rebalance, consumer group rebalancing, rebalance storm, session.timeout.ms, max.poll.interval.ms, heartbeat, cooperative sticky, static membership, partitions revoked, CommitFailedException
+comps: Consumer group, Group coordinator
+tech: Kafka, Spring Kafka, Kubernetes
+sym.user: Processing stops and starts repeatedly; delays and duplicates @@ Throughput saw-tooth
+sym.app: Consumers repeatedly revoke and re-assign partitions @@ Processing pauses during every rebalance
+sym.logs: Revoking previously assigned partitions @@ Attempt to heartbeat failed since group is rebalancing @@ CommitFailedException: group has already rebalanced @@ Member ... has left the group: consumer poll timeout
+sym.metrics: rebalance-rate high; assigned-partitions flapping; lag saw-tooth
+sym.traces: Gaps in processing
+sym.infra: Pods restarting or autoscaling; GC pauses
+imp: Everything downstream @@ Degradation @@ Duplicates @@ High @@ Group-wide
+flow: Consumer1>Coordinator:poll() takes 6 minutes ; Coordinator!>Consumer1:kicked after max.poll.interval ; Coordinator>Consumer2:rebalance (stop the world) ; Consumer1>Coordinator:rejoin ; Coordinator>>Consumer1:rebalance again
+flow.note: Every membership change makes the group re-assign partitions. Classic eager rebalancing pauses everyone. Frequent joins and leaves, slow polls or missed heartbeats create a storm.
+f5: How often do rebalances occur? @@ Which member triggers them? @@ Consumer logs and pod events @@ Rebalance rate vs normal @@ Deploys, autoscaling, long processing, GC @@ Heartbeat and poll settings @@ Stabilise membership: pause autoscaling and rolling restarts
+tree:
+  Do logs say poll timeout (max.poll.interval.ms exceeded)?
+    YES: Processing between polls is too long: reduce batch, raise interval, offload
+    NO: Heartbeat/session timeout or consumer restarts?
+      YES: Check pod restarts, GC pauses, network
+      NO: Frequent scale events or rolling deploys: use cooperative rebalancing/static membership
+step: Read consumer logs around rebalances @@ The log states why the member left @@ Consumers @@ kubectl logs @@ kubectl logs deploy/orders-consumer | grep -i 'rebalanc\|revok\|poll timeout\|heartbeat' | tail -30 @@ Lines about revocation and the trigger @@ "poll timeout" or "heartbeat failed" names the reason @@ Trigger known @@ Fix config
+step: Check group state and members @@ Shows membership churn @@ Kafka tooling @@ kafka-consumer-groups @@ kafka-consumer-groups.sh --bootstrap-server $BS --describe --group g --state --members @@ State and member list @@ PreparingRebalance/CompletingRebalance repeating, members' IDs changing @@ Churn confirmed @@ Why
+step: Check pod restarts and GC @@ Restarting or pausing pods leave the group @@ Cluster @@ kubectl @@ kubectl get pods -l app=orders-consumer; kubectl describe pod <pod> | grep -A3 'Last State' @@ Restart counts @@ Restarts or OOMKilled drive churn @@ Pods unstable @@ Fix pods
+cause: Processing between polls exceeds max.poll.interval.ms @@ Poll timeout logs; large batches @@ Fast polls @@ Time per poll loop @@ Smaller batch or longer interval fixes @@ Slow DB calls
+cause: Consumers restarting or autoscaling frequently @@ Rebalances follow pod events @@ Pods stable @@ Pod events @@ Static membership and cooperative rebalancing @@ Rolling deploys
+cause: GC pauses or network blips breaking heartbeats @@ Heartbeat failures; GC logs @@ No pauses @@ GC logs @@ Tuning or longer session timeout @@ CPU throttling
+mit: Stop autoscaling and rolling restarts; raise session and poll timeouts temporarily @@ Slower failure detection @@ Revert
+fix: config @@ CooperativeStickyAssignor, group.instance.id (static membership), tune max.poll.records and max.poll.interval.ms
+fix: code @@ Keep poll loop short; hand slow work to bounded workers with pause/resume
+ver: metric @@ Rebalance rate near zero during steady state
+ver: log @@ No revocations except during planned deploys
+prev: alert @@ Alert on rebalance rate
+prev: review @@ Consumer config template
+prev: test @@ Rolling-restart test without lag spikes
+rel: kafka-consumer-lag, kafka-duplicate-processing
+
+## kafka-duplicate-processing | Duplicate Kafka message processing | kafka | 1 | common | intermediate
+kw: duplicate messages, processed twice, at-least-once, exactly once, offset commit, idempotent consumer, transactions, enable.idempotence, redelivery, rebalance duplicates
+comps: Producer, Broker, Consumer, Sink
+tech: Kafka, Spring Kafka, Kafka transactions
+sym.user: Duplicate emails, double charges, repeated notifications @@ Counters too high
+sym.app: The same record processed more than once @@ Side effects repeat
+sym.logs: Same offset processed twice @@ Rebalance then re-consumed records @@ Retry after timeout succeeded twice
+sym.metrics: Duplicate keys seen; reprocessed offsets
+sym.traces: Same message ID in several traces
+sym.infra: Rebalances, restarts, timeouts
+imp: Customers and downstream systems @@ Looks healthy @@ Duplicate effects @@ High @@ Per affected record
+flow: Consumer>Topic:poll offsets 100-110 ; Consumer>Sink:process all ; Consumer!>Consumer:crash before commit ; Consumer>Topic:restart, poll again from 100 ; Consumer>Sink:process again (duplicate)
+flow.note: Kafka's default guarantee is at-least-once. Duplicates come from commit-after-process, producer retries and rebalances. The defence is idempotent processing.
+f5: Identify duplicated message keys/offsets @@ When did it start? @@ Consumer, producer and sink @@ Duplicate ratio @@ Rebalances, restarts, producer retries, config changes @@ Sink's idempotency @@ Add dedup at the sink; stop automatic re-sends of non-idempotent side effects
+tree:
+  Do duplicates share the same topic/partition/offset?
+    YES: Consumer re-delivery (rebalance, restart, commit failure)
+    NO: Different offsets with same business key?
+      YES: Producer duplicates (retries without idempotence, upstream double publish)
+step: Check whether duplicates share offsets @@ Separates consumer from producer duplication @@ Logs/DB @@ Logging @@ grep 'partition=3 offset=1042' consumer.log | wc -l @@ Number of times processed @@ More than 1 for the same offset means re-delivery @@ Source side identified @@ Next
+step: Check rebalances and commits around duplicates @@ Rebalances are the top source @@ Logs @@ kubectl logs @@ kubectl logs deploy/consumer | grep -i 'rebalanc\|CommitFailed\|revoked' @@ Matching timestamps @@ Duplicates cluster at rebalances @@ Cause @@ Fix commit strategy
+step: Check producer idempotence @@ Producer retries can duplicate without it @@ Producer config @@ Config @@ grep -R "enable.idempotence\|acks\|retries" src/main/resources @@ Settings @@ acks=all and enable.idempotence=true needed @@ Config known @@ Enable
+cause: Consumer re-delivery after rebalance/crash (commit after processing) @@ Same offset seen twice @@ No re-delivery @@ Offset logs @@ Idempotent handler fixes @@ Unavoidable in at-least-once
+cause: Producer retries without idempotence @@ Distinct offsets, same payload and key close in time @@ Idempotence enabled @@ Producer config @@ enable.idempotence=true @@ Upstream double publish also possible
+cause: Side effect not idempotent (emails, payments, counters) @@ Handler retried and re-ran effects @@ Effects idempotent @@ Review handler @@ Dedup table or idempotency key @@ Some APIs cannot be made idempotent
+mit: Add dedup on message ID or business key at the sink and suppress re-sending of side effects @@ Extra storage and lookups @@ Remove
+fix: code @@ Idempotent consumers: processed-message table, upserts, natural keys; commit offsets after durable effects
+fix: config @@ Producer: acks=all, enable.idempotence=true; consider Kafka transactions for read-process-write
+ver: regression @@ Replaying a topic range yields no duplicate effects
+ver: metric @@ Duplicate effects zero
+prev: test @@ Chaos tests with consumer kills and rebalances
+prev: review @@ Idempotency requirement for every consumer
+prev: alert @@ Alert on dedup-hit rate
+rel: dist-duplicate-requests, kafka-rebalance-storm
+
+## kafka-message-loss | Lost Kafka messages | kafka | 1 | rare | expert
+kw: message loss, lost messages, missing events, acks=1, unclean leader election, auto commit, offset reset latest, retention deleted, min.insync.replicas, silent drop
+comps: Producer, Brokers, Consumers
+tech: Kafka, Spring Kafka
+sym.user: Orders or events never show up downstream @@ Counts differ between systems
+sym.app: Records missing from topics or from consumer output @@ No errors
+sym.logs: Producer send failure ignored; consumer errors swallowed @@ Offset out of range, resetting to latest
+sym.metrics: Produce count vs consume count mismatch; under-replicated partitions
+sym.traces: Trace ends at producer or never reaches consumer
+sym.infra: Broker restart or leader changes before the loss
+imp: Customers and finance @@ Looks healthy @@ HIGH: lost data @@ High @@ Specific records
+flow: Producer>Broker:send acks=1 ; Broker>>Producer:ack from leader ; Broker!>Broker:leader dies before replicating ; Replica>Replica:becomes leader without the record ; Consumer>Topic:record never visible
+flow.note: Loss happens at three places: before the broker has durably replicated (producer settings), on the broker (retention, unclean elections) and in the consumer (committing before processing, resetting offsets).
+f5: Define what is missing: which messages, when? @@ Missing at topic or consumer? @@ Producer, broker, consumer in turn @@ Counts at each stage @@ Broker events, config changes, offset resets @@ Retention and compaction settings @@ Preserve logs and offsets; replay from source if possible
+tree:
+  Is the record present in the topic (read it directly)?
+    NO: Producer or broker loss: acks, errors, leader elections
+    YES: Consumer lost it: offsets, error handling, DLQ, auto-commit
+step: Search the topic for the missing record @@ Decides which side lost it @@ Kafka tooling @@ kafka-console-consumer @@ kafka-console-consumer.sh --bootstrap-server $BS --topic orders --from-beginning --property print.key=true --timeout-ms 60000 | grep 'order-123' @@ Matching line or nothing @@ Present means consumer-side loss; absent means producer/broker @@ Side known @@ Investigate
+step: Review producer durability and error handling @@ acks and unhandled send failures lose data @@ Producer code/config @@ grep @@ grep -R "acks\|min.insync\|send(\|addCallback\|whenComplete" src/main | head -20 @@ Settings and handling @@ acks=1 or ignoring the send future loses records @@ Weakness found @@ acks=all
+step: Check consumer offset behaviour @@ Resets and auto-commit lose records @@ Consumer config @@ config @@ grep -R "auto.offset.reset\|enable.auto.commit" src/main/resources @@ Values @@ auto.offset.reset=latest after offset expiry skips records; auto-commit before processing loses them @@ Offsets vulnerable @@ Fix
+cause: Weak producer durability (acks=1/0, ignored failures) @@ Missing from topic; failover near loss time @@ acks=all with callbacks @@ Config review @@ acks=all, idempotence, error handling @@ Short outages
+cause: Broker side loss (unclean leader election, retention, low min.insync) @@ Under-replicated partitions before loss @@ Replicas in sync @@ Broker logs and config @@ unclean.leader.election=false, RF=3, min.insync=2 @@ Retention too short
+cause: Consumer commits before processing or resets offsets @@ Record present but not processed @@ Offsets right @@ Offsets and logs @@ Manual commit after processing @@ DLQ-less error swallowing
+mit: Replay missing events from the source of truth and reconcile @@ Duplicates risk @@ None
+fix: config @@ Producer acks=all + idempotence; topics RF=3, min.insync.replicas=2, unclean election off; consumer commit after processing
+fix: code @@ Handle send callbacks and route failures to a DLQ or outbox
+ver: metric @@ End-to-end reconciliation count matches
+ver: regression @@ Broker kill test loses no acknowledged records
+prev: test @@ Failure-injection tests for brokers and consumers
+prev: alert @@ Alert on under-replicated partitions and offset resets
+prev: review @@ Outbox pattern for critical events
+rel: data-outbox-failure, kafka-offset-problems
+
+## kafka-poison-message | Poison message blocking a partition | kafka | 1 | common | intermediate
+kw: poison message, poison pill, dead letter queue, DLQ, stuck consumer, deserialization failure, infinite retry, error handler, DeadLetterPublishingRecoverer, partition stuck
+comps: Consumer, Error handler, DLQ
+tech: Spring Kafka, Kafka Streams
+sym.user: Events behind one specific record never arrive @@ One partition stops while others flow
+sym.app: The same record fails repeatedly and blocks the partition @@ Retries consume CPU and logs
+sym.logs: Same exception for the same offset repeating @@ SerializationException @@ Error handler: retries exhausted... or infinite
+sym.metrics: Lag rising on exactly one partition; error rate steady; consumer CPU may rise
+sym.traces: Repeated failed spans for the same offset
+sym.infra: Log volume spike
+imp: Events on that partition @@ Partial blockage @@ None but delayed @@ High @@ Grows with lag
+flow: Consumer>Partition:poll offset 777 ; Consumer!>Consumer:exception parsing record ; Consumer>Partition:seek back, retry ; Consumer!>Consumer:same exception ; Partition>>Partition:lag grows behind 777
+flow.note: Kafka preserves order per partition, so one failing record blocks everything behind it unless the consumer skips, dead-letters or fixes it.
+f5: Find the stuck partition and offset @@ Same error each retry? @@ The record and the handler @@ Lag on one partition @@ Schema change, new producer, bad data @@ Other partitions fine? @@ Dead-letter or skip that offset after saving the record
+tree:
+  Is the lag confined to one partition with the same error repeating?
+    YES: Read the record at that offset and classify: bad data or bad code
+    NO: Not poison: capacity or rebalance issues
+step: Find the stuck partition and offset @@ Gives the exact record @@ Kafka tooling @@ consumer-groups @@ kafka-consumer-groups.sh --bootstrap-server $BS --describe --group g | sort -k6 -n | tail -3 @@ Partition with the largest lag and its CURRENT-OFFSET @@ Offset not moving between runs @@ Record offset found @@ Read it
+step: Read the failing record @@ Understand why it fails @@ Kafka tooling @@ console-consumer @@ kafka-console-consumer.sh --bootstrap-server $BS --topic orders --partition 3 --offset 777 --max-messages 1 --property print.headers=true @@ The record @@ Malformed payload, missing field, incompatible schema @@ Reason known @@ Fix or skip
+step: Check the error handler configuration @@ Infinite retries cause the blockage @@ Code @@ config @@ grep -R "DefaultErrorHandler\|BackOff\|DeadLetterPublishingRecoverer\|ErrorHandlingDeserializer" src/main @@ Handler setup @@ No DLQ recoverer or unlimited retries @@ Config gap @@ Add DLQ
+cause: Malformed or incompatible payload (deserialization) @@ SerializationException for that offset @@ Valid payload @@ Read the record @@ ErrorHandlingDeserializer and DLQ @@ Producer bug
+cause: Business validation failure that never succeeds on retry @@ Same exception type for same record @@ Transient dependency error @@ Check exception class @@ DLQ for non-retryable errors @@ Retryable vs non-retryable classification
+cause: Missing DLQ or infinite retry policy @@ No recoverer; unlimited backoff @@ DLQ exists @@ Handler review @@ Bounded retries + DLQ @@ Default behaviours
+mit: Publish the record to a DLQ (or skip its offset) and resume @@ Record needs follow-up @@ Reprocess from DLQ
+fix: code @@ ErrorHandlingDeserializer, DefaultErrorHandler with bounded backoff and DeadLetterPublishingRecoverer; classify non-retryable exceptions
+fix: arch @@ Schema registry with compatibility checks; DLQ monitoring and replay tool
+ver: metric @@ Lag on the partition returns to zero; DLQ contains the bad record
+ver: log @@ No repeating errors
+prev: alert @@ Alert on DLQ depth and single-partition lag
+prev: test @@ Contract tests for schema changes
+prev: review @@ DLQ and replay runbook
+rel: kafka-consumer-lag, kafka-serialization-errors
+
+## kafka-producer-failures | Producer send failures and timeouts | kafka | 2 | occasional | intermediate
+kw: producer, TimeoutException, Failed to update metadata, NotEnoughReplicas, buffer exhausted, delivery.timeout.ms, request.timeout.ms, max.block.ms, linger, batch.size, producer retries
+comps: Producer client, Brokers, Network
+tech: Kafka producer, Spring Kafka
+sym.user: Actions that publish events fail or hang @@ Missing downstream updates
+sym.app: send() blocks or fails; request threads wait @@ Buffer fills
+sym.logs: org.apache.kafka.common.errors.TimeoutException: Topic orders not present in metadata after 60000 ms @@ NotEnoughReplicasException @@ Expiring 30 record(s) for orders-2: 120001 ms has passed since batch creation
+sym.metrics: record-error-rate, record-retry-rate up; buffer-available-bytes low; request latency high
+sym.traces: Producer spans long
+sym.infra: Broker unavailable, leader elections, network issues
+imp: Users whose actions publish events @@ Partial to broad @@ Lost events if unhandled @@ High @@ Per topic
+flow: Service>Producer:send(record) ; Producer>Broker:batch to leader ; Broker!>Producer:NotEnoughReplicas ; Producer>Producer:retry until delivery.timeout ; Producer!>Service:TimeoutException
+flow.note: A producer failure is either metadata/broker availability, replication state (min.insync), or client buffers and timeouts. The error name tells which.
+f5: Read the exact exception name @@ One topic or all? @@ Broker health for that topic @@ ISR state and leaders @@ Broker restart, partition reassignment, config change @@ Network and DNS @@ Fix brokers first; protect callers with timeouts and an outbox
+tree:
+  Is the exception about metadata or timeouts?
+    YES: Broker/leader unavailable or network: check brokers and DNS
+    NO: NotEnoughReplicas?
+      YES: ISR below min.insync.replicas: restore replicas
+      NO: Buffer/batch settings and message size
+step: Describe the topic and its ISR @@ Shows leaders and in-sync replicas @@ Kafka tooling @@ kafka-topics @@ kafka-topics.sh --bootstrap-server $BS --describe --topic orders @@ Partitions with leader, replicas, ISR @@ Leader -1 or ISR smaller than min.insync means writes fail @@ Cluster state @@ Fix brokers
+step: Check broker and network health @@ Unavailable brokers explain timeouts @@ Cluster @@ kubectl, nc @@ kubectl get pods -l app=kafka; nc -zv broker-0.kafka 9092 @@ Pod state and port reachability @@ Down brokers or blocked ports @@ Availability issue @@ Restore
+step: Review producer settings @@ Tight timeouts or small buffers create failures under load @@ Producer config @@ config @@ grep -R "delivery.timeout\|request.timeout\|buffer.memory\|max.block\|linger" src/main/resources @@ Values @@ max.block.ms low or buffer small with bursts @@ Tune @@ Adjust
+cause: Broker or leader unavailable @@ Metadata timeouts; ISR shrink @@ Brokers healthy @@ Topic describe @@ Restoring brokers fixes @@ Rolling restarts
+cause: min.insync.replicas not met @@ NotEnoughReplicas errors @@ ISR full @@ ISR counts @@ Replica recovery fixes @@ Safe by design
+cause: Client buffer or timeout limits under burst @@ Buffer exhausted, expired batches @@ Plenty of buffer @@ Client metrics @@ Larger buffers, backpressure @@ Large messages
+mit: Fail fast with fallback to an outbox table; restore brokers @@ Delayed events @@ Drain outbox
+fix: code @@ Handle send callbacks, outbox pattern, bounded max.block.ms
+fix: config @@ Tune delivery.timeout.ms, linger.ms, batch.size, buffer.memory; replication and min.insync for durability
+ver: metric @@ record-error-rate zero; request latency normal
+ver: log @@ No TimeoutException
+prev: alert @@ Alert on producer error rate and ISR shrink
+prev: test @@ Broker failover tests for producers
+prev: resilience @@ Outbox for critical events
+rel: kafka-broker-unavailable, data-outbox-failure
+
+## kafka-broker-unavailable | Kafka broker down or cluster unhealthy | kafka | 1 | occasional | advanced
+kw: broker down, under-replicated partitions, offline partitions, leader election, ISR shrink, controller, KRaft, disk full, broker unavailable, UnderReplicatedPartitions, ActiveControllerCount
+comps: Brokers, Controller, Storage
+tech: Kafka, KRaft, Strimzi
+sym.user: Event-driven features degrade or stop @@ Delays
+sym.app: Clients cannot connect to some brokers @@ Producers and consumers see leader changes
+sym.logs: Connection to node 2 could not be established @@ NOT_LEADER_OR_FOLLOWER @@ Broker: Shutting down / disk full
+sym.metrics: UnderReplicatedPartitions > 0; OfflinePartitionsCount > 0; ActiveControllerCount != 1 @@ ISR shrink rate
+sym.traces: Client spans failing/timeouts
+sym.infra: Broker pod crash loop, disk at 100%, node failure
+imp: All topics with partitions on that broker @@ Partial to outage @@ Possible if min.insync lost @@ Very high @@ Cluster-wide
+flow: Producer>Broker1:send ; Broker1!>Producer:down ; Controller>Broker2:elect leader ; Broker2>>Producer:new leader ; Broker1>Broker1:restart and catch up
+flow.note: Brokers fail from disk, memory, network and operations mistakes. Replication (RF=3, min.insync=2) turns a broker failure into a blip instead of an outage.
+f5: Which brokers are down and why? @@ Any offline partitions? @@ Broker logs, disks, controller @@ Under-replicated count @@ Maintenance, disk full, OOM, network @@ Producer/consumer impact @@ Restore the broker; never delete log directories in panic
+tree:
+  Are there offline partitions (no leader)?
+    YES: Critical: restore the replica or follow the unclean election runbook
+    NO: Under-replicated only?
+      YES: Wait for catch-up; fix the lagging broker
+step: Check cluster health metrics @@ Defines severity @@ Metrics @@ Prometheus @@ kafka_server_replicamanager_underreplicatedpartitions, kafka_controller_kafkacontroller_offlinepartitionscount @@ Counts @@ Offline > 0 is critical; under-replicated > 0 needs attention @@ Severity known @@ Find broker
+step: Check the broker process and disk @@ Disk full and OOM are common causes @@ Brokers @@ kubectl, df @@ kubectl logs kafka-1 --tail=100; kubectl exec kafka-1 -- df -h /var/lib/kafka @@ Errors and disk use @@ Disk at 100% or OutOfMemory in logs @@ Cause @@ Free space/restart
+step: Verify replication state @@ Ensures safe recovery @@ Kafka tooling @@ kafka-topics @@ kafka-topics.sh --bootstrap-server $BS --describe --under-replicated-partitions @@ Partitions needing sync @@ The list shrinks as replicas catch up @@ Recovery progress @@ Wait
+cause: Disk full or storage failure @@ Logs show no space; broker offline @@ Disk fine @@ df, logs @@ Free space or expand fixes @@ Retention too long for disk
+cause: Resource exhaustion (heap, file handles, network) @@ OOM/too many open files in logs @@ Resources fine @@ Broker metrics @@ Tuning limits @@ Partition count growth
+cause: Operational change (rolling restart, reassignment, config) @@ Starts with a maintenance action @@ No change @@ Change log @@ Roll back @@ Concurrent restarts
+mit: Restore the broker, free disk, pause reassignments, throttle recovery @@ Recovery IO @@ None
+fix: infra @@ Capacity alarms for disk, RF=3 across racks, min.insync=2, rolling restarts one at a time
+fix: config @@ Retention sized to disk, quotas, controller redundancy
+ver: metric @@ Under-replicated and offline partitions at zero
+ver: recovery @@ Clients stable; lag drained
+prev: alert @@ Alert on under-replicated partitions and disk 70%
+prev: test @@ Broker kill drills
+prev: review @@ Runbooks for broker failure and disk full
+rel: kafka-producer-failures, k8s-node-pressure
+
+## kafka-partition-skew | Partition skew and hot partitions | kafka | 2 | common | advanced
+kw: partition skew, hot partition, key skew, uneven partitions, hot key, lag on one partition, partitioner, ordering key, too few partitions
+comps: Producer partitioner, Partitions, Consumers
+tech: Kafka
+sym.user: Some customers' events are delayed much more than others @@ Lag on specific partitions only
+sym.app: One consumer pegged while others are idle @@ Adding consumers does not help
+sym.logs: Slow processing on one consumer
+sym.metrics: Messages/bytes per partition highly uneven @@ Lag concentrated on a few partitions
+sym.traces: Same consumer instance slow
+sym.infra: One broker busier than others
+imp: Keys mapped to hot partitions @@ Partial @@ None @@ Moderate @@ Key-dependent
+flow: Producer>Partitioner:key=bigcustomer ; Partitioner>Partition3:always partition 3 ; Partition3>Consumer3:90% of load ; Consumer1>>Consumer1:idle
+flow.note: Parallelism is capped per partition. Skewed keys concentrate load on a few partitions regardless of consumer count.
+f5: Chart per-partition rates and lag @@ Which keys are hot? @@ Partitioner and key choice @@ Skew ratio @@ New large tenant, key change, partition count change @@ Consumer capacity per partition @@ Raise per-partition throughput; consider key salting where order permits
+tree:
+  Is one partition far above others in rate or size?
+    YES: Find the hot key and decide: salting, sub-keys, dedicated topic
+    NO: Is lag just on one partition due to a slow consumer or poison?
+      YES: See stuck consumer scenarios
+step: Compare partition sizes and rates @@ Quantifies skew @@ Kafka tooling @@ kafka-log-dirs / metrics @@ kafka-log-dirs.sh --bootstrap-server $BS --describe --topic-list orders | jq '.brokers[].logDirs[].partitions[] | {partition,size}' @@ Size per partition @@ One partition several times larger @@ Skew confirmed @@ Find key
+step: Sample keys on the hot partition @@ Reveals the hot key @@ Kafka tooling @@ console-consumer @@ kafka-console-consumer.sh --bootstrap-server $BS --topic orders --partition 3 --max-messages 2000 --property print.key=true | cut -f1 | sort | uniq -c | sort -rn | head @@ Key counts @@ A few keys dominate @@ Hot key known @@ Redesign
+step: Review the partitioning strategy @@ Order requirements limit options @@ Code @@ Review @@ grep -R "ProducerRecord\|partitioner" src/main @@ Key choice @@ Key is tenant id for all events @@ Evaluate order needs @@ Choose
+cause: Low-cardinality or dominant key @@ A few keys dominate partition traffic @@ Even key distribution @@ Key sampling @@ Better key or sub-keying @@ Big tenants
+cause: Custom or poor partitioner @@ Non-uniform hash @@ Default partitioner @@ Test hash distribution @@ Default or better hash @@ Changing keys changes order
+cause: Insufficient partitions for target parallelism @@ All partitions busy @@ Idle partitions @@ Compare to consumers @@ Increase partitions (with care for ordering) @@ Adding partitions rehashes keys
+mit: Increase consumer capacity for the hot partition or isolate the hot key to a dedicated topic @@ Complexity @@ Merge back
+fix: arch @@ Choose keys with high cardinality; salt hot keys when per-key order is not required; separate heavy tenants
+fix: config @@ Plan partition counts for peak parallelism
+ver: metric @@ Per-partition rates within a small band
+ver: load @@ Throughput scales with consumers
+prev: dashboard @@ Per-partition rate and lag
+prev: review @@ Key design review with order requirements
+prev: alert @@ Alert on partition skew
+rel: kafka-consumer-lag
+
+## kafka-ordering | Message ordering violations | kafka | 2 | occasional | advanced
+kw: ordering, out of order, message order, per-partition order, max.in.flight, retries reorder, parallel consumers, async processing order, key ordering, event ordering
+comps: Producers, Partitions, Consumers
+tech: Kafka, Spring Kafka
+sym.user: State goes backwards: an old update overwrites a new one @@ "Cancelled" processed before "Created"
+sym.app: Consumers apply events in a different order than created @@ Entity ends in a wrong state
+sym.logs: Event versions arriving descending @@ Update for unknown entity
+sym.metrics: Out-of-order event counter; state mismatches
+sym.traces: Later event handled first
+sym.infra: Retries or rebalances before the violation
+imp: Customers and data accuracy @@ Looks healthy @@ Wrong state @@ High @@ Specific entities
+flow: Producer>Partition1:event v1 ; Producer>Partition2:event v2 (different key) ; Consumer>Sink:v2 processed ; Consumer>Sink:v1 processed (overwrites)
+flow.note: Kafka orders records only within a partition. Different keys or partitions, async consumer processing and producer retries without idempotence can reorder.
+f5: Which entity and which events are out of order? @@ Same key? @@ Producers' keys, retry settings, consumer concurrency @@ Version gaps @@ New key scheme, async handlers, retries @@ Multiple producers for the same entity @@ Add version guards; fix keying
+tree:
+  Do the related events share the same key and partition?
+    NO: Fix keying: all events of an entity must share the key
+    YES: Does the consumer process one partition in parallel (async)?
+      YES: Limit to one in-flight per key or sequence
+      NO: Producer retry reordering: enable idempotence
+step: Check the keys and partitions of related events @@ Same entity must map to one partition @@ Kafka tooling @@ console-consumer @@ kafka-console-consumer.sh --bootstrap-server $BS --topic orders --from-beginning --property print.key=true --property print.partition=true | grep order-123 @@ Partition and key per event @@ Different partitions mean no order guarantee @@ Key issue @@ Fix key
+step: Inspect consumer concurrency @@ Parallel handling inside a partition breaks order @@ Code @@ grep @@ grep -R "concurrency\|@Async\|parallelStream\|CompletableFuture" src/main | head @@ Concurrency usage @@ Async hand-off after poll without per-key serialisation @@ Parallelism found @@ Serialise per key
+step: Check producer retry and in-flight settings @@ Retries can reorder without idempotence @@ Producer config @@ config @@ grep -R "max.in.flight\|enable.idempotence" src/main/resources @@ Values @@ max.in.flight > 1 with retries and no idempotence reorders @@ Config gap @@ Enable idempotence
+cause: Events of one entity use different keys or topics @@ Related events on different partitions @@ Same key @@ Check keys @@ Consistent keys fix @@ Compound events
+cause: Parallel or async processing within a partition @@ Handler concurrency without per-key ordering @@ Sequential handler @@ Code review @@ Per-key queues fix @@ Throughput trade-off
+cause: Producer retry reordering @@ Out-of-order within a partition after retries @@ Idempotence enabled @@ Config @@ Idempotent producer @@ Multiple producers racing
+mit: Apply version checks (ignore stale) and replay affected entities @@ Dropped stale events @@ None
+fix: code @@ Consistent keys per entity, sequence/version numbers with stale-event rejection, per-key serial processing
+fix: config @@ enable.idempotence=true; max.in.flight ≤ 5 with idempotence
+ver: regression @@ Replay test shows entities converge to the right state
+ver: metric @@ Out-of-order counter zero
+prev: test @@ Order-sensitive scenario tests
+prev: review @@ Event design with version fields
+prev: alert @@ Alert on stale-event rejections
+rel: data-lost-update, data-eventual-consistency
+
+## kafka-serialization-errors | Serialization and schema compatibility errors | kafka | 2 | common | intermediate
+kw: SerializationException, deserialization error, schema registry, Avro, Protobuf, JSON, schema evolution, compatibility, Unknown magic byte, ClassCastException, type headers, trusted packages
+comps: Producers, Consumers, Schema registry
+tech: Kafka, Avro, Protobuf, Schema Registry, Jackson
+sym.user: Events stop being processed after a producer deploy @@ Some consumers fail on new events
+sym.app: Consumers cannot decode records @@ Poison messages accumulate
+sym.logs: SerializationException: Error deserializing Avro message for id 42 @@ Unknown magic byte! @@ IllegalArgumentException: The class 'x.Order' is not in the trusted packages @@ Schema being registered is incompatible
+sym.metrics: Consumer error rate up; DLQ growth; lag on partitions
+sym.traces: Failed consumer spans
+sym.infra: Recent producer or consumer deployment
+imp: Consumers of the topic @@ Partial to full @@ Delayed or dead-lettered @@ High @@ Topic-wide
+flow: Producer>Registry:register schema v2 ; Producer>Topic:publish v2 ; Consumer>Registry:fetch schema ; Consumer!>Consumer:v1 reader cannot read v2 ; Consumer>>Topic:stuck or DLQ
+flow.note: Producers and consumers deploy independently. Without enforced compatibility, a change on one side breaks the other.
+f5: Read the exact exception and offset @@ Which producer version wrote it? @@ Schema and class definitions @@ Failing offsets @@ Producer deploy, schema change, type headers @@ Other consumers of the topic @@ Pause the producer or roll back; DLQ failing records
+tree:
+  Does the error mention schema id or compatibility?
+    YES: Schema evolution problem: check compatibility mode and versions
+    NO: Does it mention classes/trusted packages/type headers?
+      YES: Configure type mapping or disable type headers
+      NO: Unknown magic byte: the wrong serializer on one side
+step: Read the failing record and error @@ Finds the format and schema version @@ Consumer logs and Kafka @@ console-consumer @@ kafka-console-consumer.sh --bootstrap-server $BS --topic orders --partition 3 --offset 777 --max-messages 1 | xxd | head @@ Raw bytes @@ Leading 0x00 plus a schema ID means Avro/Protobuf registry format; JSON starts with { @@ Format known @@ Match config
+step: Check schema versions and compatibility @@ Incompatible evolution is the usual cause @@ Schema registry @@ curl @@ curl -s $SR/subjects/orders-value/versions; curl -s $SR/config/orders-value @@ Version list and compatibility mode @@ NONE or missing compatibility lets breaking changes in @@ Policy gap @@ Set BACKWARD/FULL
+step: Compare producer and consumer definitions @@ Differences show the break @@ Code @@ diff @@ diff old-schema.avsc new-schema.avsc @@ Changed fields @@ Removed or retyped fields without defaults break readers @@ Breaking change @@ Revert/add defaults
+cause: Breaking schema change without compatibility @@ Incompatible field changes @@ Compatible changes @@ Schema diff @@ Compatible evolution or versioned topic @@ Removing required fields
+cause: Mismatched serializer/deserializer or type headers @@ Magic byte or class not trusted @@ Same config @@ Compare configs @@ Align serdes and type mapping @@ Mixed producers
+cause: Producer wrote invalid or unexpected data @@ Single bad producer/client @@ All producers valid @@ Inspect records @@ Fix producer @@ Test tools
+mit: Roll back the producer or schema; send failing records to a DLQ @@ Reprocess later @@ None
+fix: config @@ Enforce compatibility in the schema registry; ErrorHandlingDeserializer; explicit type mapping instead of class-name headers
+fix: code @@ Additive changes with defaults; consumer-first rollouts; contract tests
+ver: metric @@ Deserialization errors zero; lag normal
+ver: regression @@ Contract tests pass for old and new versions
+prev: test @@ Schema compatibility checks in CI
+prev: review @@ Event schema review process
+prev: alert @@ Alert on deserialization error rate
+rel: kafka-poison-message, deploy-backward-compat
+
+## kafka-offset-problems | Offset resets, commits and unexpected replays | kafka | 2 | occasional | advanced
+kw: offset, auto.offset.reset, offset out of range, offsets reset, replayed events, reprocessing, committed offset, consumer group reset, retention expired, OffsetOutOfRangeException, seek
+comps: Consumer group offsets, Retention
+tech: Kafka, Spring Kafka
+sym.user: Old events reappear or recent events are skipped @@ Everything is reprocessed after a deploy
+sym.app: The consumer starts from the beginning or the end unexpectedly @@ Huge replay and DB load
+sym.logs: Resetting offset for partition ... to position FetchPosition @@ OffsetOutOfRangeException @@ Committed offset ... out of range
+sym.metrics: Lag jumps to millions or to zero suddenly; consume rate spike
+sym.traces: Bursts of old messages
+sym.infra: Group ID change, offset retention expiry, topic recreation
+imp: Downstream systems @@ Degradation or silent skip @@ Duplicates or lost events @@ High @@ Group-wide
+flow: Consumer>Broker:resume at committed offset 5000 ; Broker!>Consumer:out of range (retention deleted) ; Consumer>Broker:auto.offset.reset=earliest ; Broker>>Consumer:replay all ; Consumer>Sink:duplicates flood
+flow.note: auto.offset.reset applies only when there is no valid committed offset. Group-ID changes, expired offsets and topic recreation trigger it.
+f5: Did the group ID, topic or retention change? @@ Replay or skip? @@ Consumer config, topic config @@ Offsets before and after @@ Config change, long outage, topic recreation @@ Sink's ability to handle replays @@ Throttle replays; protect sinks; set the right offset deliberately
+tree:
+  Did consumers start from the beginning (replay) or the end (skip)?
+    YES: Check group ID, offset retention and auto.offset.reset
+    NO: Offsets rewound by manual reset or seek?
+      YES: Audit operations and restore the correct position
+step: Inspect the group's committed offsets @@ Shows where it resumed @@ Kafka tooling @@ consumer-groups @@ kafka-consumer-groups.sh --bootstrap-server $BS --describe --group g @@ Offsets and lag @@ Offsets at 0 or equal to log end indicate a reset @@ Reset direction @@ Why
+step: Check offset retention and topic age @@ Expired offsets or deleted segments cause resets @@ Kafka config @@ kafka-configs @@ kafka-configs.sh --bootstrap-server $BS --describe --entity-type topics --entity-name orders @@ retention.ms and others @@ Retention shorter than the outage or idle period @@ Retention cause @@ Increase
+step: Audit config and operations changes @@ A group.id change starts a new group @@ Config and deploy history @@ git log @@ git log -p -S "group-id" -- src/main/resources | head -40 @@ Diffs @@ New group ID or reset command @@ Change located @@ Restore
+cause: Group ID changed or group deleted @@ New group has no offsets @@ Same group @@ Deploy history @@ Restore ID or set offsets @@ Environment-specific IDs
+cause: Offsets expired (offsets.retention) or segments deleted before consumption @@ OffsetOutOfRange; long outage @@ Recent commits @@ Check retention and downtime @@ Longer retention; faster recovery @@ Compaction aside
+cause: Manual reset or auto.offset.reset policy mismatch @@ Reset tool/admin action; wrong policy @@ No manual actions @@ Audit logs @@ Correct policy and procedure @@ Policy should fit data semantics
+mit: Pause consumers, set offsets deliberately (to timestamp), throttle replays and protect sinks @@ Delay @@ None
+fix: config @@ Stable group IDs, correct auto.offset.reset (earliest for must-process data), retention longer than worst outage
+fix: code @@ Idempotent sinks tolerating replays; replay tooling
+ver: metric @@ Lag and offsets as expected; no unexpected resets
+ver: recovery @@ Sink data reconciled
+prev: review @@ Runbook for offset operations with approval
+prev: alert @@ Alert on large lag jumps and offset resets
+prev: test @@ Replay tests
+rel: kafka-message-loss, kafka-duplicate-processing

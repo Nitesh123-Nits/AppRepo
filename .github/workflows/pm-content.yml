@@ -1,0 +1,23 @@
+name: Production Mastery content check
+
+# Rebuilds js/content.js from the text DSL in tools/content (validates every scenario, command and simulation)
+# and fails if the committed js/content.js is stale.
+on:
+  push:
+    paths: ['apps/production-mastery/**', '.github/workflows/pm-content.yml']
+  pull_request:
+    paths: ['apps/production-mastery/**']
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - name: Build and validate content
+        run: node apps/production-mastery/tools/build.mjs
+      - name: content.js is up to date
+        run: git diff --exit-code -- apps/production-mastery/js/content.js
+      - name: Scripts parse
+        run: for f in apps/production-mastery/js/*.js apps/production-mastery/sw.js; do node --check "$f"; done

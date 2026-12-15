@@ -1,0 +1,521 @@
+## api-http-4xx-client-errors | HTTP 400/405/415/422 surge after a client or API change | api | 3 | common | beginner
+kw: 400, bad request, 405, method not allowed, 415, unsupported media type, 422, HttpMessageNotReadableException, MethodArgumentNotValidException, JSON parse error, validation failed, contract mismatch
+comps: Client app, API gateway, Controller, Validation layer
+tech: Spring Boot, Jackson, Bean Validation, OpenAPI
+sym.user: Forms or screens fail with a generic error right after a mobile or web release @@ Only some app versions, tenants or partners are affected
+sym.app: Controller method is never invoked: rejection happens in message conversion or validation @@ The same request shape fails every time (deterministic), unlike a flaky 5xx
+sym.logs: HttpMessageNotReadableException: JSON parse error: Cannot deserialize value of type `java.time.LocalDate` @@ MethodArgumentNotValidException: Validation failed for argument [0] ... must not be null @@ HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported @@ HttpMediaTypeNotSupportedException: Content-Type 'text/plain' is not supported
+sym.metrics: http_server_requests_seconds_count{status="400"} jumps while 5xx stays flat @@ Latency is normal because requests fail fast
+sym.traces: Traces end at the dispatcher or filter span with no service-layer spans
+sym.infra: No pod, CPU or memory anomaly
+imp: Users on the affected client version, or an integration partner @@ Partial: affected operations fail, the rest work @@ None, nothing is written @@ Possible: failed sign-ups or checkouts for the cohort @@ Partial, often 100% of one client version
+flow: Client>Gateway:POST /orders ; Gateway>Service:forward ; Service!>Service:Jackson or validation rejects ; Service>>Gateway:400 + error body ; Gateway>>Client:400
+flow.note: A 4xx is the server saying the request is wrong. Your job is to find out which side changed the contract.
+f5: Is the 400 rate really above baseline, and is it all 400s or one status? @@ Group by User-Agent, app version, tenant and endpoint @@ Gateway and the one service that owns the endpoint @@ 4xx share of traffic vs same hour last week @@ Client release, API deploy, OpenAPI/schema change, gateway rule change @@ None involved: validation fails before any dependency is called @@ If a recent client release is the cause, ship a server-side tolerance fix or hold the rollout; rolling back the API rarely helps
+tree:
+  Did the 4xx start exactly at a client release or an API deploy?
+    YES: Diff the request shape against the contract (names, types, enums, required fields, headers)
+    NO: Is it concentrated in one client version, tenant or User-Agent?
+      YES: That cohort sends a different payload: capture one failing request body
+      NO: Is it one endpoint?
+        YES: Check validation rules and recent @Valid / DTO changes on that endpoint
+        NO: Check gateway/WAF rules and size or header limits
+step: Find the dominant 4xx and the exact reason @@ Every 400 has a specific parser or validator message; the rate alone tells you nothing @@ Application logs filtered by status and exception @@ Loki/Kibana or kubectl logs @@ {app="orders"} |= "HttpMessageNotReadableException" | pattern `<_> <msg>` @@ A small set of repeating messages naming a field and a type @@ Group by message: the top message is your lead; a vague message means error details are being swallowed @@ One message accounts for most failures and names a field @@ Reproduce with that field and a captured payload
+step: Segment by client version and endpoint @@ Contract breaks are almost always tied to one producer @@ Access logs / metrics labels @@ Prometheus, Grafana @@ sum by (uri, status) (rate(http_server_requests_seconds_count{status=~"4.."}[5m])) @@ One uri and one app version carry the errors @@ If every version fails, suspect the server change; if only new versions fail, suspect the client @@ One cohort fails: the contract differs for that cohort @@ Capture a failing body from the gateway or client logs
+step: Replay the failing request against a healthy and a failing environment @@ Confirms the server validation rejects the payload, not an intermediary @@ Terminal or API client @@ curl @@ curl -si -X POST https://api.example.com/orders -H 'Content-Type: application/json' -d @failing.json @@ HTTP 400 with the same error body, or 200 on the older version @@ Compare with the last known-good payload; diff the JSON @@ Reproduced: the contract change is confirmed @@ Decide: make server tolerant (preferred) or fix the client
+cause: Client sends a changed payload (renamed field, type or enum value) @@ Failures start with a client release; one User-Agent; message names the field @@ All client versions fail equally, or failures predate the release @@ Group by app version; replay old and new payloads @@ Old payload returns 200, new returns 400 with the field named @@ Mobile staged rollouts: only the new version is affected, which can look like a small incident
+cause: Server tightened validation or changed the DTO (breaking contract change) @@ Failures start at an API deploy; old clients that used to work now fail @@ Failures only appear for clients that were updated recently @@ Diff the DTO, validation annotations and OpenAPI between releases @@ Revert the DTO change in a test environment and the request passes @@ Strict Jackson settings (FAIL_ON_UNKNOWN_PROPERTIES) turned on by a dependency upgrade
+cause: Gateway, WAF or proxy rule rejecting traffic (header, size or method) @@ 4xx appears at the edge, never reaches the service; gateway logs show the rule @@ Service access logs show the same requests arriving @@ Compare gateway and service request counts @@ Gateway access log names the rejecting rule or limit @@ 413 and 431 are limits; 405 can be a route configured for GET only
+mit: Make the server accept the old and new shapes (alias the field, default the missing value) behind a hotfix @@ Wider acceptance can let bad data in; keep validation on the fields that matter @@ Redeploy the previous artifact
+mit: Pause the staged rollout of the client release @@ Delays the feature for everyone on the new version @@ Resume the rollout
+fix: code @@ Version the contract and add backward-compatible parsing (@JsonAlias, defaults, ignore unknown properties on inbound DTOs)
+fix: code @@ Return structured error bodies (field, code, trace ID) so clients and support can see why a request was rejected
+fix: arch @@ Add consumer-driven contract tests (Pact or Spring Cloud Contract) to the build for every client that calls the API
+ver: metric @@ 4xx ratio returns to its baseline and stays there for two traffic peaks
+ver: log @@ The dominant exception message disappears from logs
+ver: regression @@ Contract tests pass for the old and the new client version
+prev: alert @@ Alert on 4xx ratio per endpoint and per client version, not just 5xx
+prev: test @@ Contract tests in CI for each supported client version
+prev: review @@ Treat any DTO, enum or validation change as an API change: require a compatibility note
+rel: api-http-401-403, api-http-404-routing, deploy-backward-compat
+
+## api-http-401-403 | HTTP 401/403 spike: authentication or authorization failures | api | 2 | common | intermediate
+kw: 401, 403, unauthorized, forbidden, token expired, invalid token, JWT, JWKS, key rotation, clock skew, OAuth2, access denied, AccessDeniedException, insufficient scope
+comps: Client, API gateway, Identity provider (IdP), Resource server, Secrets/keys
+tech: Spring Security, OAuth2/OIDC, JWT, Keycloak/Auth0/Cognito
+sym.user: Users are suddenly logged out or see “access denied” on screens that worked yesterday @@ Service-to-service calls fail between systems that were healthy
+sym.app: 401 means identity unproven (missing, expired or unverifiable token); 403 means identity proven but not allowed @@ Requests fail in the security filter chain before reaching controllers
+sym.logs: Jwt expired at 2026-12-16T05:30:00Z @@ An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature @@ Invalid issuer / aud claim mismatch @@ AccessDeniedException: Access Denied (missing role or scope) @@ Failed to retrieve JWKS from https://idp/.well-known/jwks.json
+sym.metrics: 401 or 403 count steps up at one timestamp @@ Token endpoint call rate or latency up @@ Normal CPU and latency otherwise
+sym.traces: Short traces that end at the security filter; token/JWKS fetch spans may be slow or failing
+sym.infra: Nothing unusual, but clocks may be skewed on some nodes
+imp: Every authenticated user, or one role or partner @@ Complete for authenticated flows, public pages still work @@ Low: nothing is exposed; the danger is the reverse (403 turned into 200) @@ High if login or checkout is blocked @@ Often 100% of authenticated traffic
+flow: Client>Gateway:Bearer token ; Gateway>Service:forward ; Service>IdP:fetch JWKS (cached) ; IdP>>Service:signing keys ; Service!>Service:signature or claim check fails ; Service>>Client:401/403
+flow.note: Resource servers cache the IdP signing keys. A key rotation or IdP outage makes valid tokens look invalid.
+f5: Confirm with a fresh login and a fresh token: does a new token also fail? @@ All users, one role, one client, or machine-to-machine only? @@ Gateway, resource servers, the IdP @@ 401 and 403 rate vs normal and vs token lifetime @@ IdP key rotation, config, clock changes, new scopes or roles, secret rotation @@ IdP availability, JWKS endpoint, user store or LDAP @@ If the IdP or a rotated secret is at fault, fix or revert it first; do not disable auth to restore traffic
+tree:
+  401 or 403?
+    YES: 401: Is the token expired, malformed or not verifiable?
+      YES: Decode it (claims, exp, iss, aud, kid) and compare to server config
+      NO: Is the Authorization header arriving (gateway stripping it)?
+    NO: 403: Does the principal have the required role or scope?
+      YES: Check method-security expressions and policy changes
+      NO: Check token claims against role mapping; a changed claim name often drops all roles
+step: Decode a failing token and read its claims @@ Most auth incidents are visible in iss, aud, exp, kid and scope @@ A captured Authorization header (never in a ticket) @@ jwt.io offline, or jq @@ echo $TOKEN | cut -d. -f2 | base64 -d 2>/dev/null | jq '{iss,aud,exp,iat,scope,roles}' @@ Claims you expect, exp in the future, iss equal to the configured issuer @@ exp in the past means expiry or clock skew; wrong iss or aud means misconfiguration or a new tenant @@ Claim mismatch found @@ Compare with resource server settings
+step: Check the signing key and the JWKS fetch @@ A rotated key not yet cached (or a failing JWKS endpoint) rejects every token @@ Resource server logs and the IdP JWKS URL @@ curl, application logs @@ curl -s https://idp.example.com/.well-known/jwks.json | jq '.keys[].kid' @@ A list of kids that includes the kid in the failing token header @@ Token kid missing from JWKS means the IdP rotated and the cache is stale, or the wrong issuer is configured @@ kid not found @@ Refresh the key cache or fix the issuer
+step: Check clocks and token lifetime @@ Skew of even 60 seconds causes premature "expired" and "not yet valid" errors @@ Nodes and IdP @@ chronyc, date @@ chronyc tracking && date -u @@ Offset of milliseconds @@ Seconds of offset break JWT exp and nbf checks @@ Clock skew on some nodes only @@ Fix NTP; allow a small clock-skew tolerance
+cause: Signing key rotated or JWKS unreachable @@ All tokens fail at the same moment; log mentions signature or JWKS; token kid absent from cache @@ Only some users fail, or tokens verify elsewhere @@ Compare token kid with the JWKS; test the JWKS URL from a failing pod @@ Refreshing key cache fixes it immediately @@ A JWKS fetch blocked by egress or proxy looks the same
+cause: Clock skew or short token lifetime @@ Errors cluster on specific nodes; messages say expired or not yet valid @@ Errors are uniform across nodes @@ Compare node time to NTP; inspect exp − iat @@ Errors vanish after time sync @@ Token refresh bug in the client that sends an expired token
+cause: Role or claim mapping changed (403) @@ 403 only; roles claim renamed or removed; new IdP config @@ Principal still has the claim the app expects @@ Print the authorities Spring builds from the token @@ Restoring the mapping restores access @@ Cached sessions hide the problem until they expire
+mit: Refresh or restart the key cache on resource servers (rolling) @@ Brief capacity dip during restarts @@ None needed
+mit: Roll back the IdP or mapping change that dropped roles @@ Re-opens whatever the change fixed @@ Redo the change with a fix
+fix: config @@ Make key sources cache with background refresh and a fallback to the last good keys; tolerate unknown kid by refreshing once
+fix: code @@ Add explicit clock-skew tolerance in the JWT validator and log the reason for every rejection without logging the token
+fix: arch @@ Treat IdP as a dependency: health-check it, set timeouts on JWKS calls and keep serving cached keys during outages
+ver: metric @@ 401 and 403 rates return to baseline; token endpoint latency normal
+ver: log @@ No more JWKS or signature errors; successful decode logged at debug on a canary
+ver: recovery @@ A full login, refresh and service-to-service call works end to end
+prev: alert @@ Alert on 401/403 ratio per client and on JWKS fetch failures
+prev: test @@ Integration test that rotates keys against a stub IdP
+prev: review @@ Runbook for key rotation with an overlap period so old and new keys coexist
+
+## api-http-404-routing | HTTP 404 after a deploy or routing change | api | 3 | common | beginner
+kw: 404, not found, NoHandlerFoundException, NoResourceFoundException, route, routing, context path, ingress path, rewrite, base path, gateway route
+comps: Ingress/gateway, Service, Controller mappings, Service discovery
+tech: Spring Boot, Spring Cloud Gateway, NGINX Ingress, Kubernetes
+sym.user: Pages or API calls that worked now return “Not Found” @@ Only some paths or a new API version fail
+sym.app: Request reaches the wrong service, or reaches the right one with the wrong path @@ Actuator health is fine, business endpoints 404
+sym.logs: No mapping found for HTTP request / NoResourceFoundException: No static resource v2/orders @@ Gateway: Route not matched, no predicate matched @@ NGINX access log shows 404 from the default backend
+sym.metrics: http_server_requests{status="404"} rises for specific uris @@ Gateway route hit counts drop to zero for one route
+sym.traces: Trace stops at the gateway or default backend; the service span is absent
+sym.infra: Ingress rules or Service selector changed; endpoints list empty or wrong
+imp: Users of the affected path or API version @@ Partial @@ None @@ Moderate if it is a revenue path @@ Partial
+flow: Client>Ingress:GET /api/v2/orders ; Ingress>Gateway:rewrite path ; Gateway>Service:/orders ; Service!>Service:no handler mapping ; Service>>Client:404
+flow.note: Every layer may rewrite the path: ingress rewrite, gateway StripPrefix, context-path, controller mapping. One extra or missing prefix gives 404.
+f5: Is the 404 returned by your app, by the gateway, or by a default backend? @@ One path, one version, one host, or everything? @@ Ingress, gateway, service, controller @@ Requests per route vs last week @@ Ingress/route change, context-path, controller @RequestMapping, API version @@ Service endpoints and DNS resolve correctly @@ Revert the routing or config change if it correlates
+tree:
+  Who generated the 404 (response headers, body, access logs)?
+    YES: Default backend or ingress: Check host, path, pathType and rewrite rules
+    NO: Gateway: Check route predicates, StripPrefix and discovery
+      YES: App: Check controller mapping, context-path and version prefix
+step: Identify which layer returned the 404 @@ Each layer has a distinct body, header or log @@ Response headers and access logs @@ curl -v, ingress logs @@ curl -sv https://api.example.com/api/v2/orders -o /dev/null @@ Server and body style of the 404 (NGINX default, Spring JSON, gateway) @@ NGINX default page means no ingress rule matched; Spring JSON means your app saw the request @@ Layer identified @@ Inspect that layer's routing config
+step: Compare the path at each hop @@ A single missing StripPrefix or extra context-path is the usual culprit @@ Gateway and service access logs @@ kubectl logs, kubectl describe ingress @@ kubectl describe ingress orders && kubectl logs deploy/gateway --tail=50 @@ Rules show host, path and backend; logs show the path as received @@ The path in the service log differs from the controller mapping @@ Mismatch found @@ Fix rewrite or mapping
+step: Verify service endpoints and selectors @@ A selector typo leaves the Service with no pods behind it @@ Kubernetes @@ kubectl @@ kubectl get endpoints orders -o wide @@ A list of pod IPs @@ Empty endpoints means label selector or readiness issues @@ No endpoints @@ Compare Service selector with pod labels
+cause: Path rewrite, prefix or context-path mismatch @@ Service log shows a path the controller does not map; started at a routing change @@ The same path works when called directly on the pod @@ curl the pod IP with the expected path @@ Direct call 200, through gateway 404 @@ Old and new routes both match; order decides the winner
+cause: Ingress or gateway rule not matching (host, pathType, version) @@ NGINX default backend responds; rule shows different host or Prefix vs Exact @@ Ingress logs show the request reaching the right backend @@ kubectl describe ingress; test with the Host header @@ Adding the right rule fixes it @@ Multiple ingress controllers claim the same class
+cause: Service selector or discovery returns nothing @@ Endpoints empty or pointing at other pods; service registry lacks the instance @@ Endpoints populated and healthy @@ kubectl get endpoints; registry UI @@ Fixing labels or readiness repopulates endpoints @@ Pods not ready look like missing routes
+mit: Revert the routing change (ingress, gateway or context-path) @@ Undoes whatever the change delivered @@ Re-apply once fixed
+fix: config @@ Keep routing config next to the code, tested by a route-level integration test, and review rewrites as API changes
+fix: code @@ Version APIs with explicit @RequestMapping prefixes and avoid relying on per-environment context-path
+ver: metric @@ 404 rate for the path returns to normal; route hit counts recover
+ver: regression @@ Smoke test hits every public route through the ingress
+prev: test @@ Synthetic checks per public route through the real edge
+prev: alert @@ Alert on 404 rate per route and on zero-traffic routes
+prev: review @@ Review ingress and gateway changes with the path-rewrite table in the PR
+rel: api-http-4xx-client-errors, k8s-ingress-failure
+
+## api-http-500 | HTTP 500 spike: unhandled exceptions after a deploy | api | 1 | common | beginner
+kw: 500, internal server error, unhandled exception, NullPointerException, ClassCastException, regression, deploy, stack trace, error rate, exception handler
+comps: Controller, Service layer, Database, Downstream clients, Config
+tech: Spring Boot, Java, Logging, Micrometer
+sym.user: Errors on critical actions, error pages or retries that fail @@ Failures may be 100% for a feature or a small percentage overall
+sym.app: Uncaught exception escapes the controller and Spring returns 500 @@ The same input fails repeatedly, or only when a dependency is in a certain state
+sym.logs: java.lang.NullPointerException: Cannot invoke "String.length()" because "x" is null @@ org.springframework.dao.DataIntegrityViolationException @@ Caused by: java.net.SocketTimeoutException: Read timed out @@ Request processing failed; nested exception is ...
+sym.metrics: http_server_requests_seconds_count{status="500"} rises; error ratio above SLO @@ Exception counters (resilience4j, custom) jump
+sym.traces: Spans marked as error; the failing span points at a specific method or client
+sym.infra: Pod restarts only if the exception is fatal
+imp: Everyone using the failing endpoint @@ Partial to complete for that feature @@ Possible if a half-completed write fails midway @@ High if it is a money path @@ Often one feature, sometimes all
+flow: Client>Controller:POST /checkout ; Controller>Service:placeOrder ; Service>DB:insert ; DB>>Service:ok ; Service!>Service:NPE in pricing ; Controller>>Client:500
+flow.note: A 500 is a bug or an unhandled failure. Always ask what changed, and whether the failure is in your code or a dependency.
+f5: Is the 500 rate above baseline and which endpoints? @@ All traffic or one endpoint, tenant or input shape? @@ The service that logged the exception, then its callers @@ 5xx ratio against the last 7 days at the same hour @@ Deploys, config, feature flags, dependency upgrades, data changes @@ Database, downstream APIs, cache, secrets @@ If the first error timestamp matches a deploy, roll back now and investigate afterwards
+tree:
+  Did the first 500 coincide with a deploy, config or flag change?
+    YES: Roll back or disable the flag; then diff the change
+    NO: Is there one dominant exception type in the logs?
+      YES: Read the stack trace's first application frame
+      NO: Is a dependency failing (DB, downstream, cache)?
+        YES: Follow the dependency: see its scenario
+        NO: Look at input data or time-based triggers (null fields, dates, certs)
+step: Find the dominant exception and its first application frame @@ The top exception tells you where to look; the first frame in your package tells you what failed @@ Central logs @@ Kibana/Loki or kubectl logs @@ kubectl logs deploy/orders --since=15m | grep -E 'ERROR|Exception' | sed 's/[0-9a-f-]\{36\}/<id>/g' | sort | uniq -c | sort -rn | head @@ A ranked list; one pattern should dominate @@ A single pattern means a single bug; many patterns mean a shared dependency @@ One exception dominates @@ Open the stack trace and the code at that frame
+step: Align the first error with change events @@ Correlation with a deploy is the fastest route to a fix @@ Deploy history and metrics @@ kubectl, CI/CD dashboard, Grafana annotations @@ kubectl rollout history deploy/orders && kubectl get deploy orders -o jsonpath='{.metadata.annotations}' @@ Revision timestamps next to the first error @@ Error start within minutes of a revision is nearly conclusive @@ Deploy correlates @@ Roll back, then diff
+step: Look at the failing trace and request @@ Shows the exact input and dependency state @@ Tracing UI @@ Tempo, Jaeger @@ traceID from error response or log @@ A trace with the failing span highlighted @@ Failure inside a client span points at a dependency; inside your code points at logic @@ Pinpointed span @@ Reproduce locally with the same payload
+cause: Regression in the new release (NPE, mapping, edge case) @@ Starts at deploy; one stack trace; new code at the top frame @@ Present before the deploy or only for old pods @@ Compare old and new pod error rates; diff the release @@ Rolling back stops the errors @@ Data that only some customers have makes it look partial
+cause: Dependency failure surfacing as 500 @@ Root of the stack shows SocketTimeout, SQLException, 5xx from a client @@ Dependency healthy and fast @@ Check dependency dashboards and traces for the same time @@ Dependency recovery ends the errors @@ Your own retries can hide then amplify the dependency problem
+cause: Bad or unexpected data or configuration @@ Fails for specific records, tenants or after a config change @@ Same code works on other inputs @@ Find the failing request IDs and inspect their data @@ Fixing the data or config removes the failures @@ A missing environment variable looks like random NPEs
+mit: Roll back to the previous release or disable the feature flag @@ Loses the new release's fixes and features @@ Re-deploy once fixed
+mit: Add a targeted guard (default value, circuit breaker or fallback) and redeploy fast @@ Rushed code can introduce new bugs @@ Roll back the hotfix
+fix: code @@ Fix the defect and add a regression test reproducing the failing input; return typed 4xx for client errors, not 500
+fix: code @@ Centralise error handling with @ControllerAdvice, log a correlation/trace ID and never leak stack traces to clients
+fix: arch @@ Use canary or progressive delivery with automatic rollback on error-rate regression
+ver: metric @@ 5xx ratio back to baseline for at least one peak; no new error pattern
+ver: trace @@ Compare traces of the same operation before and after: failing span now succeeds
+ver: regression @@ New test fails on the old build and passes on the fix
+prev: alert @@ SLO burn-rate alert on 5xx ratio and a per-deploy error-rate check
+prev: test @@ Null and boundary tests for new DTO fields; contract tests for dependencies
+prev: review @@ Review checklist: nullability, error mapping, timeouts, feature-flag defaults
+rel: api-http-502-503, api-http-504, deploy-rolling-problems
+
+## api-http-502-503 | HTTP 502/503 from the gateway or load balancer | api | 1 | common | intermediate
+kw: 502, 503, bad gateway, service unavailable, upstream connect error, no healthy upstream, upstream prematurely closed, connection refused, readiness, load balancer, 502 Bad Gateway, 503 Service Unavailable
+comps: Load balancer, API gateway/ingress, Service, Pods
+tech: NGINX, Envoy, Kubernetes, AWS ALB, Spring Boot
+sym.user: Bursts or sustained "Bad Gateway" and "Service Unavailable" pages @@ Some retries succeed
+sym.app: Gateway cannot get a valid response from the upstream: connection refused, reset or no healthy endpoints @@ App logs may show nothing because requests never arrive
+sym.logs: upstream prematurely closed connection while reading response header @@ connect() failed (111: Connection refused) while connecting to upstream @@ no healthy upstream @@ Envoy: upstream connect error or disconnect/reset before headers. reset reason: connection termination
+sym.metrics: Gateway 5xx up; backend healthy-host count drops @@ Pod ready count lower than desired @@ Connection errors and resets up
+sym.traces: Trace exists at the gateway only; no span in the service
+sym.infra: Pods restarting, not ready or terminating during rollouts; HPA scaling or node drain
+imp: Users of the service behind the gateway @@ Partial or complete @@ None directly @@ High @@ Depends on how many pods are unhealthy
+flow: Client>LB:GET /api ; LB>Gateway:forward ; Gateway!>Pod:connect refused or reset ; Gateway>Pod2:retry ; Gateway>>Client:502 or 503
+flow.note: 502 means the upstream sent an invalid response or closed early. 503 means no upstream is available or it is overloaded or shedding load.
+f5: Gateway 5xx vs app 5xx: who is returning the status? @@ Which routes, which upstreams, which AZs? @@ Load balancer, gateway, service, pods @@ Healthy hosts now vs before @@ Deploy or scale event, probe or config change, node drain @@ Pod readiness, DB or dependency that gates readiness @@ Scale up healthy capacity or roll back; avoid restarting everything at once
+tree:
+  Are there healthy endpoints behind the Service?
+    NO: Why not ready? Probe failures, crash loops, OOM, image pull, scheduling
+    YES: Are connections being reset mid-request?
+      YES: Keep-alive and idle-timeout mismatch, or app closing sockets (shutdown, crash)
+      NO: Is the upstream overloaded (queues, thread pool, CPU)?
+        YES: Load shedding: scale out, reduce load, find the bottleneck
+        NO: Check TLS, protocol (HTTP/2), header or body-size limits
+step: See who returns the 5xx and what the upstream state is @@ Separates a gateway-level problem from an application one @@ Gateway metrics and logs @@ Grafana, kubectl @@ kubectl get endpoints orders && kubectl get pods -l app=orders @@ A list of ready pod IPs and Running pods @@ Few or zero ready endpoints explains 503; plenty of ready endpoints suggests connection-level 502 @@ Endpoints missing @@ Describe the unready pods
+step: Read gateway error logs for the failure mode @@ The wording distinguishes refused, reset, timeout and no-upstream @@ NGINX/Envoy/ALB logs @@ kubectl logs, ALB access logs @@ kubectl logs deploy/ingress-nginx-controller -n ingress-nginx --since=10m | grep -E ' 50[234] |upstream' | tail @@ Lines naming the upstream and a reason @@ "Connection refused" = nothing listening; "prematurely closed" = app or LB timeout mismatch @@ Refused or closed pattern identified @@ Check app liveness or timeouts
+step: Check app shutdown and keep-alive timing @@ A server closing idle connections earlier than the LB's idle timeout causes sporadic 502s @@ App and LB config @@ application config, LB attributes @@ server.tomcat.keep-alive-timeout, ALB idle timeout @@ App keep-alive timeout greater than the LB idle timeout @@ App timeout shorter than LB = the LB reuses a connection the app already closed @@ Mismatch found @@ Raise the app timeout above the LB's
+cause: No ready pods (readiness failing, crash, OOM, rollout gone wrong) @@ Endpoints empty; pods NotReady; 503 "no healthy upstream" @@ Pods ready and receiving traffic @@ kubectl describe pod; compare ready vs desired @@ Fixing the pod issue restores endpoints @@ A dependency-gated readiness probe can drain all pods at once
+cause: Keep-alive or idle-timeout mismatch @@ Sporadic 502 at low traffic; "upstream prematurely closed"; no app errors @@ Failures are bursty or load-correlated instead @@ Compare timeouts of LB, gateway and app @@ Making app timeout > LB timeout removes the 502s @@ Looks like random flakiness
+cause: Upstream overloaded or shedding load @@ 503 with high latency, saturated thread pool or CPU, queue growth @@ Upstream idle @@ Check saturation signals and pool metrics @@ Scaling out or reducing load removes 503 @@ Autoscaling lag during a surge looks like an outage
+cause: Rolling deploy without graceful shutdown @@ 502 spike only during rollouts; SIGTERM kills in-flight requests @@ Spike happens outside deploys @@ Correlate with rollout times and pod terminations @@ preStop sleep and graceful shutdown remove the spike @@ Pods removed from endpoints after they start refusing connections
+mit: Scale out healthy pods or increase minReplicas @@ Costs capacity and may hit the DB with more connections @@ Scale back
+mit: Roll back the deployment that broke readiness @@ Loses new functionality @@ Re-roll
+fix: config @@ Set preStop sleep, terminationGracePeriodSeconds and server.shutdown=graceful so endpoints drain before the process stops
+fix: config @@ Align keep-alive: app idle timeout > LB/gateway idle timeout; enable retries for idempotent requests on connect errors only
+fix: infra @@ PodDisruptionBudgets, readiness that checks only what the pod needs, and capacity headroom for rollouts
+ver: metric @@ Gateway 5xx and healthy host count stable for a full deploy cycle
+ver: load @@ Run a rolling deploy under load and verify zero 502/503
+ver: recovery @@ Ready endpoints equal desired replicas
+prev: alert @@ Alert on ready replicas below desired and on gateway 5xx ratio
+prev: test @@ Deploy-under-load test in staging
+prev: review @@ Review probe and shutdown settings in every service template
+rel: k8s-readiness-failures, api-http-504, deploy-rolling-problems
+
+## api-http-504 | HTTP 504 Gateway Timeout | api | 2 | common | intermediate
+kw: 504, gateway timeout, upstream timed out, proxy_read_timeout, ALB 504, timeout, upstream request timeout, slow upstream, idle timeout
+comps: Gateway/load balancer, Service, Database or downstream
+tech: NGINX, Envoy, AWS ALB, Spring Boot, HikariCP
+sym.user: Spinners that end in a gateway timeout, especially on heavy actions @@ Retries make it worse
+sym.app: The gateway gave up before the app finished; the app may still be working and finish after the client is gone @@ Work continues server-side, risking duplicates
+sym.logs: upstream timed out (110: Connection timed out) while reading response header from upstream @@ upstream request timeout @@ Slow query logs and pool timeouts in the service
+sym.metrics: p99 latency near the gateway timeout (e.g. exactly 60s or 30s) @@ 504 count rises with in-flight requests @@ Thread pool busy or pool pending
+sym.traces: Long root span; most time in one child (DB, downstream or lock wait)
+sym.infra: CPU may be normal: waiting, not computing
+imp: Users of the slow operation @@ Partial @@ Medium: operations may complete after the client sees an error @@ High on checkout or payment paths @@ Often one endpoint
+flow: Client>Gateway:POST /report ; Gateway>Service:forward ; Service>DB:slow query ; Gateway!>Service:timeout 60s ; Gateway>>Client:504 ; DB>>Service:result (too late)
+flow.note: A 504 is a symptom of slowness. The gateway timeout is a threshold, not the cause.
+f5: Is the 504 rate real, and does latency cluster at the timeout value? @@ One endpoint, one tenant, or everything? @@ Gateway, service, then the slowest dependency in a trace @@ p99 vs baseline; share of requests above the timeout @@ New query, data growth, deploy, traffic pattern @@ DB, downstream APIs, locks, connection pools @@ Shed load or fail fast; do not just raise the gateway timeout
+tree:
+  Is the latency inside your service or in a dependency (trace)?
+    YES: Dependency: database or downstream slow?
+      YES: Investigate that dependency (slow query, locks, saturation)
+      NO: Pool wait or thread starvation inside the service
+    NO: Is the gateway holding connections open (queueing at the edge)?
+      YES: Capacity, connection limits or retry amplification
+      NO: Review timeout configuration per hop
+step: Open a slow trace for a 504 request @@ The trace shows where the time went @@ Tracing UI @@ Tempo/Jaeger @@ Filter: duration > 55s on the service @@ A waterfall with one dominant span @@ One long span = that dependency; many mid spans = chatty code or N+1 @@ Dominant span identified @@ Investigate that component
+step: Check pool and thread saturation @@ Waiting for a connection or thread looks like slow work @@ Micrometer metrics @@ Prometheus @@ hikaricp_connections_pending > 0 or tomcat_threads_busy_threads / tomcat_threads_config_max_threads @@ Pending near zero; busy threads below max @@ Pending > 0 or busy at max means requests queue before doing work @@ Saturation found @@ See pool or thread scenarios
+step: Compare timeouts across hops @@ A downstream timeout longer than the gateway's is guaranteed to waste work @@ Config @@ gateway, client and server settings @@ grep -R "timeout" application.yml; kubectl get ingress -o yaml | grep -i timeout @@ Timeouts decreasing as you go deeper @@ Inverted or missing timeouts cause zombie work after the 504 @@ Mismatch found @@ Set deadline propagation
+cause: Slow database query or lock wait @@ Trace dominated by DB span; slow query log; lock waits @@ DB fast, time spent elsewhere @@ EXPLAIN and wait events for that query @@ Optimising the query or removing the lock fixes latency @@ Plan regression after statistics change
+cause: Slow downstream dependency without a timeout @@ Trace dominated by an HTTP client span; downstream metrics high @@ Downstream healthy @@ Check the downstream's own latency and the client's timeout config @@ Client timeout plus fallback stops the hang @@ Retries can double the apparent latency
+cause: Pool or thread-pool exhaustion @@ Pending acquisitions or busy threads at max; time in acquire @@ Pools have free capacity @@ Pool metrics and a thread dump @@ Raising capacity or fixing leak restores flow @@ Slow DB can be the real cause behind pool exhaustion
+mit: Fail fast and shed load (rate limit, queue cap) and scale out if the bottleneck is CPU-bound @@ Rejects some requests deliberately @@ Remove the limit
+mit: Temporarily raise the gateway timeout only for a known long endpoint while fixing it @@ Holds connections longer and can cascade @@ Restore the old value
+fix: arch @@ Move long operations to async: accept (202), process on a queue, poll or notify
+fix: db @@ Fix the slow query (index, plan, pagination) and set statement timeouts
+fix: code @@ Set connect/read timeouts on every client, propagate a deadline, and make endpoints idempotent so retries after a 504 are safe
+ver: metric @@ p99 well below the gateway timeout; 504 count at zero
+ver: trace @@ Trace of the heavy operation no longer has a dominant long span
+ver: load @@ Load test at peak keeps p99 within budget
+prev: alert @@ Alert on p99 approaching the gateway timeout, not only on 504 itself
+prev: slo @@ Latency SLO per endpoint with an error budget
+prev: review @@ Timeout and retry budget reviewed for every new client call
+rel: api-latency-spike, api-request-timeout, db-slow-query
+
+## api-latency-spike | API latency (p95/p99) suddenly increased | api | 2 | common | intermediate
+kw: latency, slow, slowness, response time, p99, p95, performance degradation, slow api, spike, high latency, responding slowly, tail latency
+comps: Service, Database, Cache, Downstream services, JVM
+tech: Spring Boot, JVM, PostgreSQL/MySQL, Redis, Micrometer, Tempo
+sym.user: Pages feel slow, spinners, timeouts on the heaviest actions @@ Complaints mostly from heavy users or specific features
+sym.app: Throughput unchanged or dropping while in-flight requests rise @@ Requests wait on a dependency, a pool, a lock or GC
+sym.logs: Slow request WARN lines (if enabled) @@ HikariPool-1 - Connection is not available, request timed out after 30000ms @@ GC pause log lines of hundreds of ms @@ Read timed out from downstream
+sym.metrics: histogram_quantile(0.99, ...) up while request rate flat @@ hikaricp_connections_pending > 0, tomcat busy threads high @@ jvm_gc_pause_seconds rising @@ DB or downstream latency up
+sym.traces: One span grows (DB, HTTP client, lock) or many sequential spans (N+1)
+sym.infra: CPU throttling or noisy neighbour; node pressure
+imp: Users of the slow endpoints @@ Degradation, not outage @@ None @@ Conversion drops with latency @@ Partial to broad
+flow: Client>Service:GET /orders ; Service>Cache:lookup ; Cache>>Service:miss ; Service>DB:query ; DB>>Service:slow result ; Service>>Client:200 (slow)
+flow.note: Latency = wait time + work time. Most spikes are waiting: on pools, locks, I/O or a dependency.
+f5: Confirm with a trusted metric: p50/p95/p99 vs same hour last week @@ All endpoints or a few? All pods or one? All users or a tenant? @@ Start at the edge, then service, then dependency @@ Compare to the same time yesterday and last week @@ Deploy, config, flag, traffic mix, data growth, batch jobs @@ DB, cache, brokers, downstream, DNS @@ Roll back a correlated deploy; otherwise scale or shed load while you investigate
+tree:
+  Is CPU high on the service?
+    YES: Hot threads, profiler, GC or serialization cost
+    NO: Is the database slower than normal?
+      YES: Slow queries, locks, plan change, pool wait
+      NO: Is a downstream service slower?
+        YES: Open a trace: find the dominant span and follow it
+        NO: Is GC pausing or are threads queueing?
+          YES: Thread dump, pool and GC metrics
+          NO: Network, DNS, cache misses, noisy neighbour
+step: Locate where time is spent using traces and RED metrics @@ Splitting latency by component removes guesswork @@ Tracing + Grafana @@ Tempo, Prometheus @@ histogram_quantile(0.99, sum by (le, uri) (rate(http_server_requests_seconds_bucket[5m]))) @@ A short list of uris with elevated p99 @@ If only some uris are slow, the cause is code-path or dependency specific; if all are slow, suspect shared resources @@ Slow uri identified @@ Open a trace for that uri
+step: Check saturation of the service @@ CPU, GC, pools and thread queues show whether you are saturated @@ JVM and pool dashboards @@ Grafana @@ rate(jvm_gc_pause_seconds_sum[5m]), hikaricp_connections_pending, tomcat_threads_busy_threads @@ Low GC time, no pending, threads below max @@ Any of these elevated points to GC, pool or thread starvation @@ Saturated resource found @@ Follow its scenario
+step: Check the dependency's own latency @@ Your latency inherits your dependency's @@ DB and downstream dashboards @@ pg_stat_statements, slow query log, downstream metrics @@ SELECT query, calls, mean_exec_time FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10; @@ Top queries with low mean time @@ A query with a new high mean or a plan change is the cause @@ Slow query found @@ See slow-query scenario
+cause: Slow database or lock waits @@ DB span dominates; pending pool; slow query log @@ DB metrics normal @@ pg_stat_activity wait events; EXPLAIN @@ Fixing query or lock restores latency @@ A busy DB may be the victim of a batch job
+cause: GC pressure or thread starvation @@ GC pauses up; allocation rate up; threads busy at max @@ GC quiet and pools idle @@ jstat/GC logs; thread dump @@ Reducing allocation or sizing pools helps @@ Container CPU throttling mimics GC pauses
+cause: Slow downstream or retry amplification @@ Client spans dominate; retries per request up @@ Downstream normal @@ Check call counts and retry metrics @@ Timeout/backoff fixes remove the tail @@ A slow cache can look like a slow downstream
+cause: Traffic or data change (new load, bigger tables, cache misses) @@ Request mix changed; cache hit ratio dropped; table size jumped @@ Same traffic and data as before @@ Compare request mix and hit ratio over time @@ Capacity or index fixes restore latency @@ Weekly peaks or batch jobs
+mit: Roll back the correlated release or flag @@ Loses the change @@ Re-deploy
+mit: Scale out or shed non-critical traffic while you find the cause @@ Scaling a DB-bound service can overload the DB @@ Scale back
+fix: db @@ Optimise the slow query or add the right index; set statement timeouts
+fix: code @@ Remove N+1 calls, batch downstream calls and cap response sizes
+fix: infra @@ Right-size CPU/memory limits and pools; avoid CPU throttling by raising CPU limits or removing them with care
+ver: metric @@ p95/p99 back within SLO for a full peak
+ver: trace @@ Same operation trace shows the fixed span duration
+ver: load @@ Load test at peak with the production data shape
+prev: alert @@ Multi-window burn-rate alert on latency SLO
+prev: dashboard @@ One dashboard: RED by endpoint, pools, GC, dependency latency
+prev: capacity @@ Review growth and plan indexes and capacity quarterly
+rel: api-http-504, db-slow-query, jvm-gc-pauses, jvm-thread-starvation
+
+## api-intermittent-failures | Intermittent failures: 1–5% of requests fail randomly | api | 2 | common | advanced
+kw: intermittent, sporadic, flaky, random failures, sometimes fails, occasional timeouts, one pod bad, 5xx 1%, connection reset, stale connection, noisy neighbour
+comps: Load balancer, Pods, Connection pools, DNS, Downstream
+tech: Kubernetes, Spring Boot, HTTP clients, Envoy/NGINX
+sym.user: "Works if I retry"; failures that cannot be reproduced on demand @@ Failures concentrate in a time of day or on certain users
+sym.app: Most requests succeed; a small share fail with timeouts, resets or 5xx @@ Failure distribution is skewed: one pod, one AZ, one downstream node
+sym.logs: Connection reset by peer / Broken pipe @@ Stale connection: Connection is closed @@ java.net.SocketTimeoutException: Read timed out @@ Only a subset of pod logs contain errors
+sym.metrics: Error ratio 1–5% flat, not tied to load @@ One pod's error rate far above the rest @@ Retries per request slightly elevated
+sym.traces: Failed traces share one attribute (pod, node, AZ, downstream instance)
+sym.infra: One node with noisy neighbour, MTU or conntrack issue, or a pod with a bad DNS cache
+imp: A fraction of users, repeatedly @@ Partial @@ Low @@ Moderate, and erodes trust @@ 1–5% of requests
+flow: Client>LB:request ; LB>PodA:route (healthy) ; PodA>>Client:200 ; LB>PodB:route (bad) ; PodB!>LB:reset or timeout ; LB>>Client:5xx
+flow.note: Intermittent means a subset is broken. Your task is to find the dimension that separates failures from successes.
+f5: Quantify: error rate over time and by status @@ Slice by pod, node, AZ, user, endpoint and downstream instance @@ Whichever slice concentrates the errors @@ Is the failure rate steady or periodic? @@ Autoscaling, deploy, node events, cert/DNS TTL changes @@ Downstream instances and connection reuse @@ Eject or cordon the bad instance while investigating
+tree:
+  Do errors concentrate on one pod or node?
+    YES: Cordon or kill that pod; compare node, kernel, DNS, CPU
+    NO: Do errors correlate with idle gaps or connection reuse (resets, closed connections)?
+      YES: Stale pooled connections: align idle timeouts and validate on borrow
+      NO: Is it one downstream instance or one AZ?
+        YES: Outlier ejection and health checks for that instance
+        NO: Time-based pattern (cron, GC, cert, DNS TTL)?
+step: Slice errors by every available dimension @@ A single outlier dimension is the whole diagnosis @@ Metrics with labels, log aggregation @@ Grafana, Loki @@ sum by (pod) (rate(http_server_requests_seconds_count{status=~"5.."}[5m])) / sum by (pod) (rate(http_server_requests_seconds_count[5m])) @@ Evenly low error ratios across pods @@ One or two pods with high ratios point to a bad instance, not the code @@ Outlier pod found @@ Inspect that pod and node
+step: Look at connection reuse and idle times @@ Stale keep-alive connections are the classic source of 1% resets @@ Client and server config @@ Application config, ss @@ ss -tn state established '( dport = :443 )' | wc -l @@ A steady connection count @@ Resets that start after idle periods match a timeout mismatch @@ Idle mismatch @@ Enable validation and max lifetime shorter than the peer's idle timeout
+step: Check DNS and downstream instance health @@ Cached DNS or one unhealthy backend produce a fixed fraction of failures @@ Resolver, downstream metrics @@ dig, kubectl @@ dig +short orders-svc.default.svc.cluster.local && kubectl exec deploy/orders -- getent hosts payments @@ All expected IPs @@ A dead IP still served from cache fails a share of calls @@ Dead target @@ Reduce DNS TTL caching or fix endpoint health
+cause: One bad instance (pod, node, or downstream replica) @@ Errors concentrated by pod or node @@ Errors are uniform @@ Compare metrics per pod; move traffic off it @@ Removing it drops the error ratio @@ A recently started pod may only be warming up
+cause: Stale pooled connections or timeout mismatch @@ Resets after idle periods; "connection is closed" @@ No relation to idle time @@ Compare idle timeouts at every hop; test with validation on borrow @@ Fixing lifetimes removes the resets @@ Client retries hide it in logs
+cause: DNS or service discovery returning a dead endpoint @@ A fixed fraction fails; stale IP present @@ All IPs healthy @@ Resolve from the failing pod repeatedly @@ Fresh resolution or endpoint removal fixes it @@ JVM DNS cache (networkaddress.cache.ttl) is too long
+mit: Remove the bad pod/node from rotation (cordon, delete pod) @@ Capacity temporarily reduced @@ Uncordon
+mit: Shorten pool max lifetime and enable connection validation @@ More connection churn @@ Revert config
+fix: config @@ Set max connection lifetime below peer idle timeouts; enable outlier ejection and retries for idempotent calls
+fix: infra @@ Fix the node-level problem (kernel params, MTU, conntrack table, noisy neighbours) and add node health checks
+fix: code @@ Add observability labels (pod, node, AZ) to error metrics so outliers are visible
+ver: metric @@ Per-pod error ratios are uniform and below SLO for 24 hours
+ver: log @@ No resets or closed-connection errors across pods
+prev: dashboard @@ Per-pod and per-node error panels on the service dashboard
+prev: resilience @@ Outlier detection and bounded retries at the mesh or client
+prev: review @@ Timeout alignment documented per hop
+rel: api-request-timeout, net-connection-refused-reset, k8s-pod-networking
+
+## api-request-timeout | Request timeouts: client, server and proxy timeouts do not line up | api | 2 | common | intermediate
+kw: timeout, request timeout, SocketTimeoutException, ReadTimeoutException, connect timeout, timed out, deadline exceeded, retry, client timeout, HttpClient timeout
+comps: Client, Gateway, Service, Downstream
+tech: Spring RestClient/WebClient, Feign, Resilience4j, NGINX, Envoy
+sym.user: Actions hang then fail; sometimes the action succeeded anyway @@ Duplicate submissions after retries
+sym.app: Callers give up while the callee keeps working (zombie work) @@ Thread pools fill with waiting calls
+sym.logs: java.net.SocketTimeoutException: Read timed out @@ ConnectTimeoutException: connect timed out @@ io.netty.handler.timeout.ReadTimeoutException @@ DEADLINE_EXCEEDED
+sym.metrics: Client error count by type: timeout up @@ Callee still shows in-flight requests after caller timeouts @@ Retries per request up
+sym.traces: Parent span ends on timeout while child spans continue afterwards
+sym.infra: None unless a network problem causes the delay
+imp: Users on the affected flow @@ Partial @@ Medium: partially executed or duplicated operations @@ Moderate @@ Partial
+flow: Client>Gateway:call (timeout 5s) ; Gateway>Service:call (timeout 30s) ; Service>Downstream:call (no timeout) ; Client!>Gateway:gives up at 5s ; Downstream>>Service:answers at 40s
+flow.note: Each hop needs its own timeout that is shorter than its caller's. The default in many HTTP clients is "infinite".
+f5: Which timeout fires: connect, read, pool-acquire or gateway? @@ Which caller-callee pair? @@ The pair where the timeout occurs @@ Normal duration of that call vs now @@ Timeout or client config changes, new dependency, dependency slowdown @@ The callee and its dependencies @@ Fail fast with a smaller timeout and a fallback; avoid retries that amplify load
+tree:
+  Which timeout is firing?
+    YES: Connect timeout: Network, DNS, SYN backlog, security group or the callee is down
+    NO: Read timeout: Is the callee slow (trace), or is the timeout simply too low?
+      YES: Fix the callee latency
+      NO: Raise the timeout only if the work is legitimately slow; otherwise go async
+step: Identify the exact timeout type from the exception @@ Connect, read and pool-acquire timeouts have different causes @@ Stack trace @@ Logs @@ grep -E 'Read timed out|connect timed out|Timeout waiting for connection' app.log | sort | uniq -c @@ Counts per type @@ Connect = reachability; read = slow callee; pool acquire = client pool exhausted @@ Type known @@ Follow the matching branch
+step: Map the timeout of every hop @@ Inverted or missing timeouts cause zombie work and retry storms @@ Config at each hop @@ Gateway, client, server config @@ kubectl get ingress -o yaml | grep -i timeout; grep -R "timeout" application*.yml @@ Callee timeouts shorter than caller's @@ Caller timeout shorter than callee means callee work is wasted @@ Mismatch @@ Set a descending deadline
+step: Check the callee's real latency @@ Decide: is the timeout wrong, or is the callee slow? @@ Callee metrics and traces @@ Prometheus/Tempo @@ histogram_quantile(0.99, sum by (le) (rate(http_client_requests_seconds_bucket{clientName="payments"}[5m]))) @@ p99 well below the timeout @@ p99 near timeout means a slow callee, not a low timeout @@ Callee slow @@ Investigate callee
+cause: Missing or too-long timeouts and no deadline propagation @@ Calls hang for minutes; default infinite timeout @@ Timeouts configured and enforced @@ Review client configuration and thread dumps @@ Setting timeouts converts hangs into fast failures @@ Different libraries ignore the global setting
+cause: Callee latency regression @@ Callee p99 up; traces show callee span dominating @@ Callee healthy @@ Callee dashboard and traces @@ Fixing the callee ends the timeouts @@ A timeout that is too low can mimic a latency regression
+cause: Retry stacking across layers @@ Total attempts multiply (3×3×3); traffic to callee higher than client traffic @@ Retries only at one layer @@ Compare client request count with callee request count @@ Removing retries at all but one layer stabilises load @@ Idempotent vs non-idempotent calls
+mit: Lower timeouts and add a fallback or fail-fast breaker for the slow dependency @@ Some features degrade @@ Restore timeouts
+mit: Disable retries for the affected call temporarily @@ Transient errors surface to users @@ Re-enable
+fix: code @@ Explicit connect and read timeouts on every client; timeout < caller's timeout; propagate deadlines
+fix: arch @@ Use idempotency keys so a retried or abandoned request is safe; move long work to async
+fix: config @@ One retry layer only, with exponential backoff, jitter and a retry budget
+code: java @@ Explicit timeouts with Spring RestClient
+```java
+var factory = new JdkClientHttpRequestFactory(
+    HttpClient.newBuilder().connectTimeout(Duration.ofMillis(500)).build());
+factory.setReadTimeout(Duration.ofSeconds(2));   // below the caller's own timeout
+RestClient client = RestClient.builder().requestFactory(factory).baseUrl(paymentsUrl).build();
+```
+ver: metric @@ Timeout count near zero and retries per request near one
+ver: trace @@ Child spans never outlive their parent
+prev: review @@ Timeout table (caller > callee) in the design doc for every new dependency
+prev: test @@ Fault-injection test: delay a dependency and assert fast failure
+prev: resilience @@ Bulkheads so one slow dependency cannot take all threads
+rel: api-http-504, dist-service-timeouts, dist-retry-storm
+
+## api-incorrect-response | Incorrect, stale or inconsistent responses | api | 2 | occasional | advanced
+kw: wrong data, incorrect response, stale data, inconsistent, cached response, wrong tenant, data leak, cache key, race, replica lag, serialization bug, wrong value
+comps: API, Cache, Database (primary/replica), CDN, Serialization
+tech: Spring Boot, Redis, Hibernate second-level cache, CDN, Read replicas
+sym.user: Users see old values, another user's data, or flapping values between refreshes @@ Support reports numbers that disagree between screens
+sym.app: HTTP 200 with wrong content, so no error metric fires @@ Different pods or replicas return different answers
+sym.logs: No errors; maybe cache hit logs with unexpected keys @@ Replica lag warnings @@ Deserialization fallback logs
+sym.metrics: Cache hit ratio unusually high; replication lag up; no error spike
+sym.traces: Spans show a cache hit or replica read where a primary read was needed
+sym.infra: Replica delay, CDN cache rules, multiple app versions running
+imp: Users who see wrong data @@ Looks healthy while being wrong @@ HIGH if another user's data is shown (privacy incident) @@ Possible @@ Unknown until detected
+flow: Client>CDN:GET /profile ; CDN>>Client:cached copy ; Client>API:GET /profile ; API>Cache:key=profile ; Cache>>API:stale value ; API>>Client:200 stale
+flow.note: Wrong answers with 200 are the hardest incidents: nothing alerts. Treat any cross-user data exposure as a security incident.
+f5: Reproduce with a known record and note exactly what differs @@ One user, one tenant, one endpoint, or all? @@ API, cache, replica, CDN, per-pod @@ Compare with source-of-truth values in the primary DB @@ Cache key, TTL, replica routing, serializer or version changes @@ Cache, replicas and CDN configuration @@ If another user's data is exposed, disable the cache or endpoint and escalate as a security incident
+tree:
+  Is the wrong value also in the primary database?
+    YES: Write path bug: see data-consistency scenarios
+    NO: Does bypassing the cache and CDN return the right value?
+      YES: Stale or wrongly-keyed cache: check key design, TTL and invalidation
+      NO: Do different pods or replicas disagree?
+        YES: Version skew or replica lag
+        NO: Serialization, mapping or timezone/locale bug
+step: Compare the answer from each layer @@ Whichever layer first differs from the truth is the culprit @@ API, cache, DB @@ curl, redis-cli, psql @@ curl -s https://api/x/42 | jq .; redis-cli GET profile:42; psql -c "select * from profile where id=42" @@ Three copies of the same record @@ A cache value that differs from the DB means invalidation or key problems @@ Differing layer found @@ Investigate how it is written and invalidated
+step: Check cache key design and invalidation @@ Missing tenant or user in the key leaks data; missing invalidation serves stale data @@ Cache code and keys @@ redis-cli @@ redis-cli --scan --pattern 'profile:*' | head @@ Keys that include every dimension that changes the answer @@ A key without the user or tenant means data leakage risk @@ Key flaw @@ Fix key and purge
+step: Check replicas and versions @@ Read-your-writes breaks with lagging replicas or mixed app versions @@ DB and rollout @@ SQL, kubectl @@ SELECT now() - pg_last_xact_replay_timestamp(); @@ Lag in milliseconds @@ Seconds of lag explain stale reads after a write @@ Lag found @@ Route reads-after-writes to primary
+cause: Stale cache (TTL or invalidation missing) @@ DB correct, cache old; fixes with purge @@ Cache matches DB @@ Compare cache and DB; purge a key @@ Purge fixes it until the next stale event @@ A second-level Hibernate cache can mimic this
+cause: Cache key missing a dimension (user, tenant, locale, version) @@ Different users see each other's data; same key reused @@ Keys include all dimensions @@ Inspect keys and cached object owners @@ Adding dimensions to the key stops cross-talk @@ Treat as a security incident
+cause: Replica lag or read-after-write inconsistency @@ Stale only just after writes; lag metric up @@ Stale persists long after writes @@ Compare primary and replica values; check lag @@ Reading from the primary right after writes fixes it @@ Lag spikes during bulk jobs
+mit: Purge or disable the affected cache and CDN rule @@ Higher load on DB and slower responses @@ Re-enable with the fixed key
+mit: Route critical reads to the primary @@ More load on the primary @@ Revert routing
+fix: code @@ Build cache keys from every input that changes the response; version them; invalidate on write (or use short TTLs plus event-driven invalidation)
+fix: arch @@ Define read-your-writes rules: sticky primary reads after write, or version tokens
+fix: code @@ Add tests for multi-tenant isolation and serialization (timezone, locale, null handling)
+ver: metric @@ Consistency checker (sampling DB vs API) reports zero diffs for 24 hours
+ver: regression @@ Test with two tenants proves isolation
+prev: test @@ Automated consistency probe comparing API output with the source of truth
+prev: review @@ Cache keys and TTLs reviewed in every PR that adds caching
+prev: alert @@ Alert on replica lag above the read-your-writes budget
+rel: redis-stale-data, data-eventual-consistency, db-replication-lag
+
+## api-high-request-volume | Traffic surge: request volume far above normal | api | 2 | common | intermediate
+kw: high traffic, traffic spike, surge, flash sale, bot traffic, DDoS, rate of requests, thundering herd, rps, autoscaling, load shedding, overload
+comps: CDN/WAF, Load balancer, Service, Autoscaler, Database
+tech: Kubernetes HPA, NGINX, Spring Boot, Rate limiting
+sym.user: Everything slows and errors increase for everyone @@ Lag or queue messages on checkout
+sym.app: In-flight requests and queues grow; CPU saturates; autoscaling lags behind @@ Dependencies (DB, cache) hit harder than the service
+sym.logs: Rejected execution / thread pool queue full @@ 429 or 503 from limiters @@ Connection pool timeouts @@ Access logs show repeated paths or a few client IPs
+sym.metrics: Request rate several times baseline @@ CPU at limit; HPA at max or scaling slowly @@ Queue depth and latency up
+sym.traces: Spans show waiting time before execution
+sym.infra: HPA scaling events, pending pods, node autoscaler adding nodes
+imp: All users @@ Degraded to complete @@ Low @@ High if legitimate demand is turned away; low if it is bot traffic @@ Broad
+flow: Client>CDN:requests ; CDN>LB:cache miss ; LB>Service:forward ; Service>DB:queries ; DB!>Service:saturated ; Service>>Client:slow or 503
+flow.note: First decide whether the surge is legitimate (campaign), abusive (bots) or self-inflicted (retries, a bug in a client).
+f5: Confirm the request rate and which endpoints grew @@ Who is sending: top IPs, user agents, tenants, paths @@ Edge, service, DB @@ Request rate vs same hour last week; compare with marketing events @@ Campaigns, client releases, retry loops, crawler activity @@ DB connections and cache hit ratio under the new load @@ Rate-limit or block abusers; scale out for legitimate demand; protect the database
+tree:
+  Is the surge legitimate (campaign, event, release)?
+    YES: Scale out and protect dependencies; add queueing or a waiting room
+    NO: Is it a few clients or IPs?
+      YES: Block or rate-limit at the edge (WAF)
+      NO: Is it a client or internal retry loop?
+        YES: Fix the retry loop; add backoff and jitter
+        NO: Cache more at the edge or shed non-critical endpoints
+step: Characterise the traffic @@ The response differs for bots, retry loops and genuine demand @@ Access logs and edge analytics @@ kubectl logs, WAF dashboard @@ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head @@ A distribution across many IPs @@ A few IPs with huge counts means abuse; a uniform rise means demand @@ Source identified @@ Choose block, scale or throttle
+step: Check autoscaling and dependency headroom @@ Scaling the service blindly can melt the DB @@ HPA and DB metrics @@ kubectl, Grafana @@ kubectl get hpa && kubectl top pods @@ Replicas increasing toward max; CPU near target @@ HPA at max means you are capacity-bound; DB connections near max means scaling pods will not help @@ Bottleneck identified @@ Scale the right layer
+step: Identify the most expensive endpoints @@ A few heavy endpoints often dominate CPU and DB @@ Metrics by uri @@ Prometheus @@ topk(5, sum by (uri) (rate(http_server_requests_seconds_sum[5m]))) @@ Top uris by total time @@ Expensive endpoints are first to limit or cache @@ Heavy endpoints found @@ Cache, paginate or throttle them
+cause: Legitimate surge exceeding capacity @@ Many distinct users, rise matches campaign; healthy request mix @@ Few IPs, odd user agents @@ Check marketing calendar; analyse user distribution @@ Capacity increase improves latency @@ Autoscaling lag
+cause: Bot, crawler or abusive client @@ A few IPs/user agents; unusual paths; no sessions @@ Normal user diversity @@ Aggregate by IP and UA at the edge @@ Blocking drops load immediately @@ NAT or corporate gateways look like one heavy IP
+cause: Retry storm or client bug @@ Requests duplicate; same payloads repeating; load follows errors @@ Single attempts only @@ Compare unique request IDs vs total @@ Backoff or client fix drops volume @@ Looks like abuse but it is your own client
+mit: Rate-limit or block abusive sources; enable a waiting room for legitimate peaks @@ Some real users may be limited @@ Remove limits
+mit: Scale out within DB connection limits and cache more at the CDN @@ Cost and DB pressure @@ Scale back
+fix: arch @@ Per-client rate limits and quotas, request prioritisation and load shedding for non-critical endpoints
+fix: infra @@ Autoscale on request or queue signals with headroom, and pre-scale for known events
+fix: code @@ Cache and paginate the heaviest endpoints; protect the DB with bulkheads
+ver: metric @@ Latency and error rate within SLO at the new traffic level
+ver: load @@ Load test at 2× the observed peak
+prev: capacity @@ Pre-scaling playbook for campaigns and releases
+prev: alert @@ Alert on request-rate anomalies per client and endpoint
+prev: resilience @@ Load shedding and priority tiers
+rel: dist-retry-storm, k8s-hpa-problems, api-http-502-503
+
+## api-slow-serialization | Slow serialization and deserialization burning CPU | api | 3 | occasional | advanced
+kw: serialization, deserialization, Jackson, JSON, slow json, ObjectMapper, protobuf, gson, large response, CPU in jackson, StreamReadConstraints, lazy loading serialization
+comps: Controller, Jackson/ObjectMapper, ORM entities, Network
+tech: Jackson, Spring MVC, Hibernate, Protobuf
+sym.user: Large lists or exports are slow; mobile clients time out @@ Slowness grows with data size
+sym.app: High CPU in JSON code on request threads; response size in MB @@ Lazy associations trigger queries during serialization
+sym.logs: Slow request logs for list endpoints @@ JsonMappingException: could not initialize proxy - no Session @@ StreamConstraintsException: String value length exceeds the maximum allowed
+sym.metrics: CPU up on request threads; response size histogram wide @@ Latency grows with payload size
+sym.traces: Time after the service span ends; or a long gap inside the controller
+sym.infra: Network egress high; GC pressure from large strings
+imp: Users of large or list endpoints @@ Degradation @@ None @@ Low @@ Specific endpoints
+flow: Client>Controller:GET /orders?size=5000 ; Controller>Service:load entities ; Service>>Controller:5000 entities ; Controller>Jackson:serialize graph ; Jackson>>Client:12MB JSON
+flow.note: Serializing entities exposes your object graph. A DTO with only the needed fields is smaller, faster and safer.
+f5: Which endpoints, and what payload sizes? @@ Which clients and page sizes? @@ Controller and serialization layer @@ Response size and CPU vs normal @@ New fields or associations added to entities, bigger pages, library upgrades @@ Lazy loads firing during serialization @@ Limit page size and field set while the fix is prepared
+tree:
+  Is the response very large (MB)?
+    YES: Paginate, project to DTOs and compress
+    NO: Is CPU high inside Jackson in a profile?
+      YES: Check polymorphic types, custom serializers, big graphs, reflection
+      NO: Are lazy associations loading during serialization (extra SQL)?
+step: Measure payload size and time in serialization @@ Size and CPU tell you if the cost is data volume or code @@ Access logs, profiler @@ curl, async-profiler @@ curl -s -o /dev/null -w "size=%{size_download} total=%{time_total}\n" https://api/orders?size=1000 @@ size in KB, time in ms @@ MBs and seconds mean volume is the cause @@ Large payload @@ Reduce
+step: Profile CPU during requests @@ Shows whether time is in Jackson, Hibernate proxies or elsewhere @@ JVM @@ async-profiler or JFR @@ jcmd <pid> JFR.start duration=60s filename=/tmp/rec.jfr @@ A recording to inspect hot methods @@ Jackson frames dominating the CPU flame graph confirm the cost @@ Hot path found @@ Fix graph or config
+step: Check for hidden SQL during serialization @@ Lazy associations turn serialization into hundreds of queries @@ SQL log or datasource-proxy @@ Hibernate statistics @@ spring.jpa.properties.hibernate.generate_statistics=true @@ A query count per request @@ Many selects during JSON writing signal lazy loading @@ N+1 @@ Use DTO projection
+cause: Oversized responses (no pagination, whole entity graphs) @@ MB payloads; time scales with size @@ Small payloads @@ Measure response sizes @@ Pagination and DTOs shrink size and latency @@ Compression hides network cost but not CPU
+cause: Lazy loading during serialization @@ Extra SQL per entity; LazyInitializationException @@ No extra SQL @@ Count queries per request @@ Fetch join or projection removes them @@ open-in-view hides it
+cause: Inefficient serializer config (polymorphism, custom code, reflection) @@ CPU flame graph shows Jackson or custom serializers @@ CPU elsewhere @@ Profile; microbenchmark @@ Module or config change reduces CPU @@ First-request warm-up looks slow
+mit: Cap page size and gzip the responses @@ Clients get less per page @@ Revert cap
+fix: code @@ Return DTOs (records) with only needed fields; paginate (keyset) and stream large exports
+fix: code @@ Reuse a single configured ObjectMapper; consider Afterburner/Blackbird or a binary format for hot internal APIs
+ver: metric @@ Response size and CPU per request drop; p99 back in budget
+ver: load @@ Load test at the large-list case
+prev: test @@ Performance test with realistic data sizes in CI
+prev: review @@ Never expose JPA entities from controllers
+rel: db-n-plus-one, api-large-payload-memory
+
+## api-large-payload-memory | Large payloads and memory-intensive requests | api | 2 | occasional | advanced
+kw: large payload, 413, payload too large, request body, file upload, memory heavy request, OutOfMemoryError upload, streaming, multipart, byte array, export OOM, report generation
+comps: Gateway, Controller, Service, Heap/direct memory
+tech: Spring Boot, Tomcat/Netty, Multipart, JVM
+sym.user: Uploads or exports fail or hang; other users slow while a big request runs @@ 413 on larger files
+sym.app: A single request allocates hundreds of MB; GC pauses affect all requests @@ Memory use correlates with a specific endpoint
+sym.logs: java.lang.OutOfMemoryError: Java heap space (during upload/export) @@ MaxUploadSizeExceededException @@ 413 Request Entity Too Large from the proxy @@ GC overhead limit exceeded
+sym.metrics: Heap after GC high during large requests @@ Allocation rate spikes @@ Request size histogram shows outliers
+sym.traces: A few very long spans for specific tenants or files
+sym.infra: Pod OOMKilled; network and disk (temp files) spikes
+imp: Whole service when a pod OOMs; otherwise users of that endpoint @@ Partial to complete @@ Uploads may be lost @@ Moderate @@ Broad if several pods are hit
+flow: Client>Gateway:POST 400MB file ; Gateway>Service:forward ; Service>Service:read fully into byte[] ; Service!>Service:heap spike or OOM ; Service>>Client:500 or reset
+flow.note: Memory per request multiplied by concurrency decides your heap. Stream, bound and queue large work.
+f5: Which endpoint, how large are the payloads, who sends them? @@ One tenant or many? One pod or all? @@ Gateway limits, service heap, temp storage @@ Heap and request size vs normal @@ New upload feature, bigger export, limit changes @@ Object storage and temp disk @@ Block the payload size at the edge, scale memory temporarily, and stop the offending job
+tree:
+  Is the endpoint loading the whole body or result into memory?
+    YES: Switch to streaming and bounded buffers
+    NO: Is concurrency of heavy requests unbounded?
+      YES: Add limits and queues for heavy work
+      NO: Are limits (gateway, server) missing or inconsistent?
+step: Find the request and size causing pressure @@ One huge request can OOM a pod @@ Access logs @@ Loki/Kibana @@ awk '$NF>50000000 {print $7,$NF}' access.log | head @@ Requests with large byte counts @@ Outliers identify the offender @@ Offender found @@ Check code for full buffering
+step: Look at heap behaviour during the request @@ Confirms whether memory is retained by the request path @@ JVM @@ jcmd, GC logs @@ jcmd <pid> GC.class_histogram | head -20 @@ byte[] and String at the top while the request runs @@ Huge byte[] means buffering whole bodies @@ Buffering confirmed @@ Stream it
+step: Check limits at every layer @@ A missing limit allows abuse; mismatched limits give confusing 413 vs 500 @@ Config @@ gateway and app @@ grep -R "max-file-size\|max-request-size\|client_max_body_size" . @@ Consistent limits @@ Gateway smaller than app produces 413 early @@ Mismatch @@ Align them
+cause: Full buffering of request or response in memory @@ byte[]/String dominate histogram; heap spikes track request size @@ Streaming already used @@ Heap histogram, code review @@ Streaming removes the spike @@ Memory is retained by logging of bodies
+cause: Unbounded concurrency of heavy work @@ Many large requests at once; heap exhaustion only at peak @@ Heavy work is serialized @@ Count concurrent heavy requests @@ A semaphore or queue stabilises memory @@ A single huge job vs many medium ones
+cause: Missing or inconsistent size limits @@ Huge payloads accepted; 413 vs 500 mismatch @@ Limits enforced consistently @@ Test with oversized payload at each layer @@ Limits return clean 4xx @@ Compression bombs
+mit: Enforce payload size limits at the gateway and disable the offending feature or tenant @@ Blocks legitimate large uploads @@ Raise limits when streaming is ready
+mit: Increase memory limit and restart affected pods @@ Treats the symptom; costs more @@ Revert size
+fix: code @@ Stream uploads straight to object storage (pre-signed URLs) and stream exports with bounded buffers
+fix: arch @@ Move heavy processing to workers with concurrency limits and back-pressure
+fix: config @@ Consistent request-size limits from edge to app, plus a temp-file cap
+ver: metric @@ Heap after GC stable during large operations; no OOMKilled
+ver: load @@ Concurrent large-upload test within memory budget
+prev: test @@ Memory-profile tests for upload and export paths
+prev: alert @@ Alert on heap-after-GC growth and OOMKilled events
+prev: capacity @@ Per-request memory budget in design reviews
+rel: jvm-oom-heap, k8s-oomkilled, api-slow-serialization

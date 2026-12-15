@@ -1,0 +1,389 @@
+## dist-service-timeouts | Service-to-service timeouts | dist | 1 | common | intermediate
+kw: timeout, SocketTimeoutException, ReadTimeout, connect timeout, downstream slow, upstream timeout, deadline, timeout budget, RestTemplate, WebClient, Feign, gRPC DEADLINE_EXCEEDED
+comps: Caller service, Callee service, Network, Client config
+tech: Spring Boot, WebClient, Feign, gRPC, Resilience4j
+sym.user: Operations that touch several services fail or hang @@ Errors cluster after a dependency slows
+sym.app: Callers wait out their full timeout; threads pile up @@ Retries multiply load
+sym.logs: java.net.SocketTimeoutException: Read timed out @@ io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED @@ feign.RetryableException: connect timed out
+sym.metrics: http_client_requests_seconds p99 at the timeout value @@ Callee latency up; caller threads busy
+sym.traces: Client span long, server span short or missing (network or queueing) or server span long (slow callee)
+sym.infra: Callee CPU, GC or pool saturation; network drops
+imp: Users of flows that call the slow service @@ Partial to broad @@ Possible partial work @@ High @@ Spreads upstream
+flow: Client>Gateway:request ; Gateway>ServiceA:call ; ServiceA>ServiceB:call (timeout 2s) ; ServiceB!>ServiceA:slow 8s ; ServiceA>>Gateway:504 after 2s
+flow.note: Compare the client-side span with the server-side span. Where the time disappears tells you whether the callee, the network or the caller's own queue is slow.
+f5: Which call times out, from whom to whom? @@ All calls or a subset? @@ The callee first, then network, then caller @@ Callee latency vs baseline @@ Deploy, config, dependency of the callee, traffic @@ Callee's own downstreams @@ Shed load or fail fast; do not raise timeouts blindly
+tree:
+  Is the server span (callee) as long as the client span?
+    YES: Callee is slow: investigate it (CPU, GC, DB, its dependencies)
+    NO: Is there a gap between client and server spans?
+      YES: Network, DNS, connection pool, or queueing before the callee
+      NO: Is the caller starved of threads or connections?
+        YES: Fix the caller's pools and bulkheads
+step: Compare client and server latencies in the same trace @@ Locates the missing time @@ Tracing UI @@ Tempo/Jaeger @@ Open a failing trace and compare client span vs server span duration @@ Two spans with durations @@ Server shorter than client by seconds means queueing/network/pool wait @@ Gap located @@ Investigate that hop
+step: Check callee health and saturation @@ A slow callee explains matching client latency @@ Callee @@ Prometheus @@ histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket{app="service-b"}[5m]))) @@ p99 over time @@ Rise coinciding with the timeouts @@ Callee slow @@ Use its scenarios
+step: Check the caller's pools and timeouts @@ Misconfigured timeouts amplify problems @@ Caller config @@ Actuator, config @@ kubectl exec <pod> -- curl -s localhost:8080/actuator/metrics/http.client.requests @@ Counts and max @@ Timeout longer than the caller's own deadline, or retries at several layers @@ Config issue @@ Align timeouts
+cause: Callee slow or overloaded @@ Server span long; callee metrics bad @@ Callee healthy @@ Callee dashboards @@ Fixing or scaling callee resolves @@ Its own dependency may be the real cause
+cause: Network or DNS problems between services @@ Gap between client and server spans; connect timeouts @@ No gap @@ curl timing, DNS checks @@ Network fix resolves @@ Packet loss on a node
+cause: Caller-side pool or thread starvation @@ Client spans start late; pending connections @@ Pools idle @@ Pool metrics @@ Bulkheads and pool sizing fix @@ Looks identical to callee slowness
+mit: Fail fast with a circuit breaker and serve a fallback; scale the callee @@ Reduced functionality @@ Close breaker
+mit: Reduce retries and load; shed non-critical calls @@ Some features disabled @@ Restore
+fix: code @@ Set connect and read timeouts everywhere, with a timeout budget that shrinks down the call chain
+fix: arch @@ Add circuit breakers, bulkheads and bounded retries with jitter
+ver: metric @@ Timeout rate returns to baseline; client p99 within budget
+ver: trace @@ Traces show consistent hop latencies
+prev: alert @@ Alert on timeout rate and per-dependency p99
+prev: resilience @@ Standard resilience config in the service template
+prev: test @@ Fault injection: add latency to dependencies in staging
+rel: api-http-504, dist-circuit-breaker, dist-retry-storm
+
+## dist-cascading-failure | Cascading failure across services | dist | 1 | occasional | expert
+kw: cascading failure, domino effect, cascade, blast radius, dependency failure spreads, overload propagation, retry amplification, shared resources, system-wide outage
+comps: Many services, Shared dependencies, Load balancers
+tech: Microservices, Kubernetes, Resilience4j
+sym.user: One small failure becomes a broad outage in minutes @@ Unrelated features fail
+sym.app: Services fail in dependency order, upstream-ward @@ Error rates rise first in one service then spread
+sym.logs: Timeouts and circuit breaker open in many services @@ Pool exhausted messages everywhere
+sym.metrics: Error rate heat map spreads along the call graph @@ Retries per second spike @@ CPU/threads saturated on healthy services
+sym.traces: Traces show long waits on a slow leaf dependency
+sym.infra: Autoscaling storms, restarts, probes failing
+imp: Entire platform @@ Outage @@ Possible @@ Very high @@ Platform-wide
+flow: Client>Edge:request ; Edge>ServiceA:call ; ServiceA>ServiceB:call ; ServiceB!>ServiceC:slow dependency ; ServiceB!>ServiceA:threads exhausted ; ServiceA!>Edge:timeouts spread
+flow.note: Start from the earliest failing component in time, not the loudest. A slow leaf dependency plus unbounded waits and retries turns a local fault into a global one.
+f5: Order the first errors in time across services @@ Is it spreading? Which direction? @@ The earliest and the busiest services @@ Time of first anomaly per service @@ Deploy, config, dependency change, traffic spike @@ Shared infra: DB, cache, broker, DNS @@ Stop the spread: shed load, open breakers, disable features
+tree:
+  Can you identify the earliest failing service?
+    YES: Mitigate at that boundary: isolate it, rollback, scale, or breaker
+    NO: Is a shared dependency (DB, cache, DNS) failing for everyone?
+      YES: Fix that shared component first
+      NO: Overload everywhere: shed load at the edge
+step: Build a timeline of first anomalies @@ Identifies patient zero @@ Dashboards @@ Grafana @@ Compare error-rate and latency panels per service on one time axis @@ A ranked timeline @@ The earliest sustained deviation is the origin @@ Origin known @@ Isolate it
+step: Stop amplification @@ Retries and queues multiply load during a cascade @@ Gateway and clients @@ Config/flags @@ kubectl set env deploy/gateway RETRY_ENABLED=false # or feature flag @@ Request rates decrease @@ Load on the weak service falls and others recover @@ Spread stops @@ Restore stepwise
+step: Protect the core paths @@ Keep the business-critical flows alive @@ Edge @@ Flags, rate limits @@ Disable non-critical features, enable load shedding @@ Core success rate rises @@ Capacity redirected to critical paths @@ Stable @@ Fix origin
+cause: Slow dependency with unbounded waits (no timeouts or bulkheads) @@ Threads exhausted upstream while the leaf is slow @@ Timeouts tight @@ Thread dumps @@ Timeouts and bulkheads stop propagation @@ Looks like several unrelated outages
+cause: Retry amplification and thundering herd @@ Request rate to the struggling service is several times normal @@ Rates flat @@ Request counts vs baseline @@ Backoff and budgets cure @@ Auto retries at multiple layers multiply
+cause: Autoscaling or restarts feeding the failure (cold starts, probe failures) @@ Pods restart in waves; scale events @@ Stable pods @@ Pod events @@ Pausing autoscaler/probes stabilises @@ Cold caches
+mit: Shed load at the edge, disable retries and non-critical features @@ Reduced functionality @@ Re-enable gradually
+mit: Roll back the triggering change and isolate the failing service @@ Loss of the change @@ Re-deploy later
+fix: arch @@ Bulkheads, timeouts, circuit breakers, retry budgets and load shedding as standard
+fix: infra @@ Capacity headroom, slow-start, readiness gates and autoscaler limits
+ver: metric @@ Error rate and latency back to baseline across services
+ver: load @@ Chaos test of the same failure no longer cascades
+prev: resilience @@ Chaos experiments for dependency slowdowns
+prev: dashboard @@ Service-graph dashboards with golden signals
+prev: review @@ Dependency criticality map and degradation plans
+rel: dist-retry-storm, dist-circuit-breaker, dist-service-timeouts
+
+## dist-retry-storm | Retry storm and thundering herd | dist | 1 | common | intermediate
+kw: retry storm, thundering herd, retry amplification, retries, exponential backoff, jitter, retry budget, request amplification, self-inflicted outage, 429 retries
+comps: Clients, Gateways, Struggling service
+tech: Resilience4j, Spring Retry, Feign, SDKs, Kafka consumers
+sym.user: A brief blip becomes a long outage; recovery stalls @@ The service never recovers while clients keep trying
+sym.app: Request rate to the service is a multiple of normal @@ Duplicated side effects possible
+sym.logs: Retry attempt 3 of 3 @@ Many identical requests per second per client @@ 503/429 bursts
+sym.metrics: Request rate 3-10x baseline; error rate high @@ Retries per second spike
+sym.traces: Several attempts per trace on the same call
+sym.infra: Callee CPU and connections saturated
+imp: All users @@ Prolonged outage @@ Duplicate effects if retries are not idempotent @@ High @@ Platform-wide
+flow: Client>Service:request ; Service!>Client:503 ; Client>Service:retry x3 immediately ; Gateway>Service:retry x3 ; Service!>Client:overloaded, never recovers
+flow.note: Retries multiply across layers: 3 retries at 3 layers means 27 attempts per user action. Without backoff, jitter and budgets, recovery is impossible.
+f5: Compare request rate with the baseline @@ Which layers retry? @@ Client, gateway, SDK and service @@ Retry attempts per request @@ Config change, new SDK, deploy @@ Idempotency of retried operations @@ Disable or reduce retries first; then let the service recover
+tree:
+  Is inbound request rate several times the user-driven baseline?
+    YES: Find retrying layers and cap them
+    NO: Capacity problem: not a storm
+step: Compare incoming rates with expected traffic @@ Identifies amplification @@ Dashboards @@ Prometheus @@ sum(rate(http_server_requests_seconds_count[1m])) / sum(rate(http_server_requests_seconds_count[1m] offset 1d)) @@ Ratio vs yesterday @@ Ratios of 2x or more without a campaign suggest amplification @@ Amplified @@ Find layers
+step: Find where retries originate @@ Retry may occur in several places @@ Config @@ grep and config @@ grep -R "retry\|maxAttempts\|Retryable" src/main/resources | head -20 @@ Retry configs @@ Multiple layers retrying the same call @@ Layers known @@ Keep one
+step: Check idempotency of retried calls @@ Duplicate side effects are the hidden cost @@ Code @@ Review @@ Check POST endpoints for idempotency keys @@ Keys or none @@ No keys means duplicated orders/payments possible @@ Risk known @@ Add keys
+cause: Immediate retries without backoff or jitter @@ Synchronised bursts at fixed intervals @@ Backoff in place @@ Look at request timestamps @@ Exponential backoff with jitter spreads them @@ Library defaults may retry instantly
+cause: Retries at multiple layers @@ Attempts multiply @@ Single layer @@ Count attempts per trace @@ Keep retries at one layer @@ Mesh plus app retries
+cause: No retry budget or circuit breaker @@ Retries continue against a dead service @@ Breaker opens @@ Check config @@ Budgets and breakers cut the load @@ Retry on non-retryable errors (4xx)
+mit: Disable or cap retries and shed load at the gateway @@ More visible errors briefly @@ Restore with backoff
+mit: Scale out and pre-warm the struggling service @@ Cost @@ Scale in
+fix: code @@ Exponential backoff with full jitter, retry only idempotent and transient errors, retry budget (e.g. 10% of requests)
+fix: arch @@ Circuit breakers; retries at one layer only; idempotency keys for writes
+ver: metric @@ Request rate matches user traffic; error rate normal
+ver: load @@ Failure injection shows bounded retries
+prev: resilience @@ Standard client retry policy
+prev: alert @@ Alert on retries per request
+prev: test @@ Chaos tests with dependency failure
+rel: dist-cascading-failure, dist-duplicate-requests, dist-circuit-breaker
+
+## dist-circuit-breaker | Circuit breaker misbehavior | dist | 2 | occasional | intermediate
+kw: circuit breaker, Resilience4j, CallNotPermittedException, open circuit, half-open, breaker stuck open, flapping, failure rate threshold, fallback, Hystrix
+comps: Client resilience layer, Dependency
+tech: Resilience4j, Spring Cloud CircuitBreaker, Istio outlier detection
+sym.user: A feature is unavailable even though the dependency is healthy @@ Fallback responses shown
+sym.app: Calls rejected immediately without reaching the dependency @@ Breaker flaps open/closed
+sym.logs: CallNotPermittedException: CircuitBreaker 'inventory' is OPEN and does not permit further calls @@ State transition from CLOSED to OPEN
+sym.metrics: resilience4j_circuitbreaker_state OPEN; not_permitted_calls rising
+sym.traces: Short spans ending in fallback
+sym.infra: Dependency idle although callers see errors
+imp: Users of the guarded feature @@ Partial @@ Stale fallbacks @@ Moderate @@ Feature-specific
+flow: Client>Breaker:call ; Breaker>Dependency:forward (closed) ; Dependency!>Breaker:failures exceed 50% ; Breaker>Breaker:OPEN for 30s ; Client>Breaker:call ; Breaker>>Client:fallback immediately
+flow.note: Breakers protect callers and callees. Misconfigured thresholds make them open on noise, or never open when needed.
+f5: Which breaker is open and why did it open? @@ Is the dependency actually unhealthy? @@ Breaker config vs dependency health @@ State transitions timeline @@ Config change, traffic changes, slow-call thresholds @@ Dependency metrics @@ Fix config or the dependency; manually close if safe
+tree:
+  Is the dependency healthy now?
+    YES: Breaker config problem (thresholds, window, slow-call rate)
+    NO: Breaker is doing its job: fix the dependency
+step: Read the breaker state timeline @@ Shows opens, closes and reasons @@ Metrics and logs @@ Actuator @@ curl -s localhost:8080/actuator/circuitbreakers | jq @@ State and failure rate per breaker @@ Failure rate vs the configured threshold, slow-call rate vs threshold @@ Trigger known @@ Compare dependency
+step: Check the dependency independently @@ Verifies whether the breaker opened correctly @@ Direct call @@ curl @@ curl -s -o /dev/null -w "%{http_code} %{time_total}\n" https://inventory.internal/health @@ Status and timing @@ Healthy responses while breaker open means misconfiguration @@ Verdict @@ Tune
+step: Review configuration @@ Small windows and low minimum calls cause flapping @@ Config @@ Properties @@ grep -A12 "resilience4j.circuitbreaker" application.yml @@ Settings @@ minimumNumberOfCalls too low, slowCallDurationThreshold too tight, ignoring 4xx counted as failures @@ Flaws found @@ Tune
+cause: Dependency genuinely failing or slow @@ Failures and slow calls in dependency metrics @@ Dependency healthy @@ Dependency dashboards @@ Fixing it closes the breaker @@ Breaker is correct
+cause: Thresholds too sensitive (small windows, business errors counted) @@ Opens on low traffic or on 4xx @@ Config reasonable @@ Config review @@ Tuning stops flapping @@ Low-traffic services
+cause: Fallback hides errors so the team does not notice @@ Fallback rate high, error rate low @@ No fallbacks @@ Fallback metrics @@ Alerts on fallback rate @@ Silent degradation
+mit: Fix the dependency or manually transition the breaker after verifying health @@ Premature close may overload @@ Re-open
+fix: config @@ Tune window size, minimum calls, thresholds and recordExceptions/ignoreExceptions
+fix: code @@ Fallbacks that are explicit, metered and alerted
+ver: metric @@ Breaker closed; fallbacks near zero
+ver: log @@ No flapping transitions
+prev: alert @@ Alert on breaker open and fallback rate
+prev: test @@ Resilience tests verifying transitions
+prev: dashboard @@ Breaker state per dependency
+rel: dist-service-timeouts, dist-cascading-failure
+
+## dist-distributed-deadlock | Distributed deadlock and circular waiting | dist | 2 | rare | expert
+kw: distributed deadlock, circular call, cyclic dependency, service A calls B calls A, thread pool deadlock across services, distributed lock deadlock, waiting for each other
+comps: Services, Thread pools, Distributed locks
+tech: Microservices, Redis locks, Sagas
+sym.user: Some operations hang until timeouts; others fine @@ Gets worse under concurrency
+sym.app: Threads blocked on remote calls while the callee waits on the caller @@ Low CPU
+sym.logs: Timeouts in both directions between A and B @@ Lock acquisition timeouts
+sym.metrics: Busy threads at max in both services; throughput of the path zero
+sym.traces: Trace shows A → B → A cycles
+sym.infra: Normal CPU; stuck threads
+imp: Users of the cyclic operation @@ Partial @@ Locks held @@ Moderate @@ Path-specific
+flow: ServiceA>ServiceB:call (holds thread) ; ServiceB>ServiceA:callback (needs thread) ; ServiceA!>ServiceA:thread pool full of waiting calls ; ServiceB!>ServiceA:timeout
+flow.note: When every thread in A waits on B and B needs a free thread in A to finish, nothing moves. Timeouts are the only exit.
+f5: Do traces show a call cycle? @@ Which services, which operation? @@ Pools and lock holders in both @@ Busy threads vs max @@ New synchronous callback, lock ordering change @@ Locks in Redis/DB @@ Restart both, then remove the cycle
+tree:
+  Do traces or dumps show A waiting on B and B waiting on A?
+    YES: Break the cycle: async or separate pools
+    NO: Locks taken in different orders across services?
+      YES: Order locks consistently; use timeouts and leases
+step: Inspect traces for cycles @@ Cycles are visible in span trees @@ Tracing @@ Tempo/Jaeger @@ Open a hung trace and look for A→B→A @@ Nested spans @@ Same service twice in a chain @@ Cycle found @@ Dumps
+step: Take thread dumps in both services @@ Confirms threads are waiting on each other @@ Pods @@ jcmd @@ kubectl exec <pod> -- jcmd 1 Thread.print | grep -A8 'RestTemplate\|WebClient' | head -50 @@ Stacks waiting in HTTP calls @@ Threads in A in call to B and the reverse @@ Deadlock confirmed @@ Fix
+step: Check distributed locks @@ Lock owners and TTL reveal cycles @@ Redis/DB @@ redis-cli @@ redis-cli --scan --pattern 'lock:*' | head; redis-cli ttl lock:order:7 @@ Keys with TTLs @@ Two locks held by different owners and awaited by each @@ Lock cycle @@ Order/lease
+cause: Synchronous call cycle sharing a bounded pool @@ A→B→A traces; both pools full @@ Acyclic calls @@ Traces + dumps @@ Async handoff or separate pool resolves @@ Callbacks implemented as sync calls
+cause: Distributed locks acquired in inconsistent order @@ Different order in two services @@ Single order @@ Compare lock sequences @@ Consistent order and TTL leases @@ Locks that never expire
+cause: Saga steps waiting on each other @@ Compensation waiting on a locked resource @@ Independent steps @@ Saga logs @@ Timeouts and ordering @@ Overlapping sagas
+mit: Restart stuck instances and break the cycle with a flag @@ In-flight work lost @@ None
+fix: arch @@ Remove cycles; use events instead of sync callbacks; separate pools per direction
+fix: code @@ Lock ordering, TTL leases and timeouts on all lock waits
+ver: regression @@ Concurrency test of the former deadlock passes
+ver: trace @@ No cyclic traces
+prev: review @@ Dependency graph reviews to forbid cycles
+prev: test @@ Contract and concurrency tests
+prev: alert @@ Alert on busy threads at max with low CPU
+rel: jvm-deadlock, jvm-thread-starvation
+
+## dist-partial-failure | Partial failure: some requests succeed, some fail | dist | 1 | common | advanced
+kw: partial failure, intermittent errors, some instances failing, one bad pod, subset of users, canary, bad node, uneven errors, works sometimes, gray failure
+comps: Load balancer, Instances, Nodes, Dependencies
+tech: Kubernetes, Envoy, Istio, Load balancers
+sym.user: Some users or some refreshes fail; retry works @@ Error rate steady at a few percent
+sym.app: A subset of pods, nodes or zones misbehave @@ Health checks still pass
+sym.logs: Errors with a particular pod name, zone or version @@ Connection resets from one upstream
+sym.metrics: Error rate by pod/zone/version differs sharply @@ p99 high but p50 fine
+sym.traces: Failing traces share an instance or version
+sym.infra: One node, zone or AZ degraded; one config version different
+imp: A slice of users @@ Degradation @@ Possible @@ Moderate @@ Proportional to bad instances
+flow: Client>LB:request ; LB>PodA:route (healthy) ; PodA>>Client:200 ; LB>PodC:route (bad node) ; PodC!>Client:reset or timeout ; Client>LB:retry
+flow.note: A gray failure passes health checks but fails real traffic. Slice metrics by every dimension (pod, node, zone, version, client) until one explains the errors.
+f5: Slice the error rate by pod, node, zone, version @@ Which slice has all the errors? @@ That slice's host and config @@ Difference vs healthy slice @@ Rollout, node issue, config drift, hardware @@ Local dependencies of that slice @@ Cordon/drain or eject the bad instances
+tree:
+  Does one slice (pod, node, zone, version) hold nearly all the errors?
+    YES: Compare it with a healthy one: config, node, network, version
+    NO: Is it correlated with a request attribute (tenant, payload, region)?
+      YES: Input-specific bug or data issue
+      NO: Intermittent dependency issues: see intermittent failures
+step: Slice errors by dimension @@ Finds the common factor @@ Metrics @@ Prometheus @@ sum by (pod) (rate(http_server_requests_seconds_count{status=~"5.."}[5m])) @@ Errors per pod @@ One or two pods with most errors @@ Slice found @@ Compare
+step: Compare the bad instance with a healthy one @@ Differences point to the cause @@ Pods and nodes @@ kubectl @@ kubectl get pod <bad> -o wide; kubectl describe node <node> | sed -n '/Conditions/,/Addresses/p' @@ Node, IP, conditions @@ Node pressure, different image, different AZ @@ Difference found @@ Drain or fix
+step: Test the bad instance directly @@ Reproduces the failure outside the LB @@ Pod @@ curl @@ kubectl port-forward <bad> 8080 & curl -s -o /dev/null -w "%{http_code} %{time_total}\n" localhost:8080/api/ping @@ Status and time @@ Slow or failing locally means the app is sick; fine locally means network/node path @@ Layer found @@ Fix layer
+cause: One bad node (disk, network, noisy neighbour, kernel) @@ Errors share a node @@ Spread across nodes @@ Group errors by node @@ Cordon and drain recovers @@ Node conditions may look normal
+cause: Config or version drift among instances @@ Errors follow a version or config hash @@ Uniform versions @@ Compare images and config @@ Redeploy aligns @@ Partial rollouts
+cause: Dependency path differs (zone, replica, cache shard) @@ Errors follow a zone or shard @@ Same path @@ Trace the dependency used @@ Fix or reroute @@ Cross-zone latency
+mit: Eject or drain the bad instances/nodes and roll back the version @@ Reduced capacity @@ Re-add
+fix: infra @@ Outlier detection and active health checks that test real dependencies; replace unhealthy nodes automatically
+fix: code @@ Deep health checks, version consistency in deployments
+ver: metric @@ Error rate equal across slices and near zero
+ver: trace @@ No failing slice
+prev: alert @@ Alerts on per-instance error skew
+prev: dashboard @@ Per-pod, per-node, per-zone panels
+prev: resilience @@ Outlier ejection in the mesh
+rel: api-intermittent-failures, deploy-rolling-problems, dist-load-imbalance
+
+## dist-network-partition | Network partition and split brain | dist | 1 | rare | expert
+kw: network partition, split brain, quorum lost, CAP, leader election, two leaders, unreachable nodes, cluster partition, zookeeper, etcd, consul, fencing token
+comps: Cluster nodes, Leader election, Network
+tech: Kafka/KRaft, etcd, Redis Sentinel, Consul, ZooKeeper
+sym.user: Data differs by user or region; writes lost or duplicated @@ Some regions cannot reach the service
+sym.app: Nodes disagree on who is leader; stale reads @@ Quorum errors
+sym.logs: Lost leadership / elected leader / no quorum @@ Not enough replicas @@ Connection timed out between nodes
+sym.metrics: Cluster membership size differs per node @@ Leader changes per minute @@ Replication errors
+sym.traces: Cross-zone calls time out
+sym.infra: Packet loss or routing failure between zones; security group or firewall change
+imp: Users in the partitioned side @@ Partial to full @@ Divergent data and possible loss @@ Very high @@ Zone-level
+flow: NodeA>NodeB:heartbeat ; NodeB!>NodeA:unreachable ; NodeA>NodeA:promote self leader ; NodeC>NodeB:promote self leader ; Client>NodeA:writes ; Client>NodeC:writes (diverges)
+flow.note: Under a partition you must choose consistency or availability. Quorum systems stop the minority side; naive ones create two leaders.
+f5: Which nodes can see which others? @@ Is it zone, region or node-level? @@ Network between the sides @@ Membership view per node @@ Network change, outage, firewall/SG rule @@ Data written on both sides @@ Protect data: fence minority nodes; restore connectivity
+tree:
+  Do nodes report different cluster membership?
+    YES: Partition: identify sides, quorum side and fence the others
+    NO: Single node unhealthy: node-level failure
+step: Ask each node for its view @@ Divergent views confirm a partition @@ Each node @@ Cluster CLI @@ etcdctl endpoint status --cluster -w table # or: redis-cli -h <node> cluster nodes @@ Members, leaders, terms @@ Different leaders or member lists per node @@ Partition confirmed @@ Find the cut
+step: Test connectivity between zones @@ Locates the network fault @@ Hosts @@ ping, nc @@ nc -zv <nodeB> 2380; mtr -rwc 20 <nodeB> @@ Open/closed ports, loss per hop @@ Closed ports or loss between sides @@ Fault located @@ Network fix
+step: Determine which side has quorum and what data diverged @@ Only the quorum side should accept writes @@ Cluster @@ CLI @@ Compare last committed index/offset on both sides @@ Numbers per side @@ Writes accepted on the minority side must be reconciled @@ Damage known @@ Reconcile
+cause: Network or firewall change cutting links @@ Started with a network change; ports unreachable @@ Network healthy @@ Change log, connectivity tests @@ Reverting restores @@ Security group edits
+cause: Overloaded nodes missing heartbeats (GC, CPU) @@ Heartbeat timeouts with reachable network @@ Quiet nodes @@ Node load and GC @@ Reducing load or tuning timeouts @@ Looks like a partition but is not
+cause: Misconfigured quorum or timeouts allowing two leaders @@ Both sides accept writes @@ Minority stops @@ Config review @@ Proper quorum and fencing @@ Even-sized clusters
+mit: Fence or stop the minority side; restore connectivity; avoid manual promotion on both sides @@ Reduced availability @@ Rejoin after sync
+fix: arch @@ Odd-sized quorums across 3 zones; fencing tokens; consistent-hash or leader leases
+fix: infra @@ Redundant network paths and monitored cross-zone links
+ver: metric @@ All nodes report the same membership and leader
+ver: recovery @@ Data reconciliation complete
+prev: test @@ Partition tests (Jepsen-style or toxiproxy)
+prev: alert @@ Alert on leader change rate and membership mismatch
+prev: review @@ Document consistency choices under partition
+rel: data-eventual-consistency, redis-unavailable
+
+## dist-service-discovery | Service discovery and DNS failures | dist | 1 | occasional | intermediate
+kw: service discovery, Eureka, Consul, Kubernetes DNS, CoreDNS, UnknownHostException, stale endpoints, instance not found, registry, NoInstanceAvailable, load balancer client
+comps: Registry/DNS, Clients, Instances
+tech: Eureka, Consul, CoreDNS, Spring Cloud LoadBalancer, Kubernetes Services
+sym.user: Calls to a specific service fail with "no instances" or host not found @@ Some calls go to dead instances
+sym.app: Clients cache stale endpoints or cannot resolve names @@ New instances receive no traffic
+sym.logs: java.net.UnknownHostException: payments.default.svc @@ No instances available for payments @@ Connection refused to an IP that no longer exists
+sym.metrics: DNS lookup errors; CoreDNS latency; registry instance count mismatches
+sym.traces: Spans fail at connect with no server
+sym.infra: CoreDNS pods restarting; registry node issues
+imp: Callers of the affected service @@ Partial to outage @@ None @@ High @@ Service-specific or platform-wide for DNS
+flow: Client>Registry:lookup payments ; Registry>>Client:[10.0.1.5 (dead), 10.0.1.9] ; Client>Instance:call 10.0.1.5 ; Instance!>Client:connection refused
+flow.note: Discovery has three failure points: the registry, the client's cache and the instances' registration or health.
+f5: Does name resolution work from a caller pod? @@ One service or all? @@ DNS/registry, client cache, instances @@ Instance count in registry vs actual @@ Registry or CoreDNS change, scaling, network policy @@ Readiness probes affecting endpoints @@ Restart or flush caches; restore DNS capacity
+tree:
+  Does the name resolve from the caller?
+    NO: DNS or registry problem: CoreDNS health, registry availability
+    YES: Do the resolved addresses match live pods?
+      NO: Stale cache or health not propagated: refresh, fix TTLs, readiness
+      YES: Network path or instance problem
+step: Resolve the name from the caller @@ Separates DNS from application issues @@ Caller pod @@ nslookup, dig @@ kubectl exec <pod> -- nslookup payments.default.svc.cluster.local @@ IP or NXDOMAIN/timeout @@ NXDOMAIN or timeouts mean DNS/registry trouble @@ DNS status @@ Check CoreDNS
+step: Compare registry with reality @@ Stale or missing entries explain failures @@ Cluster/registry @@ kubectl @@ kubectl get endpoints payments -o wide; kubectl get pods -l app=payments -o wide @@ Endpoints vs pods @@ Endpoint addresses not matching ready pods @@ Mismatch @@ Fix readiness
+step: Check CoreDNS or registry health @@ A degraded resolver breaks everything @@ Cluster @@ kubectl @@ kubectl -n kube-system logs deploy/coredns --tail=50; kubectl -n kube-system top pod -l k8s-app=kube-dns @@ Errors, restarts, CPU @@ Timeouts, SERVFAIL, CPU limits reached @@ Resolver degraded @@ Scale/tune
+cause: Stale client cache or long TTL @@ Calls go to dead IPs after rolling update @@ Caches fresh @@ Compare client cache with registry @@ Shorter TTL/refresh fixes @@ JVM DNS cache
+cause: CoreDNS or registry overloaded or down @@ Resolver errors across services @@ Resolver healthy @@ Resolver logs/metrics @@ Scale up and cache @@ ndots search domains multiply queries
+cause: Instances unhealthy or deregistered @@ Registry has no healthy instances @@ Instances healthy @@ Check health and registration @@ Fix probes/registration @@ Self-preservation modes hide it
+mit: Restart clients or flush caches; scale CoreDNS; deregister dead instances @@ Brief disruption @@ None
+fix: config @@ Tune client cache TTL, ndots, NodeLocal DNSCache; correct readiness gating
+fix: arch @@ Resilient discovery with client retries and health-based ejection
+ver: metric @@ DNS error rate zero; endpoints match pods
+ver: log @@ No UnknownHost errors
+prev: alert @@ Alert on DNS errors and CoreDNS latency
+prev: capacity @@ Size CoreDNS to cluster load
+prev: test @@ Rolling update tests verifying clients follow endpoint changes
+rel: net-dns-failure, k8s-pod-networking
+
+## dist-load-imbalance | Uneven load distribution and hot instances | dist | 2 | common | intermediate
+kw: load imbalance, hot pod, uneven traffic, sticky sessions, long-lived connections, HTTP/2 keepalive, gRPC load balancing, hot instance, least connections, consistent hashing
+comps: Load balancer, Instances, Clients
+tech: Kubernetes Services, Envoy, NGINX, gRPC, Istio
+sym.user: Intermittent slowness; some requests fast, others slow @@ Slowness correlates with specific instances
+sym.app: One or a few pods at high CPU while others idle @@ Autoscaler adds pods that stay idle
+sym.logs: Slow request warnings on certain pods only
+sym.metrics: CPU/requests per pod highly skewed @@ Per-pod p99 diverges
+sym.traces: Slow traces concentrate on the same pods
+sym.infra: HPA scaling without improvement
+imp: Users routed to hot pods @@ Degradation @@ None @@ Moderate @@ Partial
+flow: Client>LB:long-lived HTTP/2 connection ; LB>PodA:all streams on one connection ; PodB>>PodB:idle ; PodA!>Client:saturated
+flow.note: L4 balancing balances connections, not requests. With multiplexed protocols, one connection can carry all load to a single pod.
+f5: Chart requests and CPU per pod @@ Skew persistent or episodic? @@ LB algorithm, client connections @@ Skew ratio @@ New client library, gRPC, session affinity change @@ Scale events not helping @@ Restart hot pods; fix balancing at L7
+tree:
+  Is traffic per pod far from uniform?
+    YES: Check protocol and LB: long-lived connections or affinity
+    NO: Is the skew in work per request (heavy tenants)?
+      YES: Hot key/tenant: partition or isolate
+step: Measure request distribution per pod @@ Quantifies skew @@ Prometheus @@ Grafana @@ sum by (pod) (rate(http_server_requests_seconds_count[5m])) @@ Per-pod request rate @@ One pod with several times the average @@ Skew confirmed @@ Why
+step: Check connection behavior and affinity @@ Long-lived connections defeat L4 balancing @@ LB and clients @@ ss, config @@ kubectl exec <client> -- ss -tn state established '( dport = :8080 )' | wc -l @@ Connection count per backend @@ Few connections carrying all traffic @@ L4 imbalance @@ Use L7
+step: Check sticky sessions and key skew @@ Affinity and hot tenants create imbalance @@ LB config @@ NGINX/Envoy @@ grep -i "ip_hash\|sticky\|affinity" nginx.conf @@ Affinity directives @@ Sticky routing to few instances @@ Affinity cause @@ Remove or externalise state
+cause: Connection-level balancing with multiplexed or long-lived connections @@ Few connections carry everything @@ Request-level LB @@ Connection counts per pod @@ L7 balancing fixes @@ gRPC through ClusterIP
+cause: Session affinity or hash-based routing @@ Some pods get all of a heavy user's traffic @@ No affinity @@ LB config @@ Stateless sessions fix @@ Needed for legacy apps
+cause: Hot tenant or key @@ Skew follows tenant/key @@ Uniform keys @@ Group by tenant @@ Partitioning or caching fixes @@ Big customer onboarding
+mit: Restart hot pods and rebalance connections (rolling restart) @@ Brief churn @@ None
+fix: infra @@ L7 load balancing (Envoy/Istio/gRPC client-side) with max connection age; least-request algorithm
+fix: arch @@ Stateless services or externalised sessions; per-tenant isolation or rate limits
+ver: metric @@ Per-pod load within about 20% of mean
+ver: load @@ Load test shows even distribution
+prev: dashboard @@ Per-pod distribution panels
+prev: alert @@ Alert on skew
+prev: review @@ LB algorithm review for new protocols
+rel: dist-partial-failure, k8s-hpa-problems
+
+## dist-duplicate-requests | Duplicate requests and missing idempotency | dist | 1 | common | intermediate
+kw: duplicate request, double charge, duplicate order, idempotency key, at-least-once, retries duplicates, double submit, Idempotency-Key, exactly once, replay
+comps: Clients, Gateway, API, Database
+tech: REST APIs, Payments, Kafka, Spring
+sym.user: Customers charged twice or two orders created @@ Duplicate emails or notifications
+sym.app: Same business operation executed multiple times @@ No unique constraint on the business key
+sym.logs: Two requests with the same body seconds apart @@ Retry attempt 2 succeeded after timeout (but first had also succeeded)
+sym.metrics: Duplicate order count; reconciliation mismatches
+sym.traces: Two traces with identical payload hash close in time
+sym.infra: Timeouts at gateway or client before duplicates
+imp: Customers and finance @@ Looks healthy @@ HIGH: duplicate effects @@ High @@ Per affected request
+flow: Client>API:POST /payments ; API>DB:commit payment ; API!>Client:response lost (timeout) ; Client>API:retry POST /payments ; API>DB:commit again (duplicate)
+flow.note: Timeouts do not mean failure. The first attempt may have succeeded. Any retried write needs an idempotency key or a natural unique constraint.
+f5: Find duplicates by business key and timing @@ How many and since when? @@ Retrying layers and the write path @@ Duplicate rate vs timeouts @@ New retries, timeout changes, client SDK @@ Downstream effects (emails, ledgers) @@ Pause retries on non-idempotent writes; start reconciliation
+tree:
+  Do duplicates follow timeouts or retries?
+    YES: Add idempotency (key or constraint) on that write path
+    NO: Double submit from the UI or at-least-once consumer?
+      YES: Dedup on client side and consumer side
+step: Quantify duplicates @@ Sets the cleanup scope @@ Database @@ SQL @@ SELECT customer_id, amount, count(*), min(created_at), max(created_at) FROM payments GROUP BY customer_id, amount, date_trunc('minute', created_at) HAVING count(*) > 1; @@ Groups with more than one row @@ Same business key repeated seconds apart @@ Scope known @@ Cause
+step: Trace the retry source @@ Retries come from clients, gateways, meshes or consumers @@ Traces and config @@ Tempo/Jaeger @@ Open a duplicate pair in tracing and compare headers and source @@ Two traces from the same client or retry @@ The retrying layer shows as the common parent @@ Source layer identified @@ Fix there
+step: Check for idempotency protection @@ Missing protection is the root cause @@ Code and schema @@ Review @@ grep -R "Idempotency-Key" src; \d payments @@ Handlers and unique indexes @@ No key handling and no unique constraint @@ Gap @@ Add
+cause: Retry after a timeout where the first attempt succeeded @@ Duplicates match timeout events @@ No timeouts nearby @@ Join logs @@ Idempotency key solves @@ Gateway and client both retry
+cause: At-least-once message processing @@ Duplicate events processed @@ Exactly-once dedup present @@ Consumer logs @@ Inbox/dedup table @@ Rebalances
+cause: UI double-submit or user retries @@ Two requests milliseconds apart @@ Spaced apart @@ Request timing @@ Disable button, token per form @@ Slow responses encourage it
+mit: Disable retry on affected writes and reconcile duplicates @@ More visible errors @@ Re-enable with keys
+fix: code @@ Idempotency-Key header stored with the result, unique constraints on business keys, consumer dedup tables
+fix: arch @@ Make operations idempotent by design (PUT semantics, upserts)
+ver: regression @@ Replaying the same request returns the same result with one side effect
+ver: metric @@ Duplicate count zero; reconciliation clean
+prev: test @@ Duplicate-delivery tests for every write endpoint
+prev: review @@ Idempotency requirement in API design checklist
+prev: alert @@ Alert on duplicate business keys
+rel: dist-retry-storm, kafka-duplicate-processing, data-duplicate-records
+
+## dist-sync-bottleneck | Synchronous call chains and tail latency amplification | dist | 3 | common | advanced
+kw: synchronous chain, call chain, tail latency, fan-out, latency amplification, p99, serial calls, N services per request, chatty services, orchestration, aggregator
+comps: API composition, Many services
+tech: Microservices, API gateways, BFF
+sym.user: Pages are slow even though each service looks fast @@ p99 is far worse than the individual services
+sym.app: Each request calls many services serially or in wide fan-out @@ Timeouts compound
+sym.logs: Slow request warnings; each downstream call fine individually
+sym.metrics: End-to-end p99 >> per-service p99; calls per request high
+sym.traces: Waterfall shows many sequential spans, or a wide fan-out waiting for the slowest
+sym.infra: Normal
+imp: Users of aggregated views @@ Degradation @@ None @@ Moderate @@ Page-specific
+flow: Client>BFF:GET /dashboard ; BFF>ServiceA:call 40ms ; BFF>ServiceB:call 60ms ; BFF>ServiceC:call 80ms ; BFF>ServiceD:call 900ms (tail) ; BFF>>Client:total 1.1s
+flow.note: With fan-out of N calls, the chance that at least one is slow rises fast. 100 calls at p99 means about 63% of requests meet at least one slow call.
+f5: Count downstream calls per request @@ Serial or parallel? @@ The aggregator and its slowest leaf @@ Waterfall in tracing @@ New features added to the page @@ Leaf p99s @@ Parallelise, cache and set per-call deadlines
+tree:
+  Do traces show many sequential calls?
+    YES: Parallelise independent calls and cut round trips
+    NO: Wide fan-out waiting for the slowest?
+      YES: Hedged requests, per-call deadlines, partial responses
+step: Look at the trace waterfall @@ Shows sequential vs parallel and the critical path @@ Tracing @@ Tempo/Jaeger @@ Open a slow trace and mark the critical path @@ Span timeline @@ Staircase of spans means serial calls @@ Pattern found @@ Redesign
+step: Count calls per request @@ Chattiness multiplies latency and failure probability @@ Metrics @@ Prometheus @@ sum(rate(http_client_requests_seconds_count[5m])) / sum(rate(http_server_requests_seconds_count{uri="/dashboard"}[5m])) @@ Calls per request @@ Dozens signals chatty design @@ Reduce @@ Batch
+step: Check leaf tail latencies @@ A single slow leaf dominates the tail @@ Metrics @@ Prometheus @@ topk(5, histogram_quantile(0.99, sum by (le, service) (rate(http_client_requests_seconds_bucket[5m])))) @@ Slowest dependencies @@ One leaf with p99 far above others @@ Tail owner @@ Fix or cache
+cause: Serial calls that could run in parallel @@ Staircase waterfall @@ Parallel already @@ Trace shape @@ CompletableFuture/reactive composition @@ Real data dependencies
+cause: Wide fan-out dominated by the slowest call @@ p99 tracks the worst leaf @@ Even leaf latencies @@ Per-leaf p99 @@ Deadlines, hedging, partial results @@ Retries make it worse
+cause: Chatty design (N+1 across services) @@ Many small calls per request @@ Batch APIs used @@ Count calls @@ Batch endpoints/caching @@ Per-item lookups
+mit: Cache hot responses and drop non-critical sections under a deadline @@ Incomplete pages @@ Restore
+fix: code @@ Parallelise independent calls; batch APIs; per-call deadlines with partial responses
+fix: arch @@ Precomputed read models (CQRS), BFF aggregation, fewer synchronous hops
+ver: metric @@ End-to-end p99 within budget and calls per request lowered
+ver: trace @@ Flat, parallel waterfall
+prev: slo @@ Latency budget per hop
+prev: review @@ Review the call graph for each new page
+prev: dashboard @@ Calls per request and critical path metrics
+rel: dist-service-timeouts, api-latency-spike
