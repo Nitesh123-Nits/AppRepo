@@ -43,7 +43,7 @@
     document.documentElement.dataset.theme = t === "auto" ? (sysLight.matches ? "light" : "dark") : t;
     document.documentElement.dataset.size = S.settings.size || "m";
     $("#theme").innerHTML = icon(document.documentElement.dataset.theme === "dark" ? "sun" : "moon");
-    $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#0b1020";
+    $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#ffffff";
   }
   sysLight.addEventListener?.("change", () => { if ((S.settings.theme || "auto") === "auto") { applyTheme(); rerenderDiagrams(); } });
   $("#theme").onclick = () => { S.settings.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; save(); applyTheme(); rerenderDiagrams(); };
@@ -265,12 +265,12 @@
       flowchart: { htmlLabels: true, curve: "basis", useMaxWidth: true }, sequence: { useMaxWidth: true, mirrorActors: false }, class: { useMaxWidth: true },
       themeVariables: {
         darkMode: dark, background: v("--card"), fontSize: "14px",
-        primaryColor: dark ? "#16213d" : "#eef4ff", primaryTextColor: v("--ink"), primaryBorderColor: dark ? "#3b82f6" : "#60a5fa",
-        secondaryColor: dark ? "#1f1a3d" : "#f1efff", secondaryBorderColor: dark ? "#818cf8" : "#a5b4fc", secondaryTextColor: v("--ink"),
-        tertiaryColor: dark ? "#122a2a" : "#ecfdf5", tertiaryBorderColor: dark ? "#34d399" : "#6ee7b7", tertiaryTextColor: v("--ink"),
-        lineColor: dark ? "#7c8bb5" : "#64748b", textColor: v("--ink"), mainBkg: dark ? "#16213d" : "#eef4ff", nodeBorder: dark ? "#3b82f6" : "#60a5fa",
-        clusterBkg: dark ? "rgba(56,189,248,.05)" : "rgba(2,132,199,.04)", clusterBorder: v("--line"), titleColor: v("--ink"), edgeLabelBackground: v("--card"),
-        actorBkg: dark ? "#16213d" : "#eef4ff", actorBorder: dark ? "#3b82f6" : "#60a5fa", actorTextColor: v("--ink"), actorLineColor: dark ? "#3a4670" : "#cbd5e1",
+        primaryColor: dark ? "#18181b" : "#eff6ff", primaryTextColor: v("--ink"), primaryBorderColor: dark ? "#60a5fa" : "#93c5fd",
+        secondaryColor: dark ? "#1e1a2e" : "#f5f3ff", secondaryBorderColor: dark ? "#a78bfa" : "#c4b5fd", secondaryTextColor: v("--ink"),
+        tertiaryColor: dark ? "#10241a" : "#f0fdf4", tertiaryBorderColor: dark ? "#4ade80" : "#86efac", tertiaryTextColor: v("--ink"),
+        lineColor: dark ? "#8a8a93" : "#64748b", textColor: v("--ink"), mainBkg: dark ? "#18181b" : "#eff6ff", nodeBorder: dark ? "#60a5fa" : "#93c5fd",
+        clusterBkg: dark ? "rgba(96,165,250,.05)" : "rgba(37,99,235,.03)", clusterBorder: v("--line"), titleColor: v("--ink"), edgeLabelBackground: v("--card"),
+        actorBkg: dark ? "#18181b" : "#eff6ff", actorBorder: dark ? "#60a5fa" : "#93c5fd", actorTextColor: v("--ink"), actorLineColor: dark ? "#3f3f46" : "#cbd5e1",
         signalColor: v("--ink2"), signalTextColor: v("--ink"), labelBoxBkgColor: v("--card2"), labelBoxBorderColor: v("--line"), labelTextColor: v("--ink"),
         loopTextColor: v("--ink2"), noteBkgColor: dark ? "#2a2410" : "#fffbeb", noteTextColor: v("--ink"), noteBorderColor: dark ? "#a16207" : "#fcd34d",
         activationBkgColor: v("--card2"), activationBorderColor: v("--a1"), sequenceNumberColor: "#fff",

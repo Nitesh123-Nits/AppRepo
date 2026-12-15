@@ -33,7 +33,7 @@ svg.vx-stage { display: block; width: 100%; max-width: 480px; margin: 0 auto; }
 .vx-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
 .vx-ctrl button { min-width: 62px; height: 40px; display: grid; place-items: center; border-radius: 12px; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
 .vx-ctrl svg { width: 20px; height: 20px; }
-.vx-ctrl .vx-play { min-width: 52px; height: 52px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2)); }
+.vx-ctrl .vx-play { min-width: 52px; height: 52px; border-radius: 50%; color: #fff; background: var(--btn); }
 .vx-legend { display: flex; gap: 14px; justify-content: center; margin-top: 8px; font-size: 11px; color: var(--ink3); }
 .vx-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--a1); }
 .vx-legend .res::before { background: var(--ok); } .vx-legend .async::before { background: var(--warn); }

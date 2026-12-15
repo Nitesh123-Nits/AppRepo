@@ -4,7 +4,7 @@ window.Store = (() => {
   const pad = n => String(n).padStart(2, "0");
   const dkey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parse = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
-  const blank = () => ({ settings: { theme: "dark" }, topics: {}, road: { active: null, starts: {}, done: {}, built: {} }, activity: {} });
+  const blank = () => ({ settings: { theme: "light" }, topics: {}, road: { active: null, starts: {}, done: {}, built: {} }, activity: {} });
 
   let s;
   try { s = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch { s = blank(); }

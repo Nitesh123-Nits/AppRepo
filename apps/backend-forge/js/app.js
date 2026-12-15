@@ -33,7 +33,7 @@
 
   // ---------- Theme ----------
   const applyTheme = () => { document.documentElement.dataset.theme = Store.theme(); $("#theme").innerHTML = icon(Store.theme() === "dark" ? "sun" : "moon");
-    $('meta[name="theme-color"]').content = Store.theme() === "dark" ? "#0c0e11" : "#f4f1ec"; };
+    $('meta[name="theme-color"]').content = Store.theme() === "dark" ? "#09090b" : "#ffffff"; };
   $("#theme").onclick = () => { Store.setTheme(Store.theme() === "dark" ? "light" : "dark"); applyTheme(); };
   $("#settings").innerHTML = icon("gear");
 

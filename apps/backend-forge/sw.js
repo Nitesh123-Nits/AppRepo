@@ -1,6 +1,6 @@
 // Backend Forge service worker: the whole app (checklist, roadmaps, guide) works offline.
 // Bump VERSION when shipping changes so phones pick up the new shell.
-const VERSION = "bf-v3";
+const VERSION = "bf-v4";
 const FONTS = "bf-fonts-v1";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./css/app.css", "./js/checklist.js", "./js/answers.js", "./js/roadmaps.js", "./js/guide.js", "./js/fde.js", "./js/store.js", "./js/app.js",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
