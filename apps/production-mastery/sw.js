@@ -1,6 +1,6 @@
 // Production Mastery service worker: the whole app (fonts, content, labs) works offline.
 // Bump VERSION when shipping changes so phones pick up the new shell.
-const VERSION = "pm-v1";
+const VERSION = "pm-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./css/app.css", "./fonts/inter-latin-wght-normal.woff2", "./fonts/jetbrains-mono-latin-wght-normal.woff2",
   "./js/icons.js", "./js/content.js", "./js/md.js", "./js/diagram.js", "./js/store.js", "./js/search.js", "./js/templates.js", "./js/app.js",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];

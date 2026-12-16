@@ -11,11 +11,11 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #09090b; --bg2: #0f0f12; --card: #111113; --card2: #18181b; --ink: #fafafa; --ink2: #a1a1aa; --ink3: #8a8a93; --line: #27272a;
+  --bg: #09090b; --bg2: #131316; --card: #17171a; --card2: #202024; --ink: #fafafa; --ink2: #c8c8d0; --ink3: #9b9ba6; --line: #303036;
   --a1: #60a5fa; --a2: #a78bfa; --a-s: rgba(96, 165, 250, .1); --ok: #4ade80; --ok-s: rgba(74, 222, 128, .12); --warn: #fbbf24; --warn-s: rgba(251, 191, 36, .12);
   --bad: #f87171; --bad-s: rgba(248, 113, 113, .12); --vio-s: rgba(167, 139, 250, .12);
-  --code-bg: #0c0c0f; --code-ink: #d6def5; --k: #c792ea; --s: #a5e075; --n: #f78c6c; --c: #6b7799; --t: #7fd4ff; --f: #82aaff; --an: #ffcb6b;
-  --shadow: none;
+  --code-bg: #0e0e11; --code-ink: #d6def5; --k: #c792ea; --s: #a5e075; --n: #f78c6c; --c: #6b7799; --t: #7fd4ff; --f: #82aaff; --an: #ffcb6b;
+  --shadow: 0 0 0 1px rgba(255,255,255,.02), 0 4px 16px rgba(0,0,0,.35);
   color-scheme: dark;
 }
 :root[data-size="s"] { --fs: 14.5px; } :root[data-size="l"] { --fs: 17.5px; } :root[data-size="xl"] { --fs: 19px; }
@@ -227,3 +227,9 @@ details.outline a { color: var(--ink2); }
   main > * { max-width: 800px; margin-left: auto; margin-right: auto; }
   .toast { bottom: 28px; }
 }
+
+/* Dark mode: stronger borders and a lighter overlay surface so cards, sheets and the player stand off the page */
+:root[data-theme="dark"] .card, :root[data-theme="dark"] .list, :root[data-theme="dark"] .tbl, :root[data-theme="dark"] .mmd, :root[data-theme="dark"] .code { border-color: #3c3c44; }
+:root[data-theme="dark"] .nav { background: var(--card); border-color: #3c3c44; }
+:root[data-theme="dark"] .scrim { background: rgba(0, 0, 0, .7); }
+:root[data-theme="dark"] .sheet { background: var(--card2); border-color: #44444d; }
