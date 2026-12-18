@@ -1,13 +1,18 @@
 # Stoa
 
-Stoic philosophy as a daily practice: learn it, use it in the moment, train it. Offline, no account, no network calls.
+A reading-first library of philosophy for living well. Offline, no account, no network calls.
 
-- **Today**: morning intention, a daily challenge, evening review with four virtue ratings, streak.
-- **Path**: 12 modules, 48 short lessons, each with an idea, a practice and a question.
-- **Now**: 22 situation cards (anger, fear, a hard conversation, a setback, a big decision, a bad boss...) with the Stoic move, what to say and what to avoid.
-- **Practice**: 14 tools (STOP, cooldown, retreat, view from above, reframe, premeditation, decision journal with review date, setback, ten questions, loss, control sorter, voluntary discomfort, life in weeks, personal charter).
-- **Library**: 13 thinkers, glossary, quotes, reading list, saved items.
+- **The Stoic Course**: 12 modules, 48 short lessons.
+- **Stoicism in Depth**: 13 long chapters (history, the three disciplines, Marcus, Epictetus, Seneca, ethics, practices, emotions, fate, criticisms, how to read the texts honestly).
+- **Great Philosophies**: Socrates and Plato, Aristotle, Epicurus, Cynics and Skeptics, Confucius, Taoism, Buddhism, the Gita, Nietzsche and existentialism, and when to use which.
+- **People Skills**: listening, reading people, presence, influence, speaking and writing, negotiation, conflict, boundaries, trust, feedback.
+- **Politics & Power**: sources of power, Machiavelli, Chanakya, Sun Tzu, Thucydides, political theory, reading ideas fairly, propaganda, office politics, Gandhi.
+- **Mind & Psychology** and **Wealth & Success**: biases, decisions, emotions, habits, attention, resilience, self-knowledge, money foundations, career capital, risk, patience, success.
+- **In the Moment**: 22 short guides for hard situations.
+- 30 thinkers, 165 illustrated quote cards, a glossary and a reading list.
 
-Quotes are plain-English paraphrases with references. Illustrations are original SVG drawn in `js/art.js`. Data lives in localStorage (`stoa.v1`); Settings has backup and restore. Stoicism is a philosophy, not therapy.
+The only things stored on the device are theme, text size, bookmarks and the last chapter read (localStorage, key `stoa.v2`).
 
-Plain HTML/CSS/JS, no build step. Pure logic is in `js/core.js`. Test with `node --test apps/stoa/tests/*.test.js`.
+Quotes are plain-English paraphrases with references; doubtful attributions are flagged or left out. Illustrations are original SVG drawn in `js/art.js` and `js/art2.js`. Chapters live in `js/ch-*.js` and `js/path*.js`; `js/data.js` assembles shelves and quote cards.
+
+Plain HTML/CSS/JS, no build step. Test: `node --test apps/stoa/tests/*.test.js`.

@@ -181,6 +181,7 @@ globalThis.StoaArt = (() => {
     }
   };
   scenes.hero = scenes.porch;
+  Object.assign(scenes, (globalThis.StoaArtExt || (() => ({})))({ wrap, lg, rg, stars, column, temple, rnd, marble, waves }));
 
   // Philosopher busts (stylised, not likenesses)
   function bust(o = {}) {

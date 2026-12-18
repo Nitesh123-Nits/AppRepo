@@ -1,205 +1,189 @@
-// Stoa app shell: router, helpers, Today, Path, Module and Lesson screens. More screens are registered in views.js.
+// Stoa app: a reading-first philosophy library. Hash router, shelves, chapter reader, quote cards, thinkers, glossary.
 globalThis.StoaApp = (() => {
-  const C = StoaCore, A = StoaArt, S = StoaStore, D = STOA, esc = C.esc, ic = A.ic;
-  const $ = (s, r = document) => r.querySelector(s);
-  const main = () => $("#main");
-  const App = { routes: {}, actions: {}, cleanup: null, C, A, S, D, esc, ic, $ };
+  const D = globalThis.STOA, L = D.lib, C = globalThis.StoaCore, A = globalThis.StoaArt, S = globalThis.StoaStore;
+  const esc = C.esc, ic = A.ic, $ = s => document.querySelector(s);
+  const App = { routes: {}, acts: {} };
+  const go = h => { location.hash = h; };
+  const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
+  const mins = c => C.readMins([...c.body, ...(c.pts || []), c.real || ""]);
+  const people = () => D.people;
+  const stoicIds = new Set(["zeno", "cleanthes", "chrysippus", "cato", "seneca", "musonius", "epictetus", "marcus", "hierocles", "posidonius", "panaetius", "socrates", "diogenes"]);
 
-  const today = () => C.dkey();
-  const VCOL = Object.fromEntries(D.virtues.map(v => [v.id, v.c]));
-  const VICON = { wisdom: "eye", courage: "flame", justice: "scales", temperance: "vase" };
-  const lessonById = id => { for (const m of D.path) for (const l of m.lessons) if (l.id === id) return { m, l }; return null; };
-  Object.assign(App, { today, VCOL, VICON, lessonById });
+  // ---------- shared pieces ----------
+  const btn = (label, href, cls = "") => `<a class="btn ${cls}" href="${href}">${label}</a>`;
+  function qcard(q, tag = "figure") {
+    const arts = L.catArt[q.c] || L.catArt.stoic, art = arts[hash(q.t) % arts.length];
+    return `<${tag} class="qcard" data-copy="${esc(`"${q.t}" ${q.by}, ${q.ref}`)}" title="Tap to copy">${A.scene(art, "qbg")}<figcaption><span class="qm">${ic("quote", 22, 1.6)}</span><blockquote>${esc(q.t)}</blockquote><cite>${esc(q.by)}<small>${esc(q.ref)}</small></cite></figcaption></${tag}>`;
+  }
+  function rows(ids, opts = {}) {
+    return `<div class="rows">${ids.map((id, i) => { const c = L.byId[id]; return `<a class="crow" href="#/read/${esc(id)}"><span class="thumb">${A.scene(c.art)}</span><span class="cr-t"><b>${opts.num ? `<i>${i + 1}</i>` : ""}${esc(c.t)}</b><small>${esc(c.sub)}</small></span><span class="cr-m">${mins(c)} min</span></a>`; }).join("")}</div>`;
+  }
+  function renderBody(parts) {
+    let h = "", list = [];
+    const flush = () => { if (list.length) { h += `<ul class="steps">${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`; list = []; } };
+    for (const p of parts) { if (p.startsWith("## ")) { flush(); h += `<h3>${esc(p.slice(3))}</h3>`; } else if (p.startsWith("- ")) list.push(p.slice(2)); else { flush(); h += `<p>${esc(p)}</p>`; } }
+    flush(); return h;
+  }
+  const banner = (art, eyebrow, title, p) => `<section class="banner"><div class="art">${A.sceneSvg(art)}</div><div class="banner-in"><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1>${p ? `<p>${esc(p)}</p>` : ""}</div></section>`;
+  const nextIn = id => { const c = L.byId[id], ids = L.shelfById[c.shelf].ids, i = ids.indexOf(id); return { prev: ids[i - 1] && L.byId[ids[i - 1]], next: ids[i + 1] && L.byId[ids[i + 1]] }; };
 
-  // ---------- small UI helpers ----------
-  let toastT;
-  App.toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200); };
-  App.copy = async text => {
-    try { await navigator.clipboard.writeText(text); } catch { const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); }
-    App.toast("Copied");
-  };
-  App.isBm = id => S.get().bm.includes(id);
-  App.toggleBm = id => { const s = S.get(), i = s.bm.indexOf(id); if (i < 0) s.bm.push(id); else s.bm.splice(i, 1); S.save(); return i < 0; };
-  const quoteCard = (q, id, opts = {}) => `<figure class="quote ${opts.cls || ""}">
-    <div class="qmark">${ic("quote", 26, 1.4)}</div>
-    <blockquote>${esc(q.t)}</blockquote>
-    <figcaption><b>${esc(q.by)}</b><span>${esc(q.ref)}</span></figcaption>
-    <div class="qtools">
-      <button class="icbtn ${App.isBm(id) ? "on" : ""}" data-act="bm" data-arg="${esc(id)}" aria-label="Save quote">${ic("bookmark", 20)}</button>
-      <button class="icbtn" data-act="copyq" data-arg="${esc(id)}" aria-label="Copy quote">${ic("download", 20)}</button>
-      ${opts.more ? `<button class="icbtn" data-act="${opts.more}" aria-label="Another quote">${ic("wave", 20)}</button>` : ""}
-    </div></figure>`;
-  const quoteById = id => { const i = Number(String(id).slice(2)); return D.quotes[i]; };
-  const banner = (scene, eyebrow, title, sub, cls = "") => `<section class="banner ${cls}">${A.scene(scene)}<div class="banner-in">${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}<h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ""}</div></section>`;
-  const progressBar = pct => `<div class="bar"><i style="width:${Math.round(pct * 100)}%"></i></div>`;
-  Object.assign(App, { quoteCard, quoteById, banner, progressBar });
-
-  // ---------- TODAY ----------
-  function greeting() { const h = new Date().getHours(), n = S.get().name; return (h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + (n ? `, ${n}` : ""); }
-  const ratingRow = (v, cur) => `<div class="rate"><div class="rl">${ic(VICON[v.id], 18)}<span>${v.t}</span></div><div class="dots">${[1, 2, 3, 4, 5].map(n => `<button class="dot ${cur >= n ? "on" : ""}" style="--c:${v.c}" data-act="rate" data-arg="${v.id}:${n}" aria-label="${v.t} ${n} of 5"></button>`).join("")}</div></div>`;
-
-  App.routes.today = () => {
-    const t = today(), s = S.get(), dd = s.days[t] || {}, th = D.weekdayThemes[C.weekday(t)];
-    const qi = C.pickIndex(D.quotes.length, t) + (App.qoff || 0), qidx = ((qi % D.quotes.length) + D.quotes.length) % D.quotes.length, q = D.quotes[qidx];
-    const pr = C.progress(s.done, D.path), nl = C.nextLesson(s.done, D.path), st = C.streak(s.days, t), rk = C.rank(C.points(s, D.path));
-    const chIdx = Number.isInteger(dd.chal) && dd.chal !== 0 ? dd.chal : C.pickIndex(D.challenges.length, t, 3), ch = D.challenges[((chIdx % D.challenges.length) + D.challenges.length) % D.challenges.length];
-    const rv = dd.review || {}, hour = new Date().getHours(), va = C.virtueAverages(s.days, t, 7);
-    const due = (s.entries.decisions || []).filter(e => e.v.review && e.v.review <= t && !e.after).slice(0, 2);
-    const virtue = dd.virtue || th.v;
-    return `
-    <section class="hero">${A.scene("porch")}<div class="hero-in"><div class="eyebrow">${esc(C.longDate(t))}</div><h1>${esc(greeting())}</h1><p><b>${esc(th.t)}</b> day. ${esc(th.p)}</p></div></section>
-    <div class="stats">
-      <div class="stat">${ic("flame", 20)}<b>${st}</b><span>day streak</span></div>
-      <div class="stat ringstat"><div class="ringbox">${A.ring(pr.pct, 44, 5)}<i>${pr.done}</i></div><span>of ${pr.total} lessons</span></div>
-      <div class="stat">${ic("star", 20)}<b class="rk">${esc(rk.title)}</b><span>${rk.next ? rk.next + " pts to next" : "top rank"}</span></div>
-    </div>
-    ${due.length ? `<div class="card due"><div class="eyebrow">Decision review due</div>${due.map(e => `<a class="rowlink" href="#/tool/decide">${ic("compass", 18)}<span>${esc(e.v.decision)}</span>${ic("chevron", 16)}</a>`).join("")}</div>` : ""}
-    <h2 class="sec">Daily wisdom</h2>
-    ${quoteCard(q, "Q:" + qidx, { more: "moreq" })}
-    <h2 class="sec">Morning intention</h2>
-    <div class="card">
-      <div class="lbl">Virtue to practise today</div>
-      <div class="chips">${D.virtues.map(v => `<button class="chip ${virtue === v.id ? "on" : ""}" style="--c:${v.c}" data-act="virtue" data-arg="${v.id}">${ic(VICON[v.id], 16)} ${v.t}</button>`).join("")}</div>
-      <label class="lbl" for="f-intent">My intention</label>
-      <input id="f-intent" class="in" data-f="intent" maxlength="500" placeholder="Today I will practise ___ by ___" value="${esc(dd.intent || "")}">
-      <label class="lbl" for="f-risk">What could go wrong today, and how will I respond?</label>
-      <input id="f-risk" class="in" data-f="risk" maxlength="500" placeholder="e.g. a tense meeting: I will listen first" value="${esc(dd.risk || "")}">
-    </div>
-    <div class="card chal ${dd.chalDone ? "done" : ""}">
-      <div class="eyebrow">Today's challenge · ${esc(D.virtues.find(v => v.id === ch.v).t)}</div>
-      <p class="chal-t">${esc(ch.t)}</p>
-      <div class="row"><button class="btn ${dd.chalDone ? "ghost" : "gold"}" data-act="chal">${dd.chalDone ? ic("check", 16) + " Done" : "Mark as done"}</button><button class="btn ghost" data-act="chalnew">Another</button></div>
-    </div>
-    <h2 class="sec">Evening review</h2>
-    <details class="card rev" ${(hour >= 16 || dd.review) ? "open" : ""}>
-      <summary>${ic("moon", 18)} <b>Seneca's three questions</b><span class="muted">${dd.review ? " · started" : ""}</span></summary>
-      <label class="lbl" for="r-well">What did I do well today?</label>
-      <textarea id="r-well" class="in" rows="2" maxlength="1500" data-r="well">${esc(rv.well || "")}</textarea>
-      <label class="lbl" for="r-better">What could I have done better?</label>
-      <textarea id="r-better" class="in" rows="2" maxlength="1500" data-r="better">${esc(rv.better || "")}</textarea>
-      <label class="lbl" for="r-undone">What did I leave undone?</label>
-      <textarea id="r-undone" class="in" rows="2" maxlength="1500" data-r="undone">${esc(rv.undone || "")}</textarea>
-      <div class="lbl">How did I practise each virtue? (1 to 5)</div>
-      ${D.virtues.map(v => ratingRow(v, (rv.rate || {})[v.id] || 0)).join("")}
-      <label class="lbl" for="r-grat">One thing I am grateful for</label>
-      <input id="r-grat" class="in" maxlength="300" data-r="grat" value="${esc(rv.grat || "")}">
-      <p class="muted sm">Judge yourself like a fair judge, not an executioner. End on something you did right.</p>
-    </details>
-    ${va.days ? `<div class="card"><div class="eyebrow">Your week in the virtues · ${va.days} review${va.days > 1 ? "s" : ""}</div>${D.virtues.map(v => `<div class="vbar"><span>${v.t}</span><div class="bar" style="--c:${v.c}"><i style="width:${Math.round(va.avg[v.id] / 5 * 100)}%"></i></div><b>${va.avg[v.id] ? va.avg[v.id].toFixed(1) : "-"}</b></div>`).join("")}</div>` : ""}
-    ${nl ? `<h2 class="sec">Continue your path</h2><a class="card cont" href="#/lesson/${nl.id}"><div class="thumb">${A.scene(lessonById(nl.id).m.art)}</div><div><div class="eyebrow">Module ${lessonById(nl.id).m.n} · Lesson ${nl.id.replace("-", ".")}</div><b class="serif">${esc(nl.t)}</b><small class="muted">${C.readMins(nl)} min read</small></div>${ic("chevron", 18)}</a>` : `<div class="card"><b class="serif">You have completed the course.</b><p class="muted">Keep the practice going: daily review, discomfort tracker and your charter.</p></div>`}
-    <h2 class="sec">Quick resets</h2>
-    <div class="grid3">${["stop", "cooldown", "control"].map(id => { const t0 = D.tools.find(x => x.id === id); return `<a class="mini" href="#/tool/${id}">${ic(t0.icon, 22)}<b>${esc(t0.t)}</b><small>${t0.mins} min</small></a>`; }).join("")}</div>
-    <p class="foot"><a href="#/journal">Open my journal</a></p>`;
+  // ---------- Home ----------
+  App.routes.home = () => {
+    const key = C.dkey(), tot = L.totals;
+    const read = S.get().last && L.byId[S.get().last];
+    const daily = C.pick(L.chapters.filter(c => c.shelf !== "moment"), key, 5);
+    const thinker = C.pick(people(), key, 3);
+    return {
+      title: "", html: `<div class="screen">
+      <section class="hero"><div class="art">${A.sceneSvg("hero")}</div><div class="hero-in"><div class="eyebrow">${ic("laurel" in A.icons ? "laurel" : "scroll", 14)} A library for a stronger mind</div><h1>Stoa</h1><p>Stoic philosophy, the great schools of thought, people skills, power and success. ${tot.chapters} chapters, ${tot.thinkers} thinkers, ${tot.quotes} quotes.</p></div></section>
+      <a class="searchbar" href="#/search">${ic("search", 18)}<span>Search chapters, quotes, thinkers</span></a>
+      ${read ? `<a class="card cont" href="#/read/${esc(read.id)}"><span class="thumb sq">${A.scene(read.art)}</span><div><small class="muted">Continue reading</small><b class="serif big">${esc(read.t)}</b></div>${ic("chevron", 18)}</a>` : ""}
+      <h2 class="sec">Shelves</h2>
+      <div class="shelves">${L.shelves.map(s => `<a class="shelf" href="#/shelf/${s.id}"><div class="art">${A.sceneSvg(s.art)}</div><div class="sh-in"><b>${esc(s.t)}</b><small>${esc(s.tag)}</small></div></a>`).join("")}</div>
+      <h2 class="sec">Quote of the day</h2>${qcard(C.pick(L.quotes, key))}
+      <h2 class="sec">Today's reading</h2>${rows([daily.id])}
+      <h2 class="sec">Start here</h2>${rows(["1-1", "p1", "s1", "w1", "m1"])}
+      <h2 class="sec">Thinker of the day</h2>
+      <a class="card person" href="#/person/${thinker.id}"><span class="bustbox">${A.bust(thinker.bust)}</span><div><b class="serif big">${esc(thinker.name)}</b><small class="muted">${esc(thinker.dates)}</small><p class="sm">${esc(thinker.line)}</p></div></a>
+      <p class="muted sm center pad">Quotes are paraphrased in plain English, with references to the original. Illustrations are original artwork.</p></div>`
+    };
   };
 
-  // ---------- PATH ----------
-  App.routes.path = () => {
-    const s = S.get(), pr = C.progress(s.done, D.path);
-    return `<section class="pathhead"><div class="ringbox big">${A.ring(pr.pct, 76, 7)}<i>${Math.round(pr.pct * 100)}%</i></div><div><h1>The Stoic Path</h1><p class="muted">${pr.done} of ${pr.total} lessons complete. Twelve modules take you from fundamentals to a written personal charter.</p></div></section>
-    <div class="mods">${D.path.map(m => { const p = pr.mods.find(x => x.id === m.id); return `<a class="mod ${p.complete ? "done" : ""}" href="#/module/${m.id}"><div class="mod-art">${A.scene(m.art)}<span class="mnum">${m.n}</span></div><div class="mod-in"><b class="serif">${esc(m.title)}</b><small>${esc(m.tag)}</small>${progressBar(p.done / p.total)}<span class="muted sm">${p.done}/${p.total} lessons</span></div></a>`; }).join("")}</div>`;
+  // ---------- Library and shelves ----------
+  App.routes.library = () => ({ title: "Library", html: `<div class="screen"><p class="muted lede-s">Choose a shelf. Every shelf is a complete reading path, in order.</p>
+    <div class="bigshelves">${L.shelves.map(s => `<a class="bshelf" href="#/shelf/${s.id}"><span class="bs-art"><span class="art">${A.sceneSvg(s.art)}</span></span><span class="bs-t"><b>${esc(s.t)}</b><small>${esc(s.tag)}</small><em>${esc(s.blurb)}</em></span></a>`).join("")}</div></div>` });
+
+  App.routes.shelf = id => {
+    const s = L.shelfById[id]; if (!s) return App.routes.library();
+    const body = s.groups ? s.groups.map(g => `<section class="group"><div class="g-head"><span class="g-art"><span class="art">${A.sceneSvg(g.art)}</span></span><div><b class="serif big">${esc(g.t)}</b><small class="muted">${esc(g.tag)}</small></div></div>${rows(g.ids)}</section>`).join("") : rows(s.ids, { num: true });
+    return { title: s.t, back: "#/library", html: `<div class="screen">${banner(s.art, s.tag, s.t, "")}<p class="lede-s">${esc(s.blurb)}</p>${body}</div>` };
   };
 
-  App.routes.module = id => {
-    const m = D.path.find(x => x.id === id); if (!m) return App.routes.path();
-    const s = S.get();
-    return `${banner(m.art, "Module " + m.n, m.title, m.tag)}
-    <p class="lead">${esc(m.blurb)}</p>
-    <div class="list">${m.lessons.map(l => `<a class="les ${s.done[l.id] ? "done" : ""}" href="#/lesson/${l.id}"><span class="num">${l.id.replace("-", ".")}</span><div><b>${esc(l.t)}</b><small>${esc(l.idea)}</small><span class="muted sm">${C.readMins(l)} min</span></div><span class="tick">${s.done[l.id] ? ic("check", 18, 2.4) : ic("chevron", 16)}</span></a>`).join("")}</div>`;
+  // ---------- Reader ----------
+  App.routes.read = id => {
+    const c = L.byId[id]; if (!c) return App.routes.library();
+    const sh = L.shelfById[c.shelf], n = nextIn(id), bm = S.isBm(id);
+    S.setLast(id);
+    const pts = c.pts && c.pts.length ? `<aside class="keys"><b>${ic("check", 16, 2)} Key ideas</b><ul>${c.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul></aside>` : "";
+    const real = c.real ? `<aside class="real"><b>${ic("compass", 16, 2)} In real life</b><p>${esc(c.real)}</p></aside>` : "";
+    const link = c.link && L.byId[c.link] ? `<a class="card cont" href="#/read/${esc(c.link)}"><div><small class="muted">Go deeper in the course</small><b class="serif big">${esc(L.byId[c.link].t)}</b></div>${ic("chevron", 18)}</a>` : "";
+    return {
+      title: sh.t, back: `#/shelf/${c.shelf}`, right: `<button class="icbtn ${bm ? "on" : ""}" data-act="bm" data-arg="${esc(id)}" aria-label="${bm ? "Remove bookmark" : "Bookmark"}">${ic("bookmark", 22)}</button>`,
+      html: `<article class="screen read"><div class="r-art"><div class="art">${A.sceneSvg(c.art)}</div></div>
+        <div class="eyebrow">${esc(sh.t)} · ${mins(c)} min read</div><h1>${esc(c.t)}</h1><p class="lede">${esc(c.sub)}</p>
+        <div class="prose">${renderBody(c.body)}</div>${pts}${real}${c.q ? qcard({ ...c.q, c: c.shelf === "stoic" || c.shelf === "stoicdepth" || c.shelf === "moment" ? "stoic" : { philosophies: "philosophy" }[c.shelf] || c.shelf }) : ""}${link}
+        <nav class="pn">${n.prev ? `<a href="#/read/${esc(n.prev.id)}"><small>${ic("back", 14)} Previous</small><b>${esc(n.prev.t)}</b></a>` : "<span></span>"}${n.next ? `<a class="r" href="#/read/${esc(n.next.id)}"><small>Next ${ic("chevron", 14)}</small><b>${esc(n.next.t)}</b></a>` : `<a class="r" href="#/shelf/${c.shelf}"><small>Finished</small><b>Back to the shelf</b></a>`}</nav></article>`
+    };
   };
 
-  App.routes.lesson = id => {
-    const f = lessonById(id); if (!f) return App.routes.path();
-    const { m, l } = f, s = S.get(), all = C.allLessons(D.path), i = all.findIndex(x => x.id === id), prev = all[i - 1], next = all[i + 1];
-    const relTools = D.tools.filter(t => t.lesson === id), relSit = D.situations.filter(x => x.lesson === id);
-    const done = !!s.done[id], act = !!s.actDone[id];
-    return `<section class="banner small">${A.scene(m.art)}<div class="banner-in"><div class="eyebrow">Module ${m.n}: ${esc(m.title)}</div></div></section>
-    <article class="lesson">
-      <div class="eyebrow">Lesson ${id.replace("-", ".")}</div>
-      <h1>${esc(l.t)}</h1>
-      <div class="meta">${C.readMins(l)} min · plain-English paraphrase of the ancient texts</div>
-      <p class="idea">${esc(l.idea)}</p>
-      ${l.body.map(p => `<p>${esc(p)}</p>`).join("")}
-      ${quoteCard(l.q, "L:" + id)}
-      <div class="card do"><div class="eyebrow">${ic("flag", 16)} Do this today</div><p>${esc(l.do)}</p><label class="check"><input type="checkbox" data-act="actdone" data-arg="${id}" ${act ? "checked" : ""}><span>I did this</span></label></div>
-      <div class="card ask"><div class="eyebrow">${ic("lens", 16)} Reflect</div><p>${esc(l.ask)}</p><textarea class="in" rows="3" maxlength="4000" placeholder="Your private notes" data-note="${id}">${esc(s.notes[id] || "")}</textarea></div>
-      ${relTools.length ? `<div class="eyebrow">Try it</div><div class="grid3">${relTools.map(t => `<a class="mini" href="#/tool/${t.id}">${ic(t.icon, 22)}<b>${esc(t.t)}</b><small>${t.mins} min</small></a>`).join("")}</div>` : ""}
-      ${relSit.length ? `<div class="eyebrow" style="margin-top:14px">Useful in these moments</div><div class="chips wrap">${relSit.map(x => `<a class="chip" href="#/sos/${x.id}">${esc(x.t)}</a>`).join("")}</div>` : ""}
-      <div class="row lesson-actions"><button class="btn ${done ? "ghost" : "gold"} grow" data-act="complete" data-arg="${id}">${done ? ic("check", 16) + " Completed" : "Mark lesson complete"}</button><button class="icbtn ${App.isBm("L:" + id) ? "on" : ""}" data-act="bm" data-arg="L:${id}" aria-label="Save lesson">${ic("bookmark", 22)}</button></div>
-      <div class="pn">${prev ? `<a href="#/lesson/${prev.id}">${ic("back", 16)}<span>${esc(prev.t)}</span></a>` : "<span></span>"}${next ? `<a href="#/lesson/${next.id}"><span>${esc(next.t)}</span>${ic("chevron", 16)}</a>` : "<span></span>"}</div>
-      <p class="foot muted">Stoicism is a practical philosophy, not medical or financial advice.</p>
-    </article>`;
+  // ---------- Quotes ----------
+  let qCat = "all", qLimit = 12, qFilter = "";
+  App.routes.quotes = () => {
+    const list = L.quotes.filter(q => (qCat === "all" || q.c === qCat) && (!qFilter || (q.t + " " + q.by).toLowerCase().includes(qFilter)));
+    return { title: "Quotes", html: `<div class="screen"><div class="chips">${L.cats.map(c => `<button class="chip ${c.id === qCat ? "on" : ""}" data-act="qcat" data-arg="${c.id}">${esc(c.t)}</button>`).join("")}</div>
+      <input class="field" data-input="qfilter" placeholder="Filter by word or author" value="${esc(qFilter)}" aria-label="Filter quotes">
+      <p class="muted sm">${list.length} quotes. Tap a card to copy it.</p><div class="qlist">${list.slice(0, qLimit).map(q => qcard(q)).join("")}</div>
+      ${list.length > qLimit ? `<button class="btn wide" data-act="qmore">Show more</button>` : ""}</div>` };
   };
 
-  // ---------- actions (delegated clicks) ----------
-  const A2 = App.actions;
-  A2.bm = id => { const on = App.toggleBm(id); App.toast(on ? "Saved" : "Removed"); App.render(true); };
-  A2.copyq = id => { const q = id.startsWith("Q:") ? quoteById(id) : (lessonById(id.slice(2)) || {}).l?.q; if (q) App.copy(`"${q.t}" ${q.by}, ${q.ref}`); };
-  A2.moreq = () => { App.qoff = (App.qoff || 0) + 1; App.render(true); };
-  A2.virtue = v => { S.day(today()).virtue = v; S.save(); App.render(true); };
-  A2.chal = () => { const d = S.day(today()); d.chalDone = !d.chalDone; S.save(); App.render(true); if (d.chalDone) App.toast("Well done. A rep is a rep."); };
-  A2.chalnew = () => { const d = S.day(today()); const cur = Number.isInteger(d.chal) && d.chal !== 0 ? d.chal : C.pickIndex(D.challenges.length, today(), 3); d.chal = (cur + 1) % D.challenges.length || 1; d.chalDone = false; S.save(); App.render(true); };
-  A2.rate = arg => { const [v, n] = arg.split(":"), d = S.day(today()); d.review = d.review || {}; d.review.rate = d.review.rate || {}; d.review.rate[v] = d.review.rate[v] === +n ? +n - 1 || undefined : +n; if (!d.review.rate[v]) delete d.review.rate[v]; S.save(); App.render(true); };
-  A2.actdone = (id, el) => { const s = S.get(); if (el.checked) s.actDone[id] = true; else delete s.actDone[id]; S.save(); if (el.checked) App.toast("Good. Action beats intention."); };
-  A2.complete = id => { const s = S.get(), f = lessonById(id); if (s.done[id]) { delete s.done[id]; S.save(); App.render(true); return; }
-    s.done[id] = Date.now(); S.save();
-    const mod = C.progress(s.done, D.path).mods.find(x => x.id === f.m.id);
-    App.toast(mod.complete ? `Module ${f.m.n} complete. Well done.` : "Lesson complete"); App.render(true); };
+  // ---------- Thinkers ----------
+  App.routes.thinkers = () => {
+    const card = p => `<a class="tcard" href="#/person/${p.id}"><span class="bustbox">${A.bust(p.bust)}</span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></a>`;
+    const a = people().filter(p => stoicIds.has(p.id)), b = people().filter(p => !stoicIds.has(p.id));
+    return { title: "Thinkers", html: `<div class="screen"><h2 class="sec first">The Stoics and their forerunners</h2><div class="tgrid">${a.map(card).join("")}</div><h2 class="sec">Beyond the Stoa</h2><div class="tgrid">${b.map(card).join("")}</div></div>` };
+  };
+  App.routes.person = id => {
+    const p = people().find(x => x.id === id); if (!p) return App.routes.thinkers();
+    const key = p.name.split(" ").filter(w => w.length > 3).pop() || p.name, qs = L.quotes.filter(q => q.by.includes(key) || q.by.includes(p.name.split(" ")[0])).slice(0, 4);
+    return { title: p.name, back: "#/thinkers", html: `<div class="screen"><div class="pbox"><span class="bustbox big">${A.bust(p.bust)}</span><div><h1>${esc(p.name)}</h1><small class="muted">${esc(p.dates)} · ${esc(p.role)}</small><p class="serif big gold">${esc(p.line)}</p></div></div>
+      <div class="prose"><p>${esc(p.story)}</p></div><aside class="keys"><b>${ic("check", 16, 2)} Key ideas</b><ul>${p.ideas.map(i => `<li>${esc(i)}</li>`).join("")}</ul></aside>
+      <aside class="real"><b>${ic("compass", 16, 2)} Take away</b><p>${esc(p.learn)}</p></aside><div class="card"><small class="muted">Where to start reading</small><p class="serif big" style="margin:4px 0 0">${esc(p.read)}</p></div>
+      ${qs.length ? `<h2 class="sec">Words attributed</h2><div class="qlist">${qs.map(q => qcard(q)).join("")}</div>` : ""}</div>` };
+  };
 
-  // text inputs: delegated 'input' for autosave
-  document.addEventListener("input", e => {
-    const t = e.target, s = S.get();
-    if (t.dataset.f) { S.day(today())[t.dataset.f] = t.value; S.save(); }
-    else if (t.dataset.r) { const d = S.day(today()); d.review = d.review || {}; d.review[t.dataset.r] = t.value; S.save(); }
-    else if (t.dataset.note) { if (t.value.trim()) s.notes[t.dataset.note] = t.value; else delete s.notes[t.dataset.note]; S.save(); }
+  // ---------- More: glossary, reading, saved, settings, search ----------
+  App.routes.more = () => ({ title: "More", html: `<div class="screen"><div class="menu">${[
+    ["#/saved", "bookmark", "Saved", `${S.get().bm.length} chapters`], ["#/glossary", "scroll", "Glossary", `${L.totals.glossary} terms in plain words`],
+    ["#/reading", "book", "Reading list", "Original works and modern books"], ["#/search", "search", "Search", "Everything in the library"], ["#/settings", "gear", "Appearance", "Theme and text size"]
+  ].map(([h, i, t, s]) => `<a class="mrow" href="${h}">${ic(i, 22)}<span><b>${t}</b><small>${s}</small></span>${ic("chevron", 16)}</a>`).join("")}</div>
+    <p class="muted sm center pad">Stoa works offline and has no account. Philosophy is not therapy: if you are struggling, please talk to someone you trust or a professional.</p></div>` });
+
+  App.routes.saved = () => { const ids = S.get().bm.filter(id => L.byId[id]); return { title: "Saved", back: "#/more", html: `<div class="screen">${ids.length ? rows(ids) : `<p class="muted center pad">Nothing saved yet. Tap the bookmark at the top of any chapter.</p>`}</div>` }; };
+
+  let gFilter = "";
+  App.routes.glossary = () => {
+    const f = gFilter, list = [...D.glossary].sort((a, b) => a.w.localeCompare(b.w)).filter(g => !f || (g.w + " " + g.d).toLowerCase().includes(f));
+    return { title: "Glossary", back: "#/more", html: `<div class="screen"><input class="field" data-input="gfilter" placeholder="Filter terms" value="${esc(gFilter)}" aria-label="Filter glossary"><div id="glist">${glist(list)}</div></div>` };
+  };
+  const glist = list => list.map(g => `<div class="term"><b class="serif">${esc(g.w)}</b>${g.g ? ` <span class="gk">${esc(g.g)}</span>` : ""}<p>${esc(g.d)}</p></div>`).join("") || `<p class="muted center pad">No matches.</p>`;
+
+  App.routes.reading = () => {
+    const R = D.reading, sec = (t, a) => `<h2 class="sec">${t}</h2>${a.map(b => `<div class="card"><b class="serif big">${esc(b.t)}</b><small class="muted"> ${esc(b.by)}</small><p class="sm" style="margin:6px 0 0">${esc(b.note)}</p></div>`).join("")}`;
+    return { title: "Reading list", back: "#/more", html: `<div class="screen">${sec("The originals", R.primary)}${sec("Modern guides", R.modern)}${sec("Across the library", R.more)}</div>` };
+  };
+
+  let index = null;
+  const buildIndex = () => index || (index = {
+    ch: L.chapters.map(c => ({ c, title: c.t, text: c.sub + " " + c.body.join(" ") })),
+    q: L.quotes.map(q => ({ q, title: q.by, text: q.t })),
+    p: people().map(p => ({ p, title: p.name, text: p.line + " " + p.story })),
+    g: D.glossary.map(g => ({ g, title: g.w, text: g.d }))
   });
-  document.addEventListener("click", e => {
-    const b = e.target.closest("[data-act]"); if (!b || b.tagName === "INPUT") return; // inputs are handled by their 'change' event
-    const fn = A2[b.dataset.act]; if (fn) { e.preventDefault(); fn(b.dataset.arg, b, e); }
-  });
-  document.addEventListener("change", e => { const b = e.target.closest("input[data-act]"); if (b && A2[b.dataset.act]) A2[b.dataset.act](b.dataset.arg, b, e); });
-
-  // ---------- router / shell ----------
-  const TABS = [["today", "Today", "sun", "#/"], ["path", "Path", "path", "#/path"], ["sos", "Now", "sos", "#/sos"], ["practice", "Practice", "practice", "#/practice"], ["lib", "Library", "library", "#/lib"]];
-  const TITLES = { today: "Stoa", path: "The Path", sos: "Right now", practice: "Practice", lib: "Library", settings: "Settings", search: "Search", journal: "Journal" };
-  function parseHash() { const h = (location.hash || "#/").replace(/^#\/?/, ""), p = h.split("/").filter(Boolean).map(decodeURIComponent); return { name: p[0] || "today", args: p.slice(1) }; }
-  const ROOTS = new Set(["today", "path", "sos", "practice", "lib"]);
-
-  App.render = keepScroll => {
-    const { name, args } = parseHash(), y = window.scrollY;
-    if (App.cleanup) { try { App.cleanup(); } catch {} App.cleanup = null; }
-    const fn = App.routes[name] || App.routes.today;
-    let html; try { html = fn(...args); } catch (err) { console.error(err); html = `<div class="card"><b>Something went wrong.</b><p class="muted">${esc(err.message)}</p><a class="btn gold" href="#/">Go home</a></div>`; }
-    main().innerHTML = `<div class="screen">${html}</div>`;
-    const sec = ["today", "path", "sos", "practice", "lib"].includes(name) ? name : ({ module: "path", lesson: "path", tool: "practice", person: "lib", journal: "today", search: "today", settings: "today" }[name] || "today");
-    $("#nav").innerHTML = TABS.map(([id, t, i, h]) => `<a href="${h}" class="${id === sec ? "on" : ""}" ${id === sec ? 'aria-current="page"' : ""}>${ic(i, 22)}<span>${t}</span></a>`).join("");
-    const root = ROOTS.has(name), title = name === "today" ? "" : (TITLES[name] || "");
-    $("#top").innerHTML = `${root ? `<span class="brand">${ic("library", 20)}<b>Stoa</b></span>` : `<button class="icbtn" data-act="back" aria-label="Back">${ic("back", 22)}</button>`}<span class="ttl">${root ? (name === "today" ? "" : esc(title)) : ""}</span><span class="topr"><a class="icbtn" href="#/search" aria-label="Search">${ic("search", 21)}</a><a class="icbtn" href="#/settings" aria-label="Settings">${ic("gear", 21)}</a></span>`;
-    if (App.after) { const f = App.after; App.after = null; f(); }
-    if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
-  };
-  A2.back = () => { if (history.length > 1) history.back(); else location.hash = "#/"; };
-
-  function welcome() {
-    const s = S.get(); if (s.seen) return;
-    const el = document.createElement("div"); el.className = "welcome";
-    el.innerHTML = `${A.scene("porch")}<div class="w-in"><div class="eyebrow">Welcome</div><h1>Stoa</h1><p class="lead">The practical philosophy of Seneca, Epictetus and Marcus Aurelius, organised as a daily training. Strength of mind, clear decisions, steady nerves, good people skills and a prosperous life, built one small rep at a time.</p><p class="muted">Real power, to a Stoic, is a mind that cannot be knocked off course. Everything here is built to train that.</p><label class="lbl" for="w-name">What should I call you? (optional)</label><input id="w-name" class="in" maxlength="40" placeholder="Your name"><button class="btn gold wide" id="w-go">Begin</button></div>`;
-    document.body.appendChild(el);
-    $("#w-go", el).onclick = () => { s.name = $("#w-name", el).value.trim().slice(0, 40); s.seen = true; S.flush(); el.remove(); App.render(); };
+  let sq = "";
+  App.routes.search = () => ({ title: "Search", back: "#/", html: `<div class="screen"><input class="field" data-input="search" placeholder="Try: anger, negotiation, Machiavelli" value="${esc(sq)}" aria-label="Search" autofocus><div id="sres">${searchHtml(sq)}</div></div>` });
+  function searchHtml(q) {
+    if (!q || q.trim().length < 2) return `<p class="muted center pad">Type at least two letters.</p>`;
+    const I = buildIndex(), ch = C.search(I.ch, q, 12), qs = C.search(I.q, q, 6), ps = C.search(I.p, q, 6), gs = C.search(I.g, q, 6);
+    if (!ch.length && !qs.length && !ps.length && !gs.length) return `<p class="muted center pad">No results.</p>`;
+    return (ch.length ? `<h2 class="sec first">Chapters</h2>${rows(ch.map(x => x.c.id))}` : "") + (ps.length ? `<h2 class="sec">Thinkers</h2><div class="tgrid">${ps.map(x => `<a class="tcard" href="#/person/${x.p.id}"><span class="bustbox">${A.bust(x.p.bust)}</span><b>${esc(x.p.name)}</b><small>${esc(x.p.role)}</small></a>`).join("")}</div>` : "")
+      + (qs.length ? `<h2 class="sec">Quotes</h2><div class="qlist">${qs.map(x => qcard(x.q)).join("")}</div>` : "") + (gs.length ? `<h2 class="sec">Glossary</h2>${glist(gs.map(x => x.g))}` : "");
   }
 
-  App.applyTheme = () => {
-    const s = S.get(), t = s.theme === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : s.theme;
-    document.documentElement.dataset.theme = t; document.documentElement.style.setProperty("--scale", s.scale);
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#f5efe2" : "#0b0e14";
-    try { localStorage.setItem("stoa.theme", s.theme); localStorage.setItem("stoa.scale", String(s.scale)); } catch {}
-  };
+  App.routes.settings = () => { const st = S.get(); return { title: "Appearance", back: "#/more", html: `<div class="screen"><h2 class="sec first">Theme</h2><div class="chips">${[["dark", "Midnight"], ["light", "Parchment"], ["system", "Match device"]].map(([v, t]) => `<button class="chip ${st.theme === v ? "on" : ""}" data-act="theme" data-arg="${v}">${t}</button>`).join("")}</div>
+    <h2 class="sec">Text size</h2><div class="chips">${[[0.9, "Small"], [1, "Medium"], [1.12, "Large"], [1.25, "Extra large"]].map(([v, t]) => `<button class="chip ${st.scale === v ? "on" : ""}" data-act="scale" data-arg="${v}">${t}</button>`).join("")}</div>
+    <h2 class="sec">About</h2><div class="card"><p class="sm">Stoa is a free, offline library of philosophy for living well: ${L.totals.chapters} chapters, ${L.totals.thinkers} thinkers, ${L.totals.quotes} quotes and ${L.totals.glossary} glossary terms. Nothing leaves your device.</p><p class="sm">Quotes are paraphrases in plain English, each with a reference so that you can read the original in a good translation. Where a popular saying is misattributed or uncertain, it is flagged or left out. Illustrations are original artwork, and the busts are stylised, not likenesses.</p><p class="sm" style="margin:0">Philosophy is a way of thinking, not medical, legal or financial advice.</p></div></div>` }; };
 
-  App.start = () => {
-    App.applyTheme();
-    addEventListener("hashchange", () => App.render());
-    matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => App.applyTheme());
-    App.render(); welcome();
-    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // ---------- actions ----------
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1600); };
+  const applyTheme = () => { const st = S.get(), t = st.theme === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : st.theme; document.documentElement.dataset.theme = t; document.documentElement.style.setProperty("--scale", st.scale); const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#f5efe2" : "#0b0e14"; };
+  App.acts.bm = id => { toast(S.toggleBm(id) ? "Saved" : "Removed"); render(true); };
+  App.acts.qcat = v => { qCat = v; qLimit = 12; render(true); };
+  App.acts.qmore = () => { qLimit += 12; render(true); };
+  App.acts.theme = v => { S.get().theme = v; S.save(); applyTheme(); render(true); };
+  App.acts.scale = v => { S.get().scale = parseFloat(v); S.save(); applyTheme(); render(true); };
+  const inputs = {
+    qfilter: el => { qFilter = el.value.trim().toLowerCase(); qLimit = 12; const pos = el.selectionStart; render(true); const n = $('[data-input="qfilter"]'); n.focus(); n.setSelectionRange(pos, pos); },
+    gfilter: el => { gFilter = el.value.trim().toLowerCase(); const list = [...D.glossary].sort((a, b) => a.w.localeCompare(b.w)).filter(g => !gFilter || (g.w + " " + g.d).toLowerCase().includes(gFilter)); $("#glist").innerHTML = glist(list); },
+    search: el => { sq = el.value; $("#sres").innerHTML = searchHtml(sq); }
   };
-  return App;
+  async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Copied"); } catch { toast("Copy not available"); } }
+
+  // ---------- shell ----------
+  const TABS = [["home", "sun", "Home"], ["library", "library", "Library"], ["quotes", "quote", "Quotes"], ["thinkers", "people", "Thinkers"], ["more", "grid", "More"]];
+  const tabOf = n => ({ shelf: "library", read: "library", person: "thinkers", saved: "more", glossary: "more", reading: "more", search: "more", settings: "more" }[n] || n);
+  const parse = () => { const p = (location.hash || "#/").replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent); return { name: p[0] || "home", args: p.slice(1) }; };
+  function render(keep) {
+    const { name, args } = parse(), fn = App.routes[name] || App.routes.home, y = keep ? scrollY : 0;
+    const r = fn(...args);
+    $("#top").innerHTML = r.back ? `<a class="icbtn" href="${r.back}" aria-label="Back">${ic("back", 22)}</a><div class="ttl">${esc(r.title)}</div><div class="topr">${r.right || `<a class="icbtn" href="#/search" aria-label="Search">${ic("search", 21)}</a>`}</div>`
+      : `<div class="brand">${ic("citadel", 22)}<b>Stoa</b></div><div class="ttl">${r.title && name !== "home" ? esc(r.title) : ""}</div><div class="topr"><a class="icbtn" href="#/search" aria-label="Search">${ic("search", 21)}</a><a class="icbtn" href="#/settings" aria-label="Appearance">${ic("gear", 21)}</a></div>`;
+    $("#main").innerHTML = r.html;
+    const t = tabOf(name);
+    $("#nav").innerHTML = TABS.map(([id, i, l]) => `<a href="#/${id === "home" ? "" : id}" class="${t === id ? "on" : ""}" ${t === id ? 'aria-current="page"' : ""}>${ic(i, 22)}<span>${l}</span></a>`).join("");
+    scrollTo(0, y);
+    document.title = (r.title ? r.title + " · " : "") + "Stoa";
+  }
+  function start() {
+    applyTheme();
+    document.addEventListener("click", e => {
+      const a = e.target.closest("[data-act]"); if (a) { e.preventDefault(); App.acts[a.dataset.act]?.(a.dataset.arg); return; }
+      const q = e.target.closest("[data-copy]"); if (q && !e.target.closest("a")) copy(q.dataset.copy);
+    });
+    document.addEventListener("input", e => { const f = e.target.dataset?.input; if (f) inputs[f]?.(e.target); });
+    addEventListener("hashchange", () => render(false));
+    matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", applyTheme);
+    render(false);
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  return { start, render, routes: App.routes };
 })();

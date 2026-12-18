@@ -1,7 +1,7 @@
 {
-  "name": "Stoa: Stoic Philosophy for a Stronger Mind",
+  "name": "Stoa: Philosophy, People Skills and Power",
   "short_name": "Stoa",
-  "description": "A daily training in Stoic philosophy: lessons, situation guides, practice tools and a personal charter.",
+  "description": "A library of Stoic philosophy, the great schools of thought, people skills, politics and power, psychology and success.",
   "id": "./",
   "start_url": "./#/",
   "scope": "./",
