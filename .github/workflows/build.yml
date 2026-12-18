@@ -1,6 +1,6 @@
 name: Build native apps
 
-# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge, Paisa, Design Codex, AlgoDesk, SaveDesk, Devstop, Aahar, Corner Office, Production Mastery and Life Vault
+# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge, Paisa, Design Codex, AlgoDesk, SaveDesk, Devstop, Aahar, Corner Office, Production Mastery, Life Vault and Stoa
 # (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
@@ -57,8 +57,8 @@ jobs:
       - name: Release notes
         run: |
           {
-          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault: $VERSION"
-          echo "Sixteen Android apps. Pick the APK:"
+          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa: $VERSION"
+          echo "Seventeen Android apps. Pick the APK:"
           echo
           echo "| App | 📱 Android |"
           echo "|---|---|"
@@ -78,6 +78,7 @@ jobs:
           echo "| **Corner Office** | \`Corner-Office-Android-$VERSION.apk\` |"
           echo "| **Production Mastery** | \`Production-Mastery-Android-$VERSION.apk\` |"
           echo "| **Life Vault** | \`Life-Vault-Android-$VERSION.apk\` |"
+          echo "| **Stoa** | \`Stoa-Android-$VERSION.apk\` |"
           echo
           echo "**Install**"
           echo "- **Android:** open the APK on your phone → allow \"Install unknown apps\" → Install. Later versions install over it and keep your data."
@@ -88,7 +89,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault ${{ env.VERSION }}
+          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*

@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa
 
-Sixteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Seventeen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -23,6 +23,7 @@ A new release is published automatically on every push that changes an app.
 | 💼 **Corner Office** | Career communication guide: HR and managerial rounds, salary negotiation, office politics, visibility, talking to colleagues and managers, and email templates, with sample answers you can tap to hear, play-all, mock interview timer, search and bookmarks. Android + web |
 | 🚨 **Production Mastery** | Production troubleshooting, debugging and incident-response guide: describe a symptom (or paste an error) and get a guided investigation. 102 scenarios in 10 categories, each with request flow diagram, first 5 minutes, step-by-step investigation with a decision tree, root causes, mitigation, permanent fix, verification and prevention; 99 copyable commands labelled read-only or state-changing; 9 labs (method, observability, JVM, database, concurrency, network, Kubernetes, failure patterns, polyglot); 8 scored incident simulations; editable incident and RCA templates; offline search, progress, dark/light. Android + web |
 | 🛡️ **Life Vault** | Private life-admin vault: tracks insurance, vehicle papers (PUC, RC, licence), passport and ID, warranties, subscriptions, EMIs and bills, and warns you before anything lapses. Vault health score, needs-attention list, 12-month timeline and cash-out forecast, one-tap starter packs (vehicle, health, home, subscriptions…), guided date setup, mark-renewed with history and undo, "keep ready" document checklists, document photos, subscription audit, calendar export (.ics) with reminders, CSV and JSON backup, PIN lock. Offline, no account. Android + web |
+| 🏛️ **Stoa** | Stoic philosophy for a stronger mind: a 12-module, 48-lesson path (control, perception, emotions, courage, decisions, discipline, people, leadership, prosperity, meaning), a Now tab with 22 in-the-moment situation cards, 14 practice tools (STOP, negative visualisation, decision journal, dichotomy sorter, voluntary discomfort, life in weeks, personal charter), morning intention and evening review, streaks and virtue ratings, 13 thinkers, glossary, quotes and reading list, original illustrations throughout. Offline, no account, backup and restore. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
@@ -39,6 +40,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/corner-office/
 - https://nitesh123-nits.github.io/AppRepo/production-mastery/
 - https://nitesh123-nits.github.io/AppRepo/life-vault/
+- https://nitesh123-nits.github.io/AppRepo/stoa/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -74,3 +76,5 @@ bash scripts/build-mobile.sh android kirana-khata # needs Android SDK + JDK 21 �
 
 ## Data
 Each app stores its data on the device. Use ⚙️ → **Export backup** regularly. On phones it opens the share sheet (save to Drive or send to yourself). Backups import on phone or web, so you can move data between them.
+
+`apps/stoa` logic (dates, streaks, progress, rank, search, backup sanitising) is pure JS in `apps/stoa/js/core.js`, tested with `node --test apps/stoa/tests/*.test.js` (run in CI by `stoa-tests.yml`), along with a content check that every lesson, link, tool and illustration reference resolves.

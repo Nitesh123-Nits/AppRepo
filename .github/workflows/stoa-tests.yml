@@ -1,0 +1,23 @@
+name: Stoa tests
+
+# Unit tests for Stoa's date, streak, progress, rank, search and backup-sanitising logic (apps/stoa/js/core.js) plus a content-integrity check.
+on:
+  push:
+    paths: ['apps/stoa/**', '.github/workflows/stoa-tests.yml']
+  pull_request:
+    paths: ['apps/stoa/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tz: [Asia/Kolkata, America/New_York]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/stoa/tests/*.test.js
+        env: { TZ: "${{ matrix.tz }}" }
+      - name: Scripts parse
+        run: for f in apps/stoa/js/*.js apps/stoa/sw.js; do node --check "$f"; done

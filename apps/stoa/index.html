@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stoa: Stoic philosophy for a stronger mind</title>
+  <meta name="description" content="A daily training in Stoic philosophy: 12 modules, 48 lessons, situation guides, practice tools, thinkers and a personal charter. Works offline, no account.">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash
+    try { const t = localStorage.getItem("stoa.theme") || "dark", sc = parseFloat(localStorage.getItem("stoa.scale")) || 1;
+      document.documentElement.dataset.theme = t === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t;
+      document.documentElement.style.setProperty("--scale", sc); } catch {}
+  </script>
+</head>
+<body>
+  <header id="top"></header>
+  <main id="main"></main>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:20px">Stoa needs JavaScript.</p></noscript>
+  <script src="js/path1.js"></script>
+  <script src="js/path2.js"></script>
+  <script src="js/path3.js"></script>
+  <script src="js/situations.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/views.js"></script>
+  <script>StoaApp.start();</script>
+</body>
+</html>
