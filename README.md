@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault
 
-Fifteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Sixteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -22,6 +22,7 @@ A new release is published automatically on every push that changes an app.
 | 🥗 **Aahar** | Indian-first diet, skin and Ayurveda guide: dinacharya, seasonal routine, remedies by complaint and medicines with cautions; 278 illustrated recipes with quantities, method, macros and alternatives; many meal options, sample 7-day plans and grocery lists for every diet, health condition, goal and cuisine; a personal week plan with meal swapping; skin studio with routines, concerns and home masks. English and Hindi. Educational, not medical advice. Android + web |
 | 💼 **Corner Office** | Career communication guide: HR and managerial rounds, salary negotiation, office politics, visibility, talking to colleagues and managers, and email templates, with sample answers you can tap to hear, play-all, mock interview timer, search and bookmarks. Android + web |
 | 🚨 **Production Mastery** | Production troubleshooting, debugging and incident-response guide: describe a symptom (or paste an error) and get a guided investigation. 102 scenarios in 10 categories, each with request flow diagram, first 5 minutes, step-by-step investigation with a decision tree, root causes, mitigation, permanent fix, verification and prevention; 99 copyable commands labelled read-only or state-changing; 9 labs (method, observability, JVM, database, concurrency, network, Kubernetes, failure patterns, polyglot); 8 scored incident simulations; editable incident and RCA templates; offline search, progress, dark/light. Android + web |
+| 🛡️ **Life Vault** | Private life-admin vault: tracks insurance, vehicle papers (PUC, RC, licence), passport and ID, warranties, subscriptions, EMIs and bills, and warns you before anything lapses. Vault health score, needs-attention list, 12-month timeline and cash-out forecast, one-tap starter packs (vehicle, health, home, subscriptions…), guided date setup, mark-renewed with history and undo, "keep ready" document checklists, document photos, subscription audit, calendar export (.ics) with reminders, CSV and JSON backup, PIN lock. Offline, no account. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
@@ -37,6 +38,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/aahar/
 - https://nitesh123-nits.github.io/AppRepo/corner-office/
 - https://nitesh123-nits.github.io/AppRepo/production-mastery/
+- https://nitesh123-nits.github.io/AppRepo/life-vault/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -61,6 +63,7 @@ scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ 
 `apps/paisa` logic (money, periods, aggregation, recurring, CSV) is pure JS in `apps/paisa/js/core.js`, tested with `node --test apps/paisa/tests/*.test.js` (run in CI by `paisa-tests.yml`). Data lives in IndexedDB on the phone.
 `apps/design-codex` content is Markdown in `apps/design-codex/tools/content/`; `node apps/design-codex/tools/build.mjs` builds `js/content.js` and `node apps/design-codex/tools/check-java.mjs` compiles and runs every LLD solution (both run in CI by `codex-content.yml`).
 `apps/algo-desk` engine (indicators, strategies, backtester, optimizer, paper broker) is pure JS in `apps/algo-desk/js/engine.js`, with the bot runtime in `runtime.js`; tested with `node --test apps/algo-desk/tests/*.test.js` (run in CI by `algodesk-tests.yml`). It trades a paper account only.
+`apps/life-vault` logic (dates, status, renewal, forecast, .ics, CSV, backup sanitising) is pure JS in `apps/life-vault/js/core.js`, tested with `node --test apps/life-vault/tests/*.test.js` (run in CI by `life-vault-tests.yml`). Items and document photos live in IndexedDB on the phone.
 `apps/storefront` (nk.books) is web-only for now and is not built as a native app.
 
 ## Build locally (optional, Node 24+)
