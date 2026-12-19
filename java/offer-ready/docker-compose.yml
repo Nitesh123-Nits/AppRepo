@@ -1,0 +1,27 @@
+# Local or single-host deployment: PostgreSQL + Offer Ready server.
+#   cp .env.example .env   # then set JWT_SECRET (and optionally AI_API_KEY / AI_MODEL)
+#   docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: offerready
+      POSTGRES_USER: offerready
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-offerready}
+    volumes: [ "db-data:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U offerready -d offerready"]
+      interval: 5s
+      retries: 10
+  server:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/offerready
+      DATABASE_USERNAME: offerready
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-offerready}
+    ports: [ "8080:8080" ]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  db-data: {}

@@ -98,11 +98,12 @@
     syncing = true;
     try {
       const since = db.settings.lastSync || 0;
-      const items = Object.entries(db.items).filter(([, v]) => (v.u || 0) > since).map(([id, v]) => ({
+      const skew = 5 * 60 * 1000; // client and server clocks differ: resend a small overlap, the server ignores older versions
+      const items = Object.entries(db.items).filter(([, v]) => (v.u || 0) > since - skew).map(([id, v]) => ({
         questionId: id, status: v.s || "ns", bookmarked: !!v.bm, difficult: !!v.hard, note: v.note || "",
         srsDue: v.srs && v.srs.due || null, srsInterval: v.srs && v.srs.ivl || 0, srsEase: v.srs && v.srs.ease || 2.5, srsReps: v.srs && v.srs.reps || 0, srsLapses: v.srs && v.srs.lapses || 0,
         updatedAt: v.u || 0 }));
-      const mocks = db.mocks.filter(m => (m.u || 0) > since).map(m => ({ clientId: m.id, kind: m.kind, company: m.company || null, startedAt: m.at, results: m.results.map(r => ({ questionId: r.id, rating: r.rating || 0, seconds: r.secs || 0, pointsHit: r.hit || 0, pointsTotal: r.of || 0 })) }));
+      const mocks = db.mocks.filter(m => (m.u || 0) > since - skew).map(m => ({ clientId: m.id, kind: m.kind, company: m.company || null, startedAt: m.at, results: m.results.map(r => ({ questionId: r.id, rating: r.rating || 0, seconds: r.secs || 0, pointsHit: r.hit || 0, pointsTotal: r.of || 0 })) }));
       const r = await api("/api/progress/sync", { method: "POST", body: JSON.stringify({ since, items, mocks }) });
       for (const x of r.items || []) {
         const cur = db.items[x.questionId];

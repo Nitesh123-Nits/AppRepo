@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:offerready;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  threads:
+    virtual:
+      enabled: false
+offer-ready:
+  jwt:
+    secret: test-secret-that-is-at-least-32-characters-long
+  ai:
+    api-key: ""
+    model: ""

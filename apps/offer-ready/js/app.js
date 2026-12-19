@@ -125,7 +125,7 @@
   // ---------- search ----------
   const IDX = [
     ...C.questions.map(q => ({ kind: TYPE_LABEL[q.type] || "Question", href: `#/q/${q.id}`, title: q.title, sub: `${M.get(q.module).title} · ${CH.get(q.chapter).title}`,
-      t: q.title.toLowerCase(), tags: (q.tags.join(" ") + " " + (q.pattern || "")).toLowerCase(), ch: (CH.get(q.chapter).title + " " + M.get(q.module).title + " " + M.get(q.module).id).toLowerCase(),
+      t: q.title.toLowerCase(), tags: (q.tags.join(" ") + " " + (q.pattern || "") + " " + q.id.replace(/-/g, " ")).toLowerCase(), ch: (CH.get(q.chapter).title + " " + M.get(q.module).title + " " + M.get(q.module).id).toLowerCase(),
       quick: plain((q.sections.find(s => s.k === "quick") || { h: "" }).h).toLowerCase(), body: q.sections.map(s => plain(s.h)).join(" ").toLowerCase().slice(0, 3000) })),
     ...C.chapters.map(c => ({ kind: "Chapter", href: `#/c/${c.id}`, title: c.title, sub: `${M.get(c.module).long} · ${c.questions.length} questions`,
       t: c.title.toLowerCase(), tags: c.id.replace(/-/g, " "), ch: (M.get(c.module).title + " " + M.get(c.module).id).toLowerCase(), quick: c.blurb.toLowerCase(), body: plain(c.intro).toLowerCase().slice(0, 2000) })),
@@ -652,7 +652,7 @@
     try {
       const res = await S.api("/api/ai/evaluate", { method: "POST", body: JSON.stringify({ questionId: q.id, answer: r.answer || "", followUpAnswer: r.followUpAnswer || null, followUpQuestion: r.followUp || null }) });
       r.followUp = res.followUpQuestion;
-      box.innerHTML = `<b class="small">AI interviewer</b> <span class="mono tiny faint">suggested rating ${res.suggestedRating}/4</span>
+      box.innerHTML = `<b class="small">AI interviewer</b> ${res.suggestedRating ? `<span class="mono tiny faint">suggested rating ${res.suggestedRating}/4</span>` : ""}
         <div class="prose" style="padding:6px 0 0;white-space:pre-wrap">${esc(res.feedback)}</div>
         ${res.followUpQuestion ? `<div class="field" style="margin-top:8px"><label>Follow-up: ${esc(res.followUpQuestion)}</label><textarea class="inp" id="fu" rows="4" style="min-height:90px"></textarea><div class="row" style="margin-top:8px"><span class="grow"></span><button class="btn sm" id="fuGo">Answer follow-up</button></div></div>` : ""}`;
       const fu = $("#fuGo"); if (fu) fu.addEventListener("click", () => { r.followUpAnswer = $("#fu").value; askAi(); });

@@ -82,7 +82,7 @@ h3 { font-size: 15px; font-weight: 600; }
   .scrim { display: block; position: fixed; inset: 0; z-index: 45; background: #0008; opacity: 0; pointer-events: none; transition: opacity .18s; }
   .scrim.open { opacity: 1; pointer-events: auto; }
 }
-.top .menu { display: none; }
+@media (min-width: 901px) { .top .menu { display: none; } }
 
 /* ---------- primitives ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: var(--r2); border: 1px solid var(--line2); background: var(--card); color: var(--tx); font-size: 13.5px; font-weight: 550; white-space: nowrap; text-decoration: none !important; }
@@ -294,3 +294,9 @@ mark { background: var(--warn-bg); color: inherit; border-radius: 3px; padding: 
 .daily-cfg input { width: 70px; }
 .pattern-intro { margin-bottom: 16px; }
 .pattern-intro .prose { padding: 14px 18px; }
+@media (max-width: 560px) {
+  .hello .grow { flex-basis: 100%; }
+  .hello .btn { flex: 1; }
+  .q-head h1 { font-size: 20px; }
+  .q-actions .seg { margin-left: 0; }
+}

@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready
 
-Eighteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Nineteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -25,6 +25,7 @@ A new release is published automatically on every push that changes an app.
 | 🛡️ **Life Vault** | Private life-admin vault: tracks insurance, vehicle papers (PUC, RC, licence), passport and ID, warranties, subscriptions, EMIs and bills, and warns you before anything lapses. Vault health score, needs-attention list, 12-month timeline and cash-out forecast, one-tap starter packs (vehicle, health, home, subscriptions…), guided date setup, mark-renewed with history and undo, "keep ready" document checklists, document photos, subscription audit, calendar export (.ics) with reminders, CSV and JSON backup, PIN lock. Offline, no account. Android + web |
 | 🏛️ **Stoa** | A reading library of philosophy for a stronger mind: 128 chapters across eight shelves (the 48-lesson Stoic Course, Stoicism in Depth, Great Philosophies from Socrates to the Gita, People Skills, Politics & Power, Mind & Psychology, Wealth & Success, and In the Moment), 30 thinkers, 165 illustrated quote cards, glossary and reading list. Original illustrations throughout. Offline, no account. Android + web |
 | 🎨 **Chromora** | Color palette discovery and design platform: 100+ curated palettes plus an endless deterministic library across 18 categories, a 15-mode palette generator with locking, undo/redo and shortcuts, WCAG contrast checker, live preview on 8 design templates, gradient studio, image-to-palette, color detail pages, favorites and shareable collections, and export to CSS, SCSS, Tailwind, JSON, JS, PNG, SVG and PDF. Local-first, no account. Android + web |
+| 🎯 **Offer Ready** | Interview preparation for senior Java backend roles at top product and financial companies: pattern-based DSA (30 patterns, Top 50/Top 75 with Java solutions), Core Java and concurrency, Spring Boot, microservices, 25 LLD and 25 HLD problems, databases, cloud/DevOps, AI engineering, 25 production incident scenarios, behavioral structures, 18 company paths, daily plan, spaced repetition, weak-area analysis and mock interviews. Optional Spring Boot backend (`java/offer-ready`) for sync and an AI interviewer. Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
@@ -43,6 +44,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/life-vault/
 - https://nitesh123-nits.github.io/AppRepo/stoa/
 - https://nitesh123-nits.github.io/AppRepo/chromora/
+- https://nitesh123-nits.github.io/AppRepo/offer-ready/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -57,6 +59,7 @@ Without them, CI builds `-test` APKs that can't update in place. Never commit th
 apps/<app>/            web app (HTML/CSS/JS, PWA). Source of truth for every platform (Chromora is a Next.js static export, built in CI)
 native/apps.json       which apps get native builds (name, file name, app id, icon colours)
 native/icons/<app>/    icon + splash sources per app
+java/offer-ready/      Spring Boot backend for Offer Ready (sync, content API, AI interviewer)
 scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ is the Market Pulse data job, scripts/algo/ the AlgoDesk candle snapshot
 .github/workflows/     build.yml → APKs + Release · pages.yml → web versions · market-data.yml → Market Pulse data · algo-data.yml → AlgoDesk web candles
 ```
