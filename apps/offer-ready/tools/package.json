@@ -1,0 +1,7 @@
+{
+  "name": "offer-ready-tools",
+  "private": true,
+  "type": "module",
+  "description": "Builds js/content.js (and the backend seed) from content/**/*.md, and compiles every Java solution",
+  "dependencies": { "highlight.js": "^11.11.1", "marked": "^15.0.12" }
+}
