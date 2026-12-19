@@ -330,38 +330,38 @@
   {
    "id": "lld-concepts",
    "module": "lld",
-   "title": "Core OOP and Design Concepts",
-   "blurb": "OOP pillars, SOLID, relationships, coupling and cohesion, UML, and the framework for running an LLD round."
+   "title": "LLD Framework and Core Concepts",
+   "blurb": "The step-by-step framework for any LLD round, then OOP, SOLID, relationships, coupling, UML and extensibility explained from scratch."
   },
   {
    "id": "creational-patterns",
    "module": "lld",
    "title": "Creational Patterns",
-   "blurb": "Singleton, Factory Method, Abstract Factory, Builder and Prototype: controlling how objects are created."
+   "blurb": "Singleton, Factory Method, Abstract Factory, Builder and Prototype: controlling how objects are created, with the problem each one solves."
   },
   {
    "id": "structural-patterns",
    "module": "lld",
    "title": "Structural Patterns",
-   "blurb": "Adapter, Decorator, Facade, Proxy, Composite, Bridge and Flyweight: composing objects into larger structures."
+   "blurb": "Adapter, Decorator, Facade, Proxy, Composite, Bridge and Flyweight: composing objects into larger structures, with the problem each one solves."
   },
   {
    "id": "behavioral-patterns",
    "module": "lld",
    "title": "Behavioral Patterns",
-   "blurb": "Strategy, Observer, Chain of Responsibility, Command, State, Template Method, Iterator and Mediator."
+   "blurb": "Strategy, Observer, Chain of Responsibility, Command, State, Template Method, Iterator and Mediator: how objects share work and communicate."
   },
   {
    "id": "lld-problems-booking-and-mobility",
    "module": "lld",
-   "title": "LLD Problems: Booking, Mobility and Commerce",
-   "blurb": "Parking lot, elevator, BookMyShow, Splitwise, library, cart, food delivery, cab booking, payment gateway, ATM, hotel and movie tickets."
+   "title": "LLD Problems: Booking, Commerce and Mobility",
+   "blurb": "Parking lot, elevator, BookMyShow, Splitwise, library, shopping cart, food delivery, cab booking, payment gateway, ATM, hotel and movie booking, each answered with the full LLD framework."
   },
   {
    "id": "lld-problems-platform",
    "module": "lld",
-   "title": "LLD Problems: Platform, Infrastructure and Games",
-   "blurb": "Vending machine, notifications, rate limiter, logging, chess, snake and ladder, URL shortener, file storage, task scheduler, pub/sub, meeting rooms, inventory and wallet."
+   "title": "LLD Problems: Platforms, Games and Infrastructure",
+   "blurb": "Vending machine, notification service, rate limiter, logger, chess, snake and ladder, URL shortener, file storage, task scheduler, pub/sub, meeting rooms, inventory and wallet, each answered with the full LLD framework."
   },
   {
    "id": "hld-fundamentals",
@@ -4800,20 +4800,22 @@
   },
   {
    "id": "lld-framework",
-   "title": "How do you approach an LLD / machine-coding interview?",
+   "title": "The LLD interview framework: how to answer any low-level design question",
    "module": "lld",
    "chapter": "lld-concepts",
    "type": "concept",
    "level": "Medium",
-   "time": 8,
+   "time": 15,
    "tags": [
     "lld framework",
     "machine coding",
-    "interview approach"
+    "interview approach",
+    "class diagram",
+    "design patterns"
    ],
    "lists": [],
-   "quick": "Spend the first 5–8 minutes on requirements (functional, explicit non-goals, scale/concurrency needs), then identify entities and their responsibilities , sketch the class diagram with relationships and interfaces, pick patterns only where a change axis exists, write the core flow code first (happy path, then validations and edge cases), and finish with concurrency, extensibility and testing talking points.",
-   "keyPoints": "Requirements first, timeboxed Entities vs services vs strategies Interfaces only at real variation points Working core flow before polish Close with concurrency and extensibility"
+   "quick": "Use the same nine steps every time: (1) clarify requirements, (2) list use cases, (3) find entities, (4) define relationships, (5) draw the class diagram, (6) choose design patterns where something varies, (7) walk the main flow as a sequence, (8) write the core code, (9) discuss concurrency, edge cases and extensibility. Spend roughly 5 minutes on 1–2, 10 on 3–6, 25 on code and 5–10 on 9. Requirements come before patterns, and working code comes before polish.",
+   "keyPoints": "Requirements and non-goals before any class Entities hold rules, services run workflows, strategies hold what varies Every relationship has a reason (is-a, owns, shares, uses) Patterns are justified by a change axis, never listed up front Working core flow first, then validation, then polish Finish with concurrency, edge cases and extensibility"
   },
   {
    "id": "oop-pillars",
@@ -4822,7 +4824,7 @@
    "chapter": "lld-concepts",
    "type": "concept",
    "level": "Easy",
-   "time": 8,
+   "time": 10,
    "tags": [
     "oop",
     "encapsulation",
@@ -4831,8 +4833,8 @@
     "polymorphism"
    ],
    "lists": [],
-   "quick": "Encapsulation : hide state behind methods that protect invariants. Abstraction : expose what an object does, not how (interfaces, simple APIs). Inheritance : reuse and specialise a base type (\"is-a\"). Polymorphism : one interface, many implementations; the call is dispatched to the runtime type (overriding), or chosen by signature at compile time (overloading).",
-   "keyPoints": "One-line definition and example of each pillar Encapsulation protects invariants Static vs dynamic polymorphism"
+   "quick": "Encapsulation hides an object's data behind methods that keep it valid. Abstraction exposes what an object does and hides how . Inheritance lets a class reuse and specialise another (\"a SavingsAccount is an Account \"). Polymorphism lets one call behave differently depending on the actual object: overriding is decided at runtime, overloading at compile time.",
+   "keyPoints": "Encapsulation = private state + methods that enforce rules Abstraction = depend on what, not how (interfaces) Inheritance = is-a, strong coupling, use sparingly Polymorphism = runtime dispatch for overriding, compile-time for overloading"
   },
   {
    "id": "solid-principles",
@@ -4841,18 +4843,19 @@
    "chapter": "lld-concepts",
    "type": "concept",
    "level": "Medium",
-   "time": 12,
+   "time": 14,
    "tags": [
     "solid",
     "srp",
     "ocp",
     "lsp",
     "isp",
-    "dip"
+    "dip",
+    "clean code"
    ],
    "lists": [],
-   "quick": "S ingle Responsibility: one reason to change. O pen/Closed: add behaviour by adding code, not editing stable code. L iskov Substitution: subtypes must honour the base type's contract. I nterface Segregation: small, client-specific interfaces. D ependency Inversion: high-level policy depends on abstractions; details implement them.",
-   "keyPoints": "Definition + concrete example per principle LSP as behavioural contract (preconditions/postconditions) DIP vs DI"
+   "quick": "S ingle Responsibility: a class has one reason to change. O pen/Closed: add behaviour by adding code, not editing working code. L iskov Substitution: a subclass must work anywhere its parent is expected. I nterface Segregation: many small, focused interfaces beat one fat one. D ependency Inversion: depend on abstractions; let the caller inject the concrete implementation.",
+   "keyPoints": "SRP: one reason (actor) to change OCP: extend with new classes, don't edit tested code LSP: subtypes must honour the parent's contract (Square/Rectangle) ISP: small role interfaces, no dummy implementations DIP: depend on abstractions, inject implementations"
   },
   {
    "id": "composition-vs-inheritance",
@@ -4860,17 +4863,18 @@
    "module": "lld",
    "chapter": "lld-concepts",
    "type": "concept",
-   "level": "Medium",
-   "time": 7,
+   "level": "Easy",
+   "time": 8,
    "tags": [
     "composition",
     "inheritance",
-    "favor composition",
-    "fragile base class"
+    "has-a",
+    "is-a",
+    "decorator"
    ],
    "lists": [],
-   "quick": "Inheritance (\"is-a\") couples the subclass to the parent's implementation (fragile base class problem) and is fixed at compile time. Composition (\"has-a\") assembles behaviour from collaborators behind interfaces and can change at runtime. Prefer composition; use inheritance for true subtype relationships with stable base classes (or abstract templates designed for extension).",
-   "keyPoints": "Fragile base class problem Runtime flexibility of composition When inheritance is right"
+   "quick": "Inheritance (is-a) reuses a parent's code by extending it, but couples the child to the parent's internals and fixes the relationship at compile time. Composition (has-a) builds behaviour by holding other objects and delegating to them; parts can be swapped at runtime and changes in one part don't ripple. \"Favour composition over inheritance\" unless there is a true, stable is-a relationship.",
+   "keyPoints": "Inheritance = is-a, compile-time, tight coupling Composition = has-a, runtime flexibility, loose coupling Class explosion is the classic symptom of inheritance misuse Strategy and Decorator are composition in action"
   },
   {
    "id": "association-aggregation-composition",
@@ -4879,16 +4883,18 @@
    "chapter": "lld-concepts",
    "type": "concept",
    "level": "Easy",
-   "time": 5,
+   "time": 8,
    "tags": [
     "association",
     "aggregation",
     "composition",
-    "uml relationships"
+    "uml",
+    "relationships",
+    "multiplicity"
    ],
    "lists": [],
-   "quick": "Association : objects know about each other (Driver — Car). Aggregation : whole-part where parts can exist independently (Team ◇— Player). Composition : whole-part with owned lifecycle; parts die with the whole (Order ◆— OrderLine). Dependency (dashed arrow) is a weaker, temporary use (a method parameter).",
-   "keyPoints": "Ownership and lifecycle distinguish them UML notation Mapping to aggregates"
+   "quick": "All three are \"has a relationship with\". Association : two objects know each other, with independent lifetimes (a Doctor treats a Patient ). Aggregation : a whole holds parts that can exist without it (a Team has Player s; delete the team, players remain). Composition : a whole owns its parts' lifetime (a House has Room s; delete the house, rooms are gone). In UML: plain line, hollow diamond, filled diamond.",
+   "keyPoints": "Association: knows / uses, independent lifetimes Aggregation: whole–part, parts shared or independent (hollow diamond) Composition: whole owns part lifetime (filled diamond) Multiplicity on both ends"
   },
   {
    "id": "interfaces-vs-abstract-classes",
@@ -4897,16 +4903,16 @@
    "chapter": "lld-concepts",
    "type": "concept",
    "level": "Easy",
-   "time": 6,
+   "time": 8,
    "tags": [
     "interface",
     "abstract class",
     "default methods",
-    "template method"
+    "multiple inheritance"
    ],
    "lists": [],
-   "quick": "Use an interface to define a capability/contract that unrelated classes can implement (multiple inheritance of type, default methods since Java 8, no instance state). Use an abstract class to share state and partially implemented behaviour among closely related classes (constructors, protected fields, template methods). A common combination: interface for the contract + abstract base class for convenience.",
-   "keyPoints": "Capability vs shared implementation State and constructors Combine both"
+   "quick": "An interface is a contract of capabilities: a class can implement many, it holds no instance state, and since Java 8 it can have default and static methods (Java 9: private methods). An abstract class is a partial implementation: it can hold state and constructors, enforce a skeleton, but a class can extend only one. Use interfaces for roles (\"can be compared\", \"can pay\"); use an abstract class to share state and code among closely related classes.",
+   "keyPoints": "Interface: role, many per class, no instance state Abstract class: shared state + skeleton, single inheritance Default methods enabled API evolution Diamond conflict between defaults must be resolved explicitly"
   },
   {
    "id": "dependency-injection-coupling",
@@ -4915,16 +4921,17 @@
    "chapter": "lld-concepts",
    "type": "concept",
    "level": "Medium",
-   "time": 7,
+   "time": 9,
    "tags": [
     "dependency injection",
     "coupling",
     "cohesion",
-    "testability"
+    "testability",
+    "ioc"
    ],
    "lists": [],
-   "quick": "Coupling is how much a class depends on others' details; cohesion is how focused a class's responsibilities are. Aim for low coupling, high cohesion . Dependency injection supports this: a class receives its collaborators (as interfaces) instead of constructing them, so implementations can change and tests can substitute fakes.",
-   "keyPoints": "Definitions of coupling and cohesion DI as an enabler Smells and fixes"
+   "quick": "Coupling is how much one class depends on another's details; aim low. Cohesion is how closely related the things inside one class are; aim high. Dependency injection lowers coupling: a class receives its collaborators (usually interfaces) through its constructor instead of creating them, so they can be swapped in production and faked in tests.",
+   "keyPoints": "Low coupling, high cohesion DI = receive dependencies, don't construct them Constructor injection: required, immutable, testable Avoid field injection"
   },
   {
    "id": "uml-diagrams",
@@ -4933,16 +4940,17 @@
    "chapter": "lld-concepts",
    "type": "concept",
    "level": "Easy",
-   "time": 8,
+   "time": 9,
    "tags": [
     "uml",
     "class diagram",
     "sequence diagram",
-    "state diagram"
+    "state diagram",
+    "notation"
    ],
    "lists": [],
-   "quick": "Class diagrams show types, key fields/methods and relationships. Sequence diagrams show how objects collaborate over time for one use case. State diagrams show an entity's states and allowed transitions (orders, elevators, vending machines). In interviews, keep them small and focused on what explains the design.",
-   "keyPoints": "Purpose of each diagram type Keep diagrams minimal State diagrams drive state-pattern code"
+   "quick": "In LLD rounds you need three diagrams. Class diagram : classes with key fields and methods, plus relationships (inheritance, composition, aggregation, association) and multiplicities. Sequence diagram : how objects call each other over time for one use case. State diagram : the states an object moves through and the events that move it (order: CREATED → PAID → SHIPPED).",
+   "keyPoints": "Class diagram: structure, relationships, multiplicity Sequence diagram: one use case over time State diagram: lifecycle and allowed transitions Draw only what explains the design"
   },
   {
    "id": "lld-extensibility",
@@ -4951,16 +4959,17 @@
    "chapter": "lld-concepts",
    "type": "concept",
    "level": "Medium",
-   "time": 6,
+   "time": 9,
    "tags": [
     "extensibility",
     "maintainability",
-    "testability",
-    "open closed"
+    "open closed",
+    "change axis",
+    "testability"
    ],
    "lists": [],
-   "quick": "Show the interviewer where change will happen and that your design absorbs it with new classes rather than edits: strategies for policies, factories/registries for new types, events for new side effects, configuration for limits. Keep classes small, names precise, state immutable where possible, and the code testable with injected dependencies.",
-   "keyPoints": "Identify change axes explicitly Extension by addition Avoid speculative abstraction"
+   "quick": "A design is extensible when new requirements arrive as new classes plugged into existing interfaces , not as edits scattered across working code. Find the change axes (pricing rules, payment methods, notification channels, allocation policies), put an interface at each one, inject implementations, keep entities small and focused, and make time and randomness injectable so the design is testable.",
+   "keyPoints": "Identify change axes from the requirements Interface + injection at each axis (Strategy + DIP) Polymorphism instead of repeated type switches Decorators for optional add-ons Inject Clock and ID generators for testability"
   },
   {
    "id": "singleton-pattern",
@@ -4969,16 +4978,17 @@
    "chapter": "creational-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 8,
+   "time": 10,
    "tags": [
     "singleton",
     "creational",
     "thread safe",
-    "enum singleton"
+    "enum singleton",
+    "double checked locking"
    ],
    "lists": [],
-   "quick": "Ensures a class has exactly one instance with a global access point. In Java, the safest implementations are an enum or the holder-class idiom (lazy, thread-safe via class initialisation). In Spring apps you rarely hand-write singletons: beans are singletons per container.",
-   "keyPoints": "Enum or holder idiom; double-checked locking needs volatile Break-ins: reflection, serialization, cloning, multiple class loaders Testability cost; prefer DI"
+   "quick": "Singleton guarantees exactly one instance of a class and gives a global access point to it. In Java the safest forms are an enum with one constant or the holder idiom (lazy and thread-safe through class loading). In Spring applications you rarely hand-write one: beans are singletons by default, managed by the container and still injectable and testable.",
+   "keyPoints": "Private constructor + static access point Enum or holder idiom for thread safety Double-checked locking needs volatile Enum also defends against serialization and reflection Prefer DI-managed singletons over global state"
   },
   {
    "id": "factory-method-pattern",
@@ -4987,15 +4997,16 @@
    "chapter": "creational-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 7,
+   "time": 9,
    "tags": [
     "factory method",
     "creational",
-    "polymorphism"
+    "polymorphism",
+    "simple factory"
    ],
    "lists": [],
-   "quick": "Defines a method for creating an object and lets subclasses (or a registry) decide the concrete type, so client code depends only on the product interface. Commonly used as a simple factory : a static method or registry mapping a key to an implementation.",
-   "keyPoints": "Decouples creation from use Registry beats a growing switch (OCP) Clear error for unknown types"
+   "quick": "Factory Method moves the decision \"which concrete class do I create?\" out of the code that uses the object. Callers ask a factory for a Notification and get an EmailNotification or SmsNotification without knowing the concrete class. Classic GoF form: a creator class declares an abstract create() method that subclasses override. The everyday form is a simple factory : one method that maps a type to an implementation.",
+   "keyPoints": "Hides new behind a method returning the interface Simple factory vs GoF factory method Map-based registry keeps it open/closed JDK: Calendar.getInstance , Executors.newFixedThreadPool"
   },
   {
    "id": "abstract-factory-pattern",
@@ -5004,15 +5015,16 @@
    "chapter": "creational-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 7,
+   "time": 9,
    "tags": [
     "abstract factory",
     "families of objects",
-    "creational"
+    "creational",
+    "cross platform"
    ],
    "lists": [],
-   "quick": "Provides an interface for creating families of related objects that must be used together, without naming their concrete classes. Swapping the factory swaps the whole family consistently.",
-   "keyPoints": "Families that must match Swap the whole family at once Adding a product type touches all factories"
+   "quick": "Abstract Factory creates families of related objects that must be used together, without naming their concrete classes. A UiFactory produces a Button and a Checkbox ; the DarkThemeFactory gives dark versions of both, the LightThemeFactory light versions. Switching the factory switches the whole family consistently.",
+   "keyPoints": "Families of related products One factory per family, one method per product Easy new family, hard new product type Client depends only on interfaces"
   },
   {
    "id": "builder-pattern",
@@ -5021,16 +5033,17 @@
    "chapter": "creational-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 7,
+   "time": 9,
    "tags": [
     "builder",
     "immutable",
     "telescoping constructor",
-    "fluent api"
+    "fluent api",
+    "lombok"
    ],
    "lists": [],
-   "quick": "Builds complex objects step by step with a fluent API, avoiding telescoping constructors and invalid half-built objects. build() validates and returns an immutable instance.",
-   "keyPoints": "Fluent, readable construction Validation in build() Immutable result"
+   "quick": "Builder constructs a complex object step by step with readable, named calls ( HttpRequest.newBuilder().uri(u).timeout(t).build() ), then validates and returns an immutable object. It replaces telescoping constructors (many constructor overloads with long, confusing parameter lists) and avoids half-built objects that setters allow.",
+   "keyPoints": "Step-by-step construction with named methods Validation in build() , immutable result Fixes telescoping constructors and mutable JavaBeans JDK/Spring: HttpRequest.newBuilder , ResponseEntity , UriComponentsBuilder"
   },
   {
    "id": "prototype-pattern",
@@ -5039,15 +5052,16 @@
    "chapter": "creational-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 5,
+   "time": 7,
    "tags": [
     "prototype",
     "clone",
-    "copy constructor"
+    "copy constructor",
+    "deep copy"
    ],
    "lists": [],
-   "quick": "Creates new objects by copying an existing, pre-configured instance, useful when construction is expensive or configuration-heavy. In Java prefer copy constructors or copy methods over Cloneable (shallow copies, checked exception, broken design).",
-   "keyPoints": "Copy instead of construct Shallow vs deep copy Avoid Cloneable"
+   "quick": "Prototype creates new objects by copying an existing, pre-configured instance instead of building from scratch. Useful when construction is expensive or when you keep a registry of templates (a default ReportConfig that you copy and tweak). In Java, prefer copy constructors or copy methods over Cloneable , and be explicit about deep versus shallow copies.",
+   "keyPoints": "Copy a configured instance instead of rebuilding Deep vs shallow copy decides correctness Prefer copy constructors over Cloneable Registry of prototypes for templates"
   },
   {
    "id": "adapter-pattern",
@@ -5056,16 +5070,17 @@
    "chapter": "structural-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 6,
+   "time": 8,
    "tags": [
     "adapter",
     "wrapper",
     "integration",
-    "structural"
+    "structural",
+    "third party"
    ],
    "lists": [],
-   "quick": "Converts one interface into another that clients expect, so incompatible classes work together. Typical for integrating third-party SDKs or legacy code behind your own domain interface.",
-   "keyPoints": "Interface translation Isolates vendor APIs from the domain Object adapter (composition) preferred"
+   "quick": "Adapter converts the interface of an existing class into the interface your code expects, so two incompatible pieces work together without changing either. Typical use: wrapping a third-party SDK ( StripeClient.createCharge(...) ) behind your own PaymentGateway.charge(...) interface.",
+   "keyPoints": "Converts one interface to another Object adapter (composition) preferred Translates parameters, units, errors Anti-corruption layer for third-party models"
   },
   {
    "id": "decorator-pattern",
@@ -5074,16 +5089,17 @@
    "chapter": "structural-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 7,
+   "time": 10,
    "tags": [
     "decorator",
     "wrapper",
     "composition",
-    "cross-cutting"
+    "cross-cutting",
+    "java io"
    ],
    "lists": [],
-   "quick": "Adds responsibilities to an object dynamically by wrapping it in objects with the same interface , stacking behaviours (logging, caching, retries, compression) without subclass explosion.",
-   "keyPoints": "Same interface, wraps another instance Stackable, runtime-composable Avoids subclass explosion"
+   "quick": "Decorator adds behaviour to an object by wrapping it in another object that implements the same interface. Wrappers can be stacked in any order at runtime: new GstPrice(new DiscountPrice(new BasePrice(500))) . It avoids a subclass for every combination of features.",
+   "keyPoints": "Same interface, wraps and delegates Stackable at runtime, order can matter Avoids subclass explosion Java I/O, Collections.unmodifiableList"
   },
   {
    "id": "facade-pattern",
@@ -5092,15 +5108,16 @@
    "chapter": "structural-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 5,
+   "time": 7,
    "tags": [
     "facade",
     "simplify",
-    "subsystem"
+    "subsystem",
+    "orchestration"
    ],
    "lists": [],
-   "quick": "Provides one simple interface over a complex subsystem so clients don't orchestrate many classes themselves.",
-   "keyPoints": "Simplified entry point Clients decoupled from subsystem details Doesn't prevent direct access when needed"
+   "quick": "Facade gives a simple, high-level interface over a complicated subsystem . Instead of the caller coordinating inventory, payment, shipping and notification classes, it calls orderFacade.placeOrder(cart) and the facade runs the steps. The subsystem classes still exist and remain usable directly.",
+   "keyPoints": "One simple entry point, orchestrates many classes No new functionality, just coordination Reduces client coupling SLF4J, JdbcTemplate"
   },
   {
    "id": "proxy-pattern",
@@ -5109,17 +5126,18 @@
    "chapter": "structural-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 7,
+   "time": 9,
    "tags": [
     "proxy",
     "lazy loading",
     "access control",
     "remote proxy",
-    "aop"
+    "aop",
+    "dynamic proxy"
    ],
    "lists": [],
-   "quick": "A stand-in object with the same interface that controls access to the real one: lazy initialisation (virtual proxy), permission checks (protection proxy), remote calls (remote proxy), caching, or instrumentation.",
-   "keyPoints": "Same interface, controls access Virtual, protection, remote, caching proxies Basis of Spring AOP"
+   "quick": "Proxy is a stand-in object with the same interface as the real object that controls access to it: creating it lazily (virtual proxy), checking permissions (protection proxy), calling it over the network (remote proxy), or caching and logging. Spring's @Transactional , @Cacheable and @Async all work through proxies.",
+   "keyPoints": "Same interface, controls access Virtual, protection, remote, smart proxies JDK dynamic proxy (interfaces) vs CGLIB (subclass) Spring AOP and self-invocation pitfall"
   },
   {
    "id": "composite-pattern",
@@ -5128,15 +5146,16 @@
    "chapter": "structural-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 6,
+   "time": 8,
    "tags": [
     "composite",
     "tree",
-    "recursive structure"
+    "recursive structure",
+    "part whole"
    ],
    "lists": [],
-   "quick": "Composes objects into tree structures and lets clients treat individual objects (leaves) and groups (composites) uniformly through one interface.",
-   "keyPoints": "Uniform interface for leaves and groups Recursive operations Natural fit for trees"
+   "quick": "Composite lets you treat individual objects and groups of objects the same way through one interface. A Folder and a File both implement FileSystemNode.size() ; a folder's size is the sum of its children's sizes, computed recursively. Use it for any tree: file systems, menus, org charts, UI components, nested product bundles.",
+   "keyPoints": "Uniform interface for leaf and composite Composite delegates recursively to children Part–whole trees: file systems, menus, DOM Safety vs transparency for child management"
   },
   {
    "id": "bridge-pattern",
@@ -5145,15 +5164,16 @@
    "chapter": "structural-patterns",
    "type": "concept",
    "level": "Hard",
-   "time": 6,
+   "time": 9,
    "tags": [
     "bridge",
     "abstraction implementation",
-    "two dimensions"
+    "two dimensions",
+    "decoupling"
    ],
    "lists": [],
-   "quick": "Splits a class that varies in two independent dimensions into two hierarchies, an abstraction and an implementation, connected by composition, so you don't need a subclass for every combination (n × m → n + m).",
-   "keyPoints": "Two orthogonal dimensions Composition between hierarchies n + m classes instead of n × m"
+   "quick": "Bridge splits a class that varies along two independent dimensions into two hierarchies connected by composition: the abstraction (what you do) holds a reference to an implementor (how it's done). Notification types (alert, reminder) × channels (email, SMS) become 2 + 2 classes instead of 2 × 2 subclasses, and each side can grow independently.",
+   "keyPoints": "Two independent dimensions → two hierarchies Abstraction has-a implementor M × N classes become M + N JDBC API and drivers"
   },
   {
    "id": "flyweight-pattern",
@@ -5162,16 +5182,18 @@
    "chapter": "structural-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 5,
+   "time": 8,
    "tags": [
     "flyweight",
     "memory",
     "intrinsic state",
-    "sharing"
+    "extrinsic state",
+    "sharing",
+    "cache"
    ],
    "lists": [],
-   "quick": "Shares common, immutable ( intrinsic ) state among many fine-grained objects to save memory, passing the varying ( extrinsic ) state in from outside.",
-   "keyPoints": "Intrinsic vs extrinsic state Factory/pool to share instances Immutability required"
+   "quick": "Flyweight saves memory when you have huge numbers of similar objects by sharing the parts that are identical. Split state into intrinsic (shared, immutable: a tree species' texture and colour) and extrinsic (unique per use: the tree's x/y position), keep one shared object per intrinsic combination in a factory/cache, and pass extrinsic state in when needed.",
+   "keyPoints": "Intrinsic (shared, immutable) vs extrinsic (per use) state Factory caches one flyweight per key Integer.valueOf , String pool, enums Worth it only at large scale"
   },
   {
    "id": "strategy-pattern",
@@ -5180,7 +5202,7 @@
    "chapter": "behavioral-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 7,
+   "time": 10,
    "tags": [
     "strategy",
     "polymorphism",
@@ -5188,8 +5210,8 @@
     "open closed"
    ],
    "lists": [],
-   "quick": "Encapsulates interchangeable algorithms behind one interface and lets the client choose one at runtime, replacing growing if/switch blocks.",
-   "keyPoints": "Family of interchangeable algorithms Selected at runtime, injected Removes conditionals (OCP)"
+   "quick": "Strategy puts each variant of an algorithm in its own class behind a common interface, and the context object uses whichever strategy it's given . It replaces growing if/else or switch blocks: new pricing, discount, routing or allocation rules become new classes, and the context never changes. It's the most used pattern in LLD rounds.",
+   "keyPoints": "One interface, one class per algorithm Context delegates, never switches on type Strategy selection via map/factory/DI Strategy vs State: client-chosen vs self-transitioning"
   },
   {
    "id": "observer-pattern",
@@ -5198,16 +5220,17 @@
    "chapter": "behavioral-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 7,
+   "time": 10,
    "tags": [
     "observer",
     "publish subscribe",
     "events",
-    "listeners"
+    "listeners",
+    "spring events"
    ],
    "lists": [],
-   "quick": "A subject maintains a list of observers and notifies them of state changes, decoupling the source of events from the reactions.",
-   "keyPoints": "Subject/observer decoupling Thread-safe listener list Isolate listener failures Sync vs async notification"
+   "quick": "Observer lets one object (the subject ) notify many dependent objects ( observers ) automatically when something happens, without knowing who they are. Observers subscribe and unsubscribe at runtime. Example: when an order is placed, the email, inventory and analytics listeners all react, and adding a new listener doesn't touch the order code.",
+   "keyPoints": "Subject notifies many observers via an interface Subscribe/unsubscribe at runtime Sync vs async, failure isolation, leaks Spring events, Kafka pub/sub"
   },
   {
    "id": "chain-of-responsibility-pattern",
@@ -5216,16 +5239,17 @@
    "chapter": "behavioral-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 7,
+   "time": 9,
    "tags": [
     "chain of responsibility",
     "pipeline",
     "handlers",
-    "filters"
+    "filters",
+    "middleware"
    ],
    "lists": [],
-   "quick": "Passes a request along a chain of handlers; each handler processes it, passes it on, or stops the chain. Senders don't know which handler will act.",
-   "keyPoints": "Ordered handlers, each may stop or forward Sender decoupled from receiver Explicit end-of-chain behaviour"
+   "quick": "Chain of Responsibility passes a request along a chain of handlers ; each handler either processes it, passes it on, or stops the chain. It's how servlet filters, Spring Security's filter chain and validation pipelines work. Adding a step means inserting a handler, not editing the others.",
+   "keyPoints": "Handlers linked in a chain, each can stop or forward Classic (first match handles) vs pipeline (all run) Easy to reorder and extend Servlet filters, Spring Security"
   },
   {
    "id": "command-pattern",
@@ -5234,16 +5258,18 @@
    "chapter": "behavioral-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 6,
+   "time": 9,
    "tags": [
     "command",
     "undo",
+    "redo",
     "queue",
-    "action object"
+    "action object",
+    "job"
    ],
    "lists": [],
-   "quick": "Turns a request into an object containing everything needed to execute it, enabling queuing, logging, retrying, scheduling and undo .",
-   "keyPoints": "Request as an object Undo/redo stacks Queue, log, retry, schedule"
+   "quick": "Command turns a request into an object with an execute() method (and often undo() ). Because the action is now data, you can queue it, log it, retry it, schedule it or undo it. Text editor undo/redo, job queues, macro recording and remote-control buttons are classic uses.",
+   "keyPoints": "Request as an object: execute (+ undo) Command, receiver, invoker, client Enables undo/redo, queues, retries, audit logs Runnable , CQRS commands"
   },
   {
    "id": "state-pattern",
@@ -5252,16 +5278,17 @@
    "chapter": "behavioral-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 8,
+   "time": 10,
    "tags": [
     "state",
     "state machine",
     "transitions",
-    "vending machine"
+    "vending machine",
+    "lifecycle"
    ],
    "lists": [],
-   "quick": "Lets an object change its behaviour when its internal state changes by delegating to state objects; each state handles events and decides the next state. Replaces sprawling switch (state) logic.",
-   "keyPoints": "Behaviour per state object Transitions returned/owned by states Invalid actions handled explicitly per state"
+   "quick": "State lets an object change its behaviour when its internal state changes , by delegating to a state object. Each state is a class that knows which actions are allowed and which state comes next. A vending machine in NoCoin state rejects \"dispense\"; after a coin it moves to HasCoin . It replaces large switch (state) blocks repeated in every method.",
+   "keyPoints": "One class per state, context delegates States decide allowed actions and next state Replaces repeated switch (state) Enum + transition map for simple lifecycles"
   },
   {
    "id": "template-method-pattern",
@@ -5270,15 +5297,17 @@
    "chapter": "behavioral-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 5,
+   "time": 8,
    "tags": [
     "template method",
     "inheritance",
-    "hook methods"
+    "hook methods",
+    "framework",
+    "algorithm skeleton"
    ],
    "lists": [],
-   "quick": "An abstract class defines the skeleton of an algorithm in a final method and lets subclasses fill in specific steps (and optional hooks), keeping the overall order fixed.",
-   "keyPoints": "Fixed skeleton, variable steps final template method Hooks for optional steps"
+   "quick": "Template Method defines the skeleton of an algorithm in a base class (a final method calling steps in a fixed order) and lets subclasses fill in specific steps. Example: every data import does read → validate → transform → save; CSV and JSON importers only differ in \"read\". Spring's JdbcTemplate and AbstractController use the idea.",
+   "keyPoints": "Final template method fixes the order Abstract steps vary, hooks are optional Inheritance-based (vs Strategy's composition) AbstractList , InputStream , JUnit lifecycle"
   },
   {
    "id": "iterator-pattern",
@@ -5287,15 +5316,17 @@
    "chapter": "behavioral-patterns",
    "type": "concept",
    "level": "Easy",
-   "time": 5,
+   "time": 7,
    "tags": [
     "iterator",
     "traversal",
-    "iterable"
+    "iterable",
+    "fail fast",
+    "encapsulation"
    ],
    "lists": [],
-   "quick": "Provides a way to traverse a collection without exposing its internal structure. Implement Iterable<T> so your type works with for-each and streams.",
-   "keyPoints": "Encapsulated traversal Iterable enables for-each Lazy iteration over remote/paged data"
+   "quick": "Iterator gives a standard way to walk through a collection without exposing how it's stored . Java builds it in: implement Iterable<T> with an iterator() returning an Iterator<T> ( hasNext() , next() ), and your class works with the enhanced for loop and streams. Different iterators can offer different traversals (in-order, level-order) over the same structure.",
+   "keyPoints": "Traverse without exposing internals Iterable + Iterator = for-each support Fail-fast vs weakly consistent iterators Lazy iteration for paging"
   },
   {
    "id": "mediator-pattern",
@@ -5304,16 +5335,18 @@
    "chapter": "behavioral-patterns",
    "type": "concept",
    "level": "Medium",
-   "time": 6,
+   "time": 8,
    "tags": [
     "mediator",
     "coordination",
     "decoupling",
-    "colleagues"
+    "colleagues",
+    "chat room",
+    "air traffic control"
    ],
    "lists": [],
-   "quick": "Centralises complex communication between objects in a mediator, so colleagues don't reference each other directly (many-to-many becomes many-to-one).",
-   "keyPoints": "Colleagues talk only to the mediator Reduces coupling between peers Watch for god-object growth"
+   "quick": "Mediator centralises communication between many objects so they talk to the mediator instead of to each other . Without it, N objects can have up to N×(N−1) direct links; with it, each object knows only the mediator. Examples: a chat room relaying messages between users, an air-traffic controller coordinating planes, a form whose fields enable or disable each other.",
+   "keyPoints": "Colleagues talk only to the mediator N×N links become N links Coordination rules centralised Watch for god-object mediators"
   },
   {
    "id": "lld-parking-lot",
@@ -5328,10 +5361,11 @@
     "parking lot",
     "strategy",
     "factory",
-    "concurrency"
+    "concurrency",
+    "observer"
    ],
    "lists": [],
-   "quick": "Model ParkingLot → Floor s → Spot s typed by size; Vehicle types map to compatible spot types; an AllocationStrategy (nearest, per-floor) picks a spot; entry issues a Ticket , exit computes the fee with a FeeStrategy and frees the spot. Allocation must be atomic so two cars can't take the same spot.",
+   "quick": "A ParkingLot is composed of Floor s, each composed of Spot s of different sizes. A Vehicle 's type maps to a compatible spot type. At the entry gate an AllocationStrategy picks a free spot and the lot issues a Ticket ; at exit a FeeStrategy prices the stay and the spot is freed. The critical correctness rule is that two gates must never assign the same spot, so claiming a spot is an atomic compare-and-set.",
    "keyPoints": ""
   },
   {
@@ -5345,12 +5379,13 @@
    "tags": [
     "lld",
     "elevator",
-    "state",
+    "scheduling",
     "strategy",
-    "scheduling"
+    "state",
+    "look algorithm"
    ],
    "lists": [],
-   "quick": "ElevatorController (mediator) receives hall calls and assigns them to an Elevator using a DispatchStrategy (nearest car moving in the right direction, then idle car). Each elevator keeps up and down stop sets and runs a SCAN/LOOK policy: serve stops in the current direction, then reverse. States: IDLE, MOVING_UP, MOVING_DOWN, DOORS_OPEN, MAINTENANCE.",
+   "quick": "An ElevatorController receives hall calls (floor + direction) and assigns each to an Elevator using a DispatchStrategy (nearest car that's idle or already moving towards the caller). Each elevator keeps two sorted sets of stops (above and below its current floor) and moves using the LOOK algorithm : keep going in one direction while stops remain, then reverse. Car calls (buttons inside the car) go straight to that car's stop sets.",
    "keyPoints": ""
   },
   {
@@ -5364,12 +5399,14 @@
    "tags": [
     "lld",
     "bookmyshow",
-    "seat locking",
-    "booking",
-    "concurrency"
+    "seat booking",
+    "concurrency",
+    "seat hold",
+    "state",
+    "strategy"
    ],
    "lists": [],
-   "quick": "Hierarchy: City → Theatre → Screen → Seat ; Movie + Show (screen, start time, price by seat category). Booking flow: user selects seats → temporary hold with expiry (seat lock) → payment → confirm booking or release on failure/timeout. The core challenge is preventing double booking under concurrency.",
+   "quick": "Model City → Theatre → Screen → Seat , a Movie , and a Show (movie + screen + time) that owns a ShowSeat per physical seat with status AVAILABLE → HELD → BOOKED . Booking is two-phase: hold the chosen seats atomically for a few minutes (all or nothing), take payment, then confirm ; expired holds are released. The hard part is concurrency: two users must never book the same seat, which is solved by locking per show (or conditional updates in a database).",
    "keyPoints": ""
   },
   {
@@ -5385,10 +5422,11 @@
     "splitwise",
     "expense sharing",
     "strategy",
-    "balances"
+    "balance simplification",
+    "greedy"
    ],
    "lists": [],
-   "quick": "Users create groups and add expenses; a SplitStrategy (equal, exact, percentage, shares) turns an expense into per-user owed amounts; a BalanceSheet keeps net balances per pair (or per user) and a simplification step minimises the number of settlements (greedy max-creditor/max-debtor matching).",
+   "quick": "Users add expenses (who paid, how much, who shares it) to a group. A SplitStrategy turns the amount into each person's share: equal, exact amounts or percentages. A balance sheet keeps each user's net balance (positive = is owed, negative = owes). \"Settle up\" runs a greedy simplification : repeatedly match the biggest debtor with the biggest creditor, which keeps the number of payments small. Store money as integers (paise), never double .",
    "keyPoints": ""
   },
   {
@@ -5397,17 +5435,19 @@
    "module": "lld",
    "chapter": "lld-problems-booking-and-mobility",
    "type": "design",
-   "level": "Easy",
+   "level": "Medium",
    "time": 40,
    "tags": [
     "lld",
     "library",
-    "reservations",
+    "book copy",
+    "reservation",
     "fines",
+    "strategy",
     "observer"
    ],
    "lists": [],
-   "quick": "Separate the catalogue Book (title, ISBN) from physical BookCopy items (barcode, status). Member s borrow copies ( Loan with due date) subject to a borrowing limit; returns compute fines via a FinePolicy ; reservations queue members for a title and notify the next one when a copy returns.",
+   "quick": "Separate the Book (title, author, ISBN: the catalogue entry) from the BookCopy (a physical item with a barcode and status). Members borrow copies through Loan s with due dates; a FinePolicy strategy calculates late fees; when a copy is returned and someone has reserved that title, the copy is set aside and the member is notified (Observer). Limits (max books per member) and status transitions are enforced in the service.",
    "keyPoints": ""
   },
   {
@@ -5421,12 +5461,14 @@
    "tags": [
     "lld",
     "shopping cart",
-    "pricing",
     "promotions",
+    "strategy",
+    "chain",
+    "pricing engine",
     "checkout"
    ],
    "lists": [],
-   "quick": "Cart holds CartItem s (product snapshot, quantity); a PricingEngine applies an ordered chain of Promotion rules (item discounts, buy-X-get-Y, cart-level coupons) to produce a PriceBreakdown ; checkout reserves inventory, takes payment and turns the cart into an Order with price snapshots.",
+   "quick": "A Cart holds CartItem s (SKU, unit price, quantity). Pricing is done by a PricingEngine that runs an ordered list of Promotion strategies (item-level offers like \"buy 2 get 1\" first, then cart-level coupons) on a PriceContext , then adds tax and delivery. Checkout re-validates prices and stock , reserves inventory and creates an immutable Order . Money is integer paise.",
    "keyPoints": ""
   },
   {
@@ -5440,12 +5482,15 @@
    "tags": [
     "lld",
     "food delivery",
-    "order state",
-    "assignment strategy",
-    "observer"
+    "swiggy",
+    "zomato",
+    "state",
+    "strategy",
+    "observer",
+    "order lifecycle"
    ],
    "lists": [],
-   "quick": "Restaurant with Menu ; Customer places an Order (items, address, payment); the order moves through a state machine (PLACED → ACCEPTED → PREPARING → READY → PICKED_UP → DELIVERED, or CANCELLED); a DeliveryAssignmentStrategy picks a DeliveryPartner (nearest available, load-balanced); observers notify customer, restaurant and partner on every transition.",
+   "quick": "Customers order from a Restaurant 's Menu ; the Order moves through an explicit state machine (PLACED → ACCEPTED → PREPARING → READY → PICKED_UP → DELIVERED, or CANCELLED early). When the restaurant accepts, an AssignmentStrategy picks a delivery partner (nearest, least loaded), claimed atomically so one partner can't get two orders at once. Every status change is published to observers (customer app, restaurant dashboard, partner app). Pricing (item total + delivery fee + taxes − offers) is its own component.",
    "keyPoints": ""
   },
   {
@@ -5458,13 +5503,15 @@
    "time": 50,
    "tags": [
     "lld",
+    "uber",
     "cab booking",
     "matching",
-    "pricing",
+    "geo index",
+    "strategy",
     "state"
    ],
    "lists": [],
-   "quick": "Riders request trips (pickup, drop, vehicle type); a MatchingStrategy finds nearby available drivers (via a spatial index such as a grid/geohash) and offers the ride; on accept the Trip moves REQUESTED → ACCEPTED → STARTED → COMPLETED (or CANCELLED); a FareStrategy computes the fare (base + distance + time, × surge). Drivers must be claimed atomically.",
+   "quick": "A rider requests a Ride from pickup to drop. A Matcher finds nearby available drivers through a grid/geohash index and claims the closest one atomically (CAS on availability). The ride moves through REQUESTED → ACCEPTED → STARTED → COMPLETED (or CANCELLED) with guarded transitions. A FareStrategy (base + per km + per minute, × surge) prices the trip at the end. Driver locations update every few seconds, so the index must handle frequent moves.",
    "keyPoints": ""
   },
   {
@@ -5477,13 +5524,15 @@
    "time": 50,
    "tags": [
     "lld",
-    "payment gateway",
+    "payments",
     "idempotency",
     "state machine",
-    "adapter"
+    "adapter",
+    "strategy",
+    "refunds"
    ],
    "lists": [],
-   "quick": "Merchants create a PaymentIntent (amount, currency, idempotency key); a PaymentMethod (card, UPI, wallet, netbanking) is routed through a ProcessorRouter to a provider Adapter ; the payment moves CREATED → AUTHORIZED → CAPTURED (or FAILED/REFUNDED) with every transition persisted; webhooks notify merchants; retries are idempotent.",
+   "quick": "A merchant creates a Payment with an idempotency key ; the gateway routes it (Strategy) to a payment processor through an Adapter (card network, UPI, wallet) and moves it through a strict state machine: CREATED → AUTHORIZED → CAPTURED → (PARTIALLY_)REFUNDED , or FAILED. The same idempotency key always returns the same payment, so client retries never charge twice. Refunds can't exceed the captured amount. Every state change is recorded for audit.",
    "keyPoints": ""
   },
   {
@@ -5499,10 +5548,11 @@
     "atm",
     "state",
     "chain of responsibility",
-    "cash dispenser"
+    "cash dispenser",
+    "compensation"
    ],
    "lists": [],
-   "quick": "The ATM is a state machine: IDLE → CARD_INSERTED → AUTHENTICATED → TRANSACTION → (dispense/print) → IDLE, with PIN retry limits and card capture. Cash withdrawal uses a chain of denomination dispensers (₹2000 → ₹500 → ₹200 → ₹100) that each take as many notes as possible; the bank call debits the account atomically and the ATM reverses on dispense failure.",
+   "quick": "The ATM is a state machine : IDLE → CARD_INSERTED → AUTHENTICATED → (transaction) → back to IDLE, with card retention after 3 wrong PINs. Cash is dispensed through a Chain of Responsibility of note dispensers (₹2000 → ₹500 → ₹100), each taking as many notes as it can and passing the rest on, after a dry run checks the amount is possible. The bank account is debited first , and if the hardware fails to dispense the debit is reversed (compensation).",
    "keyPoints": ""
   },
   {
@@ -5515,13 +5565,15 @@
    "time": 45,
    "tags": [
     "lld",
-    "hotel booking",
-    "availability",
+    "hotel",
+    "reservation",
     "date ranges",
-    "concurrency"
+    "strategy",
+    "concurrency",
+    "overbooking"
    ],
    "lists": [],
-   "quick": "Hotel → Room s with RoomType s; availability is per room per night . Search finds room types with free rooms for every night in [checkIn, checkOut) ; booking holds then confirms rooms; cancellation follows a CancellationPolicy . Prevent overbooking by claiming each night atomically.",
+   "quick": "Guests search a Hotel 's Room s by type and date range (check-in inclusive, check-out exclusive). A room is available if none of its booked nights overlap. Booking locks per room , checks every night and marks them atomically; a PricingStrategy prices each night (weekend, season), and cancellation follows a CancellationPolicy . Reservations go PENDING → CONFIRMED → CHECKED_IN → CHECKED_OUT or CANCELLED.",
    "keyPoints": ""
   },
   {
@@ -5534,13 +5586,14 @@
    "time": 40,
    "tags": [
     "lld",
-    "seat booking",
     "seat hold",
-    "expiry",
-    "concurrency"
+    "ttl",
+    "idempotency",
+    "concurrency",
+    "movie booking"
    ],
    "lists": [],
-   "quick": "Focus on a single theatre's booking engine: a SeatHoldService that holds seats for a user with a TTL, a scheduled sweeper that releases expired holds, and an idempotent confirm(holdId) that converts a hold into a booking. This is the concurrency core of BookMyShow, isolated.",
+   "quick": "This is the focused version of BookMyShow: one theatre, one screen, and the interviewer wants to see seat holds done right . A SeatHoldService holds a set of seats for a user for a TTL (all or nothing), confirms a hold into a booking (idempotently, so retrying \"confirm\" doesn't fail or double-book), and expires stale holds. A single lock per show keeps it simple and correct; the database version uses conditional updates.",
    "keyPoints": ""
   },
   {
@@ -5550,15 +5603,17 @@
    "chapter": "lld-problems-platform",
    "type": "design",
    "level": "Medium",
-   "time": 35,
+   "time": 40,
    "tags": [
     "lld",
     "vending machine",
     "state pattern",
-    "inventory"
+    "inventory",
+    "change",
+    "coins"
    ],
    "lists": [],
-   "quick": "A state machine (IDLE → HAS_MONEY → DISPENSING → IDLE, plus SOLD_OUT/MAINTENANCE) over an Inventory of slots and a CoinBox . Inserting money, selecting a product, dispensing and returning change are state-dependent; change is computed greedily from available coins/notes and the sale is refused if exact change can't be made.",
+   "quick": "The vending machine is the textbook State pattern problem. The machine (context) delegates every action (insert coin, select product, cancel, dispense) to its current state object : Idle , HasMoney , Dispensing , SoldOut . Each state allows some actions and rejects others, and decides the next state. An Inventory tracks products per slot, and a change calculator returns coins greedily from the coins available.",
    "keyPoints": ""
   },
   {
@@ -5568,17 +5623,19 @@
    "chapter": "lld-problems-platform",
    "type": "design",
    "level": "Medium",
-   "time": 40,
+   "time": 45,
    "tags": [
     "lld",
     "notification",
     "strategy",
     "template",
     "retry",
-    "observer"
+    "observer",
+    "idempotency",
+    "preferences"
    ],
    "lists": [],
-   "quick": "Callers submit a NotificationRequest (user, template id, data, channels, priority). The service resolves user preferences, renders templates, and sends through ChannelSender strategies (email, SMS, push, WhatsApp) with retry/backoff, rate limits per user, deduplication by idempotency key, and a delivery log.",
+   "quick": "Callers send a NotificationRequest (user, template, data, channels, idempotency id). The service renders the template , checks user preferences (opt-outs, quiet hours), and hands the message to a ChannelSender strategy per channel (email, SMS, push), each wrapped with retry with backoff . A dedupe set keyed by request id + channel makes retries from callers safe. Failed deliveries after all retries are recorded for a dead-letter queue.",
    "keyPoints": ""
   },
   {
@@ -5594,10 +5651,11 @@
     "rate limiter",
     "token bucket",
     "sliding window",
-    "strategy"
+    "strategy",
+    "concurrency"
    ],
    "lists": [],
-   "quick": "A RateLimiter interface with pluggable algorithms (token bucket, sliding window log/counter, fixed window) and a RateLimiterRegistry keyed by client/API with per-key configuration. Token bucket: refill lazily on each request based on elapsed time; allow if at least one token remains. Make per-key state thread-safe.",
+   "quick": "Define a RateLimiter interface ( allow() ), implement algorithms as strategies (token bucket, sliding window log, fixed window), and keep one limiter per key (user, API key, IP) in a registry created on demand. The token bucket refills rate tokens per second up to capacity , so it allows short bursts but enforces an average rate. Time comes from an injected clock so the logic is testable.",
    "keyPoints": ""
   },
   {
@@ -5607,16 +5665,18 @@
    "chapter": "lld-problems-platform",
    "type": "design",
    "level": "Medium",
-   "time": 35,
+   "time": 40,
    "tags": [
     "lld",
     "logging",
     "chain of responsibility",
-    "appenders",
-    "async"
+    "observer",
+    "async",
+    "singleton",
+    "appenders"
    ],
    "lists": [],
-   "quick": "Logger s (hierarchical by name) check a level threshold, create a LogEvent , and pass it to Appender s (console, file, remote) each with a Formatter and optional filters. Asynchronous appenders buffer events in a bounded queue processed by a background thread so logging never blocks request threads for I/O.",
+   "quick": "A Logger (one per name, cached by a LoggerFactory ) checks the level first (cheap exit), builds a LogEvent , and passes it to its appenders (console, file, async). Appenders use a formatter (layout) to turn events into text. An async appender puts events on a bounded queue drained by a background thread so the request thread never blocks on disk I/O; under pressure it drops low-severity events but never errors. Messages are passed as suppliers so disabled logs cost nothing.",
    "keyPoints": ""
   },
   {
@@ -5625,17 +5685,18 @@
    "module": "lld",
    "chapter": "lld-problems-platform",
    "type": "design",
-   "level": "Medium",
-   "time": 45,
+   "level": "Hard",
+   "time": 50,
    "tags": [
     "lld",
     "chess",
     "polymorphism",
-    "game",
+    "board game",
+    "command",
     "move validation"
    ],
    "lists": [],
-   "quick": "Game holds a Board (8×8 Cell s), two Player s, turn and status; each Piece subclass implements canMove(board, from, to) (polymorphism); the game validates moves (piece rules, path blocking, own king not left in check), applies them as Move commands (enabling undo/history), and detects check, checkmate and stalemate.",
+   "quick": "A Game has a Board (8×8 grid of Piece s), two Player s, whose turn it is, and a move history. Each piece type overrides canMove(board, from, to) with its movement rule (polymorphism); shared helpers check that sliding paths are clear. The game validates a move (right player's piece, legal by the piece, doesn't capture own piece, doesn't leave own king in check), applies it, records it as a Move command (enabling undo), switches turns and updates the status (check, checkmate, stalemate).",
    "keyPoints": ""
   },
   {
@@ -5645,16 +5706,17 @@
    "chapter": "lld-problems-platform",
    "type": "design",
    "level": "Easy",
-   "time": 30,
+   "time": 35,
    "tags": [
     "lld",
     "snake and ladder",
     "game",
+    "strategy",
     "dice",
-    "strategy"
+    "queue"
    ],
    "lists": [],
-   "quick": "Board (size, map of jumps: snakes go down, ladders go up), Dice (strategy: normal, crooked, multiple dice), Player s in a turn queue; each turn roll → move if within bounds → apply jump → check win. Validate the board (no cycles, no jump starting at 100).",
+   "quick": "A Board of N cells with jumps (a snake maps a higher cell to a lower one, a ladder a lower one to a higher one, both in one map), players taking turns from a queue , and a Dice strategy (random in production, scripted in tests). Each turn: roll, move (an overshoot past the last cell means stay, if exact finish is required), apply a jump, and check for a winner. Winners leave the queue; the game ends when one (or all but one) finishes.",
    "keyPoints": ""
   },
   {
@@ -5664,16 +5726,17 @@
    "chapter": "lld-problems-platform",
    "type": "design",
    "level": "Medium",
-   "time": 35,
+   "time": 40,
    "tags": [
     "lld",
     "url shortener",
     "base62",
     "id generation",
-    "repository"
+    "strategy",
+    "expiry"
    ],
    "lists": [],
-   "quick": "ShortenerService validates the long URL, gets a unique numeric ID from an IdGenerator (counter/Snowflake), encodes it in Base62 (7 chars ≈ 3.5 trillion codes), stores code → URL in a UrlRepository , and resolves codes with an optional expiry and custom alias support.",
+   "quick": "shorten(longUrl, alias?, ttl?) validates the URL, gets a code from a CodeGenerator strategy (Base62 of a unique counter, or a random/hash code with collision retry), stores code → ShortUrl with putIfAbsent so a custom alias can't be taken twice, and returns the code. resolve(code) returns the long URL unless missing or expired. Click counting is a separate concern (an observer/async counter).",
    "keyPoints": ""
   },
   {
@@ -5687,13 +5750,14 @@
    "tags": [
     "lld",
     "file storage",
-    "composite",
+    "dropbox",
     "chunking",
+    "deduplication",
     "versioning",
-    "permissions"
+    "composite"
    ],
    "lists": [],
-   "quick": "Model the namespace with the Composite pattern ( Folder contains FsNode s, File is a leaf). Files are split into fixed-size chunks addressed by content hash (deduplication), each FileVersion lists its chunk hashes, and Permission s (owner/editor/viewer) are checked on every operation. Uploads write chunks first, then commit a new version atomically.",
+   "quick": "Files and folders form a tree ( Composite : a Folder contains Node s, which are files or folders). File content is split into fixed-size chunks (e.g. 4 MB) addressed by their SHA-256 hash , so identical chunks are stored once (deduplication) and only changed chunks are uploaded. Each save creates a new immutable FileVersion (an ordered list of chunk hashes); the latest version pointer is swapped atomically. Sharing is a permission entry on a node.",
    "keyPoints": ""
   },
   {
@@ -5707,13 +5771,14 @@
    "tags": [
     "lld",
     "task scheduler",
-    "delay queue",
     "priority queue",
+    "delay queue",
+    "thread pool",
     "cron",
-    "concurrency"
+    "command"
    ],
    "lists": [],
-   "quick": "Store tasks in a priority queue ordered by next run time; a dispatcher thread waits until the earliest task is due (or a new earlier task arrives), then hands it to a worker pool. Recurring tasks reschedule themselves after each run (fixed rate vs fixed delay); failures follow a retry policy; tasks can be cancelled.",
+   "quick": "Store tasks in a min-heap ordered by next run time . A single dispatcher thread waits until the earliest task is due ( wait(timeout) , woken early if an earlier task is added), pops it and hands it to a worker pool so slow jobs don't delay others. Recurring tasks are rescheduled after they run (fixed delay) or from their planned time (fixed rate). Tasks are Command objects ( Runnable ) with ids so they can be cancelled.",
    "keyPoints": ""
   },
   {
@@ -5722,18 +5787,19 @@
    "module": "lld",
    "chapter": "lld-problems-platform",
    "type": "design",
-   "level": "Medium",
-   "time": 40,
+   "level": "Hard",
+   "time": 45,
    "tags": [
     "lld",
     "pub sub",
-    "observer",
+    "kafka",
     "topics",
+    "offsets",
     "consumer groups",
-    "offsets"
+    "observer"
    ],
    "lists": [],
-   "quick": "Broker manages Topic s; each topic is an append-only list of messages; subscribers belong to consumer groups that track offsets so each group gets every message once and members share the work. Publishing appends and signals waiting consumers; consumers poll from their committed offset (Kafka-like semantics, in memory).",
+   "quick": "A Broker holds named Topic s. Each topic is an append-only log of messages with offsets (like a single Kafka partition). Publishers append; consumer groups each keep their own committed offset , so every group gets every message once, and consumers in different groups don't affect each other. Consumers poll (with long-polling) and commit after processing, which gives at-least-once delivery and allows replay by seeking to an older offset.",
    "keyPoints": ""
   },
   {
@@ -5746,13 +5812,14 @@
    "time": 40,
    "tags": [
     "lld",
-    "meeting rooms",
-    "interval scheduling",
+    "meeting room",
+    "calendar",
+    "interval overlap",
     "treemap",
-    "concurrency"
+    "strategy"
    ],
    "lists": [],
-   "quick": "Each Room keeps its bookings in a TreeMap<start, Booking> ; a new booking [s, e) is free if the previous booking (floorEntry) ends ≤ s and the next one (ceilingEntry) starts ≥ e: O(log n) . A RoomSelectionStrategy picks a room meeting capacity/equipment needs; booking is atomic per room.",
+   "quick": "Each Room has a calendar of bookings stored in a TreeMap keyed by start time . A new booking [s, e) fits if the booking that starts at or before s ends by s , and the next booking starts at or after e : two O(log n) lookups. Booking is check-and-insert under a per-room lock . A RoomSelectionStrategy finds a room by capacity and equipment (smallest suitable room first). Times are half-open intervals so back-to-back meetings are allowed.",
    "keyPoints": ""
   },
   {
@@ -5766,13 +5833,14 @@
    "tags": [
     "lld",
     "inventory",
-    "reservations",
-    "warehouses",
-    "concurrency",
-    "observer"
+    "reservation",
+    "warehouse",
+    "observer",
+    "ledger",
+    "concurrency"
    ],
    "lists": [],
-   "quick": "Track stock per (SKU, warehouse) with on-hand , reserved and available = on-hand − reserved . Orders create Reservation s with expiry (released if unpaid), confirmed reservations deduct on-hand at shipment; every change is an immutable StockMovement (audit, reconciliation). Low-stock observers trigger reorders.",
+   "quick": "Track stock per SKU per warehouse as onHand and reserved ; available = onHand − reserved . Orders reserve stock at checkout (atomically, only if available), fulfil at shipping (reduce both) or release on cancel/timeout. Every change is written to an append-only movement journal for audit and reconciliation. Low-stock alerts are observers ; warehouse choice for an order is a strategy .",
    "keyPoints": ""
   },
   {
@@ -5789,10 +5857,11 @@
     "ledger",
     "double entry",
     "idempotency",
-    "concurrency"
+    "deadlock",
+    "lock ordering"
    ],
    "lists": [],
-   "quick": "Each user has a Wallet (balance in minor units, currency). Every money movement is recorded as a double-entry LedgerEntry pair (debit one account, credit another) so balances are always explainable; transfers are idempotent (client transaction ID) and atomic, and lock wallets in a consistent order to avoid deadlocks. Balance never goes negative.",
+   "quick": "Each user has a Wallet with a balance in minor units. A transfer debits one wallet and credits another atomically, guarded by an idempotency key (the same transfer request is applied once), and writes two ledger entries that sum to zero (double-entry bookkeeping). Both wallets are locked in a global order (by id) so two opposite transfers can't deadlock. Balances can always be rebuilt from the ledger.",
    "keyPoints": ""
   },
   {

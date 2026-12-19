@@ -2063,7 +2063,7 @@ sequenceDiagram
     I->>L: reserve(2) (available ≥ 2?)
     L-->>I: true
     I-->>O: reserved at BLR
-    Note over O,I: payment OK → fulfil(sku, BLR, 2); timeout → release(sku, BLR, 2)
+    Note over O,I: payment OK → fulfil(sku, BLR, 2), timeout → release(sku, BLR, 2)
 ```
 
 ### Code
@@ -2218,7 +2218,7 @@ sequenceDiagram
     S->>S: t1 already processed? no
     S->>A: debit(50000)
     S->>B: credit(50000)
-    S->>S: ledger += (t1, A, −50000), (t1, B, +50000); mark t1 processed
+    S->>S: write ledger entries (A −50000, B +50000), mark t1 processed
     S-->>U: success
     U->>S: transfer(t1, …) retry
     S-->>U: already applied (no double debit)
