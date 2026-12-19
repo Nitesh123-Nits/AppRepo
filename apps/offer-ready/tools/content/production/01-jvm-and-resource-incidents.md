@@ -15,6 +15,15 @@ related: heap-thread-dumps-jfr, prod-frequent-full-gc
 ### Quick
 Confirm whether CPU is application threads or GC, then find the hot threads (`top -H` → thread dump `nid`) or profile (JFR/async-profiler). Typical causes: GC thrash, a hot loop or pathological regex, expensive serialization, a sudden traffic increase, or a bad deploy.
 
+### Explanation
+High CPU means the process is doing a lot of computation, or the **garbage collector** is working hard on its behalf. The first question is always **"which threads are using the CPU?"**, because the answer splits the problem into two very different paths:
+- **GC threads** busy → it's really a **memory** problem (heap nearly full, high allocation rate, leak). Fix memory, CPU follows.
+- **Application threads** busy → some code path is expensive: an infinite or very long loop, catastrophic **regex backtracking**, huge JSON serialisation, inefficient algorithms on growing data (O(n²) over a list that grew), excessive logging, tight retry loops, or simply more traffic.
+
+**A worked example**: after a release, CPU on all pods jumps from 30% to 95%, and p99 latency triples. `top -H -p <pid>` shows a few native threads at 99% each. Converting their thread ids to hex and finding the matching `nid` in a thread dump shows `http-nio-8080-exec-*` threads inside `java.util.regex.Pattern$Loop.match` called from a new input validator. A user-supplied string with a long run of characters triggers exponential backtracking in a pattern like `(a+)+$`. The fix: rewrite the regex (possessive quantifiers/atomic groups, or simple string checks), add input length limits, and roll back the release immediately to restore service. Prevention: performance tests with adversarial inputs and CPU alerts per release.
+
+**Mindset**: mitigate first (roll back, scale out, rate-limit the hot endpoint), then find the root cause with evidence (thread dumps, JFR CPU profiling, async-profiler flame graphs).
+
 ### What is the problem?
 One or more instances run at 90–100% CPU, increasing latency and timeouts.
 
@@ -70,6 +79,16 @@ related: jvm-memory-areas, prod-memory-leak, prod-k8s-oomkilled
 ### Quick
 Distinguish heap from non-heap (metaspace, threads, direct buffers, code cache) and from the container's view (RSS). High heap usage alone isn't a problem if post-GC usage is stable; a rising post-GC floor or RSS approaching the container limit is.
 
+### Explanation
+"High memory" can mean very different things, so first **locate which memory** is high:
+- **JVM heap** (visible in heap metrics): high *after* GC means objects are being retained (big caches, large in-flight requests, a leak); high only *before* GC is normal (the GC cleans it periodically).
+- **Non-heap / native**: metaspace (many classes), thread stacks (thousands of threads), direct buffers (Netty, NIO), code cache, native libraries, glibc arena fragmentation. These show up as **process RSS / container memory** growing while heap looks fine.
+- **Container view**: Kubernetes compares total process memory to the pod limit; exceeding it means **OOMKilled**, even if the heap is healthy.
+
+**A worked example**: pods are OOMKilled every few hours though heap usage stays at 60% of `-Xmx`. The container limit is 2 GiB and `-Xmx` was set to 1.8 GiB, leaving only 200 MB for metaspace, ~200 threads × 1 MB stacks, Netty direct buffers and the code cache. Native Memory Tracking (`-XX:NativeMemoryTracking=summary`, `jcmd <pid> VM.native_memory summary`) shows threads and direct memory using 500 MB. Fix: use `-XX:MaxRAMPercentage=70` instead of a fixed `-Xmx`, cap direct memory, reduce thread pool sizes, and raise the limit slightly. Prevention: size containers for total JVM memory, not just heap.
+
+**Mindset**: separate heap from native, look at trends (growing vs stable but too high), and compare memory with traffic before concluding there's a leak.
+
 ### What is the problem?
 Memory usage is high or growing, risking OutOfMemoryError or OOMKilled.
 
@@ -123,6 +142,15 @@ related: memory-leaks-oom, prod-high-memory, jvm-slow-after-days
 ### Quick
 A leak shows as a post-GC heap floor that climbs until GC runs constantly and the JVM dies with OOM. Capture heap dumps (two, hours apart, or on OOM), compare in Eclipse MAT, follow the dominator tree to the retaining GC root, and fix the code that keeps references.
 
+### Explanation
+A memory leak in Java is when objects that are no longer needed **stay reachable**, so the GC can't free them. The signature is unmistakable on a dashboard: **heap used after each GC keeps rising** over hours or days (a rising floor in a sawtooth graph), GC runs more often and takes longer, and eventually the app slows down and dies with `OutOfMemoryError` or gets OOMKilled.
+
+**Typical culprits**: a static `Map` used as a cache with no eviction; listeners or callbacks registered and never removed; `ThreadLocal`s not cleared in thread pools; sessions never expiring; metrics with unbounded label values (user ids as tags); caching query results keyed by unbounded input; unclosed resources.
+
+**A worked example**: an order service's heap-after-GC climbs ~150 MB per day; pods restart every 4 days. Two heap dumps taken 6 hours apart are compared in Eclipse MAT: the `ConcurrentHashMap` inside `CurrencyRateCache` grew from 2 million to 3.5 million entries. The dominator tree and path to GC roots show the key includes the **request timestamp**, so every request creates a new entry and nothing is ever evicted. Fix: key by currency pair and use Caffeine with `maximumSize` and `expireAfterWrite`. Verify after deploy that heap-after-GC flattens. Prevention: alert on heap-after-GC slope, ban unbounded caches in code review.
+
+**Mindset**: prove it's a leak (trend after GC, not just high usage), find **what grows** (heap dump diff) and **who holds it** (path to GC roots), fix the retention, and verify with the same metric.
+
 ### What is the problem?
 Objects that are no longer needed stay reachable and accumulate.
 
@@ -173,6 +201,20 @@ related: gc-logs, g1-zgc-shenandoah, prod-memory-leak
 
 ### Quick
 Frequent Full GCs mean the old generation fills faster than concurrent collection can clean it: a leak, a heap too small for the live set, premature promotion, humongous allocations, or explicit `System.gc()` calls. Read GC logs for the cause and how much each Full GC frees.
+
+### Explanation
+A **full GC** collects the entire heap and (for most collectors) pauses all application threads, sometimes for seconds. In G1, full GCs should be **rare**; frequent ones mean the collector can't keep up with normal concurrent/mixed collections.
+
+**Why it happens**
+- **Old generation nearly full** of live data: a leak, an oversized cache, or a heap simply too small for the working set.
+- **Allocation rate too high**: objects are created faster than concurrent marking can finish, causing "to-space exhausted"/evacuation failures that fall back to a full GC.
+- **Humongous allocations**: very large arrays/strings (≥ half a G1 region) fill the old generation directly.
+- **Explicit `System.gc()`** calls (from code or libraries like RMI).
+- **Metaspace** filling up triggers full GCs too.
+
+**A worked example**: a reporting endpoint loads entire result sets (500K rows) into lists and builds large JSON strings. GC logs show `Pause Full (G1 Compaction Pause)` every few minutes taking 2–4 seconds, with humongous regions growing; latency for **all** endpoints spikes during each pause. Fix: stream the export (JDBC fetch size + streaming JSON writer), paginate, move reporting to an async job; temporarily raise the heap. Verify that full GCs disappear from logs and p99 latency recovers.
+
+**Mindset**: read the GC logs to see *why* the full GC happened (allocation failure, humongous, explicit, metaspace), then reduce live data or allocation rate; tuning flags comes last.
 
 ### What is the problem?
 Long stop-the-world pauses repeat, causing latency spikes and timeouts.
@@ -226,6 +268,19 @@ related: prod-k8s-oomkilled, prod-pod-restarts
 ### Quick
 Identify how the process dies: Java exception exit (stack trace in logs), `OutOfMemoryError` with `ExitOnOutOfMemoryError`, kernel OOM kill (exit 137, no Java trace), JVM fatal error (`hs_err_pid*.log`, exit 134), or failed health checks causing restarts. The exit code and last log lines tell you which.
 
+### Explanation
+"The application keeps crashing" needs one key distinction: **how did the process die?** Each cause leaves different evidence:
+- **`OutOfMemoryError`** inside the JVM → logs show the error; with `-XX:+HeapDumpOnOutOfMemoryError` you get a dump. (Often the JVM keeps running in a broken state; `-XX:+ExitOnOutOfMemoryError` makes it exit cleanly so the orchestrator restarts it.)
+- **Container OOMKilled** → no Java error at all; Kubernetes shows `Reason: OOMKilled`, exit code 137. Total process memory exceeded the limit.
+- **Liveness probe failure** → Kubernetes restarted a healthy-but-slow app (events show "Liveness probe failed"). Common when the probe has too short a timeout, checks dependencies, or the app is in a long GC pause.
+- **JVM native crash** → an `hs_err_pid.log` file (segfault in native code, JNI, rare JVM bugs).
+- **Application exits itself** → `System.exit`, startup failure (bad config, missing secret, failing migration) → CrashLoopBackOff with errors in the previous container's logs (`kubectl logs --previous`).
+- **Killed by the node** → node pressure eviction, spot instance reclaimed, deployment.
+
+**A worked example**: pods restart every ~20 minutes under peak load. `kubectl describe pod` shows "Liveness probe failed: timeout"; GC logs show 3-second pauses at the same times; the liveness endpoint couldn't respond during pauses, so Kubernetes killed pods, which pushed more load onto the remaining pods (a restart cascade). Fixes: increase probe timeout/failure threshold, move the dependency check out of liveness, fix the allocation-heavy code causing long pauses. Prevention: alert on restarts and their reasons.
+
+**Mindset**: get the exit reason and the logs **from before** the crash before changing anything.
+
 ### What is the problem?
 The service process terminates unexpectedly, causing restarts and dropped requests.
 
@@ -277,6 +332,21 @@ related: thread-pool-executor, thread-dumps-analysis, timeouts
 ### Quick
 All worker threads (Tomcat or an executor) are busy, so new requests queue or get rejected while CPU stays low. Thread dumps show most threads blocked on the same thing: usually a slow downstream call without a timeout, DB connection waits, or lock contention. Add timeouts and bulkheads, fix the slow dependency, and bound queues.
 
+### Explanation
+A thread pool (Tomcat's request threads, an executor for async work) has a fixed number of threads. If tasks **hold threads for a long time**, new work waits in the queue or is rejected; the service looks "hung" even though CPU is low.
+
+**Usual causes**
+- A **slow downstream** (database, HTTP API) without proper timeouts: every request waits, threads pile up in `socketRead`.
+- **Lock contention**: threads BLOCKED on a shared monitor.
+- **Connection pool exhaustion** upstream of the thread pool: threads wait in `getConnection`.
+- **Blocking calls in the wrong pool**: blocking I/O inside the ForkJoin common pool or Netty event loop threads.
+- **Traffic spike** beyond capacity, or retries amplifying traffic.
+- **Thread leaks**: tasks that never complete (missing timeouts, infinite waits on futures).
+
+**A worked example**: the checkout API's latency jumps to 30 s and returns 503s, while CPU is at 15%. A thread dump shows 200 of 200 Tomcat threads RUNNABLE in `SocketInputStream.read` inside `RestTemplate` calls to a fraud-check service that started responding slowly. The `RestTemplate` had no read timeout. Immediate mitigation: enable the circuit breaker's fallback (skip fraud check for low-value orders, queue for later review). Fix: set connect/read timeouts (300 ms/1 s), add a bulkhead limiting concurrent fraud calls to 30 so other endpoints keep working, and a circuit breaker. Prevention: alert on pool saturation (`tomcat.threads.busy` near max) and downstream latency.
+
+**Mindset**: the pool is a symptom; find **what the busy threads are waiting on**, then add timeouts and isolation so one dependency can't consume every thread.
+
 ### What is the problem?
 The service can't accept or process more work because its thread pool is saturated.
 
@@ -327,6 +397,19 @@ related: hikaricp-connection-pooling, db-transactions-service, prod-database-slo
 
 ### Quick
 Requests wait for a database connection (`Connection is not available, request timed out after 30000ms`). Causes: slow queries, long transactions (often a remote call inside `@Transactional`), connection leaks, pool too small for concurrency, or the database itself saturated. Find what the threads *holding* connections are doing.
+
+### Explanation
+The application can only run as many concurrent database operations as its pool has connections (HikariCP, default 10). When all connections are **held** and more requests arrive, threads queue in `HikariPool.getConnection` until `connectionTimeout` (30 s by default) and then fail with `SQLTransientConnectionException`.
+
+The key insight: **look at who is holding connections, not at who is waiting.** Waiters are victims; holders are the cause. Common holders:
+- **Long transactions** that include slow non-DB work, typically an HTTP call or message publish inside `@Transactional`. The connection is idle in the database ("idle in transaction") but unavailable to others.
+- **Slow queries** (missing index, lock waits).
+- **Connection leaks**: manual JDBC without closing, streams over result sets not closed.
+- **Nested `REQUIRES_NEW`** transactions needing a second connection per request.
+- **Open Session in View** holding a connection for the whole web request.
+- A pool sized far below the request concurrency, or the database itself saturated.
+
+**A worked example**: during a sale, orders fail with "Connection is not available". Hikari metrics: active = 20/20, pending = 180, usage (hold time) p99 = 4 s. `pg_stat_activity` shows 18 sessions "idle in transaction" for several seconds. Traces reveal `placeOrder()` is `@Transactional` and calls the payment provider inside the transaction. Fix: split the flow: reserve and create the order in a short transaction, call payment outside it, then update status in a second short transaction (or use a saga/outbox). Hold time drops to 30 ms and pending to 0. Prevention: alert on pending connections, set `idle_in_transaction_session_timeout`, leak detection in staging.
 
 ### What is the problem?
 The JDBC pool has no free connections, so requests block and fail.
@@ -382,6 +465,18 @@ related: java-deadlock, sql-locks-deadlocks
 
 ### Quick
 Two kinds: **JVM deadlocks** (threads waiting on each other's monitors/locks forever: thread dump shows "Found one Java-level deadlock") and **database deadlocks** (the DB detects a cycle and aborts one transaction with an error). Fix by consistent lock ordering, smaller lock scopes, proper indexes, and retrying DB deadlock victims.
+
+### Explanation
+There are two kinds of deadlock in production, and they look different:
+
+**Database deadlocks**: two transactions lock rows in opposite orders. The database **detects** the cycle and aborts one of them with an error (PostgreSQL `deadlock detected`, MySQL `Deadlock found when trying to get lock`). Symptoms: sporadic 500s/retries under concurrency, deadlock entries in DB logs.
+**Java (JVM) deadlocks**: threads waiting on each other's monitors/locks **forever**; nothing detects or breaks it automatically. Symptoms: some requests hang indefinitely, threads stuck, pool slowly exhausting. A thread dump prints "Found one Java-level deadlock".
+
+**A worked example (database)**: a wallet service gets ~50 deadlock errors per hour at peak. PostgreSQL logs show two transactions: one updates wallet A then B, the other B then A, for transfers in opposite directions. Fix: lock both rows in a consistent order (`SELECT … FROM wallets WHERE id IN (:a, :b) ORDER BY id FOR UPDATE`) at the start of the transaction; add a limited retry on deadlock errors as a safety net. Deadlocks drop to zero.
+
+**A worked example (JVM)**: a cache refresh thread holds the cache lock and calls a listener that needs the metrics lock, while a request thread holds the metrics lock and reads the cache. Thread dump shows the cycle. Fix: don't call external code (listeners) while holding a lock; use `ConcurrentHashMap.compute` instead of manual locking.
+
+**Mindset**: get the evidence (DB deadlock report or thread dump) that names the exact locks and code paths, then fix ordering or shrink lock scope; retries handle residual database deadlocks.
 
 ### What is the problem?
 Concurrent operations block each other permanently (JVM) or fail intermittently (DB).
