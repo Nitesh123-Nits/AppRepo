@@ -1,0 +1,22 @@
+name: Chromora tests
+
+# Colour math, WCAG, harmony engine, palette library and exports, plus a type check and a production static export.
+on:
+  push:
+    paths: ['apps/chromora/**', '.github/workflows/chromora-tests.yml']
+  pull_request:
+    paths: ['apps/chromora/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/chromora } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: npm run build
+        env: { NEXT_PUBLIC_BASE_PATH: /AppRepo/chromora }

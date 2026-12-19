@@ -1,0 +1,18 @@
+export type ThemeDef = { name: string; blurb: string; roles: [string, string, string, string, string] }; // primary, secondary, accent, background, text
+const T = (name: string, blurb: string, c: string): ThemeDef => ({ name, blurb, roles: c.split(" ").map((h) => "#" + h) as ThemeDef["roles"] });
+export const THEME_GROUPS: { id: string; title: string; blurb: string; themes: ThemeDef[] }[] = [
+  { id: "website", title: "Website Themes", blurb: "Complete role sets for the web", themes: [
+    T("Modern SaaS Website", "Confident indigo with a warm CTA accent", "635BFF A5A0FF FFB86B F8F7FF 25233A"), T("Premium E-commerce", "Warm neutrals and brushed gold", "1F1B16 8C6A43 D9B77E FAF7F2 2A2622"),
+    T("Fintech Website", "Trust blue, fresh mint, a coin of gold", "0A5CFF 00C2A8 FFC857 F5F8FF 0B1B3A"), T("Healthcare Platform", "Calm teal with a human coral", "0E7C86 7BC8C5 F28C6B F2FAFA 16363B"),
+    T("Portfolio Website", "Editorial black on warm paper", "1A1A1A 8A8A8A FF4D2E F5F3EF 1A1A1A"), T("Agency Website", "Loud pink and electric violet", "FF3D6E 3D2BFF FFD23F FFF8F2 1B1530"),
+    T("Dashboard UI", "Quiet surfaces, clear data hues", "4F46E5 0EA5E9 F59E0B F4F5F9 1E2235"), T("Dark Mode Website", "Violet glow on deep ink", "8B5CF6 38BDF8 F472B6 0E0B16 ECE9FF"), T("Minimalist Website", "Near-monochrome with one terracotta note", "2B2B2B 8C8C8C C9553D FAFAF8 2B2B2B")] },
+  { id: "presentation", title: "Presentation Themes", blurb: "Slides that stay legible from the back row", themes: [
+    T("Corporate Presentation", "Navy authority, amber emphasis", "134074 8DA9C4 E0A526 F4F7FB 0B2545"), T("Business Strategy", "Deep teal and plum with orange pop", "0F4C5C 5F0F40 E36414 FBF5EC 1D2B2F"), T("Startup Pitch Deck", "High-energy violet, rose and lemon", "7C3AED FB7185 FDE047 FFFFFF 1E1B4B"),
+    T("Investor Presentation", "Emerald, restraint and gold", "0B3D2E 1B6B4F C9A85C F7FAF8 12251E"), T("Creative Portfolio", "Bauhaus red, blue and yellow", "E4572E 2E86AB F2C14E F5F0E6 1E1E1E"), T("Educational Presentation", "Friendly blue, green and amber", "2563EB 10B981 F59E0B F8FAFC 1E293B"), T("Minimalist Slides", "Ink on white, one blue accent", "111827 6B7280 2563EB FFFFFF 111827")] },
+  { id: "branding", title: "Branding Themes", blurb: "Starting points for brand systems", themes: [
+    T("Luxury Brand", "Gold on obsidian and cream", "B8924A 1C1A17 E6CF9B F5EEDC 0B0B0D"), T("Technology Brand", "Sky, indigo and cyan on midnight", "0EA5E9 6366F1 22D3EE 0B1220 E6F1FF"), T("Fashion Brand", "Black, blush and a flash of vermilion", "111111 C8A2A2 E4572E F7F1EC 111111"),
+    T("Food Brand", "Spice, herb and lemon", "C2410C 65A30D FACC15 FFF7ED 431407"), T("Healthcare Brand", "Clean cyan with mint and apricot", "0891B2 34D399 FB923C F0FDFA 134E4A"), T("Finance Brand", "Steady blue, green and old gold", "1D4ED8 0F766E CA8A04 F8FAFC 0F172A"), T("Lifestyle Brand", "Clay, sage and cream", "9A6B4F D9A58B A3B18A FAF3EB 3E2C22")] },
+  { id: "creative", title: "Creative Themes", blurb: "For print, social and artwork", themes: [
+    T("Poster Design", "Pop pink, blue and sunshine", "FF006E 3A86FF FFBE0B FFF8E7 1B1B2F"), T("Social Media Design", "Candy magenta and aqua", "F72585 7209B7 4CC9F0 FFF1F7 240046"), T("Editorial Design", "Crimson, oxblood and saffron on newsprint", "9D0208 6A040F FFBA08 FAF3E7 1C1917"),
+    T("Wedding Invitations", "Dusty rose, sage and champagne", "C9A0A0 8A9A7B E6CBA8 FBF6F1 4A3B3B"), T("Event Posters", "Neon on after-dark", "7B2FF7 F107A3 00F0FF 0B0A1F F4EEFF"), T("Album Artwork", "Faded terracotta, teal and straw", "E76F51 264653 E9C46A F6EFE4 1B2A31"), T("Illustrations", "Storybook blue, red and peach", "457B9D E63946 F4A261 F1FAEE 1D3557")] },
+];

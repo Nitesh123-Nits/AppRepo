@@ -1,11 +1,17 @@
 // Copies one web app into ./www (the folder bundled into that app's native build).
 // Usage: node scripts/prepare-web.mjs <app-id>
 import { cpSync, rmSync, readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 const id = process.argv[2];
 const app = JSON.parse(readFileSync('native/apps.json', 'utf8')).find(a => a.id === id);
 if (!app) throw new Error(`Unknown app "${id}". See native/apps.json`);
 rmSync('www', { recursive: true, force: true });
-cpSync(`apps/${id}`, 'www', { recursive: true, filter: s => !/apps[\\/]aahar[\\/]tools([\\/]|$)|apps[\\/]production-mastery[\\/]tools([\\/]|$)|README\.md$|[\\/](tests|node_modules)([\\/]|$)|package(-lock)?\.json$/.test(s) });
+if (existsSync(`apps/${id}/next.config.mjs`)) {
+  // Next.js static-export apps (Chromora) are built first; the exported site is what gets bundled (served from the app root, no base path).
+  const env = { ...process.env, NEXT_PUBLIC_BASE_PATH: '' };
+  execSync('npm ci --no-audit --no-fund && npm run build', { cwd: `apps/${id}`, stdio: 'inherit', env });
+  cpSync(`apps/${id}/out`, 'www', { recursive: true });
+} else cpSync(`apps/${id}`, 'www', { recursive: true, filter: s => !/apps[\\/]aahar[\\/]tools([\\/]|$)|apps[\\/]production-mastery[\\/]tools([\\/]|$)|README\.md$|[\\/](tests|node_modules)([\\/]|$)|package(-lock)?\.json$/.test(s) });
 if (app.start && app.start !== 'index.html') {
   // Make the start page the app's index (e.g. nk.books opens the admin dashboard; public store stays as store.html).
   renameSync('www/index.html', 'www/store.html');

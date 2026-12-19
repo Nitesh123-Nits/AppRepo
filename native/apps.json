@@ -15,5 +15,6 @@
   {"id": "corner-office", "name": "Corner Office", "file": "Corner-Office", "appId": "io.github.nitesh123nits.corneroffice", "glyph": "CO", "c1": "#1b2a4a", "c2": "#d9a441", "platforms": ["android"]},
   {"id": "production-mastery", "name": "Production Mastery", "file": "Production-Mastery", "appId": "io.github.nitesh123nits.productionmastery", "glyph": "PM", "c1": "#1f2a4d", "c2": "#ff7a2b", "platforms": ["android"]},
   {"id": "life-vault", "name": "Life Vault", "file": "Life-Vault", "appId": "io.github.nitesh123nits.lifevault", "glyph": "LV", "c1": "#d9b45f", "c2": "#0b0d10", "platforms": ["android"]},
-  {"id": "stoa", "name": "Stoa", "file": "Stoa", "appId": "io.github.nitesh123nits.stoa", "glyph": "S", "c1": "#d8b46a", "c2": "#0b0e14", "platforms": ["android"]}
+  {"id": "stoa", "name": "Stoa", "file": "Stoa", "appId": "io.github.nitesh123nits.stoa", "glyph": "S", "c1": "#d8b46a", "c2": "#0b0e14", "platforms": ["android"]},
+  {"id": "chromora", "name": "Chromora", "file": "Chromora", "appId": "io.github.nitesh123nits.chromora", "glyph": "C", "c1": "#635bff", "c2": "#0e111b", "platforms": ["android"]}
 ]
