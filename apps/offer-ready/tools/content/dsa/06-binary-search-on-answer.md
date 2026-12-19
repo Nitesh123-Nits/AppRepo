@@ -23,6 +23,7 @@ return lo;
 ## Koko Eating Bananas
 level: Medium
 lc: 875
+leetcode: koko-eating-bananas
 type: problem
 time: 20
 tags: binary search on answer, array
@@ -82,6 +83,7 @@ class Solution {
 ## Capacity To Ship Packages Within D Days
 level: Medium
 lc: 1011
+leetcode: capacity-to-ship-packages-within-d-days
 type: problem
 time: 20
 tags: binary search on answer, greedy

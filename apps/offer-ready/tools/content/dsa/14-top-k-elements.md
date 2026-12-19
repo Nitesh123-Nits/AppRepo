@@ -19,6 +19,7 @@ for (int x : nums) {
 ## Top K Frequent Elements
 level: Medium
 lc: 347
+leetcode: top-k-frequent-elements
 type: problem
 time: 20
 tags: heap, hashing, bucket sort, top k
@@ -83,6 +84,7 @@ class Solution {
 ## Kth Largest Element in an Array
 level: Medium
 lc: 215
+leetcode: kth-largest-element-in-an-array
 type: problem
 time: 20
 tags: heap, quickselect, top k

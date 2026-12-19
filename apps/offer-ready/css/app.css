@@ -118,7 +118,7 @@ button.chip:hover { color: var(--tx); border-color: var(--line2); }
 .lvl { font: 600 11.5px var(--mono); }
 .lvl.Easy { color: var(--ok); } .lvl.Medium { color: var(--warn); } .lvl.Hard { color: var(--bad); }
 .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--line2); }
-.dot.done { background: var(--ok); } .dot.prog { background: var(--info); } .dot.rev { background: var(--warn); }
+.dot.ty-problem { background: var(--ok); } .dot.ty-design { background: var(--ac); } .dot.ty-scenario { background: var(--warn); } .dot.ty-concept, .dot.ty-coding { background: var(--info); }
 .bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .bar > i { display: block; height: 100%; background: var(--ac); border-radius: inherit; }
 .bar.ok > i { background: var(--ok); }
@@ -180,16 +180,18 @@ textarea.inp { height: auto; min-height: 150px; padding: 10px 12px; line-height:
 .q-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px; color: var(--tx3); }
 .q-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; align-items: center; }
 .q-actions .seg { margin-left: auto; }
-.sec { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); margin-top: 10px; }
-.sec > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 11px 16px; cursor: pointer; font-weight: 600; font-size: 14px; user-select: none; }
-.sec > summary::-webkit-details-marker { display: none; }
-.sec > summary::before { content: ""; width: 7px; height: 7px; border-right: 1.7px solid var(--tx3); border-bottom: 1.7px solid var(--tx3); transform: rotate(-45deg); transition: transform .12s; margin-right: 4px; }
-.sec[open] > summary::before { transform: rotate(45deg); }
-.sec.quick { border-color: color-mix(in srgb, var(--ac) 45%, var(--line)); }
-.sec.quick > summary { color: var(--ac-tx); }
-.sec.keypoints > summary { color: var(--ok); }
-.sec.mistakes > summary { color: var(--bad); }
-.prose { padding: 2px 18px 14px; font-size: 15px; line-height: 1.68; overflow-wrap: anywhere; }
+.answer { display: block; }
+.sec { margin-top: 26px; scroll-margin-top: 64px; }
+.sec-t { font-size: 17px; font-weight: 650; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.sec.quick { margin-top: 6px; border: 1px solid color-mix(in srgb, var(--ac) 45%, var(--line)); background: color-mix(in srgb, var(--ac) 7%, var(--card)); border-radius: var(--r); padding: 14px 16px 4px; }
+.sec.quick .sec-t { border: 0; padding: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ac-tx); }
+.sec.quick .prose { padding: 0 0 8px; }
+.sec.keypoints .sec-t { color: var(--ok); }
+.sec.mistakes .sec-t { color: var(--bad); }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.toc a { font-size: 12.5px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--tx2); text-decoration: none; background: var(--card); }
+.toc a:hover { border-color: var(--line2); color: var(--tx); }
+.prose { padding: 0; font-size: 15px; line-height: 1.68; overflow-wrap: anywhere; }
 .prose > :first-child { margin-top: 0; }
 .prose p, .prose ul, .prose ol { margin: 0 0 10px; }
 .prose ul, .prose ol { padding-left: 22px; }
@@ -216,7 +218,7 @@ textarea.inp { height: auto; min-height: 150px; padding: 10px 12px; line-height:
 .code .lang { position: absolute; top: 7px; right: 62px; font: 500 10.5px var(--mono); color: var(--tx3); text-transform: uppercase; }
 .code .copy { position: absolute; top: 5px; right: 6px; height: 22px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--line2); background: var(--card); font-size: 11.5px; color: var(--tx2); opacity: .8; }
 .code .copy:hover { opacity: 1; color: var(--tx); }
-@media (max-width: 560px) { .prose { padding: 2px 14px 12px; font-size: 14.5px; } .code { margin-left: -6px; margin-right: -6px; } .code pre { font-size: 12.3px; padding: 12px; } }
+@media (max-width: 560px) { .prose { font-size: 14.5px; } .code { margin-left: -6px; margin-right: -6px; } .code pre { font-size: 12.3px; padding: 12px; } }
 .mmd { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--r2); background: var(--bg2); overflow-x: auto; text-align: center; }
 .mmd svg { max-width: 100%; height: auto; }
 .mmd-src { text-align: left; font: 12px/1.5 var(--mono); color: var(--tx2); margin: 0; white-space: pre; }

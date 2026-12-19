@@ -22,6 +22,7 @@ while (!q.isEmpty()) {
 ## Binary Tree Level Order Traversal
 level: Medium
 lc: 102
+leetcode: binary-tree-level-order-traversal
 type: problem
 time: 10
 tags: tree, bfs, queue
@@ -84,6 +85,7 @@ class Solution {
 ## Binary Tree Right Side View
 level: Medium
 lc: 199
+leetcode: binary-tree-right-side-view
 type: problem
 time: 10
 tags: tree, bfs, dfs
@@ -144,6 +146,7 @@ class Solution {
 ## Serialize and Deserialize Binary Tree
 level: Hard
 lc: 297
+leetcode: serialize-and-deserialize-binary-tree
 type: problem
 time: 25
 tags: tree, bfs, dfs, design, serialization

@@ -17,6 +17,7 @@ for (int[] cur : iv) {
 ## Merge Intervals
 level: Medium
 lc: 56
+leetcode: merge-intervals
 type: problem
 time: 15
 tags: intervals, sorting

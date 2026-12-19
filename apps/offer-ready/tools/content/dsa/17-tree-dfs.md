@@ -20,6 +20,7 @@ int dfs(TreeNode node) {
 ## Maximum Depth of Binary Tree
 level: Easy
 lc: 104
+leetcode: maximum-depth-of-binary-tree
 type: problem
 time: 5
 tags: tree, dfs, recursion
@@ -69,6 +70,7 @@ class Solution {
 ## Invert Binary Tree
 level: Easy
 lc: 226
+leetcode: invert-binary-tree
 type: problem
 time: 5
 tags: tree, dfs
@@ -121,6 +123,7 @@ class Solution {
 ## Validate Binary Search Tree
 level: Medium
 lc: 98
+leetcode: validate-binary-search-tree
 type: problem
 time: 15
 tags: tree, bst, dfs, bounds
@@ -175,6 +178,7 @@ class Solution {
 ## Lowest Common Ancestor of a Binary Tree
 level: Medium
 lc: 236
+leetcode: lowest-common-ancestor-of-a-binary-tree
 type: problem
 time: 20
 tags: tree, dfs, lca
@@ -229,6 +233,7 @@ class Solution {
 ## Binary Tree Maximum Path Sum
 level: Hard
 lc: 124
+leetcode: binary-tree-maximum-path-sum
 type: problem
 time: 25
 tags: tree, dfs, global max

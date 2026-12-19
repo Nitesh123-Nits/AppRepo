@@ -21,6 +21,7 @@ while (!pq.isEmpty()) {
 ## Merge Two Sorted Lists
 level: Easy
 lc: 21
+leetcode: merge-two-sorted-lists
 type: problem
 time: 10
 tags: linked list, merge, two pointers
@@ -77,6 +78,7 @@ class Solution {
 ## Merge k Sorted Lists
 level: Hard
 lc: 23
+leetcode: merge-k-sorted-lists
 type: problem
 time: 25
 tags: heap, linked list, k-way merge, divide and conquer

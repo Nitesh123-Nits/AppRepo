@@ -24,6 +24,7 @@ while (!q.isEmpty()) {
 ## Course Schedule
 level: Medium
 lc: 207
+leetcode: course-schedule
 type: problem
 time: 20
 tags: graph, topological sort, cycle detection
@@ -86,6 +87,7 @@ class Solution {
 ## Course Schedule II
 level: Medium
 lc: 210
+leetcode: course-schedule-ii
 type: problem
 time: 20
 tags: graph, topological sort
@@ -147,6 +149,8 @@ class Solution {
 ## Alien Dictionary
 level: Hard
 lc: 269
+leetcode: alien-dictionary
+premium: yes
 type: problem
 time: 30
 tags: graph, topological sort, strings

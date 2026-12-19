@@ -43,3 +43,7 @@ test("all 25 LLD problems, 25 HLD problems and 25 production scenarios are prese
   assert.equal(count("hld", "design"), 25);
   assert.equal(count("production", "scenario"), 25);
 });
+
+test("every DSA problem links to its LeetCode page", () => {
+  for (const q of C.questions.filter(q => q.module === "dsa" && q.type === "problem")) assert.match(q.leetcode || "", /^[a-z0-9]+(-[a-z0-9]+)*$/, q.id);
+});

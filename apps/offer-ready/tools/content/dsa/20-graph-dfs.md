@@ -19,6 +19,7 @@ void dfs(char[][] g, int r, int c) {
 ## Number of Islands
 level: Medium
 lc: 200
+leetcode: number-of-islands
 type: problem
 time: 15
 tags: graph, dfs, grid, components
@@ -78,6 +79,7 @@ class Solution {
 ## Clone Graph
 level: Medium
 lc: 133
+leetcode: clone-graph
 type: problem
 time: 15
 tags: graph, dfs, hashing, deep copy
@@ -134,6 +136,7 @@ class Solution {
 ## Pacific Atlantic Water Flow
 level: Medium
 lc: 417
+leetcode: pacific-atlantic-water-flow
 type: problem
 time: 25
 tags: graph, dfs, grid, reverse search

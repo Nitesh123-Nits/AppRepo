@@ -22,6 +22,7 @@ return lo;
 ## Search in Rotated Sorted Array
 level: Medium
 lc: 33
+leetcode: search-in-rotated-sorted-array
 type: problem
 time: 20
 tags: array, binary search, rotated
@@ -82,6 +83,7 @@ class Solution {
 ## Find Minimum in Rotated Sorted Array
 level: Medium
 lc: 153
+leetcode: find-minimum-in-rotated-sorted-array
 type: problem
 time: 15
 tags: array, binary search, rotated

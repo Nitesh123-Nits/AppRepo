@@ -23,6 +23,7 @@ for (int i = 0; i < n; i++) {
 ## Valid Parentheses
 level: Easy
 lc: 20
+leetcode: valid-parentheses
 type: problem
 time: 10
 tags: stack, string, matching
@@ -79,6 +80,7 @@ class Solution {
 ## Daily Temperatures
 level: Medium
 lc: 739
+leetcode: daily-temperatures
 type: problem
 time: 15
 tags: monotonic stack, array
@@ -137,6 +139,7 @@ class Solution {
 ## Largest Rectangle in Histogram
 level: Hard
 lc: 84
+leetcode: largest-rectangle-in-histogram
 type: problem
 time: 30
 tags: monotonic stack, array

@@ -24,6 +24,7 @@ for (int right = 0; right < n; right++) {
 ## Longest Substring Without Repeating Characters
 level: Medium
 lc: 3
+leetcode: longest-substring-without-repeating-characters
 type: problem
 time: 20
 tags: string, sliding window, hashing
@@ -84,6 +85,7 @@ class Solution {
 ## Minimum Window Substring
 level: Hard
 lc: 76
+leetcode: minimum-window-substring
 type: problem
 time: 30
 tags: string, sliding window, hashing
@@ -145,6 +147,7 @@ class Solution {
 ## Longest Repeating Character Replacement
 level: Medium
 lc: 424
+leetcode: longest-repeating-character-replacement
 type: problem
 time: 20
 tags: string, sliding window
@@ -202,6 +205,7 @@ class Solution {
 ## Best Time to Buy and Sell Stock
 level: Easy
 lc: 121
+leetcode: best-time-to-buy-and-sell-stock
 type: problem
 time: 10
 tags: array, sliding window, greedy

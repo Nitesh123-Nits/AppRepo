@@ -17,6 +17,7 @@
 //   related: other-id, another-id
 //   lists: top50, top75                     <- DSA preparation lists
 //   lc: 1                                   <- LeetCode number (problems)
+//   leetcode: two-sum                       <- LeetCode problem slug: links to leetcode.com/problems/<slug>/
 //   pattern: two-pointers                   <- DSA pattern chapter id (problems in other chapters)
 //   ### Quick / ### Answer / ### Code / ### Key points / ### Mistakes / ### Follow-ups / any other heading
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
@@ -72,13 +73,26 @@ const slug = s => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = h => h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 
+
+// Mermaid renders `class A { +a() +b() }` written on one line as a single member, so content may use the compact
+// one-line form and the build expands it to one member per line.
+function expandClassMembers(src) {
+  if (!/^\s*classDiagram/.test(src)) return src;
+  return src.split("\n").map(line => {
+    const m = line.match(/^(\s*)(class\s+[^{]+?)\s*\{(.*)\}\s*$/);
+    if (!m) return line;
+    const members = m[3].trim().split(/\s+(?=[+\-#~][A-Za-z_<]|<<)/).map(x => x.trim()).filter(Boolean);
+    return `${m[1]}${m[2]} {\n${members.map(x => `${m[1]}  ${x}`).join("\n")}\n${m[1]}}`;
+  }).join("\n");
+}
+
 const marked = new Marked({ gfm: true });
 const CALLOUTS = { TIP: "Tip", NOTE: "Note", WARN: "Pitfall", INTERVIEW: "Say this", KEY: "Key idea" };
 marked.use({
   renderer: {
     code({ text, lang }) {
       lang = (lang || "").trim().split(/\s+/)[0];
-      if (lang === "mermaid") return `<div class="mmd" data-src="${esc(text)}"><pre class="mmd-src">${esc(text)}</pre></div>\n`;
+      if (lang === "mermaid") { text = expandClassMembers(text); return `<div class="mmd" data-src="${esc(text)}"><pre class="mmd-src">${esc(text)}</pre></div>\n`; }
       const html = lang && hljs.getLanguage(lang) ? hljs.highlight(text, { language: lang, ignoreIllegals: true }).value : esc(text);
       const label = lang ? `<span class="lang">${esc(lang)}</span>` : "";
       return `<div class="code">${label}<button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>${html}</code></pre></div>\n`;
@@ -157,13 +171,14 @@ for (const mod of MODULES) {
       const sec = k => sections.find(s => s.k === k);
       if (!sec("quick")) errors.push(`${where}: missing ### Quick`);
       if (type === "problem") for (const k of ["statement", "example", "approach", "complexity", "code", "edge"]) if (!sec(k)) errors.push(`${where}: problem missing ${k}`);
+      if (type === "problem" && mod.id === "dsa" && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(meta.leetcode || "")) errors.push(`${where}: DSA problem needs leetcode: <slug>`);
       for (const l of list(meta.lists)) if (!LISTS[l]) errors.push(`${where}: unknown list ${l}`);
       const words = body.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
       const q = {
         id, title, module: mod.id, chapter: chId, type, level,
         time: Number(meta.time) || Math.max(3, Math.round(words / 120)),
         tags: list(meta.tags), related: list(meta.related), lists: list(meta.lists),
-        lc: meta.lc ? Number(meta.lc) : undefined, pattern: meta.pattern || (mod.id === "dsa" && type === "problem" ? chId : undefined),
+        lc: meta.lc ? Number(meta.lc) : undefined, leetcode: meta.leetcode || undefined, premium: meta.premium === "yes" || undefined, pattern: meta.pattern || (mod.id === "dsa" && type === "problem" ? chId : undefined),
         companies: list(meta.companies), // only verified associations, with source in meta.source
         source: meta.source || undefined,
         sections,

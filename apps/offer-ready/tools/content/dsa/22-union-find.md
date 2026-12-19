@@ -28,6 +28,8 @@ class DSU {
 ## Number of Connected Components in an Undirected Graph
 level: Medium
 lc: 323
+leetcode: number-of-connected-components-in-an-undirected-graph
+premium: yes
 type: problem
 time: 15
 tags: union find, graph, components
@@ -85,6 +87,7 @@ class Solution {
 ## Redundant Connection
 level: Medium
 lc: 684
+leetcode: redundant-connection
 type: problem
 time: 15
 tags: union find, graph, cycle
@@ -143,6 +146,7 @@ class Solution {
 ## Accounts Merge
 level: Medium
 lc: 721
+leetcode: accounts-merge
 type: problem
 time: 25
 tags: union find, hashing, strings

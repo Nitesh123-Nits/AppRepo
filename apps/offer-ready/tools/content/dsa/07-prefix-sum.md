@@ -24,6 +24,7 @@ for (int x : a) {
 ## Subarray Sum Equals K
 level: Medium
 lc: 560
+leetcode: subarray-sum-equals-k
 type: problem
 time: 20
 tags: prefix sum, hashing, subarray
@@ -84,6 +85,7 @@ class Solution {
 ## Product of Array Except Self
 level: Medium
 lc: 238
+leetcode: product-of-array-except-self
 type: problem
 time: 15
 tags: prefix product, array

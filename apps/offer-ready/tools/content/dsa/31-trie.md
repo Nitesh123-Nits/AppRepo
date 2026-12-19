@@ -10,6 +10,7 @@ See [[dsa-trie-basics]] for the costs and trade-offs.
 ## Implement Trie (Prefix Tree)
 level: Medium
 lc: 208
+leetcode: implement-trie-prefix-tree
 type: problem
 time: 15
 tags: trie, design, strings
@@ -74,6 +75,7 @@ class Trie {
 ## Word Search II
 level: Hard
 lc: 212
+leetcode: word-search-ii
 type: problem
 time: 30
 tags: trie, backtracking, grid

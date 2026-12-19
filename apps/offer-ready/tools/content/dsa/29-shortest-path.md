@@ -28,6 +28,7 @@ while (!pq.isEmpty()) {
 ## Network Delay Time
 level: Medium
 lc: 743
+leetcode: network-delay-time
 type: problem
 time: 20
 tags: graph, dijkstra, heap
@@ -95,6 +96,7 @@ class Solution {
 ## Cheapest Flights Within K Stops
 level: Medium
 lc: 787
+leetcode: cheapest-flights-within-k-stops
 type: problem
 time: 25
 tags: graph, bellman-ford, bfs, dp

@@ -23,6 +23,7 @@ while (lo < hi) {
 ## Two Sum II - Input Array Is Sorted
 level: Medium
 lc: 167
+leetcode: two-sum-ii-input-array-is-sorted
 type: problem
 time: 15
 tags: array, two pointers, sorted
@@ -83,6 +84,7 @@ class Solution {
 ## 3Sum
 level: Medium
 lc: 15
+leetcode: 3sum
 type: problem
 time: 25
 tags: array, two pointers, sorting, duplicates
@@ -153,6 +155,7 @@ class Solution {
 ## Container With Most Water
 level: Medium
 lc: 11
+leetcode: container-with-most-water
 type: problem
 time: 15
 tags: array, two pointers, greedy
@@ -212,6 +215,7 @@ class Solution {
 ## Valid Palindrome
 level: Easy
 lc: 125
+leetcode: valid-palindrome
 type: problem
 time: 10
 tags: string, two pointers

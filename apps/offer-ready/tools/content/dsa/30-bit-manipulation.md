@@ -10,6 +10,7 @@ See [[dsa-bits-basics]] for the operator cheat sheet.
 ## Single Number
 level: Easy
 lc: 136
+leetcode: single-number
 type: problem
 time: 5
 tags: bits, xor
@@ -61,6 +62,7 @@ class Solution {
 ## Counting Bits
 level: Easy
 lc: 338
+leetcode: counting-bits
 type: problem
 time: 10
 tags: bits, dp

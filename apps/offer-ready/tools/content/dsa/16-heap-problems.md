@@ -11,6 +11,7 @@ group: Patterns
 ## Find Median from Data Stream
 level: Hard
 lc: 295
+leetcode: find-median-from-data-stream
 type: problem
 time: 25
 tags: heap, two heaps, design, streaming
@@ -69,6 +70,7 @@ class MedianFinder {
 ## Task Scheduler
 level: Medium
 lc: 621
+leetcode: task-scheduler
 type: problem
 time: 20
 tags: greedy, heap, counting

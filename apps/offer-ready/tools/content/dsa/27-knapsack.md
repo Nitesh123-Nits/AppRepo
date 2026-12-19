@@ -20,6 +20,7 @@ for (int x : nums)
 ## Partition Equal Subset Sum
 level: Medium
 lc: 416
+leetcode: partition-equal-subset-sum
 type: problem
 time: 20
 tags: dp, knapsack, subset sum
@@ -77,6 +78,7 @@ class Solution {
 ## Target Sum
 level: Medium
 lc: 494
+leetcode: target-sum
 type: problem
 time: 25
 tags: dp, knapsack, counting

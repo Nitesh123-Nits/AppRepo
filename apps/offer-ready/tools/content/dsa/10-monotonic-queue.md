@@ -19,6 +19,7 @@ for (int i = 0; i < n; i++) {
 ## Sliding Window Maximum
 level: Hard
 lc: 239
+leetcode: sliding-window-maximum
 type: problem
 time: 25
 tags: monotonic queue, deque, sliding window

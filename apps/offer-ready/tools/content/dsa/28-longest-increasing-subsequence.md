@@ -20,6 +20,7 @@ return tails.size();
 id: longest-increasing-subsequence-lis
 level: Medium
 lc: 300
+leetcode: longest-increasing-subsequence
 type: problem
 time: 20
 tags: dp, binary search, lis
@@ -81,6 +82,7 @@ class Solution {
 ## Russian Doll Envelopes
 level: Hard
 lc: 354
+leetcode: russian-doll-envelopes
 type: problem
 time: 25
 tags: lis, sorting, binary search

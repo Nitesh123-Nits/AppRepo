@@ -20,6 +20,7 @@ while (i < n) {
 ## Missing Number
 level: Easy
 lc: 268
+leetcode: missing-number
 type: problem
 time: 10
 tags: array, math, xor, cyclic sort
@@ -70,6 +71,7 @@ class Solution {
 ## First Missing Positive
 level: Hard
 lc: 41
+leetcode: first-missing-positive
 type: problem
 time: 25
 tags: array, cyclic sort, in-place

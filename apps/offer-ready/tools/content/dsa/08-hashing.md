@@ -19,6 +19,7 @@ for (int i = 0; i < n; i++) {
 ## Two Sum
 level: Easy
 lc: 1
+leetcode: two-sum
 type: problem
 time: 10
 tags: array, hashing, complement
@@ -74,6 +75,7 @@ class Solution {
 ## Group Anagrams
 level: Medium
 lc: 49
+leetcode: group-anagrams
 type: problem
 time: 15
 tags: hashing, strings, canonical key
@@ -129,6 +131,7 @@ class Solution {
 ## Longest Consecutive Sequence
 level: Medium
 lc: 128
+leetcode: longest-consecutive-sequence
 type: problem
 time: 20
 tags: hashing, set, sequence
@@ -188,6 +191,7 @@ class Solution {
 ## LRU Cache
 level: Medium
 lc: 146
+leetcode: lru-cache
 type: problem
 time: 30
 tags: design, hashing, doubly linked list, linkedhashmap

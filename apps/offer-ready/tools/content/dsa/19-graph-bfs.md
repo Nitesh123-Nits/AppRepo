@@ -28,6 +28,7 @@ for (int steps = 0; !q.isEmpty(); steps++) {
 ## Rotting Oranges
 level: Medium
 lc: 994
+leetcode: rotting-oranges
 type: problem
 time: 20
 tags: graph, bfs, grid, multi-source
@@ -100,6 +101,7 @@ class Solution {
 ## Word Ladder
 level: Hard
 lc: 127
+leetcode: word-ladder
 type: problem
 time: 30
 tags: graph, bfs, strings, shortest path

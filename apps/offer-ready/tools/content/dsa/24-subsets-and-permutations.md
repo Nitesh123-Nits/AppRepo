@@ -11,6 +11,7 @@ group: Patterns
 ## Subsets
 level: Medium
 lc: 78
+leetcode: subsets
 type: problem
 time: 15
 tags: backtracking, subsets, bitmask
@@ -70,6 +71,7 @@ class Solution {
 ## Permutations
 level: Medium
 lc: 46
+leetcode: permutations
 type: problem
 time: 15
 tags: backtracking, permutations
@@ -129,6 +131,7 @@ class Solution {
 ## Letter Combinations of a Phone Number
 level: Medium
 lc: 17
+leetcode: letter-combinations-of-a-phone-number
 type: problem
 time: 15
 tags: backtracking, strings

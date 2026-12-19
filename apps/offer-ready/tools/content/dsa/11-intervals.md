@@ -12,6 +12,7 @@ group: Patterns
 ## Insert Interval
 level: Medium
 lc: 57
+leetcode: insert-interval
 type: problem
 time: 20
 tags: intervals, array
@@ -73,6 +74,7 @@ class Solution {
 ## Non-overlapping Intervals
 level: Medium
 lc: 435
+leetcode: non-overlapping-intervals
 type: problem
 time: 20
 tags: intervals, greedy, sorting
@@ -127,6 +129,8 @@ class Solution {
 ## Meeting Rooms II
 level: Medium
 lc: 253
+leetcode: meeting-rooms-ii
+premium: yes
 type: problem
 time: 20
 tags: intervals, heap, sweep line

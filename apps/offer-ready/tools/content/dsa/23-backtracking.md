@@ -22,6 +22,7 @@ void backtrack(int start, List<Integer> path) {
 ## Combination Sum
 level: Medium
 lc: 39
+leetcode: combination-sum
 type: problem
 time: 20
 tags: backtracking, combinations
@@ -83,6 +84,7 @@ class Solution {
 ## Word Search
 level: Medium
 lc: 79
+leetcode: word-search
 type: problem
 time: 20
 tags: backtracking, grid, dfs
@@ -145,6 +147,7 @@ class Solution {
 ## N-Queens
 level: Hard
 lc: 51
+leetcode: n-queens
 type: problem
 time: 30
 tags: backtracking, constraint satisfaction

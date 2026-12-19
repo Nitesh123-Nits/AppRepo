@@ -22,6 +22,7 @@ while (fast != null && fast.next != null) {
 ## Linked List Cycle
 level: Easy
 lc: 141
+leetcode: linked-list-cycle
 type: problem
 time: 10
 tags: linked list, fast slow pointers, floyd
@@ -79,6 +80,7 @@ class Solution {
 ## Linked List Cycle II
 level: Medium
 lc: 142
+leetcode: linked-list-cycle-ii
 type: problem
 time: 15
 tags: linked list, floyd, cycle start
@@ -139,6 +141,7 @@ class Solution {
 ## Reorder List
 level: Medium
 lc: 143
+leetcode: reorder-list
 type: problem
 time: 20
 tags: linked list, middle, reversal, merge
