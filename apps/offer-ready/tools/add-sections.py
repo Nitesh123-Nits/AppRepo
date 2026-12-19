@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-AFTER_QUICK = ["Explanation", "Example", "Real-world example"]
+AFTER_QUICK = ["Explanation", "Example", "Real-world example", "Example answer"]
 
 
 def parse_additions(text):

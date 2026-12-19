@@ -1,6 +1,6 @@
 # Offer Ready
 
-Interview preparation for senior Java backend engineers targeting top product and financial companies. One codebase ships as a **responsive web app / PWA** and an **Android app**, with an optional **Spring Boot backend** that syncs progress between them and hosts an AI interviewer.
+Interview preparation for senior Java backend engineers targeting top product and financial companies. One codebase ships as a **responsive web app / PWA** and an **Android app**, with an optional **Spring Boot backend** (content API and AI interviewer). The app itself works fully offline and needs no account.
 
 - **Web:** https://nitesh123-nits.github.io/AppRepo/offer-ready/
 - **Android:** `Offer-Ready-Android-<version>.apk` in [Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)
@@ -29,20 +29,23 @@ Every Java snippet that's marked as compilable (all DSA solutions, LLD code, pat
 
 ## Features
 
-- Dashboard: overall and per-module progress, today's plan, continue where you left off, due revisions, weak topics, bookmarks, company readiness, mock history
-- Daily plan with customisable targets per area (Settings → Daily target)
-- Question pages with quick and deep views, expandable sections, copyable highlighted code, Mermaid diagrams, notes, bookmarks, difficulty flags, completion and revision status
-- Spaced repetition (1–4 self-rating) and a weak-area analysis by chapter and module
-- Mock interviews for 11 interview types plus company-style mixes: timer, written answer, reveal, key-point checklist, self-rating, history; optional AI follow-ups through the backend
-- Global search (`/` or `Ctrl K`), keyboard shortcuts (`?`), dark/light themes, offline support, backup export/import
+The app is a reader built around content. There is no progress tracking, streaks, revision queue or mock scoring: open a topic and read.
+
+- Frameworks first: a 9-step LLD framework and an 8-step HLD framework, then every design problem follows the same structure
+- LLD problems: clarifying questions, requirements, entities, relationships, class diagram, design patterns with why each is used, main flow diagram, compiling Java code, concurrency, edge cases, extensibility, how to present it
+- HLD designs: requirements, capacity estimates, API, data model, component diagram, request flow diagrams, deep dives, patterns and why, scaling, failures, trade-offs, how to present it
+- Concept answers (Java, Spring Boot, backend, database, cloud, AI, DSA fundamentals) include a plain-language explanation with an example and a "How to say it in the interview" answer; production scenarios include a worked incident; behavioral questions include an example answer
+- Every DSA problem links to its LeetCode page ("Solve on LeetCode"); premium-only problems are marked
+- Answers are shown in full on one page (no collapsible sections), with a section index for long answers, highlighted copyable code and Mermaid diagrams
+- Global search (`/` or `Ctrl K`), keyboard shortcuts (`?`), dark/light themes, offline support
 
 ## Architecture
 
 ```
 apps/offer-ready/
   index.html, css/app.css         UI shell and design system (no framework, no build step)
-  js/app.js                       router + views (dashboard, modules, questions, search, mock, revision, companies, settings)
-  js/store.js                     local-first state: progress, SRS, mocks, settings; sync client for the backend
+  js/app.js                       router + views (home, modules, chapters, questions, browse, search, companies, settings)
+  js/store.js                     theme preference only
   js/content.js                   GENERATED content bundle (do not edit)
   tools/content/<module>/*.md     the content, one Markdown file per chapter
   tools/content/companies.md      company paths
@@ -54,7 +57,7 @@ java/offer-ready/                 Spring Boot 3 / Java 21 backend (PostgreSQL, F
 
 Decisions:
 - **One client codebase, two platforms.** Android is the same web app packaged with Capacitor (the repo's existing native pipeline), so there is no separate business logic per client. A native Kotlin/Compose app would double the UI work for no feature gain here.
-- **Local-first.** Everything works offline with no account. Signing in to a backend adds cross-device sync (newest-change-wins per question; mock sessions are append-only and deduplicated) and the AI interviewer.
+- **Offline, no account.** Everything works offline. The app stores nothing but the theme. The backend's progress endpoints remain in `java/offer-ready` but the app no longer calls them.
 - **Content as data.** Questions are Markdown with a small header; the build validates structure, links and IDs, renders HTML once, and emits a metadata seed for the backend. No question text lives in UI code.
 - **No framework on the web side.** The repository's other apps are framework-free PWAs; this keeps the bundle small, the PWA fully offline, and the Capacitor build unchanged.
 
@@ -75,7 +78,7 @@ compile: yes             # compile the ```java blocks in CI (run: yes also runs 
 …short answer…
 ### Answer
 …
-### Key points          # used as the interviewer checklist in mock interviews
+### Key points          # short revision checklist at the end of the answer
 - …
 ```
 Links between questions or chapters: `[[question-id]]` or `[[id|label]]`. Callouts: `> [!TIP]`, `[!NOTE]`, `[!WARN]`, `[!KEY]`, `[!INTERVIEW]`. Diagrams: ```` ```mermaid ````.
@@ -106,7 +109,7 @@ GitHub Pages workflow (`.github/workflows/pages.yml`) publishes `apps/offer-read
 
 ## Backend
 
-See [`java/offer-ready/README.md`](../../java/offer-ready/README.md). Then in the app: **Settings → Sync & AI interviewer**, enter the server URL, create an account or sign in.
+See [`java/offer-ready/README.md`](../../java/offer-ready/README.md). The app does not need the backend; it is there for the content API and as a reference implementation.
 
 ## CI
 
