@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const CONTENT = join(here, "content");
 const IMPORTS = ["java.util.*", "java.util.concurrent.*", "java.util.concurrent.atomic.*", "java.util.concurrent.locks.*", "java.util.function.*",
-  "java.util.stream.*", "java.time.*", "java.io.*", "java.math.*"].map(i => `import ${i};`).join("\n");
+  "java.util.stream.*", "java.time.*", "java.time.temporal.*", "java.io.*", "java.math.*"].map(i => `import ${i};`).join("\n");
 const HELPERS = `
 class ListNode { int val; ListNode next; ListNode() {} ListNode(int v) { val = v; } ListNode(int v, ListNode n) { val = v; next = n; } }
 class TreeNode { int val; TreeNode left, right; TreeNode() {} TreeNode(int v) { val = v; } TreeNode(int v, TreeNode l, TreeNode r) { val = v; left = l; right = r; } }
@@ -53,7 +53,7 @@ for (const [i, j] of jobs.entries()) {
     }
   } catch (e) {
     failed++;
-    console.error(`FAIL ${j.name}\n${(e.stderr || e.stdout || e.message).toString().split("\n").slice(0, 12).join("\n")}\n`);
+    console.error(`FAIL ${j.name}\n${(e.stderr || e.stdout || e.message).toString().split("\n").filter(l => !l.startsWith("Picked up")).slice(0, 12).join("\n")}\n`);
   }
 }
 rmSync(tmp, { recursive: true, force: true });
