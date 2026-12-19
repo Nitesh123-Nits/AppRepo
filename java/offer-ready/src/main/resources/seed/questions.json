@@ -366,26 +366,26 @@
   {
    "id": "hld-fundamentals",
    "module": "hld",
-   "title": "System Design Fundamentals",
-   "blurb": "The building blocks and trade-offs every system design answer is made of."
+   "title": "HLD Framework and Fundamentals",
+   "blurb": "The step-by-step framework for any system design round, then estimation, scaling, CAP, consistency, load balancing, caching, CDNs, replication, sharding, queues, storage, observability and DR, explained from scratch."
   },
   {
    "id": "hld-problems-core",
    "module": "hld",
    "title": "HLD Problems: Core Systems",
-   "blurb": "URL shortener, rate limiter, distributed cache, notifications, autocomplete, API gateway, job scheduler and leaderboard."
+   "blurb": "URL shortener, rate limiter, distributed cache, notifications, autocomplete, API gateway, job scheduler and leaderboard, each answered with the full HLD framework and diagrams."
   },
   {
    "id": "hld-problems-social-media",
    "module": "hld",
    "title": "HLD Problems: Social, Messaging and Media",
-   "blurb": "WhatsApp, chat apps, Instagram, Twitter/X, news feed, YouTube and Netflix."
+   "blurb": "WhatsApp, Slack-style chat, Instagram, Twitter/X, news feed, YouTube and Netflix, each answered with the full HLD framework and diagrams."
   },
   {
    "id": "hld-problems-commerce-infra",
    "module": "hld",
-   "title": "HLD Problems: Commerce, Mobility, Storage and Platforms",
-   "blurb": "Uber, Swiggy/Zomato, Amazon, payments, ticket booking, Google Drive, Dropbox, file uploads, logging/monitoring and metrics."
+   "title": "HLD Problems: Commerce, Payments, Storage and Infrastructure",
+   "blurb": "Uber, Swiggy/Zomato, Amazon, payments, ticket booking, Google Drive, Dropbox, file upload, logging/monitoring and metrics, each answered with the full HLD framework and diagrams."
   },
   {
    "id": "sql-querying",
@@ -5866,21 +5866,23 @@
   },
   {
    "id": "hld-framework",
-   "title": "How do you run a system design interview?",
+   "title": "The HLD interview framework: how to answer any system design question",
    "module": "hld",
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 10,
+   "time": 15,
    "tags": [
-    "system design framework",
+    "hld framework",
+    "system design interview",
+    "approach",
     "requirements",
     "estimation",
     "deep dive"
    ],
    "lists": [],
-   "quick": "Clarify functional requirements and explicit non-goals. 2) Pin non-functional requirements (scale, latency, availability, consistency, durability). 3) Estimate load and storage. 4) Define APIs. 5) Data model and storage choice. 6) High-level architecture and the main request flows. 7) Deep-dive the 1–2 hardest parts (the interviewer's or the system's bottleneck). 8) Failure modes, scaling, trade-offs, and what you'd do next.",
-   "keyPoints": "Ordered framework with timeboxes Explicit assumptions and numbers Deep dive on the true bottleneck Trade-offs tied to requirements"
+   "quick": "Use the same eight steps every time: (1) clarify requirements and scope, (2) estimate scale, (3) define the API, (4) design the data model, (5) draw the high-level architecture and walk the main flows, (6) deep-dive the two or three hardest parts, (7) cover scaling, caching and failure handling, (8) summarise trade-offs and what you'd do next. Spend about 5 minutes on 1–2, 5 on 3–4, 10 on 5, 15 on 6 and 5–10 on 7–8. Every component you add should be justified by a requirement or a number.",
+   "keyPoints": "Scope first; write down what's out Numbers drive decisions (QPS, storage, read/write ratio) API and data model make the design concrete Walk flows through the diagram, don't just draw it Deep-dive the problem-specific hard parts Close with failures and trade-offs"
   },
   {
    "id": "back-of-envelope-estimation",
@@ -5889,17 +5891,18 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 8,
+   "time": 10,
    "tags": [
     "estimation",
     "qps",
     "storage",
     "bandwidth",
+    "capacity planning",
     "latency numbers"
    ],
    "lists": [],
-   "quick": "Convert users to requests per second and bytes: QPS = DAU × actions per user per day / 86,400 (≈ 10⁵ seconds/day), peak ≈ 2–5× average; storage = items/day × size × retention × replication. Know rough latencies: memory ~100 ns, SSD read ~100 µs, same-datacenter round trip ~0.5 ms, cross-region ~50–150 ms.",
-   "keyPoints": "DAU → QPS → peak Storage with retention and replication Read/write ratio drives caching Latency ladder"
+   "quick": "Estimate QPS = daily requests ÷ 86,400 (≈ 10⁵ seconds/day) and peak ≈ 2–3× average; storage = items per day × size × retention ; bandwidth = QPS × payload size ; cache ≈ 20% of daily hot data (80/20 rule). Round aggressively and use powers of ten. Then use the numbers: they decide whether one database is enough, whether you need sharding, and how big the cache must be.",
+   "keyPoints": "1M/day ≈ 12/s; peak 2–3× average Storage = count × size × retention (× replication) Read:write ratio drives caching decisions Use the numbers to justify components"
   },
   {
    "id": "scalability",
@@ -5908,16 +5911,17 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Easy",
-   "time": 7,
+   "time": 8,
    "tags": [
     "scalability",
     "vertical scaling",
     "horizontal scaling",
-    "stateless"
+    "stateless",
+    "autoscaling"
    ],
    "lists": [],
-   "quick": "Vertical scaling (bigger machine) is simple but has a ceiling, costs grow steeply and it stays a single point of failure. Horizontal scaling (more machines) needs stateless services behind a load balancer and partitioned data, but scales further and improves availability. Scale the stateless tier horizontally first; scale data with replicas (reads), caching, then sharding (writes).",
-   "keyPoints": "Vertical vs horizontal trade-offs Statelessness enables horizontal scaling Order of scaling the data tier Serial bottlenecks"
+   "quick": "Vertical scaling (scale up) means a bigger machine: more CPU, RAM, faster disks. Simple, no code change, but has a ceiling, gets expensive, and is still a single point of failure. Horizontal scaling (scale out) means more machines behind a load balancer: near-unlimited and fault-tolerant, but services must be stateless (session data in Redis or tokens, not in memory) and data stores must be replicated or sharded.",
+   "keyPoints": "Vertical: simple, limited, single point of failure Horizontal: needs statelessness and data distribution Externalise state (Redis, tokens, S3, queues) Databases: replicas for reads, sharding for writes"
   },
   {
    "id": "availability-reliability",
@@ -5926,18 +5930,19 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 8,
+   "time": 9,
    "tags": [
     "availability",
     "reliability",
-    "fault tolerance",
     "nines",
+    "sla",
     "slo",
-    "redundancy"
+    "redundancy",
+    "fault tolerance"
    ],
    "lists": [],
-   "quick": "Availability is the fraction of time the system serves requests (99.9% ≈ 8.8 h downtime/year; 99.99% ≈ 53 min). Reliability is doing the right thing correctly over time (no data loss or wrong answers). Fault tolerance is continuing to work despite component failures, via redundancy (N+1/N+2), replication, failover, timeouts/retries, and graceful degradation.",
-   "keyPoints": "Nines and downtime budgets Series vs parallel availability Redundancy across zones SLIs, SLOs, error budgets Graceful degradation"
+   "quick": "Availability is the fraction of time the system serves requests (99.9% ≈ 8.8 hours down/year; 99.99% ≈ 53 minutes). Reliability is doing the right thing correctly over time. Fault tolerance is continuing to work when parts fail, achieved with redundancy (no single point of failure), failover , isolation (bulkheads, circuit breakers) and graceful degradation . Serial dependencies multiply availability down; redundancy multiplies failure probability down.",
+   "keyPoints": "Nines → allowed downtime Series multiplies availability, parallel multiplies failure SLI/SLO/SLA and error budgets Redundancy, failover, isolation, degradation"
   },
   {
    "id": "cap-theorem",
@@ -5946,16 +5951,18 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 8,
+   "time": 9,
    "tags": [
     "cap theorem",
     "consistency",
     "availability",
-    "partition tolerance"
+    "partition tolerance",
+    "cp",
+    "ap"
    ],
    "lists": [],
-   "quick": "In a distributed system, during a network partition you must choose between consistency (every read sees the latest write, or the request fails) and availability (every request gets a non-error response, possibly stale). Partitions aren't optional, so the real choice is CP vs AP when partitioned .",
-   "keyPoints": "Choice only matters during partitions CP vs AP examples Per-operation choices CAP C ≠ ACID C"
+   "quick": "In a distributed data store, when a network partition happens (nodes can't talk to each other), you must choose between Consistency (every read sees the latest write, or gets an error) and Availability (every request gets a non-error response, possibly stale). Partitions will happen, so the real choice is CP vs AP during a partition . Banking ledgers choose CP; shopping carts, feeds and DNS choose AP.",
+   "keyPoints": "Partition → choose consistency or availability CA isn't a real option for distributed systems CP: correctness over uptime (ledgers, locks) AP: uptime over freshness (feeds, carts) Many stores are tunable per request"
   },
   {
    "id": "pacelc",
@@ -5964,16 +5971,17 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 5,
+   "time": 7,
    "tags": [
     "pacelc",
     "latency",
     "consistency",
-    "trade-offs"
+    "cap extension",
+    "tunable consistency"
    ],
    "lists": [],
-   "quick": "PACELC extends CAP: if there is a P artition, choose A or C ; E lse (normal operation), choose L atency or C onsistency. Strong consistency costs coordination (quorums, cross-region round trips) even when nothing is failing.",
-   "keyPoints": "Adds the normal-operation trade-off Examples in each quadrant Configuration-dependent behaviour"
+   "quick": "PACELC extends CAP: if there's a Partition, choose Availability or Consistency; Else (normal operation), choose Latency or Consistency. Even with a healthy network, strong consistency costs latency because replicas must coordinate (wait for acknowledgements). DynamoDB and Cassandra are PA/EL (fast, eventually consistent by default); Spanner and traditional synchronous replication are PC/EC (consistent, slower).",
+   "keyPoints": "Else-branch: latency vs consistency Synchronous replication = higher latency PA/EL vs PC/EC systems Mix per data type"
   },
   {
    "id": "consistency-models",
@@ -5981,18 +5989,19 @@
    "module": "hld",
    "chapter": "hld-fundamentals",
    "type": "concept",
-   "level": "Hard",
-   "time": 8,
+   "level": "Medium",
+   "time": 9,
    "tags": [
-    "consistency models",
-    "linearizability",
+    "strong consistency",
     "eventual consistency",
     "read your writes",
-    "causal"
+    "monotonic reads",
+    "causal",
+    "linearizability"
    ],
    "lists": [],
-   "quick": "From strongest to weakest: linearizable (behaves like one copy, real-time order), sequential , causal (cause before effect is respected), session guarantees (read-your-writes, monotonic reads, monotonic writes), eventual (replicas converge if writes stop). Stronger models are easier to program against but cost latency and availability.",
-   "keyPoints": "Spectrum of models Session guarantees and how to implement them Conflict resolution options"
+   "quick": "From strongest to weakest: linearizable/strong (every read sees the latest write, as if one copy), sequential , causal (cause before effect: a reply never appears before the comment), session guarantees (read-your-writes, monotonic reads), and eventual (replicas converge if writes stop). Stronger models are easier to reason about but cost latency and availability.",
+   "keyPoints": "Strong → causal → session guarantees → eventual Pick per data type Read-your-writes fixes most UX complaints cheaply Quorums, leaders and consensus implement strong consistency"
   },
   {
    "id": "acid-vs-base",
@@ -6001,15 +6010,17 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Easy",
-   "time": 5,
+   "time": 7,
    "tags": [
     "acid",
     "base",
-    "eventual consistency"
+    "transactions",
+    "eventual consistency",
+    "sql vs nosql"
    ],
    "lists": [],
-   "quick": "ACID (atomic, consistent, isolated, durable) favours correctness: relational databases, money. BASE (Basically Available, Soft state, Eventually consistent) favours availability and scale: many NoSQL and distributed caches. Most systems combine them: ACID for the source of truth, BASE for derived views, caches and search.",
-   "keyPoints": "Definitions and typical uses Hybrid architectures"
+   "quick": "ACID (relational databases): Atomicity (all or nothing), Consistency (constraints always hold), Isolation (concurrent transactions don't see each other's partial work), Durability (committed data survives crashes). BASE (many NoSQL systems): Basically Available , Soft state , Eventually consistent : favours availability and scale over immediate consistency. Use ACID for money, orders and inventory; BASE for feeds, logs, analytics and caches.",
+   "keyPoints": "ACID: atomic, consistent, isolated, durable BASE: available, soft state, eventually consistent Choose per data type Lines are blurring (NewSQL, NoSQL transactions)"
   },
   {
    "id": "load-balancing",
@@ -6017,8 +6028,8 @@
    "module": "hld",
    "chapter": "hld-fundamentals",
    "type": "concept",
-   "level": "Medium",
-   "time": 8,
+   "level": "Easy",
+   "time": 9,
    "tags": [
     "load balancer",
     "l4",
@@ -6029,8 +6040,8 @@
     "health checks"
    ],
    "lists": [],
-   "quick": "Load balancers spread traffic across healthy instances. L4 (TCP/UDP) is fast and protocol-agnostic; L7 (HTTP) can route by path/header/cookie, terminate TLS, retry and rate-limit. Algorithms: round robin, weighted, least connections/least outstanding requests, IP/consistent hashing (stickiness, cache affinity), power-of-two-choices.",
-   "keyPoints": "L4 vs L7 capabilities Algorithms and when to use each Health checks and draining Multi-tier and global balancing"
+   "quick": "A load balancer spreads requests across healthy instances so no single server is overloaded and failures are hidden. L4 balancers route by IP/port (fast, protocol-agnostic); L7 balancers understand HTTP (route by path/header, TLS termination, retries). Algorithms: round robin , least connections , weighted , IP/consistent hashing (sticky). Health checks take bad instances out of rotation.",
+   "keyPoints": "L4 (fast, transport) vs L7 (HTTP-aware) Algorithms: RR, least connections, hashing, P2C Health checks and readiness LB itself must be redundant"
   },
   {
    "id": "reverse-proxy",
@@ -6039,16 +6050,17 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Easy",
-   "time": 4,
+   "time": 6,
    "tags": [
     "reverse proxy",
     "nginx",
     "envoy",
-    "tls termination"
+    "tls termination",
+    "forward proxy"
    ],
    "lists": [],
-   "quick": "A reverse proxy sits in front of servers and handles requests on their behalf: TLS termination, load balancing, compression, caching static content, request buffering, header normalisation and basic protection. NGINX, Envoy, HAProxy, Traefik are common. (A forward proxy acts for clients instead.)",
-   "keyPoints": "Responsibilities Reverse vs forward proxy Relationship to gateways and LBs"
+   "quick": "A reverse proxy sits in front of your servers and receives client requests on their behalf: it hides internal servers, terminates TLS, caches and compresses responses, enforces limits and routes requests. A forward proxy sits in front of clients and makes requests on their behalf (corporate proxies, VPN-like egress). Load balancers, API gateways and CDNs are all specialised reverse proxies.",
+   "keyPoints": "Reverse proxy = in front of servers TLS termination, routing, caching, compression, protection LBs, gateways, CDNs are specialised reverse proxies"
   },
   {
    "id": "hld-caching",
@@ -6057,17 +6069,20 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 8,
+   "time": 12,
    "tags": [
-    "caching layers",
-    "cdn",
-    "application cache",
-    "database cache",
-    "eviction"
+    "caching",
+    "cache aside",
+    "write through",
+    "write behind",
+    "eviction",
+    "ttl",
+    "redis",
+    "stampede"
    ],
    "lists": [],
-   "quick": "Cache at every layer where data is read far more than written: browser/HTTP caching, CDN for static and cacheable API responses, API gateway caching, application caches (local Caffeine + distributed Redis), database buffer pools and materialised views. Decide per data type: TTL, invalidation strategy, staleness tolerance, eviction policy (LRU/LFU), and what happens on a cache outage.",
-   "keyPoints": "Layered caching Per-data policies Hot keys and stampedes Behaviour when the cache is down"
+   "quick": "Caches keep hot data in fast memory to cut latency and database load. Patterns: cache-aside (app reads cache, falls back to DB and fills the cache: the default), read-through , write-through (write cache and DB together), write-behind (write cache, flush to DB later), write-around . Choose TTLs and eviction (LRU/LFU), handle invalidation on updates, and protect against stampedes (many misses at once) and hot keys .",
+   "keyPoints": "Cache-aside default; know write-through/behind Delete on write, TTL as safety net Stampede, hot key, penetration, avalanche Measure hit ratio"
   },
   {
    "id": "cdn",
@@ -6076,17 +6091,18 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Easy",
-   "time": 6,
+   "time": 8,
    "tags": [
     "cdn",
     "edge",
     "static content",
     "cache control",
-    "origin shield"
+    "push pull",
+    "video delivery"
    ],
    "lists": [],
-   "quick": "A CDN caches content at edge locations near users, cutting latency and origin load. Ideal for static assets, images, video segments and cacheable API responses. Control behaviour with Cache-Control , versioned file names (cache busting), signed URLs for private content, and an origin shield to protect the origin from cache misses.",
-   "keyPoints": "Edge caching benefits Cache-Control and versioned URLs Signed URLs Origin shield"
+   "quick": "A Content Delivery Network caches content on servers (edges/PoPs) close to users worldwide. Users download images, videos, JS/CSS and even cacheable API responses from a nearby edge instead of your origin, cutting latency (tens of ms instead of hundreds), offloading origin bandwidth and absorbing traffic spikes and DDoS. Control freshness with Cache-Control headers , versioned URLs and purge APIs.",
+   "keyPoints": "Edge caches close to users Pull vs push Cache-Control, versioned URLs, purges Signed URLs for private content"
   },
   {
    "id": "replication",
@@ -6095,18 +6111,19 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 8,
+   "time": 10,
    "tags": [
     "replication",
     "leader follower",
     "multi leader",
     "leaderless",
+    "sync async",
     "replication lag",
     "failover"
    ],
    "lists": [],
-   "quick": "Replication keeps copies of data on multiple nodes for availability, durability and read scaling. Single-leader : writes to the leader, followers replicate (sync = durable but slower; async = fast but may lose recent writes on failover). Multi-leader : writes in several regions, conflicts to resolve. Leaderless : quorum reads/writes. Read replicas introduce replication lag .",
-   "keyPoints": "Replication topologies Sync vs async trade-off Failover pitfalls Lag and session guarantees"
+   "quick": "Replication keeps copies of data on several machines for availability (survive failures), read scaling and locality . Models: single-leader (one primary takes writes, followers copy; most SQL databases), multi-leader (several write locations, needs conflict resolution), leaderless (any replica accepts writes; quorums, e.g. Cassandra/DynamoDB). Replication can be synchronous (durable, slower) or asynchronous (fast, can lose recent writes on failover, readers may see lag).",
+   "keyPoints": "Why: availability, read scale, locality Single-leader, multi-leader, leaderless Sync vs async trade-off Replication lag and read-your-writes Failover risks: split brain, data loss"
   },
   {
    "id": "hld-sharding-partitioning",
@@ -6114,19 +6131,20 @@
    "module": "hld",
    "chapter": "hld-fundamentals",
    "type": "concept",
-   "level": "Hard",
-   "time": 10,
+   "level": "Medium",
+   "time": 12,
    "tags": [
     "sharding",
     "partitioning",
-    "range partitioning",
-    "hash partitioning",
-    "resharding",
-    "hot shards"
+    "shard key",
+    "hash",
+    "range",
+    "hot partition",
+    "resharding"
    ],
    "lists": [],
-   "quick": "Partitioning splits data so each node holds a subset; sharding usually means doing it across database servers. Range partitioning (by key ranges/time) supports range scans but risks hot spots; hash partitioning spreads load evenly but loses range locality; directory/lookup based partitioning maps keys to shards explicitly. Choose a shard key with high cardinality that matches the dominant query and keeps related data together.",
-   "keyPoints": "Range vs hash vs directory Shard key criteria Cross-shard costs Resharding strategy with logical shards Hot shard mitigation"
+   "quick": "Sharding splits data across machines so each holds a subset, scaling writes and storage beyond one node. Choose a shard key that spreads load evenly and matches the main query (e.g. user_id for user data). Strategies: hash (even spread, no range queries), range (range queries, risk of hot spots), directory/lookup (flexible, extra hop), geo . Pitfalls: hot partitions , cross-shard queries and transactions , and resharding .",
+   "keyPoints": "Shard to scale writes and storage Shard key: even, high cardinality, matches main query Hash vs range vs directory vs geo Hot partitions, cross-shard ops, resharding Logical shards for easy rebalancing"
   },
   {
    "id": "consistent-hashing",
@@ -6135,16 +6153,17 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 8,
+   "time": 9,
    "tags": [
     "consistent hashing",
     "hash ring",
     "virtual nodes",
-    "rebalancing"
+    "rebalancing",
+    "distributed cache"
    ],
    "lists": [],
-   "quick": "Place nodes and keys on a hash ring; a key belongs to the first node clockwise. Adding or removing a node moves only about 1/N of keys (versus almost all with hash % N ). Virtual nodes (many ring positions per physical node) smooth the distribution and let stronger machines take more load.",
-   "keyPoints": "Ring placement and clockwise lookup Minimal key movement Virtual nodes for balance and weighting"
+   "quick": "Place servers and keys on the same hash ring ; a key belongs to the first server clockwise from it. When a server is added or removed, only the keys between it and its neighbour move (about 1/N of keys) instead of almost all keys with hash mod N . Virtual nodes (each server appears at many points on the ring) smooth the distribution and let bigger servers take more load.",
+   "keyPoints": "Ring of servers and keys Only ~1/N keys move on membership change Virtual nodes for balance and weighted capacity Used in Cassandra, DynamoDB, caches"
   },
   {
    "id": "hld-message-queues",
@@ -6153,17 +6172,20 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 7,
+   "time": 11,
    "tags": [
     "message queue",
-    "async processing",
-    "buffering",
+    "kafka",
+    "rabbitmq",
+    "sqs",
+    "async",
+    "pub sub",
     "backpressure",
-    "fan-out"
+    "dead letter"
    ],
    "lists": [],
-   "quick": "Queues decouple producers from consumers: they absorb spikes (buffer), let you scale workers independently, retry failed work, and fan out events to many consumers. Pick a log (Kafka) for high-throughput streams and replay, a broker (RabbitMQ/SQS) for task queues with per-message acks, delays and DLQs.",
-   "keyPoints": "Buffering, decoupling, fan-out Log vs queue choice Ordering, duplicates, DLQ, lag"
+   "quick": "A message queue (or log) lets producers hand off work or events asynchronously : it decouples services, absorbs spikes (buffering), enables fan-out to many consumers, and allows retries without losing work. Two styles: work queues (each message to one worker: RabbitMQ, SQS) and logs/streams (ordered, retained, replayable, many consumer groups: Kafka, Kinesis). Design for at-least-once delivery with idempotent consumers , plus dead-letter queues for poison messages.",
+   "keyPoints": "Decouple, buffer, fan out, retry Work queue vs replayable log At-least-once + idempotent consumers DLQ, lag monitoring, ordering keys"
   },
   {
    "id": "object-storage",
@@ -6172,18 +6194,18 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Easy",
-   "time": 6,
+   "time": 7,
    "tags": [
     "object storage",
     "s3",
-    "blobs",
+    "blob",
     "presigned url",
     "multipart upload",
-    "lifecycle"
+    "storage classes"
    ],
    "lists": [],
-   "quick": "Object storage (S3, GCS, Azure Blob) stores immutable blobs by key with massive durability (S3 is designed for 11 nines) and cheap scale; not a filesystem and not for frequently mutated small records. Clients upload/download directly via pre-signed URLs , large files via multipart upload ; lifecycle rules move data to colder tiers and expire it.",
-   "keyPoints": "Use cases and limits Pre-signed URLs and multipart Metadata in DB, blob in storage Lifecycle tiers"
+   "quick": "Object storage (S3, GCS, Azure Blob) stores files (\"objects\") by key in a flat namespace with metadata, practically unlimited scale and very high durability (S3 is designed for eleven nines). Use it for images, videos, documents, backups and logs ; keep only metadata and the object key in your database. Clients upload/download directly with presigned URLs , large files use multipart uploads , and lifecycle rules move old data to cheaper tiers.",
+   "keyPoints": "Blobs in object storage, metadata in the DB Presigned URLs, multipart uploads Events trigger processing Lifecycle tiers for cost"
   },
   {
    "id": "hld-observability",
@@ -6192,18 +6214,20 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 6,
+   "time": 9,
    "tags": [
     "observability",
     "metrics",
     "logs",
     "traces",
-    "slo",
-    "alerting"
+    "opentelemetry",
+    "red",
+    "use",
+    "slo alerting"
    ],
    "lists": [],
-   "quick": "Design for operability from the start: RED metrics (rate, errors, duration) per service and endpoint, USE metrics (utilisation, saturation, errors) for resources, structured logs with trace IDs, distributed tracing, SLOs with burn-rate alerts, and dashboards for business KPIs (orders/min). In interviews, mention what you'd alert on for the system you designed.",
-   "keyPoints": "RED and USE methods Logs + metrics + traces correlated SLO-based alerting System-specific signals"
+   "quick": "Observability means you can tell what the system is doing from its outputs. Three pillars: metrics (numbers over time: request rate, errors, latency percentiles, saturation), logs (structured events with context), traces (one request's path across services with timings). Instrument with OpenTelemetry , propagate a trace id everywhere, use RED (rate, errors, duration) for services and USE (utilisation, saturation, errors) for resources, and alert on SLO burn rate , not raw CPU.",
+   "keyPoints": "Metrics, logs, traces + correlation via trace id RED for services, USE for resources Percentiles, not averages SLO burn-rate alerts with runbooks"
   },
   {
    "id": "disaster-recovery",
@@ -6212,18 +6236,19 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 7,
+   "time": 8,
    "tags": [
     "disaster recovery",
     "rpo",
     "rto",
-    "backups",
-    "multi-region",
+    "backup",
+    "multi region",
+    "active active",
     "failover"
    ],
    "lists": [],
-   "quick": "Define RPO (how much data you can lose) and RTO (how long you can be down), then pick a strategy: backups and restore (hours), pilot light (minimal standby), warm standby (scaled-down copy running), or multi-region active-active (seconds, most complex). Test restores and failovers regularly; untested backups don't count.",
-   "keyPoints": "RPO/RTO definitions Strategy ladder with costs Tested restores Hidden regional dependencies"
+   "quick": "Disaster recovery (DR) is how you survive losing a whole data centre or region, or corrupting data. Two numbers define it: RPO (recovery point objective: how much data you can lose, e.g. 5 minutes) and RTO (recovery time objective: how long you can be down, e.g. 1 hour). Strategies, from cheap/slow to expensive/fast: backup & restore , pilot light , warm standby , multi-region active-active . Test failovers regularly; untested DR doesn't work.",
+   "keyPoints": "RPO = data loss tolerance, RTO = downtime tolerance Backup/restore → pilot light → warm standby → active-active Replication doesn't protect against bad writes: keep PITR backups Test failovers"
   },
   {
    "id": "hld-url-shortener",
@@ -6232,17 +6257,18 @@
    "chapter": "hld-problems-core",
    "type": "design",
    "level": "Medium",
-   "time": 40,
+   "time": 45,
    "tags": [
     "hld",
     "url shortener",
     "base62",
     "kv store",
     "caching",
-    "id generation"
+    "id generation",
+    "cdn"
    ],
    "lists": [],
-   "quick": "Write path: generate a unique ID (pre-allocated ranges or Snowflake), Base62-encode to a 7-char code, store code → longUrl in a key-value store. Read path (100:1 reads): edge/CDN and Redis cache in front of the store, return 301/302. Analytics flow asynchronously through Kafka.",
+   "quick": "Write path : an app server gets a unique number from a pre-allocated ID range , Base62-encodes it to a 7-character code, and stores code → longUrl in a key-value store (DynamoDB/Cassandra). Read path (~100× more traffic): CDN/edge cache → Redis → KV store, then an HTTP 301/302 redirect. Click analytics are published to Kafka and processed asynchronously so redirects stay fast. The deep dives are unique ID generation without coordination, caching hot links, and 301 vs 302.",
    "keyPoints": ""
   },
   {
@@ -6252,17 +6278,18 @@
    "chapter": "hld-problems-core",
    "type": "design",
    "level": "Medium",
-   "time": 35,
+   "time": 40,
    "tags": [
     "hld",
     "rate limiter",
     "token bucket",
     "redis",
     "lua",
-    "gateway"
+    "gateway",
+    "sliding window"
    ],
    "lists": [],
-   "quick": "Enforce limits at the gateway (and in services for business quotas) using a token bucket or sliding-window counter per key stored in Redis and updated atomically with a Lua script. Rules come from a config service and are cached locally; responses use 429 with Retry-After . Fail open or closed per endpoint when Redis is unavailable.",
+   "quick": "Rate-limit in the API gateway (and inside services for business quotas). Each request is mapped to a key (API key, user, IP) and a rule (e.g. 100/min with bursts of 20). Counter state lives in a Redis cluster and is updated atomically with a Lua script implementing a token bucket or sliding-window counter, in one round trip. Rules come from a config service, cached locally. Over-limit requests get 429 with Retry-After . Decide per endpoint whether to fail open or closed if Redis is unavailable.",
    "keyPoints": ""
   },
   {
@@ -6272,7 +6299,7 @@
    "chapter": "hld-problems-core",
    "type": "design",
    "level": "Hard",
-   "time": 40,
+   "time": 45,
    "tags": [
     "hld",
     "distributed cache",
@@ -6280,10 +6307,11 @@
     "replication",
     "eviction",
     "memcached",
-    "redis"
+    "redis",
+    "lru"
    ],
    "lists": [],
-   "quick": "Partition keys across cache nodes with consistent hashing (virtual nodes), replicate each partition to 1–2 replicas for availability, evict with LRU/LFU under a memory budget, expire with TTLs, and let clients (smart client library) or proxies route requests. Cluster membership and failure detection via gossip or a coordinator.",
+   "quick": "A cluster of cache nodes, each an in-memory hash map + LRU list with TTLs. Clients (or a proxy) route each key to a node using consistent hashing with virtual nodes , so adding/removing a node moves only ~1/N of keys. Each partition has a primary and a replica for failover. A cluster manager (or gossip) tracks membership and health. The deep dives are partitioning, eviction, replication/consistency, hot keys and stampede protection.",
    "keyPoints": ""
   },
   {
@@ -6293,7 +6321,7 @@
    "chapter": "hld-problems-core",
    "type": "design",
    "level": "Medium",
-   "time": 40,
+   "time": 45,
    "tags": [
     "hld",
     "notifications",
@@ -6302,10 +6330,11 @@
     "sms",
     "queues",
     "retries",
-    "preferences"
+    "preferences",
+    "kafka"
    ],
    "lists": [],
-   "quick": "Services publish notification requests to an intake API/queue; a notification service resolves user preferences and templates, dedupes, rate-limits per user, and fans out to channel-specific queues (push, SMS, email). Channel workers call providers (APNs/FCM, SMS gateways, SES) with retries, failover and DLQs, and record delivery status.",
+   "quick": "Producers call a Notification API (or publish events). The service validates, applies user preferences and rate limits , renders templates , and enqueues per-channel messages into priority queues (OTP/transactional ahead of marketing). Channel workers (email, SMS, push, in-app) call providers (SES, Twilio, FCM/APNs) with retries, backoff and provider failover , recording delivery status. Idempotency keys prevent duplicates; failures go to a dead-letter queue .",
    "keyPoints": ""
   },
   {
@@ -6315,17 +6344,18 @@
    "chapter": "hld-problems-core",
    "type": "design",
    "level": "Medium",
-   "time": 35,
+   "time": 40,
    "tags": [
     "hld",
     "autocomplete",
+    "typeahead",
     "trie",
     "top k",
     "caching",
     "data pipeline"
    ],
    "lists": [],
-   "quick": "Serve top-k suggestions per prefix from an in-memory trie with precomputed top-k lists at each node (or a prefix → suggestions key-value table), rebuilt periodically from query logs by an offline/streaming aggregation pipeline. Heavily cache popular prefixes at the CDN/browser; debounce client requests.",
+   "quick": "Split into two paths. Offline/near-real-time : aggregate search logs (Kafka → stream/batch jobs) into query → frequency counts, and build a prefix index where each prefix stores its top-K completions precomputed. Online : the suggestion service answers GET /suggest?q=jav from an in-memory trie or a Redis/KV store of prefix → topK , fronted by CDN and browser caching with debounced client requests. Precomputing top-K per prefix turns every lookup into O(prefix length).",
    "keyPoints": ""
   },
   {
@@ -6335,17 +6365,18 @@
    "chapter": "hld-problems-core",
    "type": "design",
    "level": "Medium",
-   "time": 35,
+   "time": 40,
    "tags": [
     "hld",
     "api gateway",
     "routing",
     "auth",
     "rate limiting",
-    "plugins"
+    "plugins",
+    "bff"
    ],
    "lists": [],
-   "quick": "A horizontally scaled, stateless proxy tier (Envoy/NGINX/Spring Cloud Gateway style) with a plugin pipeline per route: TLS termination → authentication (JWT validation with cached JWKS) → rate limiting → request transformation → routing via service discovery → retries/timeouts/circuit breaking → response transformation and logging. Config is versioned and pushed from a control plane.",
+   "quick": "A fleet of stateless gateway instances behind a load balancer runs every request through a filter chain : TLS termination → authentication (JWT validation with cached keys) → rate limiting → request validation/transformation → routing to the right service (via service discovery) with load balancing, timeouts, retries and circuit breakers → response transformation, logging, metrics and tracing. Routes and plugins come from a control plane and are pushed to the data plane without restarts.",
    "keyPoints": ""
   },
   {
@@ -6362,10 +6393,11 @@
     "cron",
     "leases",
     "exactly once",
-    "workers"
+    "workers",
+    "quartz"
    ],
    "lists": [],
-   "quick": "Jobs (one-off or cron) are stored in a database; a scheduler tier scans due jobs by time bucket (partitioned so several schedulers share work), enqueues executions to a queue, and workers lease executions (visibility timeout / heartbeat) and report results. At-least-once execution + idempotent jobs; retries with backoff; per-tenant concurrency limits.",
+   "quick": "Jobs (one-off or cron) are stored in a database with their next run time. Scheduler nodes poll for due jobs in time-bucketed partitions, claim each run atomically (conditional update / SELECT … FOR UPDATE SKIP LOCKED ) and push it to a queue . Workers execute runs with a lease/heartbeat ; if a worker dies, the lease expires and the run is retried. Execution is at-least-once , so jobs must be idempotent (pass a run id). Results and history are recorded per run.",
    "keyPoints": ""
   },
   {
@@ -6381,10 +6413,11 @@
     "leaderboard",
     "redis sorted set",
     "ranking",
-    "sharding"
+    "sharding",
+    "gaming"
    ],
    "lists": [],
-   "quick": "Store scores in a Redis sorted set per leaderboard ( ZINCRBY on score events, ZREVRANGE for top N, ZREVRANK for a player's rank, both O(log n) ). Score events flow through Kafka for durability and replay; a database keeps the source of truth; very large boards are sharded by score range or approximated.",
+   "quick": "Keep scores in a Redis sorted set per leaderboard ( ZADD / ZINCRBY to update, ZREVRANGE 0 9 for top 10, ZREVRANK for a player's rank, all O(log n)). Score events arrive through Kafka , are validated by a scoring service and applied to Redis; the durable source of truth is a database of score events/totals, so Redis can be rebuilt. For very large boards, shard by score range or compute approximate ranks; for friends/regional boards, maintain separate sorted sets.",
    "keyPoints": ""
   },
   {
@@ -6394,17 +6427,19 @@
    "chapter": "hld-problems-social-media",
    "type": "design",
    "level": "Hard",
-   "time": 45,
+   "time": 50,
    "tags": [
     "hld",
     "whatsapp",
     "messaging",
     "websockets",
     "delivery receipts",
-    "e2e encryption"
+    "e2e encryption",
+    "presence",
+    "cassandra"
    ],
    "lists": [],
-   "quick": "Clients keep a persistent connection (WebSocket/MQTT-like) to a gateway tier; a session registry maps user → gateway. Sending: message gets a server sequence per conversation, is stored durably (Cassandra-style, partitioned by conversation), routed to the recipient's gateway if online, otherwise queued and push-notified. ACKs drive sent/delivered/read receipts. Content is end-to-end encrypted (Signal protocol): servers route ciphertext.",
+   "quick": "Clients keep a persistent WebSocket/TCP connection to a chat gateway ; a session registry (Redis) maps user → gateway. On send, the gateway forwards to the message service , which assigns a per-conversation sequence number, persists the message (Cassandra, partitioned by conversation) and routes it to the recipient's gateway, or to an offline inbox + push notification . Receipts (sent ✓, delivered ✓✓, read) flow back as small messages. Group messages fan out per member. End-to-end encryption means servers store and route only ciphertext.",
    "keyPoints": ""
   },
   {
@@ -6418,13 +6453,15 @@
    "tags": [
     "hld",
     "chat",
+    "slack",
     "channels",
     "websockets",
     "pub sub",
-    "search"
+    "search",
+    "workspaces"
    ],
    "lists": [],
-   "quick": "Workspaces contain channels; messages are persisted per channel with server-assigned ordering, then fanned out over a pub/sub layer to the WebSocket servers holding subscribed users' connections. Unread counts, threads, mentions and search are derived asynchronously from a message event stream.",
+   "quick": "Users belong to workspaces with channels . Clients keep a WebSocket to a gateway that subscribes to the channels the user is in. A message is written to the message store (partitioned by channel), then published on a pub/sub bus (Redis pub/sub/Kafka) to every gateway with subscribers for that channel, which push it to connected clients. Messages are searchable (indexed asynchronously into Elasticsearch), and unread counts, threads, mentions and notifications are derived from the same event stream.",
    "keyPoints": ""
   },
   {
@@ -6434,17 +6471,18 @@
    "chapter": "hld-problems-social-media",
    "type": "design",
    "level": "Hard",
-   "time": 45,
+   "time": 50,
    "tags": [
     "hld",
     "instagram",
     "photo sharing",
     "feed",
     "cdn",
-    "fan-out"
+    "fan-out",
+    "media pipeline"
    ],
    "lists": [],
-   "quick": "Uploads go directly to object storage via pre-signed URLs; an async pipeline creates resized variants and stores metadata. Follow graph in a sharded store; home feed built by hybrid fan-out (push post IDs to followers' feed caches, pull for celebrities); media served via CDN; likes/comments counters handled with sharded counters and eventual consistency.",
+   "quick": "Uploads : the client uploads the photo directly to object storage via a presigned URL; a media pipeline creates resized versions and the post metadata is saved (sharded by user). Feed : a hybrid fan-out : for normal users, new post ids are pushed into followers' precomputed feed lists (Redis/Cassandra); posts by celebrities are pulled at read time and merged. Media is served by a CDN ; likes/comments are counted asynchronously; the graph (followers) lives in its own service.",
    "keyPoints": ""
   },
   {
@@ -6454,17 +6492,18 @@
    "chapter": "hld-problems-social-media",
    "type": "design",
    "level": "Hard",
-   "time": 45,
+   "time": 50,
    "tags": [
     "hld",
     "twitter",
     "timeline",
     "fan-out",
     "search",
-    "trends"
+    "trends",
+    "snowflake ids"
    ],
    "lists": [],
-   "quick": "Tweets are stored once (sharded by tweet ID, Snowflake IDs give time order); home timelines are precomputed in Redis by fanning out tweet IDs to followers on write, except for high-follower accounts whose tweets are merged at read time. Search indexes tweets in near real time; trends come from streaming counts over sliding windows.",
+   "quick": "Tweets are short text stored by tweet id (Snowflake, time-sortable) and sharded. The home timeline uses hybrid fan-out : tweets from normal users are pushed into followers' timeline caches (Redis lists of tweet ids), while tweets from accounts with huge followings are merged at read time . Search is a separate near-real-time inverted index fed from a Kafka stream; trends come from a streaming job counting hashtags/terms over sliding windows. The read path is optimised because reads outnumber writes by ~100×.",
    "keyPoints": ""
   },
   {
@@ -6474,16 +6513,18 @@
    "chapter": "hld-problems-social-media",
    "type": "design",
    "level": "Hard",
-   "time": 40,
+   "time": 45,
    "tags": [
     "hld",
     "news feed",
     "ranking",
     "fan-out",
-    "pagination"
+    "pagination",
+    "cursor",
+    "facebook"
    ],
    "lists": [],
-   "quick": "Feed = candidate generation (posts from friends/follows/groups, via precomputed inboxes or pull) + ranking (ML model scoring engagement probability) + hydration + cursor pagination. Store a per-user feed inbox of post IDs, rank on read with fresh features, and cache the ranked page.",
+   "quick": "A news feed (Facebook-style) is candidate generation + ranking + hydration . Posts are written once and published as events; feed candidates are maintained per user by hybrid fan-out (pushed for normal friends/pages, pulled for high-fan-out sources). On read, the feed service fetches candidates, ranks them with features (affinity, recency, engagement), filters (privacy, seen, blocked), hydrates post details from caches and returns a page with a cursor . Everything after the post write is asynchronous and eventually consistent.",
    "keyPoints": ""
   },
   {
@@ -6493,17 +6534,18 @@
    "chapter": "hld-problems-social-media",
    "type": "design",
    "level": "Hard",
-   "time": 45,
+   "time": 50,
    "tags": [
     "hld",
     "youtube",
     "video upload",
     "transcoding",
     "adaptive streaming",
-    "cdn"
+    "cdn",
+    "hls"
    ],
    "lists": [],
-   "quick": "Resumable uploads to object storage → a transcoding DAG (split into chunks, encode in parallel to multiple resolutions/codecs, package into HLS/DASH segments, thumbnails) → metadata and search indexing → playback through CDN with adaptive bitrate. View counts and recommendations come from event streams.",
+   "quick": "Upload : resumable chunked upload of the original to object storage ; an event starts a transcoding pipeline (DAG of jobs on a worker fleet) that splits the video into segments, encodes multiple resolutions/bitrates (240p–4K, H.264/VP9/AV1), packages them for HLS/DASH with manifests, and generates thumbnails. Watch : the player fetches the manifest and segments from a CDN , switching bitrate with network conditions ( adaptive bitrate streaming ). Metadata, search, comments and view counts are separate services; views are counted asynchronously.",
    "keyPoints": ""
   },
   {
@@ -6521,10 +6563,11 @@
     "cdn",
     "open connect",
     "recommendations",
-    "microservices"
+    "microservices",
+    "resilience"
    ],
    "lists": [],
-   "quick": "Netflix separates the control plane (AWS-hosted microservices: catalogue, user profiles, recommendations, playback authorisation, billing) from the data plane (Open Connect appliances inside ISPs serving pre-positioned video files). Content is encoded per title (per-shot) into many bitrates, pushed to edge caches during off-peak hours, and played with adaptive streaming; resilience patterns keep the UI working when services fail.",
+   "quick": "Two planes. The control plane (in the cloud: AWS) runs microservices for sign-up, catalogue, personalised home rows, playback authorisation, DRM licences and billing, fronted by an API gateway with heavy resilience patterns (circuit breakers, fallbacks, bulkheads, chaos testing). The data plane is Netflix's own CDN, Open Connect : appliances inside ISPs pre-filled overnight with the titles predicted to be popular, so playback bytes rarely cross the internet backbone. Content is encoded per title/shot into many renditions; players use adaptive bitrate.",
    "keyPoints": ""
   },
   {
@@ -6534,17 +6577,18 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Hard",
-   "time": 45,
+   "time": 50,
    "tags": [
     "hld",
     "uber",
     "location tracking",
     "geospatial index",
     "matching",
-    "surge"
+    "surge",
+    "websockets"
    ],
    "lists": [],
-   "quick": "Drivers stream location every few seconds to a location service that keeps an in-memory geospatial index (H3/geohash cells) sharded by region. A ride request triggers the matching service to find nearby available drivers, rank by ETA, and offer sequentially with timeouts; the trip service runs the trip state machine; pricing computes fares and surge per cell; payments settle after the trip.",
+   "quick": "Drivers send GPS updates every ~4 seconds to a location service that keeps each driver's latest position in an in-memory geospatial index (geohash/H3 cells in Redis, sharded by city/cell). A ride request goes to the matching service , which queries nearby available drivers, ranks them by ETA (from a routing service), offers the trip to the best driver with a timeout, and on acceptance atomically marks the driver busy. Trip state lives in a trip service (strongly consistent DB); live location is streamed to the rider over WebSockets . Pricing (with surge computed per cell from supply/demand) and payments are separate services.",
    "keyPoints": ""
   },
   {
@@ -6554,16 +6598,18 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Hard",
-   "time": 45,
+   "time": 50,
    "tags": [
     "hld",
     "food delivery",
     "search",
     "order orchestration",
-    "delivery assignment"
+    "delivery assignment",
+    "saga",
+    "eta"
    ],
    "lists": [],
-   "quick": "Restaurant discovery (search + geo filters + ranking) → cart and order → an order orchestration saga (payment → restaurant acceptance → delivery assignment → pickup → delivery) with timeouts and compensations → delivery partner matching using live locations and batching → real-time tracking over WebSockets. Menu/availability caches keep browsing fast.",
+   "quick": "Three sub-systems. Discovery : restaurants and menus indexed in Elasticsearch with geo filters, serviceability (delivery radius) and ETA; menus cached. Ordering : cart → order service → payment → restaurant acceptance, orchestrated as a saga with compensations (refund if the restaurant rejects); order state is a strict state machine published as events. Delivery : partner locations in a geo index (like Uber), an assignment service that considers food-ready time and partner distance (and batching), and live tracking over WebSockets.",
    "keyPoints": ""
   },
   {
@@ -6573,7 +6619,7 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Hard",
-   "time": 45,
+   "time": 50,
    "tags": [
     "hld",
     "e-commerce",
@@ -6581,10 +6627,12 @@
     "cart",
     "checkout",
     "inventory",
-    "orders"
+    "orders",
+    "search",
+    "saga"
    ],
    "lists": [],
-   "quick": "Domain services: catalogue (read-heavy, cached, searchable), pricing, inventory (reservations per warehouse), cart (per user, highly available), checkout/order (saga across inventory, payment, fulfilment), payments, shipping, recommendations and reviews. Read paths lean on CDN, caches and search; write paths on transactional stores with idempotency.",
+   "quick": "Split by domain into services: catalogue (product data, heavily cached, served via CDN for images), search (Elasticsearch), cart (Redis/DynamoDB per user), pricing/promotions , inventory (stock per warehouse with reservations ), order (checkout orchestrated as a saga : reserve stock → authorise payment → create order → confirm, with compensations), payment , and fulfilment/shipping . Writes that must be correct (inventory, orders, payments) use transactional stores with idempotency; browse paths are read-optimised and eventually consistent. Flash sales use queues and pre-allocated stock.",
    "keyPoints": ""
   },
   {
@@ -6594,17 +6642,19 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Hard",
-   "time": 45,
+   "time": 50,
    "tags": [
     "hld",
     "payments",
     "idempotency",
     "ledger",
     "reconciliation",
-    "psp"
+    "psp",
+    "double entry",
+    "outbox"
    ],
    "lists": [],
-   "quick": "A payment service accepts requests with idempotency keys, persists a payment state machine, calls payment service providers (PSPs) through adapters, and records every money movement in a double-entry ledger . Asynchronous webhooks and status polling resolve uncertain outcomes; daily reconciliation against PSP settlement files catches drift; events go out via the outbox.",
+   "quick": "A payment service accepts payment requests with an idempotency key , records a payment in a strongly consistent database with a state machine , and calls external payment service providers (PSPs) through adapters with timeouts. Results (sync responses and async webhooks ) update the state; every money movement writes double-entry ledger entries. Events go out through a transactional outbox . A daily reconciliation job compares internal records with PSP/bank settlement files and flags mismatches. Correctness beats latency everywhere.",
    "keyPoints": ""
   },
   {
@@ -6620,10 +6670,12 @@
     "ticket booking",
     "seat locking",
     "waiting room",
-    "concurrency"
+    "concurrency",
+    "redis",
+    "high demand"
    ],
    "lists": [],
-   "quick": "Browse (cached, read-heavy) is separated from booking (consistent, write-contended). Seat selection creates holds with TTL using conditional updates on show_seat rows (or Redis with atomic scripts), payment confirms the hold into a booking, and expired holds are released. For hot on-sales (concerts), a virtual waiting room meters users into the booking flow.",
+   "quick": "Browse (cities, events, shows, seat maps) is read-heavy and cached. Booking is the hard part: when a user selects seats, the booking service places a temporary hold (e.g. 10 minutes) using an atomic all-or-nothing operation (Redis SET NX with TTL per seat via Lua, or a conditional SQL update), then payment, then confirm in the database. For blockbuster on-sales, a virtual waiting room admits users at a controlled rate so the booking system isn't overwhelmed. Expired holds release automatically.",
    "keyPoints": ""
   },
   {
@@ -6633,7 +6685,7 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Hard",
-   "time": 40,
+   "time": 45,
    "tags": [
     "hld",
     "google drive",
@@ -6641,10 +6693,11 @@
     "sharing",
     "permissions",
     "collaboration",
-    "search"
+    "search",
+    "metadata"
    ],
    "lists": [],
-   "quick": "Metadata service (files, folders, versions, ACLs) on a strongly consistent store; file content in object storage (chunked); sharing through ACL entries and link-sharing tokens checked on every access; search via a content/metadata index; collaborative documents handled by a separate real-time editing service (operational transform/CRDT) with a document model rather than file blobs.",
+   "quick": "Separate metadata from content . File bytes go to object storage (chunked, via presigned/resumable uploads); a metadata service stores the folder tree, versions, and ACLs in a strongly consistent, sharded database. Sharing adds ACL entries (user, group, link) evaluated with inheritance from parent folders, cached for speed. A change log per user feeds sync clients and notifications. Files are indexed for search (names, content via text extraction/OCR) asynchronously. Real-time co-editing of Docs is a separate collaboration service (operational transforms/CRDTs).",
    "keyPoints": ""
   },
   {
@@ -6654,17 +6707,19 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Hard",
-   "time": 40,
+   "time": 45,
    "tags": [
     "hld",
     "dropbox",
     "file sync",
     "chunking",
     "deduplication",
-    "delta sync"
+    "delta sync",
+    "notifications",
+    "conflicts"
    ],
    "lists": [],
-   "quick": "Desktop/mobile clients watch local folders, split files into chunks (≈4 MB, content hashes), upload only chunks the server doesn't have (dedupe + delta sync), then commit file metadata (list of chunk hashes) to a metadata service. Other devices learn about changes through a notification channel (long polling/WebSocket) plus a per-user change journal cursor, then download missing chunks. Conflicts produce \"conflicted copy\" files.",
+   "quick": "The desktop client watches a local folder, splits changed files into chunks (≈4 MB, content-defined), hashes them and asks the metadata service which chunks are missing; it uploads only those to block storage and then commits a new file version (list of chunk hashes). Other devices learn about changes through a long-poll/notification service and download only the chunks they don't have. Conflicts (two devices editing the same base version) produce a conflicted copy . Metadata is strongly consistent; blocks are immutable and deduplicated.",
    "keyPoints": ""
   },
   {
@@ -6674,17 +6729,18 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Medium",
-   "time": 35,
+   "time": 40,
    "tags": [
     "hld",
     "file upload",
     "presigned url",
     "multipart",
     "resumable",
-    "virus scan"
+    "virus scan",
+    "object storage"
    ],
    "lists": [],
-   "quick": "Clients request an upload session; the service returns pre-signed multipart upload URLs so bytes go straight to object storage (not through app servers). On completion, an event triggers validation (type sniffing, size, checksum), virus scanning and processing (thumbnails, transcoding); metadata moves PENDING → READY or REJECTED. Resumable uploads retry only failed parts.",
+   "quick": "Clients never stream large files through app servers. The upload API authenticates, validates (type, size, quota) and returns presigned URLs for a multipart/resumable upload directly to object storage . After the client completes the upload, an object-created event triggers a processing pipeline (virus scan, content-type verification, thumbnails/transcoding, metadata extraction); only then is the file marked AVAILABLE . Downloads use short-lived signed URLs through a CDN. Incomplete uploads are cleaned up by lifecycle rules.",
    "keyPoints": ""
   },
   {
@@ -6694,7 +6750,7 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Hard",
-   "time": 40,
+   "time": 45,
    "tags": [
     "hld",
     "logging",
@@ -6702,10 +6758,11 @@
     "elk",
     "loki",
     "kafka",
-    "alerting"
+    "alerting",
+    "observability"
    ],
    "lists": [],
-   "quick": "Agents (Fluent Bit/OTel Collector) on every node ship structured logs to a buffer (Kafka), stream processors parse/enrich/redact and write to a log store indexed for search (Elasticsearch/OpenSearch, or Loki indexing only labels with chunks in object storage); hot/warm/cold tiers control cost; alerting rules run on logs and metrics; dashboards and trace links tie them together.",
+   "quick": "Agents (Fluent Bit/Vector/OTel Collector) on every node tail logs, add metadata (service, pod, trace id) and ship batches to a Kafka buffer. Processors parse, enrich, redact secrets, and route to storage: a hot tier (Elasticsearch/OpenSearch or Loki with label indexes) for recent days, and cheap object storage for long retention. A query service/UI (Kibana/Grafana) searches logs; an alerting engine evaluates rules on logs and metrics and notifies on-call. The deep dives are ingestion buffering, indexing cost, multi-tenancy and retention tiers.",
    "keyPoints": ""
   },
   {
@@ -6715,7 +6772,7 @@
    "chapter": "hld-problems-commerce-infra",
    "type": "design",
    "level": "Hard",
-   "time": 40,
+   "time": 45,
    "tags": [
     "hld",
     "metrics",
@@ -6726,7 +6783,7 @@
     "downsampling"
    ],
    "lists": [],
-   "quick": "Services expose counters/gauges/histograms; collectors scrape (Prometheus pull) or receive pushes (OTLP), write to a horizontally scalable time-series database (Prometheus + Thanos/Mimir/Cortex, M3, VictoriaMetrics) that compresses samples (delta-of-delta timestamps, XOR values), downsamples old data, and serves PromQL queries for dashboards and alert rules evaluated continuously.",
+   "quick": "Services expose metrics (counters, gauges, histograms) that are scraped (Prometheus pull) or pushed via OpenTelemetry collectors into a time-series database (Prometheus/Thanos/Mimir/VictoriaMetrics). Samples are stored as compressed (series id → timestamp, value) blocks; series are identified by name + labels , so label cardinality is the main scaling risk. A query engine (PromQL) powers dashboards; an alert evaluator runs rules and routes alerts. Old data is downsampled and moved to object storage for long retention.",
    "keyPoints": ""
   },
   {
