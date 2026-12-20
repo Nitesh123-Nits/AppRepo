@@ -91,15 +91,36 @@ System design questions are deliberately vague. "Design WhatsApp" could mean gro
 ## Back-of-the-envelope estimation
 id: back-of-envelope-estimation
 level: Medium
-time: 10
-tags: estimation, qps, storage, bandwidth, capacity planning, latency numbers
-related: hld-framework, scalability
+time: 25
+tags: estimation, qps, storage, bandwidth, capacity planning, latency numbers, littles law, amdahls law, connection pool sizing, thread pool sizing, server capacity
+related: hld-framework, scalability, bb-nfr-mapping, backend-connection-pooling, thread-pool-executor, hikaricp-connection-pooling
 
 ### Quick
-Estimate **QPS = daily requests ÷ 86,400** (≈ 10⁵ seconds/day) and peak ≈ 2–3× average; **storage = items per day × size × retention**; **bandwidth = QPS × payload size**; **cache ≈ 20% of daily hot data** (80/20 rule). Round aggressively and use powers of ten. Then *use* the numbers: they decide whether one database is enough, whether you need sharding, and how big the cache must be.
+Back-of-the-envelope estimation turns vague requirements into **numbers that choose the architecture**. Estimate **QPS = daily requests ÷ 86,400** (≈ 10⁵ s/day), **peak ≈ 2–3× average**; **storage = items/day × size × retention × replicas**; **bandwidth = QPS × payload**; **cache ≈ the hot working set**. Then compare each number with **what one component can handle** (an API instance ~1K req/s, a relational primary a few thousand writes/s, a Redis node ~100K ops/s) using **Little's Law** (in-flight = rate × latency) for threads and connection pools, and **Amdahl's Law** for how far adding machines helps. Where a number exceeds one component's capacity, that's where you add horizontal scaling, caching, replicas, sharding or queues.
 
-### Explanation
-Estimation exists to answer design questions, not to show arithmetic. The goal is the order of magnitude.
+### Why we estimate, and where it's used
+Without numbers, "design Instagram" can be answered with one server or with a thousand, and both answers are unjustified. Estimation answers the questions that decide the whole design:
+- **Does it fit on one machine?** If peak QPS, data size or connections exceed one node, the system must be distributed, and you now know *which part*.
+- **Which building blocks?** A 500:1 read/write ratio says cache and CDN. 50K writes per second says partitioned, write-optimised storage. 5 TB of photos a day says object storage.
+- **How many of each?** Instances, shards, cache nodes, partitions, connections: every count comes from a division.
+- **What will it cost?** Servers, storage and egress are priced per unit; an order-of-magnitude estimate is the first budget.
+
+Where you'll use it outside interviews:
+- **Design docs / RFCs:** every new service states expected QPS, data growth and its bottleneck.
+- **Capacity planning for peak events:** a sale like Big Billion Days or a cricket final: how many pods, what DB headroom, which limits.
+- **Autoscaling and limits:** min/max replicas, connection pool sizes, rate limits and queue sizes are all estimates written into config.
+- **Load-test targets:** you test to the estimated peak plus headroom, not to a random number.
+- **Incident analysis:** "the pool has 10 connections and queries now take 200 ms, so we can only do 50 queries/s per pod" explains outages in one line.
+
+### The estimation chain
+1. **Traffic:** users × actions per user → requests/day → average QPS → peak QPS. Split reads and writes.
+2. **Capacity per component:** how much one API instance, DB primary, cache node or broker handles (table below).
+3. **Count:** instances = peak ÷ (per-instance capacity × target utilisation), plus headroom to lose a zone.
+4. **Data:** items × size × retention × replication → storage; decide if one node can hold it.
+5. **Hot set:** what's read repeatedly → cache size → cache nodes.
+6. **Connections and threads:** Little's Law → thread pools, DB pools, total connections vs DB limit.
+7. **Bandwidth:** QPS × payload → whether you need a CDN.
+8. **Sanity check:** where is the serial bottleneck (single primary, global lock)? Amdahl says that caps everything.
 
 ![From daily users to peak QPS in four multiplications](illus:estimation)
 
@@ -112,34 +133,121 @@ Estimation exists to answer design questions, not to show arithmetic. The goal i
 | 1 KB × 1 billion | 1 TB |
 | Char (ASCII) / UUID / timestamp | 1 B / 16 B / 8 B |
 | Read from memory / SSD / network round trip in region / cross-continent | ~100 ns / ~100 µs / ~0.5 ms / ~100–150 ms |
-| A single well-tuned PostgreSQL primary | thousands to ~10K+ simple writes/s |
-| A single Redis node | ~100K+ simple ops/s |
+| 10 Gbps network card | ≈ 1.25 GB/s |
 
-**Worked example: a photo-sharing app**
+### How much can one component handle?
+These are **planning ballparks for typical cloud hardware**, good enough to decide "one or many?" in an interview. Real numbers depend on payload size, query shape, hardware and tuning, so in production you confirm them with a load test.
+
+| Component | Rough capacity per node / instance | What limits it |
+|---|---|---|
+| API server (Spring Boot, 4 vCPU, simple I/O-bound JSON endpoint) | ~1K–5K req/s | CPU per request, threads × latency, downstream calls |
+| Same server, CPU-heavy endpoint (crypto, big JSON, image work) | ~100s req/s | CPU time per request |
+| Tomcat (Spring Boot defaults) | 200 worker threads, 8,192 connections, 100 queued | Threads blocked on slow I/O |
+| Platform thread | ~1 MB stack reserved by default; practical limit thousands per JVM | Memory, context switching |
+| Virtual threads (Java 21) | Hundreds of thousands to millions | Downstream limits (DB pool) still apply |
+| NGINX / L7 load balancer | ~10K–100K+ req/s | CPU for TLS, connections |
+| PostgreSQL / MySQL primary | Simple indexed reads ~10K+ QPS; transactional writes ~1K–10K/s | Disk I/O, locks, WAL, connections |
+| Relational DB connections | PostgreSQL default `max_connections` 100, MySQL 151; hundreds practical without a pooler | Memory per connection, contention |
+| Redis node | ~100K ops/s (more with pipelining); data limited by RAM | Single-threaded command execution, memory |
+| Cassandra node | ~10K+ writes/s per node, scaling roughly linearly with nodes | Disk, compaction, partition design |
+| DynamoDB partition | 1,000 write units and 3,000 read units per second | Hot partition keys |
+| Kafka broker | Hundreds of MB/s; plan ~10 MB/s per partition as a starting point | Disk, network, partition count |
+| Elasticsearch / OpenSearch node | Thousands to tens of thousands of docs indexed/s | Indexing CPU, refresh, shard count |
+| NVMe SSD / HDD | ~100K+ IOPS / ~100–200 IOPS | Random I/O |
+
+### Little's Law: the formula behind threads, pools and queues
+**L = λ × W.** The average number of requests *in the system* (L) equals the arrival rate (λ) times the average time each spends inside (W). It holds for any stable system: a thread pool, a connection pool, a queue, a whole service.
+
+![200 threads at 50 ms per request means 4,000 requests per second, until latency rises](illus:littles-law)
+
+**Server throughput from threads.** Tomcat has 200 threads. If each request takes 50 ms, max throughput ≈ 200 ÷ 0.05 s = **4,000 req/s**. If a downstream call slows requests to 500 ms, the same 200 threads cap you at **400 req/s**, and the 401st concurrent request waits: this is exactly how thread-pool exhaustion incidents happen.
+
+**Server throughput from CPU.** 4 cores and 4 ms of CPU per request → 4 ÷ 0.004 = 1,000 req/s at 100% CPU. Plan at 60–70% utilisation → **~600–700 req/s** per instance. An instance's real capacity is the **minimum** of its CPU limit, its thread limit, its DB pool limit and what its dependencies can take.
+
+**Thread pool size (Brian Goetz, *Java Concurrency in Practice*).** threads ≈ cores × target CPU utilisation × (1 + wait time ÷ compute time). An I/O-heavy call with 45 ms waiting and 5 ms computing on 4 cores at full use → 4 × 1 × (1 + 9) = **40 threads**. A pure CPU task → about the number of cores.
+
+**Connection pool size.** Busy connections = queries/s × average query time. A pod doing 1,000 queries/s at 5 ms each keeps 1,000 × 0.005 = **5 connections busy**; a pool of 10 gives burst headroom. Then check the **fleet**: 30 pods × 10 = 300 connections, three times PostgreSQL's default limit of 100. Either shrink pools, raise the limit carefully, or put **PgBouncer** in between. On the database side, HikariCP's pool-sizing guide suggests about **(DB cores × 2) + effective spindles** connections doing work at once; beyond that, extra connections only add contention. A bigger pool is not a faster database.
+
+### Amdahl's Law: why "just add servers" stops working
+**Speedup(N) = 1 ÷ ((1 − p) + p ÷ N)**, where p is the fraction of the work that can run in parallel. If 5% of each request is serial (a single primary, a global lock, one partition everyone writes to), then 10 machines give 6.9×, 100 machines give 16.8×, and *no number* of machines gives more than **20×**.
+
+![The serial fraction caps the speedup: 95% parallel never goes past 20×](illus:amdahl)
+
+The **Universal Scalability Law** (Neil Gunther) adds a coordination cost: C(N) = N ÷ (1 + α(N − 1) + βN(N − 1)). With cross-node chatter (β > 0) throughput can even *fall* as you add nodes; distributed locks and chatty consensus are typical causes. **Design takeaway:** find the serial part and remove it: shard the single primary, partition the hot key, replace the global lock with per-key locks, make the work asynchronous.
+
+### From numbers to design decisions
+![Each threshold crossed adds a building block](illus:estimate-decisions)
+
+| Estimate | Rough threshold | Decision |
+|---|---|---|
+| Peak QPS vs one instance | More than one instance can serve at ~60% CPU | Stateless services, load balancer, horizontal scaling, autoscaling |
+| Instances needed | Must survive losing one of three zones | Provision so two zones carry the peak (≈ 1.5× the bare count) |
+| DB read QPS | Above ~10K/s, or read:write > 10:1 | Cache-aside, read replicas, CDN for public content |
+| DB write QPS | Sustained above ~5K–10K/s on one primary, or growth will get there | Shard/partition by key, or a write-scalable store (Cassandra, DynamoDB); queue to smooth bursts |
+| Data size | Beyond a few TB per node, or billions of rows that keep growing | Partition by key or time, archive cold data to object storage |
+| Hot working set | Bigger than one cache node's RAM, or need HA | Redis Cluster with replicas |
+| Item size | Files and blobs (images, video, PDFs) | Object storage + CDN, metadata in the DB |
+| Egress | More than a few Gbps | CDN |
+| Peak ÷ average | Above ~5× (flash sales, events) | Queue-based load leveling, autoscaling, rate limits, waiting room |
+| Total DB connections | Pods × pool size above the DB limit | Smaller pools, PgBouncer/RDS Proxy |
+| Latency budget | Cross-region hop (~100 ms) won't fit | Regional deployments, data close to users |
+| Serial bottleneck | One primary or lock handles every write | Partition it (Amdahl) |
+
+### Worked example 1: photo-sharing app
 - 100M daily active users, each uploads 0.1 photos/day → 10M uploads/day ≈ **115 uploads/s**, peak ~350/s.
-- Each user views 50 photos/day → 5B views/day ≈ **58K reads/s**, peak ~150K/s. Read:write ≈ 500:1, so reads dominate: caching and CDN are essential.
-- Photo size 500 KB (after compression) → 10M × 500 KB = **5 TB/day** ≈ 1.8 PB/year → object storage, not a database.
-- Metadata 1 KB/photo → 10 GB/day, 3.6 TB/year → fits a sharded SQL or wide-column store.
+- Each user views 50 photos/day → 5B views/day ≈ **58K reads/s**, peak ~150K/s. Read:write ≈ 500:1 → caching and CDN are essential.
+- Photo size 500 KB → 10M × 500 KB = **5 TB/day** ≈ 1.8 PB/year → object storage, not a database.
+- Metadata 1 KB/photo → 10 GB/day, 3.6 TB/year → a sharded SQL or wide-column store.
 - Egress: 58K/s × 500 KB ≈ 29 GB/s → must be served by a CDN.
 
-**What the numbers tell you**: tiny write rate (one database could handle metadata writes), huge read rate (cache + CDN), huge blob volume (S3). That shapes the architecture before you draw a single box.
+**What the numbers tell you**: tiny write rate (one database could take metadata writes), huge read rate (cache + CDN), huge blob volume (S3). That shapes the architecture before you draw a single box.
+
+### Worked example 2: sizing a food-delivery order API end to end
+**Traffic.** Peak 12,000 req/s at dinner time; 80% reads (9,600/s: menus, order status), 20% writes (2,400/s: place and update orders).
+
+**API tier.**
+- One 4 vCPU instance: 4 ms CPU per request → 1,000 req/s at 100%, **600 req/s** at a 60% target.
+- Threads: Little's Law with 40 ms average latency → 600 × 0.04 = 24 requests in flight; 200 Tomcat threads is plenty.
+- Instances: 12,000 ÷ 600 = 20. To survive losing one of three zones, two zones must carry 20 → 10 per zone → **30 instances**, with the HPA allowed to go higher.
+
+**Cache.** Hot data: 200K restaurant menus × 50 KB = 10 GB, plus 5M active orders × 2 KB = 10 GB → 20 GB, ×1.3 overhead ≈ 26 GB. Reads hitting the cache: 9,600/s, easy for Redis, but memory and HA say **3 primaries + 3 replicas** (~9 GB each). With a 90% hit rate only **960 reads/s** reach the database.
+
+**Database.**
+- Writes: 2,400 req/s × 2 statements = **4,800 writes/s** today; 2× growth next year → ~9,600/s, too close to one primary's comfortable limit.
+- Decision: **shard by city into 4 shards** (~2,400 writes/s each after growth), each with a Multi-AZ standby and a read replica.
+- Storage: 5M orders/day × 2 KB = 10 GB/day → 3.65 TB/year, ×3 copies ≈ 11 TB → partition order tables by month; archive orders older than a year to object storage.
+
+**Connection pools.** Queries per pod ≈ (960 + 4,800) ÷ 30 ≈ 192/s at 3 ms → 192 × 0.003 ≈ 0.6 connections busy. A pool of **5 per shard** leaves room for slow queries. Fleet: 30 pods × 5 = 150 connections per shard → raise `max_connections` to ~200 or use PgBouncer.
+
+**Messaging.** 2,400 order events/s × 1 KB = 2.4 MB/s: tiny for Kafka. Partition count is set by consumer parallelism, not throughput: **12 partitions** keyed by order_id.
+
+**Bandwidth.** 12,000 × 5 KB responses = 60 MB/s ≈ 0.5 Gbps through the load balancer; menu images go through the CDN.
+
+**Result:** the numbers alone produced the design: 30 stateless pods behind an LB with autoscaling, a 6-node Redis cluster, 4 PostgreSQL shards with standbys and replicas, small connection pools, a 12-partition Kafka topic and a CDN.
 
 ### How to say it in the interview
-"With 100 million daily users and about 0.1 uploads each, that's 10 million a day, roughly 115 per second, peaking around 350. Views are about 500 times higher, so this is read-heavy: I'll lean on a CDN and caching. Photos add about 5 TB a day, so they go to object storage, and only the metadata goes into the database."
+"Peak is about 12,000 requests per second. One 4-core instance does around 600 at 60% CPU, so I need 20, and 30 to survive losing a zone. Reads are 80% and cacheable, so with a 90% hit rate only about 1,000 reads per second reach the database, but writes are 4,800 per second and doubling, so I'll shard orders by city from the start. Each pod needs barely one busy connection by Little's Law, so pools of 5 keep us well under the database's connection limit."
 
 ### Key points
-- 1M/day ≈ 12/s; peak 2–3× average
-- Storage = count × size × retention (× replication)
-- Read:write ratio drives caching decisions
-- Use the numbers to justify components
+- Estimation exists to choose and size components
+- 1M/day ≈ 12/s; peak 2–3× average; split reads and writes
+- Compare each number with one component's capacity
+- Little's Law: in-flight = rate × latency → threads, pools
+- Amdahl: the serial part caps scaling, so remove it
+- Plan at ~60% utilisation and survive a zone loss
 
 ### Mistakes
-- Precise arithmetic that wastes minutes.
+- Precise arithmetic that wastes minutes; round to powers of ten.
+- Sizing for the average instead of the peak, or forgetting zone-failure headroom.
 - Forgetting replication (×3) and growth.
-- Computing numbers and never referring to them again.
+- "More connections = faster": huge pools multiplied by many pods overwhelm the database.
+- Adding servers to a system whose bottleneck is one serial component.
+- Computing numbers and never using them in the design.
 
 ### Follow-ups
 - How big should the cache be? Enough for the hot working set: often ~20% of a day's distinct read data, checked later against hit-rate metrics.
+- How do you verify the estimates? Load-test one instance to find its real knee (where latency rises sharply), then scale the count from that measured number.
+- Why plan at 60–70% CPU and not 100%? Queueing delay grows sharply as utilisation approaches 100%, and you need headroom for spikes, GC pauses and losing an instance.
 
 ## Scalability: vertical vs horizontal scaling
 id: scalability

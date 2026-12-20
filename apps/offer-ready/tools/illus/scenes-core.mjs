@@ -28,6 +28,42 @@ export const SCENES = {
     pill(120, 205, "RAM read ≈ 100 ns", "ok"), pill(300, 205, "SSD read ≈ 100 µs", "warn"), pill(480, 205, "cross-region ≈ 100 ms", "bad"),
   ].join(""), "Back-of-the-envelope chain from daily users to peak QPS"),
 
+  "estimate-decisions": () => {
+    const R = [["Peak QPS > one instance (~1K)", "Horizontal scaling + LB + autoscaling", "ac"], ["Reads ≫ writes, DB reads > ~10K/s", "Cache + read replicas + CDN", "ok"],
+      ["Writes > ~5–10K/s on one primary", "Shard / partition, or Cassandra, DynamoDB", "warn"], ["Data > a few TB, billions of rows", "Partition, archive, tiered storage", "warn"],
+      ["Hot set > one node's RAM", "Redis cluster (sharded cache)", "bad"], ["Files, egress > a few Gbps", "Object storage + CDN", "info"],
+      ["Peak / average > 5×", "Queue + workers + autoscaling", "ac"], ["Pods × pool > DB max connections", "Smaller pools or PgBouncer", "mu"]];
+    return svg(600, R.length * 42 + 36, [
+      text(130, 20, "ESTIMATE SAYS…", { s: 11.5, w: 700, k: "t2", cls: "cap" }), text(440, 20, "…SO THE DESIGN NEEDS", { s: 11.5, w: 700, k: "t2", cls: "cap" }),
+      ...R.map(([a, b, tone], i) => { const y = 32 + i * 42; return card(10, y, 246, 34, { title: a, ts: 12.5, tone: "mu" }) + arrow([[256, y + 17], [292, y + 17]], { tone, flow: true }) + card(292, y, 298, 34, { title: b, ts: 12.5, tone }); }),
+    ].join(""), "How estimated numbers turn into design decisions");
+  },
+
+  "littles-law": () => svg(600, 260, [
+    card(10, 90, 120, 74, { title: "Arrivals", sub: "λ = 4,000 req/s", tone: "ac", ts: 13.5, ss: 11.5 }),
+    zone(160, 40, 280, 170, { title: "Inside the server", tone: "warn" }), text(300, 30, "L = λ × W", { s: 15, w: 700 }),
+    ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => g("warn", rect(178 + (i % 5) * 50, 80 + Math.floor(i / 5) * 54, 40, 42, { rx: 6, cls: i < 8 ? "o" : "b" }))),
+    text(300, 198, "200 threads busy at once", { s: 12, w: 600, k: "t2" }),
+    card(470, 90, 120, 74, { title: "Done", sub: "W = 50 ms each", tone: "ok", ts: 13.5, ss: 11.5 }),
+    arrow([[130, 127], [160, 127]], { tone: "ac", flow: true }), arrow([[440, 127], [470, 127]], { tone: "ok", flow: true }),
+    pill(300, 236, "4,000/s × 0.05 s = 200 in flight  ·  if W → 500 ms, 200 threads cap you at 400/s", "bad", { s: 11.5 }),
+  ].join(""), "Little's Law: requests in flight equal arrival rate times time in system"),
+
+  "amdahl": () => {
+    const X = n => 50 + Math.log2(n) / Math.log2(256) * 500, Y = v => 220 - v / 80 * 190;
+    const curve = p => [1, 2, 4, 8, 16, 32, 64, 128, 256].map(n => [X(n), Y(Math.min(80, 1 / ((1 - p) + p / n)))]);
+    const pl = pts => "M" + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" L");
+    return svg(600, 260, [
+      g("mu", path("M50,220 H560 M50,220 V24", "s")),
+      ...[1, 4, 16, 64, 256].map(n => text(X(n), 238, String(n), { s: 11, w: 500, k: "t2" })), text(305, 256, "servers / cores (N)", { s: 11.5, w: 550, k: "t2" }),
+      ...[0, 20, 40, 80].map(v => text(42, Y(v) + 4, v + "×", { s: 11, w: 500, k: "t2", a: "end" })),
+      g("mu", `<path d="${pl([1, 2, 4, 8, 16, 32, 64].map(n => [X(n), Y(n)]))}" class="ln dsh"/>`), text(X(64) + 8, Y(64) + 4, "ideal (linear)", { s: 11.5, w: 600, k: "t2", a: "start" }),
+      g("ok", `<path d="${pl(curve(0.99))}" class="ln" stroke-width="3"/>`), g("ok", text(X(256) - 4, Y(1 / (0.01 + 0.99 / 256)) - 10, "99% parallel → max 100×", { s: 12, w: 650, k: "c", a: "end" })),
+      g("warn", `<path d="${pl(curve(0.95))}" class="ln" stroke-width="3"/>`), g("warn", text(X(256) - 4, Y(1 / (0.05 + 0.95 / 256)) - 10, "95% parallel → max 20×", { s: 12, w: 650, k: "c", a: "end" })),
+      g("bad", `<path d="${pl(curve(0.8))}" class="ln" stroke-width="3"/>`), g("bad", text(X(256) - 4, Y(5) - 10, "80% parallel → max 5×", { s: 12, w: 650, k: "c", a: "end" })),
+    ].join(""), "Amdahl's Law: the serial fraction caps the speedup from adding servers");
+  },
+
   "scale-vh": () => svg(600, 270, [
     zone(10, 10, 270, 250, { title: "Vertical: bigger machine", tone: "warn" }),
     card(30, 170, 60, 60, { title: "4 CPU", ts: 11.5, tone: "warn" }), card(104, 130, 72, 100, { title: "16 CPU", ts: 12, tone: "warn" }), card(190, 70, 76, 160, { title: "64 CPU", sub: "ceiling", ts: 12.5, ss: 10.5, tone: "warn" }),

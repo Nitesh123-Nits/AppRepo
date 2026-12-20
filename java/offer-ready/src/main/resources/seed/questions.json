@@ -5897,18 +5897,23 @@
    "chapter": "hld-fundamentals",
    "type": "concept",
    "level": "Medium",
-   "time": 10,
+   "time": 25,
    "tags": [
     "estimation",
     "qps",
     "storage",
     "bandwidth",
     "capacity planning",
-    "latency numbers"
+    "latency numbers",
+    "littles law",
+    "amdahls law",
+    "connection pool sizing",
+    "thread pool sizing",
+    "server capacity"
    ],
    "lists": [],
-   "quick": "Estimate QPS = daily requests ÷ 86,400 (≈ 10⁵ seconds/day) and peak ≈ 2–3× average; storage = items per day × size × retention ; bandwidth = QPS × payload size ; cache ≈ 20% of daily hot data (80/20 rule). Round aggressively and use powers of ten. Then use the numbers: they decide whether one database is enough, whether you need sharding, and how big the cache must be.",
-   "keyPoints": "1M/day ≈ 12/s; peak 2–3× average Storage = count × size × retention (× replication) Read:write ratio drives caching decisions Use the numbers to justify components"
+   "quick": "Back-of-the-envelope estimation turns vague requirements into numbers that choose the architecture . Estimate QPS = daily requests ÷ 86,400 (≈ 10⁵ s/day), peak ≈ 2–3× average ; storage = items/day × size × retention × replicas ; bandwidth = QPS × payload ; cache ≈ the hot working set . Then compare each number with what one component can handle (an API instance ~1K req/s, a relational primary a few thousand writes/s, a Redis node ~100K ops/s) using Little's Law (in-flight = rate × latency) for threads and connection pools, and Amdahl's Law for how far adding machines helps. Where a number exceeds one component's capacity, that's where you add horizontal scaling, caching, replicas, sharding or queues.",
+   "keyPoints": "Estimation exists to choose and size components 1M/day ≈ 12/s; peak 2–3× average; split reads and writes Compare each number with one component's capacity Little's Law: in-flight = rate × latency → threads, pools Amdahl: the serial part caps scaling, so remove it Plan at ~60% utilisation and survive a zone loss"
   },
   {
    "id": "scalability",
