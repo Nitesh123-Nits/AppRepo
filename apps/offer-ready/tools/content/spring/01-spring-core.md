@@ -2,6 +2,21 @@ title: Spring Core
 blurb: IoC, dependency injection, bean lifecycle and scopes, stereotypes, proxies and AOP: the container under every Spring Boot app.
 group: Spring
 
+<!-- roadmap:start -->
+### Spring Boot roadmap
+Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+
+![Spring Boot roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-spring)
+
+1. **Core container** · [[spring-core|Spring Core]]: IoC & DI, Bean lifecycle, Bean scopes, Stereotypes. *Go deeper:* Proxies & AOP, BeanPostProcessor.
+2. **Spring Boot** · [[spring-boot|Spring Boot]]: Auto-configuration, Starters, Profiles & properties, Actuator. *Go deeper:* Conditional annotations, Custom starters.
+3. **REST layer** · [[spring-boot|Spring Boot]]: MVC request lifecycle, Validation, Exception handling, Filters vs interceptors. *Go deeper:* Embedded servers, API design in Boot.
+4. **Data & persistence** · [[spring-data-persistence|Spring Data and Persistence]]: JPA & repositories, @Transactional, N+1 problem, Propagation & isolation. *Go deeper:* Locking, Connection pool tuning.
+5. **Security** · [[spring-security|Spring Security]]: Filter chain, JWT authentication, OAuth2 / OIDC, Method security. *Go deeper:* CSRF & CORS, Resource server.
+6. **Testing** · [[spring-boot|Spring Boot]]: Unit vs slice tests, @SpringBootTest. *Go deeper:* Testcontainers.
+7. **Microservices** · [[microservices|Microservices Architecture]]: Gateway & discovery, Resilience4j, Kafka with Spring. *Go deeper:* Observability, Config management.
+<!-- roadmap:end -->
+
 ## What are IoC and dependency injection, and which injection style should you use?
 id: spring-ioc-di
 level: Easy

@@ -2,6 +2,20 @@ title: API Design
 blurb: REST semantics, status codes, headers, idempotency, pagination, versioning and API security for production APIs.
 group: APIs
 
+<!-- roadmap:start -->
+### Backend roadmap
+Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+
+![Backend roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-backend)
+
+1. **API design** · [[api-design|API Design]]: REST semantics, Status codes, Idempotency, Pagination & versioning. *Go deeper:* gRPC & GraphQL, API security.
+2. **Microservices** · [[microservices|Microservices Architecture]]: Service boundaries, Service discovery, API gateway, Sync vs async. *Go deeper:* Bounded contexts, Service mesh.
+3. **Messaging & consistency** · [[messaging-and-consistency|Messaging and Data Consistency]]: Kafka basics, Outbox pattern, Saga, Idempotent consumers. *Go deeper:* CQRS, Event sourcing.
+4. **Resilience** · [[resilience|Resilience Patterns]]: Timeouts & retries, Circuit breaker, Bulkhead, Rate limiting. *Go deeper:* Load shedding, Fallback design.
+5. **Caching & data** · [[caching-and-data|Caching, Redis and Database Access]]: Cache-aside, Redis, Cache invalidation, Connection pools. *Go deeper:* Distributed locks, Read replicas.
+6. **Observability** · [[observability-and-debugging|Observability and Debugging Toolkit]]: Logs, metrics, traces, Correlation IDs. *Go deeper:* SLOs & alerting, OpenTelemetry.
+<!-- roadmap:end -->
+
 ## What makes a good REST API design?
 id: rest-api-design
 level: Medium

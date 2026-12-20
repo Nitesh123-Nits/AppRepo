@@ -2,6 +2,20 @@ title: Java Fundamentals
 blurb: The language mechanics behind most "explain this" questions: JVM pipeline, memory semantics, Strings, equality, exceptions, generics and modern types.
 group: Core Java
 
+<!-- roadmap:start -->
+### Java roadmap
+Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+
+![Java roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-java)
+
+1. **Language basics** · [[java-fundamentals|Java Fundamentals]]: JDK, JRE, JVM, Primitives & wrappers, String immutability, equals & hashCode. *Go deeper:* Generics & erasure, Records & sealed types.
+2. **OOP & exceptions** · [[java-fundamentals|Java Fundamentals]]: Interfaces vs abstract, Composition, Checked vs unchecked. *Go deeper:* static & final, Inner classes.
+3. **Collections** · [[collections|Collections Framework]]: List, Set, Map, HashMap internals, ArrayList vs LinkedList. *Go deeper:* ConcurrentHashMap, TreeMap & ordering, Fail-fast iterators.
+4. **Java 8+** · [[java8-features|Java 8+ Features]]: Lambdas, Stream API, Optional, Collectors. *Go deeper:* Parallel streams, CompletableFuture.
+5. **Concurrency** · [[concurrency|Multithreading and Concurrency]]: Thread lifecycle, synchronized & volatile, ExecutorService, Thread pools. *Go deeper:* Locks & atomics, Java memory model, Virtual threads.
+6. **JVM internals** · [[jvm-internals|JVM Internals]]: Memory areas, Garbage collection, Class loading. *Go deeper:* GC tuning, JIT compiler, Heap & thread dumps.
+<!-- roadmap:end -->
+
 ## What are the JDK, JRE and JVM, and how does Java code run?
 id: java-jdk-jre-jvm
 level: Easy

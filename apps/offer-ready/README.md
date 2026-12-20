@@ -37,6 +37,7 @@ The app is a reader built around content. There is no progress tracking, streaks
 - Concept answers (Java, Spring Boot, backend, database, cloud, AI, DSA fundamentals) include a plain-language explanation with an example and a "How to say it in the interview" answer; production scenarios include a worked incident; behavioral questions include an example answer
 - Every DSA problem links to its LeetCode page ("Solve on LeetCode"); premium-only problems are marked
 - Around 80 theme-aware illustrations (inline SVG, work offline, adapt to dark and light) explain databases, CDNs, caching, Kubernetes, JVM memory, RAG, DSA patterns and more
+- Every module opens with a roadmap.sh-style roadmap (core path, must-know and go-deeper topics, links to the chapters); edit the data in `tools/illus/scenes-roadmap.mjs` and run `node tools/add-roadmaps.mjs`
 - Answers are shown in full on one page (no collapsible sections), with a section index for long answers, highlighted copyable code and Mermaid diagrams
 - Global search (`/` or `Ctrl K`), keyboard shortcuts (`?`), dark/light themes, offline support
 

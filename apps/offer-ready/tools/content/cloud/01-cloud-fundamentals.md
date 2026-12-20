@@ -2,6 +2,20 @@ title: Cloud Fundamentals
 blurb: Service models, regions and zones, compute, storage, networking, IAM, autoscaling and load balancers across AWS, Azure and GCP.
 group: Cloud
 
+<!-- roadmap:start -->
+### Cloud & DevOps roadmap
+Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+
+![Cloud & DevOps roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-cloud)
+
+1. **Cloud basics** · [[cloud-fundamentals|Cloud Fundamentals]]: IaaS, PaaS, SaaS, Regions & AZs, Compute & storage, IAM. *Go deeper:* VPC networking, Autoscaling & LB.
+2. **AWS for Java** · [[aws-services|AWS Focus]]: EC2, S3, RDS, SQS & SNS, API Gateway & CDN. *Go deeper:* CloudWatch, Secrets Manager.
+3. **Containers** · [[containers-kubernetes|Docker and Kubernetes]]: Docker images, Dockerfile best practice. *Go deeper:* Image size & security.
+4. **Kubernetes** · [[containers-kubernetes|Docker and Kubernetes]]: Pods & Deployments, Services & Ingress, Probes, HPA. *Go deeper:* Helm, Troubleshooting.
+5. **Delivery** · [[cicd-and-iac|CI/CD, Deployments and Infrastructure as Code]]: CI/CD pipelines, Blue-green & canary, Terraform. *Go deeper:* GitOps.
+6. **Operate** · [[observability-and-debugging|Observability and Debugging Toolkit]]: Metrics & logs, K8s troubleshooting. *Go deeper:* Cost awareness.
+<!-- roadmap:end -->
+
 ## IaaS, PaaS, SaaS (and serverless)
 id: cloud-service-models
 level: Easy

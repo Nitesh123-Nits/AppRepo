@@ -2,6 +2,20 @@ title: HLD Framework and Fundamentals
 blurb: The step-by-step framework for any system design round, then estimation, scaling, CAP, consistency, load balancing, caching, CDNs, replication, sharding, queues, storage, observability and DR, explained from scratch.
 group: Foundations
 
+<!-- roadmap:start -->
+### HLD roadmap
+Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+
+![HLD roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-hld)
+
+1. **The HLD framework** · [[hld-fundamentals|HLD Framework and Fundamentals]]: Requirements & NFRs, Estimation, API & data model, Trade-offs. *Go deeper:* Capacity planning.
+2. **Fundamentals** · [[hld-fundamentals|HLD Framework and Fundamentals]]: Scalability, CAP & consistency, Load balancing, Caching & CDN. *Go deeper:* Consistent hashing, Replication & sharding.
+3. **Building blocks** · [[system-design-building-blocks|System Design Building Blocks]]: Edge & traffic, Data stores, Messaging, Reliability. *Go deeper:* Coordination, Security, Kubernetes & cloud.
+4. **Core systems** · [[hld-problems-core|HLD Problems: Core Systems]]: URL shortener, Rate limiter, Distributed cache, Notifications. *Go deeper:* Job scheduler, Leaderboard.
+5. **Social & media** · [[hld-problems-social-media|HLD Problems: Social, Messaging and Media]]: WhatsApp, Instagram, News feed. *Go deeper:* YouTube, Netflix.
+6. **Commerce & infra** · [[hld-problems-commerce-infra|HLD Problems: Commerce, Payments, Storage and Infrastructure]]: Uber, Payment system, Ticket booking. *Go deeper:* Google Drive, Metrics platform.
+<!-- roadmap:end -->
+
 High-level design (HLD) rounds ask you to design a large system (Twitter, Uber, a payment system) in about 45 minutes. Nobody expects the "right" architecture; interviewers watch whether you **drive the conversation with structure**, make **numbers-based decisions**, and explain **trade-offs**. Learn the framework first: every HLD answer in this app follows it, then the building blocks below give you the vocabulary.
 
 ## The HLD interview framework: how to answer any system design question

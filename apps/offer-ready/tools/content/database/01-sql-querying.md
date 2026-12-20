@@ -2,6 +2,20 @@ title: SQL Querying
 blurb: Joins, subqueries, CTEs, window functions and aggregation: the SQL you write live in interviews.
 group: SQL
 
+<!-- roadmap:start -->
+### Database roadmap
+Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+
+![Database roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-database)
+
+1. **SQL querying** · [[sql-querying|SQL Querying]]: Joins, GROUP BY & HAVING, Subqueries & CTEs, Window functions. *Go deeper:* Semi & anti joins.
+2. **Interview queries** · [[sql-interview-queries|Frequently Asked SQL Queries]]: Nth highest salary, Duplicate rows, Top N per group. *Go deeper:* Gaps and islands, Running totals.
+3. **Indexes & performance** · [[indexes-and-performance|Indexes and Query Performance]]: B+ tree indexes, Composite indexes, Reading EXPLAIN. *Go deeper:* Covering indexes, Partitioning.
+4. **Transactions** · [[transactions-and-locking|Transactions, Isolation and Locking]]: ACID, Isolation levels, Locks & deadlocks. *Go deeper:* MVCC, Optimistic locking.
+5. **NoSQL** · [[nosql|NoSQL Databases]]: NoSQL types, Partition keys, Replication. *Go deeper:* MongoDB, Cassandra, DynamoDB.
+6. **Database design** · [[database-design|Database Design Questions]]: SQL vs NoSQL choice, Schema design. *Go deeper:* Normalisation trade-offs.
+<!-- roadmap:end -->
+
 ## Joins: inner, outer, semi and anti joins
 id: sql-joins
 level: Easy

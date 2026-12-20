@@ -29,6 +29,7 @@ import { SCENES as BB } from "./illus/scenes-bb.mjs";
 import { SCENES as CORE } from "./illus/scenes-core.mjs";
 import { SCENES as MORE } from "./illus/scenes-more.mjs";
 import { SCENES as DSA } from "./illus/scenes-dsa.mjs";
+import { SCENES as ROADMAP } from "./illus/scenes-roadmap.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const CONTENT = join(here, "content");
@@ -91,7 +92,7 @@ function expandClassMembers(src) {
 }
 
 // Illustrations: a paragraph holding only ![caption](illus:<scene>) becomes an inline, theme-aware SVG figure.
-export const ILLUS = { ...BB, ...CORE, ...MORE, ...DSA };
+export const ILLUS = { ...BB, ...CORE, ...MORE, ...DSA, ...ROADMAP };
 const illusUsed = new Set();
 function figure(href, caption) {
   const name = href.slice(6);

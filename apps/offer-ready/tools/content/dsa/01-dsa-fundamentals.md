@@ -2,6 +2,25 @@ title: DSA Fundamentals
 blurb: The data-structure facts every coding round assumes: costs, trade-offs and the Java classes to reach for.
 group: Fundamentals
 
+<!-- roadmap:start -->
+### DSA roadmap
+Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+
+![DSA roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-dsa)
+
+1. **Foundations** · [[dsa-fundamentals|DSA Fundamentals]]: Big-O time & space, Arrays & strings, HashMap & HashSet, Stack & queue. *Go deeper:* Java collection costs, Recursion basics.
+2. **Array patterns** · [[two-pointers|Two Pointers]]: Two pointers, Sliding window, Prefix sum, Hashing. *Go deeper:* Fast & slow pointers, Cyclic sort.
+3. **Searching** · [[binary-search|Binary Search]]: Binary search, Search on answer. *Go deeper:* Rotated arrays, Search in a matrix.
+4. **Stacks & queues** · [[monotonic-stack|Monotonic Stack]]: Monotonic stack, Monotonic queue. *Go deeper:* Next greater element, Sliding window max.
+5. **Intervals** · [[merge-intervals|Merge Intervals]]: Merge intervals, Interval scheduling. *Go deeper:* Sweep line, Meeting rooms.
+6. **Heaps** · [[top-k-elements|Top K Elements]]: Top K elements, K-way merge. *Go deeper:* Two heaps (median), Heap scheduling.
+7. **Trees** · [[tree-dfs|Tree DFS]]: Tree DFS, Tree BFS, BST properties. *Go deeper:* Lowest common ancestor, Trie.
+8. **Graphs** · [[graph-bfs|Graph BFS]]: Graph BFS & DFS, Topological sort, Union-find. *Go deeper:* Dijkstra, Bellman-Ford.
+9. **Backtracking** · [[backtracking|Backtracking]]: Subsets, Permutations, Combinations. *Go deeper:* Pruning, N-Queens & Sudoku.
+10. **Dynamic programming** · [[dp-1d|1D Dynamic Programming]]: 1D DP, 2D DP, Knapsack. *Go deeper:* LIS, DP on strings.
+11. **Bit manipulation** · [[bit-manipulation|Bit Manipulation]]: XOR tricks, Bit masks. *Go deeper:* Subsets via masks.
+<!-- roadmap:end -->
+
 Use this chapter as a checklist before starting the patterns. Each card answers the question an interviewer asks when you pick a structure: *why this one, and what does it cost?*
 
 ## Time and space complexity: how do you analyse an algorithm?

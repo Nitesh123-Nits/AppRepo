@@ -2,6 +2,19 @@ title: Behavioral and Managerial Interviews
 blurb: Answer structures for the stories every loop asks for: structure first, your own examples second.
 group: Stories
 
+<!-- roadmap:start -->
+### Behavioral roadmap
+Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+
+![Behavioral roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-behavioral)
+
+1. **Answer structure** · [[behavioral|Behavioral and Managerial Interviews]]: STAR method, Numbers & impact. *Go deeper:* Senior framing.
+2. **Build a story bank** · [[behavioral|Behavioral and Managerial Interviews]]: 6–8 real stories, Map stories to themes. *Go deeper:* Practise out loud.
+3. **Openers** · [[behavioral|Behavioral and Managerial Interviews]]: Tell me about yourself, Project you're proud of, Your architecture.
+4. **Ownership** · [[behavioral|Behavioral and Managerial Interviews]]: Technical challenge, Incident ownership, Failure & learning. *Go deeper:* Tight deadlines.
+5. **Working with people** · [[behavioral|Behavioral and Managerial Interviews]]: Conflict resolution, Cross-team work, Leading without authority. *Go deeper:* Mentoring, Decisions under uncertainty.
+<!-- roadmap:end -->
+
 These are **structures**, not scripts. Prepare 6–8 real stories from your own work, each with numbers, and map them to these questions. Write your own version of each story in the question's notes.
 
 ## The STAR method (and how senior candidates use it)
