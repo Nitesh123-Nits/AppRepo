@@ -4,6 +4,8 @@ group: Scenarios
 
 Every scenario follows the same template: problem → symptoms → dashboards → logs → commands → narrowing down → evidence → fix → prevention → what to say in the interview. For a deeper, symptom-first guided version of these investigations, see the Production Mastery app.
 
+![Every incident in this module follows this cycle](illus:incident-cycle)
+
 ## High CPU usage
 id: prod-high-cpu
 level: Medium

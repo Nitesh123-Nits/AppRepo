@@ -6,6 +6,8 @@ group: Patterns
 - "Minimum number of steps / moves / transformations", unweighted edges.
 - Spreading from many sources at once (rotting oranges, walls and gates): **multi-source BFS**: enqueue all sources first.
 
+![BFS explores in rings of equal distance](illus:graph-bfs)
+
 ### Template (grid)
 ```java
 int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};

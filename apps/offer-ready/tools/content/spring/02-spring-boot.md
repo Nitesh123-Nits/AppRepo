@@ -211,6 +211,8 @@ Request → embedded Tomcat connector thread → **servlet filter chain** (inclu
 ### Explanation
 Spring Boot starts an **embedded server** (Tomcat by default; Jetty or Undertow optional) inside your application, so the app is a self-contained jar. Each incoming HTTP request is handled by a thread from Tomcat's pool (200 by default) and passes through these steps:
 
+![Path of an HTTP request through Spring MVC](illus:spring-mvc)
+
 1. **Servlet filters** run first (Spring Security's filter chain, CORS, logging, tracing).
 2. The **`DispatcherServlet`** (Spring MVC's front controller) receives the request.
 3. **`HandlerMapping`** finds which controller method matches the URL and HTTP method.

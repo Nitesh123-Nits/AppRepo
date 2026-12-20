@@ -15,6 +15,8 @@ related: sql-vs-nosql, nosql-partition-keys
 ### Explanation
 "NoSQL" covers several data models, each optimised for particular access patterns:
 
+![Four NoSQL families, four shapes of data](illus:nosql-shapes)
+
 | Type | Model | Examples | Strengths | Typical uses |
 |---|---|---|---|---|
 | **Key-value** | key → opaque value | Redis, DynamoDB (also document-ish), Memcached | Extremely fast get/put by key, simple scaling | Caching, sessions, feature flags, carts, rate limits |

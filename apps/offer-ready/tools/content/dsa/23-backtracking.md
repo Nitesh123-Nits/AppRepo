@@ -6,6 +6,8 @@ group: Patterns
 - "Return all combinations / placements / paths", constraint satisfaction (N-Queens, Sudoku), word search on a board.
 - Small n (≤ 15–20) where exponential search is acceptable.
 
+![Backtracking walks a tree of choices](illus:backtracking)
+
 ### Template
 ```java
 void backtrack(int start, List<Integer> path) {

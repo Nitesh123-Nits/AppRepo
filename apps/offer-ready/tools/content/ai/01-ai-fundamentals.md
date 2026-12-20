@@ -109,6 +109,8 @@ An **embedding** model maps text (or images) to a dense vector where semanticall
 ### Explanation
 An **embedding** is a list of numbers (a vector, e.g. 768 or 1,536 dimensions) produced by an **embedding model** that captures the **meaning** of text (or images). Texts with similar meaning get vectors that are close together, even if they share no words: "How do I reset my password?" and "I forgot my login credentials" end up near each other.
 
+![Distance between vectors approximates difference in meaning](illus:embeddings)
+
 **Similarity**: measured with **cosine similarity** (angle between vectors) or dot product/Euclidean distance.
 
 **Semantic search with embeddings**

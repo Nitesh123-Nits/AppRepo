@@ -73,6 +73,8 @@ related: cache-invalidation, redis-fundamentals, prod-cache-inconsistency
 ### Explanation
 Caching stores the results of expensive operations (DB queries, remote calls, computations) in fast storage so repeated requests are cheaper.
 
+![The most common strategy: cache-aside with a TTL](illus:cache-aside)
+
 **Read strategies**
 - **Cache-aside (lazy loading)**, the most common: the application checks the cache; on a miss it loads from the database and puts the result in the cache with a TTL. Simple and resilient (if the cache is down, read the DB). In Spring: `@Cacheable("products")`.
 - **Read-through**: the cache library itself loads missing entries via a loader (Caffeine `LoadingCache`).

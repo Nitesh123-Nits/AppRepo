@@ -2,6 +2,8 @@ title: Merge Intervals
 blurb: Sort by start and fold overlapping intervals into the last merged one.
 group: Patterns
 
+![Sort by start, then merge overlaps in one pass](illus:intervals)
+
 ### Template
 ```java
 Arrays.sort(iv, Comparator.comparingInt(a -> a[0]));

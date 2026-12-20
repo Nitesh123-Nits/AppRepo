@@ -222,6 +222,37 @@ textarea.inp { height: auto; min-height: 150px; padding: 10px 12px; line-height:
 .mmd { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--r2); background: var(--bg2); overflow-x: auto; text-align: center; }
 .mmd svg { max-width: 100%; height: auto; }
 .mmd-src { text-align: left; font: 12px/1.5 var(--mono); color: var(--tx2); margin: 0; white-space: pre; }
+/* ---------- illustrations (inline SVG from tools/illus, themed by these rules) ---------- */
+.illus { margin: 14px 0 16px; padding: 14px 12px 10px; border: 1px solid var(--line); border-radius: var(--r); background: color-mix(in srgb, var(--bg2) 70%, var(--card)); overflow-x: auto; }
+.illus .il { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.illus figcaption { margin-top: 8px; text-align: center; font-size: 12.5px; color: var(--tx3); }
+.illus.hero { border-color: color-mix(in srgb, var(--ac) 28%, var(--line)); }
+.illus { cursor: zoom-in; }
+@media (max-width: 560px) { .illus { margin-left: -6px; margin-right: -6px; padding: 10px 6px 8px; } .illus figcaption::after { content: " · tap to enlarge"; opacity: .7; } }
+.modal-wrap.zoom-wrap { display: block; place-items: initial; position: fixed; inset: 0; z-index: 90; background: color-mix(in srgb, var(--bg) 94%, transparent); overflow: auto; -webkit-overflow-scrolling: touch; padding: 56px 12px 24px; }
+.zoom-wrap .zoom-x { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 12px; z-index: 91; }
+.zoom-wrap .zoom-body { width: max-content; min-width: 100%; }
+.zoom-wrap .illus { cursor: default; margin: 0 auto; width: min(1100px, max(94vw, 840px)); }
+.zoom-wrap .illus .il { max-width: none; width: 100%; }
+.zoom-wrap .illus figcaption::after { content: none; }
+.il { --c: var(--tx3); }
+.il text { font-family: Inter, system-ui, sans-serif; fill: var(--tx); }
+.il .t2 { fill: var(--tx2); } .il .tc { fill: var(--c); } .il .on { fill: var(--card); } .il .cap { letter-spacing: .06em; }
+.il .k-ac { --c: var(--ac); } .il .k-ok { --c: var(--ok); } .il .k-warn { --c: var(--warn); } .il .k-info { --c: var(--info); } .il .k-bad { --c: var(--bad); } .il .k-mu { --c: var(--tx3); }
+.il .b { fill: color-mix(in srgb, var(--c) 15%, var(--card)); stroke: var(--c); stroke-width: 1.6; }
+.il .w { fill: var(--card); stroke: var(--c); stroke-width: 1.6; }
+.il .s { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.il .th { stroke-width: 2.4; }
+.il .o { fill: var(--c); stroke: none; }
+.il .z { fill: color-mix(in srgb, var(--c) 5%, transparent); stroke: color-mix(in srgb, var(--c) 70%, transparent); stroke-width: 1.3; stroke-dasharray: 6 5; }
+.il .ln { fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.il .dsh { stroke-dasharray: 5 5; }
+.il .lbg { fill: var(--card); stroke: color-mix(in srgb, var(--c) 40%, transparent); stroke-width: 1; }
+.il .flow { stroke-dasharray: 7 6; animation: ilflow 1.1s linear infinite; }
+@keyframes ilflow { to { stroke-dashoffset: -13; } }
+.il .pulse { animation: ilpulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ilpulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .il .flow, .il .pulse { animation: none; } }
 .note-box textarea { min-height: 90px; }
 .q-nav { display: flex; gap: 10px; margin-top: 22px; }
 .q-nav a { flex: 1; padding: 12px 14px; text-decoration: none !important; color: var(--tx); }

@@ -15,6 +15,8 @@ A **monolith** (ideally a well-modularised one) is simpler to build, test, deplo
 ### Explanation
 A **monolith** is one deployable application containing all features; a **microservices** architecture splits the system into small, independently deployable services, each owning one business capability and its own data.
 
+![Microservices split code and data by business capability](illus:monolith-ms)
+
 **What microservices buy you**
 - **Independent deployment**: the payments team ships without coordinating with catalogue.
 - **Independent scaling**: scale search to 50 instances and admin to 2.
@@ -183,6 +185,8 @@ Instances come and go, so callers find them through a registry. **Client-side di
 ### Explanation
 In a dynamic environment, service instances come and go (autoscaling, deployments, failures) and their IP addresses change. **Service discovery** lets a caller find healthy instances of `payment-service` by name.
 
+![Instances register themselves; callers look them up instead of hard-coding addresses](illus:discovery)
+
 **Two patterns**
 - **Client-side discovery**: instances register in a **registry** (Eureka, Consul, ZooKeeper) and send heartbeats; callers query the registry and **load-balance themselves** (Spring Cloud LoadBalancer). Fewer hops, but every client needs the logic.
 - **Server-side discovery**: callers call a stable address (a load balancer or DNS name); the infrastructure routes to healthy instances. Simpler clients.
@@ -231,6 +235,8 @@ An **API gateway** is the single entry point between external clients and your s
 - protocol translation (REST ↔ gRPC), WebSocket proxying,
 - resilience (timeouts, retries, circuit breakers).
 
+![One entry point that handles the concerns every API shares](illus:gateway-hub)
+
 Implementations: Spring Cloud Gateway, Kong, NGINX, Envoy, AWS API Gateway, Apigee.
 
 **Pitfalls**
@@ -275,6 +281,8 @@ A **trace** follows one request across services; each unit of work is a **span**
 
 ### Explanation
 In a monolith a stack trace shows the whole request; in microservices one user request touches the gateway, five services, a database and Kafka. **Distributed tracing** reconstructs that journey.
+
+![One trace, many spans: the slow span stands out immediately](illus:trace-waterfall)
 
 **Concepts**
 - A **trace** represents one request end to end, identified by a **trace id**.

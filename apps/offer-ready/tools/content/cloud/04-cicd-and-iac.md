@@ -15,6 +15,8 @@ related: deployment-strategies, k8s-helm
 ### Explanation
 **Continuous Integration (CI)**: every push or pull request automatically builds and tests the code so problems are found within minutes. **Continuous Delivery/Deployment (CD)**: every change that passes the pipeline is deployable (delivery) or automatically deployed (deployment) to environments.
 
+![A typical pipeline for a Spring Boot service](illus:cicd)
+
 **A typical pipeline for a Spring Boot microservice**
 1. **Trigger**: pull request or merge to main.
 2. **Build**: compile with Maven/Gradle (dependency caching).
@@ -79,6 +81,8 @@ related: cicd-pipelines, k8s-core-objects, business-error-rollouts
 ### Explanation
 How you replace version 1 with version 2 determines downtime and risk.
 
+![Blue-green switches everything at once; canary shifts traffic gradually](illus:deploy-strats)
+
 **Recreate**: stop all v1, start v2. Simple, but downtime; only for dev or when versions can't coexist.
 
 **Rolling update** (Kubernetes default): replace pods gradually (`maxSurge`, `maxUnavailable`). No downtime and no extra environment, but **v1 and v2 run side by side** during the rollout, so APIs, messages and database schemas must be backward compatible; rollback is another rolling update.
@@ -126,6 +130,8 @@ IaC defines infrastructure in versioned code reviewed like application code. **T
 
 ### Explanation
 **Infrastructure as Code (IaC)** means defining infrastructure (VPCs, databases, clusters, IAM roles, DNS) in versioned code files instead of clicking in a console. Benefits: **reproducible** environments (dev/staging/prod identical in structure), **reviewable** changes (pull requests), **history and rollback**, automation, and disaster recovery (recreate everything from code).
+
+![Plan shows the diff; apply makes reality match the code](illus:terraform)
 
 **Terraform**
 - **Declarative** HCL: you describe the desired end state; Terraform figures out the steps.

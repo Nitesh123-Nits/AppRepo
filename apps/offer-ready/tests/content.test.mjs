@@ -47,3 +47,12 @@ test("all 25 LLD problems, 25 HLD problems and 25 production scenarios are prese
 test("every DSA problem links to its LeetCode page", () => {
   for (const q of C.questions.filter(q => q.module === "dsa" && q.type === "problem")) assert.match(q.leetcode || "", /^[a-z0-9]+(-[a-z0-9]+)*$/, q.id);
 });
+
+test("building blocks chapter covers every category and illustrations are inlined", () => {
+  const ch = C.chapters.find(c => c.id === "system-design-building-blocks");
+  assert.ok(ch, "chapter exists");
+  assert.equal(ch.questions.length, 14);
+  const html = C.questions.map(q => q.sections.map(s => s.h).join("")).join("") + C.chapters.map(c => c.intro).join("");
+  assert.ok((html.match(/<figure class="illus"><svg class="il"/g) || []).length >= 70);
+  assert.ok(!html.includes("illus:"), "no unresolved illustration references");
+});

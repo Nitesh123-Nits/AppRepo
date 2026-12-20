@@ -7,6 +7,8 @@ group: Patterns
 
 See [[dsa-trie-basics]] for the costs and trade-offs.
 
+![Words that share a prefix share a path](illus:trie)
+
 ## Implement Trie (Prefix Tree)
 level: Medium
 lc: 208

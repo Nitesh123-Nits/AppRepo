@@ -6,6 +6,8 @@ group: Patterns
 - Linked list or "functional graph" (each value points to a next index) and you must use `O(1)` space.
 - Detect a cycle, find where it starts, find the middle, check a palindrome list, k-th node from the end.
 
+![Floyd's tortoise and hare](illus:fast-slow)
+
 ### Template
 ```java
 ListNode slow = head, fast = head;

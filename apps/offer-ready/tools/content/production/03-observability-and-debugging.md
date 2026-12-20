@@ -15,6 +15,8 @@ In Spring Boot 3: **Micrometer** for metrics (exposed at `/actuator/prometheus`,
 ### Explanation
 These tools form a standard, vendor-neutral observability stack for Spring Boot:
 
+![The telemetry pipeline for Spring Boot services](illus:bb-observability)
+
 - **Micrometer** is Spring Boot's instrumentation facade (like SLF4J for metrics and tracing). Spring Boot auto-instruments HTTP server/client requests, JVM (memory, GC, threads), HikariCP, Kafka, caches, executors, and you add business metrics (`Counter`, `Timer`, `DistributionSummary`, `@Observed`). The **Observation API** produces both metrics and traces from one instrumentation point.
 - **OpenTelemetry (OTel)** is the open standard for telemetry: APIs/SDKs, the **OTLP** protocol, semantic conventions, and the **Collector** (receives, processes, samples and exports telemetry). Micrometer Tracing has an OTel bridge, or you use the OTel Java agent.
 - **Prometheus** scrapes metrics from `/actuator/prometheus` and stores them as time series; **PromQL** queries them (rates, percentiles via histograms); **Alertmanager** routes alerts.

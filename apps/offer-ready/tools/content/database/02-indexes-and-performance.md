@@ -15,6 +15,8 @@ Most indexes are **B+trees**: sorted keys in balanced pages, so equality and ran
 ### Explanation
 Without an index, finding rows means reading the whole table (**full table scan**): fine for 1,000 rows, terrible for 100 million. An **index** is a separate, sorted data structure that maps column values to row locations, like the index at the back of a book.
 
+![A B+ tree finds any key in a handful of page reads](illus:btree)
+
 **B-tree indexes** (the default almost everywhere) keep keys sorted in a balanced tree a few levels deep. Finding a key takes a handful of page reads (O(log n)), and because keys are sorted, they also serve **range queries** (`BETWEEN`, `>`, `<`), `ORDER BY` (no sort step), prefix `LIKE 'abc%'` and `MIN/MAX`.
 
 **Other index types**: **hash** (equality only), **GIN** (arrays, JSONB, full-text in PostgreSQL), **GiST/BRIN** (geospatial, very large naturally ordered tables like time series), **bitmap** (low-cardinality columns in warehouses).

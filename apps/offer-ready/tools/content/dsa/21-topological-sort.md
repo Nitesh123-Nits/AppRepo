@@ -5,6 +5,8 @@ group: Patterns
 ### Recognise it
 - Prerequisites, build order, dependency resolution, "is there a cycle in a directed graph?", ordering from pairwise comparisons.
 
+![Kahn's algorithm: repeatedly take a node with no remaining dependencies](illus:topo)
+
 ### Template (Kahn)
 ```java
 int[] indeg = new int[n];

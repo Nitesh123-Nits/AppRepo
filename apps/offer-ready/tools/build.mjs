@@ -25,6 +25,10 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import hljs from "highlight.js";
+import { SCENES as BB } from "./illus/scenes-bb.mjs";
+import { SCENES as CORE } from "./illus/scenes-core.mjs";
+import { SCENES as MORE } from "./illus/scenes-more.mjs";
+import { SCENES as DSA } from "./illus/scenes-dsa.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const CONTENT = join(here, "content");
@@ -40,7 +44,7 @@ export const MODULES = [
   { id: "spring", title: "Spring Boot", long: "Spring & Spring Boot", icon: "spring", blurb: "Core container, Boot, persistence and security: how it works under the annotations." },
   { id: "backend", title: "Backend", long: "Backend & Microservices", icon: "backend", blurb: "APIs, messaging, resilience, data consistency and caching across services." },
   { id: "lld", title: "LLD", long: "Low-Level Design", icon: "lld", blurb: "OOP, SOLID, the GoF patterns and 25 machine-coding problems sized for a 60-minute round." },
-  { id: "hld", title: "HLD", long: "High-Level Design", icon: "hld", blurb: "Fundamentals and 25 system design problems, each driven through the same framework." },
+  { id: "hld", title: "HLD", long: "High-Level Design", icon: "hld", blurb: "Fundamentals, the building blocks catalogue and 25 system design problems, each driven through the same framework." },
   { id: "database", title: "Database", long: "Database & SQL", icon: "db", blurb: "SQL you write on a whiteboard, indexes and plans, transactions and NoSQL modelling." },
   { id: "cloud", title: "Cloud & DevOps", long: "Cloud & DevOps", icon: "cloud", blurb: "AWS building blocks, containers, Kubernetes and delivery pipelines, interview-sized." },
   { id: "ai", title: "AI Engineering", long: "AI Engineering for Backend Engineers", icon: "ai", blurb: "LLMs, RAG, agents and running AI features in a Spring Boot backend." },
@@ -86,10 +90,29 @@ function expandClassMembers(src) {
   }).join("\n");
 }
 
+// Illustrations: a paragraph holding only ![caption](illus:<scene>) becomes an inline, theme-aware SVG figure.
+export const ILLUS = { ...BB, ...CORE, ...MORE, ...DSA };
+const illusUsed = new Set();
+function figure(href, caption) {
+  const name = href.slice(6);
+  if (!ILLUS[name]) { errors.push(`unknown illustration ${name}`); return ""; }
+  illusUsed.add(name);
+  return `<figure class="illus">${ILLUS[name]()}${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>\n`;
+}
+
+const errors = [];
 const marked = new Marked({ gfm: true });
 const CALLOUTS = { TIP: "Tip", NOTE: "Note", WARN: "Pitfall", INTERVIEW: "Say this", KEY: "Key idea" };
 marked.use({
   renderer: {
+    paragraph({ tokens }) {
+      if (tokens.length === 1 && tokens[0].type === "image" && tokens[0].href.startsWith("illus:")) return figure(tokens[0].href, tokens[0].text);
+      return `<p>${this.parser.parseInline(tokens)}</p>\n`;
+    },
+    image({ href, text, title }) {
+      if (href.startsWith("illus:")) return figure(href, text);
+      return `<img src="${esc(href)}" alt="${esc(text || "")}"${title ? ` title="${esc(title)}"` : ""} loading="lazy">`;
+    },
     code({ text, lang }) {
       lang = (lang || "").trim().split(/\s+/)[0];
       if (lang === "mermaid") { text = expandClassMembers(text); return `<div class="mmd" data-src="${esc(text)}"><pre class="mmd-src">${esc(text)}</pre></div>\n`; }
@@ -123,7 +146,6 @@ function readMeta(lines, start) {
 }
 const list = v => (v ? v.split(",").map(s => s.trim()).filter(Boolean) : []);
 
-const errors = [];
 const chapters = [];
 const questions = [];
 const seen = new Map();
@@ -230,6 +252,7 @@ for (const co of companies) {
 if (!DRAFT) for (const m of MODULES) if (!chapters.some(c => c.module === m.id)) errors.push(`module ${m.id} has no chapters`);
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+const illusUnused = Object.keys(ILLUS).filter(k => !illusUsed.has(k));
 
 const modules = MODULES.filter(m => !DRAFT || chapters.some(c => c.module === m.id)).map(m => ({ ...m, chapters: chapters.filter(c => c.module === m.id).map(c => c.id) }));
 const lists = Object.entries(LISTS).map(([id, title]) => ({ id, title, ids: questions.filter(q => q.lists.includes(id)).map(q => q.id) })).filter(l => l.ids.length);
@@ -258,4 +281,5 @@ if (CHECK) {
   console.log(`wrote js/content.js (${Math.round(out.length / 1024)} KB) and backend seed: ${questions.length} questions, ${chapters.length} chapters, ${companies.length} companies`);
   for (const m of modules) console.log(`  ${m.title.padEnd(16)} ${String(questions.filter(q => q.module === m.id).length).padStart(4)} questions, ${m.chapters.length} chapters`);
   for (const l of lists) console.log(`  list ${l.title}: ${l.ids.length}`);
+  console.log(`  illustrations: ${illusUsed.size} used${illusUnused.length ? `, unused: ${illusUnused.join(", ")}` : ""}`);
 }

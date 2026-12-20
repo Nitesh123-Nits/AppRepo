@@ -6,6 +6,8 @@ group: Patterns
 - Sorted (or rotated sorted) input, "find first/last position", "find peak", `O(log n)` required.
 - Any index range where a predicate flips once from false to true.
 
+![Each comparison halves the search space](illus:binary-search)
+
 ### Template: first index where `ok(mid)` is true
 ```java
 int lo = 0, hi = n;            // hi = n means "not found"

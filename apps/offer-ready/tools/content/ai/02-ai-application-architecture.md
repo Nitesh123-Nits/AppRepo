@@ -15,6 +15,8 @@ related: chunking-strategies, hybrid-search, reranking, building-rag-spring
 ### Explanation
 **RAG (Retrieval-Augmented Generation)** answers questions using **your own documents**: retrieve the most relevant pieces at query time and give them to the LLM as context, so answers are current, private-data-aware and citable.
 
+![Index once, retrieve per question](illus:rag)
+
 **Ingestion pipeline (offline / on change)**
 1. **Load** documents (PDFs, Confluence, tickets, database records) with metadata (source, owner, tenant, permissions, timestamps).
 2. **Clean and split** into chunks (a few hundred tokens, respecting structure, some overlap).
@@ -210,6 +212,8 @@ An agent is an LLM in a loop: it decides which **tool** to call (search, databas
 
 ### Explanation
 A plain LLM call is one request → one response. An **AI agent** uses an LLM in a **loop** to accomplish a goal: it decides what to do next, **calls tools** (APIs, database queries, search, code execution), observes the results, and continues until the task is done.
+
+![Think → act → observe, repeated](illus:agent-loop)
 
 **The loop**: goal → model reasons and picks an action (tool + arguments) → your code executes the tool → result is fed back → repeat → final answer.
 

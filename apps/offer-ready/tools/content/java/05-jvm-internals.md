@@ -74,6 +74,8 @@ related: jvm-garbage-collection, memory-leaks-oom
 - **Code cache**: compiled native code from the JIT.
 - **Program counter** per thread, **native method stacks**, and **direct (off-heap) buffers** used by NIO and Netty.
 
+![Where the JVM keeps what](illus:jvm-memory)
+
 **Example of where data lives**: in `void handle() { Order o = new Order(); int qty = 3; }` the reference `o` and the int `qty` live in `handle`'s stack frame; the `Order` object lives on the heap; the `Order` class definition lives in metaspace.
 
 **Container sizing tip**: the JVM's total memory = heap + metaspace + thread stacks × threads + code cache + direct buffers + GC overhead. Setting `-Xmx` equal to the container limit gets the pod OOM-killed; leave 25–30% headroom (`MaxRAMPercentage=70–75`).

@@ -15,6 +15,8 @@ A Docker image is a stack of read-only layers built from a Dockerfile; a contain
 ### Explanation
 **Docker** packages an application with everything it needs (runtime, libraries, config defaults) into an **image** that runs the same way on a laptop, in CI and in production as a **container**.
 
+![Order Dockerfile steps from least to most frequently changing](illus:docker-layers)
+
 **Key concepts**
 - **Image**: a read-only template built from a `Dockerfile`, made of stacked **layers**; each instruction (`FROM`, `COPY`, `RUN`) creates a layer. Layers are cached and shared between images.
 - **Container**: a running instance of an image, isolated with Linux namespaces (process, network, filesystem) and limited with cgroups (CPU, memory). Not a VM: it shares the host kernel, so it starts in milliseconds.
@@ -122,6 +124,8 @@ A **Pod** is the smallest unit: one or more containers sharing network and volum
 
 ### Explanation
 **Kubernetes** runs containers across a cluster of machines and keeps the system in the **desired state** you declare in YAML: if a container crashes or a node dies, it recreates what's missing.
+
+![How the core objects relate](illus:k8s-objects)
 
 **Core objects**
 - **Pod**: the smallest deployable unit: one or more containers sharing a network namespace (same IP) and volumes. Usually one app container (+ optional sidecars). Pods are **ephemeral**: they're replaced, not repaired, and get new IPs.
@@ -268,6 +272,8 @@ related: spring-actuator-health, prod-pod-restarts
 ### Explanation
 Kubernetes asks three different questions about each container, through **probes** (HTTP GET, TCP or exec commands, with intervals, timeouts and failure thresholds):
 
+![Three probes, three different reactions](illus:probes)
+
 - **Liveness probe**: "Is this container **alive**, or is it stuck and should be **restarted**?" If it fails repeatedly, the kubelet kills and restarts the container.
   - Keep it **cheap and internal**: the process responds, no deadlock. **Never check external dependencies** (database, other services) here: if the database goes down, every pod would fail liveness and restart in a loop, turning a DB incident into a full outage.
 - **Readiness probe**: "Can this container **serve traffic right now**?" If it fails, the pod is removed from Service endpoints (no traffic) but **not restarted**.
@@ -360,6 +366,8 @@ HPA scales a Deployment's replicas to hit a target metric (CPU/memory utilisatio
 
 ### Explanation
 The **Horizontal Pod Autoscaler (HPA)** changes the **number of pod replicas** of a Deployment based on metrics, so capacity follows demand.
+
+![The autoscaler adds instances when the target metric is exceeded](illus:bb-scale)
 
 **How it works**: every ~15 seconds, the HPA reads metrics and computes
 `desiredReplicas = ceil(currentReplicas × currentMetricValue / targetValue)`,

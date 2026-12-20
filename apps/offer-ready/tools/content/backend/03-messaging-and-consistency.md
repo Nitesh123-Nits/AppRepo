@@ -15,6 +15,8 @@ Kafka is a distributed, replicated **append-only log**. A topic is split into **
 ### Explanation
 **Kafka** is a distributed, durable, append-only **log**. Producers append messages; consumers read them at their own pace; messages stay for a configured retention (days), so they can be re-read.
 
+![Partitions give parallelism; consumer groups each get every event](illus:bb-messaging)
+
 **Core concepts**
 - **Topic**: a named stream of records (e.g. `orders`).
 - **Partition**: a topic is split into partitions, each an ordered, immutable sequence of records with increasing **offsets**. Partitions are the unit of **parallelism and ordering**: order is guaranteed **within** a partition only.
@@ -231,6 +233,8 @@ Problem: writing to the DB and publishing to Kafka are two systems (**dual write
 - Save then publish: if the app crashes after the commit but before publishing, the event is **lost**; inventory never reserves stock.
 - Publish then save: if the DB commit fails, an event exists for an order that doesn't.
 
+![The event is written in the same transaction as the business data](illus:outbox)
+
 **The transactional outbox** fixes this by making the event part of the database transaction:
 1. In the **same local transaction**, insert the order **and** a row into an `outbox` table: `(id, aggregate_type, aggregate_id, event_type, payload, created_at)`.
 2. A separate **relay** publishes outbox rows to Kafka and marks them sent (or deletes them):
@@ -284,6 +288,8 @@ A saga splits a business transaction across services into a sequence of **local 
 
 ### Explanation
 A business process often spans several services, each with its own database: placing an order needs **order** (create), **payment** (charge), **inventory** (reserve) and **shipping** (schedule). There's no single database transaction across them, and distributed two-phase commit is usually impractical (blocking, poor availability, not supported by Kafka or most cloud services).
+
+![Choreographed saga with compensating actions](illus:saga)
 
 A **saga** splits the process into a sequence of **local transactions**, one per service. If a step fails, previously completed steps are undone by **compensating transactions**:
 - `CreateOrder` (PENDING) → `ReserveStock` → `ChargePayment` → `ConfirmOrder`.
@@ -393,6 +399,8 @@ Command Query Responsibility Segregation separates the **write model** (validate
 
 ### Explanation
 **CQRS (Command Query Responsibility Segregation)** separates the **write model** (commands that change state, with business rules and validation) from the **read model** (queries shaped for display).
+
+![Commands change the write model; queries read a model shaped for them](illus:cqrs)
 
 **Why**: one model rarely serves both well. Writes need normalised data, invariants and transactions. Reads often need denormalised, pre-joined, pre-aggregated data ("order list with customer name, item count and last tracking status"), possibly at a much higher volume, and full-text search or analytics.
 

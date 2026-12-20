@@ -15,6 +15,8 @@ Default to a relational database (PostgreSQL/MySQL) when data is relational, you
 ### Explanation
 Choose based on **data shape, access patterns, consistency needs, scale and team experience**, not hype.
 
+![Pick the store by access pattern, not by fashion](illus:bb-data)
+
 **Relational (PostgreSQL, MySQL) shines when**
 - Data is **relational** with many relationships and you need **joins** and ad-hoc queries (reporting, admin search).
 - You need **ACID transactions** across multiple rows/tables (orders, payments, inventory, bookings).

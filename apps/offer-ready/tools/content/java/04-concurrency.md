@@ -15,6 +15,8 @@ A process has its own address space; threads share the process's heap but have t
 ### Explanation
 A **process** is a running program with its own memory space (your JVM is one process). A **thread** is a path of execution inside a process; all threads of a process share the same heap (objects) but each has its own **stack** (local variables, call frames). Sharing memory makes threads cheap to communicate but also introduces race conditions.
 
+![Thread.State values and what moves a thread between them](illus:thread-states)
+
 **Thread states** (`Thread.State`):
 | State | Meaning | Typical cause |
 |---|---|---|
@@ -418,6 +420,8 @@ Task submission: if fewer than `corePoolSize` threads → start a new thread; el
 
 ### Explanation
 Creating a thread per task is expensive (memory for its stack, OS scheduling) and unbounded thread creation can crash a server. A **thread pool** keeps a set of worker threads and a queue of tasks: you submit tasks, idle workers pick them up.
+
+![Tasks wait in the queue until a worker is free](illus:thread-pool)
 
 **How `ThreadPoolExecutor` decides what to do with a new task** (this order surprises many people):
 1. If fewer than **corePoolSize** threads exist → start a new thread for it.

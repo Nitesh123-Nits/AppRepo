@@ -15,6 +15,8 @@ related: sql-subqueries-ctes, sql-interview-queries
 ### Explanation
 A **join** combines rows from two tables based on a related column. Picture `customers(id, name)` and `orders(id, customer_id, total)`.
 
+![Shaded area = rows returned](illus:sql-joins)
+
 - **INNER JOIN**: only rows with a match on both sides. "Orders with their customer name." Customers without orders and orders with an unknown customer disappear.
 - **LEFT (OUTER) JOIN**: every row from the left table, plus matching right rows, with `NULL`s where there's no match. "All customers and their orders, including customers who never ordered."
 - **RIGHT JOIN**: the mirror image (usually rewritten as a LEFT JOIN for readability).

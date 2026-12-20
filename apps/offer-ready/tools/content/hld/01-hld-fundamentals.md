@@ -18,6 +18,8 @@ Use the same eight steps every time: **(1) clarify requirements and scope, (2) e
 ### Explanation
 System design questions are deliberately vague. "Design WhatsApp" could mean group calls, end-to-end encryption, status stories and payments. If you start drawing boxes immediately, you'll design the wrong system. The framework keeps you in control.
 
+![Eight steps, roughly 45–50 minutes: spend the most time on architecture and deep dives](illus:hld-steps)
+
 **Step 1: Requirements and scope (3–5 min).** Split into:
 - *Functional*: the 3–5 core features you'll design ("send 1:1 messages, group chats up to 500, delivery/read receipts, offline delivery"). Explicitly park the rest ("calls and payments are out of scope").
 - *Non-functional*: latency targets, availability, consistency needs, durability, read/write ratio, global or single region. These drive almost every later decision. A payment system needs strong consistency; a news feed tolerates seconds of staleness.
@@ -62,6 +64,8 @@ System design questions are deliberately vague. "Design WhatsApp" could mean gro
 | Analytics | Stream processing + columnar store |
 | Know what's happening | Metrics, logs, traces, alerts |
 
+> [!KEY] The full catalogue, grouped by category (edge, scalability, data, messaging, reliability, coordination, observability, security, cross-cutting, Kubernetes, cloud and patterns), is in [[system-design-building-blocks|System Design Building Blocks]].
+
 ### How to say it in the interview
 "Let me first pin down the core features and the non-functional requirements, then do a quick estimate so the numbers guide the design. I'll sketch the API and data model, draw the high-level architecture and walk the main flows, and then I'd like to go deep on the two hardest parts, which I think are X and Y. I'll finish with scaling, failure handling and the trade-offs I've made."
 
@@ -96,6 +100,8 @@ Estimate **QPS = daily requests ÷ 86,400** (≈ 10⁵ seconds/day) and peak ≈
 
 ### Explanation
 Estimation exists to answer design questions, not to show arithmetic. The goal is the order of magnitude.
+
+![From daily users to peak QPS in four multiplications](illus:estimation)
 
 **Handy constants**
 | Fact | Value |
@@ -147,6 +153,8 @@ related: load-balancing, hld-sharding-partitioning
 
 ### Explanation
 Imagine a restaurant getting busier. Vertical scaling is hiring one faster chef; at some point no chef is fast enough, and if they're ill the kitchen stops. Horizontal scaling is hiring more chefs; now you need a head waiter to distribute orders (load balancer) and a shared recipe book (shared state).
+
+![Vertical scaling hits a ceiling; horizontal scaling needs stateless services](illus:scale-vh)
 
 **Stateless services** are the key to horizontal scaling: any instance can serve any request because nothing request-specific lives in its memory. Move session state to Redis or into signed tokens (JWT), files to object storage, and long jobs to queues.
 
@@ -200,6 +208,8 @@ related: disaster-recovery, replication, circuit-breaker
 | 99.99% | 52.6 min | 4.4 min |
 | 99.999% | 5.3 min | 26 s |
 
+![Each extra nine cuts allowed downtime by 10×](illus:nines)
+
 **Composition maths**
 - Components in **series** (request needs A and B): availability = A × B. Two 99.9% services in series give ≈ 99.8%. Every synchronous dependency lowers your availability.
 - Components in **parallel** (either replica can serve): unavailability multiplies: 1 − (1 − 0.999)² = 99.9999%.
@@ -247,6 +257,8 @@ In a distributed data store, when a **network partition** happens (nodes can't t
 Picture two replicas of your database in two data centres. The link between them breaks. A user writes to replica 1, then another user reads from replica 2.
 - **CP**: replica 2 refuses to answer (or the write is refused) until it can confirm the latest value. Correct, but unavailable for some requests.
 - **AP**: replica 2 answers with what it has, possibly old. Available, but inconsistent until the partition heals and replicas reconcile.
+
+![During a partition you choose consistency or availability](illus:cap)
 
 You can't avoid partitions in a real network, so "CA" isn't an option for distributed systems; it only describes a single-node database.
 
@@ -409,6 +421,8 @@ A load balancer spreads requests across healthy instances so no single server is
 ### Explanation
 **Where load balancers sit**: in front of web servers (external), between services (internal), and in front of databases or caches (sometimes client-side, e.g. the Redis cluster client).
 
+![The load balancer only sends traffic to instances that pass health checks](illus:lb)
+
 **Algorithms**
 | Algorithm | How | Good for |
 |---|---|---|
@@ -460,6 +474,8 @@ Clients talk to `api.example.com`; they never see the 30 app servers behind it. 
 - **Protect**: rate limiting, request size limits, IP allowlists, hiding server details.
 - **Buffer** slow clients so app threads aren't tied up by slow uploads/downloads.
 
+![Same mechanism, opposite sides: a forward proxy represents clients, a reverse proxy represents servers](illus:proxy)
+
 | | Reverse proxy | Forward proxy |
 |---|---|---|
 | Acts for | Servers | Clients |
@@ -492,6 +508,8 @@ Caches keep hot data in fast memory to cut latency and database load. Patterns: 
 
 ### Explanation
 **Where caches live**: browser → CDN → API gateway → application (in-process, e.g. Caffeine) → distributed cache (Redis/Memcached) → database buffer pool.
+
+![Cache-aside: the application reads the cache first and fills it on a miss](illus:cache-aside)
 
 **Patterns**
 | Pattern | Read | Write | Use when |
@@ -545,6 +563,8 @@ A **Content Delivery Network** caches content on servers (edges/PoPs) close to u
 ### Explanation
 **How it works**: DNS (or anycast) sends the user to the nearest edge. On a cache hit the edge responds immediately; on a miss it fetches from the origin (often via a regional mid-tier "shield" cache), stores the response and returns it.
 
+![Edges near users serve cached content; only misses travel to the origin](illus:cdn)
+
 **Pull vs push**
 - *Pull CDN*: the edge fetches from the origin on first request. Simple; the first user per edge pays the miss.
 - *Push CDN*: you upload content to the CDN ahead of time. Good for large, predictable content (video catalogues). Netflix's Open Connect pre-positions popular titles in ISP data centres overnight.
@@ -586,6 +606,8 @@ Replication keeps copies of data on several machines for **availability** (survi
 ### Explanation
 **Single-leader**: writes go to the primary, which ships its change log to replicas. Reads can go to replicas. Simple and consistent on the primary; replicas lag slightly (replication lag), which causes "I updated my profile but still see the old one" unless you read your own writes from the primary.
 
+![Writes go to the leader; followers copy its log synchronously or asynchronously](illus:replication)
+
 **Synchronous vs asynchronous**
 - Sync: primary waits for at least one replica to confirm before acknowledging. No data loss on primary failure, more latency.
 - Async: primary acknowledges immediately. Fast, but a crash can lose the last few writes.
@@ -626,6 +648,8 @@ Sharding splits data across machines so each holds a subset, scaling **writes an
 
 ### Explanation
 **Why**: one database can only handle so many writes and so much data. Replicas scale reads but every replica still holds all the data and every write.
+
+![Each shard holds a slice of the keys and has its own CPU, memory and disk](illus:sharding)
 
 **Choosing the shard key**
 - High cardinality (many distinct values) and even distribution.
@@ -678,6 +702,8 @@ Place servers and keys on the same **hash ring**; a key belongs to the first ser
 ### Explanation
 **The problem with mod N**: with 4 cache servers, `server = hash(key) % 4`. Add a 5th: `hash(key) % 5` changes the server for ~80% of keys, so the cache is effectively emptied and the database gets slammed.
 
+![Adding or removing a node only moves the keys next to it on the ring](illus:hash-ring)
+
 **The ring**
 1. Hash each server id onto a circle (0 … 2³² − 1).
 2. Hash each key onto the same circle.
@@ -729,6 +755,8 @@ A message queue (or log) lets producers hand off work or events **asynchronously
 - Traffic is bursty: the queue smooths peaks so consumers process at their own pace.
 - A downstream system is unreliable: the queue holds messages until it recovers.
 
+![The queue absorbs bursts; consumers process at their own pace](illus:mq)
+
 **Queue vs log**
 | | Work queue (RabbitMQ, SQS) | Log (Kafka) |
 |---|---|---|
@@ -773,6 +801,8 @@ Object storage (S3, GCS, Azure Blob) stores files ("objects") by key in a flat n
 ### Explanation
 **Why not store files in the database?** Large blobs bloat the database, slow backups and replication, and waste expensive storage and memory. Object storage is cheap per GB, scales automatically and integrates with CDNs.
 
+![Clients upload straight to object storage with a pre-signed URL; the API only stores metadata](illus:object-store)
+
 **Patterns**
 - **Presigned URLs**: your API authorises the user and returns a time-limited URL; the client uploads directly to S3. Your servers never proxy gigabytes.
 - **Multipart upload**: split large files into parts (5 MB–5 GB each), upload in parallel, retry failed parts, then complete.
@@ -810,6 +840,8 @@ Observability means you can tell what the system is doing from its outputs. Thre
 
 ### Explanation
 In a design interview, a short observability section signals production experience.
+
+![Metrics, logs and traces, linked by a trace ID](illus:bb-observability)
 
 - **Metrics** (Prometheus/Grafana, CloudWatch, Datadog): cheap to store, great for dashboards and alerts. Track p50/p95/p99 latency, not averages. Business metrics too (orders/min, payment success rate).
 - **Logs** (ELK/OpenSearch, Loki): structured JSON with trace id, user/tenant id, error codes. Sample or reduce noisy debug logs; never log secrets or full card numbers.
@@ -851,6 +883,8 @@ Disaster recovery (DR) is how you survive losing a whole data centre or region, 
 | Pilot light | Data replicated; minimal core infra ready, scale up on disaster | Minutes / tens of minutes–hours | Medium |
 | Warm standby | Scaled-down full copy running in another region | Seconds–minutes / minutes | Higher |
 | Active-active | Both regions serve traffic | ~0 / ~0 (with caveats) | Highest; hardest (conflicts, global consistency) |
+
+![RPO = how much data you can lose; RTO = how long you can be down](illus:dr)
 
 **Also protect against logical disasters**: a bad migration or a bug deleting data replicates instantly to all replicas. You need **point-in-time recovery** backups, delayed replicas or immutable backups.
 

@@ -15,6 +15,8 @@ related: sql-isolation-levels, acid-vs-base
 ### Explanation
 A **transaction** is a group of operations treated as one unit. **ACID** describes its guarantees:
 
+![What the database promises for every transaction](illus:acid)
+
 - **Atomicity**: all operations succeed or none do. In a transfer, debit and credit are both applied, or both rolled back. Implemented with undo/redo logs.
 - **Consistency**: the transaction moves the database from one valid state to another, respecting all constraints (primary/foreign keys, `CHECK (balance >= 0)`, unique constraints). If a constraint would be violated, the transaction fails. (Business rules are your responsibility; the database enforces what you declare.)
 - **Isolation**: concurrent transactions don't interfere as if they ran one after another, to the degree set by the **isolation level**. Implemented with locks and/or **MVCC** (multi-version concurrency control: readers see a consistent snapshot while writers create new row versions).
@@ -119,6 +121,8 @@ Writers take **row locks** held until commit; `SELECT … FOR UPDATE` takes them
 - **Table locks**: DDL (`ALTER TABLE`) takes strong locks; even a quick migration can block traffic if it waits behind a long transaction, and then everyone queues behind it.
 - **Gap/next-key locks** (InnoDB, REPEATABLE READ): lock ranges to prevent phantoms; can cause surprising blocking.
 - With **MVCC**, plain reads don't take row locks.
+
+![Each transaction holds what the other needs](illus:deadlock)
 
 **Deadlock**: transaction 1 locks row A and wants B; transaction 2 locks B and wants A. The database detects the cycle and **aborts one** transaction with an error (PostgreSQL `40P01`, MySQL `1213`); the application must **retry** it.
 

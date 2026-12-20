@@ -177,6 +177,8 @@ An operation is idempotent if repeating it has the same effect as doing it once.
 ### Explanation
 An operation is **idempotent** if doing it many times has the same effect as doing it once. This matters because in distributed systems **retries are unavoidable**: a client times out and retries, a load balancer retries, a Kafka consumer reprocesses a message after a crash. If "create payment" isn't idempotent, a retry charges the customer twice.
 
+![Same key, same result: the retry replays the stored response](illus:idempotency)
+
 **Naturally idempotent operations**: `PUT /users/42 {email}` (setting a value), `DELETE /orders/7`, "set status to SHIPPED".
 **Not idempotent**: `POST /payments`, "add ₹100 to balance", "send email".
 

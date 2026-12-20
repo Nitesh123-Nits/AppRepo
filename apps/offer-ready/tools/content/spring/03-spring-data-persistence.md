@@ -360,6 +360,8 @@ Spring wraps the bean in a proxy whose `TransactionInterceptor` asks the `Platfo
 ### Explanation
 Step by step, here's what happens when a controller calls `orderService.placeOrder()` and `placeOrder` is `@Transactional`:
 
+![@Transactional works because callers talk to a proxy](illus:tx-proxy)
+
 1. At startup, an infrastructure `BeanPostProcessor` sees `@Transactional` and wraps `OrderService` in a **proxy** (CGLIB subclass in Boot). The controller receives the proxy.
 2. The call hits the proxy's **`TransactionInterceptor`**, which reads the method's transaction attributes (propagation, isolation, timeout, readOnly, rollback rules).
 3. It asks the **`PlatformTransactionManager`** (`JpaTransactionManager` for JPA) to get or create a transaction. For a new one, the manager obtains a JDBC connection from the pool (HikariCP), sets `autoCommit=false`, applies isolation/read-only, and opens/binds an `EntityManager`.

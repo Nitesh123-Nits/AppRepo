@@ -7,6 +7,8 @@ group: Patterns
 - The condition can be updated incrementally when one element enters or leaves.
 - Fixed window size k (averages, max of each window) or variable size (at most k distinct, no repeats).
 
+![The window grows on the right and shrinks on the left](illus:sliding-window)
+
 ### Template (variable window)
 ```java
 int left = 0, best = 0;

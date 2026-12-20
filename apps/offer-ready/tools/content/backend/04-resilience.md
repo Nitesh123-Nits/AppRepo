@@ -120,6 +120,8 @@ A circuit breaker watches calls to a dependency. **Closed**: calls flow, failure
 ### Explanation
 If a dependency is down or very slow, continuing to call it wastes threads and time, adds load to a struggling system, and makes your own service slow. A **circuit breaker** (named after the electrical device) detects that a dependency is failing and **stops calling it for a while**, failing fast instead.
 
+![The circuit breaker sits in a chain of guards](illus:bb-resilience)
+
 **States**
 - **Closed** (normal): calls pass through; the breaker records outcomes in a sliding window (last N calls or last N seconds).
 - **Open**: when the failure rate (errors or slow calls above a threshold, e.g. 50% of at least 20 calls) is exceeded, the breaker opens. Calls fail **immediately** (`CallNotPermittedException`) without touching the dependency; you return a **fallback** (cached data, default value, degraded response, or a clear 503).
@@ -220,6 +222,8 @@ Limit how many requests a client (user, API key, IP, tenant) may make to protect
 
 ### Explanation
 **Rate limiting** caps how many requests a client can make in a time window. It protects services from overload and abuse (brute force, scraping, buggy clients in a retry loop), enforces fair usage between tenants and pricing tiers, and controls costs.
+
+![Token bucket: bursts up to the capacity, steady rate equal to the refill](illus:token-bucket)
 
 **Algorithms**
 | Algorithm | How | Behaviour |

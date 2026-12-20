@@ -146,7 +146,7 @@
   function viewHome() {
     setChrome("home", [["Home"]]);
     page.className = "page wide";
-    const starts = ["dsa-fundamentals", "lld-concepts", "hld-fundamentals", "java-fundamentals", "spring-core"].filter(id => CH.has(id));
+    const starts = ["dsa-fundamentals", "lld-concepts", "hld-fundamentals", "system-design-building-blocks", "java-fundamentals", "spring-core"].filter(id => CH.has(id));
     const frameworks = ["lld-framework", "hld-framework", "production-framework"].filter(id => Q.has(id));
     page.innerHTML = `
       <div class="hello"><div class="grow"><h1>Offer Ready</h1><p class="muted">${C.questions.length} questions and designs for senior Java backend interviews: DSA, LLD, HLD, Java, Spring Boot, microservices, databases, cloud, AI and production engineering. Every answer is written to be understood from scratch and said out loud in an interview.</p></div>
@@ -365,6 +365,15 @@
 
   // ---------- events ----------
   document.addEventListener("click", e => {
+    const fig = e.target.closest("figure.illus");
+    if (fig && !fig.closest(".zoom-wrap")) {
+      const w = document.createElement("div");
+      w.className = "modal-wrap zoom-wrap";
+      w.innerHTML = `<button class="btn sm zoom-x" type="button" aria-label="Close">Close</button><div class="zoom-body">${fig.outerHTML}</div>`;
+      w.addEventListener("click", ev => { if (ev.target === w || ev.target.closest(".zoom-x")) w.remove(); });
+      document.body.appendChild(w);
+      return;
+    }
     const t = e.target.closest("[data-act],[data-jump],.copy");
     if (!t) return;
     if (t.classList.contains("copy")) {

@@ -59,6 +59,8 @@ A servlet filter `DelegatingFilterProxy` hands requests to `FilterChainProxy`, w
 ### Explanation
 Spring Security is implemented as a chain of **servlet filters** that every request passes through before reaching your controllers.
 
+![Filters run in order before your controller is reached](illus:security-chain)
+
 **How it's wired**
 1. The servlet container calls `DelegatingFilterProxy` (a normal filter registered by Boot).
 2. It delegates to Spring's `FilterChainProxy` bean.

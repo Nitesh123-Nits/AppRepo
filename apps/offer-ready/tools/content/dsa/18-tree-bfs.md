@@ -2,6 +2,8 @@ title: Tree BFS
 blurb: Level-order traversal with a queue, processing one level at a time.
 group: Patterns
 
+![Same tree, two visiting orders](illus:tree-traversal)
+
 ### Template
 ```java
 Deque<TreeNode> q = new ArrayDeque<>();

@@ -8,6 +8,8 @@ group: Patterns
 
 > [!TIP] For "remove arbitrary element" use lazy deletion: keep a map of pending deletions and skip them when they surface at the top.
 
+![The smallest element is always at the root](illus:heap)
+
 ## Find Median from Data Stream
 level: Hard
 lc: 295

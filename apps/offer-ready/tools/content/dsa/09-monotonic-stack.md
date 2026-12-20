@@ -7,6 +7,8 @@ group: Patterns
 - For every element you need the nearest element to the left/right that beats it.
 - Also plain stack problems: matching brackets, evaluating expressions.
 
+![The stack only keeps candidates that can still be an answer](illus:mono-stack)
+
 ### Template: next greater element (indices)
 ```java
 int[] next = new int[n];

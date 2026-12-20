@@ -6,6 +6,8 @@ group: Patterns
 - Many range-sum queries; subarray sums equal to / divisible by k; negative numbers rule out sliding window.
 - "Product except self" and 2D region sums are the same idea.
 
+![Precompute once, answer range sums in O(1)](illus:prefix-sum)
+
 ### Template
 ```java
 // prefix[i] = sum of a[0..i-1]; sum(l..r) = prefix[r+1] - prefix[l]

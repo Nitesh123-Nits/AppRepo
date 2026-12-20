@@ -15,6 +15,8 @@ related: aws-core-services
 ### Explanation
 Cloud service models describe **how much of the stack you manage versus the provider**. Picture the layers: hardware → virtualisation → operating system → runtime → your application → your data.
 
+![The higher up you go, the more the provider manages](illus:service-models)
+
 - **IaaS (Infrastructure as a Service)**: the provider gives you virtual machines, disks and networks (AWS EC2, EBS, VPC). You manage the OS, patches, runtime, scaling and your app. Maximum control, most operational work. Like renting an empty flat.
 - **PaaS (Platform as a Service)**: you hand over your code or container; the platform runs, scales and patches it (AWS Elastic Beanstalk, Google App Engine, Heroku, Azure App Service; managed databases like RDS are platform services too). Less control, much less ops. Like a furnished serviced apartment.
 - **SaaS (Software as a Service)**: complete applications you just use (Gmail, Salesforce, Jira, Slack). No infrastructure to manage at all.
@@ -58,6 +60,8 @@ A **region** is a geographic area with several isolated **availability zones** (
 - A **region** is a geographic area (e.g. `ap-south-1` Mumbai, `us-east-1` N. Virginia) containing several data centres. Regions are independent: an outage in one usually doesn't affect others.
 - An **availability zone (AZ)** is one or more physically separate data centres within a region, with independent power, cooling and networking, connected to other AZs by low-latency links (single-digit milliseconds).
 - **Edge locations / PoPs** are many smaller sites worldwide used by CDNs (CloudFront) and DNS (Route 53).
+
+![A region contains several isolated availability zones](illus:bb-cloud)
 
 **Designing for failures**
 - **Multi-AZ** is the baseline for production: run instances in at least 2–3 AZs behind a load balancer, use Multi-AZ databases (synchronous standby in another AZ, automatic failover), and spread Kubernetes nodes and pods across zones (topology spread constraints). This survives a data-centre failure with almost no data loss.

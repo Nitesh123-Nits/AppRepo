@@ -15,7 +15,7 @@ Interview preparation for senior Java backend engineers targeting top product an
 | Spring Boot | Core container, Boot, Data/JPA (N+1, locking, transactions), Security |
 | Backend | API design, idempotency, microservices, Kafka/RabbitMQ, outbox, sagas, CQRS, resilience, caching, Redis, locks |
 | LLD | OOP, SOLID, UML, all 20 listed GoF patterns with compiling Java, 25 design problems with diagrams and code |
-| HLD | 20 fundamentals and 25 system designs, each with requirements, estimates, API, schema, architecture diagram, scaling, failures and trade-offs |
+| HLD | 20 fundamentals, a 14-part building blocks catalogue (edge, scalability, data, messaging, reliability, coordination, observability, security, cross-cutting, Kubernetes, cloud-native, cloud patterns) and 25 system designs, each with requirements, estimates, API, schema, architecture diagram, scaling, failures and trade-offs |
 | Database | SQL, window functions, indexes and plans, isolation and locking, interview queries, NoSQL, schema design |
 | Cloud & DevOps | Cloud fundamentals, AWS, Docker, Kubernetes, Helm, CI/CD, deployment strategies, Terraform |
 | AI Engineering | LLM fundamentals, RAG, agents, MCP, guardrails, Spring AI / LangChain4j, cost and rate limits |
@@ -36,6 +36,7 @@ The app is a reader built around content. There is no progress tracking, streaks
 - HLD designs: requirements, capacity estimates, API, data model, component diagram, request flow diagrams, deep dives, patterns and why, scaling, failures, trade-offs, how to present it
 - Concept answers (Java, Spring Boot, backend, database, cloud, AI, DSA fundamentals) include a plain-language explanation with an example and a "How to say it in the interview" answer; production scenarios include a worked incident; behavioral questions include an example answer
 - Every DSA problem links to its LeetCode page ("Solve on LeetCode"); premium-only problems are marked
+- Around 80 theme-aware illustrations (inline SVG, work offline, adapt to dark and light) explain databases, CDNs, caching, Kubernetes, JVM memory, RAG, DSA patterns and more
 - Answers are shown in full on one page (no collapsible sections), with a section index for long answers, highlighted copyable code and Mermaid diagrams
 - Global search (`/` or `Ctrl K`), keyboard shortcuts (`?`), dark/light themes, offline support
 
@@ -81,7 +82,7 @@ compile: yes             # compile the ```java blocks in CI (run: yes also runs 
 ### Key points          # short revision checklist at the end of the answer
 - …
 ```
-Links between questions or chapters: `[[question-id]]` or `[[id|label]]`. Callouts: `> [!TIP]`, `[!NOTE]`, `[!WARN]`, `[!KEY]`, `[!INTERVIEW]`. Diagrams: ```` ```mermaid ````.
+Links between questions or chapters: `[[question-id]]` or `[[id|label]]`. Callouts: `> [!TIP]`, `[!NOTE]`, `[!WARN]`, `[!KEY]`, `[!INTERVIEW]`. Diagrams: ```` ```mermaid ````. Illustrations: a paragraph with only `![caption](illus:<scene>)` becomes an inline SVG figure; scenes live in `tools/illus/scenes-*.mjs` and are built from the primitives in `tools/illus/kit.mjs` (themed by the `.il` rules in `css/app.css`).
 
 ## Local development
 

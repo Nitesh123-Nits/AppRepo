@@ -7,6 +7,8 @@ group: Patterns
 - Palindromes, reversing in place, partitioning (Dutch flag), removing duplicates in place.
 - Brute force is `O(n²)` over pairs and moving one end clearly improves or worsens the condition.
 
+![Two pointers on a sorted array](illus:two-pointers)
+
 ### Template
 ```java
 int lo = 0, hi = n - 1;

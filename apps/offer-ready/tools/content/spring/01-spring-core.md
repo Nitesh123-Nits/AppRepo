@@ -16,6 +16,8 @@ related: spring-bean-lifecycle, spring-applicationcontext-beanfactory
 ### Explanation
 In plain Java, a class creates what it needs: `new OrderRepository()`, `new EmailClient(...)`. **Inversion of Control (IoC)** flips that: a container (Spring's `ApplicationContext`) creates the objects, called **beans**, and **hands each one its dependencies**. Your class just declares what it needs; that hand-over is **dependency injection (DI)**.
 
+![The container builds the object graph; your classes only declare what they need](illus:spring-ioc)
+
 Why it helps:
 - **Loose coupling**: `OrderService` depends on a `PaymentGateway` interface; Spring injects whichever implementation is configured (Razorpay in prod, a fake in tests).
 - **Testability**: you can construct the class in a unit test with mocks, no container needed.

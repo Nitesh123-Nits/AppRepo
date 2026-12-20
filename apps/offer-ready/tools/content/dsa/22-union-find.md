@@ -5,6 +5,8 @@ group: Patterns
 ### Recognise it
 - Dynamic connectivity, counting components as edges arrive, detecting a cycle in an undirected graph, grouping equivalent items (accounts, synonyms), Kruskal's MST.
 
+![Disjoint sets as a forest](illus:union-find)
+
 ### Template
 ```java
 class DSU {

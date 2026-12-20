@@ -113,6 +113,8 @@ An array of buckets (`Node<K,V>[] table`). `hash(key)` spreads the hashCode (`h 
 ### Explanation
 A `HashMap` is like a set of numbered drawers (buckets). To store a key, it turns the key into a number (`hashCode()`), uses that number to pick a drawer, and puts the entry there. To find the key again, it computes the same number, opens the same drawer and compares keys with `equals()`. If keys are spread evenly across drawers, each drawer holds about one entry, so lookups are **O(1) on average**.
 
+![Buckets, collisions and treeification](illus:hashmap)
+
 **Step by step for `put(key, value)`**
 1. Compute `key.hashCode()` and mix its high bits into its low bits (so keys whose hashes differ only in high bits still spread out).
 2. Bucket index = `hash & (capacity − 1)` (capacity is always a power of two, so this is a fast modulo).
