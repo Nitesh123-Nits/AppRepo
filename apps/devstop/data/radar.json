@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-17T06:19:00.271Z",
- "newThisRun": 31,
+ "generatedAt": "2026-12-21T06:06:58.246Z",
+ "newThisRun": 32,
  "sources": {
   "netflix": {
    "name": "Netflix",
@@ -14,7 +14,7 @@
    "feed": "https://www.uber.com/us/en/blog/engineering/ (listing page)",
    "ok": true,
    "fetched": 19,
-   "newStories": 6
+   "newStories": 2
   },
   "discord": {
    "name": "Discord",
@@ -42,14 +42,14 @@
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 3
+   "newStories": 4
   },
   "meta": {
    "name": "Meta",
    "feed": "https://engineering.fb.com/feed/",
    "ok": true,
    "fetched": 9,
-   "newStories": 3
+   "newStories": 2
   },
   "linkedin": {
    "name": "LinkedIn",
@@ -84,7 +84,7 @@
    "feed": "https://dropbox.tech/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 2
+   "newStories": 1
   },
   "google": {
    "name": "Google",
@@ -98,14 +98,14 @@
    "feed": "https://www.allthingsdistributed.com/atom.xml + https://aws.amazon.com/blogs/architecture/feed/",
    "ok": true,
    "fetched": 30,
-   "newStories": 0
+   "newStories": 1
   },
   "figma": {
    "name": "Figma",
    "feed": "https://www.figma.com/blog/feed/atom.xml",
    "ok": true,
-   "fetched": 790,
-   "newStories": 1
+   "fetched": 792,
+   "newStories": 2
   },
   "pinterest": {
    "name": "Pinterest",
@@ -119,7 +119,7 @@
    "feed": "https://eng.lyft.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 2
+   "newStories": 6
   },
   "doordash": {
    "name": "DoorDash",
@@ -133,7 +133,7 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 1
+   "newStories": 0
   },
   "grab": {
    "name": "Grab",
@@ -168,10 +168,173 @@
    "feed": "https://www.datadoghq.com/blog/engineering/index.xml",
    "ok": true,
    "fetched": 100,
-   "newStories": 0
+   "newStories": 1
   }
  },
  "items": [
+  {
+   "id": "UyMTkyMmFiN2M1Nw",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Every minute counts: inside Lyft’s real-time ML feature pipeline",
+   "url": "https://eng.lyft.com/how-lyft-builds-ml-features-in-real-time-rakesh-kumar-on-mlops-community-521922ab7c57",
+   "date": "2026-12-21",
+   "excerpt": "Senior Staff Software Engineer Rakesh Kumar walks through how Lyft keeps marketplace data fresh to the minute for its ML models. Pricing, ETAs and matching all depend on what is happening in the marketplace right now. Data that is even a few minutes old can lead to worse decisions. Rakesh walked through how Lyft keeps up with host Demetrios Brinkmann. 🎧 Listen to the episode on MLOps Community (aired Jul 25, 2025)…",
+   "categories": [
+    "New System",
+    "Scaling",
+    "AI / ML"
+   ],
+   "score": 6,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "YmY0MzFlNTQ3MGM5",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Inside Lyft’s Driver team: data science where time and place are everything",
+   "url": "https://eng.lyft.com/what-its-really-like-to-do-data-science-on-lyft-s-driver-team-desmond-chan-on-mavens-of-data-bf431e5470c9",
+   "date": "2026-12-21",
+   "excerpt": "Data science manager Desmond Chan talks candidly about building data products when location and time are at the center of everything. Every Lyft ride happens at a specific place and a specific time. That makes the data behind the driver experience hard to work with, and it shapes how the team is built. Desmond talked through how the team works with host Kristen Kehrer. 🎧 Watch the episode on Mavens of Data In this…",
+   "categories": [
+    "New System",
+    "Scaling"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "0aG9yaXphdGlvbi8",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "Scaling Service-to-Service Authorization at Uber",
+   "url": "https://www.uber.com/us/en/blog/service-to-service-authorization/",
+   "date": "2026-12-21",
+   "excerpt": "",
+   "categories": [
+    "Scaling",
+    "Security"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-21",
+   "firstSeen": true
+  },
+  {
+   "id": "hlbnRpY2F0aW9uLw",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "Scaling Workload Authentication at Uber",
+   "url": "https://www.uber.com/us/en/blog/scaling-workload-authentication/",
+   "date": "2026-12-21",
+   "excerpt": "",
+   "categories": [
+    "Scaling",
+    "Security"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-21",
+   "firstSeen": true
+  },
+  {
+   "id": "3OWZmYTUyMzk3MDk",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Time series vs. deep learning: how Lyft picks models for real-time forecasts",
+   "url": "https://eng.lyft.com/time-series-or-deep-learning-real-time-forecasting-at-lyft-josh-xi-on-mlops-community-79ffa5239709",
+   "date": "2026-12-21",
+   "excerpt": "Marketplace data scientist Josh Xi compares classic time series models with deep neural networks for the forecasts behind Lyft pricing and driver incentives. Lyft’s pricing and driver incentives depend on forecasts of what the marketplace will look like in the next few minutes. Picking the right kind of model for those forecasts is a real tradeoff. Josh weighed the options with host Demetrios Brinkmann. 🎧 Listen to…",
+   "categories": [
+    "Infrastructure",
+    "AI / ML"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "2YmQzMTI1NDEwYjY",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Why Lyft lets domain experts, not just engineers, build its AI agents",
+   "url": "https://eng.lyft.com/let-domain-experts-build-the-agents-lyft-on-the-data-exchange-6bd3125410b6",
+   "date": "2026-12-21",
+   "excerpt": "ML Engineer Akshay Sharma and Staff Applied Scientist Nick Ung explain how Lyft lets non-engineers build customer-facing AI agents safely. The people who understand customer problems best are often support and product experts, not engineers. Lyft built a platform so they can create the AI agents that help customers, while engineers supply the tools, guardrails and testing behind them. Akshay and Nick walked through…",
+   "categories": [
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "4NjI2YzhkODAyZjQ",
+   "company": "Netflix",
+   "companyId": "netflix",
+   "title": "Generative Recommendation at Netflix with Semantic IDs",
+   "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4",
+   "date": "2026-12-19",
+   "excerpt": "By Sejoon Oh, Fernando Amat Gil, Evan Smothers, Dan Iter, Mark Thornburg, Dawit Mureja Argaw, Sourabh Medapati, Thea Wang, Ria Verma, Qiuling Xu, Harshit Syal, Ehsan Gholami, Moumita Bhattacharya, and Ashish Rastogi A newly released show arrives with a synopsis, a cast, and plenty of information about its story. What it does not yet have is much viewing history. For a recommender, that makes finding the right…",
+   "categories": [
+    "AI / ML"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "cnBraS1vdXRhZ2Uv",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Observing BGP during an RPKI outage",
+   "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+   "date": "2026-12-18",
+   "excerpt": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the",
+   "categories": [
+    "Incident",
+    "Infrastructure",
+    "Security"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "xzLTEwLXJ1bGVzLw",
+   "company": "Figma",
+   "companyId": "figma",
+   "title": "Jeetu Patel’s 10 rules for building AI products at scale",
+   "url": "https://www.figma.com/blog/jeetu-patels-10-rules/",
+   "date": "2026-12-18",
+   "excerpt": "Cisco’s President and Chief Product Officer shares his approach to sweating the details, giving designers a seat at the table, and building products people can’t help talking",
+   "categories": [
+    "Scaling"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "lcmNrLWNvLWluYy8",
+   "company": "Amazon / AWS",
+   "companyId": "amazon",
+   "title": "How we built a composable clinical data layer at Merck & Co., Inc.",
+   "url": "https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc/",
+   "date": "2026-12-17",
+   "excerpt": "Merck and AWS Professional Services built the Clinical Data Layer, a serverless platform that separates reusable clinical data-processing capabilities from the workflows that use them. This post walks through the architecture and shows how specification-driven composition generates standardized submission datasets inside database",
+   "categories": [
+    "New System",
+    "Database",
+    "Architecture"
+   ],
+   "score": 7,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
   {
    "id": "yLWRhdGEtbGFrZS8",
    "company": "Uber",
@@ -191,6 +354,22 @@
    "firstSeen": true
   },
   {
+   "id": "yLWFpLWFnZW50cy8",
+   "company": "Figma",
+   "companyId": "figma",
+   "title": "How we built a data ecosystem for AI agents",
+   "url": "https://www.figma.com/blog/how-we-built-a-data-ecosystem-for-ai-agents/",
+   "date": "2026-12-17",
+   "excerpt": "Here’s how we surround our agents with context and skills for data science, making them more useful and trustworthy for our",
+   "categories": [
+    "New System",
+    "AI / ML"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-21"
+  },
+  {
    "id": "xveC1hdC11YmVyLw",
    "company": "Uber",
    "companyId": "uber",
@@ -206,6 +385,22 @@
    "summary": null,
    "addedAt": "2026-12-17",
    "firstSeen": true
+  },
+  {
+   "id": "1leHBlcmllbmNlLw",
+   "company": "Datadog",
+   "companyId": "datadog",
+   "title": "How we measured whether our CI/CD tooling was ready for AI agents",
+   "url": "https://www.datadoghq.com/blog/engineering/measuring-agent-experience/",
+   "date": "2026-12-17",
+   "excerpt": "Learn how Datadog evaluated whether AI agents could use its Software Delivery MCP tools to complete developer tasks and how the results guided improvements to tool descriptions, errors, and available",
+   "categories": [
+    "Infrastructure",
+    "AI / ML"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-21"
   },
   {
    "id": "FyZC1tYW5hZ2VyLw",
@@ -288,7 +483,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "YWM2YTFhYTIyMWI3",
@@ -303,7 +498,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "A5YTgzNWQ2MzM1YQ",
@@ -339,7 +534,7 @@
    ],
    "score": 6,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "bWEtcGxhdGZvcm0v",
@@ -407,7 +602,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "5LWRpc2NvdmVyeS8",
@@ -423,7 +618,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "2aWJlLWNvZGluZy8",
@@ -591,7 +786,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "seXRpY3MtYWdlbnQ",
@@ -608,7 +803,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "UtcnVtLXphcmF6Lw",
@@ -641,7 +836,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "uZWVyaW5nL3J1c3Q",
@@ -726,7 +921,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "MWQ1ODhiNzcyZjFl",
@@ -743,7 +938,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "c2VuZGluZy1sZXNz",
@@ -760,7 +955,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "bW9yeS1zZWFyY2gv",
@@ -824,7 +1019,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "nL3RyZWV3YWxrZXI",
@@ -907,7 +1102,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "vZi10aGUtY29kZS8",
@@ -939,7 +1134,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "ZS13aXRoLXNwYXJr",
@@ -1005,7 +1200,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "VyaW5nL3dlYm1jcA",
@@ -1038,22 +1233,6 @@
    "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
-  },
-  {
-   "id": "jb2RlLXJldmlldy8",
-   "company": "GitHub",
-   "companyId": "github",
-   "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
-   "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-   "date": "2026-11-30",
-   "excerpt": "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-17"
   },
   {
    "id": "ljcy1xdWVyaWVzLw",
@@ -1137,7 +1316,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -1185,7 +1364,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "LWNsb3VkZmxhcmUv",
@@ -1380,7 +1559,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "haS10cmFpbmluZy8",
@@ -1544,7 +1723,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "aW5nLXF1ZXBheGEv",
@@ -1713,23 +1892,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-17"
-  },
-  {
-   "id": "c2lkZS1kcm9wYm94",
-   "company": "Dropbox",
-   "companyId": "dropbox",
-   "title": "How two engineer side projects became the agent taking action inside Dropbox",
-   "url": "https://dropbox.tech/machine-learning/how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox",
-   "date": "2026-11-05",
-   "excerpt": "Two side projects explored a new way to get work done with files already in Dropbox. Here’s how engineers brought them together and turned those experiments into a new customer",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-17"
+   "addedAt": "2026-12-21"
   },
   {
    "id": "tZGVsZWdhdGlvbi8",
@@ -1756,12 +1919,11 @@
    "date": "2026-11-04",
    "excerpt": "Vishnu Arun | Tech Lead, Feature Importance Platform; Anderson Lam | Sr Software Engineer; Andrew Qiu | Machine Learning Engineer I; Helena Xu | Data Scientist I; Tianyou Wang | Data Scientist II Introduction In our multi-part blog series, we have discussed why we chose Ray as a last mile data processing framework, how we integrated Ray into our existing ML Training Infrastructure, and how we enabled efficient Batch…",
    "categories": [
-    "New System",
     "Scaling",
-    "Infrastructure",
-    "Architecture"
+    "Architecture",
+    "AI / ML"
    ],
-   "score": 8,
+   "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
   },
