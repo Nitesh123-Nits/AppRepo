@@ -80,12 +80,16 @@ private fun Tools(mark: Mark?, onCompleted: () -> Unit, onSave: () -> Unit, onTe
     val quiet = ButtonDefaults.outlinedButtonColors(contentColor = Ivory)
     val chosen = ButtonDefaults.outlinedButtonColors(contentColor = Foil)
     val edge = BorderStroke(1.dp, Ivory.copy(alpha = .34f))
-    if (mark?.completed == true) OutlinedButton(onCompleted, shape = Corner, colors = chosen, border = BorderStroke(1.dp, Foil)) { Text("Completed") }
-    else Button(onCompleted, shape = Corner, colors = foilButton()) { Text("Mark as completed") }
-    if (mark?.bookmarked == true) OutlinedButton(onSave, shape = Corner, colors = chosen, border = BorderStroke(1.dp, Foil)) { Text("Saved") }
-    else OutlinedButton(onSave, shape = Corner, colors = quiet, border = edge) { Text("Save") }
-    OutlinedButton({ onText(-0.1f) }, Modifier.semantics { contentDescription = "Smaller text" }, shape = Corner, colors = quiet, border = edge, contentPadding = PaddingValues(12.dp)) { Text("A−") }
-    OutlinedButton({ onText(0.1f) }, Modifier.semantics { contentDescription = "Larger text" }, shape = Corner, colors = quiet, border = edge, contentPadding = PaddingValues(12.dp)) { Text("A+") }
+    val room = PaddingValues(horizontal = 18.dp)
+    if (mark?.completed == true) OutlinedButton(onCompleted, shape = Corner, colors = chosen, border = BorderStroke(1.dp, Foil), contentPadding = room) { Text("Completed") }
+    else Button(onCompleted, shape = Corner, colors = foilButton(), contentPadding = room) { Text("Mark as completed") }
+    if (mark?.bookmarked == true) OutlinedButton(onSave, shape = Corner, colors = chosen, border = BorderStroke(1.dp, Foil), contentPadding = room) { Text("Saved") }
+    else OutlinedButton(onSave, shape = Corner, colors = quiet, border = edge, contentPadding = room) { Text("Save") }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(Triple("A−", "Smaller text", -0.1f), Triple("A+", "Larger text", 0.1f)).forEach { (label, meaning, step) ->
+            OutlinedButton({ onText(step) }, Modifier.width(44.dp).semantics { contentDescription = meaning }, shape = Corner, colors = quiet, border = edge, contentPadding = PaddingValues(0.dp)) { Text(label) }
+        }
+    }
 }
 
 @Composable
