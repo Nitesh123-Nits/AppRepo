@@ -53,6 +53,8 @@ Edit `content/NN-book.txt`, then run `npm run content` and commit the generated 
 
 `# no | title` chapter, `## part`, `S:` summary, `C: name :: text` concept, `P:` principle, `E:` example, `R:` real systems, `D: title` followed by `| A -> B -[label]-> C` rows, `K:` takeaway, `Q: question :: answer`, `N:` revision note, `U:` why a section has no notes, and fenced code with a title after the language.
 
+`content/depth/NN.txt` holds the longer explanation shown as *In depth*: `# no`, then one paragraph per line, at least 75 words in all. Each book also has a `@theme` (which decides its cloth colour, `@color`) and a line drawing for its cover in `tools/motifs.mjs`; web and Android draw the same cover from them.
+
 CI fails if a chapter lacks a section, a code sample doesn't parse, or an algorithm sample gives a wrong answer.
 
 ## About the notes
@@ -60,4 +62,4 @@ CI fails if a chapter lacks a section, a code sample doesn't parse, or an algori
 - Contents lists were checked against the page linked in each book's `@source`.
 - The notes were written in our own words **without the books at hand**, so check exact figures and wording in the book before quoting.
 - Two sections of *Staff Engineer* (the interviews and a reading list) deliberately have no notes.
-- Covers are plain typographic ones; publishers' artwork isn't included.
+- Covers are original clothbound designs; publishers' artwork isn't included.

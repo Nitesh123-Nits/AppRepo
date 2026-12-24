@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import io.github.nitesh123nits.bookshelf.data.BookSummary
 import io.github.nitesh123nits.bookshelf.data.Library
@@ -55,7 +56,7 @@ fun ShelfScreen(library: Library, progress: Progress, onBook: (String) -> Unit, 
         items(library.books.filter { theme.isEmpty() || it.theme == theme }, key = { it.id }) { b ->
             Column(Modifier.clickable(remember { MutableInteractionSource() }, indication = null) { onBook(b.id) }) {
                 BoxWithConstraints { Cover(b, maxWidth) }
-                Text(b.title, style = MaterialTheme.typography.titleLarge.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize * .86f), modifier = Modifier.padding(top = 14.dp))
+                Text(b.title, style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 21.5.sp), modifier = Modifier.padding(top = 14.dp))
                 Text(surnames(b.authors), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp))
                 if (done(b) > 0) Bar(done(b), total(b), Modifier.padding(top = 10.dp).fillMaxWidth())
                 else Text("${b.chapters.size} ${if (b.id == "taocp-1") "sections" else "chapters"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
