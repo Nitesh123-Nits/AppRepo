@@ -42,8 +42,8 @@ class BookshelfApiTest {
     void servesTheTwentyBooksInOrder() throws Exception {
         mvc.perform(get("/api/books")).andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(20)))
-                .andExpect(jsonPath("0.id", is("pragmatic-programmer")))
-                .andExpect(jsonPath("1.chapters", hasSize(12)));
+                .andExpect(jsonPath("$[0].id", is("pragmatic-programmer")))
+                .andExpect(jsonPath("$[1].chapters", hasSize(12)));
     }
 
     @Test
@@ -62,7 +62,7 @@ class BookshelfApiTest {
     @Test
     void searchRanksTitlesFirstAndFiltersByBook() throws Exception {
         mvc.perform(get("/api/search").param("q", "transactional sagas")).andExpect(status().isOk())
-                .andExpect(jsonPath("0.chapterTitle", is("Transactional Sagas")));
+                .andExpect(jsonPath("$[0].chapterTitle", is("Transactional Sagas")));
         JsonNode hits = body(get("/api/search").param("q", "replication").param("book", "ddia"));
         assertThat(hits).isNotEmpty().allSatisfy(h -> assertThat(h.path("bookId").asText()).isEqualTo("ddia"));
         mvc.perform(get("/api/search").param("q", "'; drop table book; --")).andExpect(status().isOk());
