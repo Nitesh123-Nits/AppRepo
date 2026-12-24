@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-21T06:06:58.246Z",
- "newThisRun": 32,
+ "generatedAt": "2026-12-24T06:31:16.060Z",
+ "newThisRun": 31,
  "sources": {
   "netflix": {
    "name": "Netflix",
@@ -14,7 +14,7 @@
    "feed": "https://www.uber.com/us/en/blog/engineering/ (listing page)",
    "ok": true,
    "fetched": 19,
-   "newStories": 2
+   "newStories": 0
   },
   "discord": {
    "name": "Discord",
@@ -42,7 +42,7 @@
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 4
+   "newStories": 7
   },
   "meta": {
    "name": "Meta",
@@ -55,8 +55,8 @@
    "name": "LinkedIn",
    "feed": "https://www.linkedin.com/blog/engineering (listing page)",
    "ok": true,
-   "fetched": 11,
-   "newStories": 0
+   "fetched": 12,
+   "newStories": 1
   },
   "slack": {
    "name": "Slack",
@@ -84,14 +84,14 @@
    "feed": "https://dropbox.tech/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 1
+   "newStories": 2
   },
   "google": {
    "name": "Google",
    "feed": "https://research.google/blog/rss/",
    "ok": true,
    "fetched": 100,
-   "newStories": 1
+   "newStories": 2
   },
   "amazon": {
    "name": "Amazon / AWS",
@@ -105,21 +105,21 @@
    "feed": "https://www.figma.com/blog/feed/atom.xml",
    "ok": true,
    "fetched": 792,
-   "newStories": 2
+   "newStories": 0
   },
   "pinterest": {
    "name": "Pinterest",
    "feed": "https://medium.com/feed/pinterest-engineering",
    "ok": true,
    "fetched": 10,
-   "newStories": 3
+   "newStories": 2
   },
   "lyft": {
    "name": "Lyft",
    "feed": "https://eng.lyft.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 6
+   "newStories": 3
   },
   "doordash": {
    "name": "DoorDash",
@@ -133,14 +133,14 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 0
+   "newStories": 1
   },
   "grab": {
    "name": "Grab",
    "feed": "https://engineering.grab.com/feed.xml",
    "ok": true,
    "fetched": 10,
-   "newStories": 4
+   "newStories": 5
   },
   "zalando": {
    "name": "Zalando",
@@ -168,10 +168,211 @@
    "feed": "https://www.datadoghq.com/blog/engineering/index.xml",
    "ok": true,
    "fetched": 100,
-   "newStories": 1
+   "newStories": 0
   }
  },
  "items": [
+  {
+   "id": "tY29tcHJlc3Npb24",
+   "company": "LinkedIn",
+   "companyId": "linkedin",
+   "title": "Scaling Self-Hosted Temporal at LinkedIn with Application-Laye...",
+   "url": "https://www.linkedin.com/blog/engineering/infrastructure/scaling-self-hosted-temporal-at-linkedin-with-application-layer-payload-compression",
+   "date": "2026-12-24",
+   "excerpt": "",
+   "categories": [
+    "Scaling"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-24",
+   "firstSeen": true
+  },
+  {
+   "id": "5hcnktcm9sbG91dA",
+   "company": "Grab",
+   "companyId": "grab",
+   "title": "Shrinking the blast radius of bad config changes: How Grab built canary rollouts",
+   "url": "https://engineering.grab.com/canary-rollout",
+   "date": "2026-12-23",
+   "excerpt": "Introduction A product configuration change can be as impactful as a code deployment, and at Grab we make a lot of them. GrabX, our central product configuration management platform, serves 24,027 active configurations and processes roughly 634 changes per day. The appeal is obvious: a team can change live product behaviour in minutes without shipping code. The asymmetry is the problem. Code goes through Continuous…",
+   "categories": [
+    "Incident",
+    "New System",
+    "Scaling",
+    "Infrastructure"
+   ],
+   "score": 10,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "YWdncmVnYXRpb24v",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+   "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+   "date": "2026-12-23",
+   "excerpt": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater",
+   "categories": [
+    "Scaling",
+    "AI / ML"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "JlaWduLWNsb3VkLw",
+   "company": "Amazon / AWS",
+   "companyId": "amazon",
+   "title": "Building partition-aware infrastructure as code for the AWS European Sovereign Cloud",
+   "url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/",
+   "date": "2026-12-23",
+   "excerpt": "Build one CDK or Terraform codebase and one pipeline that deploy the same workload to AWS Regions and to the AWS European Sovereign Cloud. This post covers four principles for partition-aware infrastructure as code and introduces esc-preflight, an open source CLI that scans your templates, CDK assembly, or Terraform plan before you",
+   "categories": [
+    "New System",
+    "Infrastructure"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "JveC13aXRoLW1jcA",
+   "company": "Dropbox",
+   "companyId": "dropbox",
+   "title": "Shaping how AI tools save files: Building the MCP upload standard with Claude",
+   "url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp",
+   "date": "2026-12-23",
+   "excerpt": "How Dropbox helped shape a draft standard for saving files from AI apps, put it to work with Claude, and proposed a way to make large uploads more",
+   "categories": [
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "uLXN0dW4tdHVybi8",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "How we built UDP flood protection for Cloudflare Realtime",
+   "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+   "date": "2026-12-22",
+   "excerpt": "Cloudflare Realtime powers global, high-performance real-time products. After a traffic burst caused an incident in 2025, we built our own anti-DoS protection using eBPF socket filters at the",
+   "categories": [
+    "Incident",
+    "New System",
+    "Scaling",
+    "Infrastructure"
+   ],
+   "score": 10,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "iZXItYXR0YWNrcy8",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+   "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "date": "2026-12-22",
+   "excerpt": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block",
+   "categories": [
+    "Incident",
+    "Infrastructure",
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 9,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "9ub21vdXMtd2FmLw",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Introducing Autonomous WAF: The attack is in the pattern",
+   "url": "https://blog.cloudflare.com/autonomous-waf/",
+   "date": "2026-12-22",
+   "excerpt": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them. It’s available in closed beta and will be an optional feature of Cloudflare",
+   "categories": [
+    "New System",
+    "AI / ML",
+    "Security"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "xlLXNob3BwaW5nLw",
+   "company": "Google",
+   "companyId": "google",
+   "title": "Embedding-free topic discovery in Google Shopping",
+   "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+   "date": "2026-12-22",
+   "excerpt": "Machine",
+   "categories": [
+    "AI / ML",
+    "Security"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "RlLWxpbWl0aW5nLw",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Introducing global rate limiting",
+   "url": "https://blog.cloudflare.com/global-rate-limiting/",
+   "date": "2026-12-21",
+   "excerpt": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrificing",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 7,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "cnlwdG9ncmFwaHkv",
+   "company": "Meta",
+   "companyId": "meta",
+   "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
+   "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+   "date": "2026-12-21",
+   "excerpt": "We are accelerating our transition from classical-only public-key cryptography to vetted post-quantum protection. Recent AI-assisted cryptanalysis has made progress on the estimated security margins of current encryption standards, and it makes sense for us to accelerate our transition in order to make sure our systems and users are secure for the long term. We plan [...] Read More... The post Accelerating Meta’s…",
+   "categories": [
+    "Migration",
+    "Security"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "vbS1naXQtMi05OC8",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "Highlights from Git 2.98",
+   "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+   "date": "2026-12-21",
+   "excerpt": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0. The post Highlights from Git 2.98 appeared first on The GitHub Blog",
+   "categories": [
+    "New System",
+    "Scaling"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-24"
+  },
   {
    "id": "UyMTkyMmFiN2M1Nw",
    "company": "Lyft",
@@ -182,26 +383,9 @@
    "excerpt": "Senior Staff Software Engineer Rakesh Kumar walks through how Lyft keeps marketplace data fresh to the minute for its ML models. Pricing, ETAs and matching all depend on what is happening in the marketplace right now. Data that is even a few minutes old can lead to worse decisions. Rakesh walked through how Lyft keeps up with host Demetrios Brinkmann. 🎧 Listen to the episode on MLOps Community (aired Jul 25, 2025)…",
    "categories": [
     "New System",
-    "Scaling",
     "AI / ML"
    ],
-   "score": 6,
-   "summary": null,
-   "addedAt": "2026-12-21"
-  },
-  {
-   "id": "YmY0MzFlNTQ3MGM5",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Inside Lyft’s Driver team: data science where time and place are everything",
-   "url": "https://eng.lyft.com/what-its-really-like-to-do-data-science-on-lyft-s-driver-team-desmond-chan-on-mavens-of-data-bf431e5470c9",
-   "date": "2026-12-21",
-   "excerpt": "Data science manager Desmond Chan talks candidly about building data products when location and time are at the center of everything. Every Lyft ride happens at a specific place and a specific time. That makes the data behind the driver experience hard to work with, and it shapes how the team is built. Desmond talked through how the team works with host Kristen Kehrer. 🎧 Watch the episode on Mavens of Data In this…",
-   "categories": [
-    "New System",
-    "Scaling"
-   ],
-   "score": 5,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-21"
   },
@@ -238,6 +422,21 @@
    "summary": null,
    "addedAt": "2026-12-21",
    "firstSeen": true
+  },
+  {
+   "id": "YmY0MzFlNTQ3MGM5",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "What it’s really like on Lyft’s Driver team (aired Feb 26, 2026)",
+   "url": "https://eng.lyft.com/what-its-really-like-to-do-data-science-on-lyft-s-driver-team-desmond-chan-on-mavens-of-data-bf431e5470c9",
+   "date": "2026-12-21",
+   "excerpt": "Data science manager Desmond Chan talks candidly about building data products when location and time are at the center of everything. Every Lyft ride happens at a specific place and a specific time. That makes the data behind the driver experience hard to work with, and it shapes how the team is built. Desmond talked through how the team works with host Kristen Kehrer. 🎧 Watch the episode on Mavens of Data In this…",
+   "categories": [
+    "Scaling"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-24"
   },
   {
    "id": "3OWZmYTUyMzk3MDk",
@@ -284,7 +483,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "cnBraS1vdXRhZ2Uv",
@@ -483,7 +682,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "YWM2YTFhYTIyMWI3",
@@ -498,7 +697,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "A5YTgzNWQ2MzM1YQ",
@@ -534,7 +733,7 @@
    ],
    "score": 6,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "bWEtcGxhdGZvcm0v",
@@ -602,7 +801,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "5LWRpc2NvdmVyeS8",
@@ -618,7 +817,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "2aWJlLWNvZGluZy8",
@@ -786,7 +985,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "seXRpY3MtYWdlbnQ",
@@ -803,7 +1002,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "UtcnVtLXphcmF6Lw",
@@ -836,7 +1035,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "uZWVyaW5nL3J1c3Q",
@@ -890,23 +1089,6 @@
    "addedAt": "2026-12-10"
   },
   {
-   "id": "cmQtdGhlLWNvc3Qv",
-   "company": "GitHub",
-   "companyId": "github",
-   "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-   "date": "2026-12-07",
-   "excerpt": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among coding agents, at one-third the cost appeared first on The GitHub Blog",
-   "categories": [
-    "New System",
-    "Database",
-    "AI / ML"
-   ],
-   "score": 5,
-   "summary": null,
-   "addedAt": "2026-12-10"
-  },
-  {
    "id": "iNWYzZTgzOGI1NmQ",
    "company": "Netflix",
    "companyId": "netflix",
@@ -921,7 +1103,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "MWQ1ODhiNzcyZjFl",
@@ -938,7 +1120,23 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "cmQtdGhlLWNvc3Qv",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+   "date": "2026-12-07",
+   "excerpt": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among coding agents, at one-third the cost appeared first on The GitHub Blog",
+   "categories": [
+    "New System",
+    "Database"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-10"
   },
   {
    "id": "c2VuZGluZy1sZXNz",
@@ -955,7 +1153,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "bW9yeS1zZWFyY2gv",
@@ -990,22 +1188,6 @@
    "addedAt": "2026-12-04"
   },
   {
-   "id": "VhbnR1bS1sZWFwLw",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-   "url": "https://blog.cloudflare.com/project-quantum-leap/",
-   "date": "2026-12-03",
-   "excerpt": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to",
-   "categories": [
-    "Migration",
-    "Security"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-04"
-  },
-  {
    "id": "LWRldmVsb3BlcnMv",
    "company": "Google",
    "companyId": "google",
@@ -1019,7 +1201,22 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "VhbnR1bS1sZWFwLw",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "date": "2026-12-03",
+   "excerpt": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to",
+   "categories": [
+    "Migration"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-04"
   },
   {
    "id": "nL3RyZWV3YWxrZXI",
@@ -1088,23 +1285,6 @@
    "addedAt": "2026-12-04"
   },
   {
-   "id": "LWFlZ2lzLTEyOGwv",
-   "company": "Meta",
-   "companyId": "meta",
-   "title": "Using AI to Expand the Cryptanalytic Frontiers of AEGIS-128L",
-   "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
-   "date": "2026-12-02",
-   "excerpt": "We used AI to take a sharper measure of the safety margin of AEGIS-128L, a fast industry-standard cipher. We beat the best published cryptanalysis results on two distinct fronts: Our attacks went further into the cipher than earlier published work, and they needed only a tiny fraction of the data. The key insight was surprisingly [...] Read More... The post Using AI to Expand the Cryptanalytic Frontiers of…",
-   "categories": [
-    "Infrastructure",
-    "AI / ML",
-    "Security"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-21"
-  },
-  {
    "id": "vZi10aGUtY29kZS8",
    "company": "GitHub",
    "companyId": "github",
@@ -1119,22 +1299,6 @@
    "score": 3,
    "summary": null,
    "addedAt": "2026-12-04"
-  },
-  {
-   "id": "tY2xvdWRmbGFyZS8",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "Varlock is joining Cloudflare",
-   "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
-   "date": "2026-12-02",
-   "excerpt": "Varlock is joining Cloudflare to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and AI",
-   "categories": [
-    "Architecture",
-    "Security"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-21"
   },
   {
    "id": "ZS13aXRoLXNwYXJr",
@@ -1200,7 +1364,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "VyaW5nL3dlYm1jcA",
@@ -1316,7 +1480,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -1364,23 +1528,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-21"
-  },
-  {
-   "id": "LWNsb3VkZmxhcmUv",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "Probing DNS at Cloudflare",
-   "url": "https://blog.cloudflare.com/probing-dns-at-cloudflare/",
-   "date": "2026-11-23",
-   "excerpt": "At Cloudflare we’ve built tools to enable teams to extend our internal testing framework and build test tooling for networking protocols. This is the story of how this was used for",
-   "categories": [
-    "Scaling",
-    "Infrastructure"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "pb24tYmxvZ3Bvc3Q",
@@ -1395,6 +1543,21 @@
     "Architecture"
    ],
    "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "LWNsb3VkZmxhcmUv",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Probing DNS at Cloudflare",
+   "url": "https://blog.cloudflare.com/probing-dns-at-cloudflare/",
+   "date": "2026-11-23",
+   "excerpt": "At Cloudflare we’ve built tools to enable teams to extend our internal testing framework and build test tooling for networking protocols. This is the story of how this was used for",
+   "categories": [
+    "Infrastructure"
+   ],
+   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1559,7 +1722,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "haS10cmFpbmluZy8",
@@ -1723,7 +1886,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-21"
+   "addedAt": "2026-12-24"
   },
   {
    "id": "aW5nLXF1ZXBheGEv",
@@ -1876,23 +2039,6 @@
    "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
-  },
-  {
-   "id": "EwM2JlYzJhYmM4Mw",
-   "company": "Pinterest",
-   "companyId": "pinterest",
-   "title": "Safe and Efficient Multi-Epoch Embedding Training",
-   "url": "https://medium.com/pinterest-engineering/safe-and-efficient-multi-epoch-embedding-training-103bec2abc83",
-   "date": "2026-11-06",
-   "excerpt": "Authors: Shruthi Hariharan | Machine Learning Engineer II; Konish Dutta | Machine Learning Engineer II; Abhinav Naikawadi | Sr. Machine Learning Engineer; Zhihua Zhang | Machine Learning Engineer II; Rakshita Nagalla | Sr. Machine Learning Engineer; Kousik Rajesh* | Machine Learning Engineer II; Matt Lawhon | Staff Machine Learning Engineer Tags: Machine Learning, Infrastructure, Recommendation Systems Content…",
-   "categories": [
-    "Scaling",
-    "Architecture",
-    "AI / ML"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-21"
   },
   {
    "id": "tZGVsZWdhdGlvbi8",
