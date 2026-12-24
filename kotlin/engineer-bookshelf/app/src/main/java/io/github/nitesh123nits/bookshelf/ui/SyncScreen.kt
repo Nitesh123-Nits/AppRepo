@@ -2,7 +2,6 @@ package io.github.nitesh123nits.bookshelf.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -20,8 +19,8 @@ fun SyncScreen(session: Session?, state: SyncState, onSignIn: (Boolean, String, 
     var server by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }          // not saved to instance state
-    val shape = RoundedCornerShape(6.dp)
-    Column(Modifier.verticalScroll(rememberScrollState()).imePadding().padding(20.dp).widthIn(max = 560.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    val shape = Corner
+    Column(Modifier.verticalScroll(rememberScrollState()).imePadding().padding(horizontal = 22.dp, vertical = 26.dp).widthIn(max = 560.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Sync between devices", style = MaterialTheme.typography.headlineLarge)
         Text("Everything works without an account; progress is kept on this phone. To share it with the web app, run the Bookshelf server and sign in here and there.")
         if (session != null) {
@@ -32,10 +31,10 @@ fun SyncScreen(session: Session?, state: SyncState, onSignIn: (Boolean, String, 
             }
         } else {
             OutlinedTextField(server, { server = it }, Modifier.fillMaxWidth(), label = { Text("Server address") }, placeholder = { Text("https://bookshelf.example.com") },
-                singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
-            OutlinedTextField(email, { email = it }, Modifier.fillMaxWidth(), label = { Text("Email") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
+                singleLine = true, shape = shape, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
+            OutlinedTextField(email, { email = it }, Modifier.fillMaxWidth(), label = { Text("Email") }, singleLine = true, shape = shape, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
             OutlinedTextField(password, { password = it }, Modifier.fillMaxWidth(), label = { Text("Password") }, supportingText = { Text("At least 8 characters") },
-                singleLine = true, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
+                singleLine = true, shape = shape, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
             val ready = !state.busy && server.isNotBlank() && email.isNotBlank() && password.length >= 8
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button({ onSignIn(false, server, email, password) }, enabled = ready, shape = shape) { Text("Sign in and sync") }

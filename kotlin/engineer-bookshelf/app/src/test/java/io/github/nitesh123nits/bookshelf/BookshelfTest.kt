@@ -1,6 +1,8 @@
 package io.github.nitesh123nits.bookshelf
 
+import androidx.compose.ui.graphics.vector.PathParser
 import io.github.nitesh123nits.bookshelf.data.*
+import io.github.nitesh123nits.bookshelf.ui.surnames
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -16,6 +18,18 @@ class BookshelfTest {
     @Test fun `the packaged notes match the models`() {
         assertEquals(20, books.size)
         assertEquals(library.books.map { b -> b.chapters.map { it.id } }, books.map { b -> b.chapters.map { it.id } })
+    }
+
+    @Test fun `every chapter with notes has its longer explanation`() {
+        assertEquals(emptyList<String>(), books.flatMap { b -> b.chapters.filter { it.unavailable.isEmpty() && it.depth.size < 2 }.map { "${b.id} ${it.no}" } })
+    }
+
+    @Test fun `every cover drawing can be parsed`() = library.books.forEach { assertTrue(it.id, PathParser().parsePathString(it.motif).toNodes().size > 3) }
+
+    @Test fun `covers name one or two authors`() {
+        assertEquals("Hunt and Thomas", surnames("Andrew Hunt, David Thomas"))
+        assertEquals("Brooks", surnames("Frederick P. Brooks, Jr."))
+        assertEquals("Cormen and others", surnames("Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein"))
     }
 
     @Test fun `search ranks a chapter about the subject first`() {

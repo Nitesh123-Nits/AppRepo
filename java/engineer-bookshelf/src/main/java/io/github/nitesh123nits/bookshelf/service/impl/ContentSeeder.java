@@ -23,7 +23,7 @@ import java.util.StringJoiner;
 public class ContentSeeder implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(ContentSeeder.class);
     private static final List<String> SEARCHED = List.of(
-            "summary", "concepts", "principles", "examples", "realWorld", "takeaways", "questions", "revision");
+            "summary", "depth", "concepts", "principles", "examples", "realWorld", "takeaways", "questions", "revision");
 
     private final ContentRepository repository;
     private final ObjectMapper json;

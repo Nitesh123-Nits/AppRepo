@@ -54,7 +54,9 @@ export function problems(book) {
   for (const c of book.chapters) {
     if (c.unavailable) continue;
     const need = (k, min) => { if (c[k].length < min) out.push(`${book.id} ch ${c.no}: ${k} has ${c[k].length}, needs ${min}`); };
-    need('summary', 1); need('concepts', 3); need('principles', 2); need('examples', 1); need('realWorld', 1); need('takeaways', 2); need('questions', 2); need('revision', 2);
+    need('summary', 1); need('depth', 2);
+    const words = c.depth.join(' ').split(/\s+/).length; if (words < 75) out.push(`${book.id} ch ${c.no}: depth has ${words} words, needs 75`);
+    need('concepts', 3); need('principles', 2); need('examples', 1); need('realWorld', 1); need('takeaways', 2); need('questions', 2); need('revision', 2);
     for (const d of c.diagrams) if (!d.rows.length) out.push(`${book.id} ch ${c.no}: empty diagram`);
   }
   return out;

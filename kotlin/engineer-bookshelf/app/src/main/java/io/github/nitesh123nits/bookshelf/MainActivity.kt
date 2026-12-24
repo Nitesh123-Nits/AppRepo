@@ -2,9 +2,15 @@ package io.github.nitesh123nits.bookshelf
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
@@ -18,6 +24,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -33,7 +40,8 @@ import io.github.nitesh123nits.bookshelf.ui.*
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // the bar behind the status icons is always a dark cloth colour, so the icons stay light
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContent { BookshelfTheme { BookshelfApp() } }
     }
 }
@@ -59,13 +67,17 @@ private fun BookshelfApp(model: BookshelfViewModel = viewModel()) {
 
     Scaffold(
         topBar = {
-            if (inBook) TopAppBar(
-                title = { Text(library.books.find { it.id == entry?.arguments?.getString("bookId") }?.title.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
+            val open = library.books.find { it.id == entry?.arguments?.getString("bookId") }
+            if (inBook && open != null) TopAppBar(
+                modifier = Modifier.cloth(bookColor(open.color)),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent, navigationIconContentColor = Foil, titleContentColor = Ivory),
+                title = { if (route != "book/{bookId}") Text(open.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
                 navigationIcon = { IconButton({ nav.popBackStack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
             )
+            else Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(Green))
         },
         bottomBar = {
-            NavigationBar {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
                 Tab.entries.forEach { tab ->
                     NavigationBarItem(
                         selected = route == tab.route || (inBook && tab == Tab.Shelf),
@@ -77,6 +89,10 @@ private fun BookshelfApp(model: BookshelfViewModel = viewModel()) {
                             }
                         },
                         icon = { Icon(tab.icon, null) }, label = { Text(tab.label) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.secondary, selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                        ),
                     )
                 }
             }

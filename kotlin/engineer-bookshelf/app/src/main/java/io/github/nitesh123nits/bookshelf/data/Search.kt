@@ -5,7 +5,7 @@ data class Hit(val bookId: String, val bookTitle: String, val color: String, val
 /** Same rules as the web app: every word must occur; titles outrank concept names, which outrank the text. */
 class SearchIndex(books: List<Book>) {
     private class Doc(val book: Book, val chapter: Chapter) {
-        val pieces = (chapter.summary + chapter.concepts.map { "${it.name}: ${it.text}" } + chapter.principles + chapter.examples +
+        val pieces = (chapter.summary + chapter.depth + chapter.concepts.map { "${it.name}: ${it.text}" } + chapter.principles + chapter.examples +
             chapter.realWorld + chapter.takeaways + chapter.questions.map { "${it.q} ${it.a}" } + chapter.revision + chapter.code.map { it.title })
             .map { it.replace("`", "").replace("**", "") }
         val title = "${chapter.title} ${book.title}".lowercase()
