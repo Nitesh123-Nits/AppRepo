@@ -4,7 +4,8 @@
 @authors Andrew Hunt, David Thomas
 @edition 1st edition, 1999
 @count 8
-@color #1f2a24
+@color #1c4435
+@theme Craft
 @source https://informit.com/store/pragmatic-programmer-from-journeyman-to-master-9780201616224
 @about Forty-six short topics in eight chapters on how working programmers think, choose tools, design for change and run projects.
 # 1 | A Pragmatic Philosophy

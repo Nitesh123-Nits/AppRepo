@@ -4,7 +4,8 @@
 @authors Martin Fowler, with Kent Beck
 @edition 2nd edition, 2018
 @count 12
-@color #7a1f22
+@color #1c4435
+@theme Craft
 @source https://www.oreilly.com/library/view/refactoring-improving-the/9780134757681
 @about A worked example, the principles, the smells, and a catalogue of small behaviour-preserving steps. The book uses JavaScript; the examples here use Java.
 # 1 | Refactoring: A First Example

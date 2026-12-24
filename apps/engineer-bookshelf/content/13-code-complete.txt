@@ -4,7 +4,8 @@
 @authors Steve McConnell
 @edition 2nd edition, 2004
 @count 35
-@color #5b6169
+@color #1c4435
+@theme Craft
 @source https://www.oreilly.com/library/view/code-complete-2nd/0735619670/
 @about Everything about construction: design in the small, routines, variables, control structures, quality, tuning and craftsmanship, backed by research data.
 ## Part I. Laying the Foundation

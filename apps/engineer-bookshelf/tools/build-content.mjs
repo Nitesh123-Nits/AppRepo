@@ -4,18 +4,22 @@
 // node tools/build-content.mjs --check  fail if the committed files are stale
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { parseBook, problems } from './parse.mjs';
+import { motifs } from './motifs.mjs';
+import { addDepth, parseBook, problems } from './parse.mjs';
 const src = new URL('../content/', import.meta.url), out = new URL('../public/content/', import.meta.url);
-const words = c => JSON.stringify([c.summary, c.concepts, c.principles, c.examples, c.realWorld, c.code, c.takeaways, c.questions, c.revision]).split(/\s+/).length;
+const words = c => JSON.stringify([c.summary, c.depth, c.concepts, c.principles, c.examples, c.realWorld, c.code, c.takeaways, c.questions, c.revision]).split(/\s+/).length;
 const files = new Map(), books = [], errors = [];
 for (const f of readdirSync(src).filter(f => /^\d\d-.*\.txt$/.test(f)).sort()) {
   const b = parseBook(readFileSync(new URL(f, src), 'utf8'), f);
+  const extra = new URL(`depth/${f.slice(0, 2)}.txt`, src);
+  if (existsSync(extra)) errors.push(...addDepth(b, readFileSync(extra, 'utf8')));
   errors.push(...problems(b));
+  if (!motifs[b.id]) errors.push(`${b.id}: no cover drawing`);
   if (Number(b.count) !== b.chapters.length) errors.push(`${b.id}: expected ${b.count} chapters`);
   const position = Number(f.slice(0, 2));
   const chapters = b.chapters.map(c => ({ id: c.no.toLowerCase().replace(/[^a-z0-9]+/g, '-'), ...c, minutes: Math.max(1, Math.round(words(c) / 170)) }));
   if (new Set(chapters.map(c => c.id)).size !== chapters.length) errors.push(`${b.id}: duplicate chapter ids`);
-  const meta = { id: b.id, position, title: b.title, subtitle: b.subtitle, authors: b.authors, edition: b.edition, about: b.about, color: b.color, source: b.source };
+  const meta = { id: b.id, position, title: b.title, subtitle: b.subtitle, authors: b.authors, edition: b.edition, about: b.about, color: b.color, theme: b.theme, motif: motifs[b.id], source: b.source };
   books.push({ ...meta, chapters: chapters.map(({ id, no, title, part, minutes, unavailable }) => ({ id, no, title, part, minutes, hasNotes: !unavailable })) });
   files.set(`books/${b.id}.json`, JSON.stringify({ ...meta, chapters }));
 }

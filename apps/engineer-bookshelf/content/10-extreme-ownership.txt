@@ -4,7 +4,8 @@
 @authors Jocko Willink, Leif Babin
 @edition Edition with new foreword and Q&A section, 2017
 @count 12
-@color #3a0f0f
+@color #493722
+@theme People and leadership
 @source https://www.obalkyknih.cz/file/toc/1014659/pdf
 @about Leadership principles. Each chapter in the book has a combat story, the principle, and a business application; these notes concentrate on the principle and apply it to engineering.
 ## Part I. The War Within

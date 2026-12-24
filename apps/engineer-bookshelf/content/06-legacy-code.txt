@@ -4,7 +4,8 @@
 @authors Michael C. Feathers
 @edition 1st edition, 2004
 @count 25
-@color #a5641a
+@color #1c4435
+@theme Craft
 @source https://oreilly.com/library/view/-/0131177052
 @about Seams, characterisation tests and dependency-breaking techniques for code that has no tests.
 ## Part I. The Mechanics of Change

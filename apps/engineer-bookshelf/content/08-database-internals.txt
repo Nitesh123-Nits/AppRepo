@@ -4,7 +4,8 @@
 @authors Alex Petrov
 @edition 1st edition, 2019
 @count 14
-@color #2f6b4a
+@color #1d3048
+@theme Architecture and data
 @source https://www.oreilly.com/library/view/-/9781492040330
 @about Storage engines in the first half (B-trees, recovery, LSM trees) and distributed algorithms in the second (failure detection, replication, consensus).
 ## Part I. Storage Engines

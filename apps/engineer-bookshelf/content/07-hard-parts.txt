@@ -4,7 +4,8 @@
 @authors Neal Ford, Mark Richards, Pramod Sadalage, Zhamak Dehghani
 @edition 1st edition, 2021
 @count 15
-@color #8a5a12
+@color #1d3048
+@theme Architecture and data
 @source https://www.oreilly.com/library/view/software-architecture-the/9781492086888
 @about How to pull a system apart, how to put distributed workflows back together, and how to analyse trade-offs where no best practice exists.
 # 1 | What Happens When There Are No "Best Practices"?

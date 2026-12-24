@@ -35,13 +35,13 @@ export function App() {
   const hash = useHash();
   const route = useMemo(() => parseRoute(hash), [hash]);
   const lib = useLoad<Library>(loadLibrary, 'library');
-  useEffect(() => { scrollTo(0, 0); }, [hash]);
+  useEffect(() => { scrollTo({ top: 0, behavior: 'instant' }); }, [hash]);
 
   const nav = (view: string, link: string, label: string) => <a href={link} aria-current={route.view === view ? 'page' : undefined}>{label}</a>;
   return <>
     <header className="top"><nav className="wrap" aria-label="Main">
-      <a className="brand" href={href.shelf}>Engineer’s bookshelf</a>
-      <span className="links">{nav('search', href.search, 'Search')}{nav('saved', href.saved, 'Saved')}{SYNC_ENABLED && nav('sync', href.sync, 'Sync')}</span>
+      <a className="brand" href={href.shelf}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.2 5.2l3.8-1 3.6 14.6-3.8 1z" /></svg>Bookshelf</a>
+      <span className="links">{nav('shelf', href.shelf, 'Library')}{nav('search', href.search, 'Search')}{nav('saved', href.saved, 'Saved')}{SYNC_ENABLED && nav('sync', href.sync, 'Sync')}</span>
     </nav></header>
     <main>{!lib.data ? <Pending {...lib} /> : (() => {
       switch (route.view) {

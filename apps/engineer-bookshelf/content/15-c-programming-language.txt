@@ -4,7 +4,8 @@
 @authors Brian W. Kernighan, Dennis M. Ritchie
 @edition 2nd edition, 1988
 @count 8
-@color #1d5fa8
+@color #5a2029
+@theme Foundations
 @source https://informit.com/store/c-programming-language-9780131103627
 @about The compact original text on C, from a first program to a storage allocator. Examples here are original and written for a modern compiler.
 # 1 | A Tutorial Introduction

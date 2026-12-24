@@ -9,7 +9,7 @@ export const terms = (query: string) => query.toLowerCase().split(/[^\p{L}\p{N}+
 export function buildIndex(books: Book[]): Doc[] {
   return books.flatMap(book => book.chapters.filter(c => !c.unavailable).map(chapter => {
     const pieces = [
-      ...chapter.summary, ...chapter.concepts.map(c => `${c.name}: ${c.text}`), ...chapter.principles, ...chapter.examples,
+      ...chapter.summary, ...chapter.depth, ...chapter.concepts.map(c => `${c.name}: ${c.text}`), ...chapter.principles, ...chapter.examples,
       ...chapter.realWorld, ...chapter.takeaways, ...chapter.questions.map(q => `${q.q} ${q.a}`), ...chapter.revision,
       ...chapter.code.map(c => c.title),
     ].map(plain);

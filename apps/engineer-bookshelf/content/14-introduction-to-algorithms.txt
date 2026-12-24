@@ -4,7 +4,8 @@
 @authors Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein
 @edition 4th edition, 2022
 @count 35
-@color #8c2338
+@color #5a2029
+@theme Foundations
 @source https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/4e_toc.pdf
 @about Design and analysis of algorithms with proofs. The book uses pseudocode; the implementations here are original Java.
 ## Part I. Foundations
