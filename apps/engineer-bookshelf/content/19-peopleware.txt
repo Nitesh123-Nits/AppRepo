@@ -1,0 +1,779 @@
+@id peopleware
+@title Peopleware
+@subtitle Productive Projects and Teams
+@authors Tom DeMarco, Timothy Lister
+@edition 3rd edition, 2013
+@count 40
+@color #7d1a1a
+@source https://www.oreilly.com/library/view/peopleware-productive-projects/9780133440706/
+@about Short essays arguing that the main problems of software work are sociological. Chapters are brief in the book, so these notes are too.
+## Part I. Managing the Human Resource
+# 1 | Somewhere Today, a Project Is Failing
+S: The authors collected data on hundreds of projects. Many failed, and in most of those there wasn't a single technological reason. The major problems of our work are not so much technological as sociological in nature.
+C: The failure data :: About 15% of projects came to nothing; for those over 25 work-years, a quarter. Participants cited "politics", which on inspection meant relations between people.
+C: Sociology, not technology :: Communication, staffing, disenchantment, motivation and turnover.
+C: The high-tech illusion :: We believe we're in high tech, but most of us apply others' results. We're in the human communication business.
+C: Why managers miss it :: They were trained in technical work and do what they know, not what matters most.
+P: Look at the people side first when a project is in trouble.
+P: Managers must spend their time on what's hard, not on what's familiar.
+E: A manager with a stuck project reviews its architecture for the third time. The two leads haven't spoken properly for a month. Everyone knows, nobody mentions it.
+R: In a postmortem, add the question: "Which conversation didn't happen, and why?"
+D: Where projects fail
+| Technology -> Rarely the cause
+| Communication, motivation, turnover -> Usual cause
+K: Sociology dominates technology in most failures.
+Q: Why do software projects fail? :: Usually unclear goals, poor communication, unrealistic dates and lost people. Technical causes exist, but often reflect these.
+Q: How do you find people problems early? :: Regular one-to-ones, seeing who avoids whom, turnover and sick leave, and questions that go unanswered.
+N: Politics = sociology.
+K: We work in the communication business.
+N: Easy tasks attract managers.
+# 2 | Make a Cheeseburger, Sell a Cheeseburger
+S: Production thinking (squeeze out error, standardise, treat people as interchangeable, don't experiment) works for fast food and harms thinking work.
+C: A quota for errors :: Making mistakes is part of design. A climate which doesn't allow error makes people defensive.
+C: Management by kicking :: You can't make people think by pressure. Work gets done because they're interested.
+C: The people store :: Treating people as identical parts. A natural manager knows that uniqueness makes projects lively.
+C: Steady state is dead :: A project's purpose is to end. The catalyst, someone who helps a team to come together, is worth two who merely work.
+C: No time to think about the job :: Only doing, with no time for planning, investigating new methods, training or estimating.
+P: Encourage some errors and ask which dead ends people explored.
+P: Leave time for thinking.
+E: A colleague with average output joins a team, and everyone delivers more. Measured by tickets, she'd be first to be let go.
+R: Reserve a part of each iteration for exploration, and review failed experiments without blame.
+D: Two kinds of work
+| Production -> Remove variation
+| Development -> Variation and error are how you learn
+K: Factory rules harm development.
+K: Catalysts are undervalued.
+Q: How should managers treat mistakes? :: As information. Ask what was learned and fix the system. Repeated careless ones are a different conversation.
+Q: What is a catalyst? :: Someone whose presence makes the group work better, through humour, connections or calm.
+N: Error quota.
+N: 40 hours doing, 0 thinking = trouble.
+# 3 | Vienna Waits for You
+S: Real people have a life outside work, and one life to live. "Spanish theory" management extracts more from people through unpaid overtime. True productivity means more value per hour and must count the cost of losing people.
+C: Spanish theory and English theory :: Extracting a fixed value versus creating it by ingenuity.
+C: Overtime :: For salaried workers a sprint may help at the end, but is followed by "undertime". Over a long period it gives nothing.
+C: Workaholics :: They realise one day that they've sacrificed something more important, and are lost to you.
+C: Productivity rightly defined :: Benefit divided by cost, including replacement of those who burnt out.
+C: Pressure :: People under time pressure don't work better, they work faster, and pay with quality and satisfaction.
+P: Count turnover in any claim of productivity.
+P: Long overtime isn't free.
+E: A team does 60-hour weeks for four months and meets the date. Three of eight leave. Replacement takes nine months, and the next release is late.
+R: Watch on-call load and weekend deployments as sustained overtime in disguise.
+D: Overtime account
+| Extra hours -> Later undertime -> No net gain
+| Extra hours for months -> Burnout and exit -> Net loss
+K: More hours isn't more output for long.
+K: People will choose their lives in the end.
+Q: Your team is asked to work weekends for a month. What do you say? :: Show the expected effects, offer scope cuts, limit it to a short time with compensation, and address the cause.
+Q: How do you define productivity? :: Value delivered over total cost, including quality and turnover, not hours or lines.
+N: Overtime ↔ undertime.
+N: Benefit ÷ total cost.
+# 4 | Quality—If Time Permits
+S: People tie self-esteem to the quality of what they make. Forcing them to deliver under their own standard hurts them, while the market may accept less. Builders' standards, higher than users', in the end increase productivity.
+C: Emotion :: The strongest emotions at work appear when self-esteem is threatened, and quality is close to it.
+C: Flight from excellence :: Letting the buyer set standards is called market sense. Allowed for long, it loses customers and good staff.
+C: Quality is free, but :: Only for those who're willing to pay heavily for it. If asked how much they'd spend, zero is what they get.
+C: Power of veto :: At some Japanese companies, such as Hitachi Software, the team can refuse to release.
+P: Quality far beyond what the user requires is a means to higher productivity.
+P: Give the makers a say on release.
+E: Engineers told to ship with known faults do so once. The second time they update their CVs.
+R: Error budgets give a team an agreed veto: when spent, reliability comes before features.
+D: Quality and productivity
+| Builders set the standard -> Pride -> Fewer defects -> Less rework -> Higher productivity
+K: Quality belongs to self-respect.
+K: Cutting quality costs later speed and staff.
+Q: Management wants to skip testing for a date. Your answer? :: Name the risk in numbers, offer a smaller scope at full quality, and if they decide otherwise make it a recorded, time-limited exception.
+Q: Isn't this perfectionism? :: No. Scope can be reduced by business needs. What's delivered should meet a standard the makers can stand behind.
+N: Builder's standard > market's.
+N: Team veto.
+# 5 | Parkinson's Law Revisited
+S: "Work expands to fill the time allotted" isn't a law for your people. It was a joke about bureaucracy. Treating staff as if they waste time destroys motivation, and data show that projects without estimates were the most productive.
+C: Parkinson's evidence :: He was a humorist and gave none.
+C: Your people :: They don't want to waste their lives on slow work. If they do, the reason lies elsewhere: lack of confidence or not being part of the team.
+C: The data :: Jeffery and Lawrence's studies: estimates by programmers did better than by supervisors, those by a systems analyst better still, and with no estimate best.
+C: Variation :: Organisational busy work does expand, but that's another matter.
+P: Don't set impossible dates to make people work.
+P: Bad estimates demotivate.
+E: A date invented by the boss is a third of what's needed. The team knows, stops trying to reach it, and loses trust in all later dates.
+R: Use deadlines when there's an external reason, and tell the reason.
+D: Who estimated, and productivity
+| Supervisor -> Lowest
+| Programmer -> Higher
+| Systems analyst -> Higher still
+| No estimate -> Highest
+K: Pressure by date is a poor motivator.
+K: Trust in dates is easily lost.
+Q: Do people need deadlines? :: They need purpose, priorities and real constraints. Artificial dates work once or twice and then lose credibility.
+Q: Who should estimate? :: Those who do the work, or an experienced neutral person, from past data. Not whoever wants a certain answer.
+N: Parkinson ≠ people.
+N: No estimate was best.
+# 6 | Laetrile
+S: Laetrile was a useless substance sold as a cancer cure. Desperate managers buy equal cures for productivity. The chapter lists seven false hopes and states the manager's real job.
+C: Seven sirens :: There's a new trick you've missed; others are getting gains of 100% or more; technology moves so fast you're being passed; changing languages gives huge gains; automate everything because of the backlog; put your people under pressure; automate away the staff.
+C: Backlog :: Much of it is work with little value. That's why it's waiting.
+C: What management is :: The manager's function isn't to make people work but to make it possible for people to work.
+P: Be suspicious of simple cures.
+P: Remove obstacles; that's the main lever.
+E: A tool promises tenfold output. The team spends 20% of its time coding, so even infinitely fast coding gives at most 25% more.
+R: Evaluate AI assistants likewise: measure lead time and quality end to end over some months, not demonstrations.
+D: Manager's job
+| Make people work -> Resistance
+| Make it possible to work -> Productivity
+K: No magic exists, but many ordinary improvements do.
+K: Enabling beats pushing.
+Q: How do you judge a productivity tool? :: Define the constraint it should relieve, measure before and after on real work, include learning and maintenance costs, and look at quality.
+Q: What's a manager's most useful act? :: Removing something that stops people from working: interruptions, unclear goals, waiting for approvals.
+N: Seven false hopes.
+N: Make it possible to work.
+## Part II. The Office Environment
+# 7 | The Furniture Police
+S: Many offices are designed by people concerned with uniformity and cost. If those who plan space cared about work, they'd study how people do it. A workplace should be as varied as those using it.
+C: Police mentality :: Order, uniform desks and rules on what may be on the wall, with work itself secondary.
+C: The uniform plastic basement :: Everything identical, noisy and without windows.
+C: Police versus planner :: A planner looks at how work happens and what it needs; the police think about control.
+P: Design the workplace round the work.
+P: Give people control over their own space.
+E: A company forbids moving desks. A team that has to integrate together for a week sits on three floors.
+R: Remote equivalent: standard laptops too slow for builds, or blocked tools, with nobody asking what the job needs.
+D: Two approaches
+| Appearance and control -> Uniform space -> Interruptions
+| Study of the work -> Varied space -> Concentration and cooperation
+K: Environment is a productivity decision.
+K: Uniformity serves the planners.
+Q: What would you change first in an office? :: Find what interrupts work most, usually noise, and give quiet space or time and team control over layout.
+Q: How do you make the case for better workspaces? :: Compare cost of space and equipment with salary, and show interruptions or build times measured.
+N: Work first, look second.
+N: Planner, not police.
+# 8 | You Never Get Anything Done around Here between 9 and 5.
+S: People come early, stay late or stay at home to do their work, an indictment of the workplace. The authors' Coding War Games compared hundreds of programmers and found that differences between organisations are great, and linked to environment.
+C: The benchmark :: Pairs from one company did the same task at their usual desks and times.
+C: Individual differences :: The best did about ten times better than the worst, and 2.5 times better than the median.
+C: Factors without effect :: Language, years of experience (after six months), salary. Zero-defect workers took no longer.
+C: Factor with effect :: The organisation: pairs from the same company performed alike.
+C: Environment :: The top quarter had more space, quiet, privacy and fewer interruptions.
+P: Good performance clusters by organisation.
+P: Low noise and few interruptions matter.
+E: Top quarter: 78 sq ft, 57% found it quiet enough. Bottom quarter: 46 sq ft, 29% did.
+R: The data are correlations: better organisations may attract better people. The practical step is the same, since the environment is cheap to improve.
+D: What went with performance
+| Experience, salary, language -> No relation
+| Company and quiet space -> Strong relation
+K: Best to worst ratio about 10 to 1.
+K: Environment and organisation matter.
+Q: Is the "10x engineer" real? :: Studies show great variation, but it's partly by environment, task and organisation. I'd improve conditions for all before searching for heroes.
+Q: What does "I get more done at 7 a.m." tell you? :: The normal day doesn't allow concentrated work. That's a management problem, not a personal habit.
+N: 10 : 2.5 : 1.
+N: Pairs alike.
+# 9 | Saving Money on Space
+S: Space costs a small fraction of what's paid to those working there, so saving on it at the cost of effectiveness is false economy. IBM's study for its Santa Teresa laboratory suggested generous minimums.
+C: Cost ratio :: The authors estimate a worker's space at a small percentage of salary and benefits. A small loss of effectiveness outweighs all the saving.
+C: The IBM study :: Architect Gerald McCue watched work patterns and advised 100 square feet each, 30 of work surface, and noise protection.
+C: Quality data :: Workers who said before the exercise that their workplace was quiet enough were more likely to deliver zero-defect work.
+C: Hidden rooms :: People hide in meeting rooms or libraries to work. If you have no rooms free, ask why.
+P: Compare savings on space with what they do to the work.
+P: Noise costs quality.
+E: Moving 40 people to a dense floor saves a sum equal to one salary. If each loses 3% through noise, the loss exceeds it.
+R: Same calculation for laptops, monitors and CI capacity: small beside salaries.
+D: False economy
+| Less space -> More noise -> More errors and lost hours -> Cost over saving
+K: People cost far more than their desks.
+K: Quiet and quality go together.
+Q: How would you argue for faster laptops? :: Minutes of waiting each day × people × salary cost, against the price over three years, with a small trial.
+Q: Why do people hide in meeting rooms? :: To concentrate. It's evidence about the general workspace.
+N: 100 sq ft, 30 of surface.
+N: Quiet → fewer defects.
+# Intermezzo | Productivity Measurement and Unidentified Flying Objects
+S: Can productivity of knowledge workers be measured? Many say it can't. The authors answer by Gilb's law: anything you need to quantify can be measured in some way that's superior to not measuring it at all. But data on individuals must be kept for them alone.
+C: Gilb's law :: An imperfect measure is still better than none.
+C: Knowing your own performance :: Organisations rarely know if they're good or bad, compared with others.
+C: Measuring with eyes closed :: Individual results must be used for that person's own improvement. If managers see them, the measuring scheme fails.
+C: Benchmarks :: Compare organisations using shared, anonymous data.
+P: Measure to learn, not to control.
+P: Protect individual data absolutely.
+E: Commits per person are published. Commits double in number and halve in size, and helping others stops.
+R: DORA metrics at team level follow the principle; individual rankings by tool data violate it.
+D: Use of measures
+| Individual data -[private]-> Self-improvement
+| Individual data -[seen by managers]-> Gaming and fear
+K: Some measurement is better than none.
+K: Trust decides if data are honest.
+Q: How do you measure developer productivity? :: By team outcomes and flow (lead time, change failure rate, recovery), together with surveys, for improvement and never to rank people.
+Q: What's the risk of measuring individuals? :: They optimise the number, stop helping others and hide problems.
+N: Gilb's law.
+N: Private data stays private.
+# 10 | Brain Time versus Body Time
+S: Thinking work requires flow, a state of deep concentration that takes about fifteen minutes or more to enter and is broken by any interruption. Time sheets count hours of presence, while what matters is uninterrupted hours.
+C: Flow :: You lose the sense of time and work goes well. Needed for engineering, design, writing.
+C: Immersion :: 15 minutes or more of concentration before flow, during which you're particularly sensitive to noise.
+C: No-flow days :: Constant interruption means permanent immersion with no result, and frustration.
+C: E-factor :: Uninterrupted hours divided by body-present hours. The authors saw from about 0.38 to 0.10 within one organisation.
+P: Count uninterrupted hours, not hours present.
+P: Allow people to be unavailable.
+E: Eight hours with an interruption each 20 minutes gives perhaps an hour of real design work.
+R: Agree no-meeting blocks, batch questions, and turn off notifications by default. An on-call rota protects the rest of the team.
+D: Cost of an interruption
+| Flow -[question]-> Out of flow -> 15+ minutes of re-immersion -> Flow
+K: Interruptions cost much more than their length.
+K: E-factor makes the problem visible.
+Q: How do you protect focus time in a team? :: Shared quiet hours, a rotating contact for questions, asynchronous communication as default, and meetings grouped together.
+Q: When is an interruption right? :: When delay costs more than flow: incidents, or someone blocked wholly for the day.
+N: ~15 min to enter flow.
+N: E = uninterrupted ÷ present.
+# 11 | The Telephone
+S: The telephone interrupts whatever you're doing, and we've been trained to answer it. The chapter describes this absurdity and suggests changing habits. The third edition's readers will recognise chat and notifications.
+C: The nature of the interruption :: Synchronous: the caller chooses the time, and you must stop.
+C: Culture :: Expecting immediate answers makes concentrated work impossible.
+C: Change of attitude :: People must know that it's all right not to answer. Asynchronous media such as e-mail let the receiver choose the time.
+C: Tools aren't enough :: What's needed is a rule on how quickly to reply.
+P: Prefer media which let the receiver decide when.
+P: Ignoring an interruption must be acceptable.
+E: "Got a minute?" in chat, answered within a minute, 25 times a day. Each is small, the day is gone.
+R: Agree on levels: page for an incident, chat within hours, document within a day. Ask complete questions, so one reply suffices.
+D: Choose the medium
+| Urgent and blocking -> Call or page
+| Normal question -> Asynchronous message with context
+| Decision -> Document with a date
+K: Synchronous communication has a hidden price.
+K: Norms matter more than tools.
+Q: How do you handle a constant stream of chat messages? :: Fixed times to read, notifications only for direct mentions, public expectations on response time, and frequent answers written down.
+Q: What makes a good asynchronous question? :: Context, what I tried, the specific question and by when an answer's needed.
+N: Synchronous = sender's time.
+N: Asynchronous = receiver's time.
+# 12 | Bring Back the Door
+S: The symbol of success or failure of an office is the door: people can control noise and interruption. Managers will say it's impossible, but it's a matter of priority.
+C: The show isn't over :: You can change the environment by making the cost visible and not accepting the present state.
+C: Arguments against :: People like glitter, it costs too much, and it hinders interaction. Each answered: work, not décor; space is cheap compared with salaries; and teams can share closed rooms.
+C: Creative space :: A Cornell experiment: music while programming didn't affect speed or accuracy, but silent workers more often noticed that the task had a shortcut. Creativity suffers unseen.
+C: Vital space :: Allow people to shape their own.
+P: Solve noise at its source, not with headphones.
+P: Give people a way to say "not now".
+E: Both groups finish the exercise correctly. Only those who noticed that the output always equals the input saved the effort, and most were from the quiet room.
+R: A door today can be a status that's truly respected, a room to book, or a day at home.
+D: Noise and insight
+| Music -> Left brain work unaffected
+| Music -> Creative insight reduced
+K: Losses in creativity don't show in metrics.
+K: Control over interruption is the need, a door is one form.
+Q: Is open plan always bad? :: It suits work that needs constant talk, if the entire area works on the same thing. It needs quiet rooms alongside for concentrated work.
+Q: How do you win over sceptics? :: A small trial with one team, measured interruptions and lead time before and after, and their own account.
+N: Door = control.
+N: Cornell experiment.
+# 13 | Taking Umbrella Steps
+S: What would a good workplace be like? Drawing on Christopher Alexander's idea of organic order, the authors suggest patterns: workspace from a kit made by teams, windows, indoor and outdoor space, and public space.
+C: Organic order :: Develop by a philosophy and patterns, not from a fixed master plan.
+C: First pattern: tailored workspace from a kit :: Teams form their own rooms with shared table, whiteboards and quiet places.
+C: Second: windows :: There's enough light for all if buildings are shaped for it, as hotels show.
+C: Third: indoor and outdoor space :: A terrace or garden nearby.
+C: Fourth: public space :: A gradient from public at the entry to private inside, and a place to eat together.
+C: The pattern of patterns :: Successful spaces vary; no two are alike.
+P: Let teams shape their space.
+P: Look for outside space if the company can't change.
+E: A team moves to a rented house for a critical project. Their energy rises, and the project succeeds.
+R: The equivalent for software organisations: principles and templates (paved road) with room for local variation, instead of one plan.
+D: Intimacy gradient
+| Entrance -> Shared table and kitchen -> Team room -> Quiet private place
+K: Good places grow from principles.
+K: A project outside the main office can gain from it.
+Q: What would your ideal team environment include? :: Quiet by default, a team area with walls to write on, daylight, a shared meal place, and freedom to change it.
+Q: How do you apply this to remote teams? :: Different spaces for different modes: quiet hours, open team room by video at set times, written public areas, and meetings in person several times a year.
+N: Alexander's patterns.
+N: Kit, windows, outdoors, public.
+## Part III. The Right People
+# 14 | The Hornblower Factor
+S: Success depends more on whom you hire than on what you do with them later. C. S. Forester's Hornblower believed that achievers are born and not made; parents and managers alike can't change people very much. So choose well.
+C: Born or made :: People don't change much on a single project. Get the right ones from the start.
+C: Uniform appearance :: Insecure managers want people who look and behave like others. "Professional" then means unsurprising.
+C: Leadership against entropy :: Organisations drift towards sameness. Good managers fight it by choosing for ability, not for fit with the average.
+P: Hire for capability, not for resemblance.
+P: Don't count on changing people later.
+E: Two candidates: one polished, one odd with a brilliant project. The manager says "culture fit" and picks the first. The team loses its best chance in years.
+R: Replace "culture fit" by named behaviours needed for the job, and use the same questions for everyone.
+D: Hiring pressure
+| Standard hire -> Average -> More standard hires
+| Hire for ability -> Variety -> Better solutions
+K: Selection is the highest leverage in managing.
+K: "Professional" can be a code for conformity.
+Q: What do you look for when hiring? :: Evidence of doing the work well, learning and working with others. I define it before I see candidates.
+Q: Isn't it too pessimistic about growth? :: People do grow, mainly in what they want to. But planning on changing someone's nature within one project is unwise.
+N: Hire well > fix later.
+N: Entropy = sameness.
+# 15 | Let's Talk about Leadership
+S: New in the third edition. Leadership isn't about extracting work. It's a service, often given without authority, and is found in innovation: someone has to be a rebel leader, since nobody in power will say "innovate".
+C: Leadership as work-extraction :: The poster image of someone driving others is wrong.
+C: Leadership as a service :: Leaders step forward, are suited to the task, prepare, maximise value for all, and do so with humour and goodwill.
+C: Without permission :: Real leaders in teams usually have no formal position. Without it they need trust.
+C: Leadership and innovation :: New ideas rarely have an official sponsor or free time; a rebel protects them.
+P: Lead by helping others succeed.
+P: Innovation needs somebody who breaks a small rule.
+E: An engineer, unasked, organises a weekly hour on production problems. After three months incidents fall, and the hour becomes official.
+R: Managers should look for unofficial leaders, thank them and give cover.
+D: Two views of leadership
+| Extract work -> Position needed
+| Serve the group -> Trust needed
+K: Leadership and position are different.
+K: Service gives influence.
+Q: How do you lead without authority? :: Offer something useful, prepare well, ask for small commitments, share credit and keep promises.
+Q: What does innovation need? :: Slack, someone to defend it, and tolerance of failure.
+N: Leadership = service.
+N: Rebel leader.
+# 16 | Hiring a Juggler
+S: You wouldn't hire a juggler without seeing him juggle. Yet we hire designers and programmers after only talking. Ask for a portfolio, be careful with aptitude tests, and hold auditions.
+C: Portfolio :: Ask for samples of work: code, designs, documents.
+C: Aptitude tests :: They measure the first tasks in the job and not those of later years. Good for self-assessment, poor for hiring.
+C: Auditions :: The candidate gives a ten- or fifteen-minute talk to the future team on some past work. It shows ability to communicate, and the team takes part in the choice.
+P: See the work before you hire.
+P: Involve future colleagues.
+E: Candidate A answers all puzzles. Candidate B explains a migration she led, with mistakes and what changed. The team chooses B, and knows why.
+R: A realistic exercise with a time limit, paid if long, or a joint review of a small pull request is a modern audition. Check that it's relevant and fair.
+D: Hiring steps
+| Work samples -> Talk with team -> Audition -> Decision with the team
+K: Interview talk alone predicts little.
+K: Auditions also welcome the newcomer.
+Q: Design a hiring process for backend engineers. :: Work sample close to the job, structured discussion on a past system, a design conversation, meeting the team, same rubric for all.
+Q: What would you present in an audition? :: One problem, constraints, choice between two options, result with numbers, and a lesson.
+N: Portfolio, audition.
+N: Aptitude tests: left-brain, short term.
+# 17 | Playing Well with Others
+S: New in the third edition. Teams are more diverse in culture, sex, age and experience than before, which gives advantage and also needs attention. Newcomers must be accepted before they can contribute fully.
+C: Benefits first :: Different perspectives help, and a mixed team tends to be more pleasant.
+C: Food magic :: Eating and cooking together breaks barriers.
+C: The capacity to accept :: A formed team can take in different people one by one. If too many arrive at once, there's no team for them to join.
+C: Patience :: Differences in how people express disagreement or uncertainty need interpretation.
+P: Add newcomers gradually.
+P: Make joining part of the team's work.
+E: Three join a team of seven in one month. Nobody has time to help, and old members stay among themselves. With one per month, each gets a partner and becomes one of the group.
+R: For distributed teams: explain unwritten customs, rotate meeting times, and make written contributions equal to spoken.
+D: Joining a team
+| Newcomer -> Partner and small real task -> Shared meal -> Accepted -> Contributes ideas
+K: Diversity needs a team able to receive it.
+K: Integration takes time and intention.
+Q: How do you onboard someone from another culture? :: A named partner, explicit expectations, one-to-one invitations to give opinions, and learning about their usual ways too.
+Q: How do you work with someone very different from you? :: Agree on goals and manner of communicating, ask before assuming, and use the difference to test ideas.
+N: One at a time.
+N: Food helps.
+# 18 | Childhood's End
+S: New in the third edition. Young workers grew up with technology that older ones see as new. The authors look at generational differences, especially continuous partial attention, and what a manager should make explicit.
+C: Technology and its opposite :: What existed when you were a child isn't technology but environment.
+C: Continuous partial attention :: Staying a little connected to everything is the opposite of flow.
+C: Articulate the contract :: If you expect concentrated time, say so. Some personal messages during the day are part of life; constant ones prevent work.
+C: Yesterday's killer app :: What older workers see as natural (e-mail) may look old to the young. Use what suits the team.
+P: State expectations and reasons openly.
+P: Don't confuse habit with ability.
+E: A junior answers messages all day and believes that's being responsive. Her lead explains flow, agrees on two quiet blocks, and output changes in a week.
+R: Be careful with generalisation on generations: individual differences are bigger. Talk about behaviour, not about age.
+D: Attention
+| Many channels -> Partial attention -> No flow
+| Agreed quiet time -> Flow -> Real progress
+K: Make unwritten rules explicit.
+K: Flow is needed at any age.
+Q: How do you manage different working habits in one team? :: Agree on outcomes, core hours and response times, and leave the rest free.
+Q: How do you help a junior to concentrate? :: Explain why, agree on blocks, shield them from requests, and set tasks which can be finished within one.
+N: Continuous partial attention ≠ flow.
+N: Contract in words.
+# 19 | Happy to Be Here
+S: Turnover costs much more than most companies realise. It shows in no report. In the best organisations people expect to stay, since they see permanence and a future.
+C: Visible cost :: About one and a half to two months' salary for hiring.
+C: Hidden cost :: The new person needs months to be fully useful, in complicated fields two years, taking time from others. Total about four and a half to five months of salary, or more.
+C: Effects :: Short-term thinking, early promotion making top-heavy organisations, and nobody investing in long-term quality.
+C: Reasons for leaving :: Just passing through, feeling disposable, no loyalty deserved.
+C: Company move :: A special harm: disrupts families for the company's convenience.
+C: Permanence :: The best companies are consciously trying to be best, and invest in retraining.
+P: Make staying the normal expectation.
+P: Know your turnover and its cost.
+E: Ten of 50 leave each year. At five months each that's over four person-years annually, spent for nothing.
+R: Ask leavers and also those who stay: "What would make you leave?" Then act on one thing.
+D: The spiral
+| People leave -> Load on the rest -> Less investment -> More leave
+| Expectation to stay -> Training -> Skill and loyalty -> People stay
+K: Turnover is a large unseen expense.
+K: Permanence creates quality.
+Q: How do you reduce attrition? :: Find causes by one-to-ones, fix those within reach (growth, workload, recognition, pay fairness), and invest visibly in people.
+Q: What does losing a senior engineer cost? :: Hiring time and fees, months of ramp-up, colleagues' time, lost knowledge and possibly followers. Commonly at least half a year's salary.
+N: 4.5–5 months' cost.
+N: Retraining signals permanence.
+# 20 | Human Capital
+S: Money spent on salaries and training is accounted as expense, though much of it is investment. When someone leaves, that investment is lost. Companies which treat people as capital behave differently.
+C: Expense and investment :: An expense is used up; an investment turns into an asset. Training is an investment.
+C: Assessing it :: What did you spend until a replacement reached the level of the one who left? The curve of ramp-up shows it.
+C: How long :: For specialised work six months to two years.
+C: Playing up to Wall Street :: Dismissals look like savings, but dispose of assets built over years.
+P: Calculate what it would cost to rebuild your team.
+P: Lay-offs are a sign of failed upper management.
+E: A database expert leaves. Hiring takes three months. The successor is negative in the first month, reaches half by the fourth, and full by the tenth. The area under the curve is the investment.
+R: Present training as investment with expected return, and count knowledge concentrated in one person as risk.
+D: Ramp-up
+| New hire -> Costs others' time -> Half effective -> Fully effective months later
+K: Accounting hides the value of people.
+K: Downsizing discards investment.
+Q: How do you justify a training budget? :: By the capability needed, the cost of buying it by hiring, faster ramp-up, and effect on retention.
+Q: How do you shorten ramp-up time? :: Running environment on day one, small real tasks, a partner, documented architecture and early on-call shadowing.
+N: Capitalise, don't expense.
+N: Area under ramp-up curve.
+## Part IV. Growing Productive Teams
+# 21 | The Whole Is Greater Than the Sum of the Parts
+S: A jelled team is a group so strongly knit that the whole is greater than the sum of its parts. Its members enjoy the work and have a common goal that seems more important than it would otherwise.
+C: Jelled team :: Production is greater, and momentum makes success likely. Traditional managing isn't needed.
+C: Purpose :: Teams don't achieve goals; people do. The purpose of a team isn't goal attainment but goal alignment.
+C: Signs :: Low turnover, strong identity (names, jokes), sense of being elite, joint ownership of the product, obvious enjoyment.
+C: Teams and cliques :: A clique is a team that threatens an insecure manager. Such ties are desirable.
+C: Management by hysterical optimism :: Expecting people to take on company goals automatically.
+P: Alignment towards one goal is what makes a team.
+P: Value the bonds between members.
+E: Eight people sharing one manager and eight separate projects aren't a team, whatever the chart says.
+R: Give a real shared aim, for example "checkout under one second by March", which needs everybody.
+D: From group to team
+| Group -[shared challenge]-> Aligned effort -> Success -> Identity -> Jelled team
+K: Jelling can't be forced, only made possible.
+K: Alignment is the benefit.
+Q: Describe the best team you've been in. :: Say what the common goal was, how people behaved to each other, what results came, and what created these conditions.
+Q: How do you recognise a jelled team? :: Members speak of "we", stay, joke, sign the product with pride and help without being asked.
+N: Goal alignment.
+N: Identity, eliteness, joy.
+# 22 | The Black Team
+S: A legend from the 1960s. A company formed a testing group of people slightly better than average at testing, with great enthusiasm. They jelled, dressed in black and took pleasure in breaking programs, and became extraordinarily good.
+C: The beginning :: A group with a simple and clear mission: find defects before customers.
+C: Identity :: They saw themselves as adversaries of programs, developed rituals and style.
+C: Effect :: Programmers feared them, and quality improved greatly.
+C: Survival :: When members left, newcomers were absorbed and the spirit continued.
+P: Team spirit can turn average differences into excellence.
+P: Encourage harmless distinctiveness.
+E: A small performance group gives itself a name and publishes a weekly "slowest query" prize. Within months teams fix queries to avoid winning it.
+R: Red teams, chaos engineering groups and bug bashes use a similar energy. Keep it friendly: aimed at the software, not at people.
+D: How it grew
+| Clear mission -> Small success -> Identity -> Pride -> Remarkable performance
+K: Identity feeds performance.
+K: A culture can outlive its founders.
+Q: How do you build team identity? :: A clear mission, freedom to develop own customs, visible successes, and protection from uniformity.
+Q: What's the danger of a strong identity? :: Contempt for others. Tie the identity to service to users and rotate people now and then.
+N: Testers in black.
+N: Adversary of defects.
+# 23 | Teamicide
+S: You can't make teams jell, but you can surely prevent it. By inversion the authors list seven ways to kill a team, most of them common management practice.
+C: Defensive management :: Not trusting your people's judgement. Let them make mistakes; if you can't trust them, they're the wrong ones.
+C: Bureaucracy :: Mindless paper work signals that management doesn't believe in the goal.
+C: Physical separation :: Members of a team sitting apart lose casual interaction.
+C: Fragmentation of time :: People in several teams at once can jell with none.
+C: Quality reduction of the product :: Cheap products give no pride.
+C: Phony deadlines :: Dates that can't be met, known by all to be false.
+C: Clique control :: Breaking teams up after each project.
+P: First stop doing harm.
+P: Trust, with room for error.
+E: A tech lead approves every change, 30 a day. The team stops thinking and waits. Reviews by peers restore ownership.
+R: Count how many projects each person is assigned to. Above two, there's no team.
+D: Teamicide
+| Distrust, paperwork, distance, split time, poor quality, false dates, breaking teams -> No jelling
+K: Preventing harm is the manager's main tool.
+K: Autonomy signals trust.
+Q: What destroys teams? :: Micromanagement, splitting people among projects, unreachable dates, forced low quality and dissolving teams that work well.
+Q: How do you keep a good team together after a project? :: Offer them the next one as a team, and argue that new teams need months to form.
+N: Seven ways.
+N: One person, one team.
+# 24 | Teamicide Revisited
+S: Two more ways to harm teams: motivational accessories and overtime. Both send a message opposite to the intended.
+C: Those damn posters and plaques :: Framed slogans on teamwork suggest that management thinks these matters are handled by a poster. They insult intelligence.
+C: Overtime :: Some members can't take part equally because of family. Resentment grows, and the team falls apart.
+C: Unintended effects :: Good managers accept some undertime openly and avoid long overtime.
+P: Values are shown by actions.
+P: Overtime damages teams, not only individuals.
+E: "Quality is our passion" hangs in the lift the week that tests are cut from the plan.
+R: Company values sessions work only if followed by a decision which cost something.
+D: Overtime in a team
+| Some can, some can't -> Resentment -> Bond broken
+K: Slogans without actions create cynicism.
+K: Extended overtime divides teams.
+Q: How do you motivate without slogans? :: Interesting work with a purpose, removal of obstacles, honest recognition of specific acts, and decisions which match the words.
+Q: How do you handle unequal availability for overtime? :: Avoid needing it. If unavoidable, keep it short, voluntary, rewarded, and accept other contributions as equal.
+N: Posters = noise.
+N: Overtime → resentment.
+# 25 | Competition
+S: Is competition between members of a team healthy? The authors say no: it prevents coaching, and coaching between peers is vital for a team to work.
+C: Consider an analogy :: Siblings compete fiercely if parents give too little attention; internal rivalry may show lack of regard from the manager.
+C: Coaching matters :: Members teach each other daily. It can't be done well by the manager alone, and it doesn't happen if helping you hurts me.
+C: Teamicide re-revisited :: Annual rankings, management by objectives, praise for certain workers for extraordinary achievement, awards tied to performance and performance measurement in almost any form.
+C: Mixing metaphors :: Sport is a poor model, since a player may shine in a losing team. A choir is better: nobody would praise the tenor if the performance failed.
+P: Reward the team's success.
+P: Protect peer coaching.
+E: One bonus for five engineers: in the weeks before the decision, questions in the channel stop.
+R: Where rankings are compulsory, make helping others an explicit criterion with evidence from colleagues.
+D: Rivalry or coaching
+| Individual ranking -> Hold back knowledge -> Weaker team
+| Shared goal -> Teach each other -> Stronger team
+K: Coaching is the team's internal engine.
+K: Choir, not football.
+Q: Do individual bonuses help? :: For independent work perhaps. For interdependent engineering they weaken cooperation; prefer fair pay, team rewards and growth.
+Q: How do you encourage knowledge sharing? :: Make it safe and valued: pairing, rotation, reviews as teaching, and credit in evaluations.
+N: Peer coaching.
+N: Choir metaphor.
+# 26 | A Spaghetti Dinner
+S: Imagine a new team. The manager invites everybody home for dinner, has prepared nothing and suggests cooking together. By the end they've planned, divided work and succeeded. It's the team's first joint achievement.
+C: Early small success :: Teams get into the habit of succeeding together.
+C: What happened :: The manager didn't do the work, didn't order anything and made it possible.
+C: What good managers do :: Provide frequent easy opportunities for the team to succeed: pilot projects, demonstrations, simulations.
+C: Success looks unmanaged :: The best bosses manage so that the team doesn't notice being managed.
+P: Arrange an early success.
+P: Manage invisibly.
+E: On its first day the team puts a "hello" page through the whole pipeline to production. Small, real and shared.
+R: Kick-offs that build something together (a runbook, a skeleton, or lunch) create more than slides on team values.
+D: Building the habit
+| Small joint task -> Success -> Expectation of success -> Larger task
+K: Success is a habit.
+K: Let the team own its achievements.
+Q: How do you start a new team? :: Meet as people, agree on aim and ways of working, and ship something small to production in the first week.
+Q: What's invisible management? :: Creating conditions, choosing challenges and removing obstacles so that people feel that they did it themselves, as they did.
+N: Cook together.
+N: Easy wins often.
+# 27 | Open Kimono
+S: The attitude opposite to defensive management: trust. The manager takes the risk of relying on people, puts their reputation in others' hands, and lets them work without watching.
+C: Calling in well :: A letter from someone too well to come to work: a joke on how management treats life.
+C: The getaway ploy :: Send the team off-site for some days, without phones or managers.
+C: There are rules and we do break them :: Skunkworks: a project continues out of sight because the team believes in it. Insubordination may be a sign of commitment.
+C: Chickens with lips :: Let people choose colleagues and projects, where possible.
+C: Who's in charge here? :: Natural authority: in different matters different people lead, by competence.
+P: Extend trust first.
+P: Once decided, don't take it back at the first problem.
+E: "I'll be away for the launch. You decide on rollback." The team prepares better than ever, because it's theirs.
+R: (The chapter's title is an old business idiom for openness, now considered inappropriate by many. "Open book" says the same.)
+D: Trust
+| Defensive control -> Compliance
+| Trust given early -> Responsibility -> Trust confirmed
+K: Trust is given before it's earned.
+K: Autonomy produces responsibility.
+Q: How do you show trust in your team? :: Delegate decisions with real consequences, accept different methods, and stand by them when something goes wrong.
+Q: When should a manager intervene? :: When people are being harmed, facts are being ignored or limits agreed beforehand are crossed. Not because I would do it otherwise.
+N: Trust, off-site, choice, natural authority.
+N: Skunkworks.
+# 28 | Chemistry for Team Formation
+S: Some organisations are known for well-knit teams. It's not luck. Their managers use a few elements that make jelling likely.
+C: Cult of quality :: "Only perfect is good enough for us" unites, and gives a standard above the market's.
+C: Lots of satisfying closure :: Divide work into parts which finish, so there's regular confirmation.
+C: Sense of eliteness :: Being unique in some respect; managers who feel threatened by it destroy it.
+C: Heterogeneity :: Some difference allows people to be themselves.
+C: Preserve and protect successful teams :: Offer the next project together.
+C: Strategic, not tactical direction :: The manager isn't part of the team in the ordinary sense. Leadership passes between members.
+C: Network model :: Teams are networks of peers, not hierarchies.
+P: Create closure often.
+P: Keep teams which have jelled.
+E: Instead of "backend finished in June", 14 visible steps, each demonstrated on Friday. Every week ends with something done.
+R: Shipping small slices to users gives closure and feedback at once, a further argument for continuous delivery.
+D: Elements
+| Quality, closure, eliteness, variety, continuity, strategic direction -> Likely to jell
+K: Conditions can be created, chemistry not.
+K: Closure is a basic human need at work.
+Q: What makes teams succeed? :: A shared standard, visible completion, identity, variety of people, stability and freedom in how the work is done.
+Q: What is the manager's place in the team? :: At the edge: sets direction, protects and enables, while the lead on each matter comes from inside.
+N: Closure!
+N: Network, not hierarchy.
+## Part V. Fertile Soil
+# 29 | The Self-Healing System
+S: Human organisations correct themselves: people see a gap in the rules and fix it. Deterministic systems can't. Big-M Methodologies try to put all thinking into a book, and remove the ability to heal.
+C: Deterministic and nondeterministic :: Automating a system loses its self-healing, as decisions about unforeseen cases need judgement and goals.
+C: Big-M Methodology :: A general systems theory for a whole class of thought-intensive work. Small-m methodology is what a person does sensibly for a task.
+C: Methodology madness :: Paper, few new methods, no responsibility, lack of motivation. "Malicious compliance": doing just what the book says.
+C: Convergence of method :: Desirable, better reached by training, tools and peer review than by rule.
+C: Hawthorne effect :: People do better when trying something new. So let each project use one nonstandard element.
+P: Let thinking stay with those who do the work.
+P: Encourage convergence, don't command it.
+E: The process says that incidents need a form before a fix. A customer can't pay. The self-healing team fixes first; the obedient one fills in the form.
+R: Runbooks and automation should handle the known, with a clear way for people to override in the unknown.
+D: Reaching common practice
+| Rule by decree -> Malicious compliance
+| Training, tools, peer review -> Natural convergence
+K: Judgement is a feature of the system.
+K: Innovation in each project has value itself.
+Q: How much process does a team need? :: Enough to agree on interfaces with others and avoid repeated errors. Each rule needs a reason and someone who may change it.
+Q: How do you spread good practice between teams? :: Good tools, examples, pairing and communities, so the common way is chosen because it's easier.
+N: Big-M vs small-m.
+N: Hawthorne.
+# 30 | Dancing with Risk
+S: Projects with real value have risk; those without were done long ago. The point isn't to avoid risk but to manage it. The risk most often left out is our own failure.
+C: Not running away from risk :: Value and risk go together.
+C: The one risk we almost never manage :: That we ourselves fail to deliver on time. It's treated as unthinkable and so not discussed.
+C: Why :: "Can do" thinking: the manager who mentions it looks weak.
+C: Consequence :: If the risk isn't stated, nobody can plan for it, and those above are surprised.
+P: Write down the risk of your own lateness.
+P: Risk is managed by preparing for it, not by hope.
+E: Register: "Vendor late, new law, staff leave…", but not "our estimate is too small", which everyone knows to be the most likely.
+R: Present dates with probability: "50% by 1 March, 85% by 10 April". Then decide what the business does if it's the second.
+D: Risk management
+| Name the risk -> Probability and cost -> Early sign -> Prepared response
+| Unspoken risk -> Surprise -> Crisis
+K: No risk usually means no value.
+K: The greatest risk is the unspoken one.
+Q: How do you communicate schedule risk? :: As a range with confidence, main uncertainties, first signs and options at each checkpoint.
+Q: What goes in a risk register? :: Risk, likelihood, effect, trigger, response, owner, with our own delivery and dependency on key people included.
+N: Name your own failure.
+N: Range, not date.
+# 31 | Meetings, Monologues, and Conversations
+S: Some organisations are addicted to meetings. A working meeting has a purpose and ends when it's reached. A ceremony consists of one person talking to another while the rest listen.
+C: Neuro-sclerosis :: As organisations age, meeting time increases until there's no time left for work.
+C: The technologically enhanced meeting :: Everyone's laptop open is a sign that nobody needs to be there.
+C: Stand-ups :: They help if short and with a purpose, and become a ritual if not.
+C: Working meeting :: Called to decide. Test: "What ends this meeting?" If the answer's the clock, it's a ceremony.
+C: Ceremonies :: Status meetings serve the boss. Some are right, such as a launch or a celebration.
+C: Curative steps :: Reduce ceremonies, have fewer attendees, replace by one-to-one conversations and use open space formats for wider exchange.
+P: Know what will end the meeting.
+P: Invite only those needed for the decision.
+E: A weekly status hour for 12 people costs 12 hours. A written note takes one, and leaves time for a 15-minute decision among three.
+R: Cancel all recurring meetings once a year and bring back only those missed.
+D: Which kind?
+| Ends by decision -> Working meeting
+| Ends by clock -> Ceremony -> Replace with a note
+K: Meetings are paid by everybody's flow.
+K: Conversation beats monologue.
+Q: How do you run a good meeting? :: Purpose and decision written beforehand, right people, document read first, time limit, outcome with owner recorded, end early.
+Q: How do you reduce meetings without losing information? :: Written updates, open documents, short conversations as needed and regular review of what's still useful.
+N: What ends it?
+N: Working vs ceremony.
+# 32 | The Ultimate Management Sin Is . . .
+S: …wasting people's time. It happens in status meetings held for the boss, in early overstaffing and through fragmentation. People notice and conclude that their time isn't valued.
+C: Status meetings are about status :: They confirm who's the boss. A sign: people report to one person who could've learned it individually.
+C: Early overstaffing :: Projects are given all their people at the beginning, for political reasons, when only a few are needed for design. The others are kept busy with work that harms the design.
+C: Fragmentation again :: Several projects each mean re-immersion for each switch, and no team.
+C: Respecting your investment :: Human capital is wasted along with time.
+P: Treat others' time as more precious than your own.
+P: Staff up when the work is there.
+E: Fifteen people begin on day one. Three design; twelve need tasks, so parts are fixed before the design is done, and later rebuilt.
+R: Begin with a core of three to five, make a walking skeleton, then add teams at boundaries that have been shown to work.
+D: Staffing
+| Few people -> Design and skeleton -> Clear parts -> More people
+| Many people at once -> Invented work -> Design forced too early
+K: Wasted time is visible to all except its cause.
+K: Start small, grow with the design.
+Q: How would you staff a new project? :: A small senior core first, clear interfaces and pipeline, then grow in steps as parallel work appears.
+Q: How do you cut context switching? :: One main project per person, limited work in progress, and grouped support duty.
+N: Early overstaffing hurts design.
+N: One person, one project.
+# 33 | E(vil) Mail
+S: New in the third edition. Overused e-mail lets organisations fall into over-coordination. Copying everyone in replaces responsibility and wastes attention. The aim is self-coordination by people who understand each other's work.
+C: In days of yore :: Before e-mail, a letter took effort, so one wrote what was needed.
+C: Corporate spam :: Messages sent "for your information" which receivers don't need. Ask whether they need to know or would merely like to.
+C: What does "FYI" even mean? :: Usually that the sender covers themselves.
+C: Is this an open organisation or a commune? :: Not everyone must know everything. Life is short.
+C: Repeal passive consent :: Silence isn't approval. If you need agreement, get it.
+C: Building spam-less self-coordination :: Coordinate directly with those affected; the manager coaches this rather than being the central post office.
+P: Send only what the receiver needs.
+P: Silence isn't consent.
+E: "I'll delete the old bucket on Friday unless someone objects", to 80 people. Nobody replies, and one team loses its data. The owner should've been asked directly.
+R: Apply to chat: default to one topic channel, avoid `@channel`, put decisions in a document and link to it.
+D: Two ways to coordinate
+| Copy everyone -> Noise -> Important items missed
+| Ask those affected -> Clear answer -> Action
+K: Information overload is a cost to receivers.
+K: Coordination belongs to peers.
+Q: How do you keep stakeholders informed without spam? :: One regular short update, a page that they can visit, and direct contact only if they need to act or decide.
+Q: How do you get real consent for a risky change? :: Identify the owners, ask each, record an explicit yes, and give a way to undo.
+N: Need to know?
+N: Peers coordinate directly.
+# 34 | Making Change Possible
+S: People hate change, and that's not cynicism. The authors look at how change happens: who supports it, Satir's model of change with chaos in the middle, and the need for safety.
+C: Quoted words :: Machiavelli observed that a reformer has enemies in those who profit from the old and only lukewarm supporters in those who may gain.
+C: Resistance continuum :: From blindly loyal, through believers but questioners, sceptics, passive observers, opposed out of fear of losing position or power, to militantly opposed. The best allies are the believers who question.
+C: Celebrate the old :: Honour what went before; it brought us here.
+C: A better model :: Old status quo, foreign element, chaos, transforming idea, practice and integration, new status quo (Virginia Satir).
+C: Chaos can't be skipped :: During it people feel incompetent and want to return.
+C: Safety first :: Change only succeeds if failure is allowed. People don't mind the change so much as being embarrassed.
+P: Expect chaos and support people through it.
+P: Seek out questioning believers.
+E: Moving from releases every quarter to daily: in the second month there are more incidents and calls to go back. This is the chaos stage. Help with tools, don't cancel.
+R: Say in advance that performance will drop, for how long and how you'll know it's working.
+D: Satir's model
+| Old status quo -[foreign element]-> Chaos -[transforming idea]-> Practice and integration -> New status quo
+K: Resistance is emotional, so logic alone won't do.
+K: Safety makes trying possible.
+Q: How do you introduce a major technical change? :: Explain the need, respect the present system, begin with volunteers who ask questions, give time and training for the dip, and share early results.
+Q: How do you deal with sceptics? :: Listen: they often see real risks. Give them a part in testing the idea, and change it where they're right.
+N: Chaos in the middle.
+N: Believers but questioners.
+# 35 | Organizational Learning
+S: Experience becomes learning only when an organisation changes itself as a result. The key place is middle management, and its strength depends on managers working together instead of competing.
+C: Experience and learning :: Learning means instilling new skills and approaches in people, or redesigning how work is done.
+C: A redesign example :: Improving by cutting out steps needs those able to see and to change.
+C: Key question :: Not how it learns but where. Usually in middle management, not at the top (too far away) nor at the bottom (too little power).
+C: The management team :: Middle managers often are a team in name only: they compete. If they cooperate, learning is possible.
+C: Danger in the white space :: The areas between boxes on the chart. When middle levels are cut, learning disappears.
+P: Learning must change practice.
+P: Make peers in management into a real team.
+E: Three teams each solve certificate expiry after an outage. The fourth has it next month. No one had the task or relation to carry the lesson over.
+R: Cross-team incident reviews with actions for the platform, not only for the affected team, put learning in the right place.
+D: Does it learn?
+| Incident -> Report filed -> Same incident elsewhere
+| Incident -> Practice changed for all -> Doesn't recur
+K: Lessons written but not applied aren't learned.
+K: Middle managers are the carriers.
+Q: How does your organisation learn from incidents? :: Give an example with a change in tooling or default for everyone, and evidence that it stopped recurring.
+Q: How do you share lessons between teams? :: Build them into templates and platforms first, then short written reviews, then talks.
+N: Where, not how.
+N: White space.
+# 36 | The Making of Community
+S: The best managers create community, a need as old as humanity which many can no longer satisfy where they live. Aristotle counted politics, in the noble sense, among the sciences people must master.
+C: Digression on corporate politics :: Politics as the art of living together in the polis, not its corrupted version.
+C: Why it matters :: Organisations with community keep people and hold together in hard times. They have lower turnover.
+C: The magic :: A nursery school at work for employees' children, or a school in the company. Not a formula, but an example of caring for whole people.
+C: No recipe :: Needs talent, courage and creativity, and time.
+P: Take community building as part of a manager's work.
+P: Small lasting things matter.
+E: A shared lunch every Thursday, begun by one manager, is still there after nine years and three reorganisations. Those who left name it when asked what they miss.
+R: Internal guilds, open-source projects and mentoring circles can all become communities. They need a host more than a budget.
+D: Community
+| Shared rituals -> Bonds across teams -> Loyalty -> Resilience
+K: People stay for people.
+K: Noble politics builds the place where work is possible.
+Q: How have you contributed to the community at work? :: Describe something that others continued after you, such as a study group or newcomers' lunch, and what it changed.
+Q: Is this a manager's job? :: Yes, and anyone's who cares. Managers can give time and protect it.
+N: Polis.
+N: Long view.
+## Part VI. It's Supposed to Be Fun to Work Here
+# 37 | Chaos and Order
+S: Work has become orderly, and with this some fun was lost. The authors recommend small constructive chaos: pilot projects, war games, brainstorming, provocative training, conferences and trips.
+C: Progress is our most important problem :: As methods mature, there's less room for bright disorder, and some of it must be brought back on purpose.
+C: Pilot projects :: Try something new in one project; the Hawthorne effect more than pays the learning cost. Change one element at a time.
+C: War games :: Contests such as coding exercises with private results, or a 24-hour project tournament.
+C: Brainstorming :: Quantity over quality, no judgement, silly ideas welcome.
+C: Training, trips, conferences, celebrations, retreats :: Everyone likes to get away from the desk with others.
+P: Bring in small amounts of constructive disorder.
+P: Make experimenting normal.
+E: A 24-hour event: teams make the most useful tool for the on-call engineer. Two of the nine results are in use a year later, and people still talk of the night.
+R: Hack days work if results have a way to production and if they're within working hours.
+D: Constructive chaos
+| Routine -[pilot, war game, hack day]-> New energy -> Ideas -> Better routine
+K: Fun and productivity support each other.
+K: Order alone kills initiative.
+Q: What's the value of hack days? :: New ideas, cooperation between people who don't normally meet, learning and energy. Measure by follow-up, not by number of demos.
+Q: How do you try a new technology safely? :: One project, one new element, a stated question, a limited time, and a review with a decision.
+N: Pilot, war game, brainstorm.
+N: One new thing at a time.
+# 38 | Free Electrons
+S: Some workers are so mature and self-motivated that they need little direction. Good organisations let them define their own work, since they align themselves with the company's interest better than any instruction.
+C: The cottage-industry phenomenon :: Many good people become independent, for freedom.
+C: Fellows, gurus and intrapreneurs :: Positions with loosely stated duties, "you decide", as a way to keep them.
+C: No parental guidance :: The best need only be freed from constraints. The key is knowing who they are.
+C: Good for both :: They create value nobody would have thought to ask for.
+P: Find self-directing people and give them latitude.
+P: Get out of the way.
+E: A senior asked to "make production boring" chooses three themes by herself. In a year pages fall by 70%.
+R: This is close to the Solver and Architect archetypes in Staff Engineer. Autonomy needs a sponsor and visible results.
+D: Degrees of direction
+| Clear tasks -> Clear goals -> A problem area -> "You decide"
+K: Autonomy is a reward and a method.
+K: Not everybody wants or needs it.
+Q: How do you work with little direction? :: Find the most valuable problem by talking to users and leaders, propose, set visible steps, and report regularly.
+Q: How do you decide how much autonomy to give? :: By evidence from earlier work and by risk. Increase step by step, and withdraw only with a talk.
+N: "You decide."
+N: Intrapreneurs.
+# 39 | Holgar Dansk
+S: The last chapter calls for action. You can't fix everything, but can choose one thing. A sleeping giant, like Denmark's legendary Holger Danske (spelt Holgar in the title), wakes when the need is great: your colleagues who also find the present state wrong.
+C: But why me? :: Because someone must, and you see it.
+C: Choose one :: Attempting all of the changes in the book at once ensures failure.
+C: Waking the sleeping giant :: Public ridicule of the obviously absurd, and saying out loud what all think, gives people courage.
+C: Local change :: A single person can begin.
+P: Choose one battle, and win it.
+P: Speak aloud what everyone knows.
+E: One engineer writes to the office manager that loudspeaker announcements interrupt 200 people for the benefit of one. Within a week, others have said the same, and it ends.
+R: Choose from this book the one item which hurts most, such as interruptions. Measure it for two weeks, present it and propose a trial.
+D: Starting change
+| One clear absurdity -> Say it calmly with evidence -> Others join -> Change
+K: Change starts with one person and one subject.
+K: Many are waiting for someone to begin.
+Q: Tell me about something you changed at work without being asked. :: State the problem, evidence, first small step, who joined, the result and what remains.
+Q: You see many problems in a new job. Where do you begin? :: Listen first, choose one that others also feel and that I can influence, solve it visibly, then use the trust gained for the next.
+N: One thing.
+N: Wake the giant.

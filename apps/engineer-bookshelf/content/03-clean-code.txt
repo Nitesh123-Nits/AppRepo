@@ -1,0 +1,552 @@
+@id clean-code
+@title Clean Code
+@subtitle A Handbook of Agile Software Craftsmanship
+@authors Robert C. Martin
+@edition 1st edition, 2008
+@count 17
+@color #173a5e
+@source https://www.oreilly.com/library/view/clean-code-a/9780136083238
+@about Naming, functions, comments, tests and classes, followed by long worked refactorings and a catalogue of smells.
+# 1 | Clean Code
+S: The opening argues that code will always matter, because it is where requirements finally become precise. Bad code slows teams until productivity approaches zero, and rewriting from scratch usually repeats the cycle.
+S: Several well-known programmers define clean code in their own words. The common ground is that it is focused, readable, tested, free of duplication, and looks as though the author cared.
+C: The cost of a mess :: Each change to tangled code breaks other parts. Managers add people, who add more mess. Speed gained by cutting corners is lost almost immediately.
+C: Professional attitude :: Managers defend schedules; programmers must defend the code with equal energy. Giving in to a demand for mess is unprofessional.
+C: Code-sense :: Recognising bad code is not the same as knowing how to improve it. That comes from practice.
+C: We are authors :: Code is read far more than written, so making it easy to read also makes it easier to write.
+C: The Boy Scout Rule :: Leave each file a little cleaner than you found it. Small continual improvement prevents rot.
+P: The only way to go fast is to keep the code clean.
+P: Leave the campground cleaner than you found it.
+E: While fixing a tax bug you rename `calc2` to `applyGst` and extract one condition. It takes three minutes, the tests pass, and the next reader saves ten.
+R: Teams make this concrete with static analysis on new code only (Sonar's "clean as you code"), so legacy debt shrinks where work is happening.
+R: Keep clean-up commits separate from behaviour changes so reviewers can check each quickly.
+D: The mess cycle
+| Pressure -> Shortcuts -> Slower changes -> More pressure
+| Small clean-up in each change -> Stable speed
+K: Clean code is an economic argument, not an aesthetic one.
+K: Improve continuously instead of planning a grand rewrite.
+Q: What does clean code mean to you? :: Code whose intent a teammate understands quickly and can change safely: clear names, small focused units, few dependencies, tests. I would add that context matters, so I judge it by ease of change and not by fixed line counts.
+Q: The manager wants it faster and dirtier. What do you do? :: Offer scope options, not quality cuts: ship a smaller slice cleanly, or accept a specific, recorded piece of debt with a date to repay it.
+N: Read:write ratio favours readability.
+N: Boy Scout Rule.
+N: Rewrites tend to repeat the mess.
+# 2 | Meaningful Names
+S: Names are the most frequent design decision in a program. A good name answers why something exists, what it does and how it is used. If it needs a comment, the name has failed.
+C: Reveal intention :: `elapsedTimeInDays` in place of `d`. Replace magic values with named concepts, such as `cell.isFlagged()`.
+C: Avoid disinformation :: Don't call something `accountList` unless it is a List, and avoid names that differ in tiny ways.
+C: Make meaningful distinctions :: `a1`, `a2`, `ProductInfo` versus `ProductData` are noise. A difference in name must mean a difference in concept.
+C: Pronounceable and searchable :: People discuss code aloud and search for it. The length of a name should match the size of its scope.
+C: Avoid encodings :: Hungarian notation and member prefixes duplicate what the type system and IDE show.
+C: Nouns, verbs and one word per concept :: Classes are nouns, methods are verbs. Don't mix `fetch`, `get` and `retrieve` for the same idea, and don't use `add` for two different ideas.
+C: Domain names :: Use computer-science terms for technical concepts, and problem-domain terms otherwise. Add context through classes, not prefixes.
+P: If a name requires a comment, it does not reveal its intent.
+P: Pick one word per abstract concept.
+E: `getThem(theList)` with `x[0] == 4` becomes `flaggedCells(gameBoard)` with `cell.isFlagged()`. The logic is identical; only the naming changed, and the code now explains itself.
+R: Agree a team vocabulary: `find` may return empty, `get` throws if missing, `list` returns many. Spring Data repositories benefit immediately.
+R: Units belong in names or types: `timeoutMs`, or better, a `Duration`.
+```java Names and types that carry meaning
+// Before
+int d; // days since last payment
+boolean check(int t) { return d > t; }
+
+// After
+record PaymentHistory(LocalDate lastPaidOn) {
+    boolean isOverdue(LocalDate today, Period allowed) {
+        return lastPaidOn.plus(allowed).isBefore(today);
+    }
+}
+```
+K: Naming is design; difficulty in naming often reveals an unclear responsibility.
+K: Consistency is worth more than cleverness.
+K: Rename without hesitation, since IDEs make it safe.
+Q: How long should a name be? :: Proportional to its scope. `i` is fine in a three-line loop; a public constant or shared field needs a full description.
+Q: What does difficulty naming a class tell you? :: It probably has more than one responsibility. Names like Manager or Processor often hide several.
+N: Intent, not implementation.
+N: Class = noun, method = verb.
+N: One word per concept; no puns.
+# 3 | Functions
+S: Functions should be very small, do one thing, and stay at one level of abstraction. A program then reads as a top-down story in which each function leads to the next level of detail.
+C: Do one thing :: If you can extract another function whose name is not just a restatement, the original was doing more than one thing.
+C: One level of abstraction :: Don't mix policy (`renderPage`) with detail (`append("\n")`). The stepdown rule orders functions from high to low level.
+C: Switch statements :: They naturally do N things. Hide them once in a factory that creates polymorphic objects.
+C: Arguments :: Fewer is better; three or more need justification. Flag arguments announce that the function does two things. Group related arguments into an object.
+C: No side effects :: `checkPassword` must not also initialise a session. Hidden effects create temporal coupling.
+C: Command-query separation :: A function either changes state or answers a question, not both.
+C: Exceptions over error codes :: Error codes force immediate nested handling. Extract the bodies of try/catch, since error handling is one thing.
+C: How to write them :: Nobody writes this way first. Get it working with tests, then refine.
+P: Functions should do one thing, and do it well.
+P: Prefer exceptions to returning error codes.
+P: Don't repeat yourself.
+E: A 90-line `processOrder` splits into `validate`, `reserveStock`, `charge` and `confirm`. The top function becomes four lines anyone can read, and each step can be tested.
+R: Controllers that validate, call three repositories and format output show the mixed-level problem. Move the use case to a service method that reads as steps.
+R: Critics rightly note that extreme splitting hurts too: many shallow functions make the reader jump around. Ousterhout's advice on deep modules is the useful counterweight.
+```java A flag argument hides two functions
+// Before: what does true mean at the call site?
+invoice.render(true);
+
+// After
+invoice.renderAsPdf();
+invoice.renderAsHtml();
+```
+D: Stepdown rule
+| placeOrder -> reserveStock -> decrement quantity
+| placeOrder -> charge -> call gateway
+K: Aim for one purpose and one level of abstraction; size follows.
+K: Arguments and side effects are the main sources of surprise.
+Q: Is there an ideal function length? :: No fixed number. The book favours a handful of lines; I look for one purpose at one abstraction level and stop extracting when a new name would not add understanding.
+Q: Why separate commands from queries? :: Callers can query freely without fear of change, and conditions such as `if (set(...))` stop being ambiguous. Atomic operations like compare-and-set are a justified exception.
+Q: What is wrong with a boolean parameter? :: It makes call sites unreadable and couples two behaviours. Split the function, or use an enum when the choice really is data.
+N: Small, one thing, one level.
+N: 0–2 arguments; no flags; no output arguments.
+N: Draft, then refine under tests.
+# 4 | Comments
+S: Comments are at best a necessary evil, in Martin's view: they exist because code failed to express something, and they drift from the truth as code changes. The chapter separates the few useful kinds from the many harmful ones.
+C: Explain in code :: Replace a commented condition with a well-named method.
+C: Good comments :: Legal notices, explanation of intent, clarification of things you can't change, warnings of consequences, TODOs that are reviewed, and documentation of public APIs.
+C: Bad comments :: Mumbling, redundancy, misleading statements, mandated Javadoc on everything, change journals, noise, banners, and attributions that belong in version control.
+C: Commented-out code :: Delete it. Others are afraid to remove it, and Git remembers.
+C: Locality :: A comment should describe the code beside it, not system-wide facts maintained elsewhere.
+P: Don't comment bad code; rewrite it.
+P: The only truly reliable source of information is the code.
+E: `// check if eligible for benefits` above `(flags & HOURLY) && age > 65` becomes `employee.isEligibleForFullBenefits()`.
+R: Link the reason for a workaround, for example "vendor returns 200 with an error body, see INC-482". Code cannot express that.
+R: Public library APIs do need Javadoc: contract, nullability, thread safety, exceptions.
+```java A comment worth keeping explains why
+// The bank settles in batches at 18:00 IST. Retrying before 18:30 creates duplicate debits.
+private static final LocalTime EARLIEST_RETRY = LocalTime.of(18, 30);
+```
+K: First try to make the comment unnecessary.
+K: Keep comments that give reasons, warnings and contracts.
+K: This is a contested area: compare chapters 12–15 of A Philosophy of Software Design.
+Q: Are comments a failure? :: Comments that repeat the code are. Comments that record rationale, constraints or interface contracts carry information that code cannot, so I write those.
+Q: What do you do with commented-out code in review? :: Ask for its removal. History holds it, and a feature flag is right if it may be needed soon.
+N: Why, not what.
+N: Delete dead code.
+N: Wrong comments are worse than none.
+# 5 | Formatting
+S: Formatting is communication. The style set today outlives the code itself, since later changes follow it. A team should agree on simple rules and let a tool apply them.
+C: Newspaper metaphor :: The file name is the headline, high-level concepts come first, details later.
+C: Vertical openness and density :: Blank lines separate thoughts; closely related lines stay together.
+C: Vertical distance :: Declare variables near their use, put instance variables in one known place, and keep caller above callee and close to it.
+C: Horizontal formatting :: Keep lines short (the author's own limit is about 120), use spaces to show precedence and association, and don't align columns.
+C: Indentation :: Shows scope at a glance. Don't collapse it for short bodies.
+C: Team rules :: Individual preference yields to one team style.
+P: Team rules beat personal taste.
+P: Things that are read together should be close together.
+E: A 600-line service with fields in the middle and helpers far from their callers forces scrolling. Ordering it public method first, then its helpers in call order, needs no logic change.
+R: Use Spotless or google-java-format in the build, so that formatting never appears in review comments.
+R: Reformat a legacy repository in one commit and list it in `.git-blame-ignore-revs`.
+```xml Formatting enforced by the build, not by reviewers
+<plugin>
+  <groupId>com.diffplug.spotless</groupId>
+  <artifactId>spotless-maven-plugin</artifactId>
+  <configuration>
+    <java><googleJavaFormat/></java>
+  </configuration>
+</plugin>
+```
+K: Layout carries structure; use it deliberately.
+K: Automate the style and stop debating it.
+Q: How do you settle style arguments? :: Adopt a published style, automate it in the build and pre-commit, and move on. Consistency is where the value lies.
+Q: How do you order members in a class? :: Constants and fields, constructors, public methods, with private helpers right after the public method that uses them.
+N: Headline first, details below.
+N: Related = near.
+N: Tool-enforced.
+# 6 | Objects and Data Structures
+S: Objects hide data and expose behaviour; data structures expose data and have no meaningful behaviour. The two are opposites, and each makes a different kind of change easy.
+C: Data abstraction :: Adding getters and setters to every field is not abstraction. Expose the essence (`percentFuelRemaining`) and not the representation.
+C: Data/object anti-symmetry :: Procedural code makes it easy to add new functions without changing data structures. Object-oriented code makes it easy to add new types without changing functions. Each makes the other change hard.
+C: Law of Demeter :: A method should call only methods of its own class, its arguments, objects it creates and its fields. It applies to objects, not plain data.
+C: Hybrids :: Half object, half data structure is the worst of both.
+C: DTOs and active records :: DTOs are plain data for boundaries. Treat active records as data structures and put business rules in separate objects.
+P: Hide structure; tell objects what to do.
+P: Choose objects or data structures by which axis will change.
+E: A shape hierarchy with `area()` accepts new shapes easily. If you mostly add operations (area, perimeter, export), data types with a `switch` are easier to extend.
+R: Java's sealed interfaces, records and pattern-matching switch make the data-oriented side first class, with the compiler checking that every case is handled.
+R: Don't return JPA entities from controllers. Map to DTOs, so the schema and the API can change independently.
+```java Data-oriented style with compiler-checked exhaustiveness
+sealed interface Shape permits Circle, Rectangle {}
+record Circle(double radius) implements Shape {}
+record Rectangle(double width, double height) implements Shape {}
+
+static double area(Shape shape) {
+    return switch (shape) {
+        case Circle c -> Math.PI * c.radius() * c.radius();
+        case Rectangle r -> r.width() * r.height();
+    };
+}
+```
+D: Which change is easy?
+| New types expected -> Objects with polymorphism
+| New operations expected -> Data types with functions
+K: Everything is not an object, and that is fine.
+K: Getters on every field expose the implementation.
+Q: What is the expression problem? :: Adding both new types and new operations without editing existing code. OO makes types easy, functional or data style makes operations easy; visitors and sealed types with switches are partial answers.
+Q: Does `a.getB().getC()` always violate Demeter? :: Only if they are objects with behaviour to protect. If they are plain data structures, exposing structure is their purpose.
+N: Object = behaviour out, data hidden.
+N: DTO = data only.
+N: Avoid hybrids.
+# 7 | Error Handling
+S: Error handling matters, but if it hides the logic it is wrong. The chapter shows how to keep the two apart: throw exceptions, define them by how callers will handle them, and keep null out of the code.
+C: Exceptions, not return codes :: The caller's logic stays clear and errors cannot be silently ignored.
+C: Write try-catch-finally first :: It defines a transaction-like scope. Test-drive with tests that force exceptions.
+C: Unchecked exceptions :: Checked exceptions make a low-level change ripple through every signature above it, breaking encapsulation.
+C: Context :: Include the operation and the kind of failure in the message.
+C: Classes by caller's needs :: Wrap third-party APIs so many vendor exceptions become one of yours.
+C: Special case objects :: Return an object that encapsulates the default behaviour, so the client has no exceptional branch.
+C: Null :: Don't return it and don't pass it. Return empty collections or Optional.
+P: Separate error handling from the main logic.
+P: Don't return null, don't pass null.
+E: A device library throws three exceptions, and the caller logs the same for all. A thin `LocalPort` wrapper converts them to one `PortDeviceFailure`, and the call site becomes a single catch.
+R: In Spring, throw domain exceptions from services and map them in one `@RestControllerAdvice` to RFC 9457 problem details.
+R: Catch narrowly. A broad catch that logs and continues turns a crash into silent data loss.
+```java Wrap the vendor, keep the cause
+final class CardGateway {
+    private final VendorClient client;
+
+    CardGateway(VendorClient client) { this.client = client; }
+
+    Receipt charge(ChargeRequest request) {
+        try {
+            return client.submit(request);
+        } catch (VendorTimeoutException e) {
+            throw new PaymentOutcomeUnknownException(request.id(), e);
+        } catch (VendorDeclinedException e) {
+            throw new PaymentDeclinedException(request.id(), e.reason(), e);
+        }
+    }
+}
+```
+D: One place to translate errors
+| Vendor exception -> Gateway wrapper -> Domain exception -> Controller advice -> HTTP problem response
+K: Design exceptions around what the caller will do.
+K: Wrapping an API also makes it replaceable and mockable.
+Q: Checked or unchecked exceptions? :: Unchecked for most application code, since few callers can recover and checked ones leak detail through signatures. Checked can suit a library where recovery is expected and must not be forgotten.
+Q: When is Optional appropriate? :: As a return type where absence is normal. Not for fields, parameters or collections, where empty already says it.
+N: Wrap third parties.
+N: Context + cause in every exception.
+N: Empty list, not null.
+# 8 | Boundaries
+S: We use code we don't control: libraries, other teams' services, APIs that do not yet exist. The chapter shows how to keep a clean boundary, so that change on the other side costs little.
+C: Provider and user interests differ :: Providers want broad applicability; you want a focused interface. A raw `Map` offers operations you may not want callers to use.
+C: Encapsulate :: Keep the third-party type inside one class and don't pass it around.
+C: Learning tests :: Write small tests against the library to check your understanding. They cost nothing, since you had to learn it anyway, and they detect behaviour changes on upgrade.
+C: Code that does not exist yet :: Define the interface you wish you had, work against it, and write an adapter when the real API arrives.
+C: Clean boundaries :: Few places know the third party's details.
+P: Depend on something you control, not on something that controls you.
+P: Test your understanding of a library separately from your own code.
+E: A team waits for a credit bureau's API. They define `CreditScores.scoreFor(pan)`, build against a fake, and later add a 40-line adapter. Nothing else changes.
+R: Hexagonal architecture turns this into structure: ports are your interfaces, adapters wrap the vendors. In layered Spring terms, the service depends on an interface and the client class implements it.
+R: Contract tests and WireMock stubs recorded from the real service are learning tests for remote APIs.
+```java Learning test: pin down behaviour you rely on
+@Test
+void bigDecimalEqualsConsidersScale() {
+    assertNotEquals(new BigDecimal("1.0"), new BigDecimal("1.00"));
+    assertEquals(0, new BigDecimal("1.0").compareTo(new BigDecimal("1.00")));
+}
+```
+D: Boundary with an adapter
+| Service -> CreditScores interface -> Bureau adapter -> Vendor API
+| Service -> CreditScores interface -> Fake for tests
+K: Wrap what you don't own.
+K: Learning tests turn library upgrades into a known risk.
+Q: Should you wrap every library? :: No. Wrap those that are volatile, awkward or central to the domain. Wrapping stable standard types or your main framework adds cost for little gain.
+Q: How do you build against an API that isn't ready? :: Agree the interface I need, write a fake, build and test, then implement an adapter and run contract tests against the real one.
+N: Map stays inside the class.
+N: Learning tests.
+N: Port you own + adapter.
+# 9 | Unit Tests
+S: Test code is as important as production code. Dirty tests become a burden, get deleted, and then fear of change rots the production code. Clean tests keep code flexible.
+C: Three laws of TDD :: Write no production code without a failing test, no more test than is enough to fail, and no more code than is enough to pass.
+C: Readability :: Clarity, simplicity and density of expression. Structure as build, operate, check (arrange, act, assert).
+C: Domain-specific test language :: Helpers that speak in domain terms keep detail out of the test. They emerge by refactoring.
+C: Dual standard :: Tests may be less efficient than production code, never less clean.
+C: One concept per test :: Several asserts are fine if they check one concept.
+C: F.I.R.S.T. :: Fast, Independent, Repeatable, Self-validating, Timely.
+P: Tests preserve the ability to change.
+P: Keep test code to the same standard as production code.
+E: A 40-line test full of JSON building becomes: `givenCustomer().withOverdueLoan(); requestTopUp(); assertRejected("OVERDUE")`.
+R: Integration tests with Testcontainers catch SQL and mapping errors that mocks cannot. Keep many fast unit tests and a smaller number of these.
+R: Quarantine flaky tests immediately and fix them, because a team that reruns red builds stops trusting any failure.
+```java One concept, readable at a glance
+@Test
+void overdueCustomerCannotTopUp() {
+    Customer customer = aCustomer().withLoanOverdueBy(Period.ofDays(10)).build();
+
+    Decision decision = topUpPolicy.decide(customer);
+
+    assertThat(decision).isEqualTo(Decision.rejected("OVERDUE"));
+}
+```
+D: TDD cycle
+| Failing test -> Minimal code -> Passing test -> Refactor -> Failing test
+K: Tests enable refactoring; without them, clean code decays.
+K: A test should read as a specification.
+Q: What makes a good unit test? :: It checks one behaviour, reads like a specification, runs in milliseconds, is deterministic and fails only when behaviour breaks, not when internals are rearranged.
+Q: Do you practise strict TDD? :: It is most useful for logic with clear rules and for bug fixes. For exploratory work I may spike first, then write tests before keeping the code. The important thing is that tests arrive with the change.
+N: Arrange–act–assert.
+N: FIRST.
+N: One concept per test.
+# 10 | Classes
+S: Classes should be small, measured by responsibilities and not lines. Organising for change means many small cohesive classes with few collaborators, depending on abstractions.
+C: Organisation :: Constants, fields, public methods, then private helpers. Loosen encapsulation for tests only as a last resort.
+C: Single responsibility :: One reason to change. If you need "and" or "or" to describe a class in about 25 words, it has too many.
+C: Cohesion :: When most methods use most fields, the class holds together. When a group of methods uses a subset of fields, another class wants to get out.
+C: Organising for change :: Open for extension, closed for modification: adding a feature should add a class, not edit a working one.
+C: Isolating from change :: Depend on interfaces. This is dependency inversion, and it makes testing easier.
+P: One class, one reason to change.
+P: Depend on abstractions, not concretions.
+E: A `Sql` class with select, insert and update generation changes for every new statement type. Splitting into `SelectSql`, `InsertSql` and so on means adding update support touches nothing existing.
+R: A Spring service with fourteen injected dependencies is a cohesion warning. Group by use case and split.
+R: Don't split automatically. If two classes always change together and call each other constantly, they were one responsibility.
+```java Extension without modification
+interface FeeRule {
+    boolean appliesTo(Payment payment);
+    BigDecimal feeFor(Payment payment);
+}
+
+final class FeeCalculator {
+    private final List<FeeRule> rules;
+
+    FeeCalculator(List<FeeRule> rules) { this.rules = List.copyOf(rules); }
+
+    BigDecimal total(Payment payment) {
+        return rules.stream()
+                .filter(rule -> rule.appliesTo(payment))
+                .map(rule -> rule.feeFor(payment))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+}
+```
+D: Isolating from change
+| FeeCalculator -> FeeRule interface -> UpiFee
+| FeeCalculator -> FeeRule interface -> CardFee
+K: Count responsibilities, not lines.
+K: Loss of cohesion shows where to split.
+Q: Define SRP precisely. :: A class should have one reason to change, meaning it answers to one group of stakeholders. It is about sources of change, not about having one method.
+Q: How do you spot low cohesion? :: Field subsets used by separate method groups, constructor lists that keep growing, tests that need unrelated setup, and vague names.
+N: SRP, OCP, DIP in practice.
+N: Cohesive = methods share fields.
+N: Describe the class in 25 words without "and".
+# 11 | Systems
+S: Cities work because different people manage different concerns at different levels. Software systems scale the same way: separate construction from use, and separate cross-cutting concerns from business logic.
+C: Separate construction from use :: Lazy initialisation scattered through logic hard-codes dependencies and mixes startup with runtime. Move wiring to main or a container.
+C: Factories and dependency injection :: Factories let the application decide when to build while hiding how. DI inverts control: an object receives its dependencies.
+C: Scaling up :: You can't get a system right first time. Architectures can grow incrementally if concerns are kept separate.
+C: Cross-cutting concerns :: Persistence, security and transactions cut across objects. Proxies and aspects let you declare them without intruding on domain code.
+C: Test-driven architecture :: Domain logic in plain objects can be tested alone, so architecture can evolve from simple to complex.
+C: Decide late :: Postpone decisions to the last responsible moment, when you know most.
+C: Domain-specific languages :: Reduce the gap between domain ideas and code.
+P: Construction is a separate concern from use.
+P: Use the simplest thing that can possibly work.
+E: `getService()` that lazily creates `new MyServiceImpl()` forces that class on every test. Passing the service to the constructor removes the hidden dependency and the null check.
+R: Spring is this chapter implemented: the container builds, `@Transactional` and security are aspects applied by proxies. Know the consequence: calling an annotated method on `this` bypasses the proxy.
+R: Start with a well-separated modular monolith; boundaries kept clean can become services later.
+```java Wiring in one place, plain objects everywhere else
+@Configuration
+class PaymentConfig {
+    @Bean
+    PaymentService paymentService(PaymentRepository repository, CardGateway gateway, Clock clock) {
+        return new PaymentService(repository, gateway, clock);
+    }
+}
+```
+D: Construction versus use
+| Main or container -[builds]-> Object graph -[runs]-> Business logic
+| Transaction aspect -[wraps]-> Business logic
+K: Plain domain objects keep the architecture changeable.
+K: Know what your framework's proxies do and do not intercept.
+Q: Why constructor injection? :: Dependencies are explicit, final and complete at creation, tests need no container, and a long constructor exposes too many responsibilities.
+Q: Why does self-invocation skip @Transactional? :: Spring applies the advice in a proxy around the bean. A call through `this` never passes through it. Move the method to another bean or use a TransactionTemplate.
+N: Build ≠ use.
+N: DI = inversion of control for dependencies.
+N: Decide at the last responsible moment.
+# 12 | Emergence
+S: Kent Beck's four rules of simple design, applied continually, let good design emerge without grand planning. In order of priority, a design is simple if it runs all the tests, contains no duplication, expresses intent, and minimises classes and methods.
+C: Runs all the tests :: A system that cannot be verified should not be deployed. Making it testable pushes towards small, loosely coupled classes.
+C: No duplication :: Remove identical code, similar code and duplicated implementation. Template Method can remove higher-level repetition.
+C: Expressive :: Good names, small units, standard pattern names and readable tests. Most cost lies in maintenance, so take care for the next reader.
+C: Minimal classes and methods :: The lowest priority: don't create interfaces for every class by dogma.
+C: Refactoring as the engine :: Rules two to four are applied during refactoring, which the tests make safe.
+P: Tests first, then duplication, expression and size, in that order.
+P: Small reuse leads to large reuse.
+E: `isEmpty()` implemented as `size() == 0` removes a separate, possibly inconsistent, counter.
+R: Use the four rules as a review checklist. Their order settles conflicts: accept another method if it removes duplication or clarifies.
+R: Interfaces with one implementation and no test double usually fail the fourth rule.
+```java Removing duplicated structure with a shared skeleton
+abstract class StatementExporter {
+    final byte[] export(Statement statement) {
+        String body = statement.lines().stream().map(this::formatLine).collect(joining("\n"));
+        return encode(header(statement) + "\n" + body);
+    }
+
+    protected abstract String header(Statement statement);
+    protected abstract String formatLine(Line line);
+    protected abstract byte[] encode(String text);
+}
+```
+D: Rules in priority order
+| Passes tests -> No duplication -> Expresses intent -> Fewest elements
+K: Simplicity comes from repeated small refactoring.
+K: The ordering of the rules is what makes them usable.
+Q: What are the four rules of simple design? :: Passes the tests, no duplication, reveals intent, fewest elements, applied in that priority.
+Q: Can emergent design replace architecture? :: Within a module, largely. Decisions that are expensive to reverse, such as data ownership, service boundaries and consistency, need thought up front.
+N: Tests → DRY → intent → minimal.
+N: Testability drives low coupling.
+# 13 | Concurrency
+S: Concurrency decouples what gets done from when. It can improve structure and throughput, but it is hard to write correctly and failures are rare enough to be dismissed as one-offs. The chapter offers defensive principles and ways to test.
+C: Myths :: Concurrency does not always improve performance, it does change design, and using a container does not free you from understanding it.
+C: Single responsibility :: Keep thread-aware code apart from the rest.
+C: Limit shared data :: Encapsulate it, use copies, and give each thread its own data where possible.
+C: Execution models :: Producer-consumer, readers-writers and dining philosophers cover most real problems. Know deadlock, livelock and starvation.
+C: Keep synchronised sections small :: Lock little and briefly. Avoid more than one synchronised method on a shared object; prefer server-side locking to client-side.
+C: Shutdown :: Graceful shutdown is hard. Design and test it early.
+C: Testing threaded code :: Treat spurious failures as candidate threading issues, get non-threaded code right first, make thread counts tunable, run with more threads than processors and on different platforms, and force jitter.
+P: Keep concurrency code separate from other code.
+P: Never ignore a one-off failure.
+E: `if (!map.containsKey(k)) map.put(k, v)` on a ConcurrentHashMap is still a race, because each call is safe but the pair is not. `computeIfAbsent` makes it one operation.
+R: Virtual threads make blocking code scale, but shared state still needs protection and connection pools still limit you.
+R: Look for hidden shared state in singletons: fields in Spring beans, `SimpleDateFormat`, cached mutable objects.
+```java Compound actions need one atomic operation
+private final ConcurrentMap<String, LongAdder> hits = new ConcurrentHashMap<>();
+
+void record(String path) {
+    hits.computeIfAbsent(path, key -> new LongAdder()).increment();
+}
+```
+D: Deadlock and its prevention
+| Thread 1 holds A, wants B -> Thread 2 holds B, wants A -> Deadlock
+| Always lock A then B -> No cycle -> No deadlock
+K: The best shared state is none; the next best is immutable.
+K: Thread-safe classes do not make compound operations safe.
+Q: How do you find a race that occurs once a week? :: Reason from the shared state, then raise the odds: stress test with more threads, add jitter, use jcstress, and log with thread and correlation ids. Fix by removing the sharing, not by adding sleeps.
+Q: What four conditions cause deadlock? :: Mutual exclusion, hold and wait, no pre-emption and circular wait. Breaking any one prevents it, usually circular wait by a global lock order.
+Q: Do virtual threads remove the need for thread-safety? :: No. They make waiting cheap. Data races are unchanged, and concurrency on shared state may increase.
+N: Separate, limit, copy, isolate.
+N: Producer-consumer, readers-writers, philosophers.
+N: Strange failure = suspected race.
+# 14 | Successive Refinement
+S: A long case study of a command-line argument parser. A first version works for booleans, grows messy when strings and integers are added, and is then refactored in very small steps until adding a new argument type is easy.
+S: The lesson is the process. Working code is not enough: write a rough draft, stop before it becomes unmanageable, and clean it while the tests stay green.
+C: Rough draft first :: Clean code is not typed in one go. Like prose, it is drafted and revised.
+C: Knowing when to stop :: After two argument types the author saw the pattern: each type needed parsing, storage and retrieval, and adding more would make the mess permanent.
+C: Incrementalism :: Never make a massive structural change. Keep the system running, with each tiny change passing all tests.
+C: Emerging abstraction :: The repeated type-specific code becomes an argument marshaler interface with one implementation per type.
+C: Error handling separated :: Error codes and messages move into their own exception class.
+P: It is not enough for code to work.
+P: Refactor in steps so small the tests never stay red.
+E: Adding a double argument at the end takes one new marshaler class, one line to register it and a few tests, which shows the refactoring paid off.
+R: The strangler approach applies the same idea to services: route one case at a time through the new structure and keep both working.
+R: Use automatic IDE refactorings for the mechanical steps, and commit each.
+```java The abstraction that emerged, in modern form
+interface ArgumentParser<T> {
+    T parse(Iterator<String> tokens);
+
+    ArgumentParser<Integer> INTEGER = tokens -> Integer.valueOf(tokens.next());
+    ArgumentParser<Double> DECIMAL = tokens -> Double.valueOf(tokens.next());
+    ArgumentParser<Boolean> FLAG = tokens -> Boolean.TRUE;     // presence means true
+}
+```
+D: How the parser evolved
+| Boolean only -> Add string and integer -> Type logic in three places -> Extract marshaler interface -> New type is one class
+K: The process matters more than the final listing.
+K: Clean up when the pattern shows, before the next feature.
+Q: How do you refactor a messy class safely? :: Pin behaviour with tests, introduce the new abstraction beside the old code, move one case at a time with tests green, then delete the old path. Commit at each step.
+Q: When is the third similar case significant? :: One case is unknown, two may be coincidence, three show the pattern well enough to abstract with less risk of the wrong abstraction.
+N: Draft → tests → refine.
+N: One type = one marshaler.
+N: Tiny steps, always green.
+# 15 | JUnit Internals
+S: The author takes a well-written class from JUnit, `ComparisonCompactor`, which shortens the difference between two strings in failure messages, and improves it anyway. It shows the Boy Scout Rule applied to respected code.
+C: Good code can improve :: The original is well tested and structured, yet naming, ordering and conditions can be better.
+C: Remove encodings :: Drop the `f` prefix on fields.
+C: Encapsulate and invert conditionals :: Extract `shouldNotCompact`, then reverse it to a positive `canBeCompacted`.
+C: Hidden temporal coupling :: Finding the suffix depends on the prefix being computed first. Make the order explicit through structure.
+C: Index versus length :: A variable called an index was really a length, which explained several stray `+1`s. Correct naming removed them.
+C: Back and forth :: Some earlier extractions are undone later. Refactoring is trial and error.
+P: No module is immune from improvement.
+P: Refactoring is iterative; later steps may reverse earlier ones.
+E: Renaming a suffix index to a suffix length made an odd `if` condition visibly unnecessary. Better names exposed dead logic.
+R: `+1` and `-1` scattered through a method often signal that an index and a count have been confused. Check the names first.
+R: When reviewing good code, suggest and explain; don't block a merge for taste.
+```java Make an order dependency impossible to miss
+private Affixes commonAffixes(String expected, String actual) {
+    int prefix = commonPrefixLength(expected, actual);
+    int suffix = commonSuffixLength(expected, actual, prefix);   // cannot run without the prefix
+    return new Affixes(prefix, suffix);
+}
+```
+K: Accurate names can remove code.
+K: Full test coverage makes experimenting cheap.
+Q: How do you expose temporal coupling? :: Make each step produce what the next needs, so the order is enforced by data flow, or wrap the sequence in one method.
+Q: Why prefer positive conditionals? :: They need less mental work: `if (canCompact())` reads directly, while `if (!shouldNotCompact())` must be decoded.
+N: Positive conditions.
+N: Explicit order.
+N: Length ≠ index.
+# 16 | Refactoring SerialDate
+S: A larger case study reviews `SerialDate` from the JCommon library. The author first raises test coverage, finds bugs by doing so, and then works from top to bottom improving names, structure and dependencies.
+S: He stresses that reviewing published code is a normal professional activity and not an attack on its author.
+C: First, make it work :: Existing tests covered about half the code. New tests exposed boundary bugs, which were fixed before restructuring.
+C: Then make it right :: Rename to reflect the abstraction (a day, not a serial number), replace integer constants with enums, and remove redundant comments.
+C: Base classes should not know derivatives :: Creation moves to an abstract factory.
+C: Move methods to where the data is :: Month arithmetic belongs to the month type.
+C: Static versus instance :: `addDays` works on an instance, and because dates are immutable the name should suggest a new value, such as `plusDays`.
+C: Delete unused code :: Several methods served nobody.
+P: Make it work, then make it right.
+P: Test boundaries before you restructure.
+E: Replacing `int month` with a `Month` enum removed validity checks throughout, because an invalid month could no longer be represented.
+R: `java.time` settled these questions: immutable values, enums for months and days, and `plusDays` naming. Use it and avoid `java.util.Date`.
+R: Characterise legacy behaviour with tests, including behaviour that looks wrong, before touching it.
+```java Types that make invalid states unrepresentable
+// Before: any int compiles
+LocalDate legacy = LocalDate.of(2026, 13, 1);      // fails only at run time
+
+// After: the compiler rejects a thirteenth month
+LocalDate safe = LocalDate.of(2026, Month.DECEMBER, 1);
+```
+D: Order of work on inherited code
+| Measure coverage -> Add tests -> Fix bugs found -> Rename and restructure -> Delete the unused
+K: Coverage first, then courage.
+K: Enums and value types remove whole classes of checks.
+Q: You inherit a poorly tested class. Where do you start? :: With characterisation tests around the behaviour I must change, coverage to see gaps, then small refactorings. I fix discovered bugs separately, since someone may depend on them.
+Q: Why should a base class not refer to its subclasses? :: It creates a cycle: adding a subclass changes the base. A factory or registration keeps the dependency pointing one way.
+N: Test → fix → restructure.
+N: int constants → enum.
+N: Immutable: plusX, not addX.
+# 17 | Smells and Heuristics
+S: The final chapter lists the smells and heuristics used in the case studies, grouped into comments, environment, functions, general, Java, names and tests. It is a reference and a value system, not a set of mechanical rules.
+C: Comments and environment :: Obsolete, redundant and commented-out text. Building or testing should each take one step.
+C: Functions :: Too many arguments, output arguments, flag arguments and dead functions.
+C: General: duplication and abstraction :: Duplication is the most important smell. Watch for code at the wrong level of abstraction, base classes that depend on derivatives, and feature envy.
+C: General: clarity :: Explanatory variables, named constants, encapsulated conditionals, no negative conditionals, no hidden temporal coupling, and descending one level of abstraction at a time.
+C: General: expected behaviour :: Principle of least surprise, correct behaviour at boundaries, and never overriding safeties such as failing tests or compiler warnings.
+C: Names :: Descriptive, at the right level of abstraction, unambiguous, and mentioning side effects (`createOrReturn`).
+C: Tests :: Insufficient tests, skipped trivial tests, ignored tests as unanswered questions, boundaries, tests near bugs, and slow tests.
+P: Duplication is a missed opportunity for abstraction.
+P: Professionalism comes from values, not from following a list.
+E: `getOos()` that creates the stream if missing should be `createOrReturnOos()`. The name now tells the whole truth.
+R: SonarQube, Error Prone and ArchUnit automate many entries. Let tools catch them, and leave judgement to reviewers.
+R: Bugs cluster. After finding one in a function, test that function thoroughly.
+```java Several smells removed at once
+// Before
+if (timer.hasExpired() && !timer.isRecurrent() && amt > 50000) { flag(p); }
+
+// After
+private static final BigDecimal REVIEW_LIMIT = new BigDecimal("50000");
+
+if (shouldBeDeleted(timer) && payment.exceeds(REVIEW_LIMIT)) {
+    sendForManualReview(payment);
+}
+```
+D: From smell to action
+| Duplication -> Extract method or type
+| Feature envy -> Move method to the data
+| Long condition -> Encapsulate in a named method
+| Hidden order -> Pass results between steps
+K: Use the catalogue as shared vocabulary in reviews.
+K: Smells suggest a look; they don't demand a change.
+Q: Name five code smells and the fixes. :: Duplication (extract), feature envy (move method), long parameter list (parameter object), flag argument (split function), magic numbers (named constants).
+Q: What is feature envy? :: A method more interested in another class's data than its own. Move it there, unless the separation is deliberate, as in a report formatter.
+N: Groups: comments, environment, functions, general, Java, names, tests.
+N: Most important: duplication.
+N: Bugs congregate.

@@ -1,0 +1,1323 @@
+@id clrs
+@title Introduction to Algorithms
+@subtitle The standard reference, known as CLRS
+@authors Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein
+@edition 4th edition, 2022
+@count 35
+@color #8c2338
+@source https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/11599/4e_toc.pdf
+@about Design and analysis of algorithms with proofs. The book uses pseudocode; the implementations here are original Java.
+## Part I. Foundations
+# 1 | The Role of Algorithms in Computing
+S: An algorithm is a well-defined computational procedure that takes input and produces output. The chapter shows which problems they solve, from the genome to routing, and argues that efficient algorithms are a technology as important as fast hardware.
+C: Problem and instance :: A problem specifies the relation of input to output; an instance is one input. A correct algorithm halts with the right output for each instance.
+C: Data structures :: Ways to store and organise data; none is best for all purposes.
+C: Hard problems :: For NP-complete ones no efficient algorithm is known, so aim for good approximations.
+C: Efficiency :: Insertion sort takes about c₁n², merge sort c₂n log n. For large n the growth rate wins, whatever the constants.
+C: Online and parallel :: Other models: input that arrives over time, and many cores.
+P: Total system performance depends on algorithms as much as on hardware.
+P: Know a problem's class before trying to solve it exactly.
+E: Computer A runs 10¹⁰ instructions/s with 2n² insertion sort; B runs 10⁷ with 50 n log n merge sort. For 10 million items A takes over 5.5 hours, B under 20 minutes.
+R: An O(n²) duplicate check passes with 1,000 test records and stops a nightly job at 5 million. Estimate growth with production sizes.
+D: Growth decides
+| n = 1,000 -> Constants matter
+| n = 10,000,000 -> Order of growth matters
+K: Algorithms are technology.
+K: Growth beats constants eventually.
+Q: Why study algorithms with fast hardware? :: Data grows as well. A better order of growth improves by factors which hardware can't, and it's needed to recognise infeasible problems.
+Q: How do you react to an NP-complete problem at work? :: Check instance size, use exact solvers for small ones, else approximation or heuristics with a measured quality.
+N: n² vs n log n.
+N: Correct = halts + right.
+# 2 | Getting Started
+S: Insertion sort and merge sort introduce the framework used throughout: pseudocode, loop invariants for correctness, counting steps for running time, and divide and conquer as a design method.
+C: Loop invariant :: Show initialisation (true before the first iteration), maintenance (kept by each) and termination (gives the result). Similar to induction.
+C: RAM model :: Each simple operation takes constant time.
+C: Worst, best, average :: Worst case is a guarantee, common in practice, and average is often as bad.
+C: Order of growth :: Keep the leading term without its constant: Θ(n²) for insertion sort.
+C: Divide and conquer :: Divide, conquer, combine. Merge sort: T(n) = 2T(n/2) + Θ(n) = Θ(n log n), shown by a recursion tree with log n + 1 levels each costing cn.
+P: Prove correctness with an invariant.
+P: Analyse the worst case unless there's a reason not to.
+E: Invariant of insertion sort: before step i, the first i elements are the original ones in sorted order. At the end i = n, so all are sorted.
+R: Java's TimSort uses binary insertion sort for short runs and merges them, as constants dominate for small n.
+```java Merge sort with an insertion-sort cutoff
+static void sort(int[] a) { sort(a, new int[a.length], 0, a.length); }
+
+private static void sort(int[] a, int[] tmp, int lo, int hi) {
+    if (hi - lo <= 16) {
+        for (int i = lo + 1; i < hi; i++) {
+            int key = a[i], j = i - 1;
+            while (j >= lo && a[j] > key) { a[j + 1] = a[j]; j--; }
+            a[j + 1] = key;
+        }
+        return;
+    }
+    int mid = (lo + hi) >>> 1;
+    sort(a, tmp, lo, mid);
+    sort(a, tmp, mid, hi);
+    System.arraycopy(a, lo, tmp, lo, hi - lo);
+    for (int i = lo, j = mid, k = lo; k < hi; k++)
+        a[k] = j >= hi || (i < mid && tmp[i] <= tmp[j]) ? tmp[i++] : tmp[j++];
+}
+```
+D: Merge sort recursion tree
+| n: cost cn -> 2 halves: cost cn -> 4 quarters: cost cn -> log n levels: total cn log n
+K: Invariants turn intuition into proof.
+K: Divide and conquer gives n log n where the direct way gives n².
+Q: Prove a loop correct. :: State the invariant, show it holds initially, is maintained by the body, and with the exit condition implies the goal. Also show that it ends.
+Q: Is merge sort stable, and what space does it need? :: Stable if ties take from the left half. Θ(n) extra space for arrays, O(1) for linked lists apart from recursion.
+N: Initialise, maintain, terminate.
+N: Θ(n²) vs Θ(n log n).
+# 3 | Characterizing Running Times
+S: Asymptotic notation describes growth without constants and small terms. The chapter gives precise definitions of O, Ω, Θ, o and ω, and reviews standard functions.
+C: O, upper bound :: f(n) ≤ c·g(n) for all n ≥ n₀.
+C: Ω, lower bound :: f(n) ≥ c·g(n) from some point.
+C: Θ, tight :: Both at once.
+C: o and ω :: Strictly smaller and strictly larger growth.
+C: Use precisely :: "Insertion sort's worst case is Θ(n²)" is right. "It's Θ(n²)" isn't, because the best case is Θ(n). "Runs in O(n²)" holds for all cases.
+C: Order of functions :: Constants, log n, polynomial, exponential, factorial. Any positive power of n beats any power of log n; any exponential beats any polynomial.
+P: State which case and which bound.
+P: Use Θ when the bound is tight.
+E: 3n² + 100n + 7 = Θ(n²): for n ≥ 101 it lies between 3n² and 4n².
+R: "O(1) amortised, O(n) worst case" for `ArrayList.add` matters when latency has a limit. Name both.
+```java Grow n and look at the ratio: doubling n shows the order
+static double doublingRatio(IntConsumer algorithm, int n) {
+    long t1 = time(() -> algorithm.accept(n)), t2 = time(() -> algorithm.accept(2 * n));
+    return (double) t2 / t1;           // about 2: linear, 4: quadratic, slightly above 2: n log n
+}
+
+static long time(Runnable r) { long s = System.nanoTime(); r.run(); return System.nanoTime() - s; }
+```
+D: Increasing growth
+| 1 -> log n -> sqrt n -> n -> n log n -> n^2 -> 2^n -> n!
+K: Bounds and cases are independent ideas.
+K: Asymptotics ignore constants, but real systems don't.
+Q: Is O the same as worst case? :: No. O is an upper bound on a function. It can bound the best, average or worst case time.
+Q: Is 2^(n+1) = O(2^n)? And 2^(2n)? :: The first yes, a factor of 2. The second no, since 4^n grows faster by an unbounded factor.
+N: O ≤, Ω ≥, Θ =.
+N: Doubling experiment.
+# 4 | Divide-and-Conquer
+S: Divide and conquer leads to recurrences. The chapter multiplies matrices recursively, including Strassen's method, and gives four ways to solve recurrences: substitution, recursion trees, the master method and Akra-Bazzi.
+C: Matrix multiplication :: Eight half-size products give Θ(n³), no gain. Strassen uses seven, with more additions: Θ(n^lg 7) ≈ O(n^2.81).
+C: Substitution :: Guess the form, prove by induction.
+C: Recursion tree :: Sum costs by level to make a good guess.
+C: Master theorem :: For T(n) = aT(n/b) + f(n), compare f(n) with n^(log_b a). Smaller: leaves dominate, Θ(n^(log_b a)). Equal (with log^k factor): multiply by a log. Larger (with regularity): Θ(f(n)).
+C: Akra-Bazzi :: Covers unequal divisions, such as T(n) = T(n/5) + T(7n/10) + n.
+P: Reducing the number of subproblems beats reducing the combining work.
+P: Compare the cost at the root with that at the leaves.
+E: T(n) = 2T(n/2) + n: n^(log₂2) = n equals f, so Θ(n log n). T(n) = 8T(n/2) + n²: n³ dominates. T(n) = 3T(n/2) + n: n^1.585 (Karatsuba).
+R: `BigInteger.multiply` switches from schoolbook to Karatsuba and then Toom-Cook as numbers grow, since constants decide at small sizes.
+```java Divide and conquer: maximum subarray sum, T(n) = 2T(n/2) + O(n)
+static long maxSubarray(int[] a, int lo, int hi) {            // [lo, hi), non-empty
+    if (hi - lo == 1) return a[lo];
+    int mid = (lo + hi) >>> 1;
+    long left = Long.MIN_VALUE, right = Long.MIN_VALUE, sum = 0;
+    for (int i = mid - 1; i >= lo; i--) { sum += a[i]; left = Math.max(left, sum); }
+    sum = 0;
+    for (int i = mid; i < hi; i++) { sum += a[i]; right = Math.max(right, sum); }
+    return Math.max(left + right, Math.max(maxSubarray(a, lo, mid), maxSubarray(a, mid, hi)));
+}
+```
+D: Master theorem
+| f smaller than leaves -> Leaves win
+| f equals leaves -> Extra log factor
+| f larger than leaves -> Root wins
+K: Learn to read cost from a recurrence.
+K: Seven in place of eight changes the exponent.
+Q: Solve T(n) = 4T(n/2) + n². :: n^(log₂4) = n², equal to f, so Θ(n² log n).
+Q: When does the master theorem not apply? :: Unequal subproblem sizes, or f that's between the cases, such as n/log n. Use Akra-Bazzi or a recursion tree.
+N: a, b, f(n) vs n^(log_b a).
+N: Strassen n^2.81.
+# 5 | Probabilistic Analysis and Randomized Algorithms
+S: Use probability to analyse average behaviour, or put randomness inside the algorithm so that no particular input is bad. The hiring problem and indicator variables show how.
+C: Hiring problem :: Interview n candidates, and hire whenever one is better than all before. With random order the expected number of hires is about ln n, versus n at worst.
+C: Indicator random variables :: X = 1 if event occurs. E[X] = Pr{event}. With linearity of expectation, sums are simple even if the events are dependent.
+C: Average case versus expected :: Average case assumes a distribution of input. A randomised algorithm imposes it, so its expected time holds for every input.
+C: Random permutation :: Swap A[i] with a random element from A[i..n]. Every permutation is equally likely.
+C: Applications :: Birthday paradox (about √n for collisions), balls and bins, streaks, and the online hiring rule (skip n/e, then choose the next best).
+P: Randomise the algorithm, not your hope about input.
+P: Linearity of expectation needs no independence.
+E: Candidate i is the best so far with probability 1/i. The expected hires are 1 + 1/2 + … + 1/n ≈ ln n: about 9.8 for 10,000 candidates.
+R: Shuffle before quicksort, jitter in retries, and hash seeds all defend against bad or hostile patterns.
+R: The birthday estimate tells when ids collide: 64-bit random ids collide with 50% probability at about 5 billion.
+```java Fisher-Yates shuffle: every permutation equally likely
+static void shuffle(int[] a, RandomGenerator rnd) {
+    for (int i = 0; i < a.length - 1; i++) {
+        int j = i + rnd.nextInt(a.length - i);      // from i, not from 0: that would be biased
+        int t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+}
+```
+D: Two views
+| Random input, fixed algorithm -> Average case
+| Any input, random choices -> Expected time
+K: Indicators plus linearity solve many counting problems.
+K: Randomisation removes worst inputs, not worst luck.
+Q: Average-case versus expected running time? :: Average is over inputs under an assumed distribution. Expected is over the algorithm's own random choices, for any input.
+Q: Common shuffle mistake? :: Choosing j from the full range at every step gives nⁿ outcomes, which can't divide evenly among n! permutations, so it's biased.
+N: E[hires] ≈ ln n.
+N: Birthday: ~1.18√N.
+## Part II. Sorting and Order Statistics
+# 6 | Heapsort
+S: A heap is a nearly complete binary tree in an array. It gives in-place O(n log n) sorting and, more importantly, an efficient priority queue.
+C: Array layout :: With 0-based indexes, children of i are 2i + 1 and 2i + 2, parent (i − 1)/2.
+C: Max-heap property :: Each parent ≥ children, so the greatest is at the root.
+C: Max-heapify :: Sift down an element whose subtrees are heaps: O(log n).
+C: Build heap :: Sift down from the last parent to the root. O(n), not O(n log n), as most nodes are near the bottom.
+C: Heapsort :: Swap the root with the last, reduce the heap, sift down. O(n log n) always, in place, not stable.
+C: Priority queue :: Insert, extract and increase-key in O(log n), maximum in O(1).
+P: Use a heap when only the extreme is needed repeatedly.
+P: Build all at once rather than by insertions.
+E: The 100 largest of a billion numbers: keep a min-heap of 100. Each number is compared with the root, O(n log 100), with constant memory.
+R: Schedulers, timers (`DelayQueue`, `ScheduledThreadPoolExecutor`), Dijkstra and merging sorted files all use heaps.
+```java Heapsort
+static void heapSort(int[] a) {
+    for (int i = a.length / 2 - 1; i >= 0; i--) siftDown(a, i, a.length);   // build: O(n)
+    for (int end = a.length - 1; end > 0; end--) {
+        int t = a[0]; a[0] = a[end]; a[end] = t;
+        siftDown(a, 0, end);
+    }
+}
+
+private static void siftDown(int[] a, int i, int size) {
+    int value = a[i];
+    for (int child; (child = 2 * i + 1) < size; i = child) {
+        if (child + 1 < size && a[child + 1] > a[child]) child++;
+        if (a[child] <= value) break;
+        a[i] = a[child];
+    }
+    a[i] = value;
+}
+```
+D: Heapsort
+| Build max-heap -> Swap root with last -> Shrink heap -> Sift down -> Repeat
+K: Building is linear.
+K: The priority queue is the heap's main use.
+Q: Why is build-heap O(n)? :: A node of height h costs O(h) and there are at most n/2^(h+1) of them; the sum of h/2^h converges, so total is O(n).
+Q: Top k of a stream? :: Min-heap of size k; replace the root if a larger arrives. O(n log k) time, O(k) space.
+N: 2i+1, 2i+2.
+N: Heapsort: in place, unstable.
+# 7 | Quicksort
+S: Quicksort partitions around a pivot and sorts both sides. Its worst case is Θ(n²), yet expected Θ(n log n) with small constants makes it the practical choice for in-memory arrays of primitives.
+C: Partition :: Lomuto's version keeps a region ≤ pivot and one > pivot, in one pass.
+C: Performance :: The worst case occurs when every split is n − 1 and 0. Any constant proportion, even 9 to 1, gives O(n log n).
+C: Randomised :: A random pivot makes bad luck unlikely for every input.
+C: Analysis :: Elements of rank i < j are compared with probability 2/(j − i + 1), so expected comparisons are about 2n ln n.
+C: Practice :: Median of three, insertion sort for small parts, three-way partition for duplicates, and recursing into the smaller side for O(log n) stack.
+P: Choose pivots randomly or adaptively.
+P: Recur on the smaller side first.
+E: Already sorted input with last-element pivot takes n²/2 comparisons: for a million, 5 × 10¹¹. With a random pivot about 2.8 × 10⁷.
+R: Java sorts primitives by dual-pivot quicksort with fallback to heapsort, and objects by TimSort, because objects need stability.
+```java Three-way randomised quicksort
+static void quickSort(int[] a, int lo, int hi) {              // inclusive bounds
+    while (lo < hi) {
+        int pivot = a[ThreadLocalRandom.current().nextInt(lo, hi + 1)];
+        int lt = lo, i = lo, gt = hi;
+        while (i <= gt) {
+            if (a[i] < pivot) swap(a, lt++, i++);
+            else if (a[i] > pivot) swap(a, i, gt--);
+            else i++;
+        }
+        if (lt - lo < hi - gt) { quickSort(a, lo, lt - 1); lo = gt + 1; }   // smaller side first
+        else { quickSort(a, gt + 1, hi); hi = lt - 1; }
+    }
+}
+
+private static void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }
+```
+D: Partition
+| Array -> Choose pivot -> Less than -> Equal -> Greater than -> Recur on outer parts
+K: Balanced on average is enough.
+K: Many equal keys need three-way partitioning.
+Q: Why quicksort over merge sort for primitives? :: In place, cache friendly and small constants. Stability is meaningless for primitives.
+Q: How do you prevent O(n²)? :: Random pivots make it very unlikely; introsort switches to heapsort beyond a depth limit and guarantees n log n.
+N: Expected 1.39 n lg n comparisons.
+N: 3-way for duplicates.
+# 8 | Sorting in Linear Time
+S: Any comparison sort needs Ω(n log n) comparisons in the worst case. Counting, radix and bucket sort go below that by using information other than comparisons.
+C: Lower bound :: A decision tree must have at least n! leaves, so height ≥ lg(n!) = Ω(n log n).
+C: Counting sort :: For integers in 0..k: count, form prefix sums, place from right to left. Θ(n + k), stable.
+C: Radix sort :: Sort by digits from the least significant with a stable sort. Θ(d(n + k)).
+C: Bucket sort :: For uniformly distributed input in [0, 1): n buckets, sort each, concatenate. Expected Θ(n).
+C: Stability :: Equal keys keep their order; radix sort depends on this.
+P: Bounds apply to a model; change the model to beat them.
+P: Know your key range.
+E: Sorting 10 million ages (0–120) by counting takes one pass to count and one to write.
+R: Group by month or status code is a counting sort. Radix sort suits fixed-length keys such as IPv4 addresses.
+```java Stable counting sort of records by a small integer key
+static <T> List<T> countingSort(List<T> items, ToIntFunction<T> key, int maxKey) {
+    int[] start = new int[maxKey + 2];
+    for (T item : items) start[key.applyAsInt(item) + 1]++;
+    for (int k = 0; k <= maxKey; k++) start[k + 1] += start[k];
+    List<T> out = new ArrayList<>(Collections.nCopies(items.size(), null));
+    for (T item : items) out.set(start[key.applyAsInt(item)]++, item);     // left to right keeps order
+    return out;
+}
+```
+D: Choice
+| Only comparisons -> n log n at best
+| Small integer range -> Counting
+| Fixed number of digits -> Radix
+| Uniform reals -> Bucket
+K: n log n is a limit for comparison sorts only.
+K: Stability makes sorts composable.
+Q: Prove the lower bound briefly. :: Each comparison gives two outcomes, so h comparisons distinguish at most 2^h permutations. We need 2^h ≥ n!, so h ≥ lg n! = Ω(n log n).
+Q: Why must radix sort's inner sort be stable? :: Sorting by a higher digit must keep the order already made by lower digits for equal ones.
+N: lg(n!) ≈ n lg n − 1.44 n.
+N: Counting Θ(n + k).
+# 9 | Medians and Order Statistics
+S: The i-th order statistic is the i-th smallest element. It can be found without full sorting: in expected linear time by randomised selection, and in worst-case linear time with medians of medians.
+C: Min and max :: n − 1 comparisons for one; both with at most 3⌊n/2⌋ by processing in pairs.
+C: Randomised select :: Partition as in quicksort, but continue on one side only. Expected Θ(n), worst Θ(n²).
+C: Worst-case linear :: Divide in groups of 5, find each median, recursively the median of these as pivot. At least about 3/10 are discarded each time, so T(n) ≤ T(n/5) + T(7n/10) + O(n) = O(n).
+C: Practice :: The deterministic version has large constants, so randomised is preferred.
+P: Don't sort if you need only one rank.
+P: Recursing on one side turns n log n into n.
+E: The median of 1,000,001 response times: selection touches about 3 to 4 million elements in expectation, sorting makes about 20 million comparisons.
+R: For percentiles in streams use sketches (t-digest, HDR histogram): small memory, mergeable, with bounded error.
+```java Quickselect: k-th smallest (k from 0), expected O(n)
+static int select(int[] a, int k) {
+    int lo = 0, hi = a.length - 1;
+    while (true) {
+        int pivot = a[ThreadLocalRandom.current().nextInt(lo, hi + 1)];
+        int lt = lo, i = lo, gt = hi;
+        while (i <= gt) {
+            if (a[i] < pivot) { int t = a[lt]; a[lt++] = a[i]; a[i++] = t; }
+            else if (a[i] > pivot) { int t = a[gt]; a[gt--] = a[i]; a[i] = t; }
+            else i++;
+        }
+        if (k < lt) hi = lt - 1;
+        else if (k > gt) lo = gt + 1;
+        else return pivot;
+    }
+}
+```
+D: Selection
+| Partition -> k in left part -> Continue left only
+| Partition -> k equals pivot -> Done
+K: Expected linear time and in place.
+K: Groups of five guarantee linear worst case.
+Q: K-th largest: which approaches? :: Quickselect O(n) expected in memory; heap of size k O(n log k) for streams or small k; sort if several ranks are needed.
+Q: Why groups of 5 and not 3? :: With 3, the discarded share is too small: T(n/3) + T(2n/3) sums to n, giving n log n.
+N: Quickselect ≈ 2–4n.
+N: 1/5 + 7/10 < 1.
+## Part III. Data Structures
+# 10 | Elementary Data Structures
+S: Simple ways to represent dynamic sets: arrays, matrices, stacks, queues, linked lists and rooted trees. They're the parts from which others are made.
+C: Arrays and matrices :: Constant-time access through address calculation. Row-major order suits row traversal and caches.
+C: Stack :: Last in, first out. Push and pop O(1).
+C: Queue :: First in, first out, in a circular array with head and tail.
+C: Linked lists :: Singly or doubly linked, circular with a sentinel to remove boundary cases. Insert and delete O(1) at a known node, search O(n).
+C: Rooted trees :: Binary with left and right; unbounded branching by left child, right sibling: O(n) space.
+P: Choose by the operations needed.
+P: Sentinels remove special cases.
+E: An LRU cache: hash map from key to node plus a doubly linked list in order of use. Both `get` and `put` are O(1).
+R: `ArrayDeque` beats `LinkedList` and `Stack` in Java for stacks and queues, thanks to memory locality.
+```java Circular queue with fixed capacity
+final class RingBuffer<T> {
+    private final Object[] items;
+    private int head, size;
+
+    RingBuffer(int capacity) { items = new Object[capacity]; }
+
+    boolean offer(T item) {
+        if (size == items.length) return false;
+        items[(head + size++) % items.length] = item;
+        return true;
+    }
+
+    @SuppressWarnings("unchecked")
+    T poll() {
+        if (size == 0) return null;
+        T item = (T) items[head];
+        items[head] = null;                    // let it be collected
+        head = (head + 1) % items.length;
+        size--;
+        return item;
+    }
+}
+```
+D: LRU cache
+| Hash map: key to node -> Node in list
+| Most recent -> ... -> Least recent -[evict]-> Out
+K: O(1) by itself hides locality effects.
+K: Combining simple structures gives strong ones.
+Q: Array or linked list? :: Array for indexing, iteration and most uses. Linked list when you hold nodes and splice often, or need stable references.
+Q: Implement a queue with two stacks. :: Push on the first. To pop, if the second is empty move all across. Each element moves once, so amortised O(1).
+N: LIFO, FIFO.
+N: Left-child, right-sibling.
+# 11 | Hash Tables
+S: Hash tables give expected O(1) insert, delete and search. The chapter covers chaining, hash functions, open addressing and, in this edition, practical considerations for modern memory hierarchy.
+C: Direct addressing :: An array indexed by key; only for small universes.
+C: Chaining :: Colliding elements in a list. Expected time Θ(1 + α), where α = n/m is the load factor.
+C: Hash functions :: Division, multiplication (multiply-shift). Random or universal hashing picks a function at random so no fixed input is bad. Cryptographic hashes as an option.
+C: Universal family :: For distinct keys, collision probability ≤ 1/m over the choice of function.
+C: Open addressing :: All in the table: linear probing or double hashing. Expected probes for an unsuccessful search ≤ 1/(1 − α) under ideal conditions. Deletion needs care.
+C: Practice :: Linear probing suits caches since clusters are contiguous.
+P: Keep the load factor bounded by resizing.
+P: Randomise hashing where input may be hostile.
+E: At α = 0.5 an unsuccessful open-address search takes about 2 probes; at 0.9 about 10; at 0.99 about 100.
+R: Hash-flooding attacks sent colliding keys to web servers. Java answers with treeified bins, and other languages with random seeds.
+R: In Java, `equals` and `hashCode` must agree, and keys mustn't change while in the map.
+```java Linear probing with backward-shift deletion
+final class IntSet {
+    private int[] keys = new int[16];
+    private boolean[] used = new boolean[16];
+    private int size;
+
+    boolean add(int key) {
+        if (2 * (size + 1) > keys.length) grow();
+        int i = find(key);
+        if (used[i]) return false;
+        keys[i] = key; used[i] = true; size++;
+        return true;
+    }
+
+    boolean contains(int key) { return used[find(key)]; }
+
+    boolean remove(int key) {
+        int hole = find(key);
+        if (!used[hole]) return false;
+        for (int j = next(hole); used[j]; j = next(j)) {
+            int home = home(keys[j]);
+            boolean canMove = hole <= j ? home <= hole || home > j : home <= hole && home > j;
+            if (canMove) { keys[hole] = keys[j]; hole = j; }
+        }
+        used[hole] = false; size--;
+        return true;
+    }
+
+    private int find(int key) { int i = home(key); while (used[i] && keys[i] != key) i = next(i); return i; }
+    private int home(int key) { return (key * 0x9E3779B9) >>> (32 - Integer.numberOfTrailingZeros(keys.length)); }
+    private int next(int i) { return (i + 1) & (keys.length - 1); }
+
+    private void grow() {
+        int[] oldKeys = keys; boolean[] oldUsed = used;
+        keys = new int[oldKeys.length * 2]; used = new boolean[keys.length]; size = 0;
+        for (int i = 0; i < oldKeys.length; i++) if (oldUsed[i]) add(oldKeys[i]);
+    }
+}
+```
+D: Collision handling
+| Chaining -> Bucket -> List or tree of entries
+| Open addressing -> Slot taken -> Next slot by probe sequence
+K: Constant time is expected, not guaranteed.
+K: Load factor governs performance.
+Q: How does HashMap work in Java? :: An array of bins; the hash spreads high bits; collisions are chained and turned to red-black trees at 8 or more entries (if the table is at least 64); doubles at load factor 0.75.
+Q: Chaining or open addressing? :: Open addressing for small entries and cache efficiency at moderate load. Chaining is simpler for deletion and tolerant of high load.
+N: α = n/m.
+N: 1/(1−α) probes.
+# 12 | Binary Search Trees
+S: A binary search tree supports search, minimum, maximum, predecessor, successor, insert and delete in time proportional to its height. Everything depends on keeping this low.
+C: Property :: Keys left ≤ node ≤ keys right. Inorder walk gives sorted order in Θ(n).
+C: Queries :: Search follows one path. Successor: the minimum of the right subtree, or the lowest ancestor for which the node is on the left.
+C: Insertion :: Follow the search path to a null and attach.
+C: Deletion :: No child: remove. One child: put it in its place. Two: replace by the successor, using transplant.
+C: Height :: Between log n and n. Random insertion order gives expected O(log n), sorted order gives a list.
+P: Performance is the height.
+P: Inorder is sorted; many questions use only this.
+E: Inserting 1 to 100,000 in order creates a chain of depth 100,000. Search takes 50,000 steps on average, instead of 17.
+R: Use `TreeMap` (balanced) for ordered keys: `floorKey`, `ceilingEntry` and `subMap` answer range questions hash maps can't.
+```java Validate a BST, and find an inorder successor
+record Node(int key, Node left, Node right) {}
+
+static boolean isBst(Node n, long low, long high) {
+    return n == null || (n.key() > low && n.key() < high
+            && isBst(n.left(), low, n.key()) && isBst(n.right(), n.key(), high));
+}
+
+static Integer successor(Node root, int key) {
+    Integer best = null;
+    for (Node n = root; n != null; )
+        if (n.key() > key) { best = n.key(); n = n.left(); } else n = n.right();
+    return best;
+}
+```
+D: Deleting a node with two children
+| Node z -> Find successor y in right subtree -> Detach y -> Put y in z's place
+K: Order operations are why trees are used over hashing.
+K: Unbalanced trees degrade to lists.
+Q: How do you check a BST correctly? :: Pass allowed bounds down, or check that inorder is strictly increasing. Comparing only with direct children is wrong.
+Q: Lowest common ancestor in a BST? :: Walk from the root: go left if both are smaller, right if both are larger; otherwise the present node is it. O(h).
+N: Ops O(h).
+N: Inorder = sorted.
+# 13 | Red-Black Trees
+S: Red-black trees are binary search trees with one extra bit per node, whose colouring rules ensure that no path is more than twice as long as another, so all operations take O(log n) in the worst case.
+C: Five properties :: Each node is red or black; the root is black; leaves (nil) are black; a red node has black children; all paths from a node to leaves have equal numbers of black nodes.
+C: Height :: At most 2 lg(n + 1).
+C: Rotations :: Local change of structure in O(1) which keeps the BST order.
+C: Insertion :: Insert red, then fix: if the uncle is red, recolour and move up; if black, one or two rotations end it. At most two rotations.
+C: Deletion :: More cases, an "extra black" is moved up; at most three rotations.
+C: Alternatives :: AVL (stricter balance, faster search), B-trees, skip lists, treaps.
+P: Balance is kept by local repairs.
+P: Few rotations per update is the advantage over AVL.
+E: For a million keys: height at most about 40, typically around 20 to 24.
+R: `TreeMap`, `TreeSet` and big bins in `HashMap` use them, as does the Linux kernel (several schedulers and memory management).
+```java Insertion in a left-leaning red-black tree (compact variant)
+final class RbSet {
+    private static final class Node {
+        int key; Node left, right; boolean red = true;
+        Node(int key) { this.key = key; }
+    }
+    private Node root;
+
+    void add(int key) { root = add(root, key); root.red = false; }
+
+    boolean contains(int key) {
+        Node n = root;
+        while (n != null && n.key != key) n = key < n.key ? n.left : n.right;
+        return n != null;
+    }
+
+    private Node add(Node h, int key) {
+        if (h == null) return new Node(key);
+        if (key < h.key) h.left = add(h.left, key);
+        else if (key > h.key) h.right = add(h.right, key);
+
+        if (red(h.right) && !red(h.left)) h = rotateLeft(h);
+        if (red(h.left) && red(h.left.left)) h = rotateRight(h);
+        if (red(h.left) && red(h.right)) { h.red = true; h.left.red = false; h.right.red = false; }
+        return h;
+    }
+
+    private static boolean red(Node n) { return n != null && n.red; }
+    private static Node rotateLeft(Node h) {
+        Node x = h.right; h.right = x.left; x.left = h; x.red = h.red; h.red = true; return x;
+    }
+    private static Node rotateRight(Node h) {
+        Node x = h.left; h.left = x.right; x.right = h; x.red = h.red; h.red = true; return x;
+    }
+}
+```
+D: Insertion cases
+| Uncle red -> Recolour, move up
+| Uncle black, inner child -> Rotate to outer case
+| Uncle black, outer child -> Rotate and recolour, done
+K: Colours encode approximate balance.
+K: Guaranteed logarithmic, unlike plain BSTs.
+Q: Red-black versus AVL? :: AVL is more strictly balanced so searches are a bit faster. Red-black makes fewer rotations on updates, a common choice for libraries.
+Q: Why is the height at most 2 lg(n+1)? :: A subtree with black height bh has at least 2^bh − 1 nodes, and at least half the nodes on any path are black, so h ≤ 2 bh.
+N: No two reds in a row; equal black height.
+N: ≤2 rotations on insert.
+## Part IV. Advanced Design and Analysis Techniques
+# 14 | Dynamic Programming
+S: Dynamic programming solves each subproblem once and stores the answer. It applies where an optimal solution contains optimal solutions of subproblems and these overlap.
+C: Four steps :: Characterise the structure of an optimal solution, define its value recursively, compute it (usually bottom up), and construct the solution.
+C: Top-down or bottom-up :: Memoised recursion computes only what's needed; tabulation follows an order of dependencies with smaller constants.
+C: Rod cutting :: r(n) = max over i of p(i) + r(n − i). From 2ⁿ to Θ(n²).
+C: Matrix chain :: Choose the split point k: Θ(n³) time, Θ(n²) space.
+C: Longest common subsequence :: If last characters match, 1 + LCS of prefixes, otherwise the better of two. Θ(mn).
+C: Optimal BST :: Minimise expected search cost given probabilities.
+C: Conditions :: Optimal substructure with independent subproblems, and overlap. Longest simple path lacks the first.
+P: Time = number of subproblems × choices for each.
+P: Define the state in words before writing code.
+E: LCS of "ABCBDAB" and "BDCABA" has length 4, for example "BCBA".
+R: Diff tools, edit distance for name matching in KYC, seam carving and pricing plans use DP.
+```java Edit distance in O(min(m, n)) space
+static int editDistance(String a, String b) {
+    if (b.length() > a.length()) { String t = a; a = b; b = t; }
+    int[] row = new int[b.length() + 1];
+    for (int j = 0; j < row.length; j++) row[j] = j;
+    for (int i = 1; i <= a.length(); i++) {
+        int diagonal = row[0];
+        row[0] = i;
+        for (int j = 1; j <= b.length(); j++) {
+            int up = row[j];
+            int substitute = diagonal + (a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1);
+            row[j] = Math.min(substitute, 1 + Math.min(up, row[j - 1]));
+            diagonal = up;
+        }
+    }
+    return row[b.length()];
+}
+```
+D: From recursion to DP
+| Recursive definition -> Repeated subproblems -[memoise]-> Each solved once -[order]-> Table -[drop old rows]-> Less space
+K: The state definition is the main part of the work.
+K: Store choices if you need the solution, not only its value.
+Q: DP or greedy? :: Both need optimal substructure. Greedy also needs that a locally best choice is always part of an optimum. If a counterexample exists, use DP.
+Q: How do you recognise a DP problem? :: Count, min or max over a series of choices, with a small state that summarises the past.
+N: State, transition, base, order, answer.
+N: LCS Θ(mn).
+# 15 | Greedy Algorithms
+S: A greedy algorithm always makes the choice that looks best now, and never reconsiders. For some problems this is provably optimal: activity selection, Huffman codes, and, new in this edition, offline caching.
+C: Activity selection :: Take the compatible activity that ends first. Θ(n) after sorting by finish.
+C: Greedy-choice property :: A globally optimal solution can start with the greedy choice, shown by exchange.
+C: Fractional versus 0/1 knapsack :: Greedy by value density solves the fractional one, but fails for 0/1, which needs DP.
+C: Huffman codes :: Repeatedly merge the two least frequent nodes. O(n log n), an optimal prefix-free code.
+C: Offline caching :: Evict the block whose next use is furthest in the future (Belady). Optimal but needs the future; a standard to compare with.
+P: Prove a greedy algorithm by exchange, or don't trust it.
+P: Look for a counterexample first.
+E: Coins 1, 3, 4 for amount 6: greedy gives 4 + 1 + 1 (three coins), the optimum is 3 + 3. For 1, 2, 5, 10 greedy works.
+R: LRU approximates Belady by assuming that the recent past predicts the near future. Compare your cache's hit rate to the offline optimum in traces.
+```java Maximum number of non-overlapping meetings
+record Meeting(int start, int end) {}
+
+static List<Meeting> select(List<Meeting> meetings) {
+    List<Meeting> byEnd = new ArrayList<>(meetings);
+    byEnd.sort(Comparator.comparingInt(Meeting::end));
+    List<Meeting> chosen = new ArrayList<>();
+    int freeFrom = Integer.MIN_VALUE;
+    for (Meeting m : byEnd) if (m.start() >= freeFrom) { chosen.add(m); freeFrom = m.end(); }
+    return chosen;
+}
+```
+D: Exchange argument
+| Some optimal solution -> Replace its first choice with the greedy one -> Still valid, same size -> Greedy is optimal
+K: Simple to write, needs proof.
+K: Failure examples lead you to DP.
+Q: Prove that earliest finish time is optimal. :: Take an optimal schedule. Replace its first activity by the one finishing earliest: it ends no later, so the rest remains compatible, with equal size. Repeat.
+Q: Minimum meeting rooms needed? :: Sort by start, keep a min-heap of end times; reuse a room if the earliest end ≤ start. The largest heap size is the answer, O(n log n).
+N: Exchange argument.
+N: Huffman; Belady.
+# 16 | Amortized Analysis
+S: Amortised analysis gives the average cost of an operation over the worst-case sequence, with no probability involved. Three methods: aggregate, accounting and potential.
+C: Aggregate :: Total cost T(n) for n operations, divided by n.
+C: Accounting :: Charge some operations more, save credit to pay for later ones. Credit must never be negative.
+C: Potential :: Amortised cost = actual cost + Φ(after) − Φ(before), with Φ never under its start.
+C: Examples :: A stack with multipop and a binary counter: O(1) amortised each.
+C: Dynamic tables :: Doubling when full gives O(1) amortised insertion. Shrink at 1/4 full, not 1/2, or alternating operations cause repeated copying.
+P: Worst-case average over a sequence, not expected.
+P: Grow geometrically, never by a constant.
+E: Growing by doubling to a million copies about a million elements in total. Growing by 100 each time copies about 5 billion.
+R: The occasional expensive operation still shows as a latency spike: resize a large map in advance. Redis rehashes incrementally for this reason.
+```java Dynamic array that grows by 2 and shrinks at a quarter
+final class IntVector {
+    private int[] items = new int[4];
+    private int size;
+
+    void push(int value) {
+        if (size == items.length) items = Arrays.copyOf(items, 2 * size);
+        items[size++] = value;
+    }
+
+    int pop() {
+        if (size == 0) throw new NoSuchElementException();
+        int value = items[--size];
+        if (items.length > 4 && size == items.length / 4) items = Arrays.copyOf(items, items.length / 2);
+        return value;
+    }
+}
+```
+D: Credits for a doubling array
+| Insert pays 3 -> 1 to store itself -> 1 to move itself later -> 1 to move an older element
+K: Rare high costs can be paid in advance.
+K: Amortised bounds don't limit a single operation.
+Q: Amortised versus average case? :: Amortised holds for each sequence of operations, with no assumption about input. Average depends on a distribution.
+Q: Why shrink at 1/4? :: At 1/2, one insertion and one deletion at the limit would copy each time. With 1/4 there are at least capacity/4 operations between copies.
+N: Aggregate, accounting, potential.
+N: Double up, shrink at ¼.
+## Part V. Advanced Data Structures
+# 17 | Augmenting Data Structures
+S: Rather than invent new structures, add information to a known one. The chapter augments red-black trees to give order statistics and interval search, and gives a method for doing so.
+C: Order-statistic tree :: Each node stores the size of its subtree. Select the i-th smallest and find the rank in O(log n).
+C: Method :: Choose the base structure; decide on extra information; check it can be maintained by the existing operations; develop new operations.
+C: Theorem :: If a node's attribute depends only on the node and its children, red-black operations can keep it in O(log n).
+C: Interval tree :: Key by low end, store the maximum high end in the subtree. Find any overlapping interval in O(log n).
+P: Extend known structures before creating new ones.
+P: Only store what can be computed locally from children.
+E: Search [22, 25]: if the left subtree's max ≥ 22, go left, as an overlap must exist there if anywhere; otherwise right.
+R: Calendars, booking conflicts, genome ranges and firewall rules are interval problems. PostgreSQL range types with GiST do it in the database.
+R: Redis sorted sets augment a skip list with spans, giving `ZRANK` in O(log n).
+```java Rank queries with a Fenwick tree, a light alternative
+final class Fenwick {
+    private final int[] tree;
+    Fenwick(int maxKey) { tree = new int[maxKey + 2]; }
+
+    void add(int key, int count) { for (int i = key + 1; i < tree.length; i += i & -i) tree[i] += count; }
+
+    int countAtMost(int key) {
+        int sum = 0;
+        for (int i = key + 1; i > 0; i -= i & -i) sum += tree[i];
+        return sum;
+    }
+}
+```
+D: Augmenting in four steps
+| Base structure -> Extra information -> Verify maintenance -> New operations
+K: Size gives rank, max gives overlap.
+K: Local computability keeps cost at O(log n).
+Q: Design a leaderboard with rank queries. :: An ordered structure with subtree sizes or spans, such as a Redis sorted set: update and rank O(log n). For huge scale use score buckets for approximate rank.
+Q: How do you detect overlapping bookings? :: For a set that changes, an interval tree. Or in a TreeMap of disjoint bookings check the floor and ceiling neighbours in O(log n).
+N: size → rank; max → interval.
+N: f(node, left, right) only.
+# 18 | B-Trees
+S: B-trees are balanced search trees made for disks and other block storage. Nodes have many keys, so the height, and thus the number of disk accesses, is tiny.
+C: Definition :: Minimum degree t: each node except the root has t − 1 to 2t − 1 keys, all leaves at equal depth.
+C: Height :: h ≤ log_t((n + 1)/2).
+C: Search :: O(log_t n) disk reads, O(t log_t n) CPU time (less with binary search).
+C: Insertion :: Split full nodes on the way down, so one pass suffices. The tree grows at the root.
+C: Deletion :: Make sure that a node has at least t keys before descending, by borrowing or merging.
+C: B+-trees :: Data only in leaves, more fanout inside.
+P: Count disk accesses, not comparisons.
+P: Fit node size to the block size.
+E: With t = 1001 and height 2, over a billion keys are reachable. Keeping the root in memory, at most two disk reads are needed.
+R: Database and filesystem indexes. An index lookup on 100 million rows is typically 3 to 4 page reads, most from cache.
+```java Search in a B-tree node structure
+record BNode(int[] keys, BNode[] children) {
+    boolean isLeaf() { return children.length == 0; }
+}
+
+static boolean contains(BNode node, int key) {
+    while (true) {
+        int i = Arrays.binarySearch(node.keys(), key);
+        if (i >= 0) return true;
+        if (node.isLeaf()) return false;
+        node = node.children()[-i - 1];               // one disk read in a real system
+    }
+}
+```
+D: Growing
+| Full child -> Split around median -> Median moves up -> Root split adds a level
+K: High fanout, few reads.
+K: Growing from the root keeps leaves level.
+Q: Why not a red-black tree on disk? :: Height around 2 log₂ n means dozens of random reads; a B-tree with hundreds of keys per node needs three or four.
+Q: B-tree or hash index? :: B-tree supports ranges, ordering and prefixes. Hash only equality. Databases default to B-trees.
+N: t−1 … 2t−1 keys.
+N: Preventive split.
+# 19 | Data Structures for Disjoint Sets
+S: Maintain a collection of disjoint sets with union and find. Using union by rank and path compression, operations take nearly constant amortised time.
+C: Operations :: Make-set, union, find-set (returns a representative).
+C: Linked lists :: With weighted union, m operations cost O(m + n log n).
+C: Forests :: Each set a tree, the root its representative.
+C: Union by rank :: Attach the lower tree to the higher.
+C: Path compression :: During find, point each node directly to the root.
+C: Bound :: O(m α(n)), with α the very slow inverse Ackermann function, at most 4 for all practical n.
+P: Two small heuristics combined give almost linear time.
+P: Works for adding connections, not for removing them.
+E: Union (1,2), (3,4), (2,3). Now find(1) = find(4), so they're connected; 5 isn't.
+R: Merging customer records which share a phone or PAN, network connectivity, Kruskal's algorithm and image segmentation.
+```java Union-find
+final class DisjointSets {
+    private final int[] parent, size;
+    private int count;
+
+    DisjointSets(int n) {
+        parent = IntStream.range(0, n).toArray();
+        size = new int[n];
+        Arrays.fill(size, 1);
+        count = n;
+    }
+
+    int find(int x) {
+        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }   // path halving
+        return x;
+    }
+
+    boolean union(int a, int b) {
+        a = find(a); b = find(b);
+        if (a == b) return false;
+        if (size[a] < size[b]) { int t = a; a = b; b = t; }
+        parent[b] = a; size[a] += size[b]; count--;
+        return true;
+    }
+
+    int count() { return count; }
+}
+```
+D: Path compression
+| x -> p -> q -> root
+| After find: x -> root
+K: Use for dynamic connectivity with only additions.
+K: α(n) ≤ 4 in practice.
+Q: Union-find or BFS for connected components? :: BFS or DFS for a static graph. Union-find when edges arrive over time with questions between.
+Q: How do you detect a cycle in an undirected graph? :: For each edge, if both ends already have the same root, it closes a cycle; otherwise unite them.
+N: Rank/size + compression.
+N: O(m α(n)).
+## Part VI. Graph Algorithms
+# 20 | Elementary Graph Algorithms
+S: Representing graphs, and exploring them by breadth first and depth first. From DFS come topological sort and strongly connected components. All run in linear time.
+C: Representation :: Adjacency list Θ(V + E), good for sparse graphs. Matrix Θ(V²), constant-time edge test.
+C: BFS :: A queue; finds shortest paths by number of edges. O(V + E).
+C: DFS :: Discovery and finish times, parenthesis structure, and edge types: tree, back, forward, cross. A directed graph has a cycle if and only if DFS finds a back edge.
+C: Topological sort :: Order vertices of a DAG by decreasing finish time.
+C: Strongly connected components :: DFS on G, then on the transposed graph in order of decreasing finish time (Kosaraju). The component graph is a DAG.
+P: BFS for fewest steps, DFS for structure.
+P: Mark on enqueue, not on dequeue.
+E: Dressing: socks before shoes, trousers before belt. Topological sort gives a valid order, and a cycle would mean there's none.
+R: Build tools order modules, Spring orders beans and detects circular dependencies, and migration tools order scripts by topological sort.
+```java Topological sort (Kahn) with cycle detection
+static List<Integer> topologicalOrder(List<List<Integer>> graph) {
+    int[] incoming = new int[graph.size()];
+    for (List<Integer> targets : graph) for (int v : targets) incoming[v]++;
+
+    Deque<Integer> ready = new ArrayDeque<>();
+    for (int v = 0; v < incoming.length; v++) if (incoming[v] == 0) ready.add(v);
+
+    List<Integer> order = new ArrayList<>();
+    while (!ready.isEmpty()) {
+        int u = ready.remove();
+        order.add(u);
+        for (int v : graph.get(u)) if (--incoming[v] == 0) ready.add(v);
+    }
+    if (order.size() < graph.size()) throw new IllegalArgumentException("graph has a cycle");
+    return order;
+}
+```
+D: Which traversal?
+| Fewest edges -> BFS
+| Cycle, order, components -> DFS
+K: Linear-time tools solve a surprising number of problems.
+K: Edge classification explains cycles.
+Q: Detect a cycle in a directed graph. :: DFS with three colours: an edge to a grey vertex (on the present path) is a cycle. Or Kahn's algorithm: not all vertices are output.
+Q: BFS or DFS memory? :: BFS holds a frontier, possibly wide; DFS a path, possibly deep. Choose by the graph's shape, and use an explicit stack for deep ones.
+N: V + E.
+N: Back edge = cycle.
+# 21 | Minimum Spanning Trees
+S: Connect all vertices with the least total edge weight. Both classic algorithms are greedy and rely on one theorem on light edges crossing a cut.
+C: Generic method :: Add a "safe" edge at each step, keeping the set within some MST.
+C: Cut property :: For a cut that respects the chosen edges, a lightest edge crossing it is safe.
+C: Kruskal :: Sort edges, add each which joins different trees (union-find). O(E log V).
+C: Prim :: Grow one tree, always adding the lightest edge leaving it, with a priority queue. O(E log V) with a binary heap, O(E + V log V) with a Fibonacci heap.
+C: Uniqueness :: Unique if all edge weights differ.
+P: Greedy works because of the cut property.
+P: Kruskal for sparse edge lists, Prim for dense or adjacency form.
+E: Edges AB 1, BC 2, AC 3, CD 4. Kruskal takes AB, BC, rejects AC (cycle) and takes CD: total 7.
+R: Network and cable design, and clustering: remove the k − 1 heaviest edges of an MST to get k clusters.
+```java Kruskal's algorithm
+record Edge(int u, int v, int weight) {}
+
+static List<Edge> minimumSpanningTree(int vertices, List<Edge> edges) {
+    List<Edge> sorted = new ArrayList<>(edges);
+    sorted.sort(Comparator.comparingInt(Edge::weight));
+    int[] parent = IntStream.range(0, vertices).toArray();
+    List<Edge> tree = new ArrayList<>();
+    for (Edge e : sorted) {
+        int a = root(parent, e.u()), b = root(parent, e.v());
+        if (a != b) { parent[a] = b; tree.add(e); }
+    }
+    return tree;                 // fewer than vertices - 1 edges means the graph is disconnected
+}
+
+private static int root(int[] parent, int x) {
+    while (parent[x] != x) x = parent[x] = parent[parent[x]];
+    return x;
+}
+```
+D: Kruskal
+| Sort edges -> Take lightest -[joins two trees]-> Keep
+| Take lightest -[same tree]-> Skip
+K: One theorem justifies both algorithms.
+K: An MST isn't a shortest path tree.
+Q: MST versus shortest path tree? :: An MST minimises total weight. A shortest path tree minimises each vertex's distance from a source. They generally differ.
+Q: When do you prefer Prim? :: Dense graphs, where an array version takes O(V²), or when edges are produced on demand.
+N: Light edge across a cut.
+N: V − 1 edges.
+# 22 | Single-Source Shortest Paths
+S: Find the lightest paths from one source. The basic step is relaxation. Algorithms differ in the order and number of relaxations: Bellman-Ford, DAG order and Dijkstra.
+C: Relaxation :: If going through u improves v's estimate, update the distance and predecessor.
+C: Bellman-Ford :: Relax all edges V − 1 times. O(VE). Handles negative weights and detects negative cycles.
+C: DAG shortest paths :: Relax in topological order: Θ(V + E). Gives critical path (PERT) by negating weights.
+C: Dijkstra :: Non-negative weights. Repeatedly take the closest unfinished vertex. O((V + E) log V) with a binary heap.
+C: Difference constraints :: Systems xⱼ − xᵢ ≤ b become shortest paths.
+P: Match the algorithm to weights: none negative, acyclic, or general.
+P: Dijkstra is wrong with negative edges.
+E: Edges s→a 5, s→b 2, b→a 1. Dijkstra settles b at 2, improves a to 3, then settles a. With s→a settled early and a negative edge arriving later, it would fail.
+R: Maps, OSPF routing (Dijkstra), BGP-like distance vectors (Bellman-Ford), and arbitrage: a negative cycle in −log(rate).
+```java Dijkstra with lazy deletion
+record Arc(int to, int weight) {}
+
+static long[] shortestPaths(List<List<Arc>> graph, int source) {
+    long[] dist = new long[graph.size()];
+    Arrays.fill(dist, Long.MAX_VALUE);
+    dist[source] = 0;
+    PriorityQueue<long[]> queue = new PriorityQueue<>(Comparator.comparingLong((long[] e) -> e[0]));
+    queue.add(new long[]{0, source});
+    while (!queue.isEmpty()) {
+        long[] entry = queue.poll();
+        int u = (int) entry[1];
+        if (entry[0] > dist[u]) continue;                       // stale entry
+        for (Arc arc : graph.get(u)) {
+            long candidate = entry[0] + arc.weight();
+            if (candidate < dist[arc.to()]) {
+                dist[arc.to()] = candidate;
+                queue.add(new long[]{candidate, arc.to()});
+            }
+        }
+    }
+    return dist;
+}
+```
+D: Choice
+| Unweighted -> BFS
+| DAG -> Topological order
+| Non-negative -> Dijkstra
+| Negative edges -> Bellman-Ford
+K: All are relaxation in a different order.
+K: Shortest paths contain shortest paths.
+Q: Why does Dijkstra fail with negative weights? :: It assumes that a vertex taken from the queue is final. A later negative edge could lower it.
+Q: Shortest path with at most k edges? :: Bellman-Ford with k rounds, using a copy of the previous round's distances, O(kE).
+N: Relax(u, v).
+N: V − 1 rounds.
+# 23 | All-Pairs Shortest Paths
+S: Shortest paths between every pair. Running a single-source algorithm V times works; matrix methods and Johnson's algorithm offer alternatives by density and weights.
+C: Matrix-like method :: Extend paths by one edge at a time. Repeated squaring gives Θ(V³ log V).
+C: Floyd-Warshall :: Allow intermediate vertices 1..k in order: d(i, j) = min(d(i, j), d(i, k) + d(k, j)). Θ(V³), very simple.
+C: Transitive closure :: The same with logical OR and AND; bit sets make it fast.
+C: Johnson :: Reweight with potentials from Bellman-Ford so no edge is negative, then Dijkstra from each vertex. O(V² log V + VE), good for sparse graphs.
+C: Negative cycles :: A negative value on the diagonal reveals one.
+P: Floyd-Warshall for small dense graphs, Johnson or repeated Dijkstra for sparse.
+P: Order of loops matters: k outermost.
+E: 400 cities: 64 million simple steps, well under a second. 100,000 cities: impossible this way (10¹⁵ steps and 10¹⁰ entries).
+R: Precomputed distances between warehouses, currency conversion, and role inheritance (transitive closure).
+```java Floyd-Warshall with overflow-safe infinity
+static final long INF = Long.MAX_VALUE / 4;
+
+static void allPairs(long[][] d) {              // d[i][i] = 0, INF where there is no edge
+    int n = d.length;
+    for (int k = 0; k < n; k++)
+        for (int i = 0; i < n; i++) {
+            if (d[i][k] == INF) continue;
+            for (int j = 0; j < n; j++)
+                if (d[k][j] < INF) d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]);
+        }
+}
+```
+D: Recurrence
+| Paths using vertices 1..k-1 -> Either skip k or pass through k -> Paths using 1..k
+K: A three-line DP solves all pairs.
+K: Reweighting keeps shortest paths and removes negative edges.
+Q: Why must k be the outer loop? :: d after step k must use the results for all pairs with intermediates below k. With another order these aren't ready.
+Q: How does Johnson's reweighting preserve paths? :: w'(u, v) = w + h(u) − h(v). Along a path the h terms cancel, leaving h(start) − h(end), equal for all paths between the same pair.
+N: Θ(V³), k outside.
+N: Negative diagonal = cycle.
+# 24 | Maximum Flow
+S: How much can be sent from a source to a sink through edges with capacities? The Ford-Fulkerson method raises flow along augmenting paths until none is left, and then flow equals the capacity of a minimum cut.
+C: Flow network :: Capacity constraint and conservation at each inner vertex.
+C: Residual network :: Remaining capacity forward, and flow which can be undone backward.
+C: Augmenting path :: Any path from source to sink in the residual network; its bottleneck is added.
+C: Max-flow min-cut :: Maximum flow = minimum capacity of a cut = no augmenting path exists.
+C: Edmonds-Karp :: Choose shortest augmenting paths with BFS: O(VE²).
+C: Bipartite matching :: Unit capacities turn matching into flow; integrality ensures whole numbers.
+P: The ability to undo is what makes greedy increments correct.
+P: Many assignment problems are flow problems.
+E: Tasks to people: source to each task (1), task to each able person (1), person to sink (capacity in tasks). Max flow is the greatest number assigned.
+R: Traffic engineering, image segmentation, project selection and deciding whether a tournament team can still win.
+```java Edmonds-Karp on a capacity matrix
+static int maxFlow(int[][] capacity, int s, int t) {
+    int n = capacity.length, total = 0;
+    int[][] residual = new int[n][];
+    for (int i = 0; i < n; i++) residual[i] = capacity[i].clone();
+    while (true) {
+        int[] from = new int[n];
+        Arrays.fill(from, -1);
+        from[s] = s;
+        Deque<Integer> queue = new ArrayDeque<>(List.of(s));
+        while (!queue.isEmpty() && from[t] < 0) {
+            int u = queue.remove();
+            for (int v = 0; v < n; v++) if (from[v] < 0 && residual[u][v] > 0) { from[v] = u; queue.add(v); }
+        }
+        if (from[t] < 0) return total;
+        int push = Integer.MAX_VALUE;
+        for (int v = t; v != s; v = from[v]) push = Math.min(push, residual[from[v]][v]);
+        for (int v = t; v != s; v = from[v]) { residual[from[v]][v] -= push; residual[v][from[v]] += push; }
+        total += push;
+    }
+}
+```
+D: Ford-Fulkerson
+| Residual network -> Find path s to t -[found]-> Push bottleneck -> Update residual
+| Find path s to t -[none]-> Flow is maximum, reachable set is a min cut
+K: Max flow equals min cut.
+K: Residual edges correct earlier choices.
+Q: How do you find the minimum cut? :: After max flow, take vertices reachable from the source in the residual network. Edges from this set to the rest are the cut.
+Q: Why use BFS for augmenting paths? :: Arbitrary paths can need as many rounds as the flow's value. Shortest paths bound the number of rounds by O(VE).
+N: Residual, augment, repeat.
+N: Integral capacities → integral flow.
+# 25 | Matchings in Bipartite Graphs
+S: New in the 4th edition. Matching pairs vertices of two groups. The chapter covers maximum matching by Hopcroft-Karp, stable marriage by Gale-Shapley, and the assignment problem by the Hungarian algorithm.
+C: Augmenting path :: Alternates unmatched and matched edges and begins and ends at unmatched vertices. Flipping it adds one to the matching. A matching is maximum if and only if none exists.
+C: Hopcroft-Karp :: Finds many shortest augmenting paths per phase: O(√V · E).
+C: Stable marriage :: No two people prefer each other to their partners. Gale-Shapley: one side proposes in order of preference, the other keeps the best so far. Always succeeds in O(n²).
+C: Proposer-optimal :: The proposing side gets its best possible stable partner, the other its worst.
+C: Assignment :: Maximum weight perfect matching by the Hungarian algorithm: O(n³) with care.
+P: State the objective: most pairs, stability or total weight.
+P: Who proposes affects who benefits.
+E: A: X > Y, B: X > Y; X: B > A, Y: B > A. A proposes to X, B proposes to X, X changes to B, A goes to Y. Result: B–X, A–Y, stable.
+R: Hospital–resident allocation uses the stable version. Driver–rider and task–worker assignment use weighted or online versions.
+```java Gale-Shapley: returns the proposer matched to each receiver
+static int[] stableMatch(int[][] proposerPrefs, int[][] receiverPrefs) {
+    int n = proposerPrefs.length;
+    int[][] rank = new int[n][n];
+    for (int r = 0; r < n; r++) for (int i = 0; i < n; i++) rank[r][receiverPrefs[r][i]] = i;
+    int[] next = new int[n], matchOf = new int[n];
+    Arrays.fill(matchOf, -1);
+    Deque<Integer> free = new ArrayDeque<>();
+    for (int p = 0; p < n; p++) free.add(p);
+    while (!free.isEmpty()) {
+        int p = free.remove(), r = proposerPrefs[p][next[p]++];
+        if (matchOf[r] < 0) matchOf[r] = p;
+        else if (rank[r][p] < rank[r][matchOf[r]]) { free.add(matchOf[r]); matchOf[r] = p; }
+        else free.add(p);
+    }
+    return matchOf;
+}
+```
+D: Three problems
+| Most pairs -> Hopcroft-Karp
+| No pair wants to change -> Gale-Shapley
+| Greatest total value -> Hungarian
+K: Same graph, different aims, different algorithms.
+K: A stable matching always exists in the two-sided problem.
+Q: Is stable matching the same as maximum weight? :: No. Stability concerns individual preferences; the weighted version maximises a total and may leave pairs who would rather change.
+Q: Prove that Gale-Shapley ends. :: Each proposer proposes to each receiver at most once, so at most n² proposals.
+N: Augmenting path theorem.
+N: Proposer-optimal.
+## Part VII. Selected Topics
+# 26 | Parallel Algorithms
+S: Task-parallel programming with fork-join: spawn, sync and parallel loops. Performance is described by work and span, and a scheduler maps tasks to processors.
+C: Work T₁ :: Total time on one processor.
+C: Span T∞ :: Longest chain of dependent operations.
+C: Laws :: T_P ≥ T₁/P and T_P ≥ T∞. A greedy scheduler achieves T_P ≤ T₁/P + T∞.
+C: Parallelism :: T₁/T∞, the largest useful speedup. Slackness is parallelism divided by P.
+C: Races :: Two parallel accesses to one location, at least one write, give nondeterministic results.
+C: Examples :: Parallel matrix multiplication; merge sort with serial merge has parallelism only Θ(log n), and with parallel merge Θ(n/log² n).
+P: Reduce span without greatly raising work.
+P: Avoid determinacy races by design.
+E: Work 100 s, span 5 s. Maximum speedup is 20. With 16 cores at most 100/16 + 5 = 11.25 s.
+R: Java's ForkJoinPool uses work stealing. Set a cutoff below which work is serial, or task overhead dominates.
+R: Don't run blocking I/O in the common pool that parallel streams share.
+```java Fork-join sum with a cutoff
+final class Sum extends RecursiveTask<Long> {
+    private static final int CUTOFF = 10_000;
+    private final int[] a; private final int lo, hi;
+    Sum(int[] a, int lo, int hi) { this.a = a; this.lo = lo; this.hi = hi; }
+
+    @Override protected Long compute() {
+        if (hi - lo <= CUTOFF) { long s = 0; for (int i = lo; i < hi; i++) s += a[i]; return s; }
+        int mid = (lo + hi) >>> 1;
+        Sum left = new Sum(a, lo, mid);
+        left.fork();                                   // spawn
+        long right = new Sum(a, mid, hi).compute();    // do half in this thread
+        return right + left.join();                    // sync
+    }
+}
+```
+D: Bounds on time with P processors
+| Work T1 / P -> Lower bound
+| Span -> Lower bound
+| T1 / P + span -> Greedy upper bound
+K: Span, not only cores, limits speedup.
+K: The serial part of the algorithm often sets the span.
+Q: Why isn't my program 8 times as fast on 8 cores? :: Serial part or long span, task overhead, memory bandwidth, contention, or uneven tasks. Measure parallelism first.
+Q: What is work stealing? :: Each worker has its own deque, and takes work from others when idle. It keeps balance with little coordination.
+N: T_P ≤ T₁/P + T∞.
+N: Parallelism = T₁/T∞.
+# 27 | Online Algorithms
+S: New in the 4th edition. Input arrives over time and decisions must be made without knowing the future. Quality is measured by the competitive ratio: worst-case cost compared with an optimal offline algorithm.
+C: Elevator (ski rental) :: Wait for the lift or take the stairs? Wait exactly as long as the stairs would take, then climb: at most twice the optimum.
+C: Competitive ratio :: Greatest of online cost ÷ offline optimum over all inputs.
+C: Search lists :: Move-to-front is 4-competitive in the book's cost model.
+C: Online caching :: LRU and FIFO are k-competitive for a cache of k; LIFO and LFU are unbounded. No deterministic one is better than k.
+C: Randomised caching :: Randomised marking gets O(log k) against an oblivious adversary.
+P: Balance the costs of committing and waiting.
+P: Judge against an offline optimum, not against hope.
+E: Renting skis costs 1 a day, buying 10. Rent for 9 days and buy on the tenth: never above 19/10 of the optimum.
+R: Ski rental appears when choosing on-demand or reserved cloud capacity, keeping a container warm, spinning before blocking on a lock, and TCP acknowledgement delay.
+```java Break-even rule: total cost is below twice the optimum
+static int onlineCost(int actualDays, int buyPrice) {
+    int cost = 0;
+    for (int day = 1; day <= actualDays; day++) {
+        if (day == buyPrice) return cost + buyPrice;       // paid buyPrice - 1 in rent so far
+        cost += 1;
+    }
+    return cost;
+}
+```
+D: Ski rental
+| Day by day: rent -> Rent paid nearly equals price -> Buy -> At most 2x the optimum
+K: Without knowledge of the future you can still give guarantees.
+K: Randomness helps when an adversary can't see your coins.
+Q: What is the competitive ratio? :: The worst case over all inputs of the online algorithm's cost divided by the best offline cost.
+Q: How long should a thread spin before blocking? :: About the cost of a context switch: then total cost is at most twice optimal, whichever happens.
+N: Break-even = 2-competitive.
+N: LRU: k-competitive.
+# 28 | Matrix Operations
+S: Solving linear systems, inverting matrices and least squares. Decompose rather than invert, for speed and numerical stability.
+C: LUP decomposition :: PA = LU. Then solve Ly = Pb forward and Ux = y backward. Θ(n³) to decompose, Θ(n²) for each right-hand side.
+C: Pivoting :: Choose the largest element in the column, to avoid dividing by small numbers.
+C: Inversion :: Is as hard as multiplication, asymptotically. Rarely needed.
+C: Symmetric positive-definite :: No pivoting needed (Cholesky is typical).
+C: Least squares :: Fit by minimising squared error: normal equations AᵀAc = Aᵀy.
+P: Never invert a matrix just to solve a system.
+P: Think of stability as well as speed.
+E: Solving 0.0001x + y = 1, x + y = 2 with three digits and no pivoting gives x = 0; with pivoting, 1.00.
+R: Regression, graphics and physical simulation. Use proven libraries (LAPACK, EJML, ND4J) rather than write your own.
+```java Solve Ax = b by elimination with partial pivoting (modifies its arguments)
+static double[] solve(double[][] a, double[] b) {
+    int n = b.length;
+    for (int col = 0; col < n; col++) {
+        int pivot = col;
+        for (int r = col + 1; r < n; r++) if (Math.abs(a[r][col]) > Math.abs(a[pivot][col])) pivot = r;
+        if (Math.abs(a[pivot][col]) < 1e-12) throw new ArithmeticException("singular matrix");
+        double[] row = a[col]; a[col] = a[pivot]; a[pivot] = row;
+        double t = b[col]; b[col] = b[pivot]; b[pivot] = t;
+        for (int r = col + 1; r < n; r++) {
+            double f = a[r][col] / a[col][col];
+            for (int c = col; c < n; c++) a[r][c] -= f * a[col][c];
+            b[r] -= f * b[col];
+        }
+    }
+    double[] x = new double[n];
+    for (int r = n - 1; r >= 0; r--) {
+        double sum = b[r];
+        for (int c = r + 1; c < n; c++) sum -= a[r][c] * x[c];
+        x[r] = sum / a[r][r];
+    }
+    return x;
+}
+```
+D: Solve by decomposition
+| A -> PA = LU -> Forward: Ly = Pb -> Backward: Ux = y
+K: Decompose once, solve many.
+K: Pivoting is needed for accuracy.
+Q: Why avoid computing the inverse? :: It takes about three times the work of decomposition and is less accurate; solving directly gives the answer.
+Q: How does least squares relate to linear systems? :: Setting the derivative of squared error to zero gives the normal equations, a symmetric system.
+N: PA = LU.
+N: Pivot = largest in column.
+# 29 | Linear Programming
+S: Optimise a linear objective subject to linear constraints. This edition concentrates on formulating problems and on duality, and leaves solving to software.
+C: Standard form :: Maximise cᵀx subject to Ax ≤ b, x ≥ 0. Others convert: minimise by negating, equality by two inequalities, free variables by a difference.
+C: Geometry :: The feasible region is a convex polytope, and an optimum lies at a vertex.
+C: Algorithms :: Simplex (moves between vertices, quick in practice), ellipsoid (first polynomial), interior point (polynomial and practical).
+C: Formulations :: Shortest path, maximum flow, minimum cost flow, multicommodity flow.
+C: Duality :: Every LP has a dual; optimal values are equal. A feasible dual solution proves a bound.
+C: Integer programming :: Requiring integers makes it NP-hard.
+P: Formulate correctly, then use a solver.
+P: Use the dual to verify optimality.
+E: Make chairs (profit 30) and tables (50): wood x + 2y ≤ 40, labour 4x + 3y ≤ 120. The optimum is at the corner x = 24, y = 8, with profit 1,120.
+R: Fleet and staff planning, ad allocation, blending, and portfolio constraints. Google OR-Tools and HiGHS are free solvers.
+D: From problem to answer
+| Decisions become variables -> Limits become constraints -> Goal becomes objective -> Solver -> Check with dual
+K: The value lies in modelling.
+K: Dual variables are prices of the resources.
+Q: What does a dual variable tell a business? :: How much the objective would improve with one more unit of that resource, so what it's worth paying for it.
+Q: LP or integer programming for staff scheduling? :: Integers are needed, so NP-hard in general. Modern solvers handle many real sizes, and LP relaxation gives a bound.
+N: Optimum at a vertex.
+N: Primal = dual.
+# 30 | Polynomials and the FFT
+S: Multiplying polynomials directly takes Θ(n²). By changing to a representation by points with the fast Fourier transform, it takes Θ(n log n).
+C: Two representations :: Coefficients: easy evaluation (Horner's rule), slow multiplication. Point-value: multiplication in Θ(n), but needs conversion.
+C: Method :: Evaluate both at 2n points, multiply pointwise, interpolate back.
+C: Complex roots of unity :: Special points whose squares pair up (halving lemma), so halves can be reused.
+C: DFT and FFT :: Split even and odd coefficients: T(n) = 2T(n/2) + Θ(n) = Θ(n log n). The inverse is almost the same with conjugate roots, divided by n.
+C: Convolution theorem :: Convolution becomes multiplication in the transformed domain.
+C: Circuits :: Butterfly operations and iterative version with bit-reversed order.
+P: Change the representation to one in which the operation is cheap.
+P: Choose evaluation points with structure.
+E: (1 + 2x)(3 + x) = 3 + 7x + 2x²: evaluate at four roots, multiply and return.
+R: Audio, images (JPEG uses a related cosine transform), spectral analysis of metrics to find periodic behaviour, and multiplying large integers.
+```java Recursive FFT on separate real and imaginary arrays (length a power of two)
+static void fft(double[] re, double[] im, boolean inverse) {
+    int n = re.length;
+    if (n == 1) return;
+    double[] er = new double[n / 2], ei = new double[n / 2], or = new double[n / 2], oi = new double[n / 2];
+    for (int i = 0; i < n / 2; i++) { er[i] = re[2 * i]; ei[i] = im[2 * i]; or[i] = re[2 * i + 1]; oi[i] = im[2 * i + 1]; }
+    fft(er, ei, inverse);
+    fft(or, oi, inverse);
+    double angle = (inverse ? -2 : 2) * Math.PI / n;
+    for (int k = 0; k < n / 2; k++) {
+        double c = Math.cos(k * angle), s = Math.sin(k * angle);
+        double tr = c * or[k] - s * oi[k], ti = c * oi[k] + s * or[k];
+        re[k] = er[k] + tr; im[k] = ei[k] + ti;
+        re[k + n / 2] = er[k] - tr; im[k + n / 2] = ei[k] - ti;
+    }
+}   // after an inverse transform, divide every element by n
+```
+D: Fast multiplication
+| Coefficients -[FFT, n log n]-> Point values -[multiply, n]-> Point values -[inverse FFT]-> Coefficients
+K: The representation decides the cost.
+K: Halving works due to the roots' symmetry.
+Q: Why evaluate at roots of unity? :: Their squares are the roots of half the order, so evaluating even and odd parts needs just n/2 points each, giving recursion.
+Q: What is convolution used for? :: Filtering signals, moving averages with weights, polynomial and large integer multiplication, and distributions of sums.
+N: Θ(n log n).
+N: Evaluate, multiply, interpolate.
+# 31 | Number-Theoretic Algorithms
+S: Algorithms on integers which underlie cryptography: Euclid's, modular arithmetic, fast powers, RSA and testing for primes.
+C: Euclid :: gcd(a, b) = gcd(b, a mod b). O(log b) steps. The extended version gives x, y with ax + by = gcd, so modular inverses.
+C: Modular arithmetic :: Groups Zₙ and Zₙ*; the Chinese remainder theorem splits work by coprime factors.
+C: Euler and Fermat :: a^φ(n) ≡ 1 (mod n) for a coprime with n; a^(p−1) ≡ 1 (mod p).
+C: Repeated squaring :: a^b mod n in O(log b) multiplications.
+C: RSA :: n = pq, public e, secret d with ed ≡ 1 (mod φ(n)). Security rests on the difficulty of factoring.
+C: Miller-Rabin :: Randomised primality testing, error at most 2^−s after s rounds.
+P: Input size is the number of digits, not the value.
+P: Never use textbook cryptography in production.
+E: gcd(252, 105): 252 mod 105 = 42; 105 mod 42 = 21; 42 mod 21 = 0. Answer 21.
+R: TLS, signatures and tokens. Use vetted libraries with padding (OAEP, PSS) and constant-time code.
+R: Shor's quantum algorithm would break RSA, so post-quantum standards such as ML-KEM are being introduced.
+```java Modular power and inverse
+static long modPow(long base, long exp, long mod) {        // mod < 2^31 to avoid overflow
+    long result = 1 % mod;
+    base = Math.floorMod(base, mod);
+    for (; exp > 0; exp >>= 1) {
+        if ((exp & 1) == 1) result = result * base % mod;
+        base = base * base % mod;
+    }
+    return result;
+}
+
+static long modInverse(long a, long mod) {
+    long r0 = mod, r1 = Math.floorMod(a, mod), t0 = 0, t1 = 1;
+    while (r1 != 0) {
+        long q = r0 / r1, r = r0 - q * r1, t = t0 - q * t1;
+        r0 = r1; r1 = r; t0 = t1; t1 = t;
+    }
+    if (r0 != 1) throw new ArithmeticException("not invertible");
+    return Math.floorMod(t0, mod);
+}
+```
+D: RSA
+| Message m -[m^e mod n]-> Ciphertext c -[c^d mod n]-> Message m
+K: Easy in one direction, hard in the other.
+K: Testing for primes is easy; factoring seems hard.
+Q: How does fast exponentiation work? :: Square the base for each bit of the exponent and multiply it in where the bit is 1: O(log b) in place of b multiplications.
+Q: Why is RSA secure? :: Finding d requires φ(n), as hard as factoring n in practice. Sufficient key size (2048 bits or more) and right padding are essential.
+N: Euclid O(log n).
+N: ed ≡ 1 (mod φ(n)).
+# 32 | String Matching
+S: Find all occurrences of a pattern of length m in a text of length n. Naive takes O(nm). Rabin-Karp, automata, Knuth-Morris-Pratt and, in this edition, suffix arrays do better.
+C: Rabin-Karp :: Compare rolling hashes, check on match. Expected O(n + m), good for many patterns of equal length.
+C: Finite automaton :: Precompute transitions: O(m|Σ|) preparation, Θ(n) scan.
+C: Knuth-Morris-Pratt :: The prefix function π tells how much of the match remains usable after a mismatch. Θ(m) + Θ(n), and the text pointer never goes back.
+C: Suffix arrays :: Sorted starting positions of all suffixes. Search by binary search O(m log n + occurrences), and with the LCP array, longest repeated substring.
+P: Use what you already know from matched characters.
+P: Index the text if it's fixed and patterns are many.
+E: Pattern "ababaca" has π = 0 0 1 2 3 0 1. After matching "ababa" and failing, continue with "aba" already matched.
+R: Stream scanning with no backtracking suits KMP. Aho-Corasick handles thousands of words, as in moderation or intrusion detection.
+```java Knuth-Morris-Pratt
+static List<Integer> occurrences(String text, String pattern) {
+    if (pattern.isEmpty()) throw new IllegalArgumentException("empty pattern");
+    int m = pattern.length();
+    int[] pi = new int[m];
+    for (int i = 1, k = 0; i < m; i++) {
+        while (k > 0 && pattern.charAt(k) != pattern.charAt(i)) k = pi[k - 1];
+        if (pattern.charAt(k) == pattern.charAt(i)) k++;
+        pi[i] = k;
+    }
+    List<Integer> found = new ArrayList<>();
+    for (int i = 0, k = 0; i < text.length(); i++) {
+        while (k > 0 && pattern.charAt(k) != text.charAt(i)) k = pi[k - 1];
+        if (pattern.charAt(k) == text.charAt(i)) k++;
+        if (k == m) { found.add(i - m + 1); k = pi[k - 1]; }
+    }
+    return found;
+}
+```
+D: Choosing
+| One pattern, stream -> KMP
+| Many equal-length patterns -> Rabin-Karp
+| Fixed text, many queries -> Suffix array
+K: Preprocess the pattern or the text, whichever is reused.
+K: The prefix function is the pattern matched against itself.
+Q: What does the KMP prefix function mean? :: π[i] is the length of the longest proper prefix of the pattern that's also a suffix of its first i + 1 characters.
+Q: Rabin-Karp's worst case? :: O(nm), if many hash matches need checking. A random base or large modulus makes this unlikely.
+N: KMP Θ(n + m).
+N: Suffix array + LCP.
+# 33 | Machine-Learning Algorithms
+S: New in the 4th edition. Three algorithms with provable analysis: k-means clustering, multiplicative weights and gradient descent. Together they introduce unsupervised learning, learning from experts and optimisation.
+C: Learning types :: Supervised (labelled examples), unsupervised (structure without labels), reinforcement (rewards).
+C: k-means (Lloyd) :: Assign points to the nearest centre, move each centre to the mean, repeat. Cost never rises, and it ends in a local optimum.
+C: Weighted majority :: Each expert has a weight, reduced on mistakes. Total errors are close to those of the best expert plus a log term.
+C: Gradient descent :: Move against the gradient by a step γ. For convex functions the average of the points approaches the minimum at a known rate.
+C: Applications :: Linear regression and constrained problems with projection.
+P: Know what a method guarantees: local optimum, bounded regret or convergence.
+P: Scale the data and choose the step carefully.
+E: k-means on 1, 2, 10, 11 with centres 1 and 2: groups {1} and {2, 10, 11}, centres 1 and 7.67; then {1, 2} and {10, 11}, centres 1.5 and 10.5. Stable.
+R: Segmentation of customers, colour reduction, choosing between forecasts, and nearly all neural-network training (stochastic gradient descent).
+```java Lloyd's algorithm in one dimension
+static double[] kMeans(double[] points, double[] centers, int maxRounds) {
+    double[] c = centers.clone();
+    for (int round = 0; round < maxRounds; round++) {
+        double[] sum = new double[c.length];
+        int[] count = new int[c.length];
+        for (double p : points) {
+            int best = 0;
+            for (int j = 1; j < c.length; j++) if (Math.abs(p - c[j]) < Math.abs(p - c[best])) best = j;
+            sum[best] += p; count[best]++;
+        }
+        boolean moved = false;
+        for (int j = 0; j < c.length; j++) {
+            if (count[j] == 0) continue;                       // keep an empty cluster's center
+            double mean = sum[j] / count[j];
+            if (Math.abs(mean - c[j]) > 1e-9) { c[j] = mean; moved = true; }
+        }
+        if (!moved) break;
+    }
+    return c;
+}
+```
+D: k-means
+| Choose centres -> Assign points -> Recompute centres -[changed]-> Assign points
+| Recompute centres -[unchanged]-> Done
+K: Simple iterative methods with analysable behaviour.
+K: The start position matters for k-means.
+Q: Does k-means find the best clustering? :: Not necessarily: a local optimum depending on the start. Use k-means++ and several runs, and choose k by validation.
+Q: What happens if the learning rate is too large? :: Steps overshoot, and the loss oscillates or diverges. Too small converges slowly.
+N: Assign, average, repeat.
+N: Weighted majority ≈ best expert.
+# 34 | NP-Completeness
+S: Some problems have no known polynomial-time algorithm, and if one of the NP-complete ones had, all in NP would. The chapter defines the classes, shows how to prove completeness by reduction, and gives classic examples.
+C: P and NP :: P: solvable in polynomial time. NP: a yes answer can be verified in polynomial time from a certificate.
+C: Reduction :: A ≤ₚ B: transform instances of A to B in polynomial time. Then B is at least as hard as A.
+C: NP-complete :: In NP and every NP problem reduces to it.
+C: Proof recipe :: Show membership of NP; pick a known NP-complete problem; reduce it to yours; prove both directions; show polynomial time.
+C: Chain :: Circuit-SAT, SAT, 3-CNF-SAT, clique, vertex cover, Hamiltonian cycle, travelling salesperson, subset sum.
+C: Similar-looking pairs :: Shortest versus longest simple path; Euler versus Hamiltonian cycle; 2-SAT versus 3-SAT.
+P: Reduce from the known hard problem to yours, not the reverse.
+P: Recognise hardness and then change the question.
+E: Clique to vertex cover: G has a clique of size k if and only if its complement has a vertex cover of size V − k.
+R: Bin packing (placing pods on nodes), timetables, route planning and minimal test sets are NP-hard. Real systems use heuristics and solvers.
+```java Verifying a certificate is easy: check a claimed vertex cover in O(E)
+record Link(int u, int v) {}
+
+static boolean isVertexCover(List<Link> edges, Set<Integer> cover, int k) {
+    return cover.size() <= k
+            && edges.stream().allMatch(e -> cover.contains(e.u()) || cover.contains(e.v()));
+}
+```
+D: Proving your problem hard
+| Known NP-complete problem -[polynomial transformation]-> Your problem -> A fast solution to yours would solve all of NP
+K: NP doesn't mean "not polynomial".
+K: Hardness is about worst cases; your instances may be easy.
+Q: Explain P versus NP to a colleague. :: P: quick to solve. NP: quick to check. Whether everything quick to check is quick to solve is unknown, and most believe not.
+Q: Your manager wants an optimal schedule and the problem is NP-hard. What do you offer? :: Exact solving for small cases, a solver with time limit and known gap, or a heuristic with a measured quality compared to a bound.
+N: Known hard ≤ₚ mine.
+N: Verify ≠ solve.
+# 35 | Approximation Algorithms
+S: For NP-hard optimisation problems we can often find a near-optimal solution in polynomial time with a proven ratio to the optimum.
+C: Approximation ratio ρ :: The cost is within a factor ρ of optimal. A polynomial-time approximation scheme gets within 1 + ε; fully polynomial if also polynomial in 1/ε.
+C: Vertex cover, ratio 2 :: Take any uncovered edge and add both ends.
+C: Travelling salesperson, ratio 2 :: With the triangle inequality: make an MST and walk it in preorder. In general no constant ratio is possible unless P = NP.
+C: Set cover, O(log n) :: Greedy: always take the set covering most uncovered elements.
+C: Randomisation and LP :: Random assignment satisfies 7/8 of clauses in MAX-3-CNF; rounding of LP gives 2 for weighted vertex cover.
+C: Subset sum :: FPTAS by trimming the list of sums.
+P: Compare with a lower bound you can compute, since the optimum is unknown.
+P: A guarantee is better than an unproven heuristic, where it exists.
+E: Vertex cover on a path a–b–c–d: choose edge ab and then cd: 4 vertices; optimum {b, c} is 2. The ratio is exactly 2.
+R: Choosing a small set of tests that covers all changed code is set cover, and greedy is near the best possible.
+R: Delivery routes: MST-based or nearest-neighbour start, improved by 2-opt swaps, gives good results quickly.
+```java Greedy set cover
+static <S, E> List<S> setCover(Map<S, Set<E>> sets, Set<E> universe) {
+    Set<E> uncovered = new HashSet<>(universe);
+    List<S> chosen = new ArrayList<>();
+    while (!uncovered.isEmpty()) {
+        S best = null;
+        long bestGain = 0;
+        for (var entry : sets.entrySet()) {
+            long gain = entry.getValue().stream().filter(uncovered::contains).count();
+            if (gain > bestGain) { bestGain = gain; best = entry.getKey(); }
+        }
+        if (best == null) throw new IllegalArgumentException("universe cannot be covered");
+        chosen.add(best);
+        uncovered.removeAll(sets.get(best));
+    }
+    return chosen;
+}
+```
+D: Proving a ratio
+| Algorithm's cost -[at most rho times]-> Lower bound -[at most]-> Optimal cost
+K: Bounds make "good enough" precise.
+K: Problems differ in how well they can be approximated.
+Q: Prove the factor 2 for vertex cover. :: The chosen edges share no ends. Any cover needs one vertex from each, so OPT ≥ number chosen, and we take exactly two for each.
+Q: Heuristic or approximation algorithm? :: An approximation algorithm has a proven worst-case ratio. A heuristic may do better in practice with no guarantee. Combining them is common.
+N: VC 2, metric TSP 2, set cover ln n.
+N: PTAS / FPTAS.

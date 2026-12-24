@@ -1,0 +1,307 @@
+@id pragmatic-programmer
+@title The Pragmatic Programmer
+@subtitle From Journeyman to Master
+@authors Andrew Hunt, David Thomas
+@edition 1st edition, 1999
+@count 8
+@color #1f2a24
+@source https://informit.com/store/pragmatic-programmer-from-journeyman-to-master-9780201616224
+@about Forty-six short topics in eight chapters on how working programmers think, choose tools, design for change and run projects.
+# 1 | A Pragmatic Philosophy
+S: The opening chapter is about attitude, not code. A pragmatic programmer takes responsibility for outcomes, notices decay early, starts useful change without waiting for permission, and treats their own knowledge as something that needs steady investment.
+S: Its six topics move outwards from the individual (own your mistakes) to the codebase (stop decay), the organisation (get change moving), the product (know when to stop), your career (keep learning) and finally communication, because an idea nobody understands has no effect.
+C: Taking responsibility :: When something fails, bring options and not excuses. "The cat ate my source code" is the caricature: the disk crash is not your fault, but having no backup is. Accept responsibility only for things you can influence, and then own them fully.
+C: Software entropy :: Codebases rot socially as well as technically. One neglected "broken window" (a bad design, a wrong decision, a failing test everyone ignores) signals that nobody cares, and quality then falls quickly. Fix it, or at least visibly board it up.
+C: Stone soup and boiled frogs :: Stone soup: when asking for approval would stall, build a small working piece and let people add to it. Boiled frog: teams rarely notice slow degradation such as scope creep or build time rising by seconds each week, so keep checking the big picture.
+C: Good-enough software :: Quality is a requirement to be agreed with users, not an absolute. Shipping something useful today often beats something perfect next year. Good enough never means sloppy; it means the trade-off was made deliberately and with the user.
+C: Knowledge portfolio :: Manage what you know like investments: invest regularly, diversify, balance safe and risky bets, learn early what may become valuable, and rebalance. A new language each year and regular technical reading are typical habits.
+C: Communicate :: Know what you want to say, know the audience, choose the moment and the style, involve readers early and get back to people. Delivery matters as much as content.
+P: Provide options, don't make lame excuses.
+P: Don't live with broken windows.
+P: Be a catalyst for change, and keep looking at the whole picture.
+P: Make quality a requirements issue.
+E: A nightly job fails about once a week and everyone just reruns it. That is a broken window. Boarding it up means a ticket, an owner and an alert that states the known cause; fixing it means finding the race. Either stops the message that failures are normal here.
+R: Service teams track p99 latency, build time and flaky-test count over months, because each daily change is too small to notice. This is the boiled-frog lesson turned into a dashboard.
+R: A thin vertical prototype of a new internal platform, used by one friendly team, usually wins more support than a proposal document.
+D: How neglect spreads
+| One ignored defect -> "Nobody cares" signal -> More shortcuts -> Rapid decay
+| One ignored defect -[fix or board up]-> Standard is visible -> Quality holds
+K: Responsibility means arriving with options.
+K: Decay is cultural, and small visible neglect starts it.
+K: Learning needs a budget and a schedule, like any investment.
+Q: How would you respond when a release you own breaks production? :: State the impact and that you own it, give the recovery option in progress (roll back, flag off), then alternatives with their risk, and follow up with prevention. Cause analysis comes after recovery and without blaming.
+Q: Is "good enough" compatible with engineering quality? :: Yes, if the quality level is explicit and agreed: a reporting tool may tolerate a stale hour while a ledger may not tolerate one wrong paisa. The failure is choosing silently for the user.
+Q: How do you stop gradual degradation? :: Make the trend visible (latency, build time, coverage, dependency age), set a limit that fails the build or raises a ticket, and review it on a schedule instead of relying on people noticing.
+N: Six topics: responsibility, entropy, stone soup/boiled frogs, good enough, knowledge portfolio, communicate.
+N: Broken windows: fix or board up, never ignore.
+N: Portfolio: invest regularly, diversify, manage risk, review.
+# 2 | A Pragmatic Approach
+S: This chapter gives the design ideas the rest of the book depends on: keep each piece of knowledge in one place, keep unrelated things independent, keep decisions reversible, and find the target with thin end-to-end slices or throwaway prototypes.
+S: It closes with two practical skills: writing code closer to the problem domain's own vocabulary, and estimating in units that honestly communicate precision.
+C: DRY (don't repeat yourself) :: Every piece of knowledge should have one authoritative representation in the system. This is about knowledge, not identical text: a validation rule repeated in UI, API and database is a violation, while two similar loops with different reasons to change may not be. Duplication can be imposed, inadvertent, impatient or between developers.
+C: Orthogonality :: Two components are orthogonal if changing one does not affect the other. Benefits are easier change, reuse and testing, and contained risk. A useful test: if I change the requirement behind one function, how many modules change?
+C: Reversibility :: There are no final decisions. Vendors, databases and architectures change, so hide them behind your own abstractions, but only where change is plausible.
+C: Tracer bullets :: Build a thin, production-quality path through every layer first, see where it lands, and adjust. The code is kept and grown.
+C: Prototypes and Post-it notes :: Prototypes explore one risky question and are thrown away. They may ignore correctness, completeness, robustness and style. Say clearly that the code is disposable.
+C: Domain languages :: Program close to the problem's vocabulary. This ranges from well-named APIs to small configuration or rule languages.
+C: Estimating :: Understand the question, build a model of the system, break it into parameters, calculate, and record how you did. Choose units that carry precision: "about six months" and "130 working days" promise different things. Refine estimates by iterating on the schedule with the code.
+P: Every piece of knowledge has a single, unambiguous, authoritative representation.
+P: Eliminate effects between unrelated things.
+P: Tracer code is lean but complete; prototype code is disposable.
+E: A loan product has an eligibility rule of age 21 to 60. If the mobile app, the API and a report each hard-code it, a policy change needs three releases and will be missed once. Publishing the rule from one service (or generating clients from one schema) restores a single source.
+R: A walking skeleton in microservices (one endpoint, one event, one database write, deployed through the real pipeline with tracing) is a tracer bullet.
+R: Generating DTOs from an OpenAPI or Avro schema applies DRY across team boundaries.
+```java One authoritative rule, used everywhere
+public record AgePolicy(int min, int max) {
+    public static final AgePolicy PERSONAL_LOAN = new AgePolicy(21, 60);
+
+    public boolean allows(int age) {
+        return age >= min && age <= max;
+    }
+
+    public String message() {
+        return "Age must be between %d and %d".formatted(min, max);
+    }
+}
+```
+D: Tracer bullet versus prototype
+| Tracer bullet -> Thin path through all layers -> Feedback -> Grow the same code
+| Prototype -> One risky question -> Answer -> Throw the code away
+K: DRY is about knowledge, not about similar-looking lines.
+K: Orthogonality makes change local.
+K: Use tracers to aim, prototypes to learn.
+Q: Is all duplicated code a DRY violation? :: No. If two fragments represent different decisions that happen to match today, merging them couples unrelated reasons to change. Merge only when they express the same knowledge.
+Q: Tracer bullet versus prototype? :: A tracer is real, tested, kept code covering all layers thinly. A prototype answers a specific question and is discarded, so it may cut any corner not under study.
+Q: How do you answer "how long will this take"? :: Clarify scope and required accuracy, decompose, give a range in suitable units, state the assumptions, and offer a date when you will re-estimate with real data.
+N: DRY duplication types: imposed, inadvertent, impatient, inter-developer.
+N: Orthogonal = change one, others untouched.
+N: Estimate units signal precision: days, weeks, months.
+# 3 | The Basic Tools
+S: Tools amplify skill, so choose a small set and know them deeply. The chapter recommends plain text, a command shell, one well-mastered editor, version control for everything, a text-manipulation language and code generators.
+S: Its most lasting section is on debugging: treat it as problem solving, stay calm, reproduce the bug, and remember the fault is almost always in your own code.
+C: Plain text :: Store knowledge in human-readable form. It outlives the application that made it, works with every tool, and is easy to test and diff. Costs are size and parsing time, which are usually acceptable.
+C: Shell and editor :: GUIs give you what the designer foresaw; the shell lets you combine tools in new ways. Know one editor so well that editing stops needing thought.
+C: Source code control :: Put everything under version control, including scripts, docs and configuration, even on a one-person project. It gives history, comparison, repeatable builds and safe experimentation.
+C: Debugging mindset :: Fix the problem, not the blame, and don't panic. Start from clean compiler output, gather data, and reproduce with a single command. Useful techniques: visualise data, trace over time, explain the problem aloud (rubber ducking), and binary-search the cause.
+C: "select isn't broken" :: The OS, compiler or library can have bugs, but assume your own code first.
+C: Don't assume it, prove it :: When a bug surprises you, one of your assumptions is wrong. Prove each with real data and boundary conditions, then ask why tests missed it.
+C: Code generators :: Passive generators run once to save typing. Active generators run on every build from one source, which removes duplication between, for example, schema and code.
+P: Keep knowledge in plain text.
+P: Use a single editor well, and always use source control.
+P: Fix the problem, not the blame.
+E: An order total is wrong only for some customers. Reproduce it with one failing order in a test, compare it with a passing one, halve the difference (currency, discount, locale), and the locale's decimal separator turns out to be the cause. Add that locale to the tests.
+R: Infrastructure as code, database migrations and dashboards stored as files in Git are this chapter's advice applied to operations.
+R: `git bisect` automates the binary chop across commits. Active generation appears today as jOOQ, protobuf and OpenAPI generators in the build.
+```bash Binary-search the commit that introduced a failure
+git bisect start HEAD v2.3.0
+git bisect run ./mvnw -q test -Dtest=OrderTotalTest
+git bisect reset
+```
+D: Debugging loop
+| Reproduce with one command -> Gather data -> Hypothesis -> Prove or disprove -> Fix cause -> Add test
+K: Tools are worth deliberate practice.
+K: Reproducing a bug is the first real step in fixing it.
+K: Each bug should leave a test behind.
+Q: Walk me through how you debug an unfamiliar failure. :: Reproduce reliably, read the actual error, narrow by input, time and component, form one falsifiable hypothesis at a time, fix the root cause, then add a test and look for the same mistake elsewhere.
+Q: Active versus passive code generators? :: A passive generator's output is edited by hand afterwards and then owns its own life. An active generator's output is never edited and is regenerated from a single source on each build.
+Q: Why keep configuration in Git? :: It gives review, history, rollback and reproducible environments, and lets you correlate an incident with a change. Secrets are the exception and belong in a secret store.
+N: Seven topics: plain text, shell, editor, source control, debugging, text manipulation, generators.
+N: Rubber duck, binary chop, trace, visualise.
+N: Your code first; the library last.
+# 4 | Pragmatic Paranoia
+S: Perfect software does not exist, so write code that expects mistakes, including your own. The chapter covers contracts, failing early, assertions, disciplined use of exceptions, and guaranteed release of resources.
+S: The common thread is making wrong states visible at the moment they arise. A program that stops does far less damage than one that carries on with corrupted data.
+C: Design by contract :: A routine has preconditions (the caller's duty), postconditions (what it guarantees) and class invariants (always true between calls). Be strict in what you accept and promise as little as possible. A breach is a bug, not a user error.
+C: Dead programs tell no lies :: If something "impossible" happens, crash early with information. Check every case, including the default branch.
+C: Assertive programming :: If you think "that could never happen", add a check. Assertions must have no side effects and are not a replacement for real error handling. The authors argue for leaving most of them on in production.
+C: When to use exceptions :: Reserve them for exceptional events. Test: would the code still run if all handlers were removed? Opening a file the user named can normally fail; a missing file that must exist is exceptional.
+C: Balancing resources :: Finish what you start: the routine that allocates should release. Release in reverse order, and always acquire multiple resources in the same order to avoid deadlock.
+P: Crash early.
+P: Use assertions to prevent the impossible.
+P: The routine that acquires a resource should free it.
+E: A transfer method receives a negative amount. Without a precondition it silently moves money backwards. With one, it fails at the boundary where the caller's bug is obvious.
+R: Payment consumers that meet an unknown event type should send it to a dead-letter queue and alert, not skip it.
+R: Java's try-with-resources encodes resource balancing in the language and closes in reverse order.
+```java Preconditions, a postcondition and balanced resources
+void transfer(DataSource ds, long from, long to, BigDecimal amount) throws SQLException {
+    if (amount.signum() <= 0) throw new IllegalArgumentException("amount must be positive");
+    if (from == to) throw new IllegalArgumentException("accounts must differ");
+
+    try (Connection c = ds.getConnection();
+         PreparedStatement ps = c.prepareStatement(
+                 "UPDATE account SET balance = balance + ? WHERE id = ?")) {
+        c.setAutoCommit(false);
+        try {
+            if (add(ps, amount.negate(), from) + add(ps, amount, to) != 2)
+                throw new IllegalStateException("expected exactly two accounts to change");
+            c.commit();
+        } catch (SQLException | RuntimeException e) {
+            c.rollback();
+            throw e;
+        }
+    }
+}
+```
+D: Contract between caller and routine
+| Caller meets preconditions -> Routine runs -> Routine meets postconditions
+| Precondition broken -> Fail at the boundary -> Bug is in the caller
+K: Fail where the mistake is, not three layers later.
+K: Contracts say who is at fault when something breaks.
+K: Resource release must not depend on the happy path.
+Q: Precondition check versus input validation? :: Validation handles untrusted input that is expected to be wrong sometimes and returns a helpful error. A precondition guards against programmer error and throws, since correct code never triggers it.
+Q: Should assertions stay on in production? :: Cheap ones that guard invariants usually should, as explicit checks that throw. Java's `assert` is off by default, so critical invariants need ordinary code. Turn off only measured hot-path costs.
+Q: How do you avoid deadlock with two locks? :: Always acquire them in one global order, for example by account id, hold them briefly, and use timeouts as a safety net.
+N: Pre = caller, post = routine, invariant = class.
+N: Exceptions for exceptional events only.
+N: Same acquire order everywhere; release in reverse.
+# 5 | Bend, or Break
+S: Code that cannot bend with changing requirements will break. This chapter collects techniques for flexible, loosely coupled systems: talk only to close collaborators, move details into metadata, design for concurrency, separate models from views, and coordinate through shared spaces.
+S: Each reduces what one piece of code needs to know about another: its structure, its configuration, its timing, its presentation or even its identity.
+C: Law of Demeter for functions :: A method should call only itself, its parameters, objects it creates and its direct fields. Long chains expose structure and spread coupling. The cost is extra wrapper methods, so relax it knowingly when performance or simplicity demands.
+C: Metaprogramming :: Put abstractions in code and details in metadata. Configuration decides algorithms, products and policies, so behaviour changes without recompiling. Business rules change most, so they benefit most.
+C: Temporal coupling :: Look for needless ordering assumptions. Analyse the workflow to find what can happen in parallel, design services as independent concurrent consumers, and design interfaces that are safe under concurrency.
+C: It's just a view :: Publish events and let interested parties subscribe. Model/view/controller separates the data from its presentations so either can change alone.
+C: Blackboards :: Independent agents post facts to a shared space and react to what they find, without knowing each other, the order of arrival or location. Suits problems where data arrives unpredictably.
+P: Minimise coupling between modules.
+P: Configure, don't integrate: abstractions in code, details in metadata.
+P: Analyse workflow to improve concurrency.
+E: In loan processing, the credit report, KYC result and salary slip arrive in any order. Each posts to the application record, and a rule fires when the facts it needs are all present. No step has to know which arrives last.
+R: Kafka consumer groups are hungry consumers: work is balanced by whoever is free, not scheduled centrally.
+R: Feature flags and rule tables are metaprogramming. They need the same testing and review as code, because a wrong flag is a production change.
+```java Tell, don't dig through the structure
+// Coupled to three classes' internals
+String city = order.getCustomer().getAddress().getCity();
+
+// The order answers the question the caller actually has
+String destination = order.shippingCity();
+```
+D: Blackboard for a loan application
+| KYC service -> Application record -> Decision rule
+| Credit bureau -> Application record
+| Document upload -> Application record -[all facts present]-> Decision rule
+K: Coupling comes in structural, configuration and temporal forms.
+K: Events and shared spaces remove the need to know who is listening.
+K: Metadata adds flexibility and also a new thing to test.
+Q: What does the Law of Demeter protect you from? :: From callers depending on the internal object graph. If Address moves or splits, only the class that owns it changes. Fluent builders and streams are not violations, because they return the same abstraction.
+Q: What is temporal coupling? Give an example. :: Hidden dependence on order or timing, such as calling init() before use(), or assuming event A arrives before B. Fix it with constructors that return a ready object, idempotent handlers and explicit state machines.
+Q: Downsides of event-driven decoupling? :: The flow becomes implicit, debugging needs correlation ids, delivery is usually at least once so handlers must be idempotent, and consistency is eventual.
+N: Five topics: Demeter, metaprogramming, temporal coupling, views, blackboards.
+N: Details in metadata, abstractions in code.
+N: Blackboard: post facts, react to facts.
+# 6 | While You Are Coding
+S: Coding is not mechanical transcription. This chapter asks you to keep thinking: know why your code works, estimate how it scales, refactor continually, build testability in, and never rely on generated code you do not understand.
+C: Programming by coincidence :: Code that seems to work without you knowing why is luck. It may depend on accidental ordering, undocumented behaviour or a context that will change. Program deliberately: know your assumptions, document and test them.
+C: Algorithm speed :: Estimate order of growth: simple loop O(n), nested O(n²), halving O(log n), divide and conquer O(n log n). Then test the estimate with real sizes, since constants and memory can dominate.
+C: Refactoring :: Software is more like gardening than building. Refactor when you see duplication, poor orthogonality, outdated knowledge or slow code. Don't mix refactoring with new behaviour, have good tests, and take small steps.
+C: Code that's easy to test :: Test against the contract, build tests with the module, and provide test access and diagnostics such as log files or a status page.
+C: Evil wizards :: Generated scaffolding becomes your code. If you cannot explain it, you cannot maintain it.
+P: Don't program by coincidence.
+P: Refactor early, refactor often.
+P: Don't use wizard code you don't understand.
+E: A list happens to arrive sorted because the database used an index. A new query plan changes the order and the report breaks. The deliberate version has an explicit ORDER BY and a test with shuffled input.
+R: The evil-wizard warning fits AI-generated code directly: review it, run it and be able to explain it before merging.
+R: Actuator health endpoints and structured logs are the built-in test window the authors describe.
+```java Coincidence versus intent
+// Works only while the repository happens to return rows in date order
+Payment latest = payments.get(payments.size() - 1);
+
+// States the requirement
+Payment newest = payments.stream()
+        .max(Comparator.comparing(Payment::createdAt))
+        .orElseThrow(() -> new NoSuchElementException("no payments"));
+```
+D: Safe refactoring step
+| Green tests -> One small change -> Run tests -[green]-> Commit
+| Run tests -[red]-> Undo the step
+K: If you can't say why it works, it doesn't work yet.
+K: Refactoring is a continual habit, not a project phase.
+K: You own every line you ship, whoever or whatever typed it.
+Q: How do you recognise programming by coincidence? :: Phantom calls nobody dares remove, sleeps that fix races, reliance on map or row ordering, and "it works if I call it twice". The remedy is to state the assumption and test it.
+Q: When would you not refactor? :: When there are no tests and no time to add them safely, when the code will be deleted soon, or in the same commit as a behaviour change.
+Q: Is lower big-O always better? :: No. For small n, a simple O(n²) insertion sort can beat O(n log n) because of constants and cache locality. Measure at realistic sizes.
+N: Know why it works.
+N: Estimate O(), then test the estimate.
+N: Refactor separately from adding features.
+# 7 | Before the Project
+S: Many projects fail before coding begins. The chapter deals with digging out real requirements, solving apparently impossible constraints, sensing when you are not ready, and avoiding over-specification and method worship.
+C: The requirements pit :: Requirements are rarely lying on the surface; they are buried under assumptions and politics. Work with users, separate the need from the current policy, and record the reason behind it. Policies belong in metadata because they change.
+C: Use cases and abstractions :: Capture goals, not user interfaces. Good requirements are abstract and lasting. Keep a project glossary so each term has one meaning.
+C: Tracking scope :: Record every new request and its effect so growth is visible to the sponsor.
+C: Impossible puzzles :: Find the real constraints. List every option, even silly ones, and ask of each constraint whether it truly applies. Often the box is bigger than assumed.
+C: Not until you're ready :: Listen to nagging doubt; start a prototype to learn whether it is a real concern or procrastination.
+C: The specification trap :: Some things are better done than described. A specification that leaves no room for the coder's skill hides better solutions, and there is a point of diminishing return.
+C: Circles and arrows :: Formal methods and diagrams help only when they pay for themselves. Take the useful parts and don't become a slave to notation.
+P: Don't gather requirements, dig for them.
+P: Work with a user to think like a user.
+P: Don't think outside the box, find the box.
+E: "Only an employee's manager may view their record" is policy. The requirement is "records are visible only to authorised people". Coding the first wires an org-chart rule into the system; coding the second leaves the policy configurable.
+R: Domain-driven design's ubiquitous language is the project glossary taken further, into class names and events.
+R: A decision log of added scope with cost gives product owners a real choice instead of a surprise.
+```java Policy as data, requirement as code
+public interface AccessPolicy {
+    boolean mayView(User viewer, EmployeeRecord record);
+}
+
+public final class RecordService {
+    private final AccessPolicy policy;
+    private final EmployeeRepository repository;
+
+    public RecordService(AccessPolicy policy, EmployeeRepository repository) {
+        this.policy = policy;
+        this.repository = repository;
+    }
+
+    public EmployeeRecord view(User viewer, long id) {
+        EmployeeRecord record = repository.get(id);
+        if (!policy.mayView(viewer, record)) throw new AccessDeniedException(id);
+        return record;
+    }
+}
+```
+D: From statement to requirement
+| User statement -> Ask why -> Business need -> Requirement in code
+| User statement -> Current policy -> Configuration
+K: Separate the need from today's policy.
+K: Question constraints before you accept a problem as impossible.
+K: Prototype when doubt and specification both stall.
+Q: A stakeholder asks for an "export to Excel" button. What next? :: Ask what they do with the file. The need may be a reconciliation, an alert or a scheduled report, which might be better solved directly. Record the need, then agree the simplest solution.
+Q: How do you handle scope growth? :: Log each request with its estimated effect on date and risk, show the trend, and let the sponsor choose what moves.
+Q: How detailed should a specification be? :: Detailed enough to agree on behaviour, interfaces and constraints; past that, a tracer bullet or prototype gives better information than more prose.
+N: Need is not policy is not implementation.
+N: Glossary: one term, one meaning.
+N: Puzzle: list constraints, then challenge each.
+# 8 | Pragmatic Projects
+S: The last chapter scales individual habits to a team: apply the same rules to the group, automate everything repeatable, test ruthlessly, treat documentation as part of the code, manage expectations and be proud enough to sign your work.
+C: Pragmatic teams :: Teams also need no broken windows, awareness of slow change, one voice in communication, DRY between members and orthogonality: organise around functionality, not job titles.
+C: Ubiquitous automation :: Manual procedures leave consistency to chance. Automate builds, releases, checks and paperwork so that one command does the same thing on every machine.
+C: Ruthless testing :: Test early, often and automatically. Cover unit, integration, validation, resource, performance and usability testing. Test state coverage, not only line coverage, and sabotage the code to check that the tests detect it.
+C: Find bugs once :: Once a human finds a bug, it is the last time a human should. Add an automated test before moving on.
+C: It's all writing :: Build documentation in; don't bolt it on. Comments explain why, since the code already shows how. Generate documents from a single source.
+C: Great expectations :: Success is measured by how well the product meets users' expectations. Manage them throughout, then slightly exceed them.
+C: Pride and prejudice :: Sign your work. Ownership creates accountability, as long as it does not become territorial.
+P: Don't use manual procedures.
+P: Coding isn't done until all the tests run.
+P: Gently exceed your users' expectations.
+E: A release checklist with 23 manual steps fails about one time in five. Scripting it and running the script in CI removes the variation, and the script becomes the accurate documentation.
+R: CI/CD, trunk builds and infrastructure pipelines are ubiquitous automation.
+R: "Use saboteurs" survives as mutation testing (PIT for Java) and, for systems, chaos experiments.
+```java A regression test named after the bug it prevents
+@Test
+void refundOfPartiallyShippedOrderDoesNotExceedPaidAmount() {
+    Order order = orderPaid("1000.00").withShipped("400.00").withRefunded("600.00");
+
+    assertThatThrownBy(() -> order.refund(new BigDecimal("1.00")))
+            .isInstanceOf(RefundExceedsPaymentException.class);
+}
+```
+D: Bug handling that improves the system
+| Bug found by a person -> Failing automated test -> Fix -> Test guards forever
+K: What is not automated will vary.
+K: A bug should be found by a human at most once.
+K: Expectation management is part of delivery.
+Q: How do you judge a test suite beyond coverage? :: By whether it fails when behaviour breaks. Mutation testing measures that. Also consider state and boundary coverage, speed and flakiness, since a flaky suite stops being believed.
+Q: How would you structure teams for a platform? :: Around end-to-end capabilities so that most changes stay inside one team, with a small enabling group for shared tooling, instead of UI, backend and database layers that must coordinate each feature.
+Q: What belongs in a comment? :: Why this approach was chosen, constraints and non-obvious consequences. If a comment restates the code, delete it or rename something.
+N: Organise around functionality.
+N: Automate, test, find bugs once.
+N: Comments: why, not how.

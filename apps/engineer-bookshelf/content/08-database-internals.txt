@@ -1,0 +1,481 @@
+@id database-internals
+@title Database Internals
+@subtitle A Deep Dive into How Distributed Data Systems Work
+@authors Alex Petrov
+@edition 1st edition, 2019
+@count 14
+@color #2f6b4a
+@source https://www.oreilly.com/library/view/-/9781492040330
+@about Storage engines in the first half (B-trees, recovery, LSM trees) and distributed algorithms in the second (failure detection, replication, consensus).
+## Part I. Storage Engines
+# 1 | Introduction and Overview
+S: A database management system is a set of parts, and the storage engine is the one that stores, retrieves and manages data in memory and on disk. This chapter sketches the architecture and classifies systems by medium, layout and the way they buffer, order and mutate data.
+C: DBMS architecture :: Transport receives queries, the query processor parses and optimises, the execution engine runs the plan, and the storage engine does the work through transaction, lock, access, buffer and recovery managers.
+C: Memory versus disk based :: In-memory stores keep primary data in RAM and use the disk for logs and checkpoints. They aren't merely disk stores with a large cache, because their structures are designed for memory.
+C: Row versus column oriented :: Rows together suit record access; columns together suit aggregates over many rows and compress better. Wide-column stores such as HBase group column families and store them by row within a family.
+C: Data files and index files :: Heap-organised (order of writing), hash-organised, or index-organised tables that hold the data in the index itself.
+C: Primary index as an indirection :: Secondary indexes can point to the row's location (faster reads, costly updates on move) or to the primary key (an extra lookup, cheap moves).
+C: Buffering, immutability, ordering :: Three properties that distinguish storage structures. B-trees are ordered and mutable; LSM trees are buffered, immutable and ordered.
+P: Choose a database by simulating your own workload, not by general benchmarks.
+P: Every storage structure is a position on buffering, immutability and ordering.
+E: InnoDB secondary indexes store the primary key, so a wide UUID key enlarges every one of them. PostgreSQL's indexes point to the tuple location, so moving a row may need every index updated, which HOT updates avoid when possible.
+R: Before migration, list access patterns, record sizes, read/write ratio, growth and consistency needs, then test the candidates with those.
+R: Understanding the layers helps in incidents: is time spent in planning, lock waits, buffer misses or log flushes?
+D: Path of a query
+| Client -> Transport -> Query processor -> Execution engine -> Storage engine -> Disk
+K: The storage engine decides most performance characteristics.
+K: Layout should follow access pattern.
+Q: Why are column stores good at analytics? :: They read only needed columns, compress similar values and allow vectorised processing. Reassembling whole rows is their weak point.
+Q: Direct pointer or primary-key indirection in secondary indexes? :: Direct pointers save a lookup on reads. Indirection makes row relocation cheap. The balance depends on the read/write ratio and number of indexes.
+N: Buffer, transaction, lock, access, recovery managers.
+N: Buffering · immutability · ordering.
+# 2 | B-Tree Basics
+S: B-trees are the most widespread disk-based structure. The chapter shows why binary trees fail on disk, how high fanout fixes it, and how lookup, split and merge work.
+C: Why not binary search trees :: Low fanout means a tall tree, thus many disk seeks, frequent rebalancing and poor locality.
+C: Disk characteristics :: The smallest unit of transfer is a block. HDDs suffer from seeks; SSDs read by page and erase by larger block, with garbage collection. Both reward fewer, larger, sequential accesses.
+C: B-tree hierarchy :: Root, internal and leaf nodes. High fanout gives low height. In B+-trees, values live only in the leaves, and leaves can be linked for range scans.
+C: Separator keys :: Keys in internal nodes divide the key space into subranges.
+C: Lookup complexity :: Block transfers are logarithmic with the fanout as base; comparisons are logarithmic with base 2.
+C: Splits and merges :: A full node splits, and the first key of the new node is promoted. Nodes that are too empty merge with a sibling and the separator is demoted. Changes can propagate to the root.
+P: Optimise for the number of blocks touched.
+P: High fanout, low height.
+E: With a fanout of 500, three levels address 125 million keys and four levels 62 billion. With the upper levels cached, a lookup typically needs one or two disk reads.
+R: Random UUID keys insert across all leaves, cause splits everywhere and leave pages partly empty. Time-ordered ids (UUIDv7) append to the right.
+R: A composite index works left to right, because separator keys are sorted by the first column first.
+```java Height of a B-tree for a given fanout
+static int height(long keys, int fanout) {
+    int levels = 1;
+    long reachable = fanout;
+    while (reachable < keys) { reachable *= fanout; levels++; }
+    return levels;                     // height(100_000_000, 500) == 3
+}
+```
+D: Lookup and split
+| Root -> Internal node -[binary search in node]-> Leaf -> Value
+| Full leaf -> Split in two -> Promote separator to parent
+K: Fanout is what makes B-trees suit disks.
+K: Splits and merges keep the tree balanced from the bottom up.
+Q: B-tree versus B+-tree? :: In a B+-tree only leaves hold values, so internal nodes have greater fanout, and linked leaves make range scans sequential. Most databases use this variant.
+Q: Why are UUIDv4 primary keys slow for inserts? :: They're random, so inserts touch pages across the index, which defeats the cache and causes splits. Use sequential or time-ordered ids.
+N: log_fanout(N) blocks.
+N: Split promotes, merge demotes.
+# 3 | File Formats
+S: On disk there's no memory allocator and no pointers, so we must lay out bytes ourselves. The chapter covers binary encoding and the slotted page, the standard way of storing variable-size records in fixed-size pages.
+C: Binary encoding :: Fix byte order (endianness) so files are portable. Numbers have fixed widths; strings are stored as length then bytes. Booleans, enums and flags can be packed in bits.
+C: General principles :: A file has a header, pages and often a trailer. Fields of fixed size come first, so offsets are known.
+C: Page structure :: The original design of fixed key-value triplets handles only fixed-size records and requires moving data to insert.
+C: Slotted pages :: Header, then offset pointers growing from one side and cells from the other. Records are referenced by slot id, so cells can move inside the page. Sorting only needs the pointers rearranged.
+C: Cell layout :: Key cells hold a key and child page id; key-value cells hold key and data with sizes.
+C: Managing variable-size data :: Deleted cells go to an availability list. First fit or best fit finds space; otherwise the page is defragmented or an overflow page is used.
+C: Versioning and checksums :: Record the format version. Checksum each page and verify on reading, to detect corruption early.
+P: Refer to records by a stable logical id, not a physical offset.
+P: Verify checksums on read, before the data spreads.
+E: PostgreSQL's row address (ctid) is page number and slot. VACUUM can move a tuple within the page and only change the slot's offset, so indexes remain correct.
+R: The same ideas apply to your own binary protocols and file formats: version byte first, lengths before variable data, checksum at the end.
+R: Enable `data_checksums` in PostgreSQL. Silent disk corruption otherwise spreads to replicas and backups.
+```java A length-prefixed record with version and checksum
+static ByteBuffer encode(String key, byte[] value) {
+    byte[] k = key.getBytes(StandardCharsets.UTF_8);
+    ByteBuffer out = ByteBuffer.allocate(1 + 4 + k.length + 4 + value.length + 8);
+    out.put((byte) 1).putInt(k.length).put(k).putInt(value.length).put(value);
+
+    CRC32 crc = new CRC32();
+    crc.update(out.array(), 0, out.position());
+    return out.putLong(crc.getValue()).flip();
+}
+```
+D: Slotted page
+| Header -> Slot pointers grow right -> Free space -> Cells grow left
+K: One level of indirection inside the page solves most layout problems.
+K: Plan for versions and corruption in every format.
+Q: Why use slotted pages? :: They store variable-size records with small overhead, reclaim space by moving cells, and keep external references valid because these use the slot, not the offset.
+Q: What does endianness matter for? :: The order of bytes in a multi-byte number. Reader and writer must agree, or 1 may be read as 16,777,216.
+N: Header · slots → ← cells.
+N: Length before data.
+N: Checksum per page.
+# 4 | Implementing B-Trees
+S: This chapter turns the theory into practical details: what goes into page headers, how to handle large values, how to propagate splits, and how to keep the tree compact over time.
+C: Page header :: Holds flags, cell count, free-space offsets, magic numbers for validation, and sometimes sibling links.
+C: Sibling links, rightmost pointers, high keys :: Links allow scans without returning to the parent. There's one more pointer than keys. A node high key states the largest key allowed in the subtree, as in B-link trees.
+C: Overflow pages :: Large payloads spill to linked extension pages, with a prefix kept in the node.
+C: Binary search with indirection :: Search over the sorted slot pointers, each leading to a cell.
+C: Breadcrumbs :: Record the path during descent, so splits and merges can go back up without parent pointers.
+C: Rebalancing :: Move elements to a sibling before splitting. Raises occupancy, at some maintenance cost.
+C: Right-only appends and bulk loading :: Monotonic keys allow a fast path to the last leaf. Sorted data can be built bottom-up with full pages.
+C: Compression, vacuum and maintenance :: Compress by page. Updates and deletes leave garbage cells, which a background process reclaims and defragments.
+P: Do expensive reorganisation in the background.
+P: Take advantage of sorted input.
+E: Loading 100 million rows then creating the index is much faster than inserting with the index in place, since bulk loading writes packed leaves in order.
+R: Autovacuum in PostgreSQL is this maintenance. If long transactions hold it back, tables and indexes bloat and scans slow down.
+R: `fillfactor` reserves space in pages for updates, so fewer splits and moves occur on hot tables.
+```sql Load first, index afterwards
+CREATE TABLE event_new (LIKE event INCLUDING DEFAULTS);
+COPY event_new FROM '/data/events.csv' WITH (FORMAT csv);
+CREATE INDEX ON event_new (account_id, created_at);
+ANALYZE event_new;
+```
+D: Propagating a split
+| Descend and push path on stack -> Leaf full -> Split leaf -> Pop parent -> Insert separator -[parent full]-> Split parent
+K: The basic algorithm is small; production details are most of the work.
+K: Maintenance is a permanent part of a storage engine.
+Q: What causes index bloat? :: Updates and deletes leave dead entries, and splits leave half-empty pages. If vacuum can't run or keep up, space isn't reused. Reindex concurrently and fix the cause.
+Q: How can a split work without parent pointers? :: Keep a stack of visited nodes during descent. Parent pointers would themselves need updating at each split.
+N: Breadcrumb stack.
+N: Overflow pages; rebalance before split.
+N: Bulk load bottom-up.
+# 5 | Transaction Processing and Recovery
+S: This chapter explains how a database keeps ACID promises while caching pages in memory and running transactions at the same time. Its parts are buffer management, recovery through the write-ahead log, and concurrency control.
+C: Page cache :: Holds disk pages in memory, pins those in use, marks changed ones dirty and flushes them in coordination with the log through checkpoints.
+C: Eviction :: FIFO is poor. LRU, LRU-K, 2Q, CLOCK (cheap approximation) and TinyLFU (frequency) differ in resisting scans that push out hot pages.
+C: Write-ahead log :: Append-only, on disk before the page change is considered durable. Each record has a log sequence number. A commit is complete when its record is flushed.
+C: Steal and force :: Steal allows flushing uncommitted pages, so undo is needed. No-force allows commit without flushing pages, so redo is needed. Steal/no-force is common.
+C: ARIES :: Recovery in three phases: analysis (find dirty pages and active transactions), redo (repeat history), undo (roll back losers, logging compensation records).
+C: Anomalies and isolation levels :: Dirty, nonrepeatable and phantom reads; lost update, dirty write, write skew.
+C: Concurrency control :: Optimistic (read, validate, write), multiversion (keep old versions), and pessimistic (locks, two-phase locking). Deadlocks are found with a waits-for graph or avoided by timestamps.
+C: Locks versus latches :: Locks protect logical data for a transaction; latches protect physical structures briefly. Latch crabbing releases the parent's latch when the child is safe.
+P: Log first, then data.
+P: Bigger caches don't fix a poor eviction policy.
+E: The database crashes after commit but before flushing pages. On restart, redo reapplies the logged change. A transaction that hadn't committed but whose page was flushed is undone.
+R: Group commit flushes several transactions' log records at once. That's why throughput rises with concurrency on slow disks.
+R: A full table scan that clears your cache is the scan-resistance problem. PostgreSQL uses a small ring buffer for large scans.
+```java Deadlock detection as a cycle in the waits-for graph
+static boolean hasDeadlock(Map<Integer, Integer> waitsFor, int start) {
+    Set<Integer> seen = new HashSet<>();
+    Integer tx = start;
+    while (tx != null) {
+        if (!seen.add(tx)) return true;      // reached a transaction twice
+        tx = waitsFor.get(tx);
+    }
+    return false;
+}
+```
+D: Commit and recovery
+| Change page in memory -> Append log record -> Flush log -> Commit acknowledged -> Flush page later
+| Crash -> Analysis -> Redo -> Undo -> Ready
+K: Durability comes from the log, not from the data files.
+K: Steal/no-force gives performance, and ARIES makes it safe.
+Q: Why write to a log and then to the page? :: The log is a sequential write with one flush per commit. Pages are random writes that can be deferred and combined, and the log can restore them.
+Q: Lock versus latch? :: A lock guards transactional isolation of keys, is held long and takes part in deadlock detection. A latch guards in-memory page structure for a moment and relies on ordering.
+Q: Steal/no-force: what does each need? :: Steal needs undo, because uncommitted data may be on disk. No-force needs redo, because committed data may not be.
+N: WAL, LSN, checkpoint.
+N: Analysis → redo → undo.
+N: OCC, MVCC, 2PL.
+# 6 | B-Tree Variants
+S: Many designs share the B-tree's structure but change how updates reach the disk, to reduce write amplification, space overhead or latch contention. The chapter examines copy-on-write, lazy, FD, Bw and cache-oblivious trees.
+C: Copy-on-write :: Copy every page on the path to the root and switch the root pointer atomically. Readers need no locks, crashes can't corrupt, and no WAL is needed (LMDB). Costs extra writing and space.
+C: Lazy B-trees :: Buffer updates in memory and apply them to pages later. WiredTiger keeps update buffers per page; the lazy-adaptive tree buffers per subtree and pushes batches down.
+C: FD-trees :: A small mutable head tree and sorted immutable runs of increasing size, linked by fractional cascading, in which bridges between levels shorten search. Made for flash.
+C: Bw-trees :: Latch-free. Updates are prepended as delta records to a chain, installed by compare-and-swap in a mapping table from logical node id to address. Chains are later consolidated and epoch-based reclamation frees old ones.
+C: Cache-oblivious :: The van Emde Boas layout is recursively arranged to perform well for any block size, without tuning.
+P: Buffering turns many small writes into few large ones.
+P: Indirection, as in the mapping table, permits lock-free updates.
+E: Updating one 100-byte row in a 16 KB page rewrites the page: a write amplification of about 160. Buffering fifty updates to that page before writing reduces it to about 3.
+R: LMDB's single writer and lock-free readers suit read-heavy embedded use, such as configuration stores.
+R: MongoDB's WiredTiger explains why checkpoint settings and cache pressure affect write latency there.
+```java The Bw-tree's core move: prepend with compare-and-swap
+final class DeltaChain<K, V> {
+    private record Delta<K, V>(K key, V value, Delta<K, V> next) {}
+    private final AtomicReference<Delta<K, V>> head = new AtomicReference<>();
+
+    void put(K key, V value) {
+        Delta<K, V> current;
+        do { current = head.get(); } while (!head.compareAndSet(current, new Delta<>(key, value, current)));
+    }
+
+    V get(K key) {
+        for (Delta<K, V> d = head.get(); d != null; d = d.next()) if (d.key().equals(key)) return d.value();
+        return null;
+    }
+}
+```
+D: Copy-on-write update
+| Copy leaf -> Copy parent -> Copy root -> Atomic root switch -> Old pages reclaimed
+K: Variants differ in when and where updates are merged.
+K: Each saves on one cost and pays on another: space, reads or complexity.
+Q: How does copy-on-write give crash safety without a WAL? :: Existing pages are never overwritten. Until the root pointer switches, the old tree stays complete, so a crash simply leaves the old version.
+Q: What do Bw-trees solve? :: Latch contention and write amplification in memory-heavy, multi-core systems, through delta chains and CAS on a mapping table.
+N: LMDB = CoW; WiredTiger = buffers.
+N: Bw = deltas + mapping table + CAS.
+# 7 | Log-Structured Storage
+S: Log-structured merge trees buffer writes in memory and write immutable sorted files sequentially, deferring reconciliation to background compaction. They favour writes, and reads must merge several sources.
+C: LSM structure :: Memtable (mutable, with WAL), flushed to immutable disk tables. Two-component trees are theoretical; real ones are multicomponent.
+C: Deletes :: A tombstone hides older values until compaction. Range tombstones cover many keys.
+C: Reads :: Merge-iterate over the memtable and tables with a priority queue, and reconcile by timestamp.
+C: Compaction :: Levelled (non-overlapping tables per level, good reads, more rewriting) or size-tiered (merge tables of similar size, fewer rewrites, more space and overlap).
+C: Amplification and RUM :: Read, write and space amplification. The RUM conjecture: improving two of read, update and memory overheads worsens the third.
+C: Implementation :: SSTables with an index, Bloom filters to skip tables, skiplists for memtables, compressed pages with an offset map.
+C: Unordered storage :: Bitcask keeps unsorted logs with an in-memory index of keys. WiscKey separates keys (sorted) from values (in a log).
+C: Log stacking :: Log-structured layers on top of each other (database, filesystem, SSD) can multiply garbage collection.
+P: Immutable files make concurrency and recovery simple.
+P: Watch compaction, since the debt is paid there.
+E: A queue implemented in Cassandra deletes each processed row. Reads must scan thousands of tombstones to find the next live row, so latency grows. It's a known antipattern.
+R: RocksDB and Cassandra tuning is mostly the choice of compaction: levelled for read-heavy, tiered for write-heavy, time-window for time series with expiry.
+R: Keep free disk space for compaction. Size-tiered may temporarily need as much as the data being merged.
+```java Merge iteration over sorted runs, newest first on equal keys
+record Item(String key, String value, int run) {}
+
+static Map<String, String> merge(List<SortedMap<String, String>> runsNewestFirst) {
+    PriorityQueue<Item> queue = new PriorityQueue<>(
+            Comparator.comparing(Item::key).thenComparingInt(Item::run));
+    List<Iterator<Map.Entry<String, String>>> its = new ArrayList<>();
+    for (int i = 0; i < runsNewestFirst.size(); i++) {
+        its.add(runsNewestFirst.get(i).entrySet().iterator());
+        advance(its, i, queue);
+    }
+    Map<String, String> merged = new LinkedHashMap<>();
+    while (!queue.isEmpty()) {
+        Item item = queue.poll();
+        merged.putIfAbsent(item.key(), item.value());     // the newest run wins
+        advance(its, item.run(), queue);
+    }
+    return merged;
+}
+
+static void advance(List<Iterator<Map.Entry<String, String>>> its, int run, Queue<Item> queue) {
+    if (its.get(run).hasNext()) {
+        var e = its.get(run).next();
+        queue.add(new Item(e.getKey(), e.getValue(), run));
+    }
+}
+```
+D: LSM lifecycle
+| Write -> WAL and memtable -[flush]-> Level 0 tables -[compaction]-> Larger sorted levels
+K: Writes are cheap now, compaction pays later.
+K: No structure minimises read, write and space costs together.
+Q: Levelled versus size-tiered compaction? :: Levelled keeps tables in a level non-overlapping: bounded reads and space, higher write amplification. Size-tiered rewrites less, but reads check more tables and space use peaks.
+Q: Why not remove a tombstone at once? :: Older versions may exist in other tables or on replicas that missed the delete. Removing it early would bring the value back.
+N: Memtable, flush, compact.
+N: RUM: pick two.
+N: WiscKey splits keys and values.
+## Part II. Distributed Systems
+# 8 | Introduction and Overview
+S: Part two starts with why distribution is different: concurrency with unreliable communication, no shared clock and independent failures. It introduces the abstractions and impossibility results that later algorithms work around.
+C: Concurrent execution :: Even two threads on one variable have several outcomes. Distribution adds remote state and message delay.
+C: Fallacies of distributed computing :: The network isn't reliable, latency isn't zero, bandwidth isn't infinite, and so on. Queues need backpressure, and remote execution isn't like local.
+C: Clocks :: Local clocks drift. Treat time as uncertain, and be careful with ordering based on it.
+C: Cascading failures :: One failing node increases load on others. Use backoff with jitter, circuit breakers and bounded work.
+C: Links :: Fair-loss, stubborn (retransmit for ever) and perfect links (plus deduplication by ids, giving order and exactly-once delivery to the application).
+C: Two generals :: No finite number of messages over a lossy link guarantees agreement.
+C: FLP impossibility :: In a fully asynchronous system, no deterministic consensus protocol guarantees termination in bounded time if even one process can fail.
+C: Failure models :: Crash (with or without recovery), omission, and arbitrary (Byzantine).
+P: Assume partial failure and design for it from the start.
+P: Know the system model an algorithm requires.
+E: A client retries at once when a server is slow. Ten thousand clients doing so triple the load, and the server never recovers. Exponential backoff with jitter spreads them.
+R: Exactly-once delivery isn't possible on the wire. At-least-once delivery with idempotent processing gives the same result.
+R: FLP doesn't prevent Raft from working: it uses timeouts (partial synchrony) and gives up guaranteed termination, never safety.
+```java Exponential backoff with full jitter
+static Duration backoff(int attempt, Duration base, Duration cap) {
+    long ceiling = Math.min(cap.toMillis(), base.toMillis() << Math.min(attempt, 20));
+    return Duration.ofMillis(ThreadLocalRandom.current().nextLong(ceiling + 1));
+}
+```
+D: Building a reliable link
+| Fair-loss link -[retransmit]-> Stubborn link -[deduplicate by id]-> Perfect link
+K: Impossibility results tell you which assumption to relax.
+K: Reliability is built in layers from unreliable parts.
+Q: What does FLP say in practice? :: With no timing assumptions, consensus can't be guaranteed to finish. Real systems add timeouts or randomness and may stall in bad periods, but never decide wrongly.
+Q: Why add jitter to retries? :: Without it, clients that failed together retry together, producing synchronised peaks. Randomness spreads the load.
+N: Fair-loss → stubborn → perfect.
+N: Two Generals; FLP.
+N: Crash, omission, Byzantine.
+# 9 | Failure Detection
+S: To respond to failures you must first detect them. In an asynchronous system a crashed process and a slow one look the same, so detectors balance speed against accuracy.
+C: Completeness, accuracy, efficiency :: Every failed process is eventually noticed; live ones aren't wrongly suspected; and it's quick. No detector is perfect at all.
+C: Heartbeats and pings :: Pings ask, heartbeats announce. Simple, but rely on a well-chosen interval and timeout, and see only one link.
+C: Timeout-free detector :: Heartbeats travel along paths and carry counters, so a process with a broken direct link is still seen as alive.
+C: Outsourced heartbeats :: SWIM asks random other members to ping a silent node before suspecting it. Detects link problems and scales.
+C: Phi-accrual :: Produces a suspicion level from the distribution of past heartbeat arrival times, not a yes or no. Used by Cassandra and Akka.
+C: Gossip :: Each node keeps and exchanges a table of heartbeat counters; those not increasing are suspected.
+C: Reversed problem (FUSE) :: Failure information is guaranteed to spread to a group: nodes stop replying on detecting failure, so silence spreads.
+P: Treat failure as suspicion with confidence, not as fact.
+P: Check through more than one path before acting.
+E: With a fixed 1-second timeout, a 1.5-second GC pause triggers failover. Phi-accrual, knowing arrivals vary, raises suspicion gradually and the threshold isn't reached.
+R: Kubernetes probes are detectors. An aggressive liveness probe restarts slow pods under load, which reduces capacity and makes it worse. Use readiness for overload.
+R: Combine detection with fencing, since some decisions will be wrong.
+```java Simplified accrual detector (normal approximation)
+static double phi(double msSinceLast, double meanMs, double stdMs) {
+    double y = (msSinceLast - meanMs) / stdMs;
+    double e = Math.exp(-y * (1.5976 + 0.070566 * y * y));      // logistic approximation of the tail
+    double pLater = msSinceLast > meanMs ? e / (1 + e) : 1 - 1 / (1 + e);
+    return -Math.log10(pLater);                                  // phi 1 ~ 10% chance of being wrong
+}
+```
+D: SWIM probe
+| P1 -[ping]-> P2 no answer
+| P1 -[ask]-> P3 -[ping]-> P2 -[ack through P3]-> P1 keeps P2 alive
+K: Timeouts trade false alarms against slow detection.
+K: Several observers make better decisions than one.
+Q: Why is an accrual detector better than a fixed timeout? :: It adapts to observed network behaviour, and lets each consumer choose its own threshold: stop sending requests early, but remove the node much later.
+Q: Liveness or readiness probe for an overloaded pod? :: Readiness, so traffic is removed while it recovers. Liveness is only for states that a restart fixes.
+N: Completeness vs accuracy.
+N: SWIM, phi-accrual, gossip, FUSE.
+# 10 | Leader Election
+S: Having one process coordinate reduces the number of messages and gives a single point for ordering. The chapter presents classic election algorithms and shows that all can produce split brain unless combined with quorums.
+C: Liveness and safety :: There'll eventually be a leader; and there should be at most one at a time. Many simple algorithms don't guarantee the second.
+C: Bully algorithm :: The highest-ranked process wins. A process that notices the leader's failure notifies higher-ranked ones; if none respond, it becomes leader. Weak to split brain and unstable high-ranked nodes.
+C: Next-in-line failover :: The leader names successors in advance, which shortens election.
+C: Candidate/ordinary optimisation :: Only a small candidate set can lead, reducing messages.
+C: Invitation algorithm :: Each process begins as leader of its own group, and groups merge. Several leaders can exist, by design.
+C: Ring algorithm :: The message passes round a logical ring gathering live ids, and the highest wins.
+P: Election without a majority vote allows two leaders.
+P: Leaders should be spread over partitions to avoid a bottleneck.
+E: A partition splits five nodes 2 and 3. Under the bully algorithm, each side elects a leader and both accept writes. With majority voting only the side of 3 can.
+R: Use existing services: a Kubernetes Lease, ZooKeeper, etcd, or ShedLock for scheduled jobs. Hand-made elections on a database row need care with expiry and fencing.
+R: Kafka spreads load by electing a leader per partition, not one for the cluster.
+D: Bully algorithm
+| P3 notices leader P6 is down -> Asks P4, P5 -> P5 answers -> P5 asks P6, no reply -> P5 announces itself
+K: Rank-based elections are simple and unsafe under partitions.
+K: Safe leadership is a form of consensus.
+Q: How do you make sure only one instance runs a scheduled job? :: A lease in a consensus-backed store or a database lock with expiry, plus idempotent work or fencing, since a paused holder can overlap with the next.
+Q: Why do consensus protocols still have elections? :: A stable leader makes agreement cheap. In Raft, elections need a majority and terms make old leaders detectable, so temporary duplicates do no harm.
+N: Bully, next-in-line, candidate, invitation, ring.
+N: Quorum + epoch = safe.
+# 11 | Replication and Consistency
+S: Replication gives fault tolerance and raises the question of what order operations appear in to different observers. The chapter defines consistency models from strict to eventual and discusses CAP with care.
+C: Availability and CAP :: During a partition, a system can be consistent (linearizable) or available, not both. CA isn't a real choice. The conditions are strict, so most systems are neither fully CP nor AP.
+C: Harvest and yield :: Harvest is how complete the result is; yield is the share of requests that succeed. Relaxing one can be better than failing.
+C: Consistency as a contract :: A model says which histories are allowed for processes sharing registers.
+C: Strict, linearizable, sequential, causal :: Strict is only theoretical. Linearizable respects real time. Sequential: all agree on an order that respects each process's own. Causal: only cause before effect is ordered.
+C: Session models :: Read your writes, monotonic reads, monotonic writes, writes follow reads. PRAM combines the first ones.
+C: Tunable consistency :: Replication factor N, write W, read R. R + W > N makes the sets overlap. Quorum is a majority.
+C: Witness replicas :: Store only that a write occurred, to improve availability at lower storage cost.
+C: CRDTs :: Data types whose replicas converge without coordination, such as G-Counter, PN-Counter, LWW-register and G-Set.
+P: Choose the weakest model that keeps the application correct.
+P: Consider partial results rather than total failure.
+E: A search over 10 shards has one down. Returning results from nine, marked partial, keeps yield at 100% and harvest at 90%. For search it's right; for a balance it's not.
+R: In Cassandra, `LOCAL_QUORUM` for both read and write gives overlap within a data centre, and asynchronous replication between them.
+R: Like counters and online presence work well as CRDTs. Account balances need an invariant (never below zero) and so need coordination.
+```java A grow-only counter that converges
+record GCounter(Map<String, Long> counts) {
+    GCounter increment(String node) {
+        Map<String, Long> next = new HashMap<>(counts);
+        next.merge(node, 1L, Long::sum);
+        return new GCounter(Map.copyOf(next));
+    }
+    GCounter merge(GCounter other) {
+        Map<String, Long> next = new HashMap<>(counts);
+        other.counts.forEach((node, count) -> next.merge(node, count, Math::max));
+        return new GCounter(Map.copyOf(next));
+    }
+    long value() { return counts.values().stream().mapToLong(Long::longValue).sum(); }
+}
+```
+D: From strong to weak
+| Linearizable -> Sequential -> Causal -> Session guarantees -> Eventual
+K: Consistency models are contracts about visible order.
+K: Overlapping quorums lower staleness, but need more for linearizability.
+Q: Sequential versus linearizable? :: Both give one total order that respects each process's order. Linearizability also requires it to match real time, so a completed write is seen by every later read.
+Q: What makes a merge function suitable for a CRDT? :: It must be commutative, associative and idempotent, so order and repeated delivery don't matter.
+N: Harvest / yield.
+N: R + W > N.
+N: CRDT merge: commutative, associative, idempotent.
+# 12 | Anti-Entropy and Dissemination
+S: Replicas diverge because messages are lost and nodes fail. Anti-entropy brings them back together. The chapter covers foreground repair during reads and writes, background comparison, and gossip for spreading information.
+C: Read repair :: On reading from several replicas, the coordinator compares and sends updates to stale ones. Blocking repair gives monotonic quorum reads; asynchronous is faster.
+C: Digest reads :: Request full data from one replica and hashes from others, and fetch in full only when they differ.
+C: Hinted handoff :: If a replica is down, another node stores the write and delivers it later. With sloppy quorums, this helps availability and weakens guarantees.
+C: Merkle trees :: Hash ranges in a tree, compare roots, and descend only into branches that differ, so little data is exchanged.
+C: Bitmap version vectors :: Record which recent writes each node has seen, so missing ones are found exactly.
+C: Gossip dissemination :: Each node contacts a few random peers (fanout) periodically. Messages reach all in about log N rounds, robustly and with some redundancy.
+C: Overlays and partial views :: Spanning trees reduce redundancy; hybrid gossip (Plumtree) sends eagerly along a tree and lazily elsewhere. HyParView keeps small active and larger passive views.
+P: Combine fast, incomplete repair with slow, complete repair.
+P: Exchange summaries before data.
+E: Two replicas hold a million rows and differ in one. A Merkle tree with 2^15 leaves compares about 15 levels of hashes and then transfers one range of roughly 30 rows.
+R: Run Cassandra repair within the tombstone grace period, or deleted data may return.
+R: The same comparison works for reconciliation between two databases during migration: hash by key range, then drill down.
+```java Find differing ranges by comparing hash trees
+static void diff(long[] a, long[] b, int node, int leaves, List<Integer> differing) {
+    if (a[node] == b[node]) return;                       // identical subtree: skip it
+    if (node >= leaves) { differing.add(node - leaves); return; }
+    diff(a, b, 2 * node, leaves, differing);
+    diff(a, b, 2 * node + 1, leaves, differing);
+}
+```
+D: Layers of repair
+| Write misses a replica -[hinted handoff]-> Delivered on return
+| Read finds stale copy -[read repair]-> Updated now
+| Rarely read data -[Merkle tree comparison]-> Repaired in background
+K: No single repair mechanism is enough.
+K: Gossip trades redundancy for robustness.
+Q: Why is hinted handoff not sufficient? :: Hints are kept for limited time and are lost if the holder fails. Background anti-entropy is needed for completeness.
+Q: How fast does gossip spread? :: Roughly logarithmic in cluster size for a constant fanout: with a fanout of 3, a thousand nodes are reached in about seven rounds.
+N: Read repair, digest, hints, Merkle, bitmaps.
+N: Plumtree, HyParView.
+# 13 | Distributed Transactions
+S: To make several operations on different nodes atomic, participants must agree on commit or abort. The chapter covers two- and three-phase commit, then modern designs, Calvin, Spanner and Percolator, partitioning, and avoiding coordination.
+C: Two-phase commit :: Prepare, then commit or abort. A cohort that voted yes is blocked if the coordinator fails.
+C: Three-phase commit :: Adds a pre-commit step and timeouts so cohorts can proceed, assuming a synchronous network. A partition can produce inconsistent decisions, so it's rarely used.
+C: Calvin :: Sequencers agree on the order of transactions first; then every replica runs them deterministically. No commit protocol is needed for ordering, but read and write sets must be known.
+C: Spanner :: Two-phase commit over Paxos groups, so each participant is itself replicated. TrueTime gives external consistency for transactions and lock-free snapshot reads.
+C: Consistent hashing :: Nodes and keys are mapped to a ring, so adding a node moves only its neighbours' keys.
+C: Percolator :: Snapshot isolation on top of a store with single-row atomicity, using a timestamp oracle and a primary lock in client-driven two-phase commit. TiDB follows it.
+C: Coordination avoidance :: If operations preserve invariants when merged (invariant confluence), no coordination is needed.
+P: Make each participant fault tolerant before you apply 2PC.
+P: Avoid coordination where invariants permit.
+E: "Username is unique" isn't invariant-confluent: two valid states can merge into an invalid one. "Counter only increases" is, so it can be updated anywhere.
+R: Spanner, CockroachDB and TiDB show distributed SQL transactions are practical, at the cost of cross-partition latency. Design keys so that common transactions stay in one partition.
+R: Between microservices, prefer sagas; between shards of one database, let the database do it.
+```java Consistent hashing with virtual nodes
+final class HashRing {
+    private final NavigableMap<Integer, String> ring = new TreeMap<>();
+
+    void add(String node, int virtualNodes) {
+        for (int i = 0; i < virtualNodes; i++) ring.put(hash(node + "#" + i), node);
+    }
+
+    String nodeFor(String key) {
+        var entry = ring.ceilingEntry(hash(key));
+        return (entry != null ? entry : ring.firstEntry()).getValue();
+    }
+
+    private static int hash(String s) {
+        CRC32 crc = new CRC32();
+        crc.update(s.getBytes(StandardCharsets.UTF_8));
+        return (int) crc.getValue();
+    }
+}
+```
+D: Three approaches
+| 2PC -> Vote -> Commit, blocked if coordinator dies
+| Calvin -> Agree on order -> Execute deterministically
+| Spanner -> 2PC among Paxos groups -> TrueTime commit wait
+K: Atomic commit needs every participant; consensus needs a majority.
+K: Order first or replicate the participants to avoid blocking.
+Q: Why does Spanner not block like classic 2PC? :: The coordinator and participants are Paxos groups. If a leader fails, a replica takes over with the logged state and finishes.
+Q: What is commit wait? :: After choosing a timestamp, Spanner waits until TrueTime guarantees it has passed everywhere, so later transactions get larger timestamps.
+N: 2PC blocks; 3PC unsafe under partitions.
+N: Calvin = order first.
+N: Percolator = primary lock + oracle.
+# 14 | Consensus
+S: Consensus lets processes agree on a value despite failures. The chapter moves from broadcast to Zab, Paxos and its variants, Raft, and finally Byzantine agreement, and shows how much they have in common.
+C: Properties :: Agreement, validity and termination.
+C: Broadcast :: Reliable broadcast delivers to all correct processes; atomic (total order) broadcast also keeps the same order.
+C: Zab :: ZooKeeper's protocol. Epochs with discovery, synchronisation and broadcast phases, and a leader that orders all writes.
+C: Paxos :: Proposers, acceptors, learners. Phase one: prepare with a ballot number, and acceptors promise not to accept lower ones and report any accepted value. Phase two: propose that value, or your own if none. A majority accepts.
+C: Paxos variants :: Multi-Paxos keeps a stable leader and skips phase one. Fast Paxos saves a trip with larger quorums. Egalitarian Paxos lets any replica lead for independent commands. Flexible Paxos needs only that phase one and phase two quorums intersect.
+C: Raft :: Made for understandability: leader election with terms, log replication with matching prefix, and safety through restricting votes to candidates with up-to-date logs.
+C: Byzantine consensus :: PBFT tolerates f arbitrary faults with 3f + 1 nodes, through pre-prepare, prepare and commit, at quadratic message cost.
+P: Any two quorums must share a member.
+P: A new leader must first learn what may already be decided.
+E: A leader replicates an entry to 3 of 5 nodes, commits and crashes. Any new leader needs 3 votes, so at least one voter has the entry, and rejects candidates with older logs. The entry survives.
+R: Use odd cluster sizes: 4 nodes tolerate 1 failure, the same as 3, with more messages.
+R: etcd, Consul, KRaft in Kafka and CockroachDB use Raft. Disk fsync latency and network round trip decide write latency, so keep members close and on fast disks.
+```java Raft's vote restriction
+static boolean mayVoteFor(long candidateLastTerm, long candidateLastIndex,
+                          long myLastTerm, long myLastIndex) {
+    if (candidateLastTerm != myLastTerm) return candidateLastTerm > myLastTerm;
+    return candidateLastIndex >= myLastIndex;      // at least as up to date as this log
+}
+```
+D: Raft write
+| Client -> Leader appends -[AppendEntries]-> Followers append -[majority acks]-> Leader commits -> Reply
+D: Paxos phases
+| Prepare n -> Promise with any accepted value -> Accept n, v -> Majority accepted -> Learned
+K: Leader-based protocols are variations on epochs plus intersecting quorums.
+K: Safety always holds; progress needs a majority and reasonable timing.
+Q: Compare Raft with Multi-Paxos. :: Similar performance and quorums. Raft insists on a strong leader and continuous logs, which makes it easier to understand and implement. Paxos permits gaps and more flexible roles.
+Q: Why 2f + 1 for crash faults and 3f + 1 for Byzantine? :: With crashes, majorities intersect in one node, which is enough. With liars, the intersection must contain a correct node even after removing f faulty ones, which needs 2f + 1 quorums out of 3f + 1.
+Q: Why must a new Paxos proposer adopt a reported value? :: It may already have been chosen by a majority. Proposing something else could give two decided values.
+N: Agreement, validity, termination.
+N: Terms/epochs/ballots.
+N: 2f+1 crash; 3f+1 Byzantine.

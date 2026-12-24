@@ -1,0 +1,57 @@
+package io.github.nitesh123nits.bookshelf.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.github.nitesh123nits.bookshelf.data.Hit
+import io.github.nitesh123nits.bookshelf.data.SearchIndex
+import kotlinx.coroutines.delay
+
+@Composable
+fun SearchScreen(search: suspend (String) -> List<Hit>, onChapter: (String, String) -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var hits by remember { mutableStateOf<List<Hit>?>(null) }
+    LaunchedEffect(query) {
+        if (SearchIndex.terms(query).isEmpty()) { hits = null; return@LaunchedEffect }
+        delay(150)                                   // a newer keystroke cancels this one
+        hits = search(query)
+    }
+    Column {
+        OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(20.dp), singleLine = true,
+            label = { Text("Search the notes") }, placeholder = { Text("idempotency, B-tree, sagas") })
+        val found = hits
+        Text(
+            when {
+                SearchIndex.terms(query).isEmpty() -> "Finds chapters that contain all your words."
+                found == null -> "Searching…"
+                found.isEmpty() -> "No chapter contains all of those words. Try fewer or simpler words."
+                else -> "${if (found.size == 60) "Best 60" else "${found.size}"} ${if (found.size == 1) "chapter" else "chapters"}"
+            }, Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
+            items(found.orEmpty(), key = { "${it.bookId}/${it.chapter.id}" }) { h ->
+                Column(Modifier.clickable { onChapter(h.bookId, h.chapter.id) }.padding(horizontal = 20.dp)) {
+                    Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.size(9.dp, 13.dp).background(bookColor(h.color)))
+                        Text(h.bookTitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Text(h.chapter.title, style = MaterialTheme.typography.titleMedium)
+                    Text(h.snippet, Modifier.padding(top = 2.dp, bottom = 12.dp), maxLines = 3, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+                    HorizontalDivider()
+                }
+            }
+        }
+    }
+}

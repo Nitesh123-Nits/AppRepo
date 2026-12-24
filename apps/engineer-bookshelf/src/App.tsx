@@ -1,0 +1,58 @@
+import { useEffect, useMemo, useState } from 'react';
+import { loadLibrary } from './content';
+import { href, parseRoute, useHash } from './router';
+import type { Library } from './types';
+import { BookPage } from './views/BookPage';
+import { ChapterPage } from './views/ChapterPage';
+import { SavedPage } from './views/SavedPage';
+import { SearchPage } from './views/SearchPage';
+import { Shelf } from './views/Shelf';
+import { SyncPage } from './views/SyncPage';
+
+export const SYNC_ENABLED = import.meta.env.MODE !== 'preview-page';
+
+/** Runs a loader and reports failure with a way to retry. */
+export function useLoad<T>(loader: () => Promise<T>, key: string) {
+  const [state, setState] = useState<{ key: string; data?: T; failed?: boolean }>({ key });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let live = true;
+    setState({ key });
+    loader().then(data => live && setState({ key, data }), () => live && setState({ key, failed: true }));
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the key identifies the loader
+  }, [key, attempt]);
+  return { data: state.key === key ? state.data : undefined, failed: state.key === key && !!state.failed, retry: () => setAttempt(a => a + 1) };
+}
+
+export function Pending({ failed, retry }: { failed: boolean; retry: () => void }) {
+  return failed
+    ? <p className="wrap state">The notes didn’t load. Check your connection. <button onClick={retry}>Try again</button></p>
+    : <p className="wrap state" role="status">Loading notes…</p>;
+}
+
+export function App() {
+  const hash = useHash();
+  const route = useMemo(() => parseRoute(hash), [hash]);
+  const lib = useLoad<Library>(loadLibrary, 'library');
+  useEffect(() => { scrollTo(0, 0); }, [hash]);
+
+  const nav = (view: string, link: string, label: string) => <a href={link} aria-current={route.view === view ? 'page' : undefined}>{label}</a>;
+  return <>
+    <header className="top"><nav className="wrap" aria-label="Main">
+      <a className="brand" href={href.shelf}>Engineer’s bookshelf</a>
+      <span className="links">{nav('search', href.search, 'Search')}{nav('saved', href.saved, 'Saved')}{SYNC_ENABLED && nav('sync', href.sync, 'Sync')}</span>
+    </nav></header>
+    <main>{!lib.data ? <Pending {...lib} /> : (() => {
+      switch (route.view) {
+        case 'book': return <BookPage key={route.bookId} library={lib.data} bookId={route.bookId} />;
+        case 'chapter': return <ChapterPage library={lib.data} bookId={route.bookId} chapterId={route.chapterId} />;
+        case 'search': return <SearchPage />;
+        case 'saved': return <SavedPage library={lib.data} />;
+        case 'sync': return SYNC_ENABLED ? <SyncPage /> : <Shelf library={lib.data} />;
+        default: return <Shelf library={lib.data} />;
+      }
+    })()}</main>
+    <footer className="wrap">Original study notes, not the books’ text. Contents lists were checked against publisher, author or library pages; the notes were written without the books at hand, so check exact figures and wording in the book.</footer>
+  </>;
+}

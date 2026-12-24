@@ -1,0 +1,429 @@
+@id design-patterns
+@title Design Patterns
+@subtitle Elements of Reusable Object-Oriented Software, by the "Gang of Four"
+@authors Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides
+@edition 1st edition, 1994
+@count 6
+@color #2a5f8f
+@source https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610
+@about The catalogue of 23 patterns. Chapters 3 to 5 hold the catalogue, and every pattern has its own entry here. Examples are in modern Java, not the book's C++ and Smalltalk.
+# 1 | Introduction
+S: Designing object-oriented software is hard, and reusable software harder. Experts reuse solutions that worked before. The book records these as patterns: named descriptions of communicating objects and classes, customised to solve a general design problem in a particular context.
+S: The introduction also teaches the principles behind them, which last longer than any single pattern.
+C: Four elements of a pattern :: Name, problem (when to apply), solution (elements, relations, collaborations) and consequences (trade-offs).
+C: Classification :: By purpose: creational, structural, behavioural. By scope: class (inheritance, compile time) or object (composition, run time).
+C: Program to an interface, not an implementation :: Clients don't know the concrete type, so types can vary.
+C: Favour object composition over class inheritance :: Inheritance is white-box reuse and exposes the parent's details. Composition is black-box, chosen at run time, and keeps classes focused.
+C: Delegation :: A receiver passes operations to a delegate, making composition as powerful as inheritance.
+C: Designing for change :: Causes of redesign: naming a class explicitly on creation, dependence on specific operations, on platform, on representations, on algorithms, tight coupling, extension by subclassing, and unalterable classes. Each has patterns to counter.
+C: Toolkits and frameworks :: You call a toolkit's code; a framework calls yours and dictates the architecture.
+P: Encapsulate the concept that varies.
+P: Apply a pattern only when its flexibility is needed.
+E: A report needs different output formats: a subclass for each combination of report and format explodes in number. Holding a `Formatter` as a field gives any combination.
+R: Names of patterns make discussion in reviews short: "wrap it in a decorator" states structure and intent.
+R: Spring is a framework in the book's sense: inversion of control, with your beans called by it.
+```java Composition replaces a class explosion
+interface Formatter { String format(List<String> rows); }
+
+final class Report {
+    private final Formatter formatter;
+    Report(Formatter formatter) { this.formatter = formatter; }
+    String render(List<String> rows) { return formatter.format(rows); }
+}
+
+// new Report(rows -> String.join("\n", rows)), new Report(rows -> "<li>" + String.join("</li><li>", rows) + "</li>")
+```
+D: Two forms of reuse
+| Inheritance -> Fixed at compile time -> Parent's details visible
+| Composition -> Chosen at run time -> Only the interface visible
+K: The principles are worth more than the catalogue.
+K: Consequences decide if a pattern fits.
+Q: What is a design pattern? :: A named, proven solution to a recurring problem in context, with its trade-offs. It isn't finished code, a library or an algorithm.
+Q: Why favour composition? :: Looser coupling, behaviour can change at run time, and there's no explosion of subclasses. Inheritance is fine for true subtypes with a stable parent.
+Q: When shouldn't you use a pattern? :: When the variation it supports doesn't exist. Patterns add indirection, which has costs in reading and debugging.
+N: Name, problem, solution, consequences.
+N: Interface > implementation; composition > inheritance.
+# 2 | A Case Study: Designing a Document Editor
+S: A what-you-see-is-what-you-get editor called Lexi is designed by solving seven problems, each leading to a pattern. It shows patterns arising from need, and working together.
+C: Document structure, Composite :: Characters, images, rows and columns are all glyphs. Treating single and grouped elements alike keeps code simple.
+C: Formatting, Strategy :: Line-breaking algorithms are in a Compositor object, separate from the structure, so quality or speed can be selected.
+C: Embellishing, Decorator :: Borders and scroll bars wrap a glyph transparently, instead of by subclasses.
+C: Multiple look-and-feel standards, Abstract Factory :: A factory creates consistent families of widgets.
+C: Multiple window systems, Bridge :: The window abstraction and its platform implementation vary separately.
+C: User operations, Command :: Menu items hold request objects, with undo and redo by a history of commands.
+C: Spelling and hyphenation, Iterator and Visitor :: Iterators separate traversal from structure, visitors separate analysis from elements.
+P: Find what varies and give it an object.
+P: Let patterns come from problems.
+E: Undo: executed commands go in a list with a pointer to the present. Undo calls `unexecute` and steps back, redo steps forward, a new command discards what's ahead.
+R: The same analysis works on a payments platform: provider families (Abstract Factory), fee rules (Strategy), retry and metrics around clients (Decorator), requests that can be replayed (Command).
+```java Command history with undo and redo
+interface Command { void execute(); void undo(); }
+
+final class History {
+    private final Deque<Command> done = new ArrayDeque<>(), undone = new ArrayDeque<>();
+
+    void run(Command c) { c.execute(); done.push(c); undone.clear(); }
+    void undo() { if (!done.isEmpty()) { Command c = done.pop(); c.undo(); undone.push(c); } }
+    void redo() { if (!undone.isEmpty()) { Command c = undone.pop(); c.execute(); done.push(c); } }
+}
+```
+D: Seven problems, eight patterns
+| Structure -> Composite
+| Formatting -> Strategy
+| Embellishment -> Decorator
+| Look and feel -> Abstract Factory
+| Window systems -> Bridge
+| User operations -> Command
+| Analysis -> Iterator and Visitor
+K: Patterns combine; few systems need only one.
+K: Start with the problem's forces.
+Q: How would you design a text editor's undo? :: Command objects with execute and undo, held in history with two stacks. Merge small ones (typing) and save state by memento where reversing is hard.
+Q: Why Bridge for windows and not Abstract Factory only? :: Platforms offer different, incompatible interfaces. Bridge lets our window hierarchy evolve apart from platform wrappers; a factory then chooses which one to create.
+N: Glyph = Composite.
+N: Command + history = undo.
+# 3 | Creational Patterns
+S: Creational patterns abstract the process of instantiation. They hide which concrete classes a system uses and how instances are made and combined. The book's common example is building a maze with different kinds of rooms and doors.
+C: Abstract Factory :: Provides an interface for creating families of related objects without naming concrete classes. Use when products must be used together. New families are easy, new kinds of products hard.
+C: Builder :: Separates construction of a complex object from its representation, so the same process makes different results. The director drives, the builder assembles. (The fluent builder common in Java is a simpler relative.)
+C: Factory Method :: Defines an operation for creating an object and lets subclasses decide which class. Typical in frameworks.
+C: Prototype :: Creates new objects by copying a prototypical instance. Useful when types are configured at run time, or creation is costly. Deep versus shallow copying needs thought.
+C: Singleton :: Ensures one instance with a global access point. Easily abused: hidden dependencies, difficult tests, and one per class loader rather than per system.
+C: How they relate :: Designs often begin with Factory Method, and move to Abstract Factory, Prototype or Builder as flexibility is needed.
+P: Separate the use of an object from its creation.
+P: Begin with a constructor, and add a creational pattern when variation appears.
+E: Payment providers: each has a client, a webhook verifier and a refund service that must match. An Abstract Factory `ProviderKit` ensures that no one mixes parts of two providers.
+E: Builder: a request with four required and nine optional settings. A constructor with 13 arguments can't be read.
+R: Dependency injection takes over most of Factory and Singleton: the container creates and shares one instance without global access.
+R: `Calendar.getInstance()`, `List.of()`, `HttpRequest.newBuilder()` and `StringBuilder` are familiar relatives in the JDK.
+```java Abstract Factory: a consistent family
+interface PaymentClient { String charge(String token, long paise); }
+interface WebhookVerifier { boolean isAuthentic(String body, String signature); }
+
+interface ProviderKit {
+    PaymentClient client();
+    WebhookVerifier verifier();
+}
+
+final class Providers {
+    private final Map<String, ProviderKit> kits;
+    Providers(Map<String, ProviderKit> kits) { this.kits = Map.copyOf(kits); }
+
+    ProviderKit forMerchant(String provider) {
+        ProviderKit kit = kits.get(provider);
+        if (kit == null) throw new IllegalArgumentException("unknown provider " + provider);
+        return kit;
+    }
+}
+```
+```java Builder that validates once and returns an immutable object
+public final class RetryPolicy {
+    private final int maxAttempts;
+    private final Duration baseDelay;
+
+    private RetryPolicy(Builder b) { maxAttempts = b.maxAttempts; baseDelay = b.baseDelay; }
+    public static Builder builder() { return new Builder(); }
+    public int maxAttempts() { return maxAttempts; }
+    public Duration baseDelay() { return baseDelay; }
+
+    public static final class Builder {
+        private int maxAttempts = 3;
+        private Duration baseDelay = Duration.ofMillis(100);
+
+        public Builder maxAttempts(int n) { maxAttempts = n; return this; }
+        public Builder baseDelay(Duration d) { baseDelay = d; return this; }
+        public RetryPolicy build() {
+            if (maxAttempts < 1) throw new IllegalStateException("maxAttempts must be at least 1");
+            return new RetryPolicy(this);
+        }
+    }
+}
+```
+```java Factory Method, Prototype and a safe Singleton
+abstract class Importer {                                   // Factory Method
+    final int run(String input) { return createParser().parse(input).size(); }
+    protected abstract RowParser createParser();
+}
+interface RowParser { List<String> parse(String input); }
+final class CsvImporter extends Importer {
+    @Override protected RowParser createParser() { return input -> List.of(input.split("\n")); }
+}
+
+record Template(String subject, List<String> blocks) {      // Prototype: copy, then vary
+    Template withSubject(String newSubject) { return new Template(newSubject, List.copyOf(blocks)); }
+}
+
+enum Ids { INSTANCE;                                        // Singleton: lazy, thread-safe, serialisation-safe
+    private final AtomicLong next = new AtomicLong();
+    long next() { return next.incrementAndGet(); }
+}
+```
+D: Which creational pattern?
+| Families that must match -> Abstract Factory
+| Many optional parts or steps -> Builder
+| Subclass decides the class -> Factory Method
+| Copy a configured example -> Prototype
+| Exactly one -> Singleton, or a container-managed bean
+K: Creation knowledge should be in one place.
+K: Singleton is the pattern to be most careful with.
+K: DI containers changed which of these you write by hand.
+Q: Factory Method versus Abstract Factory? :: Factory Method: one product, varied by subclass overriding. Abstract Factory: an object with several creation methods for a family, varied by composition. The second is often made from the first.
+Q: Why is Singleton criticised? :: It's global state: dependencies aren't visible, tests influence each other, and mutable ones need synchronisation. Prefer one instance made at the start and passed in.
+Q: When do you use a Builder? :: Many optional parameters, validation across fields, or steps in construction. For few fields a record with a compact constructor is simpler.
+Q: How do you write a thread-safe lazy singleton in Java? :: An enum, or a static holder class, since class initialisation is lazy and safe. Double-checked locking needs a volatile field.
+N: AF families · Builder steps · FM subclass · Prototype copy · Singleton one.
+N: Start simple, evolve.
+N: Enum or holder for singletons.
+# 4 | Structural Patterns
+S: Structural patterns deal with how classes and objects are composed to form larger structures. Class patterns use inheritance; object patterns compose at run time. Several look alike in structure and differ in intent.
+C: Adapter :: Converts one interface to another that clients expect. Class adapter by inheritance, object adapter by composition. Used after design, to make unrelated things work together.
+C: Bridge :: Decouples an abstraction from its implementation so that both vary independently. Used before, by design.
+C: Composite :: Composes objects in trees and lets clients treat single objects and groups alike. Trade-off: uniform interface against type safety for child operations.
+C: Decorator :: Attaches responsibilities dynamically, with the same interface. Flexible alternative to subclassing; many small objects, and identity changes.
+C: Facade :: A simple unified interface to a subsystem. Reduces coupling, without forbidding direct access.
+C: Flyweight :: Shares fine-grained objects. Intrinsic state is stored in the flyweight, extrinsic state passed in by the client. Saves memory at the cost of computing.
+C: Proxy :: A stand-in that controls access: remote, virtual (create on demand), protection, smart reference.
+C: Telling them apart :: Adapter changes the interface, Decorator keeps it and adds, Proxy keeps it and controls, Facade creates a new simpler one.
+P: Judge by intent, not by class diagram.
+P: Prefer object composition for run-time flexibility.
+E: A price made of base, discount, tax and rounding steps, each wrapping another with one interface: a decorator chain which is configured, not coded.
+E: A menu where a group can be enabled like an item: Composite.
+R: `InputStreamReader` is an adapter, `BufferedInputStream` a decorator, `Integer.valueOf` for −128 to 127 a flyweight, and Spring's `@Transactional` a proxy. SLF4J is a facade.
+R: Stacks of decorators (metrics, retry, cache, circuit breaker) depend on order. A cache outside retry differs from inside. Make the order explicit in one configuration.
+```java Decorators: same interface, added behaviour, explicit order
+interface RateSource { BigDecimal rate(String currency); }
+
+record CachedRates(RateSource inner, Map<String, BigDecimal> cache) implements RateSource {
+    @Override public BigDecimal rate(String currency) { return cache.computeIfAbsent(currency, inner::rate); }
+}
+
+record RetryingRates(RateSource inner, int attempts) implements RateSource {
+    @Override public BigDecimal rate(String currency) {
+        RuntimeException last = null;
+        for (int i = 0; i < attempts; i++) {
+            try { return inner.rate(currency); } catch (RuntimeException e) { last = e; }
+        }
+        throw new IllegalStateException("no rate for " + currency, last);
+    }
+}
+
+// RateSource rates = new CachedRates(new RetryingRates(httpSource, 3), new ConcurrentHashMap<>());
+```
+```java Adapter, Composite and a protection Proxy
+interface SmsSender { void send(String to, String text); }            // the interface we own
+final class VendorSdk { int push(String[] recipients, byte[] payload) { return 0; } }
+
+final class VendorSmsAdapter implements SmsSender {                   // Adapter
+    private final VendorSdk sdk = new VendorSdk();
+    @Override public void send(String to, String text) {
+        int code = sdk.push(new String[]{to}, text.getBytes(StandardCharsets.UTF_8));
+        if (code != 0) throw new IllegalStateException("vendor code " + code);
+    }
+}
+
+sealed interface Entry permits FileEntry, Folder { long size(); }     // Composite
+record FileEntry(String name, long size) implements Entry {}
+record Folder(String name, List<Entry> children) implements Entry {
+    @Override public long size() { return children.stream().mapToLong(Entry::size).sum(); }
+}
+
+record AuthorisedSms(SmsSender inner, BooleanSupplier allowed) implements SmsSender {   // Proxy
+    @Override public void send(String to, String text) {
+        if (!allowed.getAsBoolean()) throw new SecurityException("not allowed to send");
+        inner.send(to, text);
+    }
+}
+```
+```java Bridge, Facade and Flyweight
+interface Channel { void deliver(String to, String body); }           // implementor side of the Bridge
+abstract class Notice {                                               // abstraction side
+    private final Channel channel;
+    Notice(Channel channel) { this.channel = channel; }
+    protected final void deliver(String to, String body) { channel.deliver(to, body); }
+    abstract void sendTo(String to);
+}
+final class OverdueNotice extends Notice {
+    OverdueNotice(Channel channel) { super(channel); }
+    @Override void sendTo(String to) { deliver(to, "Your EMI is overdue"); }
+}
+
+final class Currencies {                                              // Flyweight: shared, immutable
+    record Currency(String code, int decimals) {}
+    private static final Map<String, Currency> POOL = new ConcurrentHashMap<>();
+    static Currency of(String code) { return POOL.computeIfAbsent(code, c -> new Currency(c, c.equals("JPY") ? 0 : 2)); }
+}
+
+final class CheckoutFacade {                                          // Facade
+    interface Stock { void reserve(String sku); }
+    interface Payments { String charge(long paise); }
+    private final Stock stock; private final Payments payments;
+    CheckoutFacade(Stock stock, Payments payments) { this.stock = stock; this.payments = payments; }
+    String buy(String sku, long paise) { stock.reserve(sku); return payments.charge(paise); }
+}
+```
+D: Similar structure, different intent
+| Adapter -> Converts the interface
+| Decorator -> Same interface, adds behaviour
+| Proxy -> Same interface, controls access
+| Facade -> New simple interface over many
+D: Bridge: two hierarchies
+| Notice: overdue, welcome, receipt -> Channel interface -> SMS, e-mail, WhatsApp
+K: Intent distinguishes Adapter, Decorator, Proxy and Facade.
+K: Bridge avoids M × N subclasses.
+K: Composite makes recursive structure simple for clients.
+Q: Decorator versus Proxy? :: Structure is the same. A decorator adds responsibilities and is combined by the client. A proxy controls access to its subject and usually manages its life cycle.
+Q: Adapter versus Bridge? :: Adapter reconciles existing incompatible interfaces after the fact. Bridge is planned to let abstraction and implementation vary separately.
+Q: How do Spring's proxies work, and what's their limit? :: A JDK dynamic proxy or CGLIB subclass wraps the bean and runs interceptors before the target. Self-invocation and final methods aren't intercepted.
+Q: When would you use Flyweight? :: Very many objects, mostly the same state, which can be shared because it's immutable: glyphs, currencies, map tiles. Measure memory first.
+N: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.
+N: Intrinsic (shared) vs extrinsic (passed).
+N: Order of decorators matters.
+# 5 | Behavioral Patterns
+S: Behavioural patterns are about algorithms and assignment of responsibility between objects: not only patterns of objects but of communication between them. The chapter has eleven, more than either of the others.
+C: Chain of Responsibility :: Pass a request along a chain until one handles it. Decouples sender and receiver; handling isn't guaranteed.
+C: Command :: Encapsulate a request as an object: queue, log, undo.
+C: Interpreter :: Represent a grammar with classes and interpret sentences. For simple grammars only.
+C: Iterator :: Access elements in sequence without exposing the representation.
+C: Mediator :: One object encapsulates how a set interact. Reduces many-to-many links to one-to-many, but may itself become complex.
+C: Memento :: Capture and restore internal state without violating encapsulation.
+C: Observer :: One-to-many dependency: when the subject changes, all are notified. Danger of update cascades and forgotten subscriptions.
+C: State :: Behaviour changes with internal state, by delegating to state objects. Transitions become explicit.
+C: Strategy :: A family of interchangeable algorithms. Clients must know the options.
+C: Template Method :: The skeleton of an algorithm in a base class, with steps for subclasses. "Don't call us, we'll call you."
+C: Visitor :: New operations over a stable structure without changing its classes, by double dispatch. Adding a new element type is hard.
+C: Themes :: Encapsulating variation, objects as arguments, and whether communication is concentrated (Mediator) or distributed (Observer).
+P: Put the thing that varies in its own object.
+P: Choose by who should know whom.
+E: Loan application: `Draft` allows editing, `Submitted` only withdrawing, `Approved` only disbursing. As state objects, forbidden operations can't be forgotten in a switch.
+E: A fee by payment method: strategies in a map keyed by method; a new method adds one class.
+R: Servlet and Spring Security filters are Chain of Responsibility. `ApplicationEventPublisher` and Kafka are Observer in the small and the large. `JdbcTemplate` is Template Method done by callbacks.
+R: Lambdas made Strategy, Command and Template Method lighter, and sealed types with switch replace many Visitors.
+```java Strategy with a registry, and Chain of Responsibility
+enum Method { UPI, CARD, NETBANKING }
+
+final class Fees {                                                    // Strategy as functions
+    private static final Map<Method, LongUnaryOperator> RULES = Map.of(
+            Method.UPI, paise -> 0L,
+            Method.CARD, paise -> Math.round(paise * 0.02),
+            Method.NETBANKING, paise -> 1000L);
+    static long feeFor(Method method, long paise) { return RULES.get(method).applyAsLong(paise); }
+}
+
+interface Check { Optional<String> reject(long paise, String customer); }   // Chain: first refusal wins
+
+static Optional<String> firstRejection(List<Check> chain, long paise, String customer) {
+    return chain.stream().map(c -> c.reject(paise, customer)).flatMap(Optional::stream).findFirst();
+}
+```
+```java State: each state knows what it permits
+sealed interface LoanState permits Draft, Submitted, Approved, Closed {
+    default LoanState submit() { throw notAllowed("submit"); }
+    default LoanState approve() { throw notAllowed("approve"); }
+    default LoanState withdraw() { throw notAllowed("withdraw"); }
+    private IllegalStateException notAllowed(String action) {
+        return new IllegalStateException(action + " is not allowed in " + getClass().getSimpleName());
+    }
+}
+record Draft() implements LoanState { @Override public LoanState submit() { return new Submitted(); } }
+record Submitted() implements LoanState {
+    @Override public LoanState approve() { return new Approved(); }
+    @Override public LoanState withdraw() { return new Closed(); }
+}
+record Approved() implements LoanState {}
+record Closed() implements LoanState {}
+```
+```java Observer, Template Method by callback, Memento and Visitor-by-switch
+final class PriceFeed {                                               // Observer, with unsubscribe
+    private final List<LongConsumer> listeners = new CopyOnWriteArrayList<>();
+    Runnable subscribe(LongConsumer listener) { listeners.add(listener); return () -> listeners.remove(listener); }
+    void publish(long price) { listeners.forEach(l -> l.accept(price)); }
+}
+
+static <T> T inTransaction(Connection c, Function<Connection, T> work) throws SQLException {   // Template
+    c.setAutoCommit(false);
+    try { T result = work.apply(c); c.commit(); return result; }
+    catch (RuntimeException e) { c.rollback(); throw e; }
+}
+
+final class Editor {                                                  // Memento: opaque snapshot
+    private String text = "";
+    record Snapshot(String state) {}
+    void type(String s) { text += s; }
+    Snapshot save() { return new Snapshot(text); }
+    void restore(Snapshot snapshot) { text = snapshot.state(); }
+}
+
+sealed interface Expr permits Num, Add, Mul {}                        // Interpreter + modern Visitor
+record Num(long value) implements Expr {}
+record Add(Expr left, Expr right) implements Expr {}
+record Mul(Expr left, Expr right) implements Expr {}
+
+static long evaluate(Expr e) {
+    return switch (e) {
+        case Num n -> n.value();
+        case Add a -> evaluate(a.left()) + evaluate(a.right());
+        case Mul m -> evaluate(m.left()) * evaluate(m.right());
+    };
+}
+```
+D: Which behavioural pattern?
+| Swap an algorithm -> Strategy
+| Fixed skeleton, varied steps -> Template Method
+| Behaviour depends on state -> State
+| Tell many about a change -> Observer
+| Many objects interact in complex ways -> Mediator
+| Queue, log or undo requests -> Command
+| Several may handle a request -> Chain of Responsibility
+| New operations on fixed types -> Visitor
+| Save and restore -> Memento
+| Traverse without exposing -> Iterator
+| Evaluate a small language -> Interpreter
+D: Loan states
+| Draft -[submit]-> Submitted -[approve]-> Approved
+| Submitted -[withdraw]-> Closed
+K: Strategy and State share a structure and differ in who changes it.
+K: Observer decouples but hides the flow of control.
+K: Modern language features simplify many of these; the intent remains.
+Q: Strategy versus State? :: In Strategy the client selects an algorithm, and strategies don't know each other. In State the object changes its state objects through transitions, and behaviour follows its life cycle.
+Q: Strategy versus Template Method? :: Strategy varies the whole algorithm by composition, at run time. Template Method varies steps by inheritance, at compile time.
+Q: Problems with Observer? :: Leaks through forgotten listeners, unclear order, cascades, and errors in one observer affecting others. Distributed versions add duplicates and ordering.
+Q: When is Visitor right? :: Stable set of element types and frequent new operations, as in compilers. In Java 21, sealed interfaces with pattern matching usually do this more simply.
+Q: Mediator versus Observer? :: Mediator concentrates the interaction in one place, easier to follow and at risk of growing large. Observer distributes it, more reusable and harder to trace.
+N: 11: CoR, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template, Visitor.
+N: Who knows whom?
+N: Visitor: easy operations, hard types.
+# 6 | Conclusion
+S: What can you expect from patterns? The authors claim little that's new: they recorded what experts do. The gains are a common vocabulary, help in documentation and learning, an addition to existing methods, and targets for refactoring.
+C: Common design vocabulary :: Discuss at a higher level than classes.
+C: Documentation and learning aid :: Knowing patterns makes large systems easier to understand, and speeds up novices.
+C: Adjunct to existing methods :: Methods tell how to draw; patterns say why designs are as they are.
+C: Target for refactoring :: Software goes through prototyping, expansion and consolidation. In the last, inheritance is often replaced by composition, and patterns show where to go.
+C: Brief history and community :: Began with Gamma's thesis and workshops, and influenced by Christopher Alexander's patterns for buildings.
+C: An invitation :: Look for and record patterns in your own work.
+P: Refactor towards patterns when the need appears.
+P: Use the vocabulary to communicate, not to impress.
+E: A payment service starts with one provider and direct calls (prototype). A second and third arrive with copied conditions (expansion). Then a Strategy with adapters is extracted (consolidation). Adding the abstraction on day one would have been a guess.
+R: Later catalogues (enterprise integration, cloud, microservices) use the same form. Circuit Breaker, Saga and Outbox are patterns with the same four parts.
+R: Record local patterns in your team's handbook with problem and consequences, otherwise people copy the form without the reason.
+```java Consolidation: conditions become a strategy only after they multiply
+// Expansion phase: acceptable with two cases, a smell with four
+String route(String provider, long paise) {
+    return provider.equals("alpha") ? alpha.pay(paise) : beta.pay(paise);
+}
+
+// Consolidation phase
+String routeByGateway(String provider, long paise) {
+    return gateways.get(provider).pay(paise);
+}
+
+interface Gateway { String pay(long paise); }
+private Gateway alpha, beta;
+private Map<String, Gateway> gateways;
+```
+D: Life cycle of object-oriented software
+| Prototyping -> Expansion -> Consolidation -[new requirements]-> Expansion
+K: Patterns are discovered, not invented.
+K: Refactoring is the natural way to reach them.
+Q: Are GoF patterns still relevant? :: The problems and names are. Several are now language features or framework services, so I use the simplest form which has the same intent.
+Q: How do you avoid pattern overuse? :: Require a present problem with real variation, compare with the plain solution, and refactor to the pattern when a second or third case comes.
+N: Prototype → expand → consolidate.
+N: Vocabulary, documentation, refactoring target.

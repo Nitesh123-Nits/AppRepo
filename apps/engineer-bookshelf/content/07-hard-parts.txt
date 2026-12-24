@@ -1,0 +1,393 @@
+@id hard-parts
+@title Software Architecture: The Hard Parts
+@subtitle Modern Trade-Off Analyses for Distributed Architectures
+@authors Neal Ford, Mark Richards, Pramod Sadalage, Zhamak Dehghani
+@edition 1st edition, 2021
+@count 15
+@color #8a5a12
+@source https://www.oreilly.com/library/view/software-architecture-the/9781492086888
+@about How to pull a system apart, how to put distributed workflows back together, and how to analyse trade-offs where no best practice exists.
+# 1 | What Happens When There Are No "Best Practices"?
+S: Architects often face unique problems for which no best practice exists. Their job then is not to find the best design but the least worst set of trade-offs. The book teaches a way to analyse those, using a fictional company, the Sysops Squad, whose failing ticket system is gradually broken apart.
+C: Why "hard parts" :: Hard as in difficult, and hard as in solid: the foundations that change slowly compared with software built on them.
+C: Importance of data :: Data outlives systems. Separating operational data (OLTP, running the business) from analytical data (deciding about it) raises different problems.
+C: Architecture Decision Records :: Short documents with context, decision and consequences. The book uses them for each decision.
+C: Architecture fitness functions :: Any mechanism that gives an objective integrity assessment of an architecture characteristic. Atomic or holistic, triggered or continuous.
+C: Architecture versus design :: Think about the "why" and the coupling of parts, before the "how" of implementation.
+P: Don't look for the best design; strive for the least worst combination of trade-offs.
+P: Automate the governance of important architectural rules.
+E: A rule says no component cycles. As a wiki page it's broken within a month. As a test in the build it's never broken unnoticed.
+R: ArchUnit tests, latency checks in the pipeline, dependency licence scans and chaos experiments are all fitness functions.
+R: Record rejected options in ADRs, because the next team will propose them again.
+```java A fitness function that fails the build
+@ArchTest
+static final ArchRule noPackageCycles =
+        slices().matching("com.shop.(*)..").should().beFreeOfCycles();
+```
+D: From decision to governed decision
+| Context -> Trade-off analysis -> ADR -> Fitness function -> Continuous check
+K: Architecture is trade-off analysis.
+K: What isn't checked automatically erodes.
+Q: What goes in an ADR? :: Title, status, context, the decision with its reason, and consequences, both good and bad. One page, immutable once accepted, replaced by a newer one.
+Q: Give three fitness functions for an order service. :: p99 below 300 ms in a performance stage, no dependency from domain to infrastructure, and contract tests against consumers.
+N: Least worst trade-offs.
+N: ADR + fitness function.
+N: Operational vs analytical data.
+## Part I. Pulling Things Apart
+# 2 | Discerning Coupling in Software Architecture
+S: Before breaking a system apart, understand how its parts are coupled. The chapter separates static from dynamic coupling, and introduces the architecture quantum as the unit to measure.
+C: Three steps :: Find what parts are entangled, analyse how they're coupled, and assess trade-offs by determining the effect of change on interdependent parts.
+C: Architecture quantum :: An independently deployable artefact with high functional cohesion, high static coupling and synchronous dynamic coupling. It includes everything it needs to run, such as its database.
+C: Static coupling :: How services are wired: operating system, frameworks, libraries, databases, brokers. A shared database makes everything on it one quantum. A shared user interface can too.
+C: Dynamic coupling :: How they call each other at run time, along three dimensions.
+C: Communication, consistency, coordination :: Synchronous or asynchronous; atomic or eventual; orchestrated or choreographed. These combine into eight patterns, detailed in chapter 12.
+P: If two things must change together, they're coupled.
+P: A shared database is a shared quantum.
+E: Twelve microservices share one database. Static coupling makes them one quantum: they scale and fail together, so they have the costs of distribution without the independence.
+R: To find your real quanta, list what must be running for each service to start and to serve a request.
+R: A synchronous call joins the two services' availability and scalability for the length of the call.
+D: Dimensions of dynamic coupling
+| Communication -> Synchronous or asynchronous
+| Consistency -> Atomic or eventual
+| Coordination -> Orchestrated or choreographed
+K: Static coupling is about wiring, dynamic coupling is about calls.
+K: Quanta show whether an architecture is really distributed.
+Q: What is an architecture quantum and why care? :: The smallest independently deployable unit including its data. Different quanta can have different characteristics, such as scale or security, which is the main reason to distribute.
+Q: Can microservices be a single quantum? :: Yes, if they share a database, or a tightly coupled UI or orchestrator that all requests depend on.
+N: Quantum: deployable, cohesive, statically coupled.
+N: 3 dimensions → 8 patterns.
+# 3 | Architectural Modularity
+S: Why break a system apart? The chapter gives business-relevant drivers for modularity so that the change can be justified. The main driver is speed to market, with agility as the ability to respond quickly to change.
+C: Maintainability :: Ease of adding, changing or removing features. Falls with component coupling. Smaller, domain-partitioned units limit the scope of change.
+C: Testability :: Ease and completeness of testing. A small service has a smaller test scope, but communication between services brings testing back up.
+C: Deployability :: Frequency, ease and risk of deployment. If services must be deployed together in a set order, it's a big ball of distributed mud.
+C: Scalability and elasticity :: Scalability copes with gradual growth, elasticity with sudden bursts. Elasticity depends on fast startup, so on small granularity.
+C: Availability and fault tolerance :: The ability of some parts to work while others fail. Synchronous dependencies undo it.
+C: Business case :: Link each driver to a current problem with evidence.
+P: Never decompose without a stated business driver.
+P: Synchronous chains cancel the benefits of separation.
+E: The Sysops Squad ticketing system freezes while reports run, and customers can't create tickets. That justifies separating reporting and ticketing for availability.
+R: Collect your own evidence first: deployment frequency, change failure rate, incidents that spread, cost of scaling the entire application for one busy function.
+R: A modular monolith delivers most of maintainability and testability at lower cost. Distribution is needed for independent scale, availability and deployment.
+D: Drivers to outcomes
+| Maintainability, testability, deployability -> Agility -> Speed to market
+| Scalability, availability -> Competitive resilience
+K: Modularity is a means, and speed or resilience is the end.
+K: Too much inter-service communication destroys the drivers.
+Q: How do you justify splitting a monolith? :: By naming problems with numbers, such as reporting causing three outages a month, showing how separation removes them, and comparing with cheaper alternatives.
+Q: Scalability versus elasticity? :: Scalability handles more users over time. Elasticity handles immediate spikes, so needs quick instance startup.
+N: Maintain, test, deploy, scale, tolerate.
+N: Distributed mud = deploy together.
+# 4 | Architectural Decomposition
+S: How do you break up a monolith? First ask whether the codebase is decomposable at all. If it has reasonable structure, use component-based decomposition; if it's a big ball of mud, use tactical forking.
+C: Afferent and efferent coupling :: Incoming and outgoing connections of a component. They show what will be affected by moving it.
+C: Abstractness and instability :: Abstractness is the ratio of abstract to concrete elements. Instability is efferent coupling divided by total coupling.
+C: Distance from the main sequence :: D = |A + I − 1|. Near zero is balanced. High abstractness with high instability is the zone of uselessness; low with low is the zone of pain.
+C: Component-based decomposition :: Extract well-defined components step by step, often to service-based architecture first. Suited to applications with some structure.
+C: Tactical forking :: Clone the whole application for each team, and delete what isn't needed. Starts immediately and needs little analysis, but leaves duplicated and mediocre code.
+P: Match the approach to the state of the codebase.
+P: Consider service-based architecture as a stepping stone.
+E: A component with 40 incoming and 2 outgoing dependencies and no interfaces has I ≈ 0.05 and A = 0, so D ≈ 0.95, the zone of pain. Everyone depends on concrete code, so start there with care.
+R: JDepend, Structure101 and jQAssistant compute these. Use the trend and outliers, not the absolute numbers.
+R: Tactical forking works when two teams need to separate quickly and the shared code is too tangled to extract.
+```java Coupling metrics for a component
+static double instability(int afferent, int efferent) {
+    int total = afferent + efferent;
+    return total == 0 ? 0 : (double) efferent / total;
+}
+
+static double distanceFromMainSequence(double abstractness, double instability) {
+    return Math.abs(abstractness + instability - 1);
+}
+```
+D: Choosing an approach
+| Some structure, clear components -> Component-based decomposition
+| Ball of mud -> Tactical forking
+K: Extraction pulls out what you want; forking deletes what you don't.
+K: Metrics start the conversation about where to begin.
+Q: When is tactical forking sensible? :: When the code has no discernible components, teams need to start at once, and duplicate code for some time is acceptable. Shared code then diverges, so fixes may be needed twice.
+Q: What does the zone of pain mean? :: Highly concrete and highly depended upon, so rigid. Changes there affect many others, which argues for introducing abstractions before moving.
+N: I = Ce / (Ca + Ce).
+N: D = |A + I − 1|.
+N: Extract vs delete.
+# 5 | Component-Based Decomposition Patterns
+S: Six patterns applied in sequence turn a monolith into domain services with controlled steps. Each comes with fitness functions so that the structure doesn't slip back.
+C: 1. Identify and size components :: List components with statement counts. Aim for consistent size, within one or two standard deviations of the mean, and split those too large.
+C: 2. Gather common domain components :: Find duplicated business functionality, such as several notification components, and combine it, after checking coupling.
+C: 3. Flatten components :: Code should live only in leaf namespaces. Remove "orphaned classes" in root namespaces, by moving down or up.
+C: 4. Determine component dependencies :: Map coupling between components to judge whether splitting is feasible and what effort it needs: a golf ball, a basketball or an airliner.
+C: 5. Create component domains :: Group components into domains by namespace, matching the business.
+C: 6. Create domain services :: Move each domain to its own deployable service, with data still shared at first. This gives service-based architecture.
+P: Follow the sequence; don't extract services before domains are clear.
+P: Add a fitness function for each step.
+E: Three components send email, text and letters, each with its own template code. Merged into one notification component, total coupling drops and there's one thing to extract.
+R: In Spring Boot, Spring Modulith can enforce component boundaries inside the monolith while you work through the steps.
+R: The dependency map often ends the debate: a dense web suggests keeping the monolith, a sparse one shows natural services.
+```java Fitness function: no component may grow without notice
+@Test
+void noComponentExceedsTenPercentOfTheCodebase() {
+    Map<String, Long> statements = CodeMetrics.statementsByComponent("com.shop");
+    long total = statements.values().stream().mapToLong(Long::longValue).sum();
+
+    assertThat(statements).allSatisfy((name, count) ->
+            assertThat(count).as(name).isLessThanOrEqualTo(total / 10));
+}
+```
+D: The six patterns in order
+| Identify and size -> Gather common -> Flatten -> Determine dependencies -> Create domains -> Create domain services
+K: Structure inside the monolith comes first, deployment last.
+K: The dependency step is the go or no-go point.
+Q: What is an orphaned class? :: A class in a namespace that also has sub-namespaces, so it belongs to no definable component. Flattening fixes it.
+Q: Why stop at service-based architecture? :: It gives most deployability and fault tolerance with coarse services and a shared database, and data can be split later where there's a reason.
+N: Size, gather, flatten, depend, domain, service.
+N: Golf ball / basketball / airliner.
+# 6 | Pulling Apart Operational Data
+S: Splitting data is harder than splitting code, because data is strongly coupled and valuable. The chapter lists forces for and against, gives a five-step process, and compares database types.
+C: Data disintegrators :: Change control (how many services break on a schema change), connection management, scalability, fault tolerance, architectural quanta and database type optimisation.
+C: Data integrators :: Data relationships such as foreign keys, triggers and views, and database transactions.
+C: Data domain :: A set of related tables, views and other artefacts for one domain. Cross-domain references must be removed or replaced by service calls.
+C: Five steps :: Analyse the database and create data domains; assign tables; separate connections so each service reaches only its own domain; move schemas to separate servers; switch over to independent servers.
+C: Database types :: Relational, key-value, document, column family, graph, NewSQL, cloud native and time series, compared by ease of learning, modelling, scalability, consistency, community and read/write priority.
+P: Split data only when disintegrators outweigh integrators.
+P: Separate schemas logically before you separate servers.
+E: 50 services share one database with 10 connections each per instance. At two instances each, 1,000 connections are needed. Connection saturation alone may force a split, or a connection quota.
+R: Step three can be done today with separate schemas and database users: denied permissions reveal hidden cross-domain queries safely.
+R: Replacing a foreign key across domains means deciding who validates, what happens on deletion, and how to find orphans.
+```sql Step 3 in PostgreSQL: a user per data domain
+CREATE SCHEMA ticketing;
+CREATE ROLE ticketing_svc LOGIN;
+GRANT USAGE ON SCHEMA ticketing TO ticketing_svc;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA ticketing TO ticketing_svc;
+-- no grants on other schemas: cross-domain SQL now fails visibly
+```
+D: Five steps to split data
+| Create data domains -> Assign tables to schemas -> Separate connections -> Move schemas to servers -> Switch over
+K: Data decomposition needs the strongest justification.
+K: Losing foreign keys and ACID transactions is the true price.
+Q: How do you split a shared database with little risk? :: Define domains, move tables to schemas, restrict each service's user, replace cross-domain joins by APIs or replicated data, then replicate to new servers and switch over.
+Q: When should services share a database? :: When they need the same transaction or have heavily related data, and the reasons to split, such as change control or scale, are weak.
+N: Disintegrators: change, connections, scale, fault, quanta, type.
+N: Integrators: relationships, transactions.
+# 7 | Service Granularity
+S: How big should a service be? Not by lines or feeling, but by weighing forces that push services apart, granularity disintegrators, against forces that keep them together, granularity integrators.
+C: Modularity versus granularity :: Modularity is splitting into parts; granularity is the size of the parts. Most problems in distributed systems come from granularity.
+C: Disintegrators :: Service scope and function, code volatility, scalability and throughput, fault tolerance, security, and extensibility.
+C: Integrators :: Database transactions, workflow and choreography, shared code, and data relationships.
+C: Weak and strong drivers :: Scope alone is seldom enough. Code volatility, different scale or fault isolation are objective.
+C: Finding balance :: State the trade-off to the business: "Which matters more, better security or data consistency?"
+P: Every split needs a reason that beats the integrators.
+P: Let the business choose between the competing outcomes.
+E: Payment supports cards, gift cards and wallet. Extensibility suggests three services. But an order can combine methods, requiring one workflow and transaction, so one service wins unless new methods are added often.
+R: If two services are always called together, always deployed together, or share a transaction, consider merging them. Merging is a legitimate architectural move.
+R: Notification is the opposite: email at one per minute and SMS at thousands per minute justify separation on scale and fault grounds.
+D: Weighing the forces
+| Volatility, scale, fault, security, extensibility -> Split
+| Transactions, workflow, shared code, related data -> Keep together
+K: Granularity is a balance and may change with the business.
+K: Fine-grained services move complexity into communication.
+Q: How do you decide a service boundary? :: List disintegrators with evidence, list integrators, state the resulting trade-off in business terms, decide with the product owner, and record it in an ADR.
+Q: What tells you services are too small? :: Long synchronous chains, distributed transactions for ordinary use cases, lockstep releases and joint failures.
+N: Six disintegrators, four integrators.
+N: Modularity ≠ granularity.
+## Part II. Putting Things Back Together
+# 8 | Reuse Patterns
+S: Once services are separate, how do they share code? The chapter compares four techniques, code replication, shared library, shared service and sidecar with service mesh, and asks when reuse adds value.
+C: Code replication :: Copy into each service. Suits simple, static code such as annotations. Bugs and changes are hard to spread.
+C: Shared library :: Compile-time dependency. Prefer fine-grained libraries and always version. Changes are controlled by each consumer, though deprecation and communication are difficult.
+C: Shared service :: Run-time dependency. Changes take effect at once, for good and ill: a bad change breaks everyone. It adds latency and must scale and be available for all.
+C: Sidecar and service mesh :: Operational concerns (monitoring, logging, auth, circuit breaking) run beside each service. Domain code stays apart from infrastructure, at the cost of more moving parts per instance.
+C: When reuse adds value :: Reuse comes from abstraction, but its value depends on a slow rate of change. Unstable shared code spreads coupling.
+P: Reuse is derived through abstraction and made operational by slow change.
+P: Version everything shared, from the first day.
+E: A common `Customer` class shared by ten services contains the union of all their needs. Each change forces ten upgrades. Ten small customer views, each owned locally, change independently.
+R: In a polyglot estate, a sidecar or OpenTelemetry collector works where a Java library doesn't.
+R: Good library candidates: money arithmetic, id formats, tracing setup. Poor ones: domain entities and business rules that change.
+D: Where the coupling lands
+| Code replication -> None, but drift
+| Shared library -> Compile time, versioned
+| Shared service -> Run time, immediate
+| Sidecar -> Deployment, operational concerns only
+K: Choose by rate of change and type of concern.
+K: Separate domain reuse from operational reuse.
+Q: Shared library or shared service? :: Library when change is infrequent and performance and availability matter. Service when code changes often, must be the same everywhere at once, or in several languages, and you can accept run-time dependence.
+Q: Why version libraries even in one team? :: So consumers can upgrade at their own pace. Without versions, a breaking change forces coordinated deployment, which defeats independent services.
+N: Copy, library, service, sidecar.
+N: Slow change = good reuse.
+# 9 | Data Ownership and Distributed Transactions
+S: After splitting data, two questions remain: who owns each table, and how is consistency kept across services? The general rule is that the service that writes a table owns it. The chapter handles the exceptions and eventual consistency patterns.
+C: Single ownership :: One service writes; it owns. Resolve these first.
+C: Common ownership :: Nearly all services write, as with audit. A dedicated service owns it, usually reached by a persistent queue.
+C: Joint ownership :: A few services in one domain write the same table. Four techniques: table split, data domain (shared schema), delegate (one owner, others call it), or service consolidation.
+C: ACID and BASE :: Distributed transactions lose atomicity, consistency, isolation and durability across services. BASE: basically available, soft state, eventually consistent.
+C: Eventual consistency patterns :: Background synchronisation (a batch job, decoupled but slow, and couples data and duplicates logic), orchestrated request-based (one service manages, favours consistency over responsiveness), and event-based (publish and subscribe with durable subscribers, responsive, error handling through dead-letter queues).
+P: The writer owns the table.
+P: Prefer event-based consistency unless the user must know that all steps finished.
+E: Catalog and Inventory both write Product. Catalog adds products, Inventory updates the stock count. Table split gives Inventory its own table keyed by product id, and Catalog notifies it when a product is created.
+R: Background sync looks simple, but a job writing to every service's database breaks each bounded context.
+R: Event-based customer deletion: profile service deletes and publishes `CustomerUnsubscribed`; contract and billing react. Monitor the dead-letter queue, or inconsistency stays unseen.
+D: Assigning ownership
+| One writer -> That service owns the table
+| Most services write -> Dedicated owner behind a queue
+| Two or three write -> Split, share domain, delegate or merge
+K: Ownership makes responsibility for integrity clear.
+K: Eventual consistency needs a designed path for failures.
+Q: Two services both need to write a table. What are the options? :: Split the table, treat both as one data domain, make one the owner with the other calling it, or merge the services. I would choose by how tightly related the writes are.
+Q: Why not use 2PC? :: It blocks on coordinator failure, reduces availability, and many brokers and NoSQL stores don't support it. Business processes usually tolerate eventual consistency with compensation.
+N: Single, common, joint.
+N: Background, orchestrated, event.
+# 10 | Distributed Data Access
+S: How does a service read data it doesn't own? Four patterns: ask the owner, replicate columns, cache in memory, or share a data domain. Each trades freshness, latency and coupling in its own way.
+C: Interservice communication :: Call the owner. Simple and current, but has network, security and data latency, and requires both to scale and be available.
+C: Column schema replication :: Copy needed columns into your table and keep them in sync by events. Fast and available, with consistency and ownership problems.
+C: Replicated caching :: Each instance holds an in-memory copy, updated by the caching product in the background. Very fast and tolerant of failure, limited by data volume and update rate, with a startup dependency on the owner.
+C: Distributed caching is different :: A central cache server only moves the dependency and still costs a network call.
+C: Data domain :: Both services access shared tables. No calls and full consistency, but a broader bounded context and governance of changes.
+P: Read access is a separate decision from ownership.
+P: Choose by data volume, change rate and tolerance for staleness.
+E: Wishlist shows product descriptions from Catalog. 500 MB of descriptions that rarely change suits replicated caching; a 200 GB, fast-changing price list doesn't.
+R: In Kafka systems, a compacted topic consumed into a local table or state store is column replication with replay.
+R: For the interservice option, batch the ids into one request. N+1 calls over the network are the most common failure of this pattern.
+D: Four ways to read others' data
+| Need always current, low volume -> Interservice call
+| Few columns, aggregate or report use -> Column replication
+| Small, slowly changing -> Replicated cache
+| Tightly related tables -> Data domain
+K: Every pattern pays somewhere: latency, staleness or coupling.
+K: Replicated and distributed caches solve different problems.
+Q: How do you replace a cross-service join? :: Compose in an aggregator with batch calls, keep a local read copy fed by events, or build a query-side store. I choose by latency needs and acceptable staleness.
+Q: When does replicated caching fail? :: With large data, since each instance holds all of it, or high update rates, since synchronisation can't keep up. Also at first startup if the owner is down.
+N: Call, copy, cache, share.
+N: Volume × rate decides caching.
+# 11 | Managing Distributed Workflows
+S: Several services must cooperate on one business process. Orchestration uses a central coordinator; choreography lets services react to each other. The choice depends mostly on how complex the workflow's error handling is.
+C: Orchestration :: One orchestrator per workflow handles state, errors, retries and alternatives. Costs: responsiveness, fault tolerance (a single point), scalability and service coupling.
+C: Choreography :: No coordinator. Better responsiveness, scalability, fault tolerance and decoupling. Costs: distributed workflow logic, state management, error handling and recoverability.
+C: Semantic versus implementation coupling :: Semantic coupling is inherent in the business problem. Implementation can't reduce it, only make it worse.
+C: Workflow state in choreography :: Front controller (first service holds state), stateless (query each service to reconstruct it), or stamp coupling (state travels in the message).
+C: Trade-off :: As semantic complexity grows, orchestration becomes more useful.
+P: Use orchestration for complex workflows with many error paths, choreography for simple and high-throughput ones.
+P: One orchestrator per workflow, not one global.
+E: Order placement with payment failure, backorder and partial shipment needs five compensating links between choreographed services. An orchestrator holds them in one place.
+R: Temporal, Camunda and AWS Step Functions provide durable orchestration: state survives crashes and retries are declared.
+R: In choreography, propagate a correlation id and build a process view from events, or support can't answer "where is my order?".
+D: Orchestrated versus choreographed
+| Orchestrator -> Payment -> Orchestrator -> Fulfilment -> Orchestrator -> Email
+| Order placed event -> Payment -> Payment applied event -> Fulfilment -> Shipped event -> Email
+K: Error paths, not the happy path, decide.
+K: Someone must own workflow state.
+Q: Orchestration or choreography for loan disbursal? :: Orchestration: regulated steps, several failure paths, compensation, and a need to show status at any time. I would still publish events for side effects such as notifications.
+Q: How do you find the state of a choreographed process? :: A front controller that collects updates, querying participants, or a projection built from events by correlation id.
+N: Complexity of errors → orchestration.
+N: Front controller, stateless, stamp.
+# 12 | Transactional Sagas
+S: A saga is a sequence of local transactions with a defined response to failure. Combining communication, consistency and coordination gives eight saga patterns. Their whimsical names matter less than how the three dimensions interact.
+C: Epic saga (sao) :: Synchronous, atomic, orchestrated. The traditional imitation of a monolith; familiar and highly coupled, with poor scale.
+C: Phone tag (sac) and time travel (sec) :: Synchronous and choreographed: atomic is awkward without a coordinator, eventual works well for simple pipelines.
+C: Fairy tale (seo) and parallel (aeo) :: Orchestrated with eventual consistency. Fairy tale is synchronous, simple and popular. Parallel is asynchronous and scales better.
+C: Fantasy fiction (aao) and horror story (aac) :: Asynchronous with atomic consistency. Very complex, and the last, with no coordinator, is the worst combination.
+C: Anthology (aec) :: Asynchronous, eventual, choreographed. The least coupled and most scalable, with difficult error handling.
+C: Compensating updates :: Reverse earlier steps after failure. They can fail too, other actors may already have used the data, and the user waits.
+C: Saga state machines :: Model states and transitions explicitly, so that errors move to a state such as NO_SURVEY and are resolved later, not rolled back.
+P: Atomic plus asynchronous is a warning sign.
+P: Prefer managing state over compensating, where the business allows.
+E: A ticket is completed but the survey service is down. Compensating would reopen the ticket and tell the expert it failed. A state machine marks it "survey pending", retries, and nobody is disturbed.
+R: Order your steps so that hard-to-reverse actions (money movement, email) come last.
+R: Document sagas with annotations or a registry so people can find every participant.
+```java Saga as an explicit state machine
+enum TicketState { CREATED, ASSIGNED, ACCEPTED, COMPLETED, NO_SURVEY, CLOSED }
+
+static TicketState next(TicketState current, String event) {
+    return switch (current) {
+        case CREATED   -> event.equals("assigned")       ? TicketState.ASSIGNED  : current;
+        case ASSIGNED  -> event.equals("accepted")       ? TicketState.ACCEPTED  : current;
+        case ACCEPTED  -> event.equals("completed")      ? TicketState.COMPLETED : current;
+        case COMPLETED -> event.equals("survey-failed")  ? TicketState.NO_SURVEY
+                        : event.equals("survey-sent")    ? TicketState.CLOSED    : current;
+        case NO_SURVEY -> event.equals("survey-sent")    ? TicketState.CLOSED    : current;
+        case CLOSED    -> current;
+    };
+}
+```
+D: Two answers to a failed step
+| Survey fails -> Compensate -> Reopen ticket -> User sees an error
+| Survey fails -> State NO_SURVEY -> Retry in background -> Closed
+K: Coupling is highest with synchronous and atomic, lowest with asynchronous and eventual.
+K: Eventual consistency with state management solves most real cases.
+Q: What problems do compensating transactions have? :: No isolation, so others may act on data later reversed; the compensation can fail; some effects can't be reversed; and the user waits for both directions.
+Q: Which saga style would you start with? :: Orchestrated with eventual consistency. It's simple to reason about, gives one place for errors, and can move from synchronous to asynchronous for throughput.
+N: s/a · a/e · o/c = 8.
+N: Horror = async + atomic + choreographed.
+N: State machine > rollback.
+# 13 | Contracts
+S: A contract is the format parts of an architecture use to convey information or dependencies. It ranges from strict to loose, and the choice affects coupling as much as the communication style.
+C: Strict contracts :: Exact names, types and order, as with RPC or a full JSON Schema. Guaranteed fidelity, versioning and documentation, but tight coupling.
+C: Loose contracts :: Name-value pairs. Highly decoupled and easy to evolve, but need fitness functions and offer less certainty.
+C: Consumer-driven contracts :: Each consumer states what it needs, and the provider runs those tests in its build. This gives loose coupling with safety.
+C: Stamp coupling :: Passing a large structure of which each service uses a small part. It causes needless breakage and wastes bandwidth.
+C: Stamp coupling for workflow :: Used on purpose, the message can carry workflow state, so choreography works for more complex flows.
+P: Ask for only what you need.
+P: Loosen contracts between domains, and check them with tests.
+E: Wishlist needs a customer's name, but receives a 500 KB profile. At 2,000 requests per second that is about 1 GB per second; with 200 bytes, it's 400 KB.
+R: Pact and Spring Cloud Contract implement consumer-driven contracts. A provider learns which consumer breaks before release.
+R: Configure consumers to ignore unknown fields, and never bind to more fields than you use.
+```java Tolerant reader: bind only what this service needs
+@JsonIgnoreProperties(ignoreUnknown = true)
+record CustomerName(String id, String displayName) {}
+```
+D: Spectrum of contracts
+| Strict: gRPC, full schema -> GraphQL, partial schema -> Loose: name-value pairs
+D: Consumer-driven contract
+| Consumer states needs -> Contract test -> Runs in provider's build -> Break found before release
+K: Contract strictness is a coupling decision.
+K: Don't expose internal structure as the contract.
+Q: Strict or loose between microservices? :: Loose, checked by consumer-driven tests, because it keeps services independent. Strict is justified where correctness matters more than evolution, such as payment instructions.
+Q: What is stamp coupling? :: Sharing a composite structure where recipients need only parts, so unrelated changes affect them. It can also be used deliberately to carry workflow state.
+N: Strict ↔ loose.
+N: Consumer-driven contracts = loose + safe.
+N: Bandwidth = size × rate.
+# 14 | Managing Analytical Data
+S: Operational data was split into services. Analytical data has traditionally been collected centrally. The chapter examines the data warehouse and data lake, and presents data mesh as an approach consistent with domain-separated architecture.
+C: Data warehouse :: Extract, transform and load into a star schema. Good for consolidated queries. Problems: brittle integration, lost domain knowledge in partitioned technical teams, and complexity.
+C: Data lake :: Load raw and transform on demand. Less upfront work, but assets are hard to find, personal data is a risk, and it's still technically partitioned.
+C: Data mesh :: Four principles: domain ownership of data, data as a product, self-serve data platform, and computational federated governance.
+C: Data product quantum :: A unit next to a service that is operationally independent but highly coupled to it, and publishes analytical data asynchronously. Source-aligned, aggregate or fit-for-purpose.
+C: When to use :: Suits modern distributed architectures with well-contained services. Difficult where analytical and operational data must be in sync at all times.
+P: The team that understands the data should own its analytical form.
+P: Keep analytical coupling asynchronous.
+E: To plan expert supply, the Sysops Squad builds a data product that combines ticket, expert and survey products. A missing day's data must be excluded wholly, since partial data would mislead the forecast.
+R: Publishing a documented, versioned table or topic with an owner and quality SLO is a first step towards "data as a product", with no platform needed.
+R: Pipelines that read other services' internal tables break at each schema change. Ask for a published product instead.
+D: Three generations
+| Operational databases -[ETL]-> Warehouse -> Reports
+| Operational databases -[raw load]-> Lake -[transform on demand]-> Models
+| Domain service -> Data product quantum -> Consumers across domains
+K: Central pipelines separate data from the people who understand it.
+K: Data mesh is an organisational change first.
+Q: Warehouse, lake or mesh? :: Warehouse for a moderate company needing consistent reports. Lake for varied raw data and data science. Mesh when many domains and teams make the central data team a bottleneck, and there's platform maturity.
+Q: What makes data a product? :: An owner, documentation, discoverability, quality guarantees, versioning and access control, all with consumers in mind.
+N: Domain, product, platform, governance.
+N: DPQ: async, eventually consistent.
+# 15 | Build Your Own Trade-Off Analysis
+S: The closing chapter teaches the method behind the book: find entangled dimensions, analyse how they're coupled, and assess trade-offs in your own context. Generic solutions seldom apply without that work.
+C: Find entangled dimensions :: List the coupled parts in your problem, as the book did with communication, consistency and coordination.
+C: Analyse coupling points :: Build a matrix by varying one dimension at a time to see how each affects the others.
+C: Qualitative versus quantitative :: True quantitative comparison is rare. Compare ratings such as low, medium and high.
+C: MECE lists :: Options must be mutually exclusive and collectively exhaustive: a simple queue isn't comparable with a complete enterprise service bus.
+C: The out-of-context trap :: A generic pros and cons list may favour an option whose advantages don't matter to you.
+C: Model relevant domain cases :: Test options with realistic scenarios, not in the abstract.
+C: Bottom line over overwhelming evidence :: Reduce the analysis to one or two key trade-offs for stakeholders.
+C: Avoid evangelism :: Enthusiasm hides drawbacks. Force it into the open by stating both sides.
+P: Everything in architecture is a trade-off.
+P: Give decision makers the consequence, not the mechanism.
+E: Synchronous or asynchronous credit approval becomes for the business: "guarantee that approval has begun before the customer leaves, or answer faster and accept rare delays in checking?"
+R: When someone states a universal rule ("always use events"), ask for a scenario in which it fails. That turns debate into analysis.
+R: A comparison spike of two days with your real message sizes often ends weeks of discussion.
+D: The method
+| Entangled parts -> Coupling points -> Trade-offs per option -> Domain scenarios -> Bottom line -> ADR
+K: Learn to produce trade-off analyses, not to collect answers.
+K: Context decides.
+Q: How do you compare Kafka with a queue? :: State the needs (replay, order, fan-out, throughput, operations), rate both only on these, test with two realistic scenarios, then present the decisive difference.
+Q: What is the out-of-context trap? :: Weighing pros and cons that are true in general but irrelevant here, such as choosing a shared library for language support in an all-Java company.
+N: MECE.
+N: Vary one dimension at a time.
+N: Bottom line in business words.

@@ -1,0 +1,483 @@
+@id ddia
+@title Designing Data-Intensive Applications
+@subtitle The Big Ideas Behind Reliable, Scalable, and Maintainable Systems
+@authors Martin Kleppmann
+@edition 1st edition, 2017
+@count 12
+@color #a3182b
+@source https://ddia.vonng.com/v1/en/toc/index.md
+@about How databases, replication, transactions, batch and stream systems really behave, and what each guarantee costs.
+## Part I. Foundations of Data Systems
+# 1 | Reliable, Scalable, and Maintainable Applications
+S: Most backends are limited by data, its volume, complexity and rate of change, and not by CPU. They are assembled from databases, caches, indexes and queues, which makes the application developer a data-system designer responsible for the guarantees of the combination.
+S: The chapter defines three goals used throughout the book. Reliability is working correctly despite faults, scalability is coping with growth, and maintainability is letting many people work on the system productively over time.
+C: Fault versus failure :: A fault is one component deviating from its spec; a failure is the system no longer serving users. Fault tolerance stops the first becoming the second. Hardware faults are mostly independent, software faults are correlated and hit many nodes, and human configuration errors are a leading cause of outages.
+C: Describing load :: Use load parameters that fit the system: requests per second, read/write ratio, active users, cache hit rate. For Twitter's timeline the key parameter is fan-out, the number of followers per post.
+C: Fan-out on read or write :: Assemble timelines when read (cheap writes, costly reads) or push posts into followers' cached timelines when written (cheap reads, costly writes for celebrities). A hybrid handles both.
+C: Describing performance :: Response time is a distribution, so use percentiles. The median shows a typical request; p95, p99 and p999 show the tail. Queueing causes much of it: a few slow requests hold up those behind (head-of-line blocking).
+C: Tail latency amplification :: If a page calls many backends in parallel, it waits for the slowest, so a small share of slow calls affects a large share of pages.
+C: Scaling approaches :: Scaling up is simpler; scaling out goes further. Stateless services spread easily, stateful data does not. There is no generic scalable architecture, only ones built around particular load assumptions.
+C: Maintainability :: Operability (easy to run), simplicity (remove accidental complexity through abstraction) and evolvability (easy to change).
+P: Prevent faults from becoming failures; test that by causing faults deliberately.
+P: Describe load and performance with numbers before discussing scaling.
+P: Averages hide the users who suffer most.
+E: A page makes 100 backend calls, each with a 1% chance of being slow. The chance that at least one is slow is 1 − 0.99^100, about 63%. A p99 problem in the service is a typical-case problem for the page.
+R: Express SLOs as percentiles over a window, for example "99% of requests under 300 ms over 30 days", and alert on error-budget burn.
+R: Reduce human error with staging environments using real-like data, gradual rollout, fast rollback and good telemetry.
+```java Percentile by nearest rank
+static long percentile(long[] latenciesMs, double p) {
+    if (latenciesMs.length == 0) throw new IllegalArgumentException("no samples");
+    long[] sorted = latenciesMs.clone();
+    Arrays.sort(sorted);
+    int rank = (int) Math.ceil(p / 100.0 * sorted.length);
+    return sorted[Math.max(rank, 1) - 1];
+}
+```
+D: Two ways to build a timeline
+| New post -> Posts table -[merge on read]-> Timeline
+| New post -[push to each follower]-> Cached timelines -> Timeline
+K: Reliability, scalability and maintainability can be reasoned about, not only wished for.
+K: Load shape decides the architecture.
+K: Watch the tail, not the mean.
+Q: Fault versus failure? :: A fault is local and expected. A failure is user-visible loss of service. Redundancy, isolation, retries and graceful degradation keep one from causing the other.
+Q: Why can't you average p99 across servers? :: Percentiles are not additive. Aggregate the underlying histograms and compute the percentile from the merged data.
+Q: Fan-out on write or read? :: On write when reads dominate and follower counts are moderate; on read for very high fan-out accounts; hybrid when the distribution is skewed.
+N: Fault ≠ failure.
+N: Load parameters, then percentiles, then scaling.
+N: Operability, simplicity, evolvability.
+# 2 | Data Models and Query Languages
+S: A data model shapes how you think about the problem, not only how you store it. The chapter compares the relational, document and graph models and the query languages that go with them.
+S: The deciding question is the shape of relationships. Tree-shaped, self-contained data suits documents, many-to-many data suits relational tables, and highly connected data suits graphs.
+C: Object-relational mismatch :: Objects are nested, tables are flat, so translation code is needed. A résumé (one user, many jobs) maps naturally to one JSON document with good locality.
+C: Normalisation and many-to-one :: Storing an ID in place of repeated text keeps one authoritative copy. That needs joins, which document databases support weakly, so the work moves to the application.
+C: History repeating :: The hierarchical model of the 1970s had the same strength (trees) and weakness (many-to-many) as documents. The relational model won because the query optimiser, not the programmer, chooses the access path.
+C: Schema-on-read and schema-on-write :: "Schemaless" data still has an implicit schema, interpreted when read, like dynamic typing. Schema-on-write is enforced by the database, like static typing. The first suits heterogeneous items.
+C: Declarative queries :: SQL states what you want, which leaves the engine free to optimise and parallelise. MapReduce-style querying sits between declarative and imperative.
+C: Property graphs :: Vertices and edges with labels and properties, queried by Cypher. Any vertex can link to any other, and traversals of unknown length are natural.
+C: Triple stores :: Data as (subject, predicate, object), queried with SPARQL; Datalog is the older foundation built from rules.
+P: Choose the model by the relationships in the data.
+P: Prefer declarative queries where possible.
+P: Data tends to become more interconnected as features are added.
+E: Customer onboarding data that is always loaded whole fits a document. When the product adds "customers who share a guarantor", relationships become many-to-many and a relational or graph model gets simpler.
+R: PostgreSQL's jsonb lets one database hold a relational core with flexible attributes, which often removes the need for a second store.
+R: Fraud detection and authorisation hierarchies are good graph uses because path length varies.
+```sql Variable-length traversal in SQL: everyone reporting to a manager
+WITH RECURSIVE reports AS (
+    SELECT id, name FROM employee WHERE manager_id = 42
+    UNION ALL
+    SELECT e.id, e.name
+    FROM employee e
+    JOIN reports r ON e.manager_id = r.id
+)
+SELECT id, name FROM reports;
+```
+D: Choosing by relationship shape
+| One-to-many tree -> Document model
+| Many-to-many -> Relational model
+| Anything links to anything -> Graph model
+K: Locality favours documents; joins favour relational.
+K: Every dataset has a schema; the question is who enforces it.
+K: Declarative languages age better because engines can improve underneath.
+Q: When would you choose a document database? :: When data is loaded as a self-contained tree, relationships across documents are few, and item structure varies. Avoid it when many entities reference each other or you need cross-document constraints.
+Q: Is schemaless really schemaless? :: No. Reading code assumes fields. The schema has moved into the application, and old versions must be handled there.
+Q: Why did the relational model beat the network model? :: Programmers no longer coded access paths by hand. The optimiser picks indexes and join order, so queries survive changes in data layout.
+N: Document = tree + locality; relational = joins; graph = connections.
+N: Schema-on-read ≈ dynamic typing.
+N: Cypher, SPARQL, Datalog for graphs.
+# 3 | Storage and Retrieval
+S: To choose and tune a database you need a rough idea of how it stores data. The chapter builds from an append-only file to the two main index families, log-structured engines and B-trees, and then contrasts transaction processing with analytics.
+C: Log plus hash index :: Append key-value pairs to a file and keep an in-memory map from key to offset (Bitcask). Writes are fast, but all keys must fit in memory and range queries are poor. Segments are compacted in the background.
+C: SSTables and LSM-trees :: Keep each segment sorted by key. Writes go to an in-memory sorted structure (memtable), are flushed as sorted files, and merged later. A write-ahead log protects the memtable; Bloom filters avoid lookups for missing keys.
+C: B-trees :: Fixed-size pages overwritten in place, with a branching factor of hundreds, so depth stays around three or four. A write-ahead log makes multi-page changes crash-safe.
+C: Trade-offs :: LSM usually gives higher write throughput and better compression; compaction can interfere with latency and fall behind. B-trees give predictable reads and hold each key once, which makes range locks simple. Both have write amplification.
+C: Other indexes :: Secondary, clustered (row stored in the index), covering (some columns included), multi-column and full-text. In-memory databases are fast mainly because they avoid encoding data for disk.
+C: OLTP and OLAP :: OLTP handles many small keyed operations; OLAP scans many rows over few columns. Data warehouses use star schemas: a central fact table with dimension tables.
+C: Column storage :: Store each column separately so queries read only what they need. Repetitive values compress well (bitmap, run-length), and sort order helps further. Writes use an LSM-like approach.
+P: Every index speeds some reads and slows every write.
+P: Sequential writes are cheaper than random ones.
+P: Separate analytic workloads from transactional ones.
+E: A payments table with 500 columns-wide reporting rows is asked for monthly totals. Row storage reads whole rows to use two fields; column storage reads two files and skips the rest.
+R: Cassandra and RocksDB are LSM; InnoDB and PostgreSQL use B-trees. Watch pending compactions on the former and page fill or bloat on the latter.
+R: A covering index (`INCLUDE` in PostgreSQL) can remove heap lookups from a hot query at the cost of write work and space.
+```java The core of an LSM write path, much simplified
+final class MiniLsm {
+    private final NavigableMap<String, String> memtable = new TreeMap<>();
+    private final Deque<NavigableMap<String, String>> segments = new ArrayDeque<>();
+    private final int flushAt;
+
+    MiniLsm(int flushAt) { this.flushAt = flushAt; }
+
+    void put(String key, String value) {
+        memtable.put(key, value);              // a real engine appends to the WAL first
+        if (memtable.size() >= flushAt) {
+            segments.addFirst(new TreeMap<>(memtable));   // newest segment first
+            memtable.clear();
+        }
+    }
+
+    Optional<String> get(String key) {
+        if (memtable.containsKey(key)) return Optional.of(memtable.get(key));
+        for (var segment : segments)
+            if (segment.containsKey(key)) return Optional.of(segment.get(key));
+        return Optional.empty();
+    }
+}
+```
+D: LSM write and read paths
+| Write -> WAL -> Memtable -[flush]-> Sorted segment -[compact]-> Merged segment
+| Read -> Memtable -> Bloom filter -> Newest to oldest segments
+K: Log-structured engines turn random writes into sequential ones.
+K: B-trees remain the default for predictable reads and strong transactions.
+K: Analytics needs a different layout, not only a bigger machine.
+Q: LSM-tree or B-tree for a write-heavy event store? :: LSM usually: sequential writes and compression. Check compaction headroom, read latency for point lookups, and delete-heavy patterns, because tombstones slow scans.
+Q: What does a Bloom filter give you? :: A compact, probabilistic answer to "is this key here?" with no false negatives, so most segments that lack the key are never read.
+Q: Why is column storage fast for analytics? :: It reads only needed columns, compresses similar values together and lets the CPU process compressed blocks in tight loops.
+N: Memtable → SSTable → compaction.
+N: B-tree: pages in place, WAL, depth about 3–4.
+N: Star schema: facts in the middle, dimensions around.
+# 4 | Encoding and Evolution
+S: Applications change, and old and new code run side by side during rolling upgrades. Data must therefore be readable in both directions: new code reads old data (backward compatibility) and old code reads new data (forward compatibility).
+S: The chapter compares encoding formats by how they support that, and then looks at the three places data flows: databases, services and asynchronous messages.
+C: Language-specific formats :: Java serialisation and similar tie you to one language, handle versions poorly and are a security risk because decoding can instantiate arbitrary classes.
+C: JSON, XML, CSV :: Readable and universal, but vague about numbers (large integers lose precision in JavaScript), have no binary strings and rely on optional schemas.
+C: Thrift and Protocol Buffers :: Fields are identified by numeric tags. Names can change; tags cannot. New fields must be optional or have defaults, and removed tags must never be reused.
+C: Avro :: No tags in the data. The reader resolves the writer's schema against its own by field name, so the reader needs the writer's schema, from the file header or a registry. This suits dynamically generated schemas.
+C: Data outlives code :: A row written five years ago is still in its original encoding. Old code that reads and rewrites a record must preserve unknown fields.
+C: Services: REST and RPC :: RPC tries to make a remote call look local, but networks fail unpredictably, retries may repeat effects and latency varies. Servers are usually upgraded first, so requests need backward and responses forward compatibility.
+C: Message passing :: A broker buffers, decouples sender from receiver and allows several consumers. Compatible encoding lets either side deploy independently.
+P: Plan every schema change as if old and new versions run together, because they will.
+P: Never reuse a field tag.
+P: A remote call is not a local call.
+E: Renaming `mobile` to `phone` in a Kafka event in one step breaks every consumer. Expand and contract: add `phone`, write both, move the consumers, stop writing `mobile`, then remove it.
+R: A schema registry with BACKWARD or FULL compatibility checks in CI stops an incompatible producer before deployment.
+R: Zero-downtime database migrations use the same expand and contract sequence.
+```protobuf Safe evolution of a message
+message PaymentCompleted {
+  string payment_id = 1;
+  int64 amount_paise = 2;
+  reserved 3;              // was: float amount. Never reuse the tag
+  reserved "amount";
+  string currency = 4;     // added later: old readers ignore it
+}
+```
+D: Rolling upgrade
+| New writer -[forward compatible]-> Old reader
+| Old writer -[backward compatible]-> New reader
+K: Compatibility is a relation between one writer and one reader.
+K: Schemas are documentation that cannot go stale unnoticed.
+K: Databases need both directions, since several app versions read and write them.
+Q: Backward versus forward compatibility? :: Backward: new code reads data written by old code. Forward: old code reads data written by new code, usually by ignoring unknown fields. Rolling deployment needs both.
+Q: Why does Avro need the writer's schema? :: The bytes contain values only, without tags or names. The reader decodes with the writer's schema and then maps fields by name to its own.
+Q: What is wrong with treating RPC as a local method? :: A timeout leaves the result unknown, retries need idempotency, latency varies widely, and arguments must be encoded. The interface should expose those realities.
+N: Protobuf/Thrift: tags. Avro: names and schema resolution.
+N: Expand → migrate → contract.
+N: Dataflow: database, service, message.
+## Part II. Distributed Data
+# 5 | Replication
+S: Replication keeps copies of the same data on several machines for lower latency, availability and read throughput. All the difficulty lies in changes. The chapter covers three designs, single-leader, multi-leader and leaderless, and the anomalies each allows.
+C: Single leader :: All writes go to the leader, which streams its log to followers. Synchronous followers guarantee a second copy but can block writes; fully asynchronous replication can lose acknowledged writes on failover. Semi-synchronous uses one synchronous follower.
+C: Failover hazards :: Lost writes, reused keys that conflict with other systems, two nodes both acting as leader (split brain) and badly chosen timeouts.
+C: Replication logs :: Statement-based breaks on nondeterminism; WAL shipping is tied to the storage format; logical (row-based) logs are decoupled and suit change data capture.
+C: Replication lag anomalies :: Read-your-writes: you do not see your own update. Monotonic reads: time appears to go backwards between replicas. Consistent prefix: an answer appears before its question.
+C: Multi-leader :: Useful across data centres and for offline clients. Write conflicts are unavoidable. Avoid them by routing each record to one leader, or resolve them by last-write-wins (loses data), merging or application code. CRDTs automate merging.
+C: Leaderless and quorums :: Clients write to and read from several nodes. If w + r > n, read and write sets overlap. Read repair and anti-entropy fix stale nodes. Edge cases such as sloppy quorums, concurrent writes and partial failures still allow stale reads.
+C: Detecting concurrency :: Two writes are concurrent if neither knew of the other. Version vectors tell overwrites from conflicts, and siblings are then merged.
+P: Decide which lag anomalies your users can accept, and prevent the rest explicitly.
+P: Last-write-wins is data loss by design.
+P: Quorums reduce the probability of stale reads; they do not give linearizability.
+E: A user updates an address, the next page reads from a follower two seconds behind, and the old address shows. Fix: read the user's own profile from the leader for a short time after a write, or pass the last write position and wait for a replica that has reached it.
+R: PostgreSQL's `synchronous_commit` and MySQL semi-sync choose between latency and lost writes on failover. State your choice as an RPO.
+R: For multi-region active-active, first ask whether each customer can have a home region. That removes most conflicts.
+```java Read-your-writes routing
+final class ReplicaRouter {
+    private final Map<Long, Instant> lastWrite = new ConcurrentHashMap<>();
+    private final Duration window;
+    private final Clock clock;
+
+    ReplicaRouter(Duration window, Clock clock) { this.window = window; this.clock = clock; }
+
+    void onWrite(long userId) { lastWrite.put(userId, clock.instant()); }
+
+    boolean mustUseLeader(long userId) {
+        Instant at = lastWrite.get(userId);
+        return at != null && at.plus(window).isAfter(clock.instant());
+    }
+}
+// In-memory state works for one instance only; share it (cookie, token or Redis) behind a load balancer.
+```
+D: Three replication designs
+| Client -> Leader -> Followers
+| Client -> Leader A -[conflicts possible]-> Leader B
+| Client -[write w of n]-> Replicas -[read r of n]-> Client
+K: Asynchronous replication means eventual consistency with real user-visible effects.
+K: Conflict handling is an application decision.
+K: Failover is where data gets lost; rehearse it.
+Q: With n=3, w=2, r=2, are reads always up to date? :: Usually, but not always. Concurrent writes, a write that partly failed, sloppy quorums or a node restored from an old copy can return stale data. Use consensus if you need linearizability.
+Q: What is split brain and how do you prevent it? :: Two nodes both believe they are leader. Use majority-based election and fencing tokens so storage rejects the old leader's writes.
+Q: How do you provide monotonic reads? :: Pin each user to one replica, for example by hashing the user id, and handle the replica's failure by re-pinning to one that is at least as current.
+N: Lag guarantees: read-your-writes, monotonic reads, consistent prefix.
+N: w + r > n.
+N: LWW drops concurrent writes.
+# 6 | Partitioning
+S: When data or load outgrows one machine, split it so that each record belongs to exactly one partition. The aim is even spread; a partition with disproportionate load is a hot spot. Partitioning is usually combined with replication.
+C: By key range :: Keep keys sorted and give each partition a continuous range. Range scans are efficient, but keys like timestamps send all current writes to one partition.
+C: By hash of key :: Spreads load evenly and destroys ordering, so range queries go to all partitions. A compound key hashes the first part and sorts by the rest, which gives efficient ranges within one entity.
+C: Skewed workloads :: A single celebrity key stays hot under any hash. Adding a random suffix spreads writes, but reads must then combine the pieces, so do it only for the known hot keys.
+C: Secondary indexes :: Document-partitioned (local) indexes make writes simple and reads scatter to every partition. Term-partitioned (global) indexes make reads targeted and writes touch several partitions, usually asynchronously.
+C: Rebalancing :: Don't use hash mod N, because changing N moves almost everything. Use many fixed partitions assigned to nodes, dynamic splitting by size, or a fixed number of partitions per node.
+C: Request routing :: Clients can ask any node, go through a routing tier, or know the assignment themselves. Something such as ZooKeeper or gossip must hold the mapping.
+P: Choose the partition key from the most frequent query and the write distribution together.
+P: Move whole partitions, never re-hash all keys.
+P: Fully automatic rebalancing combined with failure detection can cause cascading failure; keep a human in the loop.
+E: Sensor readings partitioned by timestamp overload one node. Using (sensor id, timestamp) spreads writes across sensors and keeps time-range reads for one sensor on one partition.
+R: Kafka's partition count is fixed-partition design: increasing it later changes key-to-partition mapping and breaks per-key ordering, so provision ahead.
+R: In multi-tenant SaaS, partitioning by tenant keeps queries local, but the largest tenant needs its own plan.
+```java Salting only known hot keys
+final class KeySalter {
+    private static final int SPREAD = 16;
+    private final Set<String> hotKeys;
+
+    KeySalter(Set<String> hotKeys) { this.hotKeys = Set.copyOf(hotKeys); }
+
+    String writeKey(String key) {
+        return hotKeys.contains(key)
+                ? key + "#" + ThreadLocalRandom.current().nextInt(SPREAD) : key;
+    }
+
+    List<String> readKeys(String key) {
+        return hotKeys.contains(key)
+                ? IntStream.range(0, SPREAD).mapToObj(i -> key + "#" + i).toList()
+                : List.of(key);
+    }
+}
+```
+D: Secondary index choices
+| Query by colour -[local index]-> All partitions -> Merge results
+| Query by colour -[global index]-> One index partition -> Fetch rows
+K: Range partitioning keeps order, hashing keeps balance.
+K: Global indexes trade write cost for read cost.
+K: The partition key is hard to change, so choose it with care.
+Q: Why not hash(key) mod N? :: Adding a node changes N and remaps most keys, moving nearly all data. Fixed partitions or consistent hashing move only about 1/N of it.
+Q: How do you handle a hot key? :: Cache it first if read-heavy. If write-heavy, split it with a suffix and combine on read, or aggregate in memory and flush. Detect such keys through per-key metrics.
+Q: Local or global secondary index? :: Local for write-heavy workloads and queries that include the partition key. Global for frequent queries by the indexed term, when slightly stale results are acceptable.
+N: Range = scans + hot spots; hash = balance, no scans.
+N: Local index = scatter/gather.
+N: Rebalance: fixed count, dynamic, per node.
+# 7 | Transactions
+S: Transactions let an application pretend that certain errors and concurrency problems do not exist. They group reads and writes into a unit that commits or aborts. The chapter explains what ACID really promises and works through isolation levels by the anomaly each one allows.
+C: ACID, precisely :: Atomicity means abortability: all or nothing on error. Consistency is mostly the application's invariants. Isolation concerns concurrent transactions. Durability means committed data survives, never absolutely.
+C: Read committed :: No dirty reads and no dirty writes. Typically row locks for writes and the old value for readers.
+C: Snapshot isolation :: Each transaction reads from a consistent snapshot, implemented with multi-version concurrency control. Readers don't block writers. Names vary: PostgreSQL calls it repeatable read.
+C: Lost updates :: Two read-modify-write cycles overwrite each other. Prevent with atomic updates, `SELECT ... FOR UPDATE`, automatic detection or compare-and-set.
+C: Write skew and phantoms :: Two transactions read the same condition, each writes a different row, and together break the invariant. A phantom is a write that changes the result of another transaction's search.
+C: Serial execution :: Run transactions one at a time in memory, usually as stored procedures. Works when they are short and throughput fits one core per partition.
+C: Two-phase locking :: Readers and writers block each other; predicate or index-range locks stop phantoms. Correct, but with poor and unstable latency and deadlocks.
+C: Serializable snapshot isolation :: Optimistic: run on a snapshot, detect stale premises at commit, abort if needed. Good when contention is moderate.
+P: Know your database's actual default isolation level.
+P: Push invariants into constraints where possible.
+P: Design for aborts: retry whole transactions with backoff, and only when side effects are safe to repeat.
+E: Two doctors on call both ask for leave. Each transaction sees two on call and removes one, so nobody is left. Snapshot isolation allows it because they write different rows. Serializable isolation or locking the rows that were read prevents it.
+R: Overselling inventory, exceeding a daily transfer limit and double-booking rooms are lost-update or write-skew bugs.
+R: JPA's `@Version` gives compare-and-set per row. It prevents lost updates on that row but not write skew across rows.
+```java Compare-and-set as an atomic guard, with the database deciding
+boolean withdraw(JdbcTemplate jdbc, long accountId, BigDecimal amount) {
+    int changed = jdbc.update("""
+            UPDATE account SET balance = balance - ?
+            WHERE id = ? AND balance >= ?""", amount, accountId, amount);
+    return changed == 1;      // false: insufficient funds, and nothing changed
+}
+```
+D: Write skew on two on-call doctors
+| T1 reads 2 on call -> T1 removes Alice -> Commit
+| T2 reads 2 on call -> T2 removes Bob -> Commit -[nobody on call]-> Invariant broken
+K: Isolation level names are unreliable; anomalies are the real contract.
+K: Weak isolation causes real financial bugs that rarely appear in tests.
+K: Serializability is available in three quite different implementations.
+Q: Lost update versus write skew? :: Lost update: both write the same object and one is overwritten. Write skew: they read overlapping data but write different objects, so row-level detection misses it.
+Q: How would you prevent double booking? :: Best is a database constraint, such as PostgreSQL's exclusion constraint on room and time range. Otherwise use serializable isolation with retries, or lock a row that represents the room and day.
+Q: 2PL versus SSI? :: 2PL is pessimistic: conflicting transactions wait. SSI is optimistic: they proceed and may abort at commit. SSI is better with low contention and many reads.
+N: Dirty read → read committed. Skewed read → snapshot. Write skew → serializable.
+N: Atomicity = abortability.
+N: Prefer atomic UPDATE over read-modify-write.
+# 8 | The Trouble with Distributed Systems
+S: In a distributed system, some parts fail while others work, and you often cannot tell which. The chapter catalogues what goes wrong with networks, clocks and processes, and then asks what a node can truly know.
+C: Partial failure :: A single computer usually works or crashes. A cluster can be broken in part and nondeterministically, so software must tolerate faults, not assume their absence.
+C: Unreliable networks :: Requests may be lost, queued, or processed with the reply lost. The sender cannot distinguish these. Timeouts are the only general detector, and any fixed value trades false alarms for slow detection.
+C: Unbounded delays :: Queues in switches, the OS, the hypervisor and TCP create variable delay. Packet networks choose utilisation over guaranteed latency.
+C: Unreliable clocks :: Time-of-day clocks can jump back through NTP; use them for timestamps. Monotonic clocks measure durations. Ordering events across nodes by wall clock silently loses data.
+C: Clock confidence :: A reading is really an interval. Google's TrueTime exposes it, and Spanner waits out the uncertainty before committing.
+C: Process pauses :: Garbage collection, VM suspension or disk stalls can stop a thread for seconds between checking a lease and using it.
+C: Truth is defined by the majority :: A node cannot trust its own judgement; a quorum decides. Fencing tokens, numbers that increase with every lock grant, let the resource refuse an outdated holder.
+C: System models :: Partially synchronous timing with crash-recovery faults is the realistic model. Safety properties must always hold; liveness may wait for recovery. Byzantine faults, where nodes lie, are usually out of scope inside a data centre.
+P: A timeout means "unknown", never "failed".
+P: Never order events across machines by wall-clock time.
+P: Protect resources with fencing, not only with locks.
+E: Worker A holds a 30-second lease and pauses for 40 seconds. Worker B gets the lease and writes. A wakes, believes it still holds the lease and overwrites. With fencing, B's token 34 has been seen, so A's token 33 is rejected.
+R: Redis-based locks are fine for efficiency (avoiding duplicate work). For correctness, the store must check a fencing token or version.
+R: Use `System.nanoTime()` for elapsed time and `Instant.now()` only for timestamps.
+```java A store that rejects stale lock holders
+final class FencedStore {
+    private long highestToken = -1;
+    private String value;
+
+    synchronized boolean write(long token, String newValue) {
+        if (token < highestToken) return false;    // a newer holder has already written
+        highestToken = token;
+        value = newValue;
+        return true;
+    }
+}
+```
+D: Fencing after a pause
+| Client A -[token 33]-> Long GC pause -> Write rejected
+| Client B -[token 34]-> Write accepted -> Store remembers 34
+K: Partial failure is the defining difficulty of distributed systems.
+K: Time and liveness are guesses; majorities and tokens are facts.
+K: If one machine is enough, use one machine.
+Q: A payment call times out. What do you do? :: The outcome is unknown. Retry with the same idempotency key or query the status by reference. Never treat it as failed and start a new payment.
+Q: Why isn't a distributed lock with TTL enough? :: The holder may pause or its message may be delayed past the TTL, so two clients act. The protected resource must check a monotonic fencing token.
+Q: Safety versus liveness? :: Safety: nothing bad ever happens, such as two leaders in one term. Liveness: something good eventually happens, such as a request completing. Algorithms must keep safety even when the network misbehaves.
+N: Lost request, slow node and lost reply look identical.
+N: Monotonic clock for durations.
+N: Lease + pause = need for fencing.
+# 9 | Consistency and Consensus
+S: The best way to build fault-tolerant systems is to find general abstractions with strong guarantees and rely on them. This chapter studies linearizability, ordering and causality, and consensus, and shows that many practical problems are consensus in disguise.
+C: Linearizability :: The system behaves as if there were one copy and every operation took effect atomically at some instant. Once a read returns the new value, all later reads do too. It is a recency guarantee on single objects, unlike serializability, which is about transactions.
+C: Where it matters :: Leader election, uniqueness constraints and cross-channel dependencies, such as a queue message that arrives before the file it refers to has replicated.
+C: Cost and CAP :: When the network is partitioned, choose linearizable or available. Even without faults, linearizability is slow, which is why many systems drop it. CAP is narrow and often misused.
+C: Causality :: Weaker than linearizability: concurrent operations are unordered, but effects come after causes. It is the strongest model that need not slow down under network delay.
+C: Lamport timestamps and total order broadcast :: Lamport timestamps give a total order consistent with causality, but only after collecting all operations, so they cannot decide uniqueness now. Total order broadcast delivers the same messages in the same order everywhere and is equivalent to consensus.
+C: Two-phase commit :: Prepare, then commit. After voting yes a participant is in doubt until the coordinator speaks. If the coordinator dies, locks are held. XA transactions suffer from this.
+C: Fault-tolerant consensus :: Raft, Paxos, Zab and Viewstamped Replication guarantee agreement, integrity, validity and termination with a working majority. They use epochs: a leader is unique within an epoch, and two overlapping quorums protect decisions.
+C: Coordination services :: ZooKeeper and etcd hold small, slow-changing data and provide linearizable operations, total order, failure detection and notifications.
+P: Ask which guarantee each feature needs, and pay only for that.
+P: 2PC is not fault-tolerant consensus.
+P: Don't write your own consensus; use a proven service.
+E: Two users claim the username "nk" at once. Lamport timestamps can say later who was first, but the service must answer now. Appending both claims to one totally ordered log and accepting the first gives a definite answer.
+R: Kubernetes keeps its state in etcd (Raft); losing the majority makes the control plane read-only, while running pods continue.
+R: Avoid XA across services. Use the outbox pattern and sagas, which trade atomicity for eventual consistency with explicit compensation.
+D: Two-phase commit and its weak point
+| Coordinator -[prepare]-> Participants vote yes -[commit]-> Done
+| Participants vote yes -[coordinator crashes]-> In doubt, locks held
+D: Equivalent problems
+| Linearizable compare-and-set -> Consensus
+| Total order broadcast -> Consensus
+| Leader election with fencing -> Consensus
+K: Linearizability is about recency; serializability is about isolation.
+K: Uniqueness, locks, leader election and atomic commit reduce to consensus.
+K: Consensus needs a majority and costs a round trip.
+Q: Linearizability versus serializability? :: Linearizability: single-object reads and writes appear instantaneous in real-time order. Serializability: multi-object transactions behave as some serial order, not necessarily real time. Both together are strict serializability.
+Q: Explain CAP accurately. :: During a network partition, a replicated register cannot be both linearizable and available on every node. It says nothing about latency, other faults or other consistency models.
+Q: Why is 2PC called blocking? :: A prepared participant cannot decide alone. If the coordinator is lost, it must hold locks until the coordinator's log is recovered.
+N: Strongest to weaker: linearizable, sequential, causal, eventual.
+N: Total order broadcast ≡ consensus.
+N: Majority quorum: 2f + 1 nodes tolerate f failures.
+## Part III. Derived Data
+# 10 | Batch Processing
+S: Part III is about combining systems, where some data is the system of record and the rest is derived from it. Batch jobs take a fixed, immutable input and produce output, with throughput as the measure. The chapter moves from Unix pipes through MapReduce to dataflow engines.
+C: Unix philosophy :: Small tools, a uniform interface (files of text), and logic separated from wiring. Immutable input makes experiments safe.
+C: MapReduce :: Mappers emit key-value pairs, the framework partitions and sorts them, and reducers process all values of one key together. Code moves to the data on a distributed filesystem.
+C: Reduce-side joins :: Sort-merge join: both datasets are mapped by the join key, sorted, and meet in the reducer. General, but costs a full shuffle. Skewed keys need special handling.
+C: Map-side joins :: Broadcast hash join loads a small table into every mapper's memory. Partitioned and merge joins work when inputs are already partitioned the same way.
+C: Output of batch jobs :: Build new immutable files (indexes, key-value stores, features) and swap them in, not write to a live database record by record. Rollback is then trivial.
+C: Beyond MapReduce :: Writing every intermediate result to disk is wasteful. Spark, Flink and Tez treat the workflow as one graph of operators, keep data in memory and recompute lost partitions from lineage.
+C: Graph and iterative processing :: The Pregel model has vertices send messages in rounds until convergence, as in PageRank.
+P: Keep inputs immutable and outputs replaceable, so any job can be rerun.
+P: Bring the computation to the data.
+P: Make operators deterministic, or recovery gives inconsistent results.
+E: Daily reconciliation joins two billion ledger entries with ten thousand branch records. Broadcasting the branch table avoids shuffling the ledger and turns an hour into minutes.
+R: Spark's adaptive execution chooses broadcast joins below a size threshold and splits skewed partitions, which are exactly this chapter's techniques.
+R: Spring Batch follows the same rules at smaller scale: chunked, restartable, idempotent steps.
+```bash The original batch pipeline: top five URLs in an access log
+awk '{print $7}' access.log | sort | uniq -c | sort -rn | head -n 5
+```
+D: MapReduce stages
+| Input files -> Map -[partition and sort by key]-> Shuffle -> Reduce -> Output files
+D: Join choice
+| One side small -> Broadcast hash join
+| Both partitioned alike -> Partitioned or merge join
+| Neither -> Sort-merge join
+K: Human fault tolerance comes from immutable inputs: fix the bug, rerun.
+K: The shuffle is the expensive part.
+K: Dataflow engines win by avoiding needless materialisation.
+Q: How do you deal with a skewed join key? :: Detect hot keys by sampling, spread their records over several reducers at random, and replicate the matching records of the other side to all of those.
+Q: Why build a read-only store in the job instead of writing to production? :: Per-record writes are slow, can overload the database and leave partial results on failure. Bulk files load atomically and roll back by pointing at the old version.
+Q: What does Spark improve over MapReduce? :: Whole-DAG planning, sorting only when needed, in-memory intermediates, no JVM start per task, and lineage-based recovery.
+N: Map → shuffle → reduce.
+N: Broadcast join for small tables.
+N: Derived data can always be rebuilt.
+# 11 | Stream Processing
+S: Streams are batch processing for input that never ends. The chapter covers how events are transported, how databases and streams relate, and how to process events despite awkward time and faults.
+C: Message brokers :: Traditional brokers (AMQP/JMS) deliver, wait for acknowledgement and delete; redelivery can reorder. Good for expensive, independent tasks.
+C: Log-based brokers :: Kafka keeps a partitioned, append-only log. Consumers track offsets, order holds within a partition, and old events can be replayed. Parallelism is limited to the number of partitions, and a slow message blocks those behind it.
+C: Change data capture :: Turn the database's log into a stream so indexes, caches and warehouses follow in the same order. Dual writes from application code race and diverge. Log compaction keeps the latest value per key.
+C: Event sourcing :: Store what happened as immutable events, not the current state. A command is a request that may be refused; an event is a fact. State is the integral of events.
+C: Time :: Event time and processing time differ, and mixing them gives false spikes. Windows are tumbling, hopping, sliding or session. Late events need a policy: drop, or publish a correction.
+C: Stream joins :: Stream-stream (within a window), stream-table (enrich using a local copy kept by CDC) and table-table (maintain a materialised view). All depend on ordering in time.
+C: Fault tolerance :: Microbatching or checkpointing gives exactly-once effects inside the framework. External effects need idempotence or atomic commits.
+P: Capture changes once and derive everything else.
+P: Window by event time.
+P: "Exactly once" really means effectively once through idempotence.
+E: Writing to PostgreSQL and then to Elasticsearch in application code fails when the second write is lost or two updates arrive in different orders. Debezium reads the commit log and gives the index the same order as the database.
+R: The transactional outbox writes the event in the same transaction as the state change, and a relay publishes it to Kafka.
+R: Watch consumer lag: if it exceeds retention, messages are lost silently.
+```java Idempotent consumer: record the event id with the effect
+@Transactional
+public void on(PaymentCompleted event) {
+    int first = jdbc.update("""
+            INSERT INTO processed_event (event_id) VALUES (?)
+            ON CONFLICT DO NOTHING""", event.id());
+    if (first == 0) return;                       // redelivery: the effect is already stored
+    jdbc.update("UPDATE account SET balance = balance + ? WHERE id = ?",
+            event.amount(), event.accountId());
+}
+```
+D: One ordered log, many derived views
+| Database -[change log]-> Kafka -> Search index
+| Database -[change log]-> Kafka -> Cache
+| Database -[change log]-> Kafka -> Warehouse
+K: A database's state and a stream of changes are two views of the same thing.
+K: Replay is what makes logs powerful.
+K: Time is the hardest part of stream processing.
+Q: Kafka or RabbitMQ? :: Kafka for ordered, high-volume, replayable streams with several consumers. RabbitMQ for per-message work queues with complex routing, slow tasks and individual acknowledgement.
+Q: Why are dual writes wrong? :: There is no shared ordering or atomicity. A race can leave each store with a different final value, and a partial failure leaves them permanently apart.
+Q: How do you handle late events? :: Use watermarks to decide when a window is probably complete, allow a lateness period, then emit corrections or send stragglers to a side output, and measure how many.
+N: Log = offsets + replay; queue = ack + delete.
+N: CDC/outbox beats dual writes.
+N: Joins: stream-stream, stream-table, table-table.
+# 12 | The Future of Data Systems
+S: The last chapter gives the author's opinion on how to combine everything so far. Applications could be built as flows of derived data around an ordered log, with correctness checked end to end, and engineers must consider the ethical effects of the data they collect.
+C: Data integration :: No single tool fits all uses. Decide the system of record and derive the others through a deterministic log, not distributed transactions.
+C: Batch and stream unified :: Reprocessing history lets you evolve a view gradually, old and new side by side. One engine that both replays and processes live data avoids maintaining the logic twice, as the lambda architecture did.
+C: Unbundling the database :: Indexes, caches and materialised views are database features spread across an organisation. Federated reads unify queries; unbundled writes unify change propagation.
+C: Write path and read path :: Every cache or index moves work from read time to write time. Extending the write path to clients gives live-updating interfaces.
+C: The end-to-end argument :: Duplicate suppression in TCP or the broker is not enough. Only an identifier generated at the origin and checked at the destination makes the whole operation effectively once.
+C: Timeliness and integrity :: Timeliness violations are temporary; integrity violations are permanent corruption. Integrity matters more, and it can be preserved without coordination by using immutable events, deterministic derivation and request ids.
+C: Trust, but verify :: Hardware and software do corrupt data. Audit continuously rather than assume.
+C: Doing the right thing :: Predictive systems can reinforce bias and leave people without appeal. Data about people deserves consent, minimal retention and respect.
+P: Integrity first, timeliness second.
+P: Carry an operation id from the user to the database.
+P: Consider the consequences for the people in the data.
+E: A user double-clicks Pay. TCP deduplicates packets and the broker deduplicates sends, but these are two separate requests. A request id created when the form is rendered, with a unique constraint in the ledger, stops the second.
+R: Uniqueness checks can be done by routing all claims for a value to one log partition and processing them in order.
+R: Loosely interpreted constraints are normal in business: overselling is handled by an apology and a refund, which may cost less than global coordination.
+```sql The end-to-end check lives next to the data
+CREATE TABLE payment_request (
+    request_id  uuid PRIMARY KEY,          -- generated by the client, once per intent
+    from_acct   bigint NOT NULL,
+    to_acct     bigint NOT NULL,
+    amount      numeric(18,2) NOT NULL CHECK (amount > 0),
+    created_at  timestamptz NOT NULL DEFAULT now()
+);
+```
+D: Request id from end to end
+| Browser -[request id]-> API -[request id]-> Log -[request id]-> Ledger unique constraint
+K: A log-centred design keeps derived systems consistent without distributed transactions.
+K: Lower-level guarantees do not remove the need for an end-to-end check.
+K: Technical ability to collect data is not a justification.
+Q: Timeliness versus integrity? :: Timeliness means users see an up-to-date state; violations heal with time. Integrity means no loss or corruption; violations need repair. A card statement may lag a day but must never be wrong.
+Q: What is the end-to-end argument in practice? :: Some properties can only be fully ensured with the help of the endpoints. For duplicates, that means an idempotency key made by the client and enforced by the final store.
+Q: What problem does "unbundling the database" describe? :: Keeping several specialised stores in step. The proposal is a reliable ordered change log between them, in place of ad hoc dual writes.
+N: System of record vs derived data.
+N: Work moves between write path and read path.
+N: Request id + unique constraint = end-to-end idempotence.

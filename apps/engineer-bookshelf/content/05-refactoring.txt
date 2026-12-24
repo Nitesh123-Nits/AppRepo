@@ -1,0 +1,403 @@
+@id refactoring
+@title Refactoring
+@subtitle Improving the Design of Existing Code
+@authors Martin Fowler, with Kent Beck
+@edition 2nd edition, 2018
+@count 12
+@color #7a1f22
+@source https://www.oreilly.com/library/view/refactoring-improving-the/9780134757681
+@about A worked example, the principles, the smells, and a catalogue of small behaviour-preserving steps. The book uses JavaScript; the examples here use Java.
+# 1 | Refactoring: A First Example
+S: The book starts with a complete example: a program that prints a bill for a theatre company. It works, but a new output format and new pricing rules are coming, and its structure makes both hard to add.
+S: In many tiny steps, with tests after each, Fowler splits calculation from formatting and replaces conditional pricing with polymorphism. After that, adding features is easy.
+C: Preparatory refactoring :: When adding a feature is awkward because of the structure, first refactor so that it is easy, then add it.
+C: Tests first :: Before any change, have a solid, self-checking test suite.
+C: Decompose the function :: Extract the amount calculation, then remove temporary variables by replacing them with queries, which makes further extraction simple.
+C: Split phase :: One phase calculates a data structure, the other renders it. Plain text and HTML now share the calculation.
+C: Polymorphic calculators :: The switch on play type becomes subclasses created by a factory function.
+C: Small steps :: Each step compiles, passes tests and is committed. If one fails, revert and take a smaller step.
+P: Make the change easy, then make the easy change.
+P: Leave the codebase healthier than you found it.
+E: An invoice method mixes GST calculation with string building. To add a PDF, first extract `InvoiceData calculate(order)` and `String renderText(InvoiceData)`. The PDF renderer is then a new function with no copied logic.
+R: The calculate/render split is the same as separating a service result from its controller or serializer.
+R: Looping twice over the same data after a refactoring rarely matters. Clean first, measure, then tune.
+```java Split phase: calculate, then render
+record StatementLine(String play, int seats, long amountPaise) {}
+record Statement(String customer, List<StatementLine> lines) {
+    long totalPaise() { return lines.stream().mapToLong(StatementLine::amountPaise).sum(); }
+}
+
+static String renderText(Statement s) {
+    StringBuilder out = new StringBuilder("Statement for " + s.customer() + "\n");
+    for (StatementLine line : s.lines())
+        out.append("  %s: %.2f (%d seats)%n".formatted(line.play(), line.amountPaise() / 100.0, line.seats()));
+    return out.append("Total: %.2f".formatted(s.totalPaise() / 100.0)).toString();
+}
+```
+D: Shape before and after
+| Order -> One function that calculates and prints
+| Order -> Calculate -> Statement data -> Text renderer
+| Statement data -> HTML renderer
+K: The rhythm (small change, test, commit) is the skill.
+K: Good code is judged by how easy it is to change.
+Q: When do you refactor before adding a feature? :: When the feature would need duplicated code or edits in several places. I restructure in a separate commit until the feature is one local change.
+Q: Doesn't splitting loops harm performance? :: Usually insignificantly. Clear code is easier to profile and tune, and the few hot spots can be optimised later with evidence.
+N: Extract Function, Replace Temp with Query, Split Phase, Polymorphism.
+N: Compile–test–commit.
+# 2 | Principles in Refactoring
+S: This chapter defines terms and gives the reasons, times and problems of refactoring. As a noun, a refactoring is a change to internal structure that makes software easier to understand and cheaper to modify without changing observable behaviour.
+C: Two hats :: Either you add function or you refactor. Know which hat you are wearing at each moment.
+C: Why refactor :: It improves design, makes code easier to understand, helps to find bugs and speeds up programming (the design stamina hypothesis).
+C: When :: Preparatory, comprehension, litter-pickup, planned, long-term and during review. The rule of three: the third time you do something similar, refactor.
+C: When not to :: If you need not understand or change the code, or if a rewrite is easier.
+C: Problems :: Perceived slowdown of features, code ownership, long-lived branches, missing tests, legacy code and databases (use expand and contract).
+C: YAGNI :: Build for current needs and refactor when needs change, instead of adding speculative flexibility.
+C: Performance :: Write clear code, then profile, since most time is spent in a small part of the code.
+P: Refactoring is economic: it lets us add function faster.
+P: Integrate at least daily; refactoring and long branches conflict.
+E: Renaming a published method: add the new name, have the old one delegate, mark it deprecated, migrate callers, then delete. No moment breaks anyone.
+R: Don't ask for "a refactoring sprint". Include it in the estimate of the feature that needs it.
+R: OpenRewrite automates refactorings such as Spring Boot upgrades across many repositories.
+D: Two hats
+| Add function -> New tests, new behaviour
+| Refactor -> Same tests, same behaviour, better structure
+D: Expand and contract for a column
+| Add new column -> Write both -> Backfill -> Read new -> Drop old
+K: If behaviour changes, it isn't refactoring.
+K: Self-testing code, continuous integration and refactoring support each other.
+Q: How do you justify refactoring to a manager? :: By outcome: this area causes a third of our defects and makes each change take a week; two days of restructuring now make the next three features shorter. Small refactorings need no permission; they're part of the work.
+Q: How do you refactor a database schema with no downtime? :: Parallel change: expand with the new structure, dual write, backfill, switch reads, stop old writes, contract in a later release, each reversible.
+Q: Refactoring versus performance optimisation? :: Both keep behaviour. Refactoring aims at understanding and may slow code; optimisation aims at speed and may make it harder to read.
+N: Behaviour preserved.
+N: Rule of three.
+N: Preparatory, comprehension, litter-pickup.
+# 3 | Bad Smells in Code
+S: Knowing how to refactor does not tell you when. Fowler and Beck offer smells: signs that indicate possible trouble, each pointing to likely refactorings. They need judgement and not metrics.
+C: Naming and size :: Mysterious name, long function, long parameter list, large class. When you feel the need to comment, extract a function named after the intention.
+C: Duplication and change :: Duplicated code. Divergent change: one module changes for several reasons. Shotgun surgery: one change touches many modules.
+C: Data :: Global data, mutable data, data clumps (values always together) and primitive obsession (strings for money or phone numbers).
+C: Misplaced behaviour :: Feature envy, message chains, middle man and insider trading (modules sharing secrets).
+C: Control flow :: Repeated switches, and loops where a pipeline is clearer.
+C: Excess :: Lazy element, speculative generality, temporary field.
+C: Class relationships :: Alternative classes with different interfaces, data class, refused bequest.
+C: Comments :: Often a deodorant covering another smell.
+P: If it stinks, change it.
+P: Use smells to start a conversation, not to end one.
+E: Every method takes `startDate, endDate`. That clump becomes a `DateRange`, which soon attracts `contains` and `overlaps`, code that was repeated elsewhere.
+R: Shotgun surgery across services is the sign of a distributed monolith: one feature needs five deployments.
+R: Primitive obsession causes real incidents, such as passing arguments of the same type in the wrong order. Small types let the compiler catch it.
+```java Curing primitive obsession and a data clump
+record DateRange(LocalDate start, LocalDate end) {
+    DateRange {
+        if (end.isBefore(start)) throw new IllegalArgumentException("end before start");
+    }
+    boolean contains(LocalDate day) { return !day.isBefore(start) && !day.isAfter(end); }
+    boolean overlaps(DateRange other) { return contains(other.start) || other.contains(start); }
+}
+```
+D: Smell to refactoring
+| Long function -> Extract Function
+| Data clump -> Introduce Parameter Object
+| Repeated switches -> Replace Conditional with Polymorphism
+| Shotgun surgery -> Move Function, Combine Functions into Class
+| Speculative generality -> Collapse Hierarchy, Inline Function
+K: Smells are hints with suggested cures.
+K: Divergent change and shotgun surgery are opposite failures of grouping.
+Q: Divergent change versus shotgun surgery? :: Divergent change: one module is modified for many different reasons, so split it. Shotgun surgery: one reason modifies many modules, so gather the logic.
+Q: Is a data class always bad? :: No. Immutable records used as results or messages between phases are good. It smells when mutable fields are manipulated in detail by other classes that should own the behaviour.
+N: 24 smells in the 2nd edition.
+N: Primitive obsession → small types.
+N: Comments may be deodorant.
+# 4 | Building Tests
+S: Refactoring needs a solid suite of tests that check themselves and run fast. The chapter builds a few tests for a small production-planning model and shows how to think about what to test.
+C: Self-testing code :: Tests decide pass or fail without a person reading output. They reveal a bug within minutes of its creation, when it is cheapest to fix.
+C: Write tests at the start :: The best time is before the feature, which also makes you think about the interface.
+C: Fixture :: Give each test a fresh fixture, because shared mutable fixtures cause tests to interfere.
+C: Risk-driven testing :: Test what could break. Don't test trivial accessors. An incomplete suite that is run is better than a complete one that is not.
+C: Probe the boundaries :: Empty collections, zero, negatives and invalid input. Ask what the domain says should happen.
+C: See it fail :: Make each test fail at least once, to be sure it tests something.
+P: When you get a bug report, begin by writing a test that exposes it.
+P: Run the tests frequently, at least every few minutes for the code you touch.
+E: A shortfall calculation is tested with normal, zero and negative demand. The negative case raises a question about the domain nobody had asked.
+R: Coverage shows untested code but not test quality. Your confidence to refactor is the real measure.
+R: In Spring, prefer plain unit tests and test slices for daily speed, and run full-context tests in CI.
+```java Fresh fixture and boundary probing
+class ProvinceTest {
+    private Province province;
+
+    @BeforeEach
+    void freshFixture() { province = Province.withDemand(30).producing(25); }
+
+    @Test void shortfall() { assertEquals(5, province.shortfall()); }
+
+    @Test void zeroDemandGivesSurplus() {
+        province.setDemand(0);
+        assertEquals(-25, province.shortfall());
+    }
+}
+```
+D: Bug report to safe fix
+| Bug report -> Failing test -> Fix -> Suite green -> Commit
+K: Tests make refactoring possible and pay for themselves without it.
+K: Think where the risk is and test there.
+Q: How many tests are enough? :: Enough that I rarely get bugs in production and am confident to change code. If I spend more time changing tests than code, I may have too many or badly focused ones.
+Q: Why is a shared fixture risky? :: Mutation in one test changes another's outcome, so failures depend on order. Immutable shared data is acceptable.
+N: Fresh fixture per test.
+N: Boundaries + bug-driven tests.
+N: Fail once on purpose.
+# 5 | Introducing the Catalog
+S: This brief chapter explains how the catalogue is organised so that you can use it as a reference. Each entry has a name, a sketch, a motivation, mechanics and examples.
+C: Name :: Builds a vocabulary for discussion. Some have aliases, and many differ from the first edition.
+C: Sketch :: A small code picture, to remind you what the refactoring does.
+C: Motivation :: Why you might do it, and when you should not.
+C: Mechanics :: Terse steps, as small as is safe. Skilled people combine steps, then return to smaller ones when something breaks.
+C: Examples :: Deliberately simple, to show the mechanics.
+C: Selection :: The catalogue covers the refactorings the author finds most useful, not all possible ones. Inverses are often listed separately.
+P: Learn the names; they carry intent in reviews.
+P: Follow the mechanics when the code is risky.
+E: "Can we do Split Phase here?" in a review replaces a paragraph of explanation.
+R: IDE menus use the same names: Extract Method, Inline, Change Signature, Pull Members Up. Learn their shortcuts, because the automated version is safer than hand editing.
+R: The full list is also online at refactoring.com/catalog, a convenient link for review comments.
+D: Anatomy of an entry
+| Name -> Sketch -> Motivation -> Mechanics -> Example
+K: It is a reference, not something to read in order.
+K: The value is in small, safe mechanics.
+Q: How do you use a refactoring catalogue? :: Identify the smell, pick a named refactoring, check its motivation, follow the steps with the IDE where possible, and test after each.
+Q: Why do many refactorings come in inverse pairs? :: The right direction depends on context. Extract or Inline Function, Hide Delegate or Remove Middle Man: design is a balance, not a ratchet.
+N: Name, sketch, motivation, mechanics, example.
+N: Inverse pairs exist.
+# 6 | A First Set of Refactorings
+S: The most used refactorings: extracting and inlining, naming, changing signatures, and grouping functions and data into higher-level pieces.
+C: Extract Function / Inline Function :: Extract when you must work out what a fragment does: name it by intention, not mechanism. Inline when the body is as clear as the name.
+C: Extract Variable / Inline Variable :: Name part of a complex expression, or remove a name that adds nothing.
+C: Change Function Declaration :: Rename or alter parameters. Simple mechanics: change all at once. Migration mechanics: extract a new function, forward the old one and move callers gradually.
+C: Encapsulate Variable :: Route access through functions before moving or monitoring widely used data. Vital for mutable data with a wide scope.
+C: Rename Variable :: Matters more as scope grows.
+C: Introduce Parameter Object :: Replace a data clump with one object that can later gain behaviour.
+C: Combine Functions into Class / into Transform :: Group functions over the same data. Use a class if the source data can change; a transform that adds derived fields suits read-only data.
+C: Split Phase :: Separate code doing two different things in sequence, with an intermediate data structure.
+P: Separate intention from implementation.
+P: Use migration mechanics for published interfaces.
+E: A command-line tool parses arguments, counts orders and prints. Split Phase gives `parse`, `count` and `print`, and only the middle one needs thorough tests.
+R: Migration mechanics are how you evolve a public REST or library API: add the new operation, delegate from the old, deprecate, remove.
+R: Encapsulating a widely used config map behind methods lets you later add caching or a remote source without touching callers.
+```java Change Function Declaration by migration
+/** @deprecated use {@link #reserve(ReservationRequest)}; removed in 4.0 */
+@Deprecated(since = "3.2", forRemoval = true)
+public Reservation reserve(long customerId, long roomId, LocalDate from, LocalDate to) {
+    return reserve(new ReservationRequest(customerId, roomId, new DateRange(from, to), false));
+}
+
+public Reservation reserve(ReservationRequest request) {
+    return repository.save(Reservation.from(request));
+}
+```
+D: Migration mechanics
+| Extract new function -> Old delegates to new -> Move callers one by one -> Delete old
+K: Extraction with a good name is the most valuable single refactoring.
+K: Grouping data is the first step towards a better model.
+Q: How long should a fragment be before extraction? :: Length isn't the test. If it takes effort to see what it does, extract it and name the what, even for one line.
+Q: Class or transform for derived values? :: Class when the source may be updated, since a transform stores derived data that goes stale. A transform is fine for immutable input.
+N: Extract/Inline Function and Variable.
+N: Change Declaration: simple or migration.
+N: Encapsulate before you move.
+# 7 | Encapsulation
+S: The best criterion for dividing a system into modules is the secrets each hides. These refactorings hide data structures, implementation choices and class connections.
+C: Encapsulate Record :: Replace a raw map or record with an object, so stored and derived values look alike and fields can be renamed.
+C: Encapsulate Collection :: Never let callers modify an internal collection. Provide `add` and `remove`, and return a copy or read-only view.
+C: Replace Primitive with Object :: Give a simple value its own type once it has behaviour such as formatting or comparison.
+C: Replace Temp with Query :: Turn a computed temp into a method, which eases extracting functions.
+C: Extract Class / Inline Class :: Split a class with a coherent subset of data and methods; merge one that no longer earns its place.
+C: Hide Delegate / Remove Middle Man :: Add a forwarding method so clients needn't know the delegate, or remove forwarding when there is too much of it.
+C: Substitute Algorithm :: Replace the whole body with a clearer algorithm, once the function is small and tested.
+P: Hide what is likely to change.
+P: The right amount of delegation shifts; adjust in either direction.
+E: `course.getStudents().add(s)` bypasses the capacity check. `course.enrol(s)` with a read-only `students()` makes the rule unavoidable.
+R: JPA entities that expose their mutable lists allow invariants to be broken anywhere. Provide intention-named methods on the aggregate.
+R: Value objects such as Money, Pan or MobileNumber validate once at creation, so the interior code needs no checks.
+```java Encapsulate Collection
+public final class Course {
+    private final int capacity;
+    private final Set<Student> students = new LinkedHashSet<>();
+
+    public Course(int capacity) { this.capacity = capacity; }
+
+    public void enrol(Student student) {
+        if (students.size() >= capacity) throw new CourseFullException();
+        students.add(student);
+    }
+
+    public Set<Student> students() { return Collections.unmodifiableSet(students); }
+}
+```
+D: Hide Delegate
+| Client -> Person -> Department -> Manager
+| Client -> Person.manager()
+K: Modules are defined by their secrets.
+K: Small value types are inexpensive and pay back repeatedly.
+Q: Copy or unmodifiable view? :: A view is cheap and reflects later changes; a copy is a stable snapshot and safe across threads. Choose one convention and state it.
+Q: When is Hide Delegate harmful? :: When the host class fills with forwarding methods and becomes a middle man. Then let clients talk to the delegate directly.
+N: Encapsulate record, collection, primitive.
+N: Extract ↔ Inline Class.
+N: Hide Delegate ↔ Remove Middle Man.
+# 8 | Moving Features
+S: Good modularity means related elements are together, and our understanding of what is related improves over time. These refactorings move functions, fields and statements to better places.
+C: Move Function :: Move to the context it refers to most. Consider who calls it, what it calls and which data it uses.
+C: Move Field :: Data structures are the key to a good program. Move a field when records are always passed together or one change updates several.
+C: Move Statements into Function / to Callers :: Bring in code that is always repeated with a call; push out behaviour that must now vary between callers.
+C: Replace Inline Code with Function Call :: Use the existing function, often from a library.
+C: Slide Statements :: Put related code together, usually before extraction. Check for interference and side effects.
+C: Split Loop :: One loop, one job. This allows each to be extracted.
+C: Replace Loop with Pipeline :: Filter, map and reduce read from top to bottom.
+C: Remove Dead Code :: Delete it; version control remembers.
+P: Put things together that change together.
+P: Split loops first; optimise later if measurement says so.
+E: A loop computes total salary and youngest age. Splitting gives two loops, which become `totalSalary()` and `youngestAge()`, each one line as a stream.
+R: Feature envy in Spring services, where a service manipulates every field of an entity, is often solved by moving the rule into the entity or a domain service.
+R: Remove unused endpoints by first logging calls for a while, then returning 410, then deleting.
+```java Split Loop, then Replace Loop with Pipeline
+static BigDecimal totalSalary(List<Employee> people) {
+    return people.stream().map(Employee::salary).reduce(BigDecimal.ZERO, BigDecimal::add);
+}
+
+static OptionalInt youngestAge(List<Employee> people) {
+    return people.stream().mapToInt(Employee::age).min();
+}
+```
+D: Usual sequence
+| Slide Statements -> Split Loop -> Extract Function -> Replace Loop with Pipeline
+K: Location is a design decision you may revise cheaply.
+K: Deleting code is one of the best refactorings.
+Q: How do you decide where a function belongs? :: By the data it uses most, its callers and what changes with it. If uncertain, choose one and see how it feels; moving again is easy.
+Q: Streams or loops? :: Streams for clear filter-map-reduce chains. Loops when there are several results, early exits, checked exceptions or tricky state.
+N: Move Function, Move Field.
+N: One loop, one job.
+N: Dead code: delete.
+# 9 | Organizing Data
+S: Data structures shape programs. This short chapter fixes variables that do two jobs, unclear field names, duplicated derived data, and confusion between values and references.
+C: Split Variable :: A variable assigned twice for different purposes should be two variables, each final. Loop and accumulator variables are exceptions.
+C: Rename Field :: Field names help understanding widely, so change them as knowledge improves. Encapsulate the record first if it is widely used.
+C: Replace Derived Variable with Query :: Mutable data is a major source of trouble. Compute what can be computed, instead of keeping it in sync.
+C: Change Reference to Value :: Make an inner object immutable and compare it by content. Values are easy to reason about and share.
+C: Change Value to Reference :: When many copies represent one real entity that can be updated, keep a single shared instance, usually through a repository.
+P: Minimise mutable data and its scope.
+P: One variable, one purpose.
+E: A `production` total updated whenever an adjustment is added drifts when one code path forgets. Summing adjustments on demand cannot drift.
+R: Stored counters (order totals, balances) are sometimes necessary for speed. Then update them atomically with the source rows and reconcile regularly.
+R: Value and reference map to DDD's value object and entity: `Money` is a value, `Customer` is an entity with identity.
+```java A derived value that can never be stale
+public final class ProductionPlan {
+    private final List<Adjustment> adjustments = new ArrayList<>();
+
+    public void apply(Adjustment adjustment) { adjustments.add(adjustment); }
+
+    public int production() { return adjustments.stream().mapToInt(Adjustment::amount).sum(); }
+}
+```
+D: Value or reference?
+| Equality by content, no updates shared -> Value object
+| One identity, updates seen by all -> Reference via repository
+K: Every stored derived value is a consistency obligation.
+K: Immutability removes whole groups of bugs.
+Q: When do you store derived data? :: When computing it is measurably too slow. Then define the source of truth, update both in one transaction or by events, and check for drift.
+Q: Value object versus entity? :: A value is defined by its attributes, is immutable and interchangeable. An entity has identity that persists as attributes change.
+N: Split Variable; Rename Field.
+N: Query > stored derived value.
+N: Value ↔ Reference.
+# 10 | Simplifying Conditional Logic
+S: Much of a program's power, and complexity, lies in conditionals. These refactorings name conditions, flatten nesting, use polymorphism and remove repeated special-case checks.
+C: Decompose Conditional :: Extract the condition and each branch into functions named by intention.
+C: Consolidate Conditional Expression :: Combine checks with the same result into one, then extract it. Not if the checks are really independent.
+C: Replace Nested Conditional with Guard Clauses :: If one leg is unusual, check it and return early. If both are normal, use if-else.
+C: Replace Conditional with Polymorphism :: For repeated switches on a type, or a base case with variants. Don't replace every conditional.
+C: Introduce Special Case :: Many callers check for the same value (unknown customer, null). Return an object with the common behaviour; also called Null Object.
+C: Introduce Assertion :: State an assumption that must be true. For programmer errors, not for validating input.
+P: Show the main path clearly.
+P: Use polymorphism where variation repeats, not everywhere.
+E: Three levels of `if` around a payroll calculation become three guard clauses and one plain final line, which is the normal case.
+R: The Strategy pattern with Spring-injected implementations keyed by type replaces a growing switch on payment method.
+R: A special case such as `GuestCustomer` with default discount and name removes null checks from templates and services.
+```java Guard clauses expose the normal path
+static BigDecimal payout(Employee employee) {
+    if (employee.isSeparated()) return BigDecimal.ZERO;
+    if (employee.isRetired()) return employee.pension();
+    if (employee.isOnUnpaidLeave()) return BigDecimal.ZERO;
+
+    return employee.basic().add(employee.allowances()).subtract(employee.deductions());
+}
+```
+D: Choosing a refactoring
+| Complex condition -> Decompose Conditional
+| Unusual cases nested -> Guard clauses
+| Same switch in many places -> Polymorphism
+| Same null check in many places -> Special Case
+K: Name conditions and return early.
+K: A repeated switch means a type is missing.
+Q: When is a switch better than polymorphism? :: When it occurs once, when the operations change more than the types, or with sealed types where the compiler checks exhaustiveness.
+Q: What is the Null Object risk? :: It can hide a real error by behaving quietly. Use it when "absent" has defined domain behaviour, not to avoid a crash.
+N: Guard clauses for unusual cases.
+N: Special Case = Null Object generalised.
+N: Assertions state assumptions.
+# 11 | Refactoring APIs
+S: Modules and functions are the building blocks; APIs are the joints. These refactorings give clear interfaces: no mixed query and update, no flags, sensible parameters and controlled construction.
+C: Separate Query from Modifier :: A function that returns a value should have no observable side effects.
+C: Parameterize Function / Remove Flag Argument :: Merge functions differing only by a literal; split functions controlled by a literal boolean.
+C: Preserve Whole Object :: Pass the object in place of several values taken from it, unless you don't want the dependency.
+C: Replace Parameter with Query / Query with Parameter :: Drop a parameter the function can determine itself. Or pass in a value to remove an awkward dependency and make the function pure.
+C: Remove Setting Method :: If a field shouldn't change after construction, have no setter.
+C: Replace Constructor with Factory Function :: Factories can have good names and return subtypes or cached instances.
+C: Replace Function with Command / Command with Function :: An object can offer undo, staged setup and decomposition, but costs complexity, so prefer functions.
+P: Make side effects visible in the interface.
+P: Prefer referentially transparent functions where practical.
+E: `priceFor(order)` reads the system clock for seasonal prices, so tests fail in December. Passing the date in, a query replaced by a parameter, makes it deterministic.
+R: Inject `Clock` or pass `Instant` from the edge of the system. The service core becomes pure and simple to test.
+R: Static factories such as `Money.ofPaise(…)` and `Money.ofRupees(…)` prevent unit mistakes that a constructor with a number invites.
+```java Replace Query with Parameter
+// Before: hidden dependency on time
+boolean isExpired() { return LocalDate.now().isAfter(validUntil); }
+
+// After: pure and testable
+boolean isExpiredOn(LocalDate day) { return day.isAfter(validUntil); }
+```
+D: Purity moves impurity outwards
+| Controller -[reads clock]-> Service -[passes date]-> Pure pricing function
+K: A clear interface tells callers what may change.
+K: Move non-determinism to the edges.
+Q: Why is command-query separation useful? :: Queries can be called, cached, reordered and tested freely. Mixed functions force callers to think about how often they are called.
+Q: Trade-off between passing the whole object or its fields? :: The object shortens signatures and survives new needs, but couples to its type. Fields keep independence but may form a data clump.
+N: Query ≠ modifier.
+N: No flag arguments.
+N: Clock and randomness as parameters.
+# 12 | Dealing with Inheritance
+S: Inheritance is useful and easily misused. The last chapter moves features up and down a hierarchy, creates and removes subclasses, and replaces inheritance with delegation when it gets in the way.
+C: Pull Up Method, Field, Constructor Body :: Remove duplication between subclasses. If methods are similar but not identical, first parameterise them or form a template method.
+C: Push Down Method, Field :: Move features used by only one subclass out of the parent.
+C: Replace Type Code with Subclasses / Remove Subclass :: Subclass when a type code drives conditional behaviour or has fields valid for some values only; collapse when the subclass does too little.
+C: Extract Superclass / Collapse Hierarchy :: Group common features when found; merge a parent and child that no longer differ.
+C: Replace Subclass with Delegate :: Inheritance can vary along one axis only and couples tightly. Delegation (State or Strategy) allows several axes and run-time change.
+C: Replace Superclass with Delegate :: If not every operation of the parent makes sense on the child, as with a stack extending a list, hold it as a field.
+P: Prefer inheritance first if it fits, and refactor to delegation when it causes friction.
+P: Subclasses must be true subtypes.
+E: A `Booking` has a `PremiumBooking` subclass. Then bookings must be upgradeable while they exist, and can also be group or single. Premium behaviour moves to a delegate, which can be attached at any time.
+R: `java.util.Stack` extends `Vector`, so callers can insert in the middle. It's the standard example of a superclass that should have been a delegate.
+R: Framework base classes such as `BaseService<T>` grow into this problem. Composition through injected collaborators ages better.
+```java Replace Superclass with Delegate
+public final class LifoStack<T> {
+    private final Deque<T> items = new ArrayDeque<>();     // held, not inherited
+
+    public void push(T item) { items.push(item); }
+    public T pop() { return items.pop(); }
+    public boolean isEmpty() { return items.isEmpty(); }
+}
+```
+D: Inheritance or delegation?
+| One axis of variation, true subtype -> Inheritance
+| Several axes or run-time change -> Delegate
+| Only some parent operations apply -> Delegate
+K: Inheritance can be used once per class, so spend it carefully.
+K: Moving between inheritance and delegation is a normal refactoring.
+Q: "Favour composition over inheritance": what does Fowler add? :: That inheritance is not forbidden. It's simple and useful at first, and can be replaced by a delegate later if a second axis or change over time appears.
+Q: How does Liskov substitution relate? :: If callers must check for a specific subclass, or the subclass refuses parent operations, it's not a subtype, and delegation is right.
+N: Pull Up ↔ Push Down.
+N: Subclass ↔ Delegate.
+N: Stack is not a List.

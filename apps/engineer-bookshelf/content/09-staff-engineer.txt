@@ -1,0 +1,517 @@
+@id staff-engineer
+@title Staff Engineer
+@subtitle Leadership beyond the management track
+@authors Will Larson
+@edition 1st edition, 2021
+@count 26
+@color #56635f
+@source https://lethain.com/static/blog/staffeng/staffeng-2020-12-16.pdf
+@about What Staff-plus engineers do, how to operate at that level, and how to reach the title. The book has unnumbered guides; they're numbered here for navigation.
+## Overview
+# 1 | Staff engineer archetypes
+S: "Staff engineer" means different jobs in different companies. Larson describes four recurring archetypes, so that you can recognise which one your company needs and which gives you energy.
+C: Tech Lead :: Guides the approach and execution of one team, or a small group of teams. Works closely with a manager. The most common form and the usual first Staff role.
+C: Architect :: Responsible for direction, quality and approach in a critical area, combining deep technical knowledge, user needs and organisational leadership.
+C: Solver :: Goes deep into hard problems and finds a path, moving from one hot spot to another as leadership requires.
+C: Right Hand :: Extends an executive's attention, borrowing their scope and authority to run complex organisations. Rare, and found in very large companies.
+C: Choosing :: Company size and culture determine which exist. Ask which type of work leaves you energised over years.
+P: Know which archetype the role in front of you really is.
+P: Fit with your energy matters more than prestige.
+E: Someone who loves deep investigation takes a Tech Lead position and spends days on planning and alignment. They're not failing; they're a Solver in the wrong role.
+R: Ask in interviews: "Who are your Staff engineers, and what did each do last quarter?" The answers reveal the archetypes.
+R: For a backend engineer, the Tech Lead path is usually the most available, while platform or reliability groups create Architect and Solver openings.
+D: Four archetypes by scope
+| Tech Lead -> One team or a cluster
+| Architect -> A technical area
+| Solver -> The current hardest problem
+| Right Hand -> An executive's whole organisation
+K: One title, four quite different jobs.
+K: Tech Lead is the common entry.
+Q: Which Staff archetype are you? :: Answer from evidence: name two pieces of work you led, the scope and what energised you, then link this to the role's needs.
+Q: How does a Solver differ from an Architect? :: The Architect owns an area for the long term. The Solver moves between problems and leaves when each is contained.
+N: Tech Lead, Architect, Solver, Right Hand.
+N: Company shape decides availability.
+# 2 | What do Staff engineers actually do?
+S: Day-to-day work varies by archetype, but some activities are common: setting technical direction, mentorship and sponsorship, giving engineering perspective to decisions, exploration, and being "glue". Coding continues, though usually less.
+C: Setting technical direction :: Like a product manager for technology: understand and solve the organisation's real technical needs, not your favourite ones.
+C: Mentorship and sponsorship :: Growing engineers around you has more long-term impact than your own code. Sponsorship means spending your influence to get others opportunities.
+C: Engineering perspective :: Being in the room when decisions are made quickly, and representing the engineering view.
+C: Exploration :: Investigating ambiguous but important possibilities on the company's behalf.
+C: Being glue :: The needed, often invisible, work that keeps a team moving and shipping (Tanya Reilly's term).
+C: Slower feedback :: Results take months, which can feel like less achievement than closing tickets.
+P: Your impact is measured through others and over longer periods.
+P: Do glue work deliberately and make it visible.
+E: A week might hold one design review, two mentoring talks, a strategy draft, an incident review and half a day of code. None looks large; together they change what the group does.
+R: Keep a log of outcomes, such as "clarified ownership of refunds, unblocked two teams". You'll need it for reviews and for your own motivation.
+R: If only one person does the glue, share it and recognise it, or that person's promotion will suffer.
+D: Where Staff time goes
+| Direction -> Better technical choices
+| Mentoring and sponsorship -> Stronger engineers
+| Glue and perspective -> Work that ships
+K: The job is leverage, not volume of code.
+K: Long feedback loops need other sources of satisfaction.
+Q: How much should a Staff engineer code? :: Enough to understand the reality of the systems and keep credibility. The amount varies with archetype; coding shouldn't block a team's critical path.
+Q: Mentorship versus sponsorship? :: Mentors give advice. Sponsors use their reputation to create chances, such as recommending someone to lead a project.
+N: Direction, mentoring, perspective, exploration, glue.
+N: Feedback takes months, so log outcomes.
+# 3 | Does the title even matter?
+S: Titles are flawed, yet a Staff title has practical effects. Larson lists three benefits: less need to prove yourself, access to the room, and higher pay, along with access to interesting work, while warning that the title does not fix every problem.
+C: Informal gauge of seniority :: You spend less energy proving yourself, and this matters most for people whose competence is questioned unfairly.
+C: Being in the room :: The title makes early involvement in decisions more likely, though not certain.
+C: Compensation :: At many companies pay rises notably at this level.
+C: Interesting work :: Partly true. You gain influence over what is done, but you also must take the work the company needs.
+C: What it doesn't do :: It doesn't give you authority to order, or time to do only what you like.
+P: Pursue the title for concrete reasons you can name.
+P: Work that gives you energy should outrank status.
+E: An engineer is consulted after decisions are final. With the title, she's included in quarterly planning and prevents a duplicated platform. The change is access, not skill.
+R: Before a two-year push, write what you want: pay, scope, recognition or work type. There may be a faster route to it.
+R: Compare levels across companies by scope and pay band, since the same title differs widely.
+D: What the title changes
+| Title -> Less proving -> More attention for work
+| Title -> Room access -> Earlier influence
+| Title -> Pay band -> Compensation
+K: Titles reduce friction; they don't replace influence.
+K: Those facing bias gain most from formal recognition.
+Q: Why do you want a Staff role? :: Give reasons tied to impact, such as working on cross-team problems you already handle informally, with an example, rather than status alone.
+Q: Would you accept a lower title for a better job? :: Weigh scope, pay, learning and growth path. A title is one factor, and a dependable promotion process may outweigh it.
+N: Proof, room, pay.
+N: Not a cure-all.
+## Operating at Staff
+# 4 | Work on what matters
+S: As your career continues, time for work gets scarcer, so pace and choice matter more than hours. This guide lists traps to avoid and places where Staff effort has a high return.
+C: Avoid snacking :: Easy, low-impact work feels good but teaches little. High-impact easy work gets done quickly, so the rest is hard. Be honest about how you split time.
+C: Stop preening :: Low-impact, high-visibility work. Some companies reward it, but it doesn't grow you.
+C: Stop chasing ghosts :: New senior people sometimes push a large effort based on their previous company's problems. First understand this one.
+C: Existential issues :: If the company is at risk, work there first.
+C: Work where there's room and attention :: Important work which leadership cares about, but that isn't already crowded.
+C: Foster growth, edit, finish things :: Hiring and developing people, making small changes that rescue a project's course, and helping stuck work to finish.
+C: What only you can do :: Work that won't happen without your particular skills.
+P: Spend your effort where impact is high and others aren't already working.
+P: Projects create value only when finished.
+E: A migration is 80% complete for a year. A Staff engineer spends three weeks on the last blockers and removes the old system, saving two teams' maintenance. No one would have been assigned it.
+R: Mark last month's tasks by impact and effort. If most are low-impact and easy, you're snacking.
+R: On joining, wait before a big proposal. Interview teams for a month and see what hurts.
+D: Impact and effort
+| High impact, easy -> Already done
+| High impact, hard -> Your work
+| Low impact, easy -> Snacking
+| Low impact, visible -> Preening
+K: Direction of effort matters more than hours.
+K: Finishing is an underused form of leverage.
+Q: How do you decide what to work on? :: Company risk first, then areas with leadership attention and room, checked against what only I can contribute. I can also say what I stopped doing.
+Q: How do you handle many requests? :: Ask for the outcome desired, compare with current priorities, redirect to someone who would grow from it, and decline clearly with a reason.
+N: Snacking, preening, ghosts.
+N: Existential → room + attention → finish.
+# 5 | Writing engineering strategy
+S: Strategies and visions are often thought mysterious. Larson's recipe is bottom-up: write five design documents, find the similarities and make a strategy; write five strategies, project them forward and make a vision. Both should be dull and useful.
+C: Design documents :: Describe decisions and trade-offs in specific projects. Write them for work that several future projects will use, or that affects users significantly. Start from the problem, keep the template simple, and gather input together but write alone.
+C: Strategy :: Diagnosis, guiding policies and coherent actions, following Rumelt. It guides trade-offs and explains the reasoning. If a strategy is good, it's opinionated.
+C: Vision :: What the future looks like in two to three years if strategies work. Ambitious but credible, one or two pages, detailed enough to align.
+C: Write until you disagree :: Begin where there's actual controversy, and show the evidence.
+P: Write five, then synthesise.
+P: Good strategy is boring and answers real recurring questions.
+E: Five design documents each argue about which database to use. The strategy says: "PostgreSQL by default; exceptions need a stated access pattern it can't serve." That argument now takes minutes.
+R: Test a strategy by whether it lets a team say no without asking you. If any choice agrees with it, it isn't a strategy.
+R: Put strategies in the repository beside ADRs, with a date for review.
+D: From documents to vision
+| Five design documents -> Common decisions -> Strategy -> Five strategies -> Project forward -> Vision
+K: Strategy is extracted from actual decisions, not invented.
+K: Specific and opinionated beats inspiring and vague.
+Q: How would you create a technical strategy? :: Collect recent design decisions and recurrent disputes, write the diagnosis with evidence, propose few policies with trade-offs, test it on a current project, and revise with the teams.
+Q: What makes a strategy bad? :: Goals presented as strategy, no diagnosis, no trade-off, or statements nobody could disagree with.
+N: 5 docs → strategy; 5 strategies → vision.
+N: Diagnosis, policies, actions.
+# 6 | Managing technical quality
+S: Technical quality is never finished, and low quality is not automatically a crisis: it reflects trade-offs that changed. Larson offers a ladder of measures from cheap to expensive, to be climbed only as far as needed.
+C: Hot spots :: Start by fixing the few places causing immediate trouble, instead of a process change for all.
+C: Best practices :: Adopt a small number, one at a time, with evidence. Good first ones: version control, trunk-based development, CI, production observability, small atomic changes.
+C: Leverage points :: Places where extra investment preserves quality over time: interfaces, stateful systems and data models.
+C: Technical vectors :: Align teams' choices in one direction through strategy, tooling, training, and shared platforms.
+C: Measure technical quality :: Define it precisely, such as share of typed code, test speed or public interfaces.
+C: Quality team and programme :: A small group, then an organisation-wide programme with a sponsor, metrics, tooling and reviews.
+P: Use the lightest solution that works; move on only when it fails.
+P: Process rolled out by decree and not adoption usually fails.
+E: 70% of incidents come from two services. Fixing them costs six weeks. A company-wide quality programme would take a year and wouldn't have reached them first.
+R: Automate nudges: show each team its own slow builds or outdated dependencies with an action, not only a central dashboard.
+R: Do the interface and data model carefully, even in a hurry. Implementation behind them can be improved later.
+D: The quality ladder
+| Hot spots -> Best practices -> Leverage points -> Technical vectors -> Measurement -> Quality team -> Quality programme
+K: Quality work is a system to maintain, not a project.
+K: Interfaces, state and data models deserve extra care.
+Q: Leadership says "our quality is bad". What do you do? :: Ask which outcomes hurt, find the hot spots with incident and change data, fix those, and only then consider wider practice changes, with a measure.
+Q: What are leverage points? :: Interfaces, stateful systems and data models, because mistakes there are expensive to change later and affect many others.
+N: Cheap first.
+N: Interfaces, state, data models.
+# 7 | Stay aligned with authority
+S: Staff engineers rely on organisational authority lent to them by a sponsor, usually their manager or an executive. Staying aligned means keeping their trust; without it, you lose the ability to act.
+C: Borrowed authority :: Your title gives some influence, but wider authority belongs to someone who trusts you to use it well.
+C: Never surprise your manager :: Surprises reduce trust. Tell them early, especially of bad news and controversy.
+C: Don't let them surprise you :: Ask about priorities and what they hear; don't rely on them to remember.
+C: Feed them context :: Bring information about what's really happening, as useful input and not as complaints.
+C: Values may differ :: You can disagree in private and influence. Repeated public opposition ends the arrangement.
+P: Trust is what your authority is made of.
+P: Influence before the decision, support after it.
+E: You find that a major launch will miss its performance target. You tell the director the same day with two options, before the review meeting, not during it.
+R: Send a short weekly note: progress, risks, decisions needed. Five minutes prevents most surprises.
+R: When you become a skip-level's partner, keep your direct manager informed as well.
+D: How the arrangement holds
+| Sponsor lends authority -> You act within shared values -> No surprises -> More trust -> Wider authority
+K: Alignment isn't obedience; it's predictability plus honest input.
+K: Misalignment with leadership costs more than technical mistakes.
+Q: You strongly disagree with your director. What now? :: Raise it privately with evidence and an alternative, understand their constraints, then commit once decided. If it conflicts with ethics or safety, escalate openly.
+Q: How do you keep a sponsor informed without burdening them? :: Short, regular, structured updates with exceptions first, and an agreement about which matters need immediate contact.
+N: No surprises, both ways.
+N: Feed context upward.
+# 8 | To lead, you have to follow
+S: Effective leaders spend time following other leaders. If you're only comfortable when setting the direction, you'll block others and use up your influence. Supporting others' leadership develops the whole organisation.
+C: Leadership versus management :: Management is a profession with a role; leadership is an approach anyone can take: having a clear sense of how things should be, and willing to act to close the gap.
+C: Vision alone is not enough :: Seeing the gap without acting is visionary; acting without a view is only busy.
+C: Give support quickly :: When others lead towards improvement, back them clearly and early. Give feedback in private.
+C: Separate blocking from optional feedback :: State whether a comment must be settled or is a suggestion.
+C: Better, not perfect :: Accept another's approach if it moves in a good direction, though it isn't what you'd do.
+P: Leading everything yourself limits everyone, including you.
+P: Make it easy for others to lead well.
+E: A colleague proposes an observability standard that's 80% of what you'd have written. You endorse it publicly, offer to migrate your service first, and give two improvements in private.
+R: Prefix review comments: "blocking", "suggestion", "question". Authors then know what stands between them and approval.
+R: If nobody has led anything important near you for a quarter, you may be the obstacle.
+D: Leading by following
+| Someone else leads -> Quick public support -> Private feedback -> They succeed -> They support you later
+K: Following is an active leadership skill.
+K: Your approval speed affects others' willingness to lead.
+Q: Describe a time you followed someone else's lead. :: Name the initiative, how you disagreed with details, how you supported adoption, and the result for them and the company.
+Q: How do you give critical feedback on a peer's proposal? :: Privately and early, with the goal acknowledged, one or two points that matter, and a clear statement of whether these are blocking.
+N: Sense of gap + action.
+N: Blocking vs optional feedback.
+# 9 | Learn to never be wrong
+S: The title is ironic. Senior people who must be right in each discussion damage the group. Better to treat conversations as a way to find understanding together, so that nobody has to be proven wrong.
+C: Listen through questions :: Ask good questions with a genuine wish to understand. Three good questions before giving your view.
+C: Define the purpose :: When a discussion drifts, restate what it's meant to decide, or whether the needed people are present.
+C: Read the room :: If people are far from agreement, don't force a decision. Gather in a smaller group, or give it more time.
+C: Handling the difficult person :: Someone who refuses consensus or won't compromise. Include someone they can't be hostile to, or invest heavily in aligning before the meeting.
+C: Collaborate, don't debate :: Bring ideas to be shaped, not defended.
+P: Aim to leave with a shared answer, not with a victory.
+P: Prepare alignment before contentious meetings.
+E: Rather than "that won't scale", you ask "what load are we designing for?". The answer, 50 requests a second, shows the simple design is right.
+R: In design reviews, summarise the other's position to their satisfaction before giving yours.
+R: Remote groups need this more: a written question reads as criticism, so state your intention.
+D: A better discussion
+| Ask to understand -> Restate purpose -> Shared view of constraints -> Joint answer
+K: Being right is less useful than the group becoming right.
+K: Most conflict is best settled before the meeting.
+Q: How do you handle disagreement on architecture? :: Agree on goals and constraints first, find which assumption differs, test it with data or a spike, and if undecided use the agreed decision maker.
+Q: Someone senior keeps blocking. What do you do? :: Meet privately to understand their concern, include it if valid, align with key people in advance, and escalate jointly only if needed.
+N: Three questions first.
+N: Purpose, room, alignment.
+# 10 | Create space for others
+S: An organisation that depends on you is fragile. Long-term success comes from developing the others who will do what you do now. This guide covers discussions, decisions and work.
+C: In discussions :: Shift contribution from yourself to others: ask questions, bring in those who haven't spoken, take notes, and notice who should be there and isn't.
+C: In decisions :: Write the reasoning down, share early drafts, and don't make your personal style the standard. Separate what matters from preference.
+C: Sponsoring work :: Give important projects to others, with support and room to do it their own way. If you'd do it the best, that's exactly the work which grows someone.
+C: Measure yourself :: How often did others make the decision or lead the critical project?
+P: If you always do the important work, no one else can learn to.
+P: Make your thinking visible so that others can use it without you.
+E: You're asked to lead a payment gateway replacement. You propose a senior engineer, agree to review weekly, present her as the lead and join only when asked. She delivers in her own way.
+R: When asked a question in public, let the owner of that area answer, even if you know it.
+R: Track the last five critical projects by leader's name. The same name repeated is a risk.
+D: Growing a successor
+| Do it together -> They lead, you review -> They lead, you're available -> They sponsor someone else
+K: Your replacement is part of your job.
+K: Sponsorship means accepting a different approach.
+Q: How do you grow senior engineers? :: Give real ownership of ambiguous, visible work, agree on checkpoints, make my reasoning explicit in reviews, and give credit publicly.
+Q: Isn't delegating critical work risky? :: Reduce the risk by checkpoints, reversible steps and early warning signs. The greater risk is a group in which only one person can do it.
+N: Discussions, decisions, sponsorship.
+N: Different ≠ worse.
+# 11 | Build a network of peers
+S: Staff roles can be lonely, with few people in the same position nearby. A network of peers gives honest feedback, comparison and support that your own company may not be able to give.
+C: Why it matters :: Few role models exist internally, and a manager may never have held your role. Peers offer perspective and candour.
+C: Be visible :: Writing, speaking and participating in communities make you easy to find.
+C: Internal networks :: At larger companies, start a Staff-plus group or regular chat.
+C: Ambient networks :: Following people's writing and talks is a one-way way to learn that still helps.
+C: What didn't work :: Networking events and approaching strangers for abstract mentorship rarely turn into lasting relations. Learning together does.
+P: Build relationships before you need them.
+P: Contribute first.
+E: Four engineers from different companies hold a monthly call, each bringing one problem. When one faces a reorganisation, she already has three people who know her situation.
+R: Answering questions in an open-source project you use, or writing about problems you solved, builds a network with little social effort.
+R: Protect confidential information: discuss patterns, not company details.
+D: Ways to build
+| Write or speak -> People find you -> Conversations -> Peer group
+| Work together -> Trust -> Long-term peers
+K: Peers replace the role models you lack.
+K: Small, regular contact is worth more than many contacts.
+Q: How do you keep learning at a senior level? :: Name a peer group, writers you follow, and something you changed as a result.
+Q: How do you ask someone senior for help? :: A specific question that shows preparation, respects their time and can be answered in a few minutes, followed by what happened.
+N: Internal, external, ambient.
+N: Learn together > networking events.
+# 12 | Present to executives
+S: Executives are used to reality being presented for them quickly in a form they can use. Miscommunication often comes from structure, not content. Put the conclusion first and prepare to follow their questions.
+C: Why it's hard :: They have limited time and a preferred way of taking in information. Meetings go well if you adapt, not if you insist on finishing the slides.
+C: SCQA :: Situation, complication, question, answer, an opening paragraph that gives the context and main point.
+C: Minto pyramid :: The answer first, then grouped supporting arguments, ordered by importance.
+C: Prepare :: Get feedback from someone who knows the audience, and tell key people beforehand.
+C: Mistakes :: Fighting feedback, avoiding responsibility for problems, bringing a question without an answer, academic-style presentations, and fixing on your preferred result.
+P: Lead with the conclusion.
+P: Aim to learn and align, not to win.
+E: "Payments fail about 2% of the time in peak hours (S). Volume doubles in October (C). How do we handle it? (Q) Two engineers for six weeks to add queueing and a second provider (A)."
+R: Write a one-page document even if you'll present slides. Many executives read it first and go directly to questions.
+R: If they jump ahead, go with them. You can return to your order later, or never.
+D: SCQA
+| Situation -> Complication -> Question -> Answer -> Supporting arguments
+K: Structure is a courtesy to a busy reader.
+K: Feedback from executives is information about what they value.
+Q: Explain a technical investment to a CFO. :: Give the business consequence, the cost and the choice in the first two sentences, with numbers and confidence levels, and leave implementation to an appendix.
+Q: An executive rejects your proposal. What next? :: Ask what would need to be true, restate their concern, agree a next step, and don't argue in the room.
+N: Answer first.
+N: SCQA + Minto.
+## Getting the title where you are
+# 13 | Promotion packets
+S: Many companies promote through a written packet. Even if yours doesn't, writing one early shows where the gaps are and lets you direct your work. Start long before you hope to be promoted.
+C: Template :: Your Staff project, its goals and results, impact in numbers, glue work, who you have mentored, and who will support you.
+C: Process :: Answer the template, wait a few days, edit, ask trusted peers to review, share with your manager, and schedule repeat reviews.
+C: Gaps as a plan :: The empty sections tell you what to work on next.
+C: Partner with your manager :: Make the goal explicit. Your manager can't help towards something you haven't stated, and may need to look for opportunities.
+P: Write the packet before you need it.
+P: Quantify impact in business terms.
+E: The first draft has strong technical delivery, no evidence of cross-team influence and a missing sponsor. For six months the plan is one cross-team project and regular contact with a director.
+R: Write each achievement as problem, action, result: "Reduced settlement failures from 1.8% to 0.2% (about 400 tickets a month) by redesigning retries".
+R: Keep the document live, adding evidence monthly. A year later you won't remember.
+D: Using a packet as a plan
+| Draft packet -> Find gaps -> Agree plan with manager -> Do the work -> Update -> Submit
+K: The packet is a tool for direction as well as an application.
+K: Managers are partners, not judges, in this process.
+Q: How would you show Staff-level impact on a résumé? :: Two or three outcomes with scope (teams, traffic, money), your specific role, and evidence that others now work differently because of it.
+Q: Your manager says "just keep doing well". Response? :: Share a draft packet, ask which sections would be challenged, and agree on concrete evidence and a time to review.
+N: Problem → action → result.
+N: Gaps = roadmap.
+# 14 | Find your sponsor
+S: Promotions to Staff rarely happen without someone in the room who argues for you. That sponsor, usually your manager or their manager, must be activated by you with clear and reasonable requests.
+C: Why sponsors matter :: Senior roles are limited, decisions are made in groups, and someone with influence must spend it on you.
+C: Activate them :: Sponsors have many people to think of. Tell them your goal, give them evidence, and make it easy.
+C: Ask well :: Bring the packet, ask what's missing and whether they'd support it. Listen to hesitation.
+C: If your manager can't :: They may lack influence or time. Build a relationship with the skip-level, openly.
+P: Don't assume that good work is noticed; tell your sponsor.
+P: A sponsor's caution is useful data.
+E: Your manager supports you but is new. She suggests that the director see your migration review. You present it, and he now has direct evidence when promotions are discussed.
+R: Help your sponsor's goals. Those whose work solves a leader's visible problem are easy to argue for.
+R: If two managers in a row can't say what is missing, the organisation may have no opening at that level.
+D: Activating a sponsor
+| State your goal -> Share evidence -> Ask what's missing -> Close gaps -> Sponsor advocates
+K: Sponsorship is a relationship you maintain.
+K: No sponsor generally means no Staff promotion.
+Q: Mentor or sponsor: which do you need for promotion? :: Both help, but the sponsor is decisive, since they speak when you aren't present.
+Q: How do you find out whether you have a sponsor? :: Ask directly, "If the decision were today, would you put me forward, and what would people object to?"
+N: Goal, evidence, gap.
+N: Manager or skip-level.
+# 15 | Staff projects
+S: A Staff project is one that is difficult and important enough to show you can work at that level. Some companies require one; many Staff engineers were promoted without. Either way, such projects teach a great deal.
+C: What makes one :: Complex and ambiguous, with an undefined problem; many divided stakeholders; and a named bet where failure matters.
+C: It isn't always required :: Many reach Staff through a series of successes, or by joining a new company.
+C: Learning :: Doing one shows gaps in your skills in finding agreement, scoping and leadership.
+C: How they're described :: The problem definition and stakeholder work usually matter more than the technical solution.
+P: Seek a problem whose definition is part of the work.
+P: Do it for the growth; the title may come by another route.
+E: "Improve reliability" is vague. Working with four teams, you define it as failed payments, find 60% come from one integration, and lead its replacement. Defining the problem was half the achievement.
+R: Look for projects that several teams complain about and nobody owns. Those are often Staff projects without a name.
+R: Record how the scope changed and which stakeholders you moved, because that's what reviewers ask about.
+D: Anatomy
+| Ambiguous problem -> Define and scope -> Align stakeholders -> Deliver in steps -> Visible result
+K: Ambiguity, stakeholders and stakes define it.
+K: Technical difficulty alone isn't enough.
+Q: Tell me about your most complex project. :: Begin with the ambiguity and conflicting interests, how you defined success, two key trade-offs, the result in numbers, and what you'd do differently.
+Q: How do you find a Staff-level project? :: Look for cross-team pain, ask leaders what worries them, and propose a small first step which reduces uncertainty.
+N: Ambiguous, contested, important.
+N: Helpful, not always needed.
+# 16 | Get in the room, and stay there
+S: Important decisions are made in particular rooms, and people outside often feel powerless. This guide shows how to be invited, how to remain, and when to leave.
+C: Getting in :: Bring something the room lacks (a perspective), have a sponsor there, make sure the sponsor knows you want to be there, and be seen as aligned with its purpose.
+C: Staying in :: Be concise, prepared and helpful. Don't embarrass your sponsor, be willing to do low-status tasks, and speak clearly at the right level.
+C: Losing the place :: Dominating, representing only yourself, or bringing conflict.
+C: Leaving :: Rooms cost time. If someone else could do as well, give them the place.
+P: Be useful to the room's purpose, not to your own status.
+P: Give up seats you no longer need.
+E: You join the weekly architecture forum as the only one with production support knowledge. You take the notes, and within a month you're asked for your opinion first on operational risk.
+R: Before asking to join, write down what the group decides badly because it lacks your view. That's your case.
+R: Handing your seat to a colleague is one of the strongest forms of sponsorship.
+D: Entry and exit
+| Unique perspective + sponsor -> Invitation -> Useful, brief, reliable -> Trusted -> Hand over the seat
+K: Entry depends on value and sponsorship; staying depends on behaviour.
+K: Not every room is worth the time.
+Q: How do you get included in decisions? :: Show what my perspective adds with one concrete case, ask my sponsor explicitly, and be easy to work with once there.
+Q: What makes someone lose influence in leadership meetings? :: Long speeches, reopening settled decisions, surprises, and arguing for their own team only.
+N: Perspective, sponsor, alignment.
+N: Brief, prepared, humble.
+# 17 | Being visible
+S: In a big company, good work that decision makers don't know about can't help you. Promotion at Staff level often involves people who have never worked with you. Visibility is needed, and there are honest ways to gain it.
+C: Internal visibility :: Write and share long-lived documents, lead company-wide initiatives or meetings, send short status reports, contribute to internal blog and hiring, hold office hours.
+C: Executive visibility :: Be known for one or two things. Pay attention to the few people who influence the decision.
+C: External visibility :: Useful, not required: talks, writing, open source.
+C: Balance :: Visibility without substance is preening. Aim for sharing that would be useful even without a benefit to you.
+P: Share useful work so that the right people can find it.
+P: Visibility supports value; it doesn't replace it.
+E: After an incident you publish a two-page explanation with a reusable checklist. Six teams adopt it. People you've never met now know your name for reliability.
+R: A monthly note on "what changed and why it matters" to interested teams costs an hour and builds a record.
+R: Name contributors when you share results. It's right, and it makes people willing to work with you.
+D: Honest visibility
+| Useful work -> Written so others can reuse it -> Shared where people look -> Recognition for a topic
+K: Visibility is a by-product of being helpful in public.
+K: Decide what you'd like to be known for.
+Q: How do you promote your work without boasting? :: Share what others can use, state results plainly, credit people and let the sponsor amplify it.
+Q: Is external speaking needed? :: No. It helps recruiting and future roles; internal promotion depends more on internal reputation.
+N: Documents, talks, reports.
+N: Known for one thing.
+## Switching companies to get the title
+# 18 | Finding the right company
+S: Many people get the title by changing company, since a new one may value what you have or simply need it. But leaving costs accumulated trust. Decide with care, then look for a company whose values fit your strengths.
+C: Why leave :: Few openings, no sponsor, or your kind of work isn't valued. Some companies always see you as who you were on joining.
+C: Reasons to stay :: Years of trust and context. Consider the timing, finances and visa or family constraints.
+C: Taking a break :: If you can, time off between jobs helps you to choose well.
+C: Choosing :: What does the company value: which archetypes exist, who gets promoted, and how are decisions made? Does your sponsor-to-be have influence?
+C: Meritocracy signals :: Companies that say advancement is purely on merit often fail to see bias.
+P: Pick a place that needs what you're good at.
+P: Leaving for a title is reasonable; leaving to escape rarely is enough.
+E: A reliability specialist at a product-focused start-up isn't valued. At a payments company whose outages make news, the same skill is Staff-level.
+R: Ask: "Tell me about the last two people promoted to Staff, and why." Specific answers are a good sign.
+R: Speak with someone who recently left the team, as well as with those selected for you.
+D: Stay or go
+| Sponsor and opening exist -> Stay and build packet
+| No opening or no recognition -> Look outside -> Check values and archetypes -> Move
+K: The same skills can be worth different levels in different companies.
+K: Trust doesn't transfer; plan for a rebuilding period.
+Q: Why are you leaving? :: Say what you're moving towards: scope, problem type, growth. Stay factual about limits, and don't criticise people.
+Q: What do you ask to judge a Staff role? :: Who are the Staff engineers, what decisions do they own, how is success judged in the first six months, and who would sponsor me?
+N: Values, archetypes, sponsor.
+N: Trust resets on moving.
+# 19 | Interviewing for Staff-plus roles
+S: Interviews for Staff positions vary greatly, and companies are often unsure how to run them. Prepare for the stages, find out the format, and decide in advance what you won't do.
+C: Find out the process :: Ask about each interview's format and what is assessed. A company that can't explain may not know what it wants.
+C: Typical stages :: Project presentation, system design, leadership or stakeholder discussion, coding, and meeting with executives.
+C: Know your conditions :: Some decline certain formats, such as whiteboard algorithms. Decide this early and tell them politely.
+C: Debrief yourself :: After each, write what went well, what was asked and what to improve.
+C: Evaluate them too :: The process shows how they treat senior people and make decisions.
+P: Prepare for the format you'll really have.
+P: Interviewing is a skill apart from the job, so practise it.
+E: You're asked to present a past project for 45 minutes. You prepare context, constraints, two alternatives you rejected, results and a mistake, leaving half the time for questions.
+R: In design interviews at this level, bring up organisational and operational aspects: migration, ownership, cost, failure.
+R: Prepare six stories covering conflict, influence without authority, failure, ambiguity, mentoring and technical depth. Most questions map to one.
+D: Preparation
+| Learn the format -> Prepare stories and project talk -> Practise aloud -> Interview -> Debrief -> Adjust
+K: Breadth, judgement and communication are tested more than speed.
+K: You're choosing them too.
+Q: What differs in a Staff-level system design interview? :: You lead the discussion, question requirements, quantify, explain trade-offs, and cover evolution, operations and team effects, not only boxes.
+Q: Tell me about influencing without authority. :: Describe the parties' differing goals, how you learned them, the common ground or data that moved them, and the result, with credit to others.
+N: Ask for format.
+N: Six stories.
+# 20 | Negotiating your offer
+S: Negotiation at Staff level follows the same basics as at others, with more room, since pay bands are wide and roles are fewer. Know what you want, understand the company's structure, and stay polite and clear.
+C: Start point :: Learn market ranges. Avoid giving a number first unless it helps you.
+C: Whole package :: Base, equity (type, vesting, refreshers), bonus, joining bonus, level, location, start date and scope.
+C: Several offers :: The strongest position. Try to align their timing.
+C: Tell them what would make you accept :: A specific, reasonable request which the recruiter can take to an approver.
+C: Beyond money :: Level, reporting line and first project may affect your future more than a small rise.
+P: The best time to negotiate is after the offer and before acceptance.
+P: Be specific, honest and courteous.
+E: "I'm excited about the role. If the equity can be raised to X, I'm ready to sign this week." It's clear, limited and gives them a reason to act.
+R: Get the level and scope in writing. Correcting a wrong level after joining can take years.
+R: Compare offers over four years with cautious assumptions on equity, especially unlisted shares. This is general information, not financial advice.
+```java Comparing packages over four years, with an equity discount
+record Offer(double base, double annualBonus, double joining, double equityTotal) {
+    double fourYearValue(double equityConfidence) {
+        return 4 * (base + annualBonus) + joining + equityTotal * equityConfidence;
+    }
+}
+```
+D: Negotiation
+| Research -> Offer -> Thank and take time -> One clear request -> Written agreement -> Accept
+K: Level and scope are part of the offer.
+K: Asking politely rarely costs an offer.
+Q: What are your salary expectations? :: "I'd like to understand the level and scope first. What range is budgeted for the role?" If pressed, give a researched range whose lower end you'd accept.
+Q: How do you use a competing offer? :: Truthfully and without threats: say that you prefer this company, state the difference, and what would let you decide.
+N: Level, base, equity, scope.
+N: One specific request.
+## Stories
+# 21 | Fourteen interviews with Staff-plus engineers
+U: This part of the book is a set of personal interviews: Michelle Bu, Ras Kasa Williams, Keavy McMinn, Bert Fan, Katie Sylor-Miller, Ritu Vincent, Rick Boone, Nelson Elhage, Diana Pojar, Dan Na, Joy Ebertz, Damian Schenkelman, Dmitry Petrashko and Stephen Wan. I did not have the interview texts available when these notes were written, so no summary is given: paraphrasing people's personal accounts without the source would risk inventing them. The interviews can be read free at staffeng.com/stories.
+## Resources
+# 22 | Additional resources on Staff-plus engineering
+U: This section of the book is a reading list (articles, talks and books), not a chapter of ideas, so there is nothing to summarise. The current list is at staffeng.com/guides.
+# 23 | Where do Staff-plus engineers fit into the org?
+S: Organisations often place Staff engineers by accident. Reporting lines shape what information, authority and support they have, so choose deliberately.
+C: Reporting to a team's manager :: Usual for Tech Leads. Close to work, but limited view beyond the team.
+C: Reporting higher :: Architects and Right Hands typically report to a director or executive, giving wider scope and context.
+C: Time for direction :: Managers of senior people need time to support them, though less detailed supervision.
+C: Risks :: Too high, and the person loses touch with teams; too low, and their scope and influence shrink.
+C: Ratio :: Too many Staff engineers for the available scope leads to conflict and invented work.
+P: Reporting line should match the scope of the role.
+P: A Staff engineer without a sponsor in their line has little effect.
+E: An engineer sets API standards for eight teams but reports to one team's manager. The other seven see it as that team's opinion. Moving the line to the director solves it.
+R: Judge a role by who you'd report to and what they decide.
+R: Write down the area each Staff engineer covers. Overlaps and gaps become obvious.
+D: Scope and reporting line
+| Team scope -> Engineering manager
+| Area scope -> Director
+| Organisation scope -> VP or CTO
+K: Structure sends a message about authority.
+K: Match scope, sponsor and line.
+Q: Who should an Architect report to? :: Someone responsible for all the teams the architecture covers, so decisions have support and context.
+Q: What if I must report to a team manager with a wide scope? :: Agree on a regular meeting with the director, a written statement of scope, and visible backing for cross-team decisions.
+N: Scope ↔ reporting line.
+N: Wide scope needs a wide sponsor.
+# 24 | Managing Staff-plus engineers
+S: Advice for managers whose reports are Staff-plus. The work moves from supervising tasks to giving context, sponsorship and honest feedback, and partnering on hard problems.
+C: Give scope, not tasks :: Agree on problems and outcomes, and let them choose the way.
+C: Share context early :: They can't align with what they don't know.
+C: Sponsor :: Bring them into rooms, back their decisions, and correct misunderstandings.
+C: Feedback :: Senior people often receive less. Seek it from peers and give it directly.
+C: Watch for :: Isolation, being overloaded with requests, drifting to snacking, and dominating others.
+P: Treat them as partners in running the organisation.
+P: Seniority does not remove the need for feedback.
+E: A manager notices a Staff engineer answers every technical question in meetings. In private she suggests waiting and asking a named colleague. Within weeks others speak.
+R: If you manage up, ask for exactly these: context, scope, access and frank feedback.
+R: Hold quarterly conversations about scope: what to stop, what to hand over, what's next.
+D: The partnership
+| Context and scope -> Autonomy -> Results and new information -> Better decisions by the manager
+K: Context replaces instructions.
+K: Neglect is the most common mistake in managing senior people.
+Q: How do you like to be managed? :: With clear outcomes, early context and candid feedback, plus a way to raise risk quickly.
+Q: How do you judge a Staff engineer's performance? :: By outcomes in their scope, how others grew, quality of decisions over time and feedback from teams, not by code count.
+N: Context, scope, sponsor, feedback.
+N: Common failures: isolation, neglect.
+# 25 | Designing a Staff-plus interview loop
+S: Many loops for senior roles are ordinary ones with harder questions. A good loop starts by defining the role and tests what it needs, consistently and fairly.
+C: Define the need :: Which archetype, which problems, and what success looks like after a year.
+C: Choose signals :: Technical judgement, leadership without authority, communication, and depth in the area.
+C: Choose formats :: Project presentation, design discussion, real scenario on stakeholders, code or architecture review.
+C: Consistency :: Same questions, written rubric, trained interviewers, and independent notes before discussion.
+C: Include people at that level :: Peers can judge what others can't.
+P: Test for the work, not for the interview.
+P: Tell the candidate how they'll be assessed.
+E: To hire a platform Architect, the loop uses a presentation of a past strategy and a review of an actual, simplified design document, in place of two algorithm rounds.
+R: Run the loop with current Staff engineers first. If they fail it, the loop is wrong.
+R: As a candidate, use the loop's design as evidence of how well the role is understood.
+D: Designing the loop
+| Role definition -> Signals -> Formats -> Rubric -> Trial run -> Hire -> Review after six months
+K: Clarity of role comes before choice of questions.
+K: Structured evaluation reduces bias.
+Q: How would you interview a Staff engineer? :: Four sessions: past project deep dive, open-ended design, stakeholder scenario, and working session on code or a document, each with a rubric.
+Q: What signals distinguish Staff from Senior? :: Defining problems, influence beyond the team, thinking about long-term and organisational cost, and growing others.
+N: Role → signal → format → rubric.
+N: Trial the loop on current Staff engineers.
+# 26 | Staff-plus career ladders
+S: A career ladder describes what the company values at each level. For Staff-plus it must allow for different archetypes without becoming vague, and it should be a guide to judgement and not a checklist.
+C: Purpose :: Shared expectations, fair decisions, and guidance for growth.
+C: One or two tracks :: Engineering and management tracks run in parallel, with equal levels.
+C: Describe scope and behaviour :: Impact, influence, technical judgement, and developing others, with examples.
+C: Archetypes :: Wording that only fits a Tech Lead shuts out Solvers and Architects.
+C: Limits :: Detailed ladders tempt people to tick boxes; vague ones hide bias.
+P: Ladders support judgement; they don't replace it.
+P: Leave room for different kinds of impact.
+E: A ladder demands "leads a team of 5+". A Solver whose work saved a failing data migration can't qualify. "Has lasting impact beyond one team" includes both.
+R: Read your company's ladder and compare it with who was really promoted. The second is the true ladder.
+R: Public ladders from other companies help you to describe your scope in common terms.
+D: From ladder to decision
+| Ladder levels -> Evidence in packet -> Calibration discussion -> Decision with reasons
+K: A ladder shows stated values; promotions show actual ones.
+K: Use it to plan, not to argue.
+Q: What separates Senior from Staff on most ladders? :: Scope beyond one team, handling ambiguity, setting direction, and making others more effective.
+Q: How should you use a ladder? :: Assess yourself with evidence, check with your manager, and choose one or two areas for the next half-year.
+N: Impact, influence, judgement, growth of others.
+N: Stated ladder vs actual promotions.

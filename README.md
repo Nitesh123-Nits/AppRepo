@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Engineer's bookshelf
 
-Nineteen apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Twenty apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -26,6 +26,7 @@ A new release is published automatically on every push that changes an app.
 | 🏛️ **Stoa** | A reading library of philosophy for a stronger mind: 128 chapters across eight shelves (the 48-lesson Stoic Course, Stoicism in Depth, Great Philosophies from Socrates to the Gita, People Skills, Politics & Power, Mind & Psychology, Wealth & Success, and In the Moment), 30 thinkers, 165 illustrated quote cards, glossary and reading list. Original illustrations throughout. Offline, no account. Android + web |
 | 🎨 **Chromora** | Color palette discovery and design platform: 100+ curated palettes plus an endless deterministic library across 18 categories, a 15-mode palette generator with locking, undo/redo and shortcuts, WCAG contrast checker, live preview on 8 design templates, gradient studio, image-to-palette, color detail pages, favorites and shareable collections, and export to CSS, SCSS, Tailwind, JSON, JS, PNG, SVG and PDF. Local-first, no account. Android + web |
 | 🎯 **Offer Ready** | Interview preparation for senior Java backend roles at top product and financial companies: pattern-based DSA (30 patterns, Top 50/Top 75 with Java solutions), Core Java and concurrency, Spring Boot, microservices, 25 LLD and 25 HLD problems, databases, cloud/DevOps, AI engineering, 25 production incident scenarios, behavioral structures, 18 company paths, daily plan, spaced repetition, weak-area analysis and mock interviews. Optional Spring Boot backend (`java/offer-ready`) for sync and an AI interviewer. Android + web |
+| 📚 **Engineer's bookshelf** | Chapter-by-chapter study notes for 20 software engineering books: summary, concepts, examples, tested code, flow diagrams, takeaways, interview Q&A and revision points for 350 chapters, with search, bookmarks and progress. React + TypeScript web app, native Kotlin/Compose Android app, optional Spring Boot + PostgreSQL sync. [Details](apps/engineer-bookshelf/README.md). Android + web |
 
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
