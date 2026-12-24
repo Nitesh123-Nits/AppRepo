@@ -1,0 +1,603 @@
+@id philosophy-software-design
+@title A Philosophy of Software Design
+@subtitle Managing complexity through deep modules
+@authors John Ousterhout
+@edition 2nd edition, 2021
+@count 22
+@color #2b7fa3
+@source https://yingang.github.io/aposd2e-zh/en/ch21.html
+@about A short, opinionated book on one subject: how to reduce complexity in software.
+# 1 | Introduction
+S: Writing software is limited mainly by our ability to understand the systems we create. As programs grow, complexity accumulates and slows every change. Good design reduces complexity in two ways: remove it, or encapsulate it.
+S: Because software is malleable, design is never finished. It continues through the whole life of a system in small increments, so developers should always look for chances to improve it.
+C: Complexity as the central problem :: Tools help, but only simpler design removes the limit on what we can build.
+C: Two approaches :: Eliminate complexity (simpler code, no special cases) or hide it in modules, so you face only a part at a time.
+C: Incremental development :: The waterfall model fails, since problems appear only in implementation. Agile development leaves room for continuing redesign.
+C: Learning through review :: Reading others' code and noticing red flags is the best way to improve.
+P: Always be thinking about design.
+P: Use red flags as signs that a better design may exist.
+E: Two versions of a retry feature: each caller loops and sleeps, or the client has retry built in with a sensible default. The second hides complexity; the first spreads it.
+R: Add one design question to each review: "Does this change make the system simpler or more complicated overall?"
+R: The book's principles are balance points: each can be overdone.
+D: Two ways to fight complexity
+| Complexity -> Eliminate -> Simpler code
+| Complexity -> Encapsulate -> Modular design
+K: Design is about managing complexity.
+K: It's a continuous activity, not a phase.
+Q: What is software design for, in your view? :: To keep complexity low enough that the system remains easy to understand and change, by removing it or hiding it behind simple interfaces.
+Q: How do you improve at design? :: Review others' code, compare alternatives, note red flags and revisit my own earlier decisions.
+N: Eliminate or encapsulate.
+N: Incremental, never finished.
+# 2 | The Nature of Complexity
+S: Complexity is anything related to the structure of a software system that makes it hard to understand and modify. It's judged by readers more than by writers, and weighted by how often each part is touched.
+C: Weighted definition :: Overall complexity is the sum of each part's complexity times the time developers spend there. Isolating complexity where it's never seen is almost as good as removing it.
+C: Change amplification :: A simple change requires edits in many places.
+C: Cognitive load :: How much must be known to complete a task. Fewer lines aren't always simpler.
+C: Unknown unknowns :: It isn't clear what must be changed or known. The worst symptom, since you only find out through a bug.
+C: Causes: dependencies and obscurity :: Dependencies can't be eliminated, but can be few, simple and obvious. Obscurity is when important information isn't obvious.
+C: Incremental growth :: Complexity comes from hundreds of small decisions, so no single one seems important. Adopt zero tolerance.
+P: Complexity is more apparent to readers than writers.
+P: Sweat the small stuff.
+E: A banner colour is set on each of 40 pages (amplification). Moving it to one variable solves this, but if some pages use a darker shade derived by hand, nobody knows that (unknown unknown).
+R: Unknown unknowns in services: a consumer nobody listed depends on a field you remove. Contract tests and catalogues make this dependency visible.
+R: A clever one-line stream with nested collectors may be shorter and still raise cognitive load.
+D: Causes and symptoms
+| Dependencies -> Change amplification, cognitive load
+| Obscurity -> Unknown unknowns, cognitive load
+K: Three symptoms, two causes.
+K: Small additions are where complexity is won or lost.
+Q: Define complexity and its symptoms. :: Anything in structure that makes the system hard to understand or change: change amplification, cognitive load and unknown unknowns, caused by dependencies and obscurity.
+Q: Which symptom is worst? :: Unknown unknowns, because you can't plan for what you don't know you're missing.
+N: C = Σ part complexity × time spent.
+N: Dependencies + obscurity.
+# 3 | Working Code Isn't Enough
+S: Many developers work tactically: finish the feature as fast as possible. Strategic programming accepts that working code isn't enough, and invests a little all the time in a good design, which pays back within months.
+C: Tactical programming :: Short-sighted: each shortcut adds a bit of complexity, and soon everybody works around the mess. The "tactical tornado" produces code quickly and leaves others to clean up.
+C: Strategic programming :: The primary goal is a great design that also works. Proactive investment (find a simple design, write documentation) and reactive (fix problems when discovered).
+C: How much to invest :: About 10 to 20% of development time, in small pieces.
+C: Start-ups :: They feel pressure most, but bad code slows them soon, and good engineers prefer good code.
+P: Working code isn't enough.
+P: Make continual small investments in design.
+E: Adding a fourth notification channel, a tactical change copies the third. A strategic one spends an extra half day creating a `Channel` interface, and the fifth takes an hour.
+R: Include the investment within feature estimates instead of asking for separate time.
+R: Recognise in reviews those who reduce complexity, not only those who ship most.
+D: Progress over time
+| Tactical -> Fast start -> Slows as complexity grows
+| Strategic -> Slightly slower start -> Steady pace
+K: Technical debt of this kind is mostly never repaid, so avoid it.
+K: 10–20% spread out beats a rewrite.
+Q: How do you balance speed and design? :: Keep the scope small, invest 10–20% where the change occurs, and design interfaces carefully even when the implementation is simple.
+Q: What is a tactical tornado? :: A prolific developer who ships quickly while leaving complexity others must repair. Managers may see a hero; colleagues see the cost.
+N: Tactical vs strategic.
+N: Invest 10–20%.
+# 4 | Modules Should Be Deep
+S: The best modules have powerful functionality and simple interfaces. A module's interface is its cost to the rest of the system, its functionality the benefit. Deep modules hide a lot behind little; shallow ones have interfaces nearly as complicated as what they do.
+C: Interface :: Everything a developer must know to use the module: formal (signatures) and informal (behaviour, order of calls, side effects).
+C: Abstraction :: A simplified view that omits unimportant details. Leaving out something important gives a false abstraction, and including unimportant ones increases load.
+C: Deep modules :: Unix file I/O: five basic calls hide disk layout, caching, permissions and scheduling. Garbage collectors have no interface at all.
+C: Shallow modules :: A method that only wraps one line adds an interface without hiding anything.
+C: Classitis :: The belief that many small classes are good leads to many interfaces and boilerplate. Java's need to wrap `FileInputStream` in `BufferedInputStream` is the example.
+C: Make the common case simple :: Defaults should serve most users with no extra work.
+P: It's more important for a module to have a simple interface than a simple implementation.
+P: Interfaces should make the most common usage as simple as possible.
+E: `cache.get(key, loader)` hides expiry, eviction, single-flight loading and metrics. A cache which exposes these as separate calls makes each user build the same thing, and make mistakes.
+R: Judge a service in the same way: twenty endpoints passing through to tables is shallow. `POST /transfers` hiding limits, ledger and notifications is deep.
+R: This is a direct counterpoint to Clean Code's very small functions. Consider both: extract when the new piece hides something.
+```java Shallow versus deep
+// Shallow: the caller learns a new name and saves nothing
+void addNullValueForAttribute(String attribute) { data.put(attribute, null); }
+
+// Deep: one call hides expiry, eviction, load coalescing and metrics
+interface Cache<K, V> {
+    V get(K key, Function<? super K, ? extends V> loader);
+}
+```
+D: Depth
+| Small interface -> Large functionality -> Deep: high benefit, low cost
+| Large interface -> Little functionality -> Shallow: high cost, low benefit
+K: Interface is cost, functionality is benefit.
+K: Class size is the wrong thing to optimise.
+Q: What is a deep module? Example? :: One with a simple interface and much hidden functionality: `java.util.concurrent.ExecutorService`, a SQL database, or TCP sockets.
+Q: Doesn't a deep module break single responsibility? :: Not if the hidden parts serve one abstraction. Responsibility concerns purpose, not lines.
+N: Depth = functionality ÷ interface.
+N: Classitis is a red flag.
+# 5 | Information Hiding (and Leakage)
+S: The most important technique for deep modules is information hiding: each module contains a few design decisions which don't appear in its interface. Leakage is the opposite, a design decision reflected in several modules.
+C: What to hide :: Data structures, algorithms, file formats, protocols, scheduling, and assumptions about size or environment.
+C: Why it works :: The interface becomes simpler, and changes stay in one module.
+C: Private isn't hiding :: A private field with a getter and setter is exposed just the same.
+C: Information leakage :: If two classes both know a file format, they depend on each other even with no visible link.
+C: Temporal decomposition :: Structuring code by the order of operations (read, modify, write) often makes the same knowledge appear in several classes. Structure by knowledge.
+C: Defaults and partial hiding :: Even if some users need a feature, hiding it from most is valuable.
+C: Don't overdo it :: If information is needed outside, such as tuning parameters, it must be exposed.
+P: Design modules around knowledge, not around the order of tasks.
+P: Provide sensible defaults; do the right thing without being asked.
+E: One class reads an HTTP request and another parses it. But the length is in the header, so the reader must parse as well. Merging both into one class hides the format once.
+R: Shared knowledge of a Redis key format between two services is leakage across processes. Give one of them ownership.
+R: Return `getParameter(name)` in place of the internal `Map`. The representation can change, and callers need less code.
+```java Leakage and its cure
+// Leaks: callers know the map, the missing-value rule and the parsing
+int limit = Integer.parseInt(request.getParams().get("limit"));
+
+// Hides representation and conversion
+int safeLimit = request.intParameter("limit").orElse(50);
+```
+D: Two decompositions
+| By time -> Reader, modifier, writer -> File format known three times
+| By knowledge -> One class for the format -> Known once
+K: Look for one decision reflected in several places.
+K: Hiding within a class matters too: limit where each field is used.
+Q: How do you detect information leakage? :: When one change needs edits in several modules, or two classes use the same constants or format. Merge them or create one that owns it.
+Q: What is temporal decomposition? :: Dividing by execution order rather than by knowledge. It commonly causes leakage, because the same knowledge is needed at different times.
+N: Hide decisions, not only fields.
+N: Red flags: leakage, temporal decomposition, overexposure.
+# 6 | General-Purpose Modules are Deeper
+S: Should a module be special-purpose for today's need, or general for tomorrow's? The answer is "somewhat general-purpose": the functionality serves today's needs, while the interface is general enough to support other uses. Surprisingly, this usually gives simpler interfaces.
+C: Text editor example :: Methods such as `backspace` and `deleteSelection` in the text class tie it to the user interface. `insert(position, text)` and `delete(start, end)` serve all UI operations with less.
+C: Generality hides information :: The text class no longer knows about keys and the UI doesn't know about storage.
+C: Questions to ask :: What is the simplest interface that covers all my current needs? In how many situations will this method be used? Is it easy to use for my current needs?
+C: Push specialisation up or down :: Special-purpose code belongs in the top layers (UI) or lowest (device drivers), with general mechanism in between.
+C: Eliminate special cases :: Design the normal case so that it handles edge cases, such as an always-existing selection that may be empty.
+P: Over-specialisation may be the greatest cause of complexity.
+P: Separate general-purpose code from special-purpose code.
+E: The undo mechanism: a general `History` class manages a list of actions with `undo` and `redo`, while each kind of action (text, selection) implements its own. The general part never changes.
+R: A notification service with `sendLoanApprovedSms` and forty similar endpoints is specialised. `send(template, recipient, data)` is smaller and handles the forty-first.
+R: Don't go too far: a generic engine for unknown future needs is speculative. If current use becomes awkward, it's too general.
+```java General interface, special use on top
+final class TextBuffer {
+    private final StringBuilder text = new StringBuilder();
+    void insert(int position, String s) { text.insert(position, s); }
+    void delete(int start, int end) { text.delete(start, end); }
+}
+
+// The special-purpose layer decides what a key means
+void onBackspace(TextBuffer buffer, int cursor) {
+    if (cursor > 0) buffer.delete(cursor - 1, cursor);
+}
+```
+D: Where special code goes
+| UI: key meanings -> General text API -> Storage
+| Undo actions -> General history mechanism
+K: General interfaces can be simpler than specific ones.
+K: A method used only once is a sign of over-specialisation.
+Q: General-purpose versus YAGNI? :: Implement only present needs, but phrase the interface in general terms. This avoids both speculative code and an interface tied to one caller.
+Q: How do you remove special cases? :: Redefine the state so the normal code covers them: an empty selection instead of no selection, an empty list instead of null.
+N: Somewhat general-purpose.
+N: Three questions.
+N: Specialisation to the edges.
+# 7 | Different Layer, Different Abstraction
+S: In a well-designed system each layer offers a different abstraction from those above and below. If neighbouring layers have similar abstractions, the division of classes is probably wrong.
+C: Pass-through methods :: Methods that only call another with the same signature add interface and no functionality. Fix by exposing the lower class, redistributing work or merging.
+C: When duplicate signatures are fine :: Dispatchers that choose what to call, and several implementations of one interface.
+C: Decorators :: Often shallow, with much boilerplate. First consider adding it to the base class, merging with the use case, or combining with another decorator.
+C: Interface versus implementation :: A class's internal representation should differ from its interface. A text class that stores lines shouldn't have a line-based interface.
+C: Pass-through variables :: A variable handed through a chain of methods which don't use it. Options: shared object, global, or a context object, the last being imperfect but best.
+P: Each layer must earn its place by changing the abstraction.
+P: Every added element must remove more complexity than it brings.
+E: `Controller.getUser → Service.getUser → Manager.getUser → Repository.findById`, all with the same parameters. The service and manager add nothing. Remove one, or give the service real work such as authorisation and mapping.
+R: In layered Spring applications, an empty service layer for simple reads is a deliberate convention at best. Keep it only if it hides something, such as transaction or security.
+R: Correlation ids and tenant ids are pass-through variables. Use a request context (MDC, scoped values) in place of adding a parameter to 40 methods.
+```java A context object in place of pass-through variables
+record RequestContext(String correlationId, String tenantId, Instant deadline) {}
+
+final class PaymentService {
+    Receipt pay(RequestContext context, PaymentRequest request) {
+        return gateway.charge(context, request);     // one stable parameter, however much it later carries
+    }
+
+    private Gateway gateway;
+}
+```
+D: Pass-through fixes
+| A.method -> B.method with same signature -[expose B]-> Caller uses B
+| A.method -> B.method with same signature -[merge]-> One deeper class
+K: Same abstraction in two layers is a red flag.
+K: Contexts solve a real problem but need immutability and discipline.
+Q: Is a service layer that only delegates bad? :: It's a shallow layer with a cost. Keep it if it's expected to hold transaction, security or orchestration, otherwise call the repository directly.
+Q: Alternatives to the decorator pattern? :: Add to the core class if generally useful, merge with the calling use case, extend an existing decorator, or write a separate class.
+N: Red flags: pass-through method, pass-through variable.
+N: Fixes: expose, redistribute, merge.
+# 8 | Pull Complexity Downwards
+S: If complexity can't be avoided, it's better for the module's developer to suffer than all of its users. A simple interface matters more than a simple implementation.
+C: The temptation :: Throwing an exception or adding a configuration parameter passes the problem to someone else.
+C: Configuration parameters :: They let users adjust for their workload, but often users can't determine the right value. Compute it if possible, for example retry intervals from measured response times.
+C: Limits :: Pull down when the complexity relates closely to the module's function, it simplifies much elsewhere, and it simplifies the interface.
+C: Overdoing it :: Pulling UI behaviour into a text class leaks information in the opposite direction.
+P: It's better for a module to have a simple interface than a simple implementation.
+P: Before exporting a parameter, ask whether users can choose better than you.
+E: A client library asks for `retryIntervalMs`. Nobody knows a good value. The library could measure round trips and derive it, as TCP does.
+R: HikariCP, JVM garbage collectors and Kafka clients moved towards good defaults and automatic adjustment, because experience shows few people tune well.
+R: A platform team should absorb certificate rotation, retries and tracing instead of documenting each for 50 teams.
+```java Compute the value instead of asking for it (after TCP's estimator)
+final class AdaptiveTimeout {
+    private double srtt = -1, rttvar;
+
+    synchronized void observe(double rttMs) {
+        if (srtt < 0) { srtt = rttMs; rttvar = rttMs / 2; return; }
+        rttvar = 0.75 * rttvar + 0.25 * Math.abs(srtt - rttMs);
+        srtt = 0.875 * srtt + 0.125 * rttMs;
+    }
+
+    synchronized long timeoutMs() { return srtt < 0 ? 1000 : Math.round(srtt + 4 * rttvar); }
+}
+```
+D: Who bears the cost
+| Parameter exposed -> Every user must decide
+| Handled in module -> One developer decides once
+K: Most modules have more users than developers.
+K: Each configuration option is a little incomplete solution.
+Q: When should you add a configuration parameter? :: When users have knowledge the module can't obtain and the choice matters. Provide a default which suits most.
+Q: How is this different from a god class? :: Only complexity belonging to the module's own abstraction moves down. Unrelated knowledge doesn't.
+N: Suffer once so that others needn't.
+N: Defaults, or better, automatic.
+# 9 | Better Together Or Better Apart?
+S: Should two pieces of functionality be in one place or separate? The aim is to reduce total complexity. Splitting creates more components, more interfaces, separation and sometimes duplication, so smaller isn't automatically better.
+C: Bring together if information is shared :: Such as reading and parsing one format.
+C: Bring together if it simplifies the interface :: Combined modules may do things automatically which users did before.
+C: Bring together to eliminate duplication :: Factor out repeated code, or restructure so that it runs in one place.
+C: Separate general and special purpose :: Mechanism in one module, particular use in another.
+C: Splitting methods :: Split if it gives cleaner abstractions: extract a subtask the reader needn't know of, or divide into two methods each visible to callers. Length alone is no reason.
+C: Conjoined methods :: If you can't understand one without the other, the split was wrong.
+P: Each method should do one thing and do it completely.
+P: Depth is more important than length.
+E: A 60-line method in five clear blocks of related steps reads better than five private methods called once each that share seven variables.
+R: This is the direct disagreement with Clean Code's view of tiny functions. The test: can the extracted part be understood on its own?
+R: The same holds for microservices: two that always change and deploy together are conjoined.
+D: Decision
+| Share information, or used together -> Together
+| General mechanism and special use -> Apart
+| Can't understand one without the other -> Together
+K: Division has costs; count them.
+K: Red flags: repetition, mixed general and special code, conjoined methods.
+Q: How long should a method be? :: As long as it has a simple interface and can be understood in one reading. Split for a cleaner abstraction, not for a line limit.
+Q: When would you merge classes? :: When they share the same knowledge, callers always use both, or merging removes intermediate structures and simplifies the interface.
+N: Together: shared info, simpler interface, no duplication.
+N: Conjoined methods = bad split.
+# 10 | Define Errors Out Of Existence
+S: Exception handling is one of the worst sources of complexity. The best way to reduce it is to define operations so that there's no error to handle. The chapter also covers masking, aggregating and simply crashing.
+C: Why exceptions add complexity :: Handling code is hard to write, rarely executed and hard to test. Classes that throw many exceptions have complex, shallow interfaces.
+C: Define errors away :: Tcl's `unset` throws if the variable is missing; defined as "ensure that it no longer exists", there's no error. Unix lets a file be deleted while open, and Windows refuses.
+C: Java's substring :: Throwing for out-of-range indexes forces checks. Returning the overlap would remove them.
+C: Mask exceptions :: Handle at a low level so higher ones don't know, as TCP resends lost packets.
+C: Exception aggregation :: Handle many with one handler near the top, as a web server does for a request.
+C: Just crash :: For errors that are hard to handle and rare, such as out of memory, stop with information.
+C: Taking it too far :: If callers need to know, such as a lost connection, the exception must be exposed.
+P: The best way to deal with an exception is to have none.
+P: Reduce the number of places that must handle one.
+E: `DELETE /cart/items/42` for an item already removed. Defined as "make sure it's not in the cart", it returns 204, and retries are harmless with no special handling in clients.
+R: Idempotent operations are errors defined out of existence for distributed systems.
+R: A single `@RestControllerAdvice` is aggregation. Dozens of local try-catch blocks doing the same are what it replaces.
+```java Redefined semantics remove the error
+static String clippedSubstring(String s, int start, int end) {
+    int from = Math.max(0, Math.min(start, s.length()));
+    int to = Math.max(from, Math.min(end, s.length()));
+    return s.substring(from, to);          // the overlap, possibly empty; never throws
+}
+```
+D: Four techniques
+| Define away -> No exception exists
+| Mask -> Handled low, unseen above
+| Aggregate -> One handler for many
+| Crash -> Unrecoverable and rare
+K: Change semantics so that normal behaviour covers the edge.
+K: Exceptions are part of the interface, so keep them few.
+Q: Doesn't defining errors away hide bugs? :: It can, if callers would have needed the information. Use it when the caller's goal is satisfied either way, such as deleting something absent.
+Q: Exception masking versus aggregation? :: Masking handles it at the lowest level, where it arises. Aggregation lets it travel up to one general handler. Both reduce the number of handlers.
+N: Define · mask · aggregate · crash.
+N: Idempotent delete.
+# 11 | Design it Twice
+S: Your first idea is unlikely to be the best design. Consider at least two radically different options for each major decision and compare them. It takes little time compared with implementing and improves both the design and your skill.
+C: Different, not variations :: Pick approaches as unlike as possible, even if you think one is worse. You learn from its weakness.
+C: Rough out :: Only the most important methods of each interface are needed.
+C: Compare :: Ease of use for higher-level code, simplicity, generality and efficiency of implementation.
+C: Combine :: The best may be a new design that takes features from several, or shows that none works, and why.
+C: At several levels :: For interfaces, then implementation, and also system structure or user features.
+C: Smart people :: Those used to success with first ideas find this hardest. Large problems are too hard for anyone's first try.
+P: Consider multiple options for each major design decision.
+P: It's no reflection on your ability; the problems are hard.
+E: A text class: line-oriented, character-oriented or range-oriented. Sketching callers for each shows the range version needs the least code above it.
+R: Require an "alternatives considered" section in design documents, with at least one serious option.
+R: AI assistants make generating alternatives inexpensive. Ask for three distinct designs, then judge them yourself.
+D: The practice
+| Problem -> Design A sketch -> Compare
+| Problem -> Design B sketch -> Compare -> Choose or combine
+K: An hour or two spent comparing saves days.
+K: Comparing designs trains your judgement.
+Q: Describe a design where you considered alternatives. :: Name two really different options, criteria, the deciding factor, and what you took from the rejected one.
+Q: When isn't it worth designing twice? :: For small, easily reversed decisions. The effort should match the cost of being wrong.
+N: Two radically different options.
+N: Interface, then implementation.
+# 12 | Why Write Comments? The Four Excuses
+S: Comments are essential to abstraction, yet much code has none. Ousterhout examines four usual excuses and argues that good comments, far from being a failure, make a large improvement to quality.
+C: "Good code is self-documenting" :: Code can't express informal aspects of the interface, such as meaning of results, conditions and rationale. If users must read the implementation, there's no abstraction.
+C: "I don't have time" :: Comments take perhaps 10% of typing time, and pay back soon.
+C: "Comments get out of date" :: Large changes to documentation only follow large changes to code. Reviews catch the rest.
+C: "All the comments I've seen are worthless" :: A solvable problem: learn to write good ones.
+C: Benefit :: Capture what was in the designer's mind and couldn't be represented in code. It lowers cognitive load and unknown unknowns.
+C: A different opinion :: The second edition contrasts this with Clean Code's view that comments are failures.
+P: Comments should capture information that was in the designer's mind but can't be shown in code.
+P: If you must read a method's code to use it, there's no abstraction.
+E: `Duration timeout` doesn't say whether it covers the connection, one read or the full call. One line of comment prevents an incident.
+R: Read the Javadoc of `java.util.concurrent`. Its contracts on memory effects and ordering can't be derived from signatures.
+R: A middle position works in practice: improve names first, then document contracts and reasons, and leave out narration.
+```java Information a signature cannot carry
+/**
+ * Reserves stock for an order.
+ *
+ * Safe to retry: a second call with the same orderId returns the first reservation.
+ * The reservation expires after 15 minutes unless confirmed.
+ *
+ * @throws OutOfStockException if any line cannot be reserved; nothing is reserved in that case
+ */
+Reservation reserve(OrderId orderId, List<OrderLine> lines);
+```
+D: Role of comments in abstraction
+| Interface comment -> Reader understands use -> No need to read the code
+| No comment -> Reader reads the code -> Abstraction lost
+K: Comments are part of the design, not decoration.
+K: Each excuse has a practical answer.
+Q: Comments: necessary or a failure? :: Those explaining what the code already says are a failure. Those giving contracts, units, rationale and constraints are necessary, because code has no place for them.
+Q: How do you keep them current? :: Place them next to the code, avoid duplication, document at the interface and check diffs in review.
+N: Four excuses.
+N: Contract, units, why.
+# 13 | Comments Should Describe Things that Aren't Obvious from the Code
+S: The guiding rule for comments is that they should add something the code doesn't make obvious, by working at a different level of detail: lower for precision, or higher for intuition.
+C: Conventions :: Decide what to comment (each class, class variable and method interface) and the format.
+C: Don't repeat the code :: If someone could write the comment by looking at the next line, it's useless. Use different words from the name.
+C: Lower-level comments add precision :: For variables: units, inclusive or exclusive bounds, meaning of null, who frees resources, invariants. Think nouns, not verbs.
+C: Higher-level comments add intuition :: What is this code trying to do? What's the simplest thing that explains everything in it?
+C: Interface documentation :: Behaviour as seen by callers, arguments, results, side effects, exceptions and preconditions. Not implementation.
+C: Implementation comments :: What and why, not how. Often one before each main block.
+C: Cross-module decisions :: Record in a central place, such as a design notes file, with short references in the code.
+P: Comments augment the code by giving information at a different level of detail.
+P: Keep implementation details out of interface comments.
+E: `// the horizontal padding` above `horizontalPadding` says nothing. "Blank space on each side of the text, in pixels, excluding the border" does.
+R: Document nullability and units, or make them types (`Optional`, `Duration`, `Money`), which is better still.
+R: Cross-service decisions, such as "status codes must also be added in the reporting job", need one known home and a link from each place.
+```java Precision and intuition
+// Precision: what the type cannot say
+/** Offset of the first byte not yet acknowledged; always <= nextOffset. */
+private long ackedOffset;
+
+// Intuition: what the block is for
+// Merge adjacent free ranges so that large allocations can succeed later.
+for (Range r : freeRanges) { coalesce(r); }
+```
+D: Levels of comment
+| Higher level: intent -> Code -> Lower level: precise meaning
+K: Different level or no comment.
+K: Red flag: implementation documentation contaminating the interface.
+Q: What makes a good interface comment? :: A caller can use the method correctly without seeing the body: behaviour, arguments, result, side effects, errors and preconditions.
+Q: How do you document a decision that affects several modules? :: One authoritative place, such as an ADR or design notes, with short pointers from each location.
+N: Lower = precision; higher = intuition.
+N: Interface vs implementation comments.
+# 14 | Choosing Names
+S: Names are a form of documentation and abstraction. A poor one can cause severe bugs: Ousterhout describes six months hunting for one in which `block` meant a file block in some places and a disk block in others.
+C: Create an image :: If someone sees the name alone, how well can they guess what it refers to? Focus on what matters most.
+C: Precision :: `count` is vague; `numActiveIndexlets` isn't. Booleans should be predicates such as `cursorVisible`. Too specific can also be wrong.
+C: Consistency :: Always use the common name for its purpose, never for something else, and keep the purpose narrow so all uses behave alike.
+C: Avoid extra words :: `fileObject` gains nothing over `file`. Don't repeat the class name in its fields.
+C: Different opinion :: Go style prefers very short names. Readability is decided by readers; if they say it's unclear, it is. The greater the distance between declaration and use, the longer the name.
+P: Names should be precise, unambiguous and intuitive.
+P: If it's hard to pick a name, suspect the design.
+E: Fields named `time` in an audit row: event time, received or stored? `occurredAt`, `receivedAt` and `storedAt` can't be confused.
+R: Different types end confusion entirely: `FileBlockId` and `DiskBlockId` wouldn't have compiled when mixed.
+R: Keep a small team glossary for names that cross services, such as customer, account and party.
+```java The compiler prevents the six-month bug
+record FileBlock(long value) {}
+record DiskBlock(long value) {}
+
+byte[] read(DiskBlock block) { return device.read(block.value()); }
+// read(new FileBlock(7));   does not compile
+```
+D: Test of a name
+| See the name alone -> Guess its meaning -[wrong or vague]-> Rename
+| Cannot find a good name -> Reconsider the design
+K: Small naming mistakes add up as complexity does.
+K: Difficulty in naming signals mixed purposes.
+Q: What makes a good variable name? :: Precise, consistent and creating the right picture without its context, with length related to the distance over which it's used.
+Q: Why does consistency matter more than cleverness? :: A reader learns a meaning once and can rely on it everywhere.
+N: Precise + consistent.
+N: Red flags: vague name, hard to pick name.
+# 15 | Write The Comments First
+S: Many delay comments until coding is done, and then write poor ones or none. Writing them first makes them part of the design process: they show whether the abstraction is good before you invest in code.
+C: Delayed comments are bad comments :: By then you've moved on mentally, and forgotten the design reasons, and they just repeat the code.
+C: The approach :: Class interface comment, then comments and signatures for main methods with empty bodies, iterate, then variables, then implementation. Add implementation comments as needed.
+C: A design tool :: If an interface comment must be long or complicated, the method is probably shallow or badly divided.
+C: Early comments are fun :: They record design, the most enjoyable part.
+C: Cost :: The time is much the same, only moved, and the result is better.
+P: Use comments as a design tool.
+P: Long, complicated interface comment = weak abstraction.
+E: You write "Returns the balance, unless the account is frozen, in which case returns the last balance, or null if never calculated". The difficulty of the sentence shows the method needs redesign.
+R: Combine with TDD: comment the contract, write tests from it, then implement. Each checks the others.
+R: Writing the README or API documentation first for a new service is the same idea at a larger scale.
+```java The contract comes first, the body last
+/**
+ * Splits an amount into equal monthly instalments.
+ * The instalments always add up to exactly the original amount; any remainder
+ * in paise is added to the first one.
+ *
+ * @param months at least 1
+ */
+static List<Long> instalments(long amountPaise, int months) {
+    long base = amountPaise / months, extra = amountPaise % months;
+    List<Long> result = new ArrayList<>(Collections.nCopies(months, base));
+    result.set(0, base + extra);
+    return result;
+}
+```
+D: Order of work
+| Class comment -> Method comments and signatures -> Iterate on design -> Variables -> Bodies
+K: A hard comment to write is an early warning.
+K: Writing first costs nothing extra.
+Q: How do comments help with design? :: They force me to describe the abstraction in words. If I can't do that simply, the interface needs work, and I find this before coding.
+Q: Comments first or tests first? :: Both work before code. The comment states the contract; tests check it by example. I write a short contract, then tests.
+N: Interface → signature → body.
+N: Red flag: hard to describe.
+# 16 | Modifying Existing Code
+S: Large systems develop through a series of changes, so design is determined more by changes than by the initial conception. When modifying, stay strategic: the system should end up as if designed with the change in mind from the start.
+C: Resist the smallest change :: "What's the smallest possible change?" adds special cases and dependencies. Ask whether the current design is still the best one.
+C: Practical limits :: If refactoring would take months, look for something nearly as good, or plan it later. Always make some improvement.
+C: Maintaining comments :: Keep comments near the code they describe, so developers see them.
+C: Comments belong in code, not the commit log :: Future readers don't search logs.
+C: Avoid duplication :: Document each decision once. Refer to it elsewhere.
+C: Check the diffs :: Before committing, look over the changes to verify documentation, leftover debugging and TODOs.
+C: Higher-level comments last longer :: They reflect less detail, so fewer changes affect them.
+P: If you aren't making the design better, you're probably making it worse.
+P: Keep comments close to their code.
+E: A new customer type requires a check in five places. The quick solution adds five conditions. The strategic one moves the rule into a policy object, and each place becomes simpler than before.
+R: State in the pull request: "Smallest change would be X; I chose Y because…" This makes investment visible and reviewable.
+R: Rationale in commit messages is good, but put what the next editor must know beside the code.
+D: Two mindsets on change
+| Smallest change -> Special case -> Slightly worse design, repeated
+| As if designed for it -> Restructure a little -> Better design
+K: Every change is a design decision.
+K: Documentation survives when it's near and not duplicated.
+Q: When do you accept a minimal patch? :: In an incident, just before release or with no tests. I record the follow-up and complete it soon after.
+Q: Where do you document why a change was made? :: In code when later editors need it, in an ADR for significant decisions, and a summary in the commit.
+N: As if designed from the start.
+N: Comments near, once, checked in diffs.
+# 17 | Consistency
+S: Consistency reduces complexity by letting people transfer what they learn in one place to others. Similar things are done similarly, and dissimilar things differently. It also reduces mistakes from false assumptions.
+C: Where :: Names, coding style, interfaces with several implementations, design patterns and invariants.
+C: Ensuring it :: Document conventions, enforce by automatic checks, follow existing convention ("when in Rome"), and don't change established ones.
+C: Don't change conventions :: Having a "better idea" isn't enough. The value of consistency is nearly always greater. Change only with new information, a much better way and willingness to update all old uses.
+C: Taking it too far :: Forcing dissimilar things into one form creates confusion.
+P: When in Rome, do as the Romans do.
+P: A better idea isn't a sufficient excuse for inconsistency.
+E: 30 services return errors as RFC 9457 problem details. One returns its own better format. Every client needs a special case, so the overall system is worse.
+R: Encode conventions in templates, linters and ArchUnit rules. A document nobody checks won't last.
+R: Invariants give strong consistency: "every line ends in a newline", "every money value is in paise". Then code needs no checks.
+```java A convention that enforces itself
+@ArchTest
+static final ArchRule repositoriesAreNamedConsistently = classes()
+        .that().areAnnotatedWith(Repository.class)
+        .should().haveSimpleNameEndingWith("Repository");
+```
+D: Cognitive leverage
+| Learn one place -> Recognise the pattern -> Understand many places quickly
+K: Consistency is an investment repaid with every reading.
+K: Automation is what sustains it.
+Q: The team's convention is worse than one you know. What do you do? :: Follow it, propose the change with evidence and a migration plan, and only introduce it if everyone agrees to convert the old uses.
+Q: How do you enforce consistency across many teams? :: Few conventions, templates that apply them by default, automatic checks, and a clear way to change them.
+N: Document, enforce, conform.
+N: Similar alike, dissimilar different.
+# 18 | Code Should be Obvious
+S: Code is obvious if someone can read it quickly, without much thought, and their first guesses about its behaviour are right. Whether it's obvious is judged by the reader, so code review is the best test.
+C: What helps :: Good names and consistency, judicious white space, comments where it can't be avoided.
+C: Event-driven programming :: Control flow is hard to follow, since handlers are called indirectly. Compensate by documenting when each is invoked.
+C: Generic containers :: `Pair.getKey()` hides meaning. Create a small class with named fields.
+C: Different types for declaration and allocation :: `List<Message> = new ArrayList` may mislead if the behaviour matters. (Debatable in Java, where interface types are the convention.)
+C: Violating expectations :: Code which doesn't do what readers normally expect, such as a constructor starting threads, must be documented.
+P: Software should be designed for ease of reading, not ease of writing.
+P: If a reviewer says it isn't obvious, it isn't.
+E: `return new Pair<>(term, false)` leaves the reader guessing. `return new VoteResult(term, granted)` answers.
+R: Records make named results cost one line in Java. There's little reason left to use Pair or Object arrays.
+R: For asynchronous flows, note in the handler which event triggers it, from where, and how often it may be repeated.
+```java One line removes the guesswork
+record VoteResult(long term, boolean granted) {}
+
+VoteResult requestVote(long candidateTerm) {
+    boolean granted = candidateTerm > currentTerm;
+    return new VoteResult(Math.max(currentTerm, candidateTerm), granted);
+}
+```
+D: Obviousness
+| Names, consistency, layout -> Reader guesses -[guess is right]-> Obvious
+| Hidden flow, generic types, surprises -> Reader guesses -[guess is wrong]-> Not obvious
+K: Reduce the information needed, use what readers already know, or present it.
+K: Defending unclear code in review misses the point.
+Q: How do you make code obvious? :: Need less information (abstraction), use what the reader knows (conventions), and show the rest (names, comments).
+Q: Why are generic pairs harmful? :: Their field names carry no meaning, so each reader must work out which element is which.
+N: First guess right.
+N: Records > Pair.
+# 19 | Software Trends
+S: The chapter examines popular trends and asks of each whether it reduces complexity: object-oriented programming and inheritance, agile, unit tests, test-driven development, design patterns, and getters and setters.
+C: Interface inheritance :: Good leverage: one interface learned for many uses. More implementations make it deeper.
+C: Implementation inheritance :: Creates dependencies between parent and children, with fields shared. Use with care; consider composition.
+C: Agile :: Incremental development suits design, but it can encourage tactical programming. Increments should be abstractions, not features.
+C: Unit tests :: Very valuable, since they make refactoring safe.
+C: Test-driven development :: The author criticises it for focusing on getting specific features to work, not on finding the best design. He supports writing tests first when fixing bugs.
+C: Design patterns :: Good when they fit; forcing one adds complexity.
+C: Getters and setters :: Shallow, and expose implementation. Avoid if possible.
+P: Judge any new practice by whether it reduces complexity in large systems.
+P: The increments of development should be abstractions, not features.
+E: A sprint story needs caching for one screen. Feature thinking gives an ad hoc map. Abstraction thinking gives a small general cache the first time it's needed.
+R: Test newer trends in the same way: microservices, reactive programming, AI agents. What complexity is removed, and where does it go?
+R: TDD practitioners reply that design happens in the refactor step. Both agree that skipping it produces tactical code.
+D: Question for each trend
+| New practice -> Does it reduce dependencies or obscurity? -[yes]-> Adopt
+| Does it reduce dependencies or obscurity? -[no]-> Decline or limit
+K: Popular isn't the same as simpler.
+K: Interface inheritance is good leverage, implementation inheritance is risky.
+Q: What is your view of TDD? :: Useful for well-understood rules and for bug fixes. For new abstractions I sketch the interface first, then test. Either way refactoring can't be skipped.
+Q: Interface versus implementation inheritance? :: Interface inheritance shares a contract and deepens an abstraction. Implementation inheritance shares code and state, which couples classes, so composition is often better.
+N: Inheritance, agile, tests, TDD, patterns, accessors.
+N: Increment = abstraction.
+# 20 | Designing for Performance
+S: How should performance affect clean design? Neither optimise each statement nor ignore it. Know which operations are expensive, choose naturally efficient designs that are also simple, and measure before changing for speed. Simple code usually runs fast.
+C: Fundamentally expensive operations :: Network (tens of microseconds within a data centre, tens of milliseconds over wide areas), storage I/O, dynamic memory allocation and cache misses. Learn them with micro-benchmarks.
+C: Naturally efficient :: Given two clean options, take the faster one, such as a hash table over an ordered map if order isn't required.
+C: Measure before modifying :: Intuition about performance is unreliable. Measuring shows where, and gives a baseline. Undo changes without significant gains.
+C: Design around the critical path :: Ask what's the smallest amount of code for the common case, ignoring existing structure. Then find a clean design near that ideal, removing special cases from the path.
+C: RAMCloud Buffer example :: Redesigning around the critical path doubled the speed and reduced code size by 20%.
+P: Clean design and high performance are compatible.
+P: Find the critical path and make it as simple as possible.
+E: A method checks six rare conditions on every call. One combined check at the beginning ("anything unusual?") sends rare cases to a separate path, and the common one runs straight through.
+R: For services, the critical path is mostly calls: remove a round trip before tuning a loop. One N+1 query outweighs any code change.
+R: Use JMH for micro-benchmarks and async-profiler or JFR for finding where time goes in production-like load.
+```java One test guards the common path
+void append(byte b) {
+    if (position < limit) { buffer[position++] = b; return; }   // common case: nothing else to check
+    appendSlow(b);                                              // full, closed or needs flushing
+}
+```
+D: Performance method
+| Measure -> Find critical path -> Imagine the ideal code -> Clean design near it -> Measure again -[no gain]-> Revert
+K: Simplicity tends to be fast.
+K: Remove special cases from the hot path.
+Q: How do you optimise an API? :: Measure by trace and profile, find the dominant cost (usually I/O), remove or batch calls, restructure the common path, then compare with the baseline.
+Q: Which latency numbers matter most? :: Memory about 100 ns, SSD about 100 µs, same data centre round trip about 0.5 ms or less, and between continents over 100 ms.
+N: Know what's expensive.
+N: Measure → critical path → measure.
+# 21 | Decide What Matters
+S: New in the second edition. A basic element of good design is separating what matters from what doesn't. Structure systems around what matters, emphasise it, and minimise the effect of the rest. Most principles in the book are cases of this.
+C: How to decide :: Look for leverage: solutions which solve many problems, or knowledge which makes many things understandable. If uncertain, form a hypothesis, commit and learn.
+C: Minimise what matters :: Fewer parameters, fewer places where it matters, by hiding and by defaults.
+C: Emphasise :: Prominence (names, interface comments), repetition of key ideas and centrality in the structure.
+C: Two mistakes :: Treating too much as important clutters the design, as shallow classes do. Failing to recognise something important hides it, causing unknown unknowns.
+C: Broader use :: The idea applies in writing and in life too, the author notes: choose a few things that matter and spend your energy there.
+P: Structure the system around what matters.
+P: Make what matters prominent and hide what doesn't.
+E: In a payment API, idempotency matters: it's a required header, first in the documentation and in each example. The internal queue doesn't: it isn't mentioned.
+R: For dashboards, show the four signals that reflect user experience, and put the rest one level down.
+R: When designing configuration, show five options most need, with an "advanced" section for others.
+D: Working with importance
+| Look for leverage -> Decide what matters -> Emphasise it
+| Everything else -> Hide or remove
+K: Good taste is the ability to tell what's important.
+K: Both over- and under-emphasis add complexity.
+Q: How do you decide what belongs in an interface? :: What callers must know to use it properly in common cases. The rest gets a default or stays inside.
+Q: How does this summarise the book? :: Deep modules, information hiding, good names and comments all emphasise what matters and hide what doesn't.
+N: Leverage.
+N: Prominent, repeated, central.
+# 22 | Conclusion
+S: The book is about one thing: complexity. Managing it is the most important challenge in software design. The practices need extra work early on, especially if you aren't used to good design, but they pay back quickly in quality and speed.
+C: The investment :: Slower at the start, while learning. Modules you design carefully will save time each time they're used.
+C: Reward :: Good designers spend a greater share of their time in the design phase, which is enjoyable. Poor ones spend it chasing bugs in complicated code.
+C: Summary lists :: The book ends with collected design principles and red flags, good for review.
+C: Red flags to remember :: Shallow module, information leakage, temporal decomposition, overexposure, pass-through method, repetition, special-general mixture, conjoined methods, comment repeats code, vague name, nonobvious code.
+P: Complexity is incremental, so fight it in small decisions.
+P: Good design doesn't take much longer than quick design, once it's a habit.
+E: Pick one red flag each week and look for it in your team's pull requests. After some months the list becomes instinct.
+R: Turn the red flags into a one-page checklist for reviews, phrased as questions.
+R: Compare with Clean Code and Refactoring in this library. Knowing where good authors disagree is more useful than following one of them.
+D: The return on design
+| Invest in design -> Simpler system -> Faster changes -> More time for design
+| Skip design -> Complexity -> Bug hunting -> No time for design
+K: One theme: reduce complexity.
+K: The payoff is time spent on interesting work.
+Q: Summarise this book in one minute. :: Complexity is the enemy, caused by dependencies and obscurity. Fight it with deep modules that hide information, comments that state what code can't, consistent and obvious code, and constant small investment.
+Q: Where do you disagree with it? :: Give a considered view, such as finding TDD more helpful than he does, or using interface types in declarations as Java convention does, with the reason.
+N: Principles + red flags lists.
+N: Strategic habit.

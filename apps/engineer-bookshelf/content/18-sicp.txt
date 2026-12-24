@@ -1,0 +1,308 @@
+@id sicp
+@title Structure and Interpretation of Computer Programs
+@subtitle Known as SICP
+@authors Harold Abelson, Gerald Jay Sussman, with Julie Sussman
+@edition 2nd edition, 1996
+@count 5
+@color #3b1d6e
+@source https://obalkyknih.cz/file/toc/780268/pdf
+@about Five long chapters on abstraction, using Scheme: procedures, data, state, interpreters and machines. The full text is free online from MIT Press.
+# 1 | Building Abstractions with Procedures
+S: Programs control complexity through abstraction. The chapter introduces Scheme's few rules, the difference between a procedure's text and the process it generates, and then higher-order procedures, which express general methods as named concepts.
+S: Every powerful language, say the authors, has primitive expressions, means of combination and means of abstraction. This lens can be used on any language or API.
+C: Substitution model :: To apply a procedure, evaluate its body with parameters replaced by arguments. Applicative order evaluates arguments first; normal order only when needed. Good until assignment arrives in chapter 3.
+C: Procedures as black boxes :: Users need to know what is computed and not how. Local names and block structure hide details.
+C: Recursive and iterative processes :: A recursive procedure can generate an iterative process if all state is in its arguments (tail recursion): constant space.
+C: Orders of growth :: Tree-recursive Fibonacci takes exponential time; fast exponentiation is logarithmic by successive squaring.
+C: Higher-order procedures :: `sum` takes term and next as arguments; integrals and series become uses of one idea.
+C: Lambda and let :: Procedures without a name, and local variables.
+C: General methods :: Half-interval search, fixed points and Newton's method are procedures which receive procedures.
+C: Procedures as returned values :: `deriv` takes a function and returns a function. First-class elements may be named, passed, returned and stored.
+P: Name general patterns and use them directly.
+P: Separate what a procedure does from how.
+E: Square root as fixed point of y ↦ x/y oscillates; averaging y with x/y (average damping) converges. "Damping" and "fixed point" are separate procedures which combine.
+E: Counting ways to change 100 with coins 50, 25, 10, 5, 1: ways without the first kind, plus ways after using one of it. The answer is 292.
+R: Java streams, comparators, and middleware chains are higher-order procedures. `Function<A,B>` gives us the means of abstraction.
+R: JVMs don't eliminate tail calls, so in Java write the iterative process as a loop; Kotlin has `tailrec`.
+```scheme Iterative process and higher-order sum
+(define (expt-fast b n)
+  (define (iter a b n)                      ; invariant: a * b^n is constant
+    (cond ((= n 0) a)
+          ((even? n) (iter a (* b b) (/ n 2)))
+          (else (iter (* a b) b (- n 1)))))
+  (iter 1 b n))
+
+(define (sum term a next b)
+  (if (> a b)
+      0
+      (+ (term a) (sum term (next a) next b))))
+
+(sum (lambda (x) (* x x)) 1 (lambda (x) (+ x 1)) 10)   ; 385
+```
+```java The same fixed-point idea in Java
+static double fixedPoint(DoubleUnaryOperator f, double guess) {
+    double next = f.applyAsDouble(guess);
+    while (Math.abs(next - guess) > 1e-10) { guess = next; next = f.applyAsDouble(guess); }
+    return next;
+}
+
+static DoubleUnaryOperator damped(DoubleUnaryOperator f) {
+    return x -> (x + f.applyAsDouble(x)) / 2;
+}
+
+static double sqrt(double x) { return fixedPoint(damped(y -> x / y), 1.0); }
+```
+D: Two processes for factorial
+| Recursive -> n deferred multiplications -> Linear space
+| Iterative -> product, counter, max -> Constant space
+K: A language is primitives, combination and abstraction.
+K: Process and procedure are different things.
+K: Functions as values turn patterns into code.
+Q: Recursive procedure versus recursive process? :: The first is about syntax: it refers to itself. The second is about how computation evolves: whether it has a chain of deferred operations. A tail-recursive procedure generates an iterative process.
+Q: What does "first-class" mean? :: Can be named by variables, passed as arguments, returned as results and included in data structures.
+Q: How do you find an iterative version? :: Look for an invariant: carry the partial result as an extra argument so that some quantity stays constant.
+N: Primitive, combine, abstract.
+N: Tail call = constant space.
+N: Fixed point + damping.
+# 2 | Building Abstractions with Data
+S: What procedures did for computation, data abstraction does for data: separate how compound data is used from how it's built. The chapter goes from pairs to lists and trees, symbolic data, several representations at once, and generic operations over many types.
+C: Data abstraction :: Constructors and selectors form a barrier. Rational numbers use make-rat, numer and denom; everything above ignores the pairs.
+C: What is data? :: Anything which satisfies the conditions between constructors and selectors. Pairs can even be made of procedures only.
+C: Closure property :: Results of combining can themselves be combined. It allows lists of lists, and a picture language in which pictures combine to pictures.
+C: Conventional interfaces :: Sequences link enumerate, filter, map and accumulate like signal-flow stages.
+C: Symbolic data :: Quotation lets programs treat expressions as data. Examples: symbolic differentiation, sets as lists or trees, Huffman trees.
+C: Multiple representations :: Complex numbers in rectangular or polar form, with tagged data.
+C: Three dispatch strategies :: Explicit dispatch on type, data-directed programming (a table by operation and type), and message passing (data as a procedure which receives the operation's name).
+C: Generic operations and coercion :: Arithmetic over several number types, combining by coercion or by a tower of types.
+P: Build abstraction barriers and program above them.
+P: Design languages in layers (stratified design).
+E: Changing where fractions are reduced, at construction or at selection, affects only the bottom layer, nothing above the barrier.
+E: Data-directed: installing polar numbers adds entries to a table, with no edit in existing code.
+R: Message passing makes new types easy, explicit dispatch new operations, and tables both: the expression problem again. Spring's map of strategy beans keyed by type is a data-directed table.
+R: Streams in Java, SQL and Spark all use sequences as conventional interface.
+```scheme Symbolic differentiation: expressions are data
+(define (variable? x) (symbol? x))
+(define (same-variable? a b) (and (variable? a) (variable? b) (eq? a b)))
+(define (sum? x) (and (pair? x) (eq? (car x) '+)))
+(define (product? x) (and (pair? x) (eq? (car x) '*)))
+
+(define (deriv exp var)
+  (cond ((number? exp) 0)
+        ((variable? exp) (if (same-variable? exp var) 1 0))
+        ((sum? exp) (list '+ (deriv (cadr exp) var) (deriv (caddr exp) var)))
+        ((product? exp)
+         (list '+
+               (list '* (cadr exp) (deriv (caddr exp) var))
+               (list '* (deriv (cadr exp) var) (caddr exp))))
+        (else (error "unknown expression" exp))))
+```
+```java Data-directed dispatch: a table keyed by operation and type
+final class Operations {
+    private record Key(String op, Class<?> type) {}
+    private final Map<Key, Function<Object, Object>> table = new HashMap<>();
+
+    <T> void install(String op, Class<T> type, Function<? super T, ?> f) {
+        table.put(new Key(op, type), x -> f.apply(type.cast(x)));
+    }
+
+    Object apply(String op, Object argument) {
+        var f = table.get(new Key(op, argument.getClass()));
+        if (f == null) throw new IllegalArgumentException("no " + op + " for " + argument.getClass());
+        return f.apply(argument);
+    }
+}
+```
+D: Abstraction barrier
+| Programs that use rationals -> add-rat, mul-rat -> make-rat, numer, denom -> cons, car, cdr
+D: Ways to dispatch
+| Explicit type test -> Easy new operations
+| Message passing -> Easy new types
+| Table lookup -> Both, with less static checking
+K: Data is defined by its behaviour.
+K: Closure is what makes small tools powerful.
+K: Dispatch style decides which kind of extension is easy.
+Q: What is an abstraction barrier? :: The set of procedures by which other code uses a data type. Code above needs only these, so the representation can change freely.
+Q: Compare explicit dispatch, message passing and tables. :: Explicit: each new type changes every operation. Message passing: each new operation changes every type. Table: additive in both, at the cost of indirection and run-time errors.
+Q: What does closure mean here? :: The combination of elements gives something that can be combined by the same operation, so structures nest. It isn't the function-with-environment meaning.
+N: Constructors, selectors, barrier.
+N: enumerate → filter → map → accumulate.
+N: Expression problem.
+# 3 | Modularity, Objects, and State
+S: Large systems are organised either as objects with changing state or as streams of information. Assignment enters with great benefits for modularity and great costs: substitution no longer explains programs, identity becomes a problem, and time becomes important.
+C: Assignment and local state :: A withdrawal processor whose results depend on history. Random numbers and Monte Carlo become modular with hidden state.
+C: Costs :: Referential transparency is lost: equals can't be replaced by equals. Order of assignments matters.
+C: Environment model :: Procedures are code plus a pointer to an environment; applying one creates a frame. This explains closures and local state.
+C: Mutable data :: set-car!, queues, tables, sharing and identity.
+C: Digital circuits and constraints :: Event-driven simulation with wires and agenda; constraint networks that compute in any direction.
+C: Concurrency :: Shared state plus several processes gives interleaving errors. Serializers and mutexes help, with deadlock as a new problem. In distributed systems time itself is relative.
+C: Streams :: Delayed lists. State is modelled as a sequence of values over time, without assignment; infinite sequences such as primes are possible.
+P: Use assignment for modularity, knowing what it costs.
+P: Limit sharing of changeable state.
+E: `(define W1 (make-withdraw 100))`: each closure has its own frame with a balance. W1 and W2 share code, not state.
+E: Peter and Paul both withdraw from 100, 10 and 25. Interleaved reads give 90, 75 or 65. Only 65 is right.
+R: Objects with fields and event streams are this chapter's two views. Event sourcing is the stream view: the balance is a fold over events.
+R: Reactor and Java's lazy streams are descendants. A Java closure may capture only effectively final variables, partly to avoid this chapter's hazards.
+```scheme Local state in a closure, and an infinite stream
+(define (make-withdraw balance)
+  (lambda (amount)
+    (if (>= balance amount)
+        (begin (set! balance (- balance amount)) balance)
+        "Insufficient funds")))
+
+(define-syntax cons-stream
+  (syntax-rules () ((_ a b) (cons a (delay b)))))
+(define (stream-cdr s) (force (cdr s)))
+
+(define (integers-from n) (cons-stream n (integers-from (+ n 1))))
+(define (take s n)
+  (if (= n 0) '() (cons (car s) (take (stream-cdr s) (- n 1)))))
+
+(take (integers-from 5) 3)      ; (5 6 7)
+```
+```java State as a fold over a stream of events
+sealed interface Event permits Deposited, Withdrawn {}
+record Deposited(long amount) implements Event {}
+record Withdrawn(long amount) implements Event {}
+
+static long balance(List<Event> history) {
+    long total = 0;
+    for (Event e : history)
+        total += switch (e) {
+            case Deposited d -> d.amount();
+            case Withdrawn w -> -w.amount();
+        };
+    return total;
+}
+```
+D: Two views of change
+| Objects -> Identity and state -> Assignment -> Order and locks matter
+| Streams -> Sequence of values -> No assignment -> Time is explicit data
+D: Environment of a closure
+| W1 -> Code + frame with balance 100
+| W2 -> Same code + frame with balance 100
+K: Assignment gives modularity and takes away simple reasoning.
+K: Closures are objects with one method.
+K: Concurrency problems are problems of shared state and time.
+Q: Why does assignment break the substitution model? :: The same expression can give different values at different times, so a name no longer stands for a value but for a place.
+Q: How do closures keep state? :: The returned procedure keeps a pointer to the environment in which it was made. That frame lives as long as the procedure does.
+Q: How can you model change with no mutation? :: As a stream or log of events, computing any state as a function of the history.
+N: Substitution → environment model.
+N: delay / force.
+N: Serializer, mutex, deadlock.
+# 4 | Metalinguistic Abstraction
+S: When a language doesn't fit the problem, make a new one. The evaluator is itself just a program. The chapter builds a Scheme interpreter in Scheme, then changes it: lazy evaluation, nondeterministic search and logic programming.
+C: Eval and apply :: Eval takes an expression and environment; apply takes a procedure and arguments. They call each other, and this cycle is the essence of evaluation.
+C: Representing expressions and environments :: Syntax by predicates and selectors; environments as frames. Derived forms (cond, let) become simpler ones.
+C: Programs as data :: The evaluator is a universal machine. The halting problem shows a limit.
+C: Separating analysis from execution :: Analyse syntax once and return an execution procedure: faster on repeated evaluation.
+C: Lazy evaluation :: Arguments become thunks, forced when needed and memoised. Streams become ordinary lists.
+C: Nondeterministic computing :: `amb` chooses among alternatives and backtracks on failure, by success and failure continuations. Logic puzzles and parsing become declarations.
+C: Logic programming :: Facts, rules and queries; pattern matching and unification. The same rule answers several questions. "Not" means "can't be deduced", unlike in logic.
+P: Consider a small language when problems have regular structure.
+P: Small changes in the evaluator change the language deeply.
+E: `(require (> (amb 1 2 3) 2))` tries 1, fails, 2, fails, and continues with 3.
+E: The rule for append can join two lists, or find every pair which joins to a given one.
+R: Rule engines, query languages, templates, SpEL and workflow definitions are little languages. Know the costs: tools, error messages, security, documentation.
+R: Never evaluate untrusted input with a full language. A restricted one, with only needed operations, is the safe use of this chapter.
+```scheme A tiny evaluator: eval and apply
+(define (ev exp env)
+  (cond ((number? exp) exp)
+        ((symbol? exp) (cdr (assq exp env)))
+        ((eq? (car exp) 'if)
+         (if (ev (cadr exp) env) (ev (caddr exp) env) (ev (cadddr exp) env)))
+        ((eq? (car exp) 'lambda) (list 'closure (cadr exp) (caddr exp) env))
+        (else (app (ev (car exp) env)
+                   (map (lambda (e) (ev e env)) (cdr exp))))))
+
+(define (app f args)
+  (if (procedure? f)
+      (apply f args)                                    ; primitive
+      (ev (caddr f) (append (map cons (cadr f) args) (cadddr f)))))
+
+(ev '((lambda (x) (* x x)) 7) (list (cons '* *)))       ; 49
+```
+```java A safe rule language: data, not arbitrary code
+sealed interface Rule permits AtLeast, All, Any {}
+record AtLeast(String field, long value) implements Rule {}
+record All(List<Rule> rules) implements Rule {}
+record Any(List<Rule> rules) implements Rule {}
+
+static boolean eval(Rule rule, Map<String, Long> facts) {
+    return switch (rule) {
+        case AtLeast r -> facts.getOrDefault(r.field(), Long.MIN_VALUE) >= r.value();
+        case All r -> r.rules().stream().allMatch(x -> eval(x, facts));
+        case Any r -> r.rules().stream().anyMatch(x -> eval(x, facts));
+    };
+}
+```
+D: The heart of an interpreter
+| Eval: expression + environment -> Apply: procedure + arguments -> Eval: body + new environment
+K: An interpreter is an ordinary program.
+K: Languages are design tools.
+K: Declarative languages move search to the evaluator.
+Q: What do eval and apply do? :: Eval finds an expression's value in an environment: special forms by their rules, combinations by evaluating parts and applying. Apply binds parameters to arguments in a new frame and evaluates the body.
+Q: When is a DSL worthwhile? :: When many rules of similar shape change often, domain people read them, and a restricted language is safer than code. Otherwise an ordinary API is cheaper.
+Q: What does lazy evaluation cost? :: Memory for thunks, difficult reasoning on time and side effects, and less predictable performance.
+N: eval ⇄ apply.
+N: amb = choose + backtrack.
+N: Unification; closed-world "not".
+# 5 | Computing with Register Machines
+S: The last chapter removes the remaining mystery: how is control itself done? Processes are described for register machines, a simulator runs them, memory and garbage collection are added, an explicit-control evaluator is made, and finally a compiler translates Scheme to machine instructions.
+C: Data paths and controller :: Registers and operations, plus a sequence of instructions with tests, branches and gotos.
+C: Subroutines and recursion :: A `continue` register holds where to return. Recursion needs a stack to save registers. So iteration needs constant space because nothing needs saving.
+C: Simulator :: An assembler turns instructions to procedures; counts of steps and stack use can be measured.
+C: Memory as vectors :: Pairs live in two vectors, the-cars and the-cdrs, with typed pointers.
+C: Stop-and-copy collection :: Copy reachable data from from-space to to-space, leaving forwarding addresses (Cheney's scan and free pointers). Cost is proportional to live data, and memory is compacted.
+C: Explicit-control evaluator :: The interpreter as a machine. Tail calls need no stack if arranged properly.
+C: Compilation :: Generates code for a specific expression with target and linkage; preserves registers only if needed. Lexical addressing finds variables without search.
+P: To understand space, look at what's saved on the stack.
+P: Compile what you know in advance, interpret what you don't.
+E: Recursive factorial saves n and continue at each level: depth 2(n − 1) in the simulator. The iterative one uses none.
+E: Interpreting `(f 84 96)` tests what kind of expression this is at every execution; the compiler decides once.
+R: The JVM combines both: interpret first, compile hot methods. Young generation collection copies live objects, like stop-and-copy, so short-lived garbage is nearly free.
+R: Explains stack overflow, the cost of saving registers in calls, and what escape analysis saves.
+```scheme Register-machine code for iterative factorial (SICP's notation)
+(controller
+   (assign product (const 1))
+   (assign counter (const 1))
+ loop
+   (test (op >) (reg counter) (reg n))
+   (branch (label done))
+   (assign product (op *) (reg counter) (reg product))
+   (assign counter (op +) (reg counter) (const 1))
+   (goto (label loop))
+ done)
+```
+```java Cheney's copying collector on index-based pairs
+/** Cells are {car, cdr}. Values >= 0 are pointers to cells; negative values are atoms. */
+static int[][] collect(int[][] from, int root) {          // returns to-space; the new root is cell 0
+    int[] forward = new int[from.length];
+    Arrays.fill(forward, -1);
+    List<int[]> to = new ArrayList<>();
+    copy(from, root, forward, to);
+    for (int scan = 0; scan < to.size(); scan++) {
+        int[] cell = to.get(scan);
+        for (int i = 0; i < 2; i++) if (cell[i] >= 0) cell[i] = copy(from, cell[i], forward, to);
+    }
+    return to.toArray(int[][]::new);
+}
+
+private static int copy(int[][] from, int p, int[] forward, List<int[]> to) {
+    if (forward[p] < 0) { forward[p] = to.size(); to.add(from[p].clone()); }
+    return forward[p];
+}
+```
+D: Copying garbage collection
+| Root -> Copy to to-space -> Leave forwarding address -> Scan copied cells -> Copy what they reference -> Swap spaces
+D: From source to action
+| Interpreter -> Analyses each time -> Flexible, slower
+| Compiler -> Analyses once -> Machine code, faster
+K: Recursion is a stack; iteration is registers.
+K: Copying collection costs by survivors, not garbage.
+K: Compilers remove work which can be done once.
+Q: Why does tail recursion need no stack? :: The caller has nothing left to do, so its return address can be passed on directly and no register must be saved.
+Q: How does copying GC work and what does it cost? :: Copy all reachable objects to a new space, updating pointers through forwarding addresses. Time is proportional to live data; memory use is doubled for that area.
+Q: Interpreter or compiler? :: An interpreter starts at once and is easy to change. A compiler pays in advance for faster runs. JIT compiling uses profile data to do both.
+N: continue register + stack.
+N: Forwarding address, scan, free.
+N: Lexical addressing.

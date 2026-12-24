@@ -1,0 +1,328 @@
+@id taocp-1
+@title The Art of Computer Programming, Volume 1
+@subtitle Fundamental Algorithms
+@authors Donald E. Knuth
+@edition 3rd edition, 1997
+@count 9
+@color #2c2c34
+@source https://www.informit.com/store/art-of-computer-programming-volume-1-fundamental-algorithms-9780201896831
+@about The volume has only two very long chapters, so these notes follow its numbered sections. Garbage collection (2.3.5) is covered in 2.3, and the history section (2.6) is included in 2.5.
+## Chapter 1. Basic Concepts
+# 1.1 | Algorithms
+S: Knuth opens with the word's origin and Euclid's algorithm as the first example. He defines what an algorithm must be, shows how to describe one precisely in steps, and introduces analysis: how often is each step executed?
+C: Five features :: Finiteness, definiteness, input, output and effectiveness. A procedure which may not end is a computational method.
+C: Algorithm style :: Named steps (E1, E2, …) with a phrase in brackets that summarises each one. To be read with paper and pencil.
+C: Euclid :: E1 find the remainder of m ÷ n; E2 if zero, stop with n; E3 reduce: m ← n, n ← r, and go on.
+C: Good algorithms :: Judged by time, adaptability to machines, simplicity and elegance.
+C: Formal definition :: A computational method as a quadruple of states, inputs, outputs and a function.
+P: Trace an algorithm by hand to understand it.
+P: An algorithm must end after finitely many steps.
+E: m = 119, n = 544: remainder 119, so exchange: 544, 119 → remainder 68; 119, 68 → 51; 68, 51 → 17; 51, 17 → 0. Answer 17.
+R: Use named steps in runbooks and design documents: numbered, one action, with a summary phrase.
+```java Euclid's algorithm with its proof idea
+static long gcd(long m, long n) {              // m >= 0, n >= 0, not both zero
+    while (n != 0) {
+        long r = m % n;                        // gcd(m, n) == gcd(n, r), and r < n
+        m = n;
+        n = r;
+    }
+    return m;
+}
+```
+D: Euclid
+| E1 find remainder -> E2 is it zero? -[yes]-> Answer n
+| E2 is it zero? -[no]-> E3 reduce -> E1 find remainder
+K: Precise definitions make proof and analysis possible.
+K: The remainder falls at each step, so it ends.
+Q: What distinguishes an algorithm from a program that runs for ever? :: Finiteness. A server loop is a computational method (reactive process), though each request is handled by an algorithm.
+Q: Why does Euclid's algorithm terminate? :: The remainder is a non-negative integer strictly less than the last, so it reaches 0.
+N: Finite, definite, input, output, effective.
+N: gcd(m, n) = gcd(n, m mod n).
+# 1.2 | Mathematical Preliminaries
+S: The mathematics for analysing algorithms: induction, logarithms, sums, integer functions, binomial coefficients, harmonic and Fibonacci numbers, generating functions, and asymptotic notation. The section closes with a complete analysis of finding a maximum.
+C: Induction and algorithms :: Attach assertions to the arrows of the flowchart, and prove each follows from the previous. This is inductive assertions, i.e. loop invariants.
+C: Powers and logarithms :: lg for base 2, used throughout.
+C: Sums :: Change variables, exchange order, split ranges.
+C: Integer functions :: Floor, ceiling, mod and congruence; Fermat's theorem.
+C: Binomial coefficients :: Many identities, and the binomial theorem.
+C: Harmonic numbers :: Hₙ = 1 + 1/2 + … + 1/n ≈ ln n + 0.5772.
+C: Fibonacci numbers :: Fₙ ≈ φⁿ/√5; they give the worst case of Euclid's algorithm.
+C: Generating functions :: Encode a sequence as coefficients of a power series, to solve recurrences.
+C: Analysis of Algorithm M :: Finding the maximum of n items: the number of times the current maximum changes averages Hₙ − 1.
+P: Count exactly first, then approximate.
+P: Assertions on arrows prove programs.
+E: For n = 1,000 random items, the maximum is updated on average H₁₀₀₀ − 1 ≈ 6.5 times.
+R: The harmonic sum appears in hash tables, the coupon collector (n·Hₙ random tests to cover n cases) and skewed (Zipf) popularity in caches.
+R: φⁿ growth explains how deep AVL trees and Fibonacci heaps can be.
+```java Check the analysis by experiment
+static double averageUpdates(int n, int trials, RandomGenerator rnd) {
+    long updates = 0;
+    for (int t = 0; t < trials; t++) {
+        double max = rnd.nextDouble();
+        for (int i = 1; i < n; i++) {
+            double x = rnd.nextDouble();
+            if (x > max) { max = x; updates++; }
+        }
+    }
+    return (double) updates / trials;            // close to ln(n) + 0.5772 - 1
+}
+```
+D: Method of analysis
+| Count each step -> Find unknown quantity -> Average and variance -> Approximate -> Verify by experiment
+K: Averages can be far below worst cases.
+K: A few sums and functions cover most analyses.
+Q: Expected tests to see all n random cases? :: Coupon collector: n·Hₙ. For 100 cases about 519 random picks.
+Q: What's the inductive assertion method? :: Attach a claim to each point in the program, and show that executing a step turns one true claim into the next. The basis of modern program proof.
+N: Hₙ ≈ ln n + γ.
+N: Fₙ ≈ φⁿ/√5.
+# 1.3 | MIX
+S: Knuth describes algorithms for MIX, an imaginary machine, with an assembly language. He wants exact running times and to show details that high-level languages hide. In later work the RISC machine MMIX replaces it.
+C: Machine :: Registers A, X, six index registers and J for return addresses; 4,000 words of five bytes and a sign.
+C: Instructions :: Address, index, field and operation, each with a cost in units u.
+C: Assembly (MIXAL) :: Symbolic names, constants and local labels.
+C: Applications to permutations :: Cycle notation, multiplying permutations, and inverting in place, analysed fully.
+C: Why machine level :: High-level fashions change; costs at the machine remain relevant. Coroutines and I/O are clearer there.
+P: Know what your high-level code costs.
+P: Follow the ideas even if you skip the machine details.
+E: Finding a maximum in MIX costs about (5 + 5n + 3A)u, where A is the number of updates. So even the constants are known.
+R: You don't need to learn MIX to use the book. Compare javac bytecode (`javap -c`) or JIT output for a hot method if you want the same insight.
+```java Invert a permutation in place by following its cycles
+static void invert(int[] p) {                     // p holds a permutation of 0..n-1
+    for (int start = 0; start < p.length; start++) {
+        if (p[start] < 0) { p[start] = ~p[start]; continue; }   // already done: remove the mark
+        int previous = start, current = p[start];
+        while (current != start) {
+            int next = p[current];
+            p[current] = ~previous;                // mark as finished
+            previous = current;
+            current = next;
+        }
+        p[start] = previous;
+    }
+}
+```
+D: Levels
+| Algorithm steps -> Machine instructions -> Exact time formula
+K: Precise cost models sharpen thinking.
+K: Permutations as cycles give elegant in-place algorithms.
+Q: Is it still worth understanding machine level? :: Yes for performance, concurrency and security: caches, branch prediction, memory ordering and overflow show through every abstraction.
+Q: How do you permute an array in place? :: Follow each cycle, moving one element at a time, and mark visited positions, for example by complementing.
+N: MIX → MMIX.
+N: Cost = count × unit time.
+# 1.4 | Some Fundamental Programming Techniques
+S: Ways of organising programs: subroutines, coroutines, interpreters, and input and output with buffering. It concludes with a history of these ideas.
+C: Subroutines :: Save space, reveal structure, and simplify testing. Calling conventions define who saves what. Multiple entrances and exits.
+C: Coroutines :: Symmetric: each resumes where it left off, neither is main. They ease multi-pass algorithms and producer–consumer.
+C: Interpreters :: Execute instructions in a simpler machine-like language. Save space and add flexibility; a simulator is the special case of another machine.
+C: Trace routines :: Interpreters that record each step, for debugging.
+C: Input and output :: Overlap with computation by buffer swapping. Circular buffers with green (ready to be filled), yellow (ready for use) and red (in use) states.
+C: Buffer pools :: Shared among several devices.
+P: Separate the logic of cooperating processes by coroutines.
+P: Overlap slow I/O with computation.
+E: One coroutine decodes compressed input to characters, another groups them in threes for output. Each is a simple loop; as subroutines, one of them must keep its state by hand.
+R: Kotlin coroutines, Python generators, Go routines and Java virtual threads all revive the idea.
+R: Disruptor, io_uring and network drivers use ring buffers as described here.
+```java Producer and consumer with a bounded buffer and virtual threads
+static int sumThroughBuffer(int n) throws Exception {
+    BlockingQueue<Integer> buffer = new ArrayBlockingQueue<>(64);
+    try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+        executor.submit(() -> {
+            for (int i = 1; i <= n; i++) buffer.put(i);
+            buffer.put(-1);                                   // end marker
+            return null;
+        });
+        return executor.submit(() -> {
+            int sum = 0;
+            for (int v; (v = buffer.take()) != -1; ) sum += v;
+            return sum;
+        }).get();
+    }
+}
+```
+D: Circular buffering
+| Green: empty -[device fills]-> Yellow: ready -[program takes]-> Red: in use -[released]-> Green: empty
+K: Coroutines are symmetric, subroutines hierarchical.
+K: Buffers smooth differences of speed, not of average rate.
+Q: Coroutine versus thread? :: Coroutines cooperate and switch at known points. Threads are pre-empted by the scheduler and may run in parallel. Virtual threads resemble coroutines beneath a thread interface.
+Q: Do larger buffers solve a slow consumer? :: Only bursts. If the average production exceeds consumption any buffer fills, so back-pressure is needed.
+N: Subroutine, coroutine, interpreter, buffer.
+N: Green → yellow → red.
+## Chapter 2. Information Structures
+# 2.1 | Introduction
+S: Tables aren't amorphous masses of numbers: they contain structural relationships. The section defines nodes, fields and links, and uses a deck of cards as an example.
+C: Node :: One or more consecutive words divided in fields.
+C: Link :: The address of a node, Λ (null) if none. Links express structure in memory independent of position.
+C: Notation :: FIELD(P) is the field of the node at P. TOP ← … describes changes.
+C: Operations define structure :: Choose representation by what you need to do: access, insert, delete, traverse.
+C: Example :: Cards with tag, suit, rank and next; operations such as placing a card on a pile.
+P: Consider the structure and the operations on it together.
+P: Learn a few standard techniques and combine them.
+E: Put a new card on top: NEXT(NEWCARD) ← TOP; TOP ← NEWCARD. In the opposite order, the pile is lost.
+R: Order of link updates is the root of lock-free algorithms: prepare the new node completely and then publish it in one write.
+```java Order matters: link first, then publish
+record Card(char suit, int rank, Card next) {}
+
+final class Pile {
+    private Card top;
+    void place(char suit, int rank) { top = new Card(suit, rank, top); }   // next set before top changes
+    Card take() { Card card = top; if (card != null) top = card.next(); return card; }
+}
+```
+D: Choosing a structure
+| Required operations -> Relationships to represent -> Node fields and links -> Algorithms
+K: Data structure is relationship plus operations.
+K: Few primitives make all linked structures.
+Q: How do you choose a data structure? :: List operations with frequency, data size and ordering needs, then pick the simplest that handles the frequent ones well.
+Q: What's the benefit of links over positions? :: Insertion and deletion without moving others, and structures of any shape. The cost is space and locality.
+N: Node, field, link, Λ.
+N: New link first, then publish.
+# 2.2 | Linear Lists
+S: Stacks, queues and deques in both sequential and linked allocation, circular and doubly linked lists, arrays and orthogonal lists. The applications are topological sorting, polynomial arithmetic and an elevator simulation.
+C: Stack, queue, deque :: Insertion and deletion at one end, opposite ends, or both.
+C: Sequential allocation :: Compact, random access. Two stacks can share one area growing towards each other. With more, repacking on overflow (Garwick's algorithm).
+C: Linked allocation :: An available-space list gives and takes nodes. Easy insertion in the middle, sharing and varying sizes.
+C: Topological sorting :: Counts of predecessors and a queue of those with zero. T = c₁m + c₂n.
+C: Circular lists :: Access to all from any point, handy for polynomials.
+C: Doubly linked lists :: Delete a node knowing only its address. A list head removes special cases.
+C: Discrete simulation :: The elevator: events in a time-ordered list drive independent activities.
+C: Arrays and orthogonal lists :: Formula for location; sparse matrices with row and column links.
+P: Test for underflow and overflow in each operation.
+P: Use a list head to avoid special cases.
+E: Tasks 1 before 2, 1 before 3, 2 before 4, 3 before 4: counts 0, 1, 1, 2. Output 1, then 2 and 3 become 0, then 4.
+R: Discrete-event simulation is valuable today: test timeouts, retries and queues with virtual time, thousands of times quicker than real.
+R: Timer wheels in Netty and Kafka come from the need to keep event lists efficiently.
+```java A discrete-event simulator in a few lines
+final class Simulation {
+    private record Event(long time, long order, Runnable action) {}
+    private final PriorityQueue<Event> agenda =
+            new PriorityQueue<>(Comparator.comparingLong(Event::time).thenComparingLong(Event::order));
+    private long now, sequence;
+
+    long now() { return now; }
+    void after(long delay, Runnable action) { agenda.add(new Event(now + delay, sequence++, action)); }
+
+    void run() {
+        for (Event e; (e = agenda.poll()) != null; ) { now = e.time(); e.action().run(); }
+    }
+}
+```
+D: Doubly linked deletion
+| left.next = x.next -> x.next.prev = left -> x is out, in O(1)
+K: Sequential for access, linked for change.
+K: Simulation is a data structure problem at heart.
+Q: How do two stacks share an array? :: One grows up from the bottom, the other down from the top. Overflow only occurs when they meet, so all space is usable.
+Q: How would you test retry logic quickly? :: Drive it by a simulated clock and event agenda, so a day of behaviour runs in milliseconds and deterministically.
+N: AVAIL list.
+N: List head = sentinel.
+# 2.3 | Trees
+S: The most important nonlinear structure. The section treats traversal, threaded trees, conversion between forests and binary trees, other representations, mathematics of trees, and lists with garbage collection.
+C: Traversal :: Preorder, inorder and postorder, recursively or with a stack.
+C: Threaded trees :: Use empty links to point to predecessor and successor, for traversal without a stack.
+C: Forests as binary trees :: Left link for first child, right link for next sibling (natural correspondence).
+C: Other representations :: Parent links only (union-find for equivalence), or sequential by preorder with degrees.
+C: Counting :: The number of binary trees with n nodes is the Catalan number (2n choose n)/(n + 1). Cayley's formula nⁿ⁻² for labelled trees.
+C: Path length :: External path length = internal + 2n. Minimising a weighted path gives Huffman's algorithm.
+C: Lists and garbage collection :: Reference counts can't free cycles; marking then sweeping can. Marking may use no extra stack by reversing links on the way (Schorr–Waite).
+P: Choose traversal by which information must come first.
+P: Empty space, such as null links, can carry information.
+E: The tree for (a + b) × c: preorder × + a b c, inorder a + b × c (needs parentheses), postorder a b + c ×, ready for a stack machine.
+R: Compilers and query planners evaluate in postorder; JSON serialises in preorder; file size totals need postorder.
+R: Java's collectors trace from roots (marking), so cycles don't matter. A leak in Java means still reachable.
+```java Inorder without recursion or stack (Morris, after threaded trees)
+static final class TreeNode {
+    int key; TreeNode left, right;
+    TreeNode(int key, TreeNode left, TreeNode right) { this.key = key; this.left = left; this.right = right; }
+}
+
+static void inorder(TreeNode node, IntConsumer visit) {
+    while (node != null) {
+        if (node.left == null) { visit.accept(node.key); node = node.right; continue; }
+        TreeNode p = node.left;
+        while (p.right != null && p.right != node) p = p.right;
+        if (p.right == null) { p.right = node; node = node.left; }          // create temporary thread
+        else { p.right = null; visit.accept(node.key); node = node.right; } // remove it, restore tree
+    }
+}
+```
+D: Mark and sweep
+| Roots -> Mark reachable -> Sweep all nodes -[unmarked]-> Available list
+K: Any forest can be a binary tree.
+K: Reachability, not counting, handles cycles.
+Q: Reference counting versus tracing GC? :: Counting frees at once and spreads cost, but can't free cycles and taxes each assignment. Tracing handles cycles, with pauses or concurrent work.
+Q: Which traversal deletes a tree? :: Postorder: children before the parent, as otherwise links to them are lost.
+N: Catalan numbers.
+N: E = I + 2n.
+# 2.4 | Multilinked Structures
+S: Real problems need nodes in several lists at once, such as a symbol table for COBOL, in which each data item belongs to a hash chain, a hierarchy and a list of items of the same name. The section shows how to choose links and the cost of maintaining them.
+C: Several link fields :: A node in many relations: by name, parent, child, sibling, previous of equal name.
+C: Choosing links :: Each link speeds one operation and slows updates. Include those that the algorithms need.
+C: Example :: Qualified references (A OF B OF C) are resolved by following same-name links and checking ancestors.
+C: MOVE CORRESPONDING :: Walk two trees together, matching equal names.
+P: Add a link when an operation needs it, not in case.
+P: More links mean more to keep consistent.
+E: Find `MONTH OF DATE OF SALES`: hash MONTH, go through items of the same name, and accept the one whose ancestors include DATE and then SALES. If two match, it's ambiguous.
+R: This is exactly the reason for several indexes on a table: each index is another linked order, each write must update them all.
+R: An in-memory order book holds orders by price, by time and by id at the same time.
+```java One set of records, two access paths kept in step
+final class OrderIndex {
+    record Order(long id, long customer, Instant at) {}
+    private final Map<Long, Order> byId = new HashMap<>();
+    private final Map<Long, NavigableSet<Order>> byCustomer = new HashMap<>();
+    private static final Comparator<Order> BY_TIME = Comparator.comparing(Order::at).thenComparing(Order::id);
+
+    void add(Order o) {
+        if (byId.putIfAbsent(o.id(), o) != null) throw new IllegalArgumentException("duplicate " + o.id());
+        byCustomer.computeIfAbsent(o.customer(), c -> new TreeSet<>(BY_TIME)).add(o);
+    }
+
+    Optional<Order> remove(long id) {
+        Order o = byId.remove(id);
+        if (o != null) byCustomer.computeIfPresent(o.customer(), (c, set) -> { set.remove(o); return set.isEmpty() ? null : set; });
+        return Optional.ofNullable(o);
+    }
+}
+```
+D: One node, several lists
+| Item -[same hash]-> Next in bucket
+| Item -[same name]-> Earlier item of that name
+| Item -[parent, child, sibling]-> Hierarchy
+K: Relationships in the problem become links.
+K: Keep all paths updated in one operation.
+Q: What's the trade-off in adding an index? :: Quicker reads on that path, against slower writes, more space and consistency to maintain. Add it for proven queries.
+Q: How do you keep several in-memory indexes consistent? :: Hide them in one class whose operations update all, with a check in tests that they agree.
+N: Each link: faster read, slower write.
+N: Multi-index = multilinked.
+# 2.5 | Dynamic Storage Allocation
+S: How to allocate and free blocks of varying size in a shared area. First fit and best fit with coalescing, boundary tags, and the buddy system, with analysis and simulations. The chapter ends with history (2.6).
+C: Reservation :: Keep a list of free blocks. First fit takes the first large enough, best fit the smallest sufficient. Best fit isn't generally better, as it leaves tiny pieces.
+C: Roving pointer :: Begin the search where the last ended, to spread small blocks.
+C: Liberation :: Merge with free neighbours. With a sorted list, or with boundary tags at both ends in constant time.
+C: Fragmentation :: Fifty-percent rule: in equilibrium the number of free blocks is about half that of the reserved.
+C: Buddy system :: Sizes are powers of two; a block's buddy address differs in one bit, so splitting and merging are quick. Costs internal waste.
+C: Simulation :: Knuth compares methods by experiments; first fit does surprisingly well.
+C: Compaction :: Move blocks to join free space, if pointers can be updated.
+C: History :: Linked memory was developed by Newell, Shaw and Simon in the 1950s.
+P: Coalesce as you free.
+P: Simulate with realistic distributions before choosing.
+E: Free 1300 and 1200 with requests 1000, 1100, 250. First fit: 1300→300, 1200→100, 300→50, all succeed. Best fit: 1200→200, 1300→200, and 250 fails.
+R: The Linux page allocator is a buddy system; jemalloc and tcmalloc use size classes; JVM regions compact by copying.
+R: Kubernetes scheduling, disk extents and slot allocation have the same fragmentation: enough in total, but not in one piece.
+```java Buddy arithmetic
+static int buddyOf(int offset, int size) {          // size is a power of two, offset a multiple of it
+    return offset ^ size;
+}
+
+static int blockSizeFor(int bytes) {                // smallest power of two that fits
+    return bytes <= 1 ? 1 : Integer.highestOneBit(bytes - 1) << 1;
+}
+// a 1024-byte arena, block at 256 of size 256: buddy is at 0; merged block is 512 bytes at 0
+```
+D: Buddy system
+| 1024 -> split 512 + 512 -> split 256 + 256 -> Allocate 256
+| Free 256 -[buddy free]-> Merge to 512 -[buddy free]-> Merge to 1024
+K: Simple first fit is hard to beat.
+K: External waste in lists, internal waste in buddies.
+Q: Internal versus external fragmentation? :: Internal: wasted space inside allocated blocks by rounding. External: free space split into pieces too small to use.
+Q: What do boundary tags do? :: Store size and status at both ends of a block, so on freeing you can check both neighbours and merge in constant time.
+N: First fit, best fit, buddy.
+N: Fifty-percent rule.

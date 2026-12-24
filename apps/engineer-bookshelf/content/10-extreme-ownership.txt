@@ -1,0 +1,257 @@
+@id extreme-ownership
+@title Extreme Ownership
+@subtitle How U.S. Navy SEALs Lead and Win
+@authors Jocko Willink, Leif Babin
+@edition Edition with new foreword and Q&A section, 2017
+@count 12
+@color #3a0f0f
+@source https://www.obalkyknih.cz/file/toc/1014659/pdf
+@about Leadership principles. Each chapter in the book has a combat story, the principle, and a business application; these notes concentrate on the principle and apply it to engineering.
+## Part I. The War Within
+# 1 | Extreme Ownership
+S: The book's central idea: the leader is responsible for everything in their world. When something goes wrong, there's nobody else to blame. The opening account is of a friendly-fire incident in Ramadi, after which Willink, as commander, takes the blame himself, though many individuals had made mistakes.
+S: Taking ownership raised trust with his superiors, and allowed the unit to correct its procedures, because energy went to fixing and not to defending.
+C: Total responsibility :: Leaders own failures and mistakes, and also the plan to win.
+C: No excuses :: Blaming circumstances, subordinates or superiors stops improvement, since you can't fix what you say isn't yours.
+C: Ownership of others' performance :: If a team member underperforms, first look at yourself: were goals clear, training and resources sufficient? If they still can't meet the standard after real help, the leader must act.
+C: It spreads :: When a leader takes responsibility, the team copies the attitude.
+C: Ego as the obstacle :: Admitting fault needs humility and courage.
+P: The leader must own everything in their world.
+P: There are no bad excuses that help; only causes you can act on.
+E: A release breaks production because a tester missed a case. The lead says: "I approved the release without an automated check for this. I'm adding one, and here's when." The team follows with their own contributions.
+R: It supports blameless postmortems when leaders own the system, not when it means blaming oneself in public. The goal is learning about conditions, not a new guilty party.
+R: Replace "the other team didn't deliver" with "I didn't confirm the date, or plan for a delay".
+D: Two responses to failure
+| Failure -> Blame others -> Defence -> Same failure
+| Failure -> Leader owns it -> Honest causes -> System changed
+K: Ownership gives you control over the solution.
+K: Taking blame builds trust rather than losing it.
+Q: Tell me about a failure. :: State what went wrong, your part without excuses, what you changed, and evidence that it worked.
+Q: Is extreme ownership compatible with blameless culture? :: Yes, if ownership means accountability for improving the system. It conflicts only when it becomes a hunt for one person, even if that person is yourself.
+N: Everything in your world.
+N: Own it → fix it → trust.
+# 2 | No Bad Teams, Only Bad Leaders
+S: During SEAL training, one boat crew kept winning races and another kept losing. When the instructors exchanged only the leaders, the losing crew began winning. The conclusion is that leadership is the greatest single factor in a team's performance.
+C: Leadership sets the standard :: The winning leader demanded the best and refused excuses, and focused the crew on the next small goal.
+C: It's not what you preach, it's what you tolerate :: If substandard work is accepted, it becomes the new standard.
+C: Victim mentality :: The losing leader blamed luck and his crew, and they agreed with him.
+C: Belief in the possible :: Once a team experiences success, it expects it.
+C: Continuing after the leader :: A well-trained team keeps performing if the leader moves, as the first crew did.
+P: Standards are defined by what you tolerate.
+P: Leaders push the standard so that high performance becomes habit.
+E: Reviews approve code without tests "just this once". Within two months tests are optional. The lead who politely declines every time changes the norm in weeks.
+R: Set small visible goals: first a green build for five days, then under ten minutes, then deploying daily.
+R: The claim is strong. Structure, resources and workload matter too, so use it as a question to yourself, not as a judgement on other leaders.
+D: Same crew, different leader
+| Struggling team -[new leader, clear standard]-> Small win -> Confidence -> Consistent performance
+K: Tolerated behaviour is policy.
+K: Small wins rebuild belief.
+Q: You take over a low-performing team. What first? :: Listen and look at the work, agree on two or three clear standards, choose a near goal we can achieve, remove one obstacle for them, and show the result.
+Q: How do you raise standards without harming morale? :: Explain why, apply it equally to yourself, help people to reach it, and recognise progress.
+N: Boat crews, leaders swapped.
+N: Tolerate = teach.
+# 3 | Believe
+S: A leader who doesn't believe in the mission can't convince others. The story concerns an order to operate with inexperienced Iraqi soldiers, which the SEALs resisted. Willink had to find the reason for himself (only local forces could let the Americans leave) and then explain it.
+C: Belief before persuasion :: The team notices doubt at once, and will copy it.
+C: Understand the why :: Step back from the immediate task to how it fits the strategic goal.
+C: Ask up the chain :: If you don't understand, it's your duty to ask until you do, not to pass on doubt.
+C: Explain down :: Leaders must give the reason along with the instruction. Frontline staff rarely see the strategic picture unless told.
+C: Shared fault :: When a team doesn't understand why, that's the leader's failure.
+P: Leaders must be true believers in the mission.
+P: Always explain why, not only what.
+E: Teams are told to adopt a new pay structure or logging standard. The lead first asks the director for the reason (audit findings with a deadline), then presents this with the plan. Resistance turns to suggestions.
+R: Begin tickets and design documents with the reason. Engineers who know the goal make better local decisions.
+R: If after asking you still think it wrong, say so upward clearly. Belief isn't pretence.
+D: Building belief
+| Order seems wrong -> Ask why -> Understand strategy -> Believe -> Explain to team -> Commitment
+K: Conviction can't be faked for long.
+K: "Why" is part of the order.
+Q: How do you lead a change you doubted? :: Say how you questioned it, what you learned, what stayed uncertain, and how you gave the team honest reasons.
+Q: What if leadership can't give a reason? :: Explain the effect of not knowing, offer your understanding for correction, and separate what is known from what isn't when you tell the team.
+N: Ask up, explain down.
+N: Doubt is contagious.
+# 4 | Check the Ego
+S: Ego clouds everything: planning, taking advice, accepting criticism. The combat account concerns a well-equipped unit whose arrogance and refusal to coordinate with others caused trouble. In business, the most destructive egos often belong to otherwise good performers.
+C: Ego distorts judgement :: It stops you seeing yourself and the situation as they are, and leads to defending bad decisions.
+C: Confidence versus arrogance :: Confidence prepares; arrogance assumes. Complacency follows arrogance.
+C: Humility and learning :: Seek criticism and accept others' ideas whoever they come from.
+C: Handling other egos :: Take the blame for miscommunication yourself. "I didn't explain why this matters" lowers defences more than "you didn't follow the procedure".
+C: Mission first :: When personal agendas outrank the goal, performance suffers.
+P: Ego must not get in the way of the mission.
+P: Approach others' egos by owning your part first.
+E: A senior engineer changes production without following the process. "I should have explained that audit depends on this process" opens a discussion; "you broke the rules" begins a fight.
+R: Ask for the strongest argument against your design before review. If you can't state it, you've not looked.
+R: Watch for signs in yourself: explaining at length why feedback is mistaken, or delaying a rollback of your own change.
+D: Lowering defences
+| Problem -> Own your part first -> Other side relaxes -> Joint fix
+| Problem -> Accuse -> Ego defends -> No fix
+K: Ego is the hidden cause of many technical disputes.
+K: Humility is a practical skill.
+Q: How do you respond to harsh feedback? :: Thank them, look for the part that's true, ask for an example, act on it and report back. Discuss tone separately if needed.
+Q: How do you work with a brilliant but difficult colleague? :: Acknowledge the expertise, connect requests to the shared goal, own my side of miscommunication, and set clear limits on behaviour.
+N: Confident, not cocky.
+N: Own first, then ask.
+## Part II. Laws of Combat
+# 5 | Cover and Move
+S: The first law of combat is teamwork. Units support each other: one covers while the other moves. In the story, a group makes a risky move without using a friendly unit that could have covered it, because its leader thought only of his own team.
+C: One team :: All elements within the larger team must work together for the mission. Departments aren't competitors.
+C: Dependencies are partners :: Units that rely on each other tend to blame each other instead. The real competition is outside.
+C: Keep the whole in view :: A leader absorbed in immediate problems forgets who can help and who needs help.
+C: Win together :: If the overall mission fails, no team has won, whatever its own results.
+P: Break down silos; ask what the other team needs to succeed.
+P: The enemy is outside.
+E: Delivery is late because a partner platform team is slow. Instead of escalating, you learn they're short of people and provide test environments. Their speed doubles, and so does yours.
+R: During an incident, one team keeps the old path running while another moves traffic. That's literally cover and move, as in blue-green deployment.
+R: Share goals across dependent teams: "checkout success rate" in place of each team's own uptime.
+D: Mutual support
+| Team A holds the old path stable -> Team B migrates -> Team B covers -> Team A migrates
+K: Ask how you can help a team before asking why it's slow.
+K: Local success with global failure is failure.
+Q: How do you work with a team that keeps blocking you? :: Learn their constraints and goals, offer practical help, agree on a common outcome and visible milestones, and escalate together if resources are the issue.
+Q: What is a silo and how do you break it? :: A group optimising its own measures without regard for others. Shared goals, joint work, rotation and personal contact break it.
+N: Law 1: teamwork.
+N: Support, don't blame.
+# 6 | Simple
+S: Complex plans fail when things go wrong, and things always go wrong. In the story an officer plans a complicated patrol route in dangerous territory, and is persuaded to shorten it. When they're attacked soon after leaving, the simple plan lets support reach them.
+C: Simplify :: Reduce plans and orders to what is necessary. Complexity multiplies confusion under stress.
+C: Clear communication :: If the team doesn't understand, the leader hasn't kept it simple, and has failed.
+C: Encourage questions :: Everyone must be able to ask for clarification, and leaders must take time to explain.
+C: Simple incentives :: In the business example, a bonus scheme nobody could explain didn't influence behaviour.
+P: If your team doesn't understand it, it isn't simple enough.
+P: Plan for the moment when things go wrong.
+E: A failover runbook with 30 steps and branches is used at 3 a.m. by someone new. Reduce it to five steps with one command each, and one criterion for calling for help.
+R: Prefer boring technology on critical paths. Each new component is another thing to understand during an outage.
+R: Check understanding by having someone repeat the plan in their own words.
+D: Simplicity under stress
+| Complex plan -> Surprise -> Confusion -> Failure
+| Simple plan -> Surprise -> Everyone still knows the goal -> Adjustment
+K: Simplicity is a safety feature.
+K: Understanding is the measure, not brevity.
+Q: How do you simplify a complicated design? :: Restate the goal, list what each part gives, remove those not needed now, and test by asking a newcomer to explain it back.
+Q: How do you know communication worked? :: By what people do and can explain, not by what I said.
+N: Law 2: simple.
+N: Brief, check back.
+# 7 | Prioritize and Execute
+S: On a rooftop with an injured man, unexploded danger nearby and an exposed team, everything is urgent. The answer is: relax, look around, make a call. Determine the most important problem, deal with it, then go to the next.
+C: One thing at a time :: Trying to do everything together ensures that nothing is completed.
+C: Detach :: Step back mentally from the details to see the whole picture.
+C: Stay ahead :: Contingency planning for likely problems lets the team act without orders.
+C: Steps :: Evaluate the highest priority; state it simply; develop a solution with input; direct execution; move to the next; pass on changes in priority; and don't get fixed on one target.
+C: Target fixation :: Focusing so much on one issue that you miss that the situation has changed.
+P: Relax, look around, make a call.
+P: Solve the biggest problem first with all available effort.
+E: In an outage: errors rising, database CPU at 100%, and executives asking. First restore service (disable the heavy feature), second assign one person to updates, third search for the cause.
+R: Incident command is this principle as a role: the commander doesn't type, so can stay detached.
+R: With twelve "top priorities" in a quarter, ask which one, if done, makes others easier or unnecessary.
+D: Under pressure
+| Many problems -> Detach -> Pick the greatest -> Execute -> Reassess -> Next
+K: Priority means a sequence.
+K: Detachment is what lets a leader see it.
+Q: How do you handle several urgent tasks? :: List them with consequence and time, choose the one with greatest cost of delay, tell others what waits, finish or stabilise it, then reassess.
+Q: What is target fixation in debugging? :: Keeping to one theory despite contrary evidence. Set a time limit, then look again at all the evidence with a fresh person.
+N: Law 3.
+N: Relax · look around · make a call.
+# 8 | Decentralized Command
+S: One person can manage only about six to ten others directly, particularly when things go wrong. So teams are divided into groups of four or five with a clear leader, and junior leaders must be able to decide without asking.
+C: Small teams :: Clear leaders at each level, each responsible for a manageable number.
+C: Commander's intent :: Everyone must understand the purpose and limits, so they can decide within them.
+C: Tell, don't ask :: Junior leaders say "I'm going to do this", not "what should I do?". They must know which decisions are theirs.
+C: Trust in both directions :: Seniors must support decisions made with good intention, even if the outcome is poor.
+C: Balance of position :: Leaders shouldn't be so far forward that they lose the overview, nor so far back that they're out of touch.
+P: Leaders at every level must be empowered to decide.
+P: Make limits of authority explicit.
+E: The on-call engineer may roll back, turn off any feature flag and spend up to a stated amount on scaling without approval. She does so in four minutes, and informs others afterwards.
+R: Autonomous service teams work when the intent (SLOs, security, API rules) is clear. Without it, autonomy gives inconsistency.
+R: Keep direct reports to a sensible number, and form subgroups with named leads for bigger projects.
+D: Intent and authority
+| Commander's intent + limits -> Junior leader decides -> Acts -> Informs up -> Senior keeps overview
+K: Decentralised doesn't mean uncoordinated.
+K: People need the why to decide without you.
+Q: How do you delegate decisions? :: State the outcome and reason, limits, which decisions need consultation, and when to report. Then back the decision that's made.
+Q: What do you do after a delegated decision goes wrong? :: Support the person in public, review the information they had, improve the intent or limits, and let them decide again.
+N: Law 4.
+N: 4–5 person teams; 6–10 span.
+N: Intent + limits.
+## Part III. Sustaining Victory
+# 9 | Plan
+S: Good planning lowers risk that can be controlled and prepares for the rest. The chapter describes a hostage rescue where new information arrives just before departure. Because contingencies had been planned, the mission continues without major change.
+C: Mission analysis :: Begin with a clear purpose and end state. A vague mission leads to scattered effort.
+C: Participation :: Delegate planning to those who will do the work, so they own it. The leader keeps the overview and checks it.
+C: Brief simply :: The test of a briefing is whether the most junior person understands and can carry it out.
+C: Risk :: Address controllable risks, and accept others deliberately.
+C: Contingencies :: Plan for likely failures at each phase.
+C: Debrief :: After every operation: what went right, what went wrong, how do we change? Do it even when tired.
+P: Plan with those who execute.
+P: Always debrief.
+E: A database cutover plan states the goal, the go or no-go criteria, owner per step, rollback at each step, and a rehearsal. When replication lags, the team follows the prepared branch calmly.
+R: Pre-mortems find contingencies: assume that it failed, and ask why.
+R: Hold retrospectives for successes too. Luck looks like skill until it's examined.
+D: Planning cycle
+| Mission and end state -> Options -> Chosen plan by the team -> Risks and contingencies -> Brief -> Execute -> Debrief
+K: The plan's value lies in shared understanding and prepared responses.
+K: Debriefs make improvement routine.
+Q: How do you plan a risky migration? :: Define success and abort criteria, divide it into reversible steps, rehearse with production-like data, assign owners, prepare for the top failures, and review afterwards.
+Q: How much planning is enough? :: Enough to cover controllable high-impact risks and let everybody act. More detail than that delays without reducing risk.
+N: Mission, plan, brief, contingency, debrief.
+N: Test: can the most junior person execute it?
+# 10 | Leading Up and Down the Chain of Command
+S: Leadership goes both ways. Down: help the team see how their work supports the strategy. Up: give superiors the information they need to support you. The authors realised that their own unit hadn't understood its strategic contribution, and that this was a failure by the leaders.
+C: Leading down :: Routinely explain the strategic view. People doing details can't see it by themselves, and must feel how their work matters.
+C: Leading up :: Use influence, experience and good communication, since you can't give orders. If your boss doesn't support you, look at how you presented the matter.
+C: Don't complain upward or about superiors :: One of a leader's most important tasks is supporting their own boss. Discuss in private, then carry out the decision as if it were your own.
+C: Information solves frustration :: Many questions from headquarters are answered by better reports, not resistance.
+P: If your boss isn't deciding in time or giving support, first ask what you could do better.
+P: Never let the team believe that leadership is divided.
+E: Head office keeps asking for details on a project. Rather than resent it, you invite them to a demo and send a weekly one-page status. The questions stop and approvals speed up.
+R: Translate for both directions: business outcomes in place of technical terms upward; reasons in place of dates downward.
+R: Once a quarter, show each engineer the customer or financial effect of what they built.
+D: Two directions
+| Strategy -[explain]-> Team sees its part
+| Team reality -[report clearly]-> Leaders can support
+K: Lack of support is often a lack of information.
+K: Public unity, private candour.
+Q: How do you manage up? :: Learn what my manager is judged on, report early and briefly, bring options with a recommendation, and support the final decision.
+Q: Your team dislikes a leadership decision. What do you say? :: Give the reasons as I understand them, take their concerns upward honestly, tell them the response, and commit to carrying it out.
+N: Down: why it matters. Up: what they need.
+N: Disagree in private, support in public.
+# 11 | Decisiveness amid Uncertainty
+S: A sniper sees a man with a scoped weapon in a window and is pressed to shoot. Uncertain, the leader refuses until identity is confirmed. It turns out to be a friendly soldier. Decisiveness means deciding with incomplete information, and that can include deciding to wait.
+C: The picture is never complete :: Waiting for certainty leads to delay, and delay is a decision with consequences.
+C: Educated guesses :: Use previous experience, knowledge of the opponent, likely outcomes and available intelligence.
+C: Be ready to adjust :: Decide quickly, and change as new information comes.
+C: Resist pressure :: Being decisive isn't yielding to the loudest voice.
+C: Default aggressive :: Take initiative rather than react to events.
+P: Leaders must act on imperfect information.
+P: Separate reversible from irreversible decisions.
+E: Error rates rise after a deployment and the cause is unknown. Rolling back is reversible and cheap, so do it at once. Deleting "corrupt" rows isn't, so confirm first, as the sniper did.
+R: Agree beforehand on the error-rate threshold at which you roll back, to remove hesitation.
+R: In hiring, architecture and vendor choices, write what would change your mind and when you'll review it.
+D: Deciding with little information
+| Reversible and cheap -> Act now, learn
+| Irreversible or harmful -> Get the one fact that matters -> Act
+K: Not deciding is also a decision.
+K: Courage can mean holding back.
+Q: Tell me about a decision with incomplete data. :: Say what was known, what wasn't, cost of waiting, how reversible it was, what you chose, and how you watched for being wrong.
+Q: How do you avoid analysis paralysis? :: Set a deadline in proportion to stakes, identify the one or two facts which would change the decision, and then choose the reversible option.
+N: Incomplete is normal.
+N: Reversible → fast; irreversible → verify.
+# 12 | Discipline Equals Freedom - The Dichotomy of Leadership
+S: Discipline appears to be freedom's opposite, but in practice strict routines give freedom: getting up early gives time, and standard procedures let a team adapt quickly. The chapter ends with the balance leaders must hold between opposing qualities.
+C: Self-discipline :: Starts with small things, such as rising when the alarm goes. It's a personal decision, repeated.
+C: Standard procedures free the team :: In the story, a disciplined method for searching buildings made it faster, not slower, and allowed creative adaptation.
+C: Too much discipline :: Excessive procedure stops initiative. Balance is required.
+C: The dichotomy :: A leader must lead but be ready to follow; be aggressive, not overbearing; calm, not robotic; confident, never cocky; brave, not foolhardy; competitive and a gracious loser; attentive to details without obsession; humble, not passive; close to people but not too close; and must have nothing to prove, but everything to prove.
+P: Discipline equals freedom.
+P: A leader's failure is often a quality carried too far.
+E: A team with automated tests, one release path and clean main branch can deploy a risky idea on Friday afternoon and reverse it in minutes. Teams without such discipline need a change board.
+R: Paved roads are discipline as a product: accept the standard pipeline and get free monitoring, security and deployment.
+R: For study, a fixed hour each day beats waiting for motivation.
+D: Discipline into freedom
+| Standard practice -> Fewer decisions and errors -> Speed and trust -> Room for initiative
+| Too many rules -> No initiative
+K: Consistent basics allow flexibility.
+K: Look for the quality you overuse.
+Q: How do you balance process and autonomy? :: Standardise what is repeated and risky, leave judgement for the rest, and remove rules which no longer prevent anything.
+Q: What is a leadership strength you overuse? :: Give a real one, how it harmed, and the counterweight you now use, such as attention to detail becoming micromanagement, solved with agreed checkpoints.
+N: SOPs → adaptability.
+N: Dichotomy: balance opposites.

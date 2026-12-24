@@ -1,0 +1,528 @@
+@id building-microservices
+@title Building Microservices
+@subtitle Designing Fine-Grained Systems
+@authors Sam Newman
+@edition 2nd edition, 2021
+@count 16
+@color #b8741a
+@source https://www.oreilly.com/library/view/building-microservices-2nd/9781492034018/
+@about A broad, practical guide: modelling, splitting, communication, build, deployment, testing, observability, security, resilience, scaling and people.
+## Part I. Foundation
+# 1 | What Are Microservices?
+S: Microservices are independently releasable services modelled around a business domain. Each encapsulates functionality and makes it accessible over networks. Newman's stress is on independent deployability, and on not adopting them without a good reason.
+C: Independent deployability :: Change and release one service without deploying others. If you keep only one idea, keep this. It requires loose coupling and stable contracts.
+C: Modelled around a domain :: Functional changes should touch as few services as possible, so slice end to end by business function, not by technical layer.
+C: Owning their own state :: Don't share databases. Ask the owning service for data.
+C: Size and flexibility :: Size is the least interesting aspect. They "buy you options", at a cost.
+C: The monolith :: Single-process, modular or distributed. The modular monolith is a good choice for many. The distributed monolith has all the disadvantages.
+C: Advantages :: Technology heterogeneity, robustness, scaling, ease of deployment, organisational alignment, composability.
+C: Pain points :: Developer experience, technology overload, cost, reporting, monitoring, security, testing, latency and data consistency.
+P: Adopt microservices for a specific outcome, not by default.
+P: Independent deployability first; everything else follows.
+E: A three-tier application with UI, backend and database teams needs three teams for a "favourite genre" field. A Customer service with its own UI part, logic and storage needs one.
+R: They're a poor fit for start-ups with an uncertain domain, for software installed by customers, and for small teams.
+R: Test for independence: did you release service A last month without coordinating? If not, you've a distributed monolith.
+D: Two ways to slice
+| Technical layers -> Change crosses three teams
+| Business domain -> Change stays in one service
+K: Default to a modular monolith until you can name the need.
+K: Information hiding is what makes services independent.
+Q: When would you not use microservices? :: Unclear domain, small team, little operations maturity, or customer-installed software. The costs come at once, while benefits need scale.
+Q: What is a distributed monolith? :: Several services that must be deployed together because of shared data or tight contracts, with the network costs and none of the independence.
+N: Independent deployability.
+N: Own your state.
+# 2 | How to Model Microservices
+S: Good boundaries come from information hiding, coupling and cohesion. Domain-driven design gives practical means to find them.
+C: Cohesion :: Code that changes together stays together.
+C: Coupling, loose to tight :: Domain (using another's functionality, unavoidable), pass-through (passing data only a further service needs), common (shared data, such as a database), and content (reaching into another's internals, the worst).
+C: Ubiquitous language :: Use the same terms in code as the users do.
+C: Aggregate :: A real domain concept with a life cycle, such as Order or Invoice, managed as one unit. One service handles its state and can refuse invalid transitions.
+C: Bounded context :: A larger area with explicit limits, containing aggregates and hiding internals. It offers a shared model outside, different from its hidden one.
+C: Start coarse :: Begin with services covering whole bounded contexts, and split later by aggregate, hiding this from consumers.
+C: Event storming :: A workshop to find domain events, commands, aggregates and contexts with experts.
+C: Alternatives :: Volatility, data (such as PCI scope), technology and organisation.
+P: A structure is stable if cohesion is strong and coupling is weak.
+P: Don't let other services change your aggregate's state directly.
+E: Warehouse and Finance both use "stock item". Finance needs its value, Warehouse its shelf. The shared model exposes count and id; the shelf remains hidden.
+R: Pass-through coupling: Order passes a shipping manifest through Warehouse to Shipping. Let Warehouse build it, or call Shipping directly.
+R: Splitting for PCI: isolating card data in one zone reduces the audit scope for the others.
+```java The aggregate guards its own transitions
+public final class Order {
+    enum Status { PLACED, PAID, PICKING, SHIPPED }
+    private Status status = Status.PLACED;
+
+    public void markPaid() { move(Status.PLACED, Status.PAID); }
+    public void startPicking() { move(Status.PAID, Status.PICKING); }
+    public void ship() { move(Status.PICKING, Status.SHIPPED); }
+
+    private void move(Status from, Status to) {
+        if (status != from) throw new IllegalStateException(status + " -> " + to + " not allowed");
+        status = to;
+    }
+}
+```
+D: Types of coupling, best to worst
+| Domain -> Pass-through -> Common -> Content
+K: Bounded contexts are the best first boundaries.
+K: Shared databases are common or content coupling in practice.
+Q: Aggregate versus bounded context? :: An aggregate is a consistency unit with one life cycle. A bounded context is a wider area with its own language, containing several. Services generally start as contexts.
+Q: How do you find service boundaries? :: Event storming with domain experts, grouping by language and rules, then checking with change history, data ownership and team structure.
+N: Domain < pass-through < common < content.
+N: Start coarse, split later.
+# 3 | Splitting the Monolith
+S: Microservices aren't the goal. Know what you want to achieve, then move incrementally, since a big-bang rewrite only guarantees a big bang. The monolith isn't the enemy and can remain in part.
+C: Clear goal :: Without one you can't choose what to extract or know if it works. Consider alternatives, such as scaling the monolith with a load balancer.
+C: Dangers of early splitting :: If you don't know the domain, boundaries will be wrong and expensive to change.
+C: What first :: Balance ease of extraction with benefit. Start with something easy, for learning.
+C: Code first or data first :: Code first gives early benefit but may leave data stuck. Data first shows early whether the split is feasible.
+C: Strangler fig :: Intercept calls and redirect to the new service as it takes over.
+C: Parallel run :: Run both and compare results.
+C: Feature toggle :: Switch between old and new.
+C: Data problems :: Joins move to the application, referential integrity is lost, transactions are lost, and you need tools for schema change and a reporting database.
+P: Migrate incrementally, and learn at each step.
+P: Extraction is finished only when the service has its own data.
+E: Extracting Wishlist: the proxy sends `/wishlist` to the new service, the monolith keeps the rest, and rollback is one routing change.
+R: Soft delete or stored item names solve lost foreign keys: the ledger keeps the SKU and title at time of sale, even if the catalogue removes it.
+R: Parallel run is worthwhile for pricing and interest calculation, where errors are costly. Compare for weeks before switching.
+D: Strangler fig
+| Client -> Proxy -> Monolith
+| Client -> Proxy -[/wishlist]-> New service -> Own database
+K: Ask what success looks like and measure it.
+K: Data is the hard part.
+Q: How do you extract the first service? :: Choose a low-risk, loosely coupled function, put a proxy in front, build the service with its data, run in parallel or behind a toggle, move traffic gradually and remove the old code.
+Q: How do you handle a join across the split? :: Fetch from one, then call the other in bulk, accept the latency, or cache or replicate data if it's critical. For reports, use a separate reporting store.
+N: Strangler, parallel run, toggle.
+N: Joins, integrity, transactions lost.
+# 4 | Microservice Communication Styles
+S: Calls between processes differ from calls within one in performance, interfaces and errors. Choose the style first and then the technology. The chapter gives a model of the options.
+C: In-process versus inter-process :: Network calls are orders of magnitude slower, payload size matters, interface changes need coordination, and errors are richer (crash, omission, timing, response, arbitrary).
+C: Synchronous blocking :: Simple and familiar, but temporally coupled. Long chains are fragile.
+C: Asynchronous nonblocking :: Decouples in time, and good for long processes. Adds complexity and choices.
+C: Communication through common data :: Files, data lake or warehouse. Simple and interoperable, with latency and coupling to the store.
+C: Request-response :: Ask and expect a result. Can be synchronous or through queues, in which case the response must be matched to state.
+C: Event-driven :: Announce that something happened. The emitter doesn't know who reacts. Inversion of responsibility and loose coupling.
+C: What's in an event :: Only an id (consumers call back, causing load) or fully detailed (no call back, larger, and part of your contract).
+P: Style first, technology second.
+P: Prefer fully detailed events, unless size or privacy forbids.
+E: Customer registers. With request-response, Customer must call Loyalty, Email and Audit. With an event it announces once, and adding Fraud needs no change in Customer.
+R: Personal data in events spreads to all consumers and logs. Use two event types or topics, one with limited fields.
+R: Mixed styles are normal: synchronous for "is it allowed now", events for "it happened".
+D: Styles
+| Synchronous request-response -> Caller waits
+| Asynchronous request-response -> Queue -> Reply queue
+| Event-driven -> Broker -> Any number of subscribers
+| Common data -> Shared store -> Later reader
+K: Temporal coupling is the price of synchronous calls.
+K: An event is a fact, a request is a wish.
+Q: Event or command? :: A command asks a specific receiver to act and may be refused. An event states a fact with no expectation of who handles it.
+Q: What goes in an event payload? :: What consumers would otherwise need to ask for, plus id, time, version and correlation id, without sensitive data that not all need.
+N: Sync, async, common data; request vs event.
+N: Fat events are contracts.
+## Part II. Implementation
+# 5 | Implementing Microservice Communication
+S: With the style decided, consider technology: how to choose, and how to change contracts without breaking others. The stated ideals are backward compatibility, explicit interfaces, technology-agnostic APIs, simple services for consumers, and hidden implementation.
+C: RPC :: gRPC is fast with a clear schema and generated clients. Risks: technology coupling, treating remote as local, and brittleness.
+C: REST :: Resources and HTTP semantics, broad support and caching. Good default for public APIs. Hypermedia is rarely exploited.
+C: GraphQL :: Clients define queries, good for mobile and aggregation. Difficult caching and server load; not for service-to-service in general.
+C: Message brokers :: Queues (one consumer group) and topics (many). Guaranteed delivery; "exactly once" deserves caution, so make consumers idempotent.
+C: Schemas :: Use explicit ones. They show structural breakage; semantic breakage needs tests.
+C: Avoiding breaking changes :: Expansion-only, tolerant reader, right technology, explicit interface, and catch breakage early in CI.
+C: Managing breaking changes :: Lockstep deployment (avoid), coexisting service versions (short-lived only), or emulating the old interface (best): expand and contract.
+C: DRY and client libraries :: Sharing code between services can couple them. Client libraries are good if consumers control upgrades.
+C: Discovery, gateways, mesh :: DNS or registries; gateways for north-south traffic; meshes for east-west. Keep business logic out of both.
+P: Keep APIs technology agnostic and implementation hidden.
+P: Give consumers time to move off an old version.
+E: The `naming` object replaces `firstname`. The service returns both, usage of the old field is logged by client id, and it's removed once nobody reads it.
+R: Run `openapi-diff` or `buf breaking` in the pipeline to stop accidental structural breakage.
+R: Track who uses each endpoint with client identifiers, or you can never remove anything.
+```java Old and new contract side by side during migration
+record CustomerView(
+        String id,
+        Name name,
+        @Deprecated String fullName) {          // remove when no client reads it
+
+    static CustomerView of(Customer c) {
+        return new CustomerView(c.id(), c.name(), c.name().first() + " " + c.name().last());
+    }
+}
+```
+D: Expand and contract for an API
+| Add v2 beside v1 -> Consumers migrate -> Usage of v1 reaches zero -> Remove v1
+K: Structural checks catch some breakage, tests the rest.
+K: Emulating the old endpoint is usually the best answer to change.
+Q: REST, gRPC or messaging? :: REST for public and simple calls, gRPC for internal low-latency calls with controlled clients, messaging when work can be asynchronous or has several consumers.
+Q: How do you version an API? :: Avoid breaking first. If unavoidable, host both versions in one service, map old to new internally, monitor use and agree on the end date.
+N: Expand only, tolerant reader.
+N: Gateway N–S, mesh E–W.
+# 6 | Workflow
+S: When several services take part in one process, how is consistency managed? The chapter explains why distributed transactions should be avoided and develops sagas, orchestrated or choreographed.
+C: ACID within one database :: Splitting data removes atomicity across services.
+C: Two-phase commit :: Voting then commit. Locks are held across services, and failure modes grow with participants. "Just say no".
+C: Alternatives :: Keep state which must change atomically in one service, or use a saga.
+C: Saga :: A sequence of independent transactions, for long-lived processes without long locks.
+C: Failure modes :: Backward recovery (compensating transactions, semantic rollback) and forward recovery (retry and continue). Sagas deal with business failures, assuming that the technical parts are reliable.
+C: Reordering :: Moving steps likely to fail earlier reduces rollback.
+C: Orchestrated :: A central processor knows the process. Clear but more domain coupling, with a risk of logic concentrating there.
+C: Choreographed :: Services react to events. Loosely coupled, but harder to see the process; use correlation ids.
+C: Choosing :: One team owning the whole can accept orchestration; several teams favour choreography.
+P: Avoid distributed transactions.
+P: Model the business process explicitly.
+E: Order fulfilment: check stock, take payment, award points, pack, send. If packing finds the item missing, refund and remove the points. Awarding points only after dispatch removes one compensation.
+R: Some steps can't be undone: an email can't be unsent. Compensation is a second email, so put such steps last.
+R: Expose saga state to support staff. "Where is my order?" shouldn't need a developer.
+```java Compensation in reverse order
+final class Saga {
+    private final Deque<Runnable> compensations = new ArrayDeque<>();
+
+    void step(Runnable action, Runnable compensation) {
+        action.run();
+        compensations.push(compensation);
+    }
+
+    void run(Consumer<Saga> workflow) {
+        try { workflow.accept(this); }
+        catch (RuntimeException failure) {
+            while (!compensations.isEmpty()) compensations.pop().run();   // production: persist and retry
+            throw failure;
+        }
+    }
+}
+```
+D: Order saga
+| Reserve stock -> Take payment -> Pack -> Dispatch -> Award points
+| Pack fails -> Refund payment -> Release stock -> Order cancelled
+K: Sagas give traceability, not isolation.
+K: Compensation is a business decision, not only technical.
+Q: Saga versus distributed transaction? :: A saga commits locally at each step and compensates on failure: available and lock-free, but intermediate states are visible. 2PC is atomic, but blocks and couples.
+Q: Where does the saga's state live? :: In the orchestrator's database, or derived from events in choreography. It must be durable and updated atomically with messages sent, for example by an outbox.
+N: Backward vs forward recovery.
+N: Orchestrated vs choreographed.
+# 7 | Build
+S: Continuous integration means frequent integration checked by automated tests, not merely having a CI tool. The chapter also covers pipelines, artefacts and how to organise source code across many services.
+C: Are you really doing CI? :: Do you check in to mainline once a day? Do you have tests to validate changes? When the build breaks, is fixing it the first priority?
+C: Branching :: Long feature branches delay integration. Use trunk-based development with feature flags.
+C: Pipelines and continuous delivery :: Stages give growing confidence, and each commit is a release candidate.
+C: Artefacts :: Build once, use the same artefact in all environments, and keep configuration outside.
+C: One giant repository, one build :: Everything built together. Avoid it: it encourages lockstep releases.
+C: Multirepo :: One repository per service: clear ownership, but changes across several aren't atomic.
+C: Monorepo :: Many services in one with mapped builds. Easy reuse and atomic commits; needs ownership rules and, at scale, special tools.
+P: Build an artefact once and only once.
+P: Keep the build green as the team's first priority.
+E: A "release build" compiled again from the same commit picks up a newer transitive dependency and fails in production. The one tested should have been promoted.
+R: Sign images, refer to them by digest and lock dependencies, so that what ran in tests is exactly what runs live.
+R: For a small number of teams either model works. If you often change several services at once, first ask whether boundaries are right.
+D: Pipeline
+| Commit -> Compile and fast tests -> Slow tests -> Performance tests -> Production
+| Commit -> Artefact v1.8.3 -[same artefact]-> Every stage
+K: CI is a practice, not a product.
+K: Repository structure reflects ownership.
+Q: Monorepo or multirepo? :: Multirepo for clear ownership with stable contracts. Monorepo if code sharing and atomic changes are frequent and you can invest in tools. Both need independent deployment.
+Q: Why trunk-based development? :: Small daily merges reveal conflicts early and keep code releasable. Flags hide unfinished work.
+N: Three CI questions.
+N: Build once.
+# 8 | Deployment
+S: Deployment has more choices than ever. Newman gives five principles, reviews options from physical machines to functions, and explains progressive delivery.
+C: From logical to physical :: Multiple instances, databases shared as infrastructure but logically separate, and environments that become more production-like.
+C: Principles :: Isolated execution, focus on automation, infrastructure as code, zero-downtime deployment, desired state management.
+C: Options :: Physical machine, virtual machine, container, application container (avoid for microservices), PaaS, FaaS.
+C: Containers :: Light isolation, not as strong as VMs. Docker made packaging simple.
+C: FaaS :: Pay per use, with limits on run time, state and control, and cold starts. Map one function per service or per aggregate.
+C: Kubernetes :: Pods, services, deployments. Powerful and complex; use a managed one, and only if you've enough services.
+C: Progressive delivery :: Separate deployment from release: feature toggles, canary, parallel run, blue-green.
+P: If it isn't broken, don't fix it; and give up as much control as you're comfortable with.
+P: Separate deployment from release.
+E: Version 2 goes to 2% of traffic. Error rate and p99 are compared automatically with version 1 for ten minutes, then to 25% and 100%, or back to 0.
+R: Zero downtime needs readiness probes, graceful shutdown on SIGTERM, compatible schemas and consumers which tolerate redelivery.
+R: A small team is often better with a PaaS or managed containers than with its own Kubernetes.
+```yaml Zero-downtime basics
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orders }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: orders } }
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  template:
+    metadata: { labels: { app: orders } }
+    spec:
+      terminationGracePeriodSeconds: 45
+      containers:
+        - name: orders
+          image: registry.example.com/orders@sha256:REPLACE_WITH_DIGEST
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: 8080 } }
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { memory: 512Mi } }
+```
+D: Progressive delivery
+| Deploy v2 -> 2% of traffic -> Compare metrics -[good]-> 25% -> 100%
+| Compare metrics -[bad]-> Back to 0%
+K: Desired state plus automation makes many services manageable.
+K: Choose the simplest platform which meets the need.
+Q: Blue-green versus canary? :: Blue-green switches all traffic between two environments, with instant return. Canary moves a small share first, limiting effect and giving evidence.
+Q: What does deployment without release mean? :: Code is in production but inactive to users, controlled by a flag. It lowers risk and allows testing in the actual environment.
+N: Five principles.
+N: Canary, blue-green, toggle, parallel run.
+# 9 | Testing
+S: Testing distributed systems adds difficulty mainly at the top, in end-to-end tests. The chapter uses the test pyramid, and suggests replacing broad end-to-end tests with contract tests and testing in production.
+C: Marick's quadrants :: Technology- or business-facing; supporting programming or critiquing the product.
+C: Pyramid :: Many unit tests, fewer service tests, few end-to-end. Higher ones give more confidence and slower, vaguer feedback. The inverse is the ice cream cone.
+C: Service tests :: Test one service with collaborators stubbed.
+C: Problems of end-to-end tests :: Flaky, slow, unclear ownership, long queues, and versions deployed together, the "metaversion".
+C: Consumer-driven contracts :: Consumers' expectations as tests run by the provider. Pact is the example.
+C: Testing in production :: Smoke tests, canaries, synthetic transactions, A/B tests. Mean time to repair can matter more than mean time between failures.
+C: Cross-functional testing :: Performance and robustness tests, early and regularly.
+P: Remove or fix flaky tests; don't normalise them.
+P: Balance prevention with quick detection and recovery.
+E: 1,200 end-to-end tests take four hours with random failures. Keep 15 core journeys, turn the rest into service tests and contracts, and the pipeline takes 12 minutes.
+R: Synthetic orders in production need marking so that they don't ship goods or distort finance reports.
+R: For ephemeral test environments, run only the service and its database, with stubs for the rest.
+```java Consumer's side of a contract (Pact JVM, shortened)
+@Pact(consumer = "helpdesk", provider = "customer")
+RequestResponsePact existingCustomer(PactDslWithProvider builder) {
+    return builder.given("customer 123 exists")
+            .uponReceiving("a request for customer 123")
+            .path("/customers/123").method("GET")
+            .willRespondWith().status(200)
+            .body(new PactDslJsonBody().stringType("name").stringType("email"))
+            .toPact();
+}
+```
+D: Pyramid
+| Unit: many, fast -> Service: some -> End to end: few
+| Contract tests -> Replace most cross-service end-to-end tests
+K: Contracts test integration without deploying everything.
+K: Production is the only place with production conditions.
+Q: How do you test ten microservices together? :: Mostly I don't. Each is tested alone with stubs, contracts verify the integrations, a few core journeys run end to end, and canaries with synthetic checks cover the rest.
+Q: What's wrong with a shared test environment? :: It becomes a queue and a source of false failures, and leads to versions being tested only together, which damages independent deployment.
+N: Pyramid; CDC; synthetic.
+N: MTTR vs MTBF.
+# 10 | From Monitoring to Observability
+S: With one server you can log in and look. With many services, find problems you didn't foresee. Observability is how well the internal state can be understood from outputs. Monitoring is something we do; observability is a property.
+C: Log aggregation :: A prerequisite for microservices. Common format, correlation ids. Logs have weak time ordering and grow large.
+C: Metrics aggregation :: Trends and capacity. Watch cardinality: tags like user id overload some systems.
+C: Distributed tracing :: Spans combined into a trace show where time goes. Sampling is needed. OpenTelemetry is the standard API.
+C: Are we doing OK? :: SLI, SLO, SLA and error budgets, from the user's viewpoint.
+C: Alerting :: Avoid alert fatigue. A good alert is relevant, unique, timely, prioritised, understandable, diagnostic, advisory and focusing.
+C: Semantic monitoring :: Define what the system must do ("customers can place orders") and check it by real or synthetic transactions.
+C: Testing in production and standardisation :: Synthetic checks, chaos tests; the same formats across services.
+P: Observability starts with being able to ask new questions.
+P: Implement log aggregation and correlation ids before the second service.
+E: CPU is high on one host, but is it a problem? If orders succeed within target, it can wait. If orders fall by 30% while all hosts look well, that must wake someone.
+R: Micrometer plus the OpenTelemetry exporter in Spring Boot gives traces through HTTP and Kafka with little code. Include the trace id in every log line.
+R: Put high-cardinality data (customer id, order id) in traces and logs, not in metric labels.
+```java An SLI measured at the edge
+Timer.Sample sample = Timer.start(registry);
+String outcome = "success";
+try {
+    return checkout.place(order);
+} catch (RuntimeException e) {
+    outcome = "failure";
+    throw e;
+} finally {
+    sample.stop(Timer.builder("checkout.duration")
+            .tag("outcome", outcome)                 // low cardinality only
+            .publishPercentileHistogram()
+            .register(registry));
+}
+```
+D: From symptom to cause
+| SLO alert -> Metric by service -> Trace of a slow request -> Logs with that trace id -> Cause
+K: Alert on user pain, investigate with details.
+K: Standard formats make tools work across teams.
+Q: Monitoring versus observability? :: Monitoring checks known conditions. Observability lets you explain states you didn't foresee, from rich and connected outputs.
+Q: How do you set an SLO? :: Choose an indicator users feel, look at present performance, set a target below 100% with the business, and use the error budget to balance change and stability.
+N: Logs, metrics, traces.
+N: SLI → SLO → SLA; error budget.
+# 11 | Security
+S: More services means more attack surface, but also more chances for defence in depth. The chapter covers principles, the basics such as credentials and patching, and trust between services.
+C: Core principles :: Least privilege, defence in depth, automation, build security in.
+C: Types of controls :: Preventative, detective, responsive.
+C: Five functions :: Identify, protect, detect, respond, recover (NIST).
+C: Credentials and secrets :: Password managers for people. For services: creation, distribution, storage, monitoring and rotation of secrets, with short lives and limited scope (Vault).
+C: Patching, backups, rebuild :: Know your dependencies and scan them, test restores, and be able to rebuild from scratch.
+C: Implicit trust versus zero trust :: Assume the network is hostile. Or classify services by data sensitivity and set zones.
+C: Data in transit and at rest :: Mutual TLS, use well-known encryption, and keep only the data you need: "datensparsamkeit".
+C: Authentication and authorisation :: Single sign-on by OpenID Connect at the gateway; coarse roles centrally, fine-grained in the service.
+C: Confused deputy and JWT :: A service must not act for a user beyond their rights. Pass the user's identity in a signed token and check it in each service.
+P: Don't write your own cryptography.
+P: Central authentication, decentralised authorisation.
+E: User A asks for `/orders/42`, which belongs to B. The gateway checks that A is logged in, and the order service returns it. The order service must itself check the owner.
+R: Broken object-level authorisation is at the top of the OWASP API list, and it's exactly the example above.
+R: Give each service its own database user and short-lived credentials, so one leak opens little.
+```java Object-level check inside the service
+public OrderView view(OrderId id, Jwt caller) {
+    Order order = repository.get(id);
+    boolean owner = order.customerId().equals(caller.getSubject());
+    boolean support = caller.getClaimAsStringList("roles").contains("support");
+    if (!owner && !support) throw new OrderNotFoundException(id);     // do not reveal that it exists
+    return OrderView.of(order);
+}
+```
+D: Identity through the system
+| User -> Identity provider -> Gateway -[signed JWT]-> Order service -[checks owner]-> Data
+K: Assume that the perimeter will be breached.
+K: Data you don't store can't be stolen.
+Q: How do services authenticate each other? :: Mutual TLS or signed workload identity, usually supplied by a mesh or platform, with authorisation rules on which service may call which.
+Q: What is the confused deputy problem? :: A privileged service is tricked into acting for someone without rights. Prevent by passing the original user's identity and checking it where the data is.
+N: Least privilege, depth, automation.
+N: AuthN central, authZ local.
+# 12 | Resiliency
+S: Failure is certain at scale, so plan for it. Using David Woods's four concepts, resilience is more than robustness. The chapter then gives stability patterns against cascading failure.
+C: Four concepts :: Robustness (absorb expected perturbation), rebound (recover), graceful extensibility (handle the unexpected), sustained adaptability (keep adapting).
+C: Degrading functionality :: If the basket service is down, still show products. Decide for each dependency what users see.
+C: Timeouts :: On all out-of-process calls, with sensible values, plus an overall limit for the operation.
+C: Retries :: Only for transient errors, with backoff and within the time budget.
+C: Bulkheads :: Separate pools so that one dependency can't use up all resources.
+C: Circuit breakers :: After failures, fail fast, then probe before closing again.
+C: Isolation, redundancy, middleware, idempotency :: Brokers buffer; repeated operations are harmless.
+C: CAP and chaos engineering :: Trade consistency and availability by capability; game days to test people as well as systems.
+C: Blame :: Blaming people prevents learning.
+P: Put a timeout on every remote call.
+P: Slow is worse than down.
+E: An old ad system responds slowly. All threads of a shared pool wait on it, and the entire site stops though everything else is healthy. Timeout, bulkhead and breaker each would have contained it.
+R: Retries multiply through layers: three layers with three tries each give 27 calls. Retry at one level.
+R: Resilience4j provides these in Spring. Choose values from measured p99 and not from defaults, and alert when breakers open.
+```yaml Resilience4j settings that work together
+resilience4j:
+  timelimiter.instances.ads.timeoutDuration: 300ms
+  bulkhead.instances.ads.maxConcurrentCalls: 20
+  circuitbreaker.instances.ads:
+    slidingWindowSize: 50
+    failureRateThreshold: 50
+    slowCallDurationThreshold: 250ms
+    slowCallRateThreshold: 60
+    waitDurationInOpenState: 10s
+    permittedNumberOfCallsInHalfOpenState: 5
+```
+D: Circuit breaker states
+| Closed -[too many failures]-> Open -[wait time over]-> Half-open -[probes succeed]-> Closed
+| Half-open -[probe fails]-> Open
+K: Contain failure so that it doesn't spread.
+K: Resilience includes people and learning.
+Q: Order of timeout, retry, bulkhead, breaker? :: A bulkhead limits concurrency, a timeout limits each attempt, the breaker counts results and stops calls, and retry goes outside with a budget, so that an open breaker isn't hammered.
+Q: Why is slow worse than down? :: Fast failure frees resources. Slow calls hold threads and connections, which spreads the failure to callers.
+N: Timeout, retry, bulkhead, breaker, idempotency.
+N: 4 Woods concepts.
+# 13 | Scaling
+S: We scale for performance or robustness. Newman presents four axes, notes that they combine, discusses caching carefully, and asks you to begin with the simplest.
+C: Vertical :: A bigger machine. Quick, with no change in code; limited, and no more robust.
+C: Horizontal duplication :: Several copies behind a load balancer, competing consumers on a queue, or read replicas. Simple but may only move the constraint.
+C: Data partitioning :: Shard by a key. Scales writes and allows maintenance by partition; queries across shards are hard, and robustness doesn't improve by itself.
+C: Functional decomposition :: Extract functions to scale separately. The most work.
+C: Start small :: Experiment and measure; avoid early optimisation (CQRS and event sourcing are rarely needed at the start).
+C: Caching :: For performance, scale and robustness. Client-side, server-side or in the request. Invalidation: TTL, conditional GET with ETags, notifications, write-through, write-behind.
+C: The golden rule :: Cache in as few places as possible. Nested caches make freshness unpredictable, and cache poisoning is possible.
+C: Autoscaling :: Reactive or predictive. Begin with failure handling.
+P: Do the easy things first: vertical, then duplicates.
+P: The ideal number of caches is zero; anything else is an optimisation.
+E: A TTL of 60 seconds in a client library, over one of 60 seconds in a server cache, gives data up to 120 seconds old. Few people know both exist.
+R: Read replicas return stale data. After a write, read from the primary for that user, or accept it openly.
+R: Redesign as you grow. A system for 10 times the load is likely right; for 100 times you'll probably redesign.
+```java Conditional GET: cheap freshness check
+@GetMapping("/products/{id}")
+ResponseEntity<Product> product(@PathVariable long id, WebRequest request) {
+    Product product = catalog.get(id);
+    String etag = "\"" + product.version() + "\"";
+    if (request.checkNotModified(etag)) return null;                 // 304, no body
+    return ResponseEntity.ok()
+            .cacheControl(CacheControl.maxAge(Duration.ofSeconds(30)))
+            .eTag(etag).body(product);
+}
+```
+D: Four axes
+| Vertical -> Bigger machine
+| Horizontal -> More copies
+| Partitioning -> Split by key
+| Functional -> Split by function
+K: Combine axes, and measure before each step.
+K: Each cache adds a question about staleness.
+Q: Your API must handle ten times the traffic. How? :: Load test to find the constraint, scale vertically or add instances, cache hot reads, replicas for reading, then partition writes, and split functions only if loads differ.
+Q: How do you invalidate a cache? :: By TTL as the base, ETags to revalidate, and events on change where staleness is costly. Write-through if the cache is beside the data.
+N: Vertical, horizontal, partition, functional.
+N: Cache as little as possible.
+## Part III. People
+# 14 | User Interfaces
+S: The user interface is where services come together, and it's often forgotten: a single frontend team over many services becomes the bottleneck. The chapter gives ownership models and composition patterns.
+C: Stream-aligned teams :: One team owns a slice from the UI to the database. Dedicated frontend teams cause handoffs.
+C: Sharing specialists and consistency :: Enabling teams, and a living style guide with shared components.
+C: Monolithic frontend :: One application calls the services. Fine for one team.
+C: Micro frontends :: Independently deployable parts, by page or by widget.
+C: Page-based and widget-based decomposition :: Pages are simple and use the web as it is. Widgets allow mixing on one page, and need care for dependencies and communication, such as custom events.
+C: Central aggregating gateway :: Combines and filters calls, particularly for mobile. If shared between teams, it becomes a bottleneck.
+C: Backend for frontend :: One backend per user interface type, owned by the UI team.
+C: GraphQL :: Can replace aggregation in some cases.
+P: Align ownership of UI with service teams where possible.
+P: One experience, one BFF.
+E: The mobile order page needs data from orders, catalogue and shipping. A mobile BFF makes one 4 KB response rather than nine calls with 60 KB, and the mobile team changes it as they like.
+R: Duplicate code between a web BFF and a mobile BFF is acceptable. Extract a service only when the same domain logic appears again.
+R: Page-based decomposition with a shared design system meets most needs without the complexity of widgets.
+```java A BFF composes in parallel and degrades gracefully
+OrderPage page(String orderId) throws Exception {
+    try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+        Future<Order> order = pool.submit(() -> orders.get(orderId));
+        Future<Tracking> tracking = pool.submit(() -> shipping.track(orderId));
+
+        Tracking known;
+        try { known = tracking.get(400, TimeUnit.MILLISECONDS); }
+        catch (TimeoutException | ExecutionException e) { tracking.cancel(true); known = Tracking.unknown(); }
+
+        return new OrderPage(order.get(1, TimeUnit.SECONDS), known);
+    }
+}
+```
+D: Backend for frontend
+| Mobile app -> Mobile BFF -> Orders, Catalogue, Shipping
+| Web app -> Web BFF -> Orders, Catalogue, Shipping
+K: A central gateway owned by nobody becomes a new monolith.
+K: Consistency comes from shared components, not central control.
+Q: API gateway or BFF? :: A gateway handles general concerns: routing, authentication, limits. A BFF holds composition for one interface, owned by that team. They often work together.
+Q: When are micro frontends worthwhile? :: With several teams that need to release parts of a UI independently. For one team they only add cost.
+N: Monolithic, page, widget, gateway, BFF.
+N: Stream-aligned ownership.
+# 15 | Organizational Structures
+S: Architecture and organisation shape each other. Conway's law says that systems copy the communication structures of the organisations which build them. Aim for loosely coupled organisations of small, autonomous, stream-aligned teams.
+C: Loosely coupled organisations :: Teams can make and release changes without permission or coordination outside (from Accelerate).
+C: Conway's law :: Evidence: Netflix and Amazon designed teams first, and studies found organisation metrics a good predictor of quality at Microsoft.
+C: Team size and cognitive load :: Two-pizza teams, and Dunbar-like numbers. Extra services should fit what a team can understand.
+C: Ownership models :: Strong (one team owns), full life cycle (you build it, you run it), and collective (anyone changes anything), which suits few teams.
+C: Enabling teams and communities of practice :: Support across streams. The platform is a "paved road", preferably optional.
+C: Shared services :: Arise from cost of splitting or bottlenecks. Alternatives: internal open source with core committers, or pluggable modules.
+C: Orphaned services :: Still need an owner.
+C: Geography :: Time zones are natural lines for ownership.
+P: Design teams and architecture together.
+P: Prefer strong ownership with full life-cycle responsibility.
+E: Realestate.com.au changed its structure to business lines, and allowed free communication within one line but only asynchronous between lines. The architecture followed.
+R: Before a reorganisation, map which team pairs needed coordination for the last 20 features. The heaviest pairs show wrong boundaries.
+R: If the platform is mandatory, it loses the feedback that tells it whether it's any good.
+D: Conway's law
+| Three layer teams -> Three-layer architecture
+| Business stream teams -> Services by business domain
+K: You can't have autonomous services with dependent teams.
+K: Treat the platform as a product.
+Q: What is the inverse Conway manoeuvre? :: Arranging teams to match the architecture you want, so that communication leads towards it.
+Q: Strong or collective ownership? :: Strong for more than a few teams, since it gives autonomy and accountability. Collective works in small groups with shared knowledge and constant alignment.
+N: Conway; stream, enabling, platform.
+N: You build it, you run it.
+# 16 | The Evolutionary Architect
+S: What does an architect do when teams are autonomous? Newman prefers the picture of a town planner: set zones and rules, watch what passes between them, and let others decide what's built inside. Architecture is what happens, not only what's planned.
+C: What's in a name :: Comparison with building architects misleads. Software has to change, so make the system habitable for developers.
+C: System boundaries :: Worry about what happens between services, and be liberal about what's inside.
+C: Principled approach :: Strategic goals, principles (few, under ten) and practices that carry them out.
+C: Guiding an evolutionary architecture :: Fitness functions to check characteristics.
+C: Required standards :: Monitoring, interfaces and architectural safety: one bad service shouldn't ruin all.
+C: Governance and the paved road :: Exemplars, tailored templates; groups with representation, not decrees.
+C: Technical debt and exceptions :: Keep a log. Many exceptions mean the principle should change.
+C: Core responsibilities :: Vision, empathy, collaboration, adaptability, autonomy and governance.
+P: Think of architecture as enabling, not controlling.
+P: Spend time with the teams, coding with them if possible.
+E: A principle says "services expose HTTP/JSON". Four teams ask for exceptions for streaming. Rather than refuse the fifth, the group adds gRPC as a supported second option with a template.
+R: The most effective governance is a service template that brings logging, metrics, authentication and pipelines, because following it is easier than not.
+R: Write principles so they can be used: each with its reason and one example of what it rules out.
+D: From goal to practice
+| Strategic goal -> Principle -> Practice -> Template and fitness function
+| Repeated exceptions -> Change the principle
+K: Standardise between services, free choice within.
+K: Good architects make the right way the easy way.
+Q: How do you govern 40 teams without being a bottleneck? :: Few principles, templates and automated checks, a representative group for decisions, recorded exceptions, and time with teams to hear what doesn't work.
+Q: How much technology diversity do you allow? :: A supported default, and others with justification and ownership. The limit is what people can operate and staff in the long run.
+N: Town planner.
+N: Goals → principles → practices.

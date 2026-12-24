@@ -1,0 +1,336 @@
+@id c-programming-language
+@title The C Programming Language
+@subtitle ANSI C, known as K&R
+@authors Brian W. Kernighan, Dennis M. Ritchie
+@edition 2nd edition, 1988
+@count 8
+@color #1d5fa8
+@source https://informit.com/store/c-programming-language-9780131103627
+@about The compact original text on C, from a first program to a storage allocator. Examples here are original and written for a modern compiler.
+# 1 | A Tutorial Introduction
+S: The first chapter teaches by writing useful programs at once: printing, temperature tables, character counting, line and word counting, arrays, functions and strings. It gives enough of the language to be productive before details.
+C: Program structure :: Functions and variables, starting at `main`. `#include` brings in library declarations.
+C: Variables and arithmetic :: Declare before use. Integer division truncates, so 5/9 is 0.
+C: Symbolic constants :: `#define` names replace magic numbers.
+C: Character input and output :: `getchar` returns an int, so that EOF can be distinguished from every character. Text is a stream of characters.
+C: Arrays and functions :: Arguments are passed by value; arrays are passed as the address of their first element.
+C: Character arrays :: Strings end with '\0'. A function that fills a buffer must know its size.
+C: External variables :: Visible to all functions; use sparingly, because data connections become unclear.
+P: Learn a language by writing programs in it.
+P: Handle the boundary case (empty input) in the loop itself.
+E: Counting lines, words and characters needs one state variable, inside or outside a word. A word is counted on the change from outside to inside.
+R: Call by value is also Java's rule: references are copied, so a method can change the object but not the caller's variable.
+R: The "read until EOF, process, print" filter is still the shape of command-line tools and stream processors.
+```c Word count as a two-state machine
+#include <ctype.h>
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    long lines = 0, words = 0, chars = 0;
+    bool in_word = false;
+    for (int c; (c = getchar()) != EOF; ) {
+        chars++;
+        if (c == '\n') lines++;
+        if (isspace(c)) in_word = false;
+        else if (!in_word) { in_word = true; words++; }
+    }
+    printf("%ld %ld %ld\n", lines, words, chars);
+    return 0;
+}
+```
+D: Filter program
+| stdin -> Read a character -> Update state -> stdout at EOF
+K: A small core of the language is enough for real programs.
+K: `int c`, never `char c`, for getchar.
+Q: Why does getchar return int? :: It must represent every character value plus EOF, a value outside the character range. Storing in char can confuse EOF with a legal byte or never match it.
+Q: How do you let a function change a caller's variable in C? :: Pass its address and dereference the pointer, since arguments are copies.
+N: 5/9 == 0.
+N: '\0' ends strings.
+# 2 | Types, Operators, and Expressions
+S: The rules on basic data types, constants, declarations, operators, conversions and precedence. Many C errors come from implicit conversions and order of evaluation, treated here.
+C: Types and sizes :: char, int, float, double with short, long, signed and unsigned. Sizes depend on the machine; limits are in `<limits.h>`.
+C: Constants :: Suffixes (L, U, F), octal and hex, character constants as integers, enums.
+C: Conversions :: Narrower operand converted to wider. Mixing signed and unsigned can surprise: −1 < 1u is false.
+C: Logical operators :: && and || evaluate left to right and stop as soon as known.
+C: Increment :: `n++` uses then adds; `++n` adds then uses.
+C: Bitwise :: & masks, | sets, ^ toggles, ~ complements, << and >> shift. Unsigned is safest.
+C: Evaluation order :: Not specified for operands or arguments. `a[i] = i++` is undefined.
+P: Don't rely on order of evaluation.
+P: Use unsigned types for bit manipulation.
+E: `x & 1 == 0` parses as `x & (1 == 0)`, since == binds tighter. Write `(x & 1) == 0`.
+R: Flags in protocols, permissions and feature sets use masks. In Java prefer EnumSet unless you need the wire format.
+R: Signed and unsigned comparison is a known source of security errors when lengths are checked.
+```c Extract n bits starting at position p (0 = lowest)
+#include <limits.h>
+
+unsigned get_bits(unsigned x, unsigned p, unsigned n) {
+    unsigned width = sizeof x * CHAR_BIT;
+    unsigned mask = n >= width ? ~0u : (1u << n) - 1;
+    return p >= width ? 0 : (x >> p) & mask;
+}
+```
+D: Usual arithmetic conversion
+| char, short -> int -> unsigned -> long -> float -> double
+K: Implicit conversion is convenient and risky.
+K: Parenthesise bit operations.
+Q: What is undefined behaviour? :: Actions for which the standard gives no requirement, such as signed overflow, out-of-bounds access or modifying twice without sequencing. The compiler may assume that they never happen.
+Q: Difference between & and &&? :: & works on bits and always evaluates both sides. && is logical, gives 0 or 1, and stops if the left is false.
+N: Mask, set, toggle, shift.
+N: Short circuit.
+# 3 | Control Flow
+S: Statements that determine the order of computation: if-else, else-if, switch, while, for, do-while, break, continue and goto. Examples include binary search and Shell sort.
+C: If-else :: An else belongs to the closest if without one. Braces avoid ambiguity.
+C: Else-if :: A multi-way decision. The last else handles "none of the above" or errors.
+C: Switch :: Tests an expression against constants. Cases fall through unless ended with break.
+C: While and for :: Equivalent; use `for` if there's simple initialisation and increment, as control is in one place.
+C: Do-while :: Tests at the bottom, so executes at least once.
+C: Break and continue :: Leave the innermost loop or switch; go to the next iteration.
+C: Goto :: Never needed, sometimes handy to leave nested loops or clean up.
+P: Keep loop control together and visible.
+P: Comment intentional fall-through.
+E: Binary search in 1,000 sorted items takes at most 10 comparisons. The classic error is `(low + high) / 2`, which overflows for large arrays.
+R: `goto cleanup` for releasing resources is an accepted convention in the Linux kernel. Java has try-with-resources for the purpose.
+```c Binary search without overflow
+int binary_search(const int v[], int n, int x) {
+    int low = 0, high = n;                    /* half-open range [low, high) */
+    while (low < high) {
+        int mid = low + (high - low) / 2;
+        if (v[mid] < x) low = mid + 1;
+        else if (v[mid] > x) high = mid;
+        else return mid;
+    }
+    return -1;
+}
+```
+D: Loop forms
+| while -> Test -> Body -> Test
+| do-while -> Body -> Test -> Body
+K: Prefer the form which makes control clearest.
+K: Always think about zero and one element.
+Q: Why is (low + high) / 2 a bug? :: The sum can exceed the int range, which is undefined in C and negative in Java. Use low + (high − low)/2.
+Q: When is fall-through in switch reasonable? :: For several labels sharing one action. With statements in between it's error-prone.
+N: Dangling else.
+N: break is needed.
+# 4 | Functions and Program Structure
+S: Functions break large tasks into smaller ones. The chapter covers functions, external and static variables, scope, header files, recursion and the preprocessor, through a reverse Polish calculator.
+C: Function basics :: Declarations must agree with definitions. Return converts to the declared type.
+C: External variables :: Permanent, shared between functions. An alternative to long argument lists, at the price of hidden links.
+C: Scope and lifetime :: Automatic variables live during a call. `extern` declares, a definition allocates storage once.
+C: Static :: On external objects limits visibility to the file; on local ones keeps the value between calls.
+C: Header files :: Share declarations. Balance between one for a small program and several for a large.
+C: Initialisation :: External and static are zero by default; automatic ones hold garbage.
+C: Recursion :: Compact and often clearer for recursive data, no faster and uses stack.
+C: Preprocessor :: File inclusion, macros and conditional compilation. Macro arguments may be evaluated twice.
+P: Hide what other files needn't know with static.
+P: Parenthesise macro parameters and beware of side effects.
+E: `#define square(x) x * x` gives square(z+1) = z + 1*z + 1. With parentheses it's right, but square(i++) is still wrong.
+R: `static` functions are C's private methods; a header with an opaque struct is an interface with hidden implementation.
+```c A calculator's stack: private to its file
+#include <stdbool.h>
+#define CAPACITY 100
+
+static double stack[CAPACITY];
+static int depth;
+
+bool push(double value) {
+    if (depth == CAPACITY) return false;
+    stack[depth++] = value;
+    return true;
+}
+
+bool pop(double *out) {
+    if (depth == 0) return false;
+    *out = stack[--depth];
+    return true;
+}
+```
+D: Reverse Polish evaluation of 1 2 + 4 *
+| push 1 -> push 2 -> + : pop two, push 3 -> push 4 -> * : pop two, push 12
+K: Files are C's modules, static its privacy.
+K: Prefer inline functions and enum constants to macros.
+Q: What does static mean in C? :: For globals and functions, internal linkage. For local variables, lifetime of the entire program with local scope.
+Q: Macro or inline function? :: Inline function: types checked and arguments evaluated once. Macros only for things functions can't do, such as conditional compilation.
+N: extern declares, one definition.
+N: Include guards.
+# 5 | Pointers and Arrays
+S: A pointer is a variable that contains the address of another. Pointers and arrays are closely related. Used with discipline they give clarity and simplicity; used carelessly they point somewhere unexpected.
+C: Address and dereference :: `&x` gives the address, `*p` the object.
+C: Pointers as arguments :: Let functions modify the caller's variables.
+C: Arrays and pointers :: `a[i]` is `*(a + i)`. An array name isn't a variable and can't be assigned. As parameters, arrays become pointers.
+C: Address arithmetic :: Adding 1 advances by one element. Valid only within the same array, or one past it.
+C: Character pointers :: `char a[] = "x"` is a modifiable array; `char *p = "x"` points to a constant.
+C: Pointer arrays :: Sort lines of text by swapping pointers, not text.
+C: Command-line arguments :: argc and argv.
+C: Function pointers :: Pass behaviour, such as a comparison to a sort.
+C: Complicated declarations :: `int (*f)()` is a pointer to a function; `int *f()` a function which returns a pointer.
+P: Every pointer must have an owner and a valid extent.
+P: Pass the size with each buffer.
+E: `strcpy(dst, src)` writes past the end if src is longer. This is the buffer overflow behind many security holes.
+R: A Java Comparator is a function pointer with type safety. Sorting references and not objects is the same as sorting pointers.
+```c Generic sort through a function pointer
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int by_length(const void *a, const void *b) {
+    size_t x = strlen(*(char *const *)a), y = strlen(*(char *const *)b);
+    return (x > y) - (x < y);                 /* no subtraction, so no overflow */
+}
+
+int main(void) {
+    const char *words[] = {"pointer", "C", "array"};
+    qsort(words, 3, sizeof words[0], by_length);
+    for (int i = 0; i < 3; i++) puts(words[i]);
+    return 0;
+}
+```
+D: Array and pointer
+| p = a -> p + 1 is a[1] -> p + 2 is a[2]
+| char **argv -> argv[0]: program name -> argv[1]: first argument
+K: Array indexing is pointer arithmetic.
+K: C checks nothing, so programmers and tools must.
+Q: Array versus pointer in C? :: An array is storage; a pointer is a variable holding an address. sizeof differs, and arrays decay to pointers in most expressions and as parameters.
+Q: What is a dangling pointer? :: One to memory that's been freed or a local whose function has returned. Use is undefined. Set to NULL after free and test with AddressSanitizer.
+N: a[i] ≡ *(a+i).
+N: int (*f)() vs int *f().
+# 6 | Structures
+S: A structure groups several variables under one name. The chapter uses them for geometry, keyword counting, binary trees and hash tables, and ends with typedef, unions and bit-fields.
+C: Basics :: Members by `.`, through pointers by `->`. Structures can be assigned, passed and returned.
+C: Arrays of structures :: Keep parallel data together. `sizeof` gives the count of elements.
+C: Pointers to structures :: Alignment may add padding, so size isn't always the sum of members.
+C: Self-referential :: A node containing pointers to its own type: trees and lists.
+C: Table lookup :: A hash table with chained entries, as in a macro processor.
+C: Typedef :: A new name for a type, for readability and portability.
+C: Unions and bit-fields :: Several types in the same storage, the program must remember which. Bit-fields pack small integers but depend on implementation.
+P: Put related data in one structure.
+P: Tag every union with its current type.
+E: Word frequency by binary tree: each node holds the word, count, left and right. Sorted input makes it a list, the problem of chapter 12 of CLRS.
+R: A tagged union is a sealed interface with records in Java, where the compiler guards the tag.
+R: Struct padding explains cache behaviour. Ordering fields from large to small reduces size.
+```c Chained hash table insert or update
+#include <stdlib.h>
+#include <string.h>
+#define BUCKETS 101
+
+typedef struct Entry { struct Entry *next; char *name; int count; } Entry;
+static Entry *table[BUCKETS];
+
+static unsigned hash(const char *s) {
+    unsigned h = 0;
+    while (*s) h = 31 * h + (unsigned char)*s++;
+    return h % BUCKETS;
+}
+
+Entry *count_word(const char *name) {
+    unsigned h = hash(name);
+    for (Entry *e = table[h]; e; e = e->next)
+        if (strcmp(e->name, name) == 0) { e->count++; return e; }
+    Entry *e = malloc(sizeof *e);
+    if (!e) return NULL;
+    size_t length = strlen(name) + 1;
+    e->name = malloc(length);
+    if (!e->name) { free(e); return NULL; }
+    memcpy(e->name, name, length);
+    e->count = 1;
+    e->next = table[h];
+    return table[h] = e;
+}
+```
+D: Hash table
+| hash(name) -> Bucket -> Entry -> Entry -> NULL
+K: Structures plus pointers build every data structure.
+K: Check malloc and free partially built objects.
+Q: Why may sizeof(struct) exceed the sum of members? :: Padding is added so that members are aligned as the hardware needs, and at the end for arrays.
+Q: struct versus union? :: A struct has all members at once. A union has one at a time in shared storage, usually with a tag.
+N: -> through pointers.
+N: struct Entry *next.
+# 7 | Input and Output
+S: Input and output aren't part of the language but of the standard library. The chapter covers formatted output and input, variable argument lists, files, error handling and useful functions.
+C: Streams :: stdin, stdout and stderr, redirected by the shell without program changes.
+C: printf and sprintf :: Format conversions must match the argument types.
+C: Variable arguments :: `<stdarg.h>`: va_list, va_start, va_arg, va_end.
+C: scanf :: Needs addresses, returns the number of items matched. Mixing with line reading is awkward; prefer reading a line and then sscanf.
+C: Files :: fopen returns NULL on failure; fclose flushes and frees.
+C: Errors :: Write messages to stderr, return a nonzero status. Check ferror.
+C: Lines :: fgets and fputs, with bounds.
+C: Others :: Strings, character tests, ungetc, system, malloc and calloc, mathematics, random numbers.
+P: Check every return value from I/O.
+P: Keep diagnostics apart from data output.
+E: `printf(user_input)` treats input as a format, and `%n` in it can write to memory. Always `printf("%s", user_input)`.
+R: Logging to stdout and errors to stderr, with exit codes, is the basis of the container logging model.
+R: Never build SQL or shell commands from input, the same rule as for formats.
+```c Read lines safely and report errors properly
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char *argv[]) {
+    if (argc != 2) { fprintf(stderr, "usage: %s file\n", argv[0]); return EXIT_FAILURE; }
+    FILE *in = fopen(argv[1], "r");
+    if (!in) { perror(argv[1]); return EXIT_FAILURE; }
+
+    char line[1024];
+    long total = 0;
+    while (fgets(line, sizeof line, in)) {
+        int value;
+        if (sscanf(line, "%d", &value) == 1) total += value;
+        else fprintf(stderr, "skipped: %s", line);
+    }
+    int failed = ferror(in);
+    fclose(in);
+    if (failed) { fputs("read error\n", stderr); return EXIT_FAILURE; }
+    printf("%ld\n", total);
+    return EXIT_SUCCESS;
+}
+```
+D: Streams
+| stdin -> Program -> stdout -> Next program
+| Program -> stderr -> Terminal or log
+K: The library is small and consistent.
+K: Most weaknesses come from unbounded input.
+Q: Why is gets dangerous? :: It has no limit so any long line overruns the buffer. It was removed in C11; use fgets.
+Q: Why separate stdout and stderr? :: Output can be piped to another program while errors remain visible and don't corrupt the data.
+N: fopen → check → fclose.
+N: "%s", never input as format.
+# 8 | The UNIX System Interface
+S: UNIX provides its services through system calls. The chapter shows file descriptors and low-level I/O, then builds versions of fopen and getc, a directory listing and a storage allocator on them.
+C: File descriptors :: Small non-negative integers; 0, 1 and 2 are open by default. Everything is a file.
+C: read and write :: Transfer n bytes, return the number done. Zero means end of file, −1 an error.
+C: open, creat, close, unlink :: Permissions as octal numbers. The number of open files is limited.
+C: lseek :: Random access: read or write from any position.
+C: Buffering :: fopen's FILE structure holds a buffer, and getc a macro which refills when empty. This explains the speed of the library over single-byte calls.
+C: Directories :: stat gives information; opendir and readdir walk entries.
+C: Storage allocator :: A circular list of free blocks with headers. First fit, split, coalesce neighbours on free, ask for more from the system.
+P: Reduce the number of system calls by buffering.
+P: Handle partial reads and writes.
+E: Copying 100 MB byte by byte makes 200 million system calls; with an 8 KB buffer about 25,000.
+R: Java's FileInputStream without BufferedInputStream repeats the error. "Too many open files" means exhausted descriptors, often a leak of sockets.
+R: Allocator ideas (free lists, splitting, coalescing, fragmentation) recur in databases and in slab allocators.
+```c Copy with a buffer and correct partial writes
+#include <errno.h>
+#include <unistd.h>
+
+int copy(int from, int to) {
+    char buffer[8192];
+    for (;;) {
+        ssize_t n = read(from, buffer, sizeof buffer);
+        if (n == 0) return 0;
+        if (n < 0) { if (errno == EINTR) continue; return -1; }
+        for (ssize_t done = 0; done < n; ) {
+            ssize_t w = write(to, buffer + done, (size_t)(n - done));
+            if (w < 0) { if (errno == EINTR) continue; return -1; }
+            done += w;
+        }
+    }
+}
+```
+D: Layers of I/O
+| Program -> stdio buffer -> System call -> Kernel page cache -> Disk
+D: Allocator
+| free(p) -> Find place in address order -> Merge with neighbours -> Free list
+K: The library is a thin layer over system calls.
+K: malloc is an ordinary program you could write.
+Q: Buffered versus unbuffered I/O? :: Buffered collects small operations in user memory to make fewer system calls. Unbuffered goes to the kernel each time and suits when data must leave at once.
+Q: What does write returning mean about durability? :: Only that data is in the kernel's cache. fsync is needed to force it to the device.
+N: 0, 1, 2.
+N: read → 0 = EOF.

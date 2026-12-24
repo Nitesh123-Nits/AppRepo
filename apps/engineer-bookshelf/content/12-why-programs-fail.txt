@@ -1,0 +1,485 @@
+@id why-programs-fail
+@title Why Programs Fail
+@subtitle A Guide to Systematic Debugging
+@authors Andreas Zeller
+@edition 2nd edition, 2009
+@count 16
+@color #16235a
+@source https://www.oreilly.com/library/view/why-programs-fail/9780123745156/
+@about Debugging as a science: from tracking and reproducing a failure to isolating its cause automatically and fixing it.
+# 1 | How Failures Come to Be
+S: A failure doesn't appear from nowhere. A programmer creates a defect in the code; when executed under certain conditions it causes an infection in the program state; the infection spreads and eventually becomes an observable failure. Debugging means following this chain backwards.
+C: Defect, infection, failure :: An error in the code; an error in the state; an externally visible error. Not every defect causes an infection, nor every infection a failure.
+C: Search in space and time :: State has many variables (space) and many moments (time). Debugging is a search through both for the first infected point.
+C: Two principles :: Separate sane from infected state, and relevant from irrelevant values.
+C: TRAFFIC :: Track the problem, Reproduce, Automate, Find origins, Focus on likely ones, Isolate the infection chain, Correct the defect.
+C: Automated techniques :: Slicing, observation, assertions, anomaly detection and delta debugging each narrow the search.
+P: Testing can show the presence of defects, never their absence.
+P: Trace from failure to defect; don't guess.
+E: A sort program receives `11 14` and prints `0 11`. The array is one element too long: the size passed includes the program's own name. The defect is in the caller, though the wrong output comes from the sort.
+R: In services the chain crosses processes: a bad deployment writes a null, a job reads it hours later, and a report fails the next day. Traces and audit columns make this visible.
+R: Use the TRAFFIC steps as headings in incident tickets.
+D: The infection chain
+| Defect in code -[executed]-> Infected state -[propagates]-> More infected state -> Failure
+D: TRAFFIC
+| Track -> Reproduce -> Automate -> Find origins -> Focus -> Isolate -> Correct
+K: Correct the defect, not the point of failure.
+K: The defect may lie far from the symptom.
+Q: Defect, infection and failure: explain with an example. :: Defect: a missing null check. Infection: a customer object with a null address. Failure: an exception while printing the label. Only the first is in the code.
+Q: What is your debugging process? :: Record, reproduce, automate as a test, trace back the bad value, focus on likely causes, confirm the cause by experiment, fix and verify.
+N: Defect → infection → failure.
+N: TRAFFIC.
+# 2 | Tracking Problems
+S: For any project with users, problems must be recorded, classified and followed. The chapter describes good reports, a problem database and its life cycle, and how to relate problems to fixes and tests.
+C: Report facts :: Product version, environment, problem history (steps to reproduce), expected behaviour, experienced behaviour and a one-line summary.
+C: Classification :: Severity (impact on users) and priority (order of fixing) are separate. Also component, identifier and comments.
+C: Life cycle :: Unconfirmed, new, assigned, resolved (fixed, duplicate, invalid, won't fix, works for me), verified, closed.
+C: Management :: A software change control board assigns priorities. One database is the only record.
+C: Requirements as problems :: Missing features can be tracked in the same system.
+C: Duplicates :: Group by the same symptom and link to one master report.
+C: Relate to fixes and tests :: Branch for releases and features, tag versions, mention the problem id in the change log.
+P: State the facts, not your interpretation.
+P: Every problem has one entry in one place.
+E: "Checkout broken" helps nobody. "v4.2.1, Android 15, UPI: tap Pay twice within a second. Expected one debit, got two. 3 of 3 attempts" can be worked on at once.
+R: Collect the environment automatically (version, device, trace id) with a "report a problem" button. Users then only describe what happened.
+R: Linking commits and issues makes later analysis possible: which modules cause most defects? See chapter 16.
+D: Life of a problem
+| Reported -> Confirmed -> Assigned -> Fixed -> Verified -> Closed
+| Reported -[same symptom exists]-> Duplicate of master
+K: The quality of a report determines time to fix.
+K: Severity is a fact, priority is a decision.
+Q: Severity versus priority? :: Severity is the impact, such as data loss. Priority is the order of work. A misspelled company name on the home page has low severity and high priority.
+Q: What do you require in a bug report? :: Version, environment, minimal steps, expected and actual behaviour, frequency, and evidence such as a trace id.
+N: Facts, steps, expected, actual.
+N: One database; link fix and test.
+# 3 | Making Programs Fail
+S: To debug, you must be able to make the program fail at will, automatically. The chapter shows how to test at three layers, how to isolate units, and how design influences this.
+C: Why automate :: Debugging needs the failing test run many times: for reproducing, simplifying, and checking the fix. It also prevents regressions.
+C: Presentation layer :: Simulate user input. Realistic, but fragile and slow, particularly at the level of screen coordinates.
+C: Functionality layer :: Use an interface made for automation. More robust, and results are easy to check.
+C: Unit layer :: Test one component alone with a framework.
+C: Isolating units :: Break dependencies with interfaces, by the dependency inversion principle, so units can run without the user interface or database.
+C: Designing for debugging :: High cohesion and low coupling; model-view-controller separates functionality from presentation.
+C: Preventing unknown problems :: Specify, test early and often, review, use assertions and check code statically.
+P: Create an automated test that fails because of the problem.
+P: Prefer the lowest layer where the problem still appears.
+E: A browser crashes when printing a certain page. First a scripted UI test; then a command-line call to the print component; finally a unit test of the layout function with 12 lines of input, running in milliseconds.
+R: In web systems the three layers are Playwright, HTTP API tests and JUnit. Move each reproduction down as far as you can.
+R: If logic can only be reached through the UI, that's a design finding, not only a testing inconvenience.
+```java The same problem at the lowest useful layer
+@Test
+void printsPageWhoseTableHasZeroColumns() {
+    Layout layout = new LayoutEngine().layOut("<table><tr></tr></table>", A4);
+    assertThat(layout.pages()).hasSize(1);
+}
+```
+D: Move the reproduction down
+| UI script, 40 s -> API call, 2 s -> Unit test, 5 ms
+K: An automated failing test is the most valuable debugging asset.
+K: Testability is a design quality.
+Q: Which layer would you reproduce a bug at? :: The lowest which still shows it, because it's quick and deterministic. I begin wherever I can reproduce and work down.
+Q: How do you test code with a hard GUI dependency? :: Introduce an interface for the presentation, invert the dependency and pass a test double.
+N: Presentation, functionality, unit.
+N: DIP isolates units.
+# 4 | Reproducing Problems
+S: The first task in debugging is to reproduce the problem, both to observe it and to check that it's fixed. This needs control of the environment and of the inputs to the execution.
+C: Environment :: Try in your own environment, then adopt the user's features step by step until it occurs (or vice versa). Change one thing at a time.
+C: Inputs to an execution :: Data, user interaction, communication, time, randomness, operating environment, process schedules, physical effects and debugging tools themselves.
+C: Control :: Put a layer between program and input, to record and replay it. For randomness, save the seed; for time, make it configurable.
+C: Schedules :: Thread interleaving is nondeterministic. Record and replay them, or increase the chance by stress and forced switches.
+C: Heisenbugs :: Problems that disappear when observed. Also Bohr bugs (reliable), Mandelbugs (chaotically complex) and Schroedinbugs (should never have worked).
+C: Focusing on units :: Reproduce only a unit by capturing its calls, with mock objects replaying results.
+C: Reproducing crashes :: Recent tools save state at method entry, so a crash can be replayed from memory.
+P: Without reproduction you can't know that you've fixed it.
+P: Treat every source of nondeterminism as an input to control.
+E: Tests fail only on the last day of the month. Injecting a `Clock` fixed to 31 January reproduces it in milliseconds: adding one month gave an invalid due date.
+R: Record production traffic with sensitive data masked, and replay it against a build with extra logging.
+R: Log random seeds in tests. A property-based test without its seed can't be repeated.
+```java Time and randomness as controlled inputs
+final class CodeGenerator {
+    private final Clock clock;
+    private final RandomGenerator random;
+
+    CodeGenerator(Clock clock, RandomGenerator random) { this.clock = clock; this.random = random; }
+
+    String next() { return clock.millis() + "-" + random.nextInt(10_000); }
+}
+
+// test: new CodeGenerator(Clock.fixed(instant, ZoneOffset.UTC), new Random(42))
+```
+D: Capture and replay
+| Program -> Control layer -> Environment -[record]-> Log
+| Program -> Control layer -[replay]-> Log
+K: Nondeterminism is only an input you haven't yet controlled.
+K: Tools and logging can themselves change timing.
+Q: A bug occurs only in production. How do you proceed? :: Compare environments (data, configuration, load, versions), capture the exact input and trace, reproduce with production-like data, and change one factor at a time.
+Q: What is a Heisenbug and how do you catch it? :: One that vanishes when observed, usually timing or uninitialised memory. Use low-overhead recording, stress tests and analysis tools such as race detectors.
+N: Data, user, network, time, random, schedule.
+N: Save the seed.
+# 5 | Simplifying Problems
+S: Once reproduced, simplify: remove everything irrelevant until each remaining part matters. The chapter introduces the delta debugging algorithm ddmin, which does this automatically.
+C: Why simplify :: A simple test case is easier to communicate, to debug and to use for identifying duplicates.
+C: Manual simplification :: Like binary search: cut away half and check whether the failure remains.
+C: Gecko BugAThon :: Volunteers simplified web pages that crashed Mozilla by hand, which showed the value and the tedium.
+C: ddmin :: Split the input into n parts. Test removing each part (the complement). If a smaller input still fails, continue with that. Otherwise double the granularity. Stop when no single part can be removed.
+C: Results :: A test returns pass, fail or unresolved (another problem occurred). The result is 1-minimal: removing any one element makes the failure vanish. It isn't necessarily the global minimum.
+C: Faster :: Cache results, stop early, and use syntax (lines, tokens, tree nodes) in place of characters.
+P: For every circumstance ask: is it relevant to the failure?
+P: Automate simplification when you can test automatically.
+E: An 896-line HTML page crashes the browser on printing. After 57 automatic tests, only a `<SELECT>` tag remains.
+R: Property-based testing libraries (jqwik, QuickCheck) shrink failing inputs with related techniques. C-Reduce simplifies programs that crash compilers.
+R: Apply it to a failing request: remove JSON fields by halves until only those needed to fail remain.
+```java ddmin on a list
+static <T> List<T> ddmin(List<T> input, Predicate<List<T>> fails) {
+    int n = 2;
+    while (input.size() >= 2) {
+        int chunk = (input.size() + n - 1) / n;
+        boolean reduced = false;
+        for (int start = 0; start < input.size(); start += chunk) {
+            List<T> complement = new ArrayList<>(input.subList(0, start));
+            complement.addAll(input.subList(Math.min(start + chunk, input.size()), input.size()));
+            if (fails.test(complement)) {
+                input = complement;
+                n = Math.max(n - 1, 2);
+                reduced = true;
+                break;
+            }
+        }
+        if (!reduced) {
+            if (n >= input.size()) break;
+            n = Math.min(input.size(), 2 * n);
+        }
+    }
+    return input;
+}
+```
+D: Simplification loop
+| Failing input -> Remove a part -> Still fails? -[yes]-> Smaller failing input
+| Still fails? -[no]-> Restore and use smaller parts
+K: Simplify first, then reason.
+K: 1-minimal means every remaining element matters.
+Q: Explain delta debugging simply. :: Systematically remove parts of the failure-inducing input, keep those removals that still fail, and refine the size of parts until nothing more can go.
+Q: Why three test outcomes? :: Cutting input may cause an unrelated failure or invalid input. That's unresolved, and it must not be mistaken for the original failure.
+N: ddmin: parts, complements, granularity.
+N: 1-minimal.
+# 6 | Scientific Debugging
+S: Debugging gurus use the scientific method, often without knowing it. State a hypothesis consistent with observations, make a prediction, test it by experiment, and refine until you can explain the failure and predict its behaviour.
+C: The method :: Observe, hypothesise, predict, experiment and conclude. A hypothesis that explains all earlier observations and predicts new ones becomes a theory: the diagnosis.
+C: Explicit debugging :: Write it down or explain it to someone. Memory holds only a few hypotheses, and re-testing old ones wastes hours.
+C: Logbook :: Hypothesis, prediction, experiment, observation, conclusion. You can stop and resume tomorrow.
+C: Quick and dirty :: First guess for ten minutes. If you fail, switch to the formal method.
+C: Algorithmic debugging :: A tool asks whether each intermediate result is right, narrowing to the faulty function. Works for functional programs, less where state is large.
+C: Sources of hypotheses :: The problem description, code, the failing run, alternate runs and earlier hypotheses.
+C: Reasoning techniques :: Deduction (0 runs), observation (1 run), induction (n runs), experimentation (n controlled runs).
+P: Each experiment must be able to reject the hypothesis.
+P: Keep a written record once quick guesses fail.
+E: Hypothesis: "the timeout comes from the connection pool". Prediction: active connections equal the maximum when it occurs. Observation: 3 of 20 in use. Rejected, so look elsewhere, and don't return to it.
+R: In incidents, use the shared channel as a logbook: "Trying X, expecting Y". Others see it and don't repeat it.
+R: AI tools offer many hypotheses fast. The experiment that can reject them is still your part.
+D: Scientific method
+| Observation -> Hypothesis -> Prediction -> Experiment -[agrees]-> Refine to diagnosis
+| Experiment -[contradicts]-> New hypothesis
+K: Debugging is a series of refuted hypotheses.
+K: Writing makes the search systematic.
+Q: How do you debug something you've been stuck on for a day? :: Write what's known for certain, list hypotheses and evidence, find which assumption was never tested, design an experiment to separate the leading two, and explain it to someone.
+Q: What makes a good hypothesis? :: Consistent with all observations, specific, and predicting something that can turn out false.
+N: Observe, hypothesise, predict, test.
+N: 10-minute rule.
+# 7 | Deducing Errors
+S: By deduction from the code alone, without running it, we can tell what might have influenced a value, and what can't have. The chapter covers control and data flow, dependences and slicing, and code smells found statically.
+C: Value origins :: What code could have affected this variable at this point? Everything else can be ignored.
+C: Control-flow graph :: Statements as nodes, possible transfers as edges.
+C: Data dependence :: B reads what A wrote with no overwrite between. Control dependence: whether B executes depends on A.
+C: Slices :: A backward slice contains all statements which may have influenced a given one; a forward slice all which may be influenced. Combine by intersection (backbone), difference (dice) or chop.
+C: Code smells :: Reading uninitialised variables, unused values, unreachable code, null dereference, memory leaks and interface misuse can be found by tools.
+C: Limits :: Halting problem, conservative approximation, pointers, and mismatch between source and binary. Deduction shows what may be, not what was.
+P: Use deduction to exclude, and observation to confirm.
+P: Start from the wrong value and follow dependences back.
+E: Interest is wrong. Its backward slice contains the rate, balance and a rounding call, but not the 300 lines on address formatting. The search is ten times smaller.
+R: IDE "analyse data flow to here" gives a practical backward slice. SpotBugs, Error Prone and NullAway find the smells.
+R: Static analysis has false positives. Fix or suppress each with a reason, and keep the count at zero so that new warnings are noticed.
+```java Backward slice of "total" (marked lines only)
+int total(List<Item> items, String city) {
+    int sum = 0;                                  // in slice
+    String label = city.trim().toUpperCase();     // not in slice
+    for (Item item : items) sum += item.price();  // in slice
+    log.info(label);                              // not in slice
+    return sum;                                   // criterion
+}
+```
+D: Dependences
+| Write x -[data dependence]-> Read x
+| if condition -[control dependence]-> Statement in branch
+K: Slicing removes the irrelevant code.
+K: Static analysis covers all runs but only approximates.
+Q: What is a program slice? :: The subset of statements that may affect (backward) or be affected by (forward) a value at a point, following data and control dependences.
+Q: Why does static analysis give false alarms? :: It must consider paths that can't occur in practice, since deciding exactly which can is undecidable.
+N: Data vs control dependence.
+N: Slice, chop, backbone, dice.
+# 8 | Observing Facts
+S: Deduction tells what might happen; observation tells what did. The chapter covers logging, debuggers, event queries, hooking into the interpreter and visualising state, with rules for observing effectively.
+C: Principles :: Don't interfere with the run; know what and when to observe; proceed systematically.
+C: Logging :: `printf` debugging is simple but clutters code and output. Use a logging framework with categories and levels, or aspects to insert it without changing the source.
+C: Debuggers :: Execute, stop at conditions, observe and change state. Commands: breakpoint, conditional breakpoint, step into, over and out, watchpoint.
+C: Post-mortem debugging :: Examine a dump after a crash.
+C: Querying events :: Treat the run as a database of events and query it.
+C: Hooking into the interpreter :: In dynamic languages, tracing hooks let you build a debugger in a few lines. (New in the second edition.)
+C: Visualising state :: Drawing linked structures shows aliasing and cycles that text hides.
+C: Heisenberg :: Observation changes timing and optimisation, so results may differ.
+P: Know what you expect to see before looking.
+P: Prefer reusable logging over ad hoc prints.
+E: A field changes unexpectedly. Rather than stepping through 2,000 lines, set a watchpoint on it. The program stops at the exact write.
+R: Structured logs, metrics and traces are querying events at scale. Dynamic instrumentation (async-profiler, JFR, BTrace) observes production with low cost.
+R: Learn conditional breakpoints with "log and continue" in IntelliJ: logging without editing code or restarting.
+```python A tiny tracer built on the interpreter's hook
+import sys
+
+def trace(frame, event, arg):
+    if event == "line":
+        print(frame.f_code.co_name, frame.f_lineno, dict(frame.f_locals))
+    return trace
+
+def middle(x, y, z):
+    result = z
+    if y < z:
+        if x < y: result = y
+        elif x < z: result = x
+    return result
+
+sys.settrace(trace)
+middle(2, 1, 3)
+sys.settrace(None)
+```
+D: Choosing how to observe
+| Known location -> Breakpoint
+| Known variable, unknown writer -> Watchpoint
+| Production or timing issue -> Logs, traces, recorder
+| Crash already happened -> Dump
+K: Observe facts to confirm or reject one hypothesis.
+K: Good permanent logs reduce the need for debuggers.
+Q: How do you find who modifies a variable? :: A watchpoint, or make the field private and break in the setter. In distributed data use audit columns or change data capture.
+Q: What do you log in a service? :: Business events and decisions with identifiers, errors once with cause, external calls with duration, all structured and with the trace id, and no secrets or personal data.
+N: Logging, debugger, query, hook, visualise.
+N: Watchpoint for unknown writer.
+# 9 | Tracking Origins
+S: Ordinary debuggers go forward, but debugging needs to go backward from the failure to the cause. Omniscient debugging records the full run so you can move in time, and dynamic slicing shows exactly what influenced a value in this run.
+C: Reasoning backward :: "Where does this value come from?" is the natural question.
+C: Omniscient debugging :: Record every state change, then navigate back and forth. The cost is a big slowdown and large logs.
+C: Dynamic slicing :: Uses the actual execution, so a dynamic slice is smaller and more precise than a static one, but valid for one run only.
+C: Origins :: The WhyLine lets a user ask "Why did X happen?" and "Why didn't Y?".
+C: Tracking down infections :: Start with the infected value; follow its origins; for each check whether it's infected; if so repeat from there; when all origins are sane, this statement creates the infection, so it's the defect.
+P: Follow the infected value, one origin at a time.
+P: The defect is where sane input becomes infected output.
+E: The displayed balance is negative. It came from `computed − hold`. `computed` is right and `hold` is not. `hold` came from a loader that doubled one row. Its input is sane and its output infected: found.
+R: Record-and-replay tools (rr for native code, time-travel debugging in some IDEs) make this practical for hard failures.
+R: Distributed tracing plus event history gives the same backward walk across services: which event set this status, and what did it carry?
+D: Walking back
+| Failure -> Infected value -> Origins -[one is infected]-> Repeat from there
+| Origins -[all sane]-> Defect is here
+K: Backward is the efficient direction.
+K: Dynamic slices are about what did happen.
+Q: Static versus dynamic slicing? :: Static includes all that could influence in any run. Dynamic includes what did in this run, so it's smaller, needs recording and doesn't generalise.
+Q: How do you know you've found the defect? :: The step's inputs are all correct and its output wrong, and correcting the step makes the failure disappear.
+N: Omniscient, dynamic slice, WhyLine.
+N: Sane in, infected out = defect.
+# 10 | Asserting Expectations
+S: Observation can be automated: let the program check its own state while running. Assertions catch infections early, reduce the distance to the defect and document intent.
+C: Basic assertions :: Check a condition; if false, stop with the location. They must not change state.
+C: Data invariants :: Properties which hold for a data structure at all times outside operations. Write a `sane()` method and call it before and after public methods.
+C: Pre- and postconditions :: Check that a function is used and works correctly.
+C: Specifications :: Languages such as Eiffel, or JML for Java, make assertions part of the interface.
+C: From assertions to verification :: Static checkers try to prove that they hold for all runs.
+C: Reference runs :: Compare a changed program with an earlier version as it runs (relative debugging).
+C: System assertions :: Tools checking memory: Valgrind, address sanitisers, guarded heaps.
+C: Production code :: Leave cheap checks on. Never use assertions for user input or results that must always be checked. Turn failures into orderly recovery or a report.
+P: Assertions let you exclude correct regions quickly.
+P: An early stop is better than a late mystery.
+E: A red-black tree corrupts occasionally. A `sane()` check after each insert and delete identifies the exact operation which first breaks the colouring.
+R: Database constraints are assertions which run in production for ever. Prefer `CHECK (balance >= 0)` to a hopeful comment.
+R: Reconciliation jobs assert invariants over whole systems, such as total debits equal total credits.
+```java An invariant checker for a data structure
+final class TimeOfDay {
+    private int hour, minute;
+
+    private boolean sane() { return hour >= 0 && hour < 24 && minute >= 0 && minute < 60; }
+
+    void advance(int minutes) {
+        assert minutes >= 0 : "negative advance " + minutes;
+        int total = (hour * 60 + minute + minutes) % (24 * 60);
+        hour = total / 60;
+        minute = total % 60;
+        assert sane() : hour + ":" + minute;
+    }
+}
+```
+D: Effect of assertions
+| Defect -> Infection -[assertion fails here]-> Short search
+| Defect -> Infection -> Long propagation -> Failure -> Long search
+K: Assertions divide the search space.
+K: Invariants are most useful for complex data structures.
+Q: Assertion versus exception for bad input? :: Assertions are for conditions that only a bug can violate. External input is expected to be wrong at times, so validate it always and report properly.
+Q: What are the costs of assertions? :: Run time, and code to maintain. Expensive checks can be limited to tests or sampling, cheap ones stay on.
+N: Pre, post, invariant.
+N: Never for input validation.
+# 11 | Detecting Anomalies
+S: A failing run often differs from passing ones in some unusual way. Statistics over many runs can highlight these anomalies, which are good places to look, though correlation doesn't prove a cause.
+C: Comparing coverage :: Statements executed only or mostly in failing runs are suspicious. Tarantula colours lines from red (failing) to green (passing).
+C: Statistical debugging :: Sample predicates such as branch outcomes or return values over many runs, and find those that correlate with failure.
+C: Data from the field :: Collect small samples from thousands of users, with attention to privacy and performance.
+C: Dynamic invariants :: Daikon observes runs and proposes properties that always held. Violations in a failing run are clues.
+C: Invariants on the fly :: DIDUCE learns ranges as the program executes and reports deviations.
+C: From anomalies to defects :: An anomaly isn't necessarily a defect, nor a cause. Use it to prioritise.
+P: Compare failing with passing runs.
+P: Treat anomalies as leads, not verdicts.
+E: 60 tests pass and 4 fail. A line in currency conversion runs in all 4 failures and in only 2 passing tests. It's the first to inspect.
+R: Compare traces of failed and successful requests by attribute: version, region, customer type. Tools such as Honeycomb's BubbleUp automate it.
+R: `git bisect` compares versions; coverage comparison compares runs. Together they narrow both dimensions.
+```java Tarantula suspiciousness of a line
+static double suspiciousness(int failedCovering, int totalFailed, int passedCovering, int totalPassed) {
+    double f = totalFailed == 0 ? 0 : (double) failedCovering / totalFailed;
+    double p = totalPassed == 0 ? 0 : (double) passedCovering / totalPassed;
+    return f + p == 0 ? 0 : f / (f + p);           // 4/4 failed, 2/60 passed -> about 0.97
+}
+```
+D: Anomaly detection
+| Many passing runs -> Normal behaviour
+| Failing run -> Compare with normal -> Differences ranked -> Inspect the top ones
+K: Differences between runs focus the search.
+K: Field data finds what tests didn't imagine.
+Q: How do you use metrics to find a cause? :: Split failures by dimension, find those over-represented compared with successes, form a hypothesis from the strongest, then test by experiment.
+Q: What's the danger in anomaly detection? :: Confusing correlation with cause. An unusual value may be another effect of the same cause.
+N: Coverage, predicates, invariants.
+N: Correlation ≠ causation.
+# 12 | Causes and Effects
+S: "The cause" of a failure has a precise meaning. A cause is an event without which the effect wouldn't have occurred. To show it, one needs an experiment in an alternate world where the cause is missing.
+C: Counterfactual definition :: C causes E if E occurs when C does, and E doesn't when C doesn't.
+C: Verifying causes :: Run the program with and without the suspected cause. Programs are ideal for this, because runs can be repeated.
+C: Actual cause :: Among many causes, the difference between the actual world and the closest alternate world in which the effect doesn't occur.
+C: Ockham's razor :: Prefer the simplest explanation, the smallest difference.
+C: Narrowing causes :: Take a failing and a passing world, find the difference, and reduce it by the scientific method.
+C: Common context :: What both worlds share is excluded, so choose worlds that are alike. That isolates a small cause.
+C: In debugging :: Causes can be in input, state, code, environment or schedule. The defect is the cause we choose to correct.
+P: Never claim a cause without an experiment that removes it.
+P: Seek the smallest difference.
+E: "The server crashed because of the traffic peak." Replay the peak on last week's version: no crash. So traffic was a condition, and the new version is the relevant difference.
+R: In postmortems write the counterfactual: "had X not been so, the outage wouldn't have occurred", and say how you know.
+R: Changing several things at once during an incident may restore service, but destroys the knowledge of what worked. Undo them singly afterwards.
+D: Testing a cause
+| World with C -> Effect occurs
+| World without C, otherwise the same -> Effect absent -> C is a cause
+K: Causality requires experiment.
+K: Closest passing world gives the most useful cause.
+Q: Correlation or cause: how do you tell in production? :: Intervene: turn the suspect factor off for part of the traffic, keep the rest the same, and see whether the failure rate changes. Then turn it on again to confirm.
+Q: What is an actual cause? :: The minimal difference between the failing situation and the nearest one that doesn't fail.
+N: No C → no E.
+N: Closest alternate world.
+# 13 | Isolating Failure Causes
+S: The narrowing of causes can be automated. The delta debugging algorithm dd takes a passing and a failing case and reduces the difference between them, applied to inputs, thread schedules and code changes.
+C: Isolating versus simplifying :: Simplifying reduces the failing case until all is relevant. Isolating finds one minimal difference between a passing and failing case, which is quicker.
+C: dd algorithm :: Moves both cases towards each other: a passing middle becomes the new passing case, a failing one the new failing case; unresolved outcomes raise granularity.
+C: Inputs :: A single character whose presence makes a program fail.
+C: Schedules :: Compare thread schedules to find the switch which triggers a race.
+C: Changes :: Yesterday it worked, today it doesn't. Find the failure-inducing change. With ordered commits, binary search suffices; dd also handles combinations.
+C: Limits :: Needs automated tests, a passing case close to the failing, a clear way to divide differences, and care that it's the same failure. A cause isn't always the defect.
+P: You need a passing reference as much as a failing one.
+P: Automate the search when tests are automatic.
+E: 178,000 changed lines between two GDB versions; dd isolates one changed line, altering the text "Set arguments…" to "Set argument list…", which broke a graphical front end that parsed it.
+R: `git bisect run` for regressions. For a configuration that works on one host and not another, bisect the difference of the two files.
+R: Keep commits small and always buildable. Unresolved results from broken commits make isolation weak.
+```bash Bisect with "unresolved" support
+cat > check.sh <<'SH'
+./mvnw -q compile || exit 125        # cannot build: skip this commit
+./mvnw -q test -Dtest=ExportTest     # 0 = good, 1 = bad
+SH
+chmod +x check.sh
+git bisect start HEAD v5.1.0 && git bisect run ./check.sh
+```
+D: Isolation
+| Passing case -[add half the difference]-> Test -[passes]-> New passing case
+| Failing case -[remove half the difference]-> Test -[fails]-> New failing case
+| Passing and failing differ by one element -> Failure cause
+K: Isolation gives a minimal difference, quicker than simplifying.
+K: It works on anything that can be divided and tested.
+Q: How do you find which commit caused a regression? :: Automate a test for the symptom, bisect between a good and bad version, skip those that don't build, then study the commit to see if it's the defect or only revealed it.
+Q: ddmin versus dd? :: ddmin gives a minimal failing input. dd gives a minimal difference between one that passes and one that fails, and needs fewer tests.
+N: Input, schedule, change.
+N: exit 125 = skip.
+# 14 | Isolating Cause-Effect Chains
+S: Knowing the failure-inducing input tells you what triggers the failure, not how it comes about. Applying delta debugging to program states shows the chain: this input causes this variable to have that value, which causes the failure.
+C: Useless causes :: An input difference may be a cause but not help to find the defect, as with one character in a compiler's input.
+C: Capturing states :: Represent state as a memory graph: variables and heap structures as nodes, references as edges.
+C: Comparing states :: Match the graphs of a passing and failing run at the same point. The differences are candidate causes.
+C: Isolating relevant states :: Transfer some differences from the failing to the passing run and see whether it now fails. dd narrows this to a small set, often one variable.
+C: Cause-effect chain :: Repeat at several points in time.
+C: Failure-inducing code :: Where the cause moves from one variable to another is a cause transition, and is likely near the defect.
+C: Risks :: Expensive, needs state manipulation, may create impossible states, and the chain contains causes, not judgements of right and wrong.
+P: Look for the moment when the cause passes to a new variable.
+P: Use the result as a guide; deciding on the defect remains human.
+E: In the GCC example, the input `+ 1.0` leads to an extra PLUS operator in a tree, which leads to a cycle in the tree, which leads to endless recursion. The transition in `combine.c` is where the defect lies.
+R: By hand: run the good and bad request with logs at the same checkpoints and find the first where they differ. This is the practical everyday version.
+R: Comparing two traces side by side, or database rows before and after for a good and a bad case, uses the same principle.
+D: Chain of causes
+| Input difference -> Variable a differs -[cause transition]-> Variable b differs -> Failure
+K: First divergence between a good and bad run is highly informative.
+K: Transitions show where to look in the code.
+Q: How do you use a passing case to debug a failing one? :: Run both with identical checkpoints, find the first difference in state, test it by substituting the good value, then examine the code between checkpoints.
+Q: Why isn't a failure cause automatically the defect? :: The cause may be legitimate input. The defect is the place where legal input is turned into a wrong state.
+N: Memory graph, state diff, transition.
+N: First divergence.
+# 15 | Fixing the Defect
+S: Having understood how the failure came about, choose where to correct it. The chapter covers finding the defect along the infection chain, validating it, making the fix and checking it.
+C: Locating :: Start from the most likely sources: failing assertions, anomalies, cause transitions, code smells, then dependences.
+C: Validating the defect :: Two questions: does the code cause the failure, and is it an error? Shown by changing it so the failure disappears, and by explaining why it was wrong.
+C: Correcting :: Does the failure no longer occur? Did the correction introduce new problems? Was the same mistake made elsewhere? Did I do my homework (problem database, version control)?
+C: Ignorant surgery :: Changing code until the symptom disappears, without knowing why. Never do this.
+C: Workarounds :: Acceptable when you can't change the code, or the risk or cost is too great. Document, and keep the problem open.
+C: Before fixing :: Be able to explain the entire chain from defect to failure.
+P: Don't fix it until you can predict the effect of the fix.
+P: Correct the cause, not the symptom.
+E: `if (total < 0) total = 0;` hides a wrong sign in a refund. The report is now correct and the ledger still wrong. The proper correction is in the refund.
+R: In an incident, mitigate first (rollback, flag). Then perform this chapter's work for the permanent fix.
+R: Search the codebase for the same pattern, and add a lint rule if there are several.
+```java Symptom hidden versus cause corrected
+// Ignorant surgery: the ledger stays wrong
+BigDecimal shown = balance.signum() < 0 ? BigDecimal.ZERO : balance;
+
+// The defect: refunds were subtracted
+BigDecimal apply(BigDecimal balance, Entry e) {
+    return e.type() == Type.DEBIT ? balance.subtract(e.amount()) : balance.add(e.amount());
+}
+```
+D: Fix protocol
+| Explain full chain -> Predict effect of fix -> Apply -> Failure gone? -> Regression tests -> Look for siblings -> Close
+K: Understanding comes before changing.
+K: A good fix removes the cause everywhere it occurs.
+Q: How do you verify a bug fix? :: The reproducing test now passes, all others still pass, reverting the fix makes it fail again, and the same mistake has been looked for elsewhere.
+Q: When is a workaround right? :: Third-party code, imminent release or high risk of change. It must be documented, have an owner, and keep the original ticket open.
+N: Cause + error = defect.
+N: Four homework questions.
+# 16 | Learning from Mistakes
+S: Every defect is a chance to improve. By linking the problem database with version history one can see where defects cluster, find the reasons, and change the process so they don't recur.
+C: Where defects are :: Highly uneven. A small part of the modules contain most. Past defects predict future ones.
+C: Mining the past :: Match problem ids in commit messages to changes, and count fixes per component.
+C: Where they come from :: Specification, programming and quality assurance. For each ask why it was made and why it wasn't found.
+C: Errors in specification :: Missing or unclear requirements. Improve by reviews and prototypes.
+C: Errors in programming :: Look at developers' experience with the module, complexity, problem domain, and change rate.
+C: Errors in quality assurance :: If a defect passed all tests, improve the tests.
+C: Predicting :: Complexity metrics and imports can indicate risk, but have to be calibrated for each project.
+C: Fixing the process :: Goal question metric, Six Sigma or Extreme Programming: choose one, measure, improve.
+P: Use defect data to improve processes, never to judge individuals.
+P: For each defect ask why it escaped.
+E: Mapping two years of fixes shows that 6 of 80 packages contain half. All six use one internal date library. Replacing it does more than any general quality drive.
+R: Files with both high change frequency and high complexity are the hot spots. A short Git script finds them.
+R: If defect data are used in performance reviews, people stop recording honestly and the data become worthless.
+```bash Which files are fixed most often?
+git log --since="2 years ago" -i --grep='fix' --name-only --pretty=format: -- '*.java' \
+  | sed '/^$/d' | sort | uniq -c | sort -rn | head -n 20
+```
+D: Learning loop
+| Fixed defect -> Where, why made, why missed -> Process change -> Fewer such defects
+K: Defects cluster, so attention should too.
+K: Each escape shows a gap in the process.
+Q: How do you prevent a class of bugs? :: Find the pattern across incidents, then remove the possibility by type, API or lint rule. Training alone is the weakest measure.
+Q: Which files would you refactor first? :: Those with frequent changes, frequent fixes and high complexity, since improvement there pays off most.
+N: 80/20 in defects.
+N: Mine history; fix the process.

@@ -1,0 +1,749 @@
+@id legacy-code
+@title Working Effectively with Legacy Code
+@subtitle Getting untested code under test so it can change
+@authors Michael C. Feathers
+@edition 1st edition, 2004
+@count 25
+@color #a5641a
+@source https://oreilly.com/library/view/-/0131177052
+@about Seams, characterisation tests and dependency-breaking techniques for code that has no tests.
+## Part I. The Mechanics of Change
+# 1 | Changing Software
+S: There are four reasons to change software: adding a feature, fixing a bug, improving design and optimising resource use. In all four, most existing behaviour must stay the same, and preserving it is the largest challenge.
+C: Behaviour is what users depend on :: Adding behaviour is welcome; changing or removing what users rely on breaks trust.
+C: Four reasons compared :: Features and fixes change behaviour. Refactoring keeps behaviour and changes structure. Optimisation keeps behaviour and changes time or memory use.
+C: Three questions :: What changes must we make? How will we know we did them correctly? How will we know we broke nothing?
+C: Avoidance makes it worse :: Teams that avoid change let classes grow, lose the skill of changing them and become more afraid.
+P: Preserving existing behaviour is the main risk in every change.
+P: Fear of change is a debt that grows.
+E: "Just add a parameter" to a 700-line method takes an hour, while proving nothing else changed takes three days. The estimate should cover the second part.
+R: State in each pull request what behaviour must not change and how you verified it.
+R: The habit of adding code to an existing method because "a new class is risky" produces the monster classes of later chapters.
+D: What each change touches
+| Feature or fix -> Behaviour changes
+| Refactoring -> Structure changes, behaviour kept
+| Optimisation -> Resources change, behaviour kept
+K: Most of the work in changing code is keeping the rest still.
+K: Avoiding structure change causes decay.
+Q: How is refactoring like optimisation? :: Both keep functional behaviour. One alters structure for understanding, the other resource use. Both need tests that show behaviour held.
+Q: How do you make a risky change safely? :: List behaviour to preserve, put tests around the affected area, make the smallest change, run the tests, and release gradually.
+N: Feature, bug, design, resources.
+N: What, correct, not broken.
+# 2 | Working with Feedback
+S: There are two ways to change a system: edit and pray, or cover and modify. Covering means having tests that act like a vice, holding behaviour still while you work. The chapter defines good unit tests and the legacy code change algorithm.
+C: Software vise :: Tests that detect change keep most behaviour fixed, so you know you alter only what you intend.
+C: Unit tests :: Run fast and localise errors. A test isn't a unit test if it talks to a database, the network or the file system, or needs special environment setup.
+C: Higher-level tests :: Useful for covering several classes, often as a first step before finer tests.
+C: The legacy code dilemma :: To change code we should have tests; to put tests in place we often have to change code.
+C: The algorithm :: Identify change points, find test points, break dependencies, write tests, make changes and refactor.
+P: Legacy code is code without tests.
+P: Do the initial dependency-breaking conservatively, even if it looks a little ugly.
+E: `InvoiceUpdateResponder` takes a DB connection and a servlet. Passing only the invoice ids and an interface for the connection lets a test construct it.
+R: With Testcontainers and fast machines the "no database" rule is less absolute, but the principle holds: seconds-long feedback on every edit.
+R: Measure the time from edit to test result for each module. It predicts how willing people are to change it.
+D: Legacy code change algorithm
+| Change points -> Test points -> Break dependencies -> Write tests -> Change and refactor
+K: The definition is about tests, not age.
+K: Safe, small dependency breaking resolves the dilemma.
+Q: How does Feathers define legacy code? :: Code without tests. Without them you can't tell whether a change makes things better or worse, however clean the code is.
+Q: What do you do when you can't test without changing code? :: Use the most conservative, mechanical changes, such as extracting an interface or adding a constructor parameter with IDE support, only enough to get a test in place.
+N: Cover and modify vs edit and pray.
+N: Unit test: fast, localises.
+N: Five-step algorithm.
+# 3 | Sensing and Separation
+S: We break dependencies for two reasons. Sensing: to detect values our code computes that we cannot otherwise see. Separation: to run the code in a test harness at all.
+C: Sensing :: A method may write to a display or send a message, and the test needs to observe it.
+C: Separation :: A class may need a database or hardware just to be created.
+C: Fake objects :: Stand in for a collaborator and record what they receive. They have two sides: the interface used by production code and extra methods for the test.
+C: Mock objects :: Fakes that check expectations internally. Powerful, though simple fakes are enough in most cases.
+P: Know whether you need sensing, separation or both.
+P: Prefer the simplest fake that answers the question.
+E: A sale scans an item and shows a line on a till display. With a `Display` interface and a `FakeDisplay` that stores the last line, the test asserts "Milk ₹54".
+R: Hand-written fakes such as an in-memory repository are reusable, survive refactoring and read better than long mock setups.
+R: Mocking every collaborator makes tests repeat the implementation. Fake at the edges of the system.
+```java A fake that senses
+interface Display { void showLine(String text); }
+
+final class FakeDisplay implements Display {
+    private String lastLine = "";
+    @Override public void showLine(String text) { lastLine = text; }
+    String lastLine() { return lastLine; }          // the test's side
+}
+
+@Test
+void scanningShowsNameAndPrice() {
+    FakeDisplay display = new FakeDisplay();
+    new Sale(display).scan("890123");
+    assertEquals("Milk 54.00", display.lastLine());
+}
+```
+D: Two reasons
+| Cannot see the effect -> Sensing -> Fake records it
+| Cannot run the code -> Separation -> Fake replaces the dependency
+K: Sensing and separation guide which technique to use.
+K: Fakes have a production face and a test face.
+Q: Fake, stub or mock? :: A stub returns canned answers, a fake has a working simplified implementation, a mock verifies interactions. I prefer fakes for state and mocks only when the interaction is the behaviour, such as "email sent once".
+Q: When is a mock harmful? :: When it fixes incidental call order or internal calls, so refactoring breaks tests though behaviour is intact.
+N: Sensing = see; separation = run.
+N: Fake has two sides.
+# 4 | The Seam Model
+S: A seam is a place where you can alter behaviour in your program without editing in that place. Every seam has an enabling point, where you decide which behaviour to use. Seeing code in terms of seams shows where tests can get in.
+C: Preprocessing seams :: In C and C++, macros replace calls for tests. The enabling point is a preprocessor define.
+C: Link seams :: Substitute another library or class at link or classpath level. The enabling point is outside the program text, in the build.
+C: Object seams :: Polymorphism: the call `cell.recalculate()` depends on the object supplied. The enabling point is where the object is created or passed.
+C: When there is no seam :: If an object is created and used in the same method, or the call is static, nothing can be substituted.
+P: Prefer object seams, because they are explicit.
+P: Find the enabling point, or it isn't a usable seam.
+E: `new CsvCell().recalculate()` inside a method has no seam. Passing `Cell cell` as a parameter creates one, and the parameter is its enabling point.
+R: Spring's bean replacement, `@ConditionalOnProperty` and Testcontainers' dynamic properties are seams with enabling points in configuration.
+R: Feature flags are seams used in production. Give each an owner and removal date.
+```java Creating an object seam around a static call
+class PriceUpdater {
+    void update(Product product) {
+        BigDecimal rate = currentRate();          // seam: overridable
+        product.setPrice(product.basePrice().multiply(rate));
+    }
+
+    protected BigDecimal currentRate() { return RateFeed.latest(); }
+}
+
+class TestablePriceUpdater extends PriceUpdater {
+    @Override protected BigDecimal currentRate() { return new BigDecimal("1.10"); }
+}
+```
+D: Seam types
+| Preprocessing -[enabled by define]-> Different text compiled
+| Link -[enabled by build or classpath]-> Different implementation linked
+| Object -[enabled by constructor or parameter]-> Different object called
+K: Seams are where tests gain entry.
+K: Explicit seams are easier to maintain than clever ones.
+Q: What is a seam? :: A place where behaviour can be changed without editing there, together with an enabling point that selects it, such as a constructor argument.
+Q: Is Mockito's static mocking a seam? :: Effectively a link-time one through bytecode. It helps to get first tests in, but an injected dependency is clearer and should replace it.
+N: Seam + enabling point.
+N: Preprocess, link, object.
+# 5 | Tools
+S: A short overview of what helps when working with legacy code: automated refactoring tools, mocking libraries, unit test harnesses and general acceptance-test tools. Names have changed since 2004, but the criteria for choosing have not.
+C: Automated refactoring :: A true tool checks that the change preserves behaviour. Not all do, so test your tool on tricky cases, such as extracting a method whose name exists in a superclass.
+C: Unverified edits :: If the tool is sound, you can perform some refactorings before tests exist, to get tests in place.
+C: xUnit harnesses :: Tests in the language itself, each in its own object, grouped in suites. Their simplicity explains their spread.
+C: Acceptance tools :: Table-driven tests such as FIT and FitNesse let non-programmers write examples.
+P: Trust a refactoring tool only as far as you have checked it.
+P: Choose a harness that runs tests in isolation and quickly.
+E: Extract Method in an IDE moves a calculation used twice in an expression. If the method has side effects, extracting to a variable changes how often it runs. That is a behaviour change to look for.
+R: In Java today: JUnit 5, AssertJ, Mockito, Testcontainers, PIT for mutation testing, ArchUnit for dependency rules, and OpenRewrite for bulk changes.
+R: Approval-testing libraries are especially good for legacy code, because they capture large output without writing asserts by hand.
+D: Tool roles
+| Refactoring tool -> Safe structure changes
+| Test harness -> Fast feedback
+| Fakes and mocks -> Separation and sensing
+| Approval tests -> Capture existing behaviour
+K: IDE refactorings are the safest way to break first dependencies.
+K: Tools change; the need for quick, reliable feedback doesn't.
+Q: Would you refactor without tests using IDE tools? :: For mechanical refactorings I know to be sound (rename, extract method, extract interface), yes, only to get tests in place, and in separate commits.
+Q: Which tests first for a report generator? :: An approval test over a few representative inputs. It locks in the output at once, then finer unit tests follow as pieces are extracted.
+N: Verify the tool.
+N: JUnit, fakes, approvals, mutation.
+## Part II. Changing Software
+# 6 | I Don't Have Much Time and I Have to Change It
+S: You're under pressure and the class isn't testable. This chapter offers four ways to add new behaviour in tested code without first getting the old class under test: sprout method, sprout class, wrap method and wrap class.
+C: Sprout Method :: Write the new code as a separate, tested method, and call it from the old one.
+C: Sprout Class :: When the class can't be created in a test, put the new behaviour in a new class.
+C: Wrap Method :: Rename the old method, and create one with the old name which calls it together with the new behaviour. Good for adding something that happens at the same time.
+C: Wrap Class :: The Decorator pattern: a class with the same interface adds behaviour around the original.
+C: Trade-offs :: They leave the old code no better, and may put logic in odd places. But the new code is clean and tested, and it is a start.
+P: New code can always be tested code.
+P: Don't add temporal coupling by mixing unrelated work into one method.
+E: `postEntries` must skip duplicates. Add `uniqueEntries(entries)` as a tested method and call it in one line, without touching the rest.
+R: Adding audit or metrics around an old service is Wrap Class. In Spring, a decorator bean or an aspect does it without editing the original.
+R: Writing tests usually costs less than expected after the first few, because the same area tends to change again.
+```java Sprout method and wrap method
+class TransactionGate {
+    void postEntries(List<Entry> entries) {
+        List<Entry> fresh = uniqueEntries(entries);     // sprouted and unit tested
+        for (Entry entry : fresh) entry.postDate();
+        ledger.add(fresh);
+    }
+
+    static List<Entry> uniqueEntries(List<Entry> entries) {
+        return entries.stream().distinct().toList();
+    }
+
+    // wrap: same name for callers, old body moved to dispatchPayment
+    void pay() { logPayment(); dispatchPayment(); }
+
+    private void logPayment() { log.info("payment requested"); }
+    private void dispatchPayment() { gateway.send(total()); }
+
+    private Ledger ledger;
+    private Gateway gateway;
+    private Logger log;
+    private BigDecimal total() { return ledger.total(); }
+}
+```
+D: Which one?
+| New logic inside the flow, class creatable -> Sprout Method
+| New logic, class not creatable -> Sprout Class
+| New step before or after -> Wrap Method
+| Many callers, extra behaviour -> Wrap Class
+K: Deadlines don't justify untested new code.
+K: These are stepping stones; come back for the old class.
+Q: Sprout or wrap? :: Sprout when the new logic is part of the algorithm. Wrap when it is separate behaviour that simply happens before or after, such as logging or notification.
+Q: What is the downside of sprouting? :: The source class stays untested and may look odd, with a fragment of its responsibility elsewhere. It's a deliberate, temporary step.
+N: Sprout = new inside; wrap = new around.
+N: Wrap Class = Decorator.
+# 7 | It Takes Forever to Make a Change
+S: Changes slow down for two main reasons: time to understand the code, and lag time, the delay before you get feedback. The chapter concentrates on reducing lag by breaking dependencies so that parts build and test alone.
+C: Understanding :: In a well-kept system it may take a while to work out what to do, but the change itself is easy. In legacy code both are hard.
+C: Lag time :: From making a change to real feedback. Minds lose the thread after a few minutes. Aim for under ten seconds to build and test a class.
+C: Breaking dependencies :: A class that can be compiled and tested alone in seconds gives a new way of working.
+C: Build dependencies :: Extract interfaces for a cluster's collaborators and move implementations to other packages. The dependency inversion principle then limits rebuilding.
+P: Optimise the feedback loop before anything else.
+P: Depend on interfaces, which change less often.
+E: A module that depends on everything rebuilds in eight minutes. Moving interfaces to a small module and implementations elsewhere cuts it to twenty seconds for most edits.
+R: In Maven or Gradle, `api` versus `implementation` dependencies, small modules and the build cache reduce lag. Also separate slow tests with tags.
+R: A `@SpringBootTest` taking 40 seconds trains people to run it rarely. Keep logic in classes that need no context.
+D: Reducing rebuilds
+| Service -> Interface module
+| Implementation module -> Interface module
+| Change in implementation -[service not rebuilt]-> Fast feedback
+K: Speed of feedback shapes behaviour.
+K: Interfaces act as build firewalls.
+Q: How would you speed up a slow build? :: Profile it, separate unit from integration tests, use caching and parallel modules, break dependency hubs behind interfaces, and share Spring contexts.
+Q: Does an extra interface always help? :: Only when it separates things that change at different rates. Interfaces everywhere add navigation cost without improving the build.
+N: Understanding + lag.
+N: Goal: < 10 s per class.
+# 8 | How Do I Add a Feature?
+S: Rather than sprouting, the best way is to get the code under test and use test-driven development. A second technique, programming by difference, uses inheritance to add a variation quickly and then normalises the hierarchy.
+C: TDD for legacy code :: First get the class under test. Then write a failing test, make it compile, make it pass, remove duplication, repeat. Don't alter old behaviour while adding new.
+C: Programming by difference :: Subclass and override the part that differs, get it working, then refactor to a better design.
+C: Liskov violations :: Overriding a concrete method can surprise users of the base type.
+C: Normalised hierarchy :: No class overrides a concrete method; each class either is abstract or implements each operation once.
+P: Write one failing test at a time.
+P: Inheritance is a fast start, not always a final design.
+E: A mail forwarder needs an anonymous variant. A subclass overriding `fromAddress()` works in minutes. When a second option arrives, both move into a configuration object.
+R: Remove duplication after each green step; that is where design appears in TDD.
+R: Subclassing a vendor or legacy class to vary one method is a common first step. Record an intention to replace it by composition.
+```java From override to configuration
+// Step 1: programming by difference
+class AnonymousForwarder extends MessageForwarder {
+    @Override protected String fromAddress(Message message) { return "anon@" + domain(); }
+}
+
+// Step 2: variations as data, one class again
+record MailingOptions(boolean anonymous, boolean offList) {}
+```
+D: TDD in a legacy class
+| Class under test -> Failing test -> Pass -> Remove duplication -> Next test
+K: Getting the class under test first is worth it when you will be back.
+K: Normalising hierarchies keeps behaviour easy to locate.
+Q: Why avoid overriding concrete methods? :: Readers can't tell what a method does from its class, and clients of the base may break. Make the base abstract and put each implementation in its own subclass.
+Q: How does TDD differ on legacy code? :: There's a step zero of getting it under test, and you must avoid changing existing behaviour while making the new test pass.
+N: Step 0: get under test.
+N: Difference → normalise.
+# 9 | I Can't Get This Class into a Test Harness
+S: The four common problems are: objects can't be created easily, the build doesn't work with the class in it, the constructor has bad side effects, or significant work happens there that must be sensed. The chapter goes through typical cases and cures.
+C: The irritating parameter :: A constructor needs something hard to create. Just try to build it in a test, and see what is really needed. Extract an interface, or pass null if the parameter isn't used in this test.
+C: The hidden dependency :: The constructor makes its own collaborator. Parameterise the constructor, and keep the old signature delegating to the new.
+C: The construction blob :: Many objects are built inside. Supersede an instance variable or extract and override a factory method.
+C: The irritating global dependency :: Singletons. Introduce a setter for tests, or relax the constructor's visibility.
+C: Horrible includes and the onion parameter :: Dependencies that need more dependencies. Break the chain at the nearest interface.
+C: The aliased parameter :: The type hierarchy makes extracting an interface expensive. Subclass and override the troublesome part.
+P: Try it: attempt to create the object and let the errors guide you.
+P: Keep production callers unchanged with a delegating constructor.
+E: `MailChecker` opens an SMTP connection in its constructor. A second constructor accepts a `MailSender`; the old one calls it with the real one. Tests use the new one, callers never notice.
+R: Passing null in a test is fine because an error is immediate if it is used. Never do it in production code.
+R: Singletons accessed through static methods are the hidden dependency in most Java legacy code. Wrap and inject.
+```java Parameterise constructor, callers unaffected
+public class MailChecker {
+    private final MailSender sender;
+
+    public MailChecker(int periodSeconds) {
+        this(new SmtpMailSender(), periodSeconds);
+    }
+
+    MailChecker(MailSender sender, int periodSeconds) {       // used by tests
+        this.sender = sender;
+        this.periodSeconds = periodSeconds;
+    }
+
+    private final int periodSeconds;
+}
+```
+D: Diagnose the constructor
+| Hard argument -> Extract interface or pass null
+| Creates its own collaborator -> Parameterise constructor
+| Uses a singleton -> Test setter or injected wrapper
+K: Constructors that do work are the main obstacle to tests.
+K: A delegating constructor is a very low-risk change.
+Q: How do you test a class that uses a singleton? :: Short term, allow the instance to be replaced in tests and reset it after. Longer term, pass the dependency in and leave the singleton only at the composition root.
+Q: Is adding a constructor just for tests acceptable? :: Yes. It exposes a real dependency, and it usually becomes the preferred production constructor.
+N: Try to construct it first.
+N: Parameterise + delegate.
+N: Null in tests only.
+# 10 | I Can't Run This Method in a Test Harness
+S: Sometimes you can create the object but not run the method you need: it's hidden, its parameters are hard to build, it has bad side effects, or it uses an object you must sense through.
+C: The hidden method :: If you need to test a private method, make it public, and if that worries you, move it to a new class. The urge to test it usually means the class does too much.
+C: The "helpful" language feature :: Final or sealed library classes can't be faked. Wrap them in your own interface.
+C: The undetectable side effect :: A method calculates and also updates a GUI. Extract methods to separate commands from queries, then subclass and override the parts with effects.
+C: Command/query separation :: A method that only returns values can be called in a test repeatedly without concern.
+P: A private method that needs tests is a class waiting to be extracted.
+P: Separate calculation from effect.
+E: An event handler reads a form, computes details and writes to a window. After extraction, `accountInfoFor(account)` is pure and tested; the window write is a one-line override in tests.
+R: Controllers and Kafka listeners hide logic the same way. Keep them to parse, delegate and respond.
+R: Reflection to reach private methods makes tests brittle and leaves the design problem in place.
+```java Separate the query from the display
+class AccountDetailHandler {
+    void onSelected(Account account) { show(detailsOf(account)); }
+
+    static String detailsOf(Account account) {                 // pure, tested directly
+        return account.symbol() + ": " + account.balance().toPlainString();
+    }
+
+    protected void show(String text) { window.setText(text); } // overridden in tests
+
+    private DetailWindow window;
+}
+```
+D: Untangling an effect
+| Mixed method -> Extract query -> Test query directly
+| Mixed method -> Extract command -> Override in test
+K: Testability problems reveal design problems.
+K: Pure functions are the easiest thing to put under test.
+Q: Should you test private methods? :: Test them through the public interface. If that's awkward, extract a class where the behaviour is public.
+Q: How do you test code that uses a final library class? :: Wrap it in a thin interface I own, fake that, and cover the wrapper itself with a small integration test.
+N: Private → new class.
+N: Wrap final types.
+N: Query vs command.
+# 11 | I Need to Make a Change. What Methods Should I Test?
+S: Before changing code you should know what your change can affect. The chapter teaches effect reasoning: following how a change spreads through return values, modified objects and shared state, and drawing effect sketches to find where tests should go.
+C: Reasoning about effects :: For each change ask what values can differ afterwards and who can see them.
+C: Effect sketch :: Bubbles for variables and methods, arrows for "can affect". Simple structure gives few arrows.
+C: Reasoning forward :: Work from the change outward to clients, including superclass, subclass and package-visible users.
+C: Propagation :: Effects spread through return values used by callers, modification of parameters used later, and modification of static or global data.
+C: Learning from sketches :: Removing duplication reduces the number of end points and so of tests.
+P: Tests go where effects can be sensed.
+P: Know your language's ways of limiting effects, such as final, immutability and access control.
+E: `getDeclarationCount()` depends on a list that is also returned by a getter. Anyone holding it can alter the count. The sketch shows it; a read-only copy removes the arrow.
+R: Do the same between services: which events, tables and caches will show this change? That list is your regression scope.
+R: "Find usages" plus the call hierarchy are quick effect sketches. Reflection, annotations and SpEL are the blind spots.
+D: Effect sketch
+| addDeclaration -> declarations list -> getDeclarationCount
+| addDeclaration -> declarations list -> getInterface
+| External holder of the list -> declarations list
+K: Know the reach of a change before writing tests.
+K: Encapsulation shortens effect sketches.
+Q: How do you do impact analysis? :: Start at the change, trace return values, mutated arguments, shared state, database rows and events, list where each is observable, and choose test points there.
+Q: How does immutability help? :: It removes propagation through modified parameters and shared references, so effects travel only through return values.
+N: Three routes: return, parameter, global.
+N: Fewer end points = fewer tests.
+# 12 | I Need to Make Many Changes in One Area. Do I Have to Break Dependencies for All the Classes Involved?
+S: Sometimes a change covers several closely related classes. Testing each separately would need many dependencies broken. Instead find a higher place where one set of tests can detect changes in the whole cluster.
+C: Interception point :: A place where you can write a test that detects the effects of a change. The nearer to the change, the better in general.
+C: Pinch point :: A narrowing in the effect sketch, where tests against one or two methods detect changes in many.
+C: Pinch points and design :: They're natural encapsulation boundaries, and often suggest a class to extract.
+C: Pinch point trap :: Don't let these become permanent slow mini-integration tests. Add narrow unit tests as you refactor, then delete the wide ones.
+P: Use pinch points for first cover, unit tests for the long term.
+P: Fewer test points means less dependency-breaking.
+E: Invoice, Item and ShippingPricer all affect `BillingStatement.makeStatement()`. Testing that one method covers changes across the three.
+R: For a legacy service, its HTTP endpoint is often the best pinch point: record requests and responses, then restructure freely inside.
+R: A module without a pinch point usually has scattered effects. Creating a facade gives you one.
+D: Pinch point
+| Item -> Invoice -> makeStatement
+| ShippingPricer -> Invoice -> makeStatement
+| Tests here -> makeStatement
+K: Test at the narrow waist first.
+K: Replace broad tests with focused ones over time.
+Q: What is a pinch point? :: A spot in the effect graph through which the effects of many internal changes pass, so a few tests there protect the whole cluster.
+Q: Why not keep only high-level tests? :: They're slower, locate failures poorly, and need many combinations. They're good scaffolding while finer tests grow.
+N: Interception vs pinch.
+N: Pinch point ≈ encapsulation boundary.
+# 13 | I Need to Make a Change, but I Don't Know What Tests to Write
+S: For legacy code, the purpose of tests is not to find bugs but to preserve behaviour. Characterisation tests record what the code actually does, whether or not that is right.
+C: Characterisation tests :: Write an assertion you know will fail, let the failure tell you the actual value, and change the test to expect it.
+C: Characterising classes :: Look at the tangled parts, list what could go wrong, and use inputs at the extremes. Stop when you're confident about the area you will change.
+C: If you find a bug :: If the system was never deployed, fix it. If it has been, someone may depend on it, so mark it as suspicious and escalate.
+C: Targeted testing :: Make sure the tests would detect an error in the specific change. Beware of conversions, such as double to int, that hide differences.
+C: Heuristic :: Write tests for the area of change, then for the specific things you will change, then for extraction conversions.
+P: What the system does matters more than what it was meant to do.
+P: Verify that your tests exercise the branch you will change.
+E: Assert that `format(-5)` returns "x". The failure says it returned "(5.00)". Now the parenthesis convention for negatives is known and guarded.
+R: Approval (golden master) tests do this in bulk: run production-like inputs, save output, compare later. Mask timestamps and ids.
+R: Shadow traffic is characterisation in production: send requests to old and new implementations and compare.
+```java Characterisation test, before and after discovery
+@Test
+void characterisesNegativeAmounts() {
+    // first run: assertEquals("unknown", formatter.format(-5));
+    // failure message said: expected <unknown> but was <(5.00)>
+    assertEquals("(5.00)", formatter.format(-5));
+}
+```
+D: Writing one
+| Call the code -> Assert something wrong -> Read actual value -> Assert that value
+K: These tests describe; they don't judge.
+K: Coverage tools confirm you reached the right branch.
+Q: What if a characterisation test captures a bug? :: Keep the test, note it as suspect, and raise it with the owner. Fix it separately with its own test, because consumers may have adapted.
+Q: How many are enough? :: Until I understand the area and the tests would fail for the mistakes I could plausibly make in this change.
+N: Fail → learn → assert.
+N: Preserve, don't correct.
+N: Golden master for bulk.
+# 14 | Dependencies on Libraries Are Killing Me
+S: A very short chapter with a clear warning. Direct calls to library classes scattered through your code tie you to that library's decisions, price and lifespan. Every hard-coded use of a library class is a place where you could have had a seam.
+C: Scattered calls :: Once hundreds of places call a vendor API, you can't replace or fake it at reasonable cost.
+C: Library design hurts tests :: Final classes and singletons in libraries make it impossible to substitute fakes. Language features that enforce design rules often ignore testing.
+C: Thin wrappers :: Put an interface you own between your code and the library.
+C: Convention over enforcement :: The author suggests that following a convention of not overriding can be better than enforcing it in ways that block tests.
+P: Avoid littering direct calls to library classes.
+P: Own the interface; rent the implementation.
+E: A payment vendor's SDK is used in 60 classes. A price increase makes switching attractive, but the migration is estimated at five months. Behind one gateway interface it would have been three weeks.
+R: Apply it to volatile or paid dependencies (payment, SMS, cloud SDKs, LLM providers), not to the JDK or your core framework.
+R: Enforce it with an ArchUnit rule: only the adapter package may import the vendor's package.
+```java Guard the boundary with a build-time rule
+@ArchTest
+static final ArchRule vendorSdkStaysInAdapter = noClasses()
+        .that().resideOutsideOfPackage("..adapter.sms..")
+        .should().dependOnClassesThat().resideInAnyPackage("com.vendor.sms..");
+```
+D: Contain the library
+| Business code -> SmsSender interface -> Vendor adapter -> Vendor SDK
+K: Wrap early; it's cheap at the start and expensive later.
+K: Wrap by volatility, not on principle.
+Q: Which libraries do you wrap? :: Those likely to be replaced, that talk to external systems, or that can't be faked. Wrapping stable utility libraries only adds work.
+Q: What makes a poor wrapper? :: One that repeats the vendor's API method by method with the vendor's types. It should express what my application needs in its own terms.
+N: Every hard-coded use = lost seam.
+N: Own the interface.
+# 15 | My Application Is All API Calls
+S: Some applications seem to be nothing but calls to someone else's API. They're hard to improve because there's no visible structure and hard to test because you don't own the API. Yet there's nearly always a computational core that can be separated.
+C: Find the responsibilities :: Describe in a sentence what the code does. The nouns and verbs suggest classes, such as receive, transform and send.
+C: Skin and wrap the API :: Make an interface that mirrors the API closely, with a production implementation that delegates. Good when the API is small and you want complete separation.
+C: Responsibility-based extraction :: Extract higher-level methods named for what the application does. Good when the API is complex and you have safe extraction tools.
+C: Both together :: Many teams use a thin wrapper for tests and a higher-level interface for the application.
+P: There's a core in every integration; separate it.
+P: Name by purpose, not by the API's operations.
+E: A mailing-list server reads mail, rewrites headers and forwards it. Rewriting is pure logic, about a third of the code, and can be tested with no mail server.
+R: Integration services (Camel routes, webhooks, ETL) are all API calls. Mapping and routing decisions are the core to extract and test.
+R: WireMock or a vendor sandbox tests the skin; fast unit tests cover the core.
+```java Core extracted from an integration
+record InboundMail(String from, String subject, String body) {}
+record OutboundMail(String from, List<String> to, String subject, String body) {}
+
+static OutboundMail forward(InboundMail mail, MailingList list) {     // no mail API here
+    String subject = mail.subject().contains(list.tag()) ? mail.subject() : list.tag() + " " + mail.subject();
+    return new OutboundMail(list.address(), list.members(), subject, mail.body());
+}
+```
+D: Structure hidden in API calls
+| Mail API -> Receive -> Transform -> Send -> Mail API
+| Unit tests -> Transform
+K: "It's just glue" usually hides rules worth testing.
+K: Choose skinning or extraction by API size and tool support.
+Q: How do you test an integration service? :: Extract mapping and decision logic to pure functions with unit tests, use stub servers for protocol behaviour including timeouts, and run a few contract tests against the sandbox.
+Q: Skin and wrap versus responsibility-based extraction? :: Skinning mirrors the API and gives full isolation. Extraction creates higher-level operations and leaves some API calls untested. Pick by API size and safety of your tools.
+N: Find the core.
+N: Skin = mirror; extract = purpose.
+# 16 | I Don't Understand the Code Well Enough to Change It
+S: Stepping into unfamiliar code is daunting, and most people either plunge in or read forever. The chapter gives low-tech ways to gain understanding quickly.
+C: Notes and sketches :: Draw informal boxes and arrows as you read. No formal notation is needed.
+C: Listing markup :: Print the code and mark it: group responsibilities by colour, show the extent of blocks, circle what you'd extract and trace the effects of a change.
+C: Scratch refactoring :: Refactor freely without tests to see the structure, then throw it all away. The risk is seeing something that isn't there, or getting attached.
+C: Delete unused code :: It adds only confusion, and version control has it.
+P: Understanding is a deliverable you can work at.
+P: Always discard a scratch refactoring.
+E: Two hours of extracting and renaming a 900-line class on a throwaway branch show it is three workflows. The branch is deleted, and the real plan is written with confidence.
+R: AI assistants can summarise unfamiliar code usefully. Treat the summary as a hypothesis and confirm it with a test, a debugger or a trace.
+R: Production traces and logs show which paths really run, which is often a small part of what the code can do.
+```bash A disposable branch for scratch refactoring
+git switch -c scratch/understand-billing
+# extract, rename and move without caution; learn the structure
+git switch main && git branch -D scratch/understand-billing
+```
+D: Ways into unfamiliar code
+| Read -> Sketch -> Mark up -> Scratch refactor -> Discard -> Plan the real change
+K: Active reading works better than passive reading.
+K: Throwing code away can be progress.
+Q: How do you approach a codebase you've never seen? :: Run it, follow one request end to end with a debugger or trace, sketch components, read the tests, look at the most-changed files in Git, then try a small change.
+Q: Why must a scratch refactoring be discarded? :: It was done without verification. Keeping it would mix learning with untested behaviour changes.
+N: Sketch, mark up, scratch refactor, delete unused.
+N: Scratch ≠ commit.
+# 17 | My Application Has No Structure
+S: Long-lived applications tend to sprawl, because the system is too complex for anyone to see whole, or because everyone is reacting to emergencies. Architecture is too important to leave to a few people: everyone needs a shared story.
+C: Telling the story of the system :: Two people. One asks "what is the architecture?" and the other explains in two or three sentences, as if the listener knows nothing. Then add detail. The simplifications show the ideal structure.
+C: Naked CRC :: Class, responsibility, collaboration, using blank cards moved on a table. Cards stand for instances, and overlapping them shows collections.
+C: Conversation scrutiny :: Notice the words you use in discussion. If they don't appear in the code, a missing concept may have been found.
+P: Everyone who changes the code should know the architecture's story.
+P: Let the simple story guide where new code goes.
+E: "Orders are priced, reserved, then shipped", say the team, yet the code has `OrderManager`, `OrderHelper` and `OrderUtil`. The words priced, reserved and shipped are the missing classes.
+R: Repeat the story exercise at onboarding, and record the short version at the top of the README.
+R: Event storming is a larger version of the same idea, using domain events on a wall.
+D: From story to structure
+| Two-sentence story -> Add detail -> Compare with code -> Name missing concepts -> Place new code there
+K: Shared understanding holds a system together more than diagrams do.
+K: The gap between speech and code is a design clue.
+Q: How do you recover architecture from a messy system? :: Get people to tell its story, map actual dependencies with a tool, name the main concepts, agree a target, and move code towards it with each change.
+Q: Who owns architecture? :: One person may guide it, but everyone touching the code must understand and contribute, or it erodes with each uninformed change.
+N: Tell the story in 2–3 sentences.
+N: Naked CRC.
+N: Listen to your own words.
+# 18 | My Test Code Is in the Way
+S: When people begin unit testing, the number of new classes can become uncomfortable. The chapter gives simple conventions for naming and placing tests, fakes and testing subclasses.
+C: Naming :: Keep test classes named after the class under test. Put a clear prefix such as `Fake` on fakes and `Testing` on testing subclasses, so they sort and read clearly.
+C: Location :: Keep tests beside production code or in a parallel tree of the same packages, so package-private access works.
+C: Deployment :: If size matters, exclude tests from the shipped artefact in the build.
+P: Make it obvious whether a class is production, fake or test.
+P: Ease of moving between code and its test matters most.
+E: `Account`, `AccountTest`, `FakeAccountRepository` and `TestingAccount` explain their roles without a comment.
+R: Maven's `src/test/java` mirror solves placement and deployment. The remaining risk is duplicated fakes in every module, which a test-fixtures module solves.
+R: `Fake` classes in the main tree, enabled by a profile, are fine for local running, provided production can't activate them.
+D: Standard layout
+| src/main/java/billing/Account.java -> Production
+| src/test/java/billing/AccountTest.java -> Tests
+| src/testFixtures/java/billing/FakeLedger.java -> Shared fakes
+K: Small conventions keep test code from becoming clutter.
+K: Same package, separate tree is the common solution.
+Q: Where do you put shared test helpers? :: In a test-fixtures source set or module owned by the team that owns the real type, so fakes stay correct.
+Q: How do you keep fakes honest? :: Run the same contract test suite against the fake and the real implementation.
+N: Prefix Fake/Testing.
+N: Same package, separate root.
+# 19 | My Project Is Not Object Oriented. How Do I Make Safe Changes?
+S: Procedural code is harder to get under test, because it has few seams. The chapter shows what works in C and similar languages and encourages moving towards objects where the language allows it.
+C: An easy case :: Pure functions that take data and return results can be tested directly.
+C: A hard case :: Functions that call others with side effects. Use link seams to replace the called library with a fake, or preprocessing seams where needed.
+C: Adding new behaviour :: Prefer new, separately tested functions over adding code to old ones. TDD works well in C this way.
+C: Function pointers :: Provide substitution where the language has them.
+C: Taking advantage of OO :: If the language has an object extension, wrap globals in a class, then methods can be overridden for tests.
+P: Use whatever seam the language offers.
+P: Put new behaviour in pure functions with data in and data out.
+E: `ksr_notify` writes to hardware from inside a function under test. Linking the test build against a fake that records values lets the test check them.
+R: The same applies to stored procedures and shell scripts: move decisions into testable functions and keep the side-effecting shell thin.
+R: Static-only Java utility code is procedural code in disguise, and has the same lack of seams.
+```c Substitution with a function pointer
+typedef double (*rate_fn)(const char *currency);
+
+double convert(double amount, const char *currency, rate_fn rate) {
+    return amount * rate(currency);
+}
+
+static double fixed_rate(const char *currency) { (void)currency; return 83.0; }
+
+/* test: convert(2.0, "USD", fixed_rate) == 166.0 */
+```
+D: Seams without objects
+| Pure function -> Test directly
+| External call -> Link seam or function pointer -> Fake
+| Global state -> Wrap in a struct or class
+K: Purity is the best substitute for polymorphism.
+K: Some languages just offer cruder seams, but seldom none.
+Q: How do you unit test C code that touches hardware? :: Separate logic from device access, call the device through a function pointer or link seam, and use a recording fake in the test build.
+Q: How does this apply to PL/SQL? :: Keep rules in small deterministic functions, test them with data-in, data-out cases, and restrict procedures with side effects to orchestration.
+N: Pure functions first.
+N: Link seams; function pointers.
+# 20 | This Class Is Too Big and I Don't Want It to Get Any Bigger
+S: Features are often small, so they're added to existing classes until those become enormous. Big classes confuse, attract conflicts between developers and are hard to test. The cure is to see the responsibilities in them and separate these gradually.
+C: Single responsibility :: A class should have one main purpose, so one reason to change.
+C: Heuristics for seeing responsibilities :: Group methods by name; look at hidden methods; look for decisions that can change; find internal relationships between fields and methods (feature sketches); describe the class in one sentence; use scratch refactoring; focus on current work.
+C: Interface segregation :: Clients that use only some methods can depend on small interfaces, a step before moving the implementation.
+C: Strategy :: Don't stop to break everything. Know the responsibilities, and extract one each time you need to change it.
+C: Tactics :: With tests, use Extract Class. Without, do it conservatively, moving bodies intact and watching for overridden or shadowed members.
+P: Extract along the lines of the change you're making now.
+P: Hidden methods in quantity mean another class inside.
+E: A rule parser evaluates expressions, stores variables and reads terms. Variables and term parsing use separate fields, and both separate cleanly.
+R: Use Git history: methods that change together belong together, and methods that change for different people should be apart.
+R: A 5,000-line service class usually splits best by use case, with the old class kept as a facade until callers move.
+```java Split by first introducing the narrow interface
+interface JobQueue { void submit(Job job); }
+interface JobControl { void pause(JobId id); void resume(JobId id); }
+
+// Clients move to the narrow types first; the implementation is split later.
+class Scheduler implements JobQueue, JobControl {
+    private final Map<JobId, Job> jobs = new ConcurrentHashMap<>();
+    @Override public void submit(Job job) { jobs.put(job.id(), job); }
+    @Override public void pause(JobId id) { jobs.get(id).pause(); }
+    @Override public void resume(JobId id) { jobs.get(id).resume(); }
+}
+```
+D: Feature sketch finds the split
+| evaluate, precedence -> expression field
+| getVariable, setVariable -> variables field
+| Two separate clusters -> Two classes
+K: Large classes shrink through many small extractions.
+K: Field usage clusters reveal hidden classes.
+Q: How do you break up a god class? :: Characterisation tests at a pinch point, cluster methods by fields and reasons to change, extract one responsibility per feature, delegate from the old class and move clients gradually.
+Q: How do you stop it growing meanwhile? :: Put new behaviour in new classes by sprouting, and add a check in the build that fails when the class exceeds its current size.
+N: Group, hidden methods, decisions, sketch.
+N: SRP at implementation, ISP at interface.
+# 21 | I'm Changing the Same Code All Over the Place
+S: Duplication is the frustration here. The chapter removes it from two similar classes, step by step, and shows that a surprising design emerges, in which each change has one place.
+C: Start small :: Remove tiny pieces of duplication first. Larger patterns become visible as a result.
+C: Order doesn't matter much :: Different sequences reach similar designs.
+C: Make things alike :: When two methods are almost the same, extract the differences until they're identical, then pull up.
+C: Abbreviations :: Inconsistent short names hide duplication and make things hard to find.
+C: Orthogonality :: After removing duplication, there's one place to change for each behaviour, and unrelated behaviour stays untouched.
+C: Open/closed :: Removing duplication naturally leads there: new commands are added without editing old ones.
+P: Remove duplication and design appears.
+P: Decide first whether changes are likely, but small removals are nearly always worthwhile.
+E: Two command classes both write a header, fields and a footer to a stream. Moving the header and footer to a `Command` superclass leaves each subclass with only its data.
+R: Look at pull requests for the pattern "same edit in five files". It's the clearest evidence of where abstraction would pay.
+R: Between services, some duplication is right. Sharing a library to remove it can couple deployments.
+```java Differences isolated, sameness pulled up
+abstract class Command {
+    private static final byte[] HEADER = {(byte) 0xde, (byte) 0xad};
+    private static final byte[] FOOTER = {(byte) 0xbe, (byte) 0xef};
+
+    final void write(OutputStream out) throws IOException {
+        out.write(HEADER);
+        out.write(commandCode());
+        writeBody(out);
+        out.write(FOOTER);
+    }
+
+    protected abstract int commandCode();
+    protected abstract void writeBody(OutputStream out) throws IOException;
+}
+```
+D: Emergence
+| Small duplication removed -> Similar shape visible -> Template method -> New command = one class
+K: Duplication removal is a design technique, not only cleaning.
+K: Prefer one place of change over a small number of lines.
+Q: When is duplication better left? :: When the copies change for different reasons, live in separately deployed services, or when the common shape isn't yet clear.
+Q: How does this lead to open/closed? :: Once shared behaviour sits in one class and differences in others, adding a variant means adding a class.
+N: Small first.
+N: Make alike, then merge.
+N: Orthogonality is the reward.
+# 22 | I Need to Change a Monster Method and I Can't Write Tests for It
+S: A monster method is so long and complex that you don't feel comfortable touching it. The chapter describes two shapes and explains how to extract safely, with or without a refactoring tool.
+C: Bulleted methods :: Nearly no indentation, a sequence of chunks. They look easy to split, but temporaries cross the sections.
+C: Snarled methods :: Dominated by one large indented section. Most are a mixture.
+C: With automated support :: Use only the tool's extractions, with no manual edits, aiming to separate logic from awkward dependencies and create seams.
+C: Manual: sensing variable :: Add a temporary field to detect a condition inside the method, write tests using it, extract, then remove it.
+C: Manual: extract what you know :: Pull out very small pieces of a few lines with a low coupling count (values in plus values out). Zero is best.
+C: Dependency gleaning and break out method object :: Test the critical logic and extract around it; or move the whole method to its own class, where locals become fields.
+C: Strategy :: Skeletonise (condition and body separately) or find sequences (condition and body together). Extract to the current class first, and be ready to redo.
+P: Extract small pieces with few parameters.
+P: Don't mix manual editing with automated extraction before tests exist.
+E: A 400-line `processBatch` becomes a `BatchProcessor` object. Locals are fields, `run()` holds the old body, and pieces can be extracted with no parameter passing.
+R: This situation is common in batch jobs and in controllers generated years ago. A method object also gives you a class to test.
+R: Pair on manual extraction: a second person catches a missed variable or altered order.
+```java Break out method object
+final class StatementRun {
+    private final List<Account> accounts;
+    private BigDecimal total = BigDecimal.ZERO;      // was a local variable
+    private int skipped;                             // was a local variable
+
+    StatementRun(List<Account> accounts) { this.accounts = accounts; }
+
+    Result run() {
+        accounts.forEach(this::process);
+        return new Result(total, skipped);
+    }
+
+    private void process(Account account) {
+        if (account.isDormant()) { skipped++; return; }
+        total = total.add(account.balance());
+    }
+
+    record Result(BigDecimal total, int skipped) {}
+}
+```
+D: Choose an approach
+| Trusted refactoring tool -> Automated extraction only -> Tests
+| No tool -> Low coupling-count extractions -> Tests
+| Locals everywhere -> Break out method object
+K: Coupling count measures extraction risk.
+K: A sensing variable is a temporary probe, to be removed.
+Q: How do you attack a 1,000-line method? :: Capture behaviour at the highest feasible level, use automated extractions to expose the structure, break out a method object if locals tangle, then extract and test the part I need to change.
+Q: What is a coupling count? :: The number of values passed in and out of an extracted method. Lower means fewer ways to make a mistake.
+N: Bulleted vs snarled.
+N: Sensing variable; method object.
+N: Skeletonise vs sequences.
+# 23 | How Do I Know That I'm Not Breaking Anything?
+S: Editing code is risky because a small slip can alter behaviour unnoticed. The chapter gives habits that lower the risk when tests aren't available.
+C: Hyperaware editing :: Know for each keystroke whether it changes behaviour. Tests and pairing increase awareness by giving quick feedback.
+C: Single-goal editing :: Do one thing at a time. If you notice something else, write it down and return to it.
+C: Preserve signatures :: When extracting without tests, copy whole parameter lists exactly, to avoid mistakes.
+C: Lean on the compiler :: Change a declaration deliberately so that the compiler lists all the places to visit. Beware of inheritance, where a removed override compiles silently.
+C: Pair programming :: Working on legacy code is like surgery, and surgeons don't operate alone.
+P: One goal at a time.
+P: Let the compiler find the call sites.
+E: To make a field's use explicit, change its type to a wrapper. Every compile error is a use to check. When it compiles, you've visited them all.
+R: Keep a paper or file list of "also noticed" items. It keeps the pull request to a single purpose.
+R: Strong types increase what the compiler can find: sealed interfaces report every switch that needs a new case.
+```java Leaning on the compiler
+// Step 1: narrow the type. Every incompatible caller now fails to compile.
+// long customerId  ->  CustomerId customerId
+record CustomerId(long value) {}
+
+Order findOrder(CustomerId customerId, OrderId orderId) {   // arguments can no longer be swapped
+    return repository.find(customerId.value(), orderId.value());
+}
+
+record OrderId(long value) {}
+```
+D: Low-risk editing
+| Pick one goal -> Edit mechanically -> Compile -> Test or review -> Commit -> Next goal
+K: Discipline substitutes partly for missing tests.
+K: The compiler misses reflection, SQL strings and overridden methods.
+Q: How does "lean on the compiler" fail? :: If a removed method exists in a superclass, calls silently bind to that. Also strings, reflection, configuration and other repositories aren't checked.
+Q: How do you keep changes safe with no tests at all? :: Automated or signature-preserving edits only, one goal per commit, pairing, comparison of outputs before and after, and a gradual rollout.
+N: Hyperaware, single-goal, preserve signatures, compiler, pair.
+N: Note it, don't do it now.
+# 24 | We Feel Overwhelmed. It Isn't Going to Get Any Better
+S: Working in legacy code is hard, and motivation matters as much as technique. This page-long chapter encourages: green-field work isn't as ideal as it looks, and improvement in one area of a bad system can be deeply satisfying.
+C: The green-field illusion :: New systems reach the same difficulties sooner than expected, and a replacement team can spend years trying to match the old one while it continues to change.
+C: Find what motivates you :: Often it is the people and learning. Connect with a wider community and try techniques outside work.
+C: Create an oasis :: Pick the ugliest set of classes, get it under test and make it good. When the team has faced the worst part, it feels in control.
+C: Attitude :: Morale follows visible progress, not the size of the system.
+P: Improve one area visibly.
+P: Work with others; isolation makes it worse.
+E: A team picks the settlement module that everyone fears, spends three weeks on tests and cleaning, and deployments there drop from quarterly to weekly.
+R: Track something that shows the change: incidents, time to change or number of tests in the area. Show it to the team as well as to managers.
+R: A rewrite proposal should state how it handles features added to the old system meanwhile. Incremental replacement normally answers better.
+D: Recovering control
+| Worst area -> Tests -> Clean design -> Visible gain -> Confidence for the next area
+K: Success in one difficult area changes how a team feels.
+K: Rewriting is not automatically an escape.
+Q: How do you motivate a team on legacy code? :: Choose one painful area, agree a visible target, give protected time, celebrate the measured gain, and let people learn techniques they can use elsewhere.
+Q: Rewrite or refactor? :: Usually incremental replacement behind a stable interface. A full rewrite needs a small, well-understood scope or an unsupportable platform.
+N: Oasis of good code.
+N: Green field isn't always greener.
+## Part III. Dependency-Breaking Techniques
+# 25 | Dependency-Breaking Techniques
+S: A catalogue of techniques to break dependencies so that tests can be written. They're designed to be safe to perform without tests, so they put conservatism ahead of beauty. Improve the design afterwards, once tests exist.
+C: Constructor and parameter techniques :: Parameterize Constructor, Parameterize Method, Adapt Parameter (wrap an awkward parameter in your own interface) and Primitivize Parameter.
+C: Interface techniques :: Extract Interface (safest, leans on the compiler) and Extract Implementer (turn the class into an interface and move the body down).
+C: Override techniques :: Extract and Override Call, Extract and Override Factory Method, Extract and Override Getter, and Subclass and Override Method, the core technique of the group.
+C: Global state techniques :: Encapsulate Global References, Introduce Static Setter (for singletons), Replace Global Reference with Getter.
+C: Static techniques :: Expose Static Method (when a method uses no instance data) and Introduce Instance Delegator (an instance method that calls the static one).
+C: Moving logic :: Break Out Method Object, Pull Up Feature and Push Down Dependency.
+C: Late substitution :: Supersede Instance Variable, Link Substitution, Definition Completion, Template and Text Redefinition for particular languages.
+P: Preserve signatures and lean on the compiler during these steps.
+P: Safe first, elegant later.
+E: `PermitValidator.getInstance()` is used everywhere. Introduce a static setter for tests, extract an interface, and now a fake validator can be installed. Later, inject it properly.
+R: In Java the most used are Parameterize Constructor, Extract Interface, Subclass and Override Method and Introduce Instance Delegator. Together they handle most cases.
+R: Overriding from a constructor is dangerous in Java, since the subclass's fields aren't yet initialised. Use Extract and Override Getter with care there.
+```java Three workhorses
+// Introduce Instance Delegator: a seam over a static call
+class BankingServices {
+    static void updateBalance(long user, BigDecimal amount) { /* talks to the mainframe */ }
+    void updateAccountBalance(long user, BigDecimal amount) { updateBalance(user, amount); }
+}
+
+// Adapt Parameter: depend on what you need, not on HttpServletRequest
+interface ParameterSource { String valueFor(String name); }
+
+// Subclass and Override Method: neutralise an effect in the test
+class SilentNotifier extends Notifier {
+    @Override protected void send(String message) { /* no network in tests */ }
+}
+```
+D: Pick by obstacle
+| Object created in constructor -> Parameterize Constructor
+| Static call -> Introduce Instance Delegator
+| Singleton -> Introduce Static Setter
+| Awkward parameter -> Adapt Parameter
+| Side effect in a method -> Subclass and Override Method
+K: Choose the least invasive technique that lets the test run.
+K: These are temporary scaffolding on the way to better design.
+Q: You must test a method that calls a static utility. Options? :: Introduce an instance delegator and inject it, extract and override the call in a testing subclass, or, as a stopgap, static mocking.
+Q: Why accept ugly intermediate code? :: Without tests, elegance needs riskier edits. Mechanical steps get tests in place, and the tests then make proper design safe.
+Q: Extract Interface or Extract Implementer? :: Extract Interface when the class keeps its name. Extract Implementer when the good name should belong to the interface, and the concrete class can take a more specific one.
+N: Parameterize, extract interface, override, delegate.
+N: No tests → conservative steps only.

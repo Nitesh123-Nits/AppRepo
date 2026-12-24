@@ -1,0 +1,6 @@
+<resources>
+    <color name="window">#14171C</color>
+    <style name="Theme.Bookshelf" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+    </style>
+</resources>

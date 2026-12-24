@@ -5,7 +5,7 @@ name: Build native apps
 on:
   push:
     branches: [main]
-    paths: ['apps/**', 'native/**', 'java/**', 'scripts/**', '!scripts/market/**', '!scripts/algo/**', '!scripts/devstop/**', 'package*.json', '.github/workflows/build.yml']
+    paths: ['apps/**', 'native/**', 'java/**', 'kotlin/**', 'scripts/**', '!scripts/market/**', '!scripts/algo/**', '!scripts/devstop/**', 'package*.json', '.github/workflows/build.yml']
   workflow_dispatch:
 
 permissions:
@@ -44,6 +44,15 @@ jobs:
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: bash scripts/build-mobile.sh android
+      - name: Build Engineer's bookshelf (native Kotlin, not Capacitor)
+        working-directory: kotlin/engineer-bookshelf
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "${KS_PATH:-}" ]; then ./gradlew assembleRelease && cp app/build/outputs/apk/release/app-release.apk "../../out/Engineer-Bookshelf-Android-$VERSION.apk";
+          else ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk "../../out/Engineer-Bookshelf-Android-$VERSION-test.apk"; fi
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out/*.apk, if-no-files-found: error, retention-days: 14 }
 
@@ -58,7 +67,7 @@ jobs:
         run: |
           {
           echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa: $VERSION"
-          echo "Nineteen Android apps. Pick the APK:"
+          echo "Twenty Android apps. Pick the APK:"
           echo
           echo "| App | 📱 Android |"
           echo "|---|---|"
@@ -81,6 +90,7 @@ jobs:
           echo "| **Stoa** | \`Stoa-Android-$VERSION.apk\` |"
           echo "| **Chromora** | \`Chromora-Android-$VERSION.apk\` |"
           echo "| **Offer Ready** | \`Offer-Ready-Android-$VERSION.apk\` |"
+          echo "| **Engineer's bookshelf** | \`Engineer-Bookshelf-Android-$VERSION.apk\` |"
           echo
           echo "**Install**"
           echo "- **Android:** open the APK on your phone → allow \"Install unknown apps\" → Install. Later versions install over it and keep your data."
@@ -91,7 +101,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready ${{ env.VERSION }}
+          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Engineer's bookshelf ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*
