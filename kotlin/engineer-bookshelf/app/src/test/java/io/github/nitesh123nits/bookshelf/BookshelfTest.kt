@@ -5,6 +5,7 @@ import io.github.nitesh123nits.bookshelf.data.*
 import io.github.nitesh123nits.bookshelf.ui.surnames
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -37,6 +38,12 @@ class BookshelfTest {
         assertEquals("Transactional Sagas", index.search("transactional sagas").first().chapter.title)
         assertTrue(index.search("zzzz idempotency").isEmpty())
         assertTrue(index.search(" ()*[ ").isEmpty())
+    }
+
+    @Test fun `a mode is remembered only while it differs from the phone`() {
+        assertEquals(true, modeToRemember(dark = true, deviceIsDark = false))
+        assertEquals(false, modeToRemember(dark = false, deviceIsDark = true))
+        assertNull(modeToRemember(dark = true, deviceIsDark = true))
     }
 
     @Test fun `the newest change wins`() {

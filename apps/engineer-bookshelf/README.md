@@ -63,3 +63,7 @@ CI fails if a chapter lacks a section, a code sample doesn't parse, or an algori
 - The notes were written in our own words **without the books at hand**, so check exact figures and wording in the book before quoting.
 - Two sections of *Staff Engineer* (the interviews and a reading list) deliberately have no notes.
 - Covers are original clothbound designs; publishers' artwork isn't included.
+
+## Light and dark
+
+Web and Android follow the device until the switch in the header is used. The choice is kept on that device, and is dropped again when it matches the device's own setting.

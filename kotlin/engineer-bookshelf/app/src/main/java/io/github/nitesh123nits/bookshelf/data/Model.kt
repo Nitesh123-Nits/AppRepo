@@ -45,6 +45,7 @@ data class Mark(val bookId: String, val chapterId: String, val completed: Boolea
 @Serializable
 data class Progress(
     val marks: Map<String, Mark> = emptyMap(), val last: LastRead? = null, val textScale: Float = 1f, val session: Session? = null,
+    val dark: Boolean? = null, // null follows the phone
 ) {
     fun mark(bookId: String, chapterId: String) = marks[key(bookId, chapterId)]
 
@@ -60,3 +61,6 @@ data class Progress(
 
     companion object { fun key(bookId: String, chapterId: String) = "$bookId/$chapterId" }
 }
+
+/** Nothing to remember when the choice matches the phone, so that the app follows the phone again. */
+fun modeToRemember(dark: Boolean, deviceIsDark: Boolean): Boolean? = dark.takeIf { it != deviceIsDark }

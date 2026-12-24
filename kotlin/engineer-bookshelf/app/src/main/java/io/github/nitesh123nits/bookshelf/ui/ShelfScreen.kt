@@ -34,7 +34,7 @@ private val front = listOf("mythical-man-month", "ddia", "clrs")
 private val gutter = 22.dp
 
 @Composable
-fun ShelfScreen(library: Library, progress: Progress, onBook: (String) -> Unit, onChapter: (String, String) -> Unit) {
+fun ShelfScreen(library: Library, progress: Progress, dark: Boolean, onMode: () -> Unit, onBook: (String) -> Unit, onChapter: (String, String) -> Unit) {
     fun done(b: BookSummary) = b.chapters.count { progress.mark(b.id, it.id)?.completed == true }
     fun total(b: BookSummary) = b.chapters.count { it.hasNotes }
     var theme by rememberSaveable { mutableStateOf("") }
@@ -46,7 +46,7 @@ fun ShelfScreen(library: Library, progress: Progress, onBook: (String) -> Unit, 
         horizontalArrangement = Arrangement.spacedBy(gutter),
         verticalArrangement = Arrangement.spacedBy(34.dp),
     ) {
-        item(key = "hero", span = { GridItemSpan(maxLineSpan) }) { Hero(library, progress, library.books.sumOf(::done), library.books.sumOf(::total), onBook, onChapter) }
+        item(key = "hero", span = { GridItemSpan(maxLineSpan) }) { Hero(library, progress, dark, onMode, library.books.sumOf(::done), library.books.sumOf(::total), onBook, onChapter) }
         item(key = "filter", span = { GridItemSpan(maxLineSpan) }) {
             Column {
                 Text("The collection", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
@@ -66,7 +66,7 @@ fun ShelfScreen(library: Library, progress: Progress, onBook: (String) -> Unit, 
 }
 
 @Composable
-private fun Hero(library: Library, progress: Progress, read: Int, total: Int, onBook: (String) -> Unit, onChapter: (String, String) -> Unit) {
+private fun Hero(library: Library, progress: Progress, dark: Boolean, onMode: () -> Unit, read: Int, total: Int, onBook: (String) -> Unit, onChapter: (String, String) -> Unit) {
     val lastBook = library.books.find { it.id == progress.last?.bookId }
     val lastChapter = lastBook?.chapters?.find { it.id == progress.last?.chapterId }
     Column(
@@ -77,7 +77,11 @@ private fun Hero(library: Library, progress: Progress, read: Int, total: Int, on
             layout(limits.maxWidth, wide.height) { wide.place(-side, 0) }
         }.cloth(Green).padding(start = gutter, end = gutter, top = 30.dp, bottom = 36.dp),
     ) {
-        Text("The engineer’s bookshelf", style = MaterialTheme.typography.displayMedium, color = Ivory, modifier = Modifier.semantics { heading() })
+        Row {
+            Text("The engineer’s bookshelf", style = MaterialTheme.typography.displayMedium, color = Ivory, modifier = Modifier.weight(1f).semantics { heading() })
+            // the icon, and not its larger touch area, lines up with the margin
+            ModeButton(dark, onMode, Modifier.offset(x = 12.dp))
+        }
         Text("Twenty essential software books, explained chapter by chapter in original study notes.",
             style = MaterialTheme.typography.bodyLarge, color = Ivory.copy(alpha = .84f), modifier = Modifier.widthIn(max = 420.dp).padding(top = 14.dp, bottom = 22.dp))
         Button(

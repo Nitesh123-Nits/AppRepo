@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { loadLibrary } from './content';
+import { useMode } from './mode';
 import { href, parseRoute, useHash } from './router';
 import type { Library } from './types';
 import { BookPage } from './views/BookPage';
@@ -34,6 +35,7 @@ export function Pending({ failed, retry }: { failed: boolean; retry: () => void 
 export function App() {
   const hash = useHash();
   const route = useMemo(() => parseRoute(hash), [hash]);
+  const [mode, switchMode] = useMode();
   const lib = useLoad<Library>(loadLibrary, 'library');
   useEffect(() => { scrollTo({ top: 0, behavior: 'instant' }); }, [hash]);
 
@@ -41,7 +43,12 @@ export function App() {
   return <>
     <header className="top"><nav className="wrap" aria-label="Main">
       <a className="brand" href={href.shelf}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.2 5.2l3.8-1 3.6 14.6-3.8 1z" /></svg>Bookshelf</a>
-      <span className="links">{nav('shelf', href.shelf, 'Library')}{nav('search', href.search, 'Search')}{nav('saved', href.saved, 'Saved')}{SYNC_ENABLED && nav('sync', href.sync, 'Sync')}</span>
+      <span className="links">{nav('shelf', href.shelf, 'Library')}{nav('search', href.search, 'Search')}{nav('saved', href.saved, 'Saved')}{SYNC_ENABLED && nav('sync', href.sync, 'Sync')}
+        <button className="mode" onClick={switchMode} aria-label={mode === 'dark' ? 'Use light mode' : 'Use dark mode'} title={mode === 'dark' ? 'Light mode' : 'Dark mode'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">{mode === 'dark'
+            ? <path d="M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+            : <path d="M20 14.2A8.2 8.2 0 019.8 4a8.2 8.2 0 1010.2 10.2z" />}</svg>
+        </button></span>
     </nav></header>
     <main>{!lib.data ? <Pending {...lib} /> : (() => {
       switch (route.view) {

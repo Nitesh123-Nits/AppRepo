@@ -6,6 +6,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,14 +36,24 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.nitesh123nits.bookshelf.data.Book
+import io.github.nitesh123nits.bookshelf.data.Progress
 import io.github.nitesh123nits.bookshelf.ui.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // the bar behind the status icons is always a dark cloth colour, so the icons stay light
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
-        setContent { BookshelfTheme { BookshelfApp() } }
+        setContent {
+            val model: BookshelfViewModel = viewModel()
+            val progress = model.progress.collectAsStateWithLifecycle().value
+            val deviceIsDark = isSystemInDarkTheme()
+            val dark = progress?.dark ?: deviceIsDark
+            LaunchedEffect(dark) {
+                val clear = android.graphics.Color.TRANSPARENT
+                // the bar behind the status icons is always a dark cloth colour, so those icons stay light
+                enableEdgeToEdge(SystemBarStyle.dark(clear), if (dark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear))
+            }
+            if (progress != null) BookshelfTheme(dark) { BookshelfApp(model, progress, dark) { model.chooseMode(!dark, deviceIsDark) } }
+        }
     }
 }
 
@@ -55,9 +66,8 @@ private enum class Tab(val route: String, val label: String, val icon: ImageVect
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun BookshelfApp(model: BookshelfViewModel = viewModel()) {
+private fun BookshelfApp(model: BookshelfViewModel, progress: Progress, dark: Boolean, onMode: () -> Unit) {
     val library = model.library.collectAsStateWithLifecycle().value ?: return Loading()
-    val progress by model.progress.collectAsStateWithLifecycle()
     val sync by model.sync.collectAsStateWithLifecycle()
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
@@ -73,6 +83,7 @@ private fun BookshelfApp(model: BookshelfViewModel = viewModel()) {
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent, navigationIconContentColor = Foil, titleContentColor = Ivory),
                 title = { if (route != "book/{bookId}") Text(open.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
                 navigationIcon = { IconButton({ nav.popBackStack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
+                actions = { ModeButton(dark, onMode) },
             )
             else Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(Green))
         },
@@ -99,7 +110,7 @@ private fun BookshelfApp(model: BookshelfViewModel = viewModel()) {
         },
     ) { insets ->
         NavHost(nav, startDestination = Tab.Shelf.route, modifier = Modifier.padding(insets).consumeWindowInsets(insets)) {
-            composable(Tab.Shelf.route) { ShelfScreen(library, progress, { nav.navigate("book/$it") }, openChapter) }
+            composable(Tab.Shelf.route) { ShelfScreen(library, progress, dark, onMode, { nav.navigate("book/$it") }, openChapter) }
             composable(Tab.Search.route) { SearchScreen(model::search, openChapter) }
             composable(Tab.Saved.route) { SavedScreen(library, progress, openChapter) }
             composable(Tab.Sync.route) { SyncScreen(progress.session, sync, model::signIn, model::syncNow, model::signOut) }
