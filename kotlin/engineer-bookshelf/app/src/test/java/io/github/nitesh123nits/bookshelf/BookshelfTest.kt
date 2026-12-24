@@ -39,6 +39,12 @@ class BookshelfTest {
         assertTrue(index.search(" ()*[ ").isEmpty())
     }
 
+    @Test fun `a mode is remembered only while it differs from the phone`() {
+        assertEquals(true, modeToRemember(dark = true, deviceIsDark = false))
+        assertEquals(false, modeToRemember(dark = false, deviceIsDark = true))
+        assertNull(modeToRemember(dark = true, deviceIsDark = true))
+    }
+
     @Test fun `the newest change wins`() {
         val local = Progress().change("ddia", "5", 2000) { it.copy(completed = true) }
         assertTrue(local.merge(listOf(Mark("ddia", "5", updatedAt = 1000))).mark("ddia", "5")!!.completed)

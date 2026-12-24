@@ -60,7 +60,7 @@ private val type = Typography(
 )
 
 @Composable
-fun BookshelfTheme(content: @Composable () -> Unit) =
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) dark else light, typography = type, content = content)
+fun BookshelfTheme(isDark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) =
+    MaterialTheme(colorScheme = if (isDark) dark else light, typography = type, content = content)
 
 fun bookColor(hex: String) = Color(android.graphics.Color.parseColor(hex))

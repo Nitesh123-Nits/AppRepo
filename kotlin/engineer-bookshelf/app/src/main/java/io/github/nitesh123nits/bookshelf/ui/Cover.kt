@@ -4,6 +4,8 @@ import android.graphics.Matrix
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -21,6 +23,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -92,5 +95,11 @@ fun surnames(authors: String): String {
 
 @Composable
 fun foilButton() = ButtonDefaults.buttonColors(containerColor = Foil, contentColor = FoilInk)
+
+/** Shows the mode it switches to; used on cloth, so it is always foil. */
+@Composable
+fun ModeButton(dark: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) = IconButton(onClick, modifier) {
+    Icon(painterResource(if (dark) R.drawable.ic_sun else R.drawable.ic_moon), if (dark) "Use light mode" else "Use dark mode", tint = Foil)
+}
 
 val Corner = RoundedCornerShape(3.dp)

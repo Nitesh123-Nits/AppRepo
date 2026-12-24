@@ -24,7 +24,8 @@ class BookshelfViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _library = MutableStateFlow<Library?>(null)
     val library: StateFlow<Library?> = _library.asStateFlow()
-    val progress: StateFlow<Progress> = store.progress.stateIn(viewModelScope, SharingStarted.Eagerly, Progress())
+    /** Null until the saved state has been read, so the app never opens in the wrong mode. */
+    val progress: StateFlow<Progress?> = store.progress.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     private val _sync = MutableStateFlow(SyncState())
     val sync: StateFlow<SyncState> = _sync.asStateFlow()
 
@@ -46,6 +47,8 @@ class BookshelfViewModel(app: Application) : AndroidViewModel(app) {
     fun toggleBookmark(bookId: String, chapterId: String) = update { it.change(bookId, chapterId, now()) { m -> m.copy(bookmarked = !m.bookmarked) } }
     fun opened(bookId: String, chapterId: String) = update { it.copy(last = LastRead(bookId, chapterId)) }
     fun changeText(by: Float) = update { it.copy(textScale = (it.textScale + by).coerceIn(0.85f, 1.5f)) }
+
+    fun chooseMode(dark: Boolean, deviceIsDark: Boolean) = update { it.copy(dark = modeToRemember(dark, deviceIsDark)) }
 
     fun signIn(register: Boolean, server: String, email: String, password: String) = syncing {
         val session = client.signIn(register, server, email, password)
