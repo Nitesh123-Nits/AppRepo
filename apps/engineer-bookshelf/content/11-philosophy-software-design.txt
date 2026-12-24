@@ -4,7 +4,8 @@
 @authors John Ousterhout
 @edition 2nd edition, 2021
 @count 22
-@color #2b7fa3
+@color #1c4435
+@theme Craft
 @source https://yingang.github.io/aposd2e-zh/en/ch21.html
 @about A short, opinionated book on one subject: how to reduce complexity in software.
 # 1 | Introduction

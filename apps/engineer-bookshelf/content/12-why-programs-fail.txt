@@ -4,7 +4,8 @@
 @authors Andreas Zeller
 @edition 2nd edition, 2009
 @count 16
-@color #16235a
+@color #1c4435
+@theme Craft
 @source https://www.oreilly.com/library/view/why-programs-fail/9780123745156/
 @about Debugging as a science: from tracking and reproducing a failure to isolating its cause automatically and fixing it.
 # 1 | How Failures Come to Be

@@ -4,7 +4,8 @@
 @authors Donald E. Knuth
 @edition 3rd edition, 1997
 @count 9
-@color #2c2c34
+@color #5a2029
+@theme Foundations
 @source https://www.informit.com/store/art-of-computer-programming-volume-1-fundamental-algorithms-9780201896831
 @about The volume has only two very long chapters, so these notes follow its numbered sections. Garbage collection (2.3.5) is covered in 2.3, and the history section (2.6) is included in 2.5.
 ## Chapter 1. Basic Concepts
@@ -115,7 +116,7 @@ C: Subroutines :: Save space, reveal structure, and simplify testing. Calling co
 C: Coroutines :: Symmetric: each resumes where it left off, neither is main. They ease multi-pass algorithms and producer–consumer.
 C: Interpreters :: Execute instructions in a simpler machine-like language. Save space and add flexibility; a simulator is the special case of another machine.
 C: Trace routines :: Interpreters that record each step, for debugging.
-C: Input and output :: Overlap with computation by buffer swapping. Circular buffers with green (ready to be filled), yellow (ready for use) and red (in use) states.
+C: Input and output :: Overlap with computation by buffer swapping. In a circle of buffers each one has a colour. For input, green is filled and ready for the program, yellow is in use by the program, and red has been released and waits to be filled again.
 C: Buffer pools :: Shared among several devices.
 P: Separate the logic of cooperating processes by coroutines.
 P: Overlap slow I/O with computation.
@@ -140,13 +141,13 @@ static int sumThroughBuffer(int n) throws Exception {
 }
 ```
 D: Circular buffering
-| Green: empty -[device fills]-> Yellow: ready -[program takes]-> Red: in use -[released]-> Green: empty
+| Green: filled, ready -[program takes it]-> Yellow: in use -[program releases it]-> Red: waiting for data -[device fills it]-> Green: filled, ready
 K: Coroutines are symmetric, subroutines hierarchical.
 K: Buffers smooth differences of speed, not of average rate.
 Q: Coroutine versus thread? :: Coroutines cooperate and switch at known points. Threads are pre-empted by the scheduler and may run in parallel. Virtual threads resemble coroutines beneath a thread interface.
 Q: Do larger buffers solve a slow consumer? :: Only bursts. If the average production exceeds consumption any buffer fills, so back-pressure is needed.
 N: Subroutine, coroutine, interpreter, buffer.
-N: Green → yellow → red.
+N: Input buffers: green is ready, yellow is in use, red is released.
 ## Chapter 2. Information Structures
 # 2.1 | Introduction
 S: Tables aren't amorphous masses of numbers: they contain structural relationships. The section defines nodes, fields and links, and uses a deck of cards as an example.

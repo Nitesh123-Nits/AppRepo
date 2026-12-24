@@ -10,7 +10,7 @@ val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 @Serializable
 data class BookSummary(
     val id: String, val position: Int, val title: String, val subtitle: String, val authors: String,
-    val edition: String, val about: String, val color: String, val source: String, val chapters: List<ChapterRef>,
+    val edition: String, val about: String, val color: String, val theme: String, val motif: String, val source: String, val chapters: List<ChapterRef>,
 )
 
 @Serializable
@@ -24,7 +24,7 @@ data class ChapterRef(val id: String, val no: String, val title: String, val par
 @Serializable
 data class Chapter(
     val id: String, val no: String, val title: String, val part: String, val minutes: Int, val unavailable: String,
-    val summary: List<String>, val concepts: List<Concept>, val principles: List<String>, val examples: List<String>,
+    val summary: List<String>, val depth: List<String> = emptyList(), val concepts: List<Concept>, val principles: List<String>, val examples: List<String>,
     val realWorld: List<String>, val code: List<CodeSample>, val diagrams: List<Diagram>, val takeaways: List<String>,
     val questions: List<Question>, val revision: List<String>,
 )

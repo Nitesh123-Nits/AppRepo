@@ -4,7 +4,8 @@
 @authors Tom DeMarco, Timothy Lister
 @edition 3rd edition, 2013
 @count 40
-@color #7d1a1a
+@color #493722
+@theme People and leadership
 @source https://www.oreilly.com/library/view/peopleware-productive-projects/9780133440706/
 @about Short essays arguing that the main problems of software work are sociological. Chapters are brief in the book, so these notes are too.
 ## Part I. Managing the Human Resource

@@ -4,7 +4,8 @@
 @authors Martin Kleppmann
 @edition 1st edition, 2017
 @count 12
-@color #a3182b
+@color #1d3048
+@theme Architecture and data
 @source https://ddia.vonng.com/v1/en/toc/index.md
 @about How databases, replication, transactions, batch and stream systems really behave, and what each guarantee costs.
 ## Part I. Foundations of Data Systems

@@ -28,8 +28,9 @@ fun SearchScreen(search: suspend (String) -> List<Hit>, onChapter: (String, Stri
         delay(150)                                   // a newer keystroke cancels this one
         hits = search(query)
     }
-    Column {
-        OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(20.dp), singleLine = true,
+    Column(Modifier.padding(top = 26.dp)) {
+        Text("Search", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(horizontal = 22.dp))
+        OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(22.dp), singleLine = true, shape = Corner,
             label = { Text("Search the notes") }, placeholder = { Text("idempotency, B-tree, sagas") })
         val found = hits
         Text(
@@ -38,18 +39,18 @@ fun SearchScreen(search: suspend (String) -> List<Hit>, onChapter: (String, Stri
                 found == null -> "Searching…"
                 found.isEmpty() -> "No chapter contains all of those words. Try fewer or simpler words."
                 else -> "${if (found.size == 60) "Best 60" else "${found.size}"} ${if (found.size == 1) "chapter" else "chapters"}"
-            }, Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
+            }, Modifier.padding(horizontal = 22.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
             items(found.orEmpty(), key = { "${it.bookId}/${it.chapter.id}" }) { h ->
-                Column(Modifier.clickable { onChapter(h.bookId, h.chapter.id) }.padding(horizontal = 20.dp)) {
-                    Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.clickable { onChapter(h.bookId, h.chapter.id) }.padding(horizontal = 22.dp)) {
+                    Row(Modifier.padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Box(Modifier.size(9.dp, 13.dp).background(bookColor(h.color)))
-                        Text(h.bookTitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(h.bookTitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
                     }
-                    Text(h.chapter.title, style = MaterialTheme.typography.titleMedium)
-                    Text(h.snippet, Modifier.padding(top = 2.dp, bottom = 12.dp), maxLines = 3, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
-                    HorizontalDivider()
+                    Text(h.chapter.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 4.dp))
+                    Text(h.snippet, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 5.dp, bottom = 18.dp), maxLines = 3, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 }
             }
         }

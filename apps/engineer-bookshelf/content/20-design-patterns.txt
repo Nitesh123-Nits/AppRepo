@@ -4,7 +4,8 @@
 @authors Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides
 @edition 1st edition, 1994
 @count 6
-@color #2a5f8f
+@color #1d3048
+@theme Architecture and data
 @source https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610
 @about The catalogue of 23 patterns. Chapters 3 to 5 hold the catalogue, and every pattern has its own entry here. Examples are in modern Java, not the book's C++ and Smalltalk.
 # 1 | Introduction

@@ -4,7 +4,8 @@
 @authors Frederick P. Brooks, Jr.
 @edition Anniversary edition, 1995
 @count 19
-@color #0f5a5e
+@color #493722
+@theme People and leadership
 @source https://www.informit.com/store/mythical-man-month-essays-on-software-engineering-9780201835953
 @about Essays drawn from managing IBM's OS/360, with "No Silver Bullet" and the author's own review twenty years later.
 # 1 | The Tar Pit

@@ -4,7 +4,8 @@
 @authors Robert C. Martin
 @edition 1st edition, 2008
 @count 17
-@color #173a5e
+@color #1c4435
+@theme Craft
 @source https://www.oreilly.com/library/view/clean-code-a/9780136083238
 @about Naming, functions, comments, tests and classes, followed by long worked refactorings and a catalogue of smells.
 # 1 | Clean Code

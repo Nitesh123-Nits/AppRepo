@@ -5,6 +5,7 @@ import { highlight, Inline } from '../highlight';
 import { markKey, progress, useProgress } from '../progress';
 import { href } from '../router';
 import type { Book, Chapter, CodeSample, Diagram, Library } from '../types';
+import { Cover } from './Cover';
 
 export function ChapterPage({ library, bookId, chapterId }: { library: Library; bookId: string; chapterId: string }) {
   const known = library.books.find(b => b.id === bookId)?.chapters.some(c => c.id === chapterId);
@@ -31,43 +32,75 @@ function Reader({ book, chapter: c }: { book: Book; chapter: Chapter }) {
 
   const doneButton = <button className="main" aria-pressed={!!mark?.completed} onClick={() => progress.toggle(book.id, c.id, 'completed')}>{mark?.completed ? 'Completed' : 'Mark as completed'}</button>;
   return <article style={{ '--c': book.color, '--size': textSize } as CSSProperties}>
-    <header className="chapterhead"><div className="wrap">
-      <a href={href.book(book.id)}>{book.title}</a>
-      <h1>{/^\d/.test(c.no) && <span>{c.no}</span>}{c.title}</h1>
-      {!c.unavailable && <div className="tools">
-        {doneButton}
-        <button aria-pressed={!!mark?.bookmarked} onClick={() => progress.toggle(book.id, c.id, 'bookmarked')}>{mark?.bookmarked ? 'Saved' : 'Save'}</button>
-        <span role="group" aria-label="Text size"><button aria-label="Smaller text" onClick={() => progress.textSize(textSize - 0.1)}>A−</button><button aria-label="Larger text" onClick={() => progress.textSize(textSize + 0.1)}>A+</button></span>
-      </div>}
+    <div className="readbar" aria-hidden="true" />
+    <header className="chapterhead cloth"><div className="wrap">
+      <div>
+        <a href={href.book(book.id)}>{book.title}</a>
+        <h1>{c.title}</h1>
+        <p>{/^\d/.test(c.no) && `Chapter ${c.no}`.replace(/Chapter (?=.*\.)/, 'Section ')}{/^\d/.test(c.no) && !c.unavailable && ', '}{!c.unavailable && `${c.minutes} minute read`}</p>
+        {!c.unavailable && <div className="tools">
+          {doneButton}
+          <button aria-pressed={!!mark?.bookmarked} onClick={() => progress.toggle(book.id, c.id, 'bookmarked')}>{mark?.bookmarked ? 'Saved' : 'Save'}</button>
+          <span role="group" aria-label="Text size"><button aria-label="Smaller text" onClick={() => progress.textSize(textSize - 0.1)}>A−</button><button aria-label="Larger text" onClick={() => progress.textSize(textSize + 0.1)}>A+</button></span>
+        </div>}
+      </div>
+      <Cover book={book} />
     </div></header>
-    <div className="wrap read">
-      {c.unavailable ? <p className="missing"><strong>No notes for this section.</strong> {c.unavailable}</p> : <Notes c={c} />}
-      {!c.unavailable && <p className="end">{doneButton}</p>}
-      <nav className="pager" aria-label="Chapters">
-        {prev ? <a href={href.chapter(book.id, prev.id)}><small>Previous chapter</small>{prev.title}</a> : <span />}
-        {next ? <a href={href.chapter(book.id, next.id)}><small>Next chapter</small>{next.title}</a> : <a href={href.shelf}><small>Last chapter</small>Back to the shelf</a>}
-      </nav>
+    <div className="wrap page">
+      {!c.unavailable && <SideNav key={c.id} c={c} />}
+      <div className="read">
+        {c.unavailable ? <p className="missing"><strong>No notes for this section.</strong> {c.unavailable}</p> : <Notes c={c} />}
+        {!c.unavailable && <p className="end">{doneButton}</p>}
+        <nav className="pager" aria-label="Chapters">
+          {prev ? <a href={href.chapter(book.id, prev.id)}><small>Previous</small>{prev.title}</a> : <span />}
+          {next ? <a href={href.chapter(book.id, next.id)}><small>Next</small>{next.title}</a> : <a href={href.shelf}><small>Last chapter</small>Back to the library</a>}
+        </nav>
+      </div>
     </div>
   </article>;
 }
 
-function Notes({ c }: { c: Chapter }) {
-  const list = (items: string[]) => <ul>{items.map((t, i) => <li key={i}><Inline text={t} /></li>)}</ul>;
-  return <>
-    <Part title="Summary">{c.summary.map((t, i) => <p key={i}><Inline text={t} /></p>)}</Part>
-    <Part title="Major concepts"><dl>{c.concepts.map((x, i) => <div key={i}><dt><Inline text={x.name} /></dt><dd><Inline text={x.text} /></dd></div>)}</dl></Part>
-    {c.diagrams.map((d, i) => <Flow key={i} d={d} />)}
-    <Part title="Principles">{list(c.principles)}</Part>
-    <Part title={c.examples.length > 1 ? 'Practical examples' : 'Practical example'}>{c.examples.map((t, i) => <p key={i}><Inline text={t} /></p>)}</Part>
-    {c.code.length > 0 && <Part title="Code">{c.code.map((s, i) => <Sample key={i} s={s} />)}</Part>}
-    <Part title="In real systems">{list(c.realWorld)}</Part>
-    <Part title="Key takeaways" className="takeaways">{list(c.takeaways)}</Part>
-    <Part title="Interview questions">{c.questions.map((x, i) => <details key={i}><summary><Inline text={x.q} /></summary><p><Inline text={x.a} /></p></details>)}</Part>
-    <Part title="Revision notes">{list(c.revision)}</Part>
-  </>;
-}
+const list = (items: string[]) => <ul>{items.map((t, i) => <li key={i}><Inline text={t} /></li>)}</ul>;
+const prose = (items: string[]) => items.map((t, i) => <p key={i}><Inline text={t} /></p>);
 
-const Part = ({ title, className, children }: { title: string; className?: string; children: ReactNode }) => <section className={className}><h2>{title}</h2>{children}</section>;
+/** Sections in reading order; empty ones are left out of both the page and the side list. */
+function sections(c: Chapter): [string, ReactNode][] {
+  return ([
+    ['Summary', prose(c.summary), true],
+    ['In depth', prose(c.depth), c.depth.length > 0],
+    ['Major concepts', <dl>{c.concepts.map((x, i) => <div key={i}><dt><Inline text={x.name} /></dt><dd><Inline text={x.text} /></dd></div>)}</dl>, true],
+    ['How it flows', c.diagrams.map((d, i) => <Flow key={i} d={d} />), c.diagrams.length > 0],
+    ['Principles', list(c.principles), true],
+    [c.examples.length > 1 ? 'Practical examples' : 'Practical example', prose(c.examples), true],
+    ['Code', c.code.map((s, i) => <Sample key={i} s={s} />), c.code.length > 0],
+    ['In real systems', list(c.realWorld), true],
+    ['Key takeaways', list(c.takeaways), true],
+    ['Interview questions', c.questions.map((x, i) => <details key={i}><summary><Inline text={x.q} /></summary><p><Inline text={x.a} /></p></details>), true],
+    ['Revision notes', list(c.revision), true],
+  ] as [string, ReactNode, boolean][]).filter(s => s[2]).map(([title, body]) => [title, body]);
+}
+const slug = (title: string) => 's-' + title.toLowerCase().replace(/[^a-z]+/g, '-');
+
+const Notes = ({ c }: { c: Chapter }) => <>{sections(c).map(([title, body]) => <section key={title} id={slug(title)} className={slug(title)}><h2>{title}</h2>{body}</section>)}</>;
+
+/** Scrolls without touching the hash, which holds the route. */
+function SideNav({ c }: { c: Chapter }) {
+  const titles = sections(c).map(s => s[0]);
+  const [now, setNow] = useState(titles[0]);
+  useEffect(() => {
+    const onScroll = () => {
+      const passed = titles.filter(t => (document.getElementById(slug(t))?.getBoundingClientRect().top ?? 1e9) < 180);
+      setNow(passed.at(-1) ?? titles[0]);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.documentElement.style.setProperty('--read', String(max > 0 ? scrollY / max : 0));
+    };
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- remounted per chapter by its key
+  }, []);
+  return <nav className="side" aria-label="On this page">{titles.map(t => <button key={t} aria-current={t === now ? 'true' : undefined} onClick={() => document.getElementById(slug(t))?.scrollIntoView()}>{t}</button>)}</nav>;
+}
 
 function Flow({ d }: { d: Diagram }) {
   return <figure className="flow"><figcaption>{d.title}</figcaption>{d.rows.map((row, i) =>

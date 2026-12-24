@@ -4,7 +4,8 @@
 @authors Sam Newman
 @edition 2nd edition, 2021
 @count 16
-@color #b8741a
+@color #1d3048
+@theme Architecture and data
 @source https://www.oreilly.com/library/view/building-microservices-2nd/9781492034018/
 @about A broad, practical guide: modelling, splitting, communication, build, deployment, testing, observability, security, resilience, scaling and people.
 ## Part I. Foundation

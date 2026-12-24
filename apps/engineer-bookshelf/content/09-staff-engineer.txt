@@ -4,7 +4,8 @@
 @authors Will Larson
 @edition 1st edition, 2021
 @count 26
-@color #56635f
+@color #493722
+@theme People and leadership
 @source https://lethain.com/static/blog/staffeng/staffeng-2020-12-16.pdf
 @about What Staff-plus engineers do, how to operate at that level, and how to reach the title. The book has unnumbered guides; they're numbered here for navigation.
 ## Overview
