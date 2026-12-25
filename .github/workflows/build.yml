@@ -1,6 +1,6 @@
 name: Build native apps
 
-# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge, Paisa, Design Codex, AlgoDesk, SaveDesk, Devstop, Aahar, Corner Office, Production Mastery, Life Vault, Stoa, Chromora and Offer Ready
+# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge, Paisa, Design Codex, AlgoDesk, SaveDesk, Devstop, Aahar, Corner Office, Production Mastery, Life Vault, Stoa, Chromora, Offer Ready and Mobile Mastery
 # (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
@@ -67,7 +67,7 @@ jobs:
         run: |
           {
           echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa: $VERSION"
-          echo "Twenty Android apps. Pick the APK:"
+          echo "Twenty-one Android apps. Pick the APK:"
           echo
           echo "| App | 📱 Android |"
           echo "|---|---|"
@@ -90,6 +90,7 @@ jobs:
           echo "| **Stoa** | \`Stoa-Android-$VERSION.apk\` |"
           echo "| **Chromora** | \`Chromora-Android-$VERSION.apk\` |"
           echo "| **Offer Ready** | \`Offer-Ready-Android-$VERSION.apk\` |"
+          echo "| **Mobile Mastery** | \`Mobile-Mastery-Android-$VERSION.apk\` |"
           echo "| **Engineer's bookshelf** | \`Engineer-Bookshelf-Android-$VERSION.apk\` |"
           echo
           echo "**Install**"
@@ -101,7 +102,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Engineer's bookshelf ${{ env.VERSION }}
+          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Engineer's bookshelf ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*
