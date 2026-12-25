@@ -1,7 +1,7 @@
 track: swift | Native iOS Development with Swift | Swift | Professional iOS development with Swift, SwiftUI, UIKit and Apple's ecosystem | #ea580c
 
 L 1 | Beginner
-M sw-m01 | 1 | Swift Fundamentals | outline
+M sw-m01 | 1 | Swift Fundamentals | lesson
 - Introduction to Swift
 - Swift installation and Xcode
 - Variables and constants
@@ -28,7 +28,7 @@ M sw-m01 | 1 | Swift Fundamentals | outline
 - Generics
 - Error handling
 - Memory management fundamentals
-M sw-m02 | 2 | SwiftUI Fundamentals | outline
+M sw-m02 | 2 | SwiftUI Fundamentals | lesson
 - Introduction to SwiftUI
 - View protocol
 - Text and Image
@@ -50,7 +50,7 @@ M sw-m02 | 2 | SwiftUI Fundamentals | outline
 - Dark mode
 
 L 2 | Intermediate
-M sw-m03 | 3 | Professional UI Development | outline
+M sw-m03 | 3 | Professional UI Development | lesson
 - Advanced SwiftUI
 - Custom views
 - Animations
@@ -65,7 +65,7 @@ M sw-m03 | 3 | Professional UI Development | outline
 - UIViewControllerRepresentable
 - Adaptive interfaces
 - Accessibility
-M sw-m04 | 4 | Networking and Persistence | outline
+M sw-m04 | 4 | Networking and Persistence | lesson
 - URLSession
 - REST API integration
 - Codable
@@ -82,7 +82,7 @@ M sw-m04 | 4 | Networking and Persistence | outline
 - FileManager
 - Caching
 - Offline applications
-M sw-m05 | 5 | iOS Application Architecture | outline
+M sw-m05 | 5 | iOS Application Architecture | lesson
 - MVC
 - MVVM
 - Clean Architecture
@@ -96,7 +96,7 @@ M sw-m05 | 5 | iOS Application Architecture | outline
 - Testable architecture
 
 L 3 | Advanced
-M sw-m06 | 6 | Advanced Swift | outline
+M sw-m06 | 6 | Advanced Swift | lesson
 - ARC
 - Strong, weak, and unowned references
 - Retain cycles
@@ -115,7 +115,7 @@ M sw-m06 | 6 | Advanced Swift | outline
 - MainActor
 - AsyncSequence
 - Combine internals
-M sw-m07 | 7 | iOS Platform Engineering | outline
+M sw-m07 | 7 | iOS Platform Engineering | lesson
 - App lifecycle
 - Scene lifecycle
 - Background execution
@@ -138,7 +138,7 @@ M sw-m07 | 7 | iOS Platform Engineering | outline
 - Touch ID
 - Keychain
 - Privacy and permissions
-M sw-m08 | 8 | Testing and Quality | outline
+M sw-m08 | 8 | Testing and Quality | lesson
 - XCTest
 - Swift Testing
 - Unit testing
@@ -154,7 +154,7 @@ M sw-m08 | 8 | Testing and Quality | outline
 - Static analysis
 
 L 4 | Expert and Mastery
-M sw-m09 | 9 | iOS Internals | outline
+M sw-m09 | 9 | iOS Internals | lesson
 - Swift runtime
 - ARC internals
 - Objective-C interoperability
@@ -171,7 +171,7 @@ M sw-m09 | 9 | iOS Internals | outline
 - Metal fundamentals
 - Memory layout
 - Concurrency internals
-M sw-m10 | 10 | Production iOS Engineering | outline
+M sw-m10 | 10 | Production iOS Engineering | lesson
 - Crash reporting
 - Crash logs
 - Symbolication

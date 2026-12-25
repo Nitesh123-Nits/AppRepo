@@ -12,7 +12,7 @@ const errs = [];
 const err = m => errs.push(m);
 
 // Official documentation hosts only: lesson links must point at the framework owners' docs.
-const HOSTS = new Set(["docs.flutter.dev", "dart.dev", "pub.dev", "api.flutter.dev", "api.dart.dev", "reactnative.dev", "react.dev", "www.typescriptlang.org", "docs.expo.dev", "hermesengine.dev", "www.swift.org", "developer.apple.com", "developer.android.com", "firebase.google.com", "docs.swift.org"]);
+const HOSTS = new Set(["docs.flutter.dev", "dart.dev", "pub.dev", "api.flutter.dev", "api.dart.dev", "reactnative.dev", "react.dev", "www.typescriptlang.org", "docs.expo.dev", "hermesengine.dev", "www.swift.org", "developer.apple.com", "developer.android.com", "firebase.google.com", "docs.swift.org", "redux-toolkit.js.org", "tanstack.com", "reactnavigation.org", "docs.swmansion.com", "zustand.docs.pmnd.rs", "wix.github.io", "docs.maestro.dev", "reactnative.dev", "hookform.io", "react-hook-form.com", "zod.dev", "docs.sentry.io", "owasp.org", "mas.owasp.org"]);
 const LEVELS = { 1: "Absolute Beginner", 2: "Intermediate", 3: "Advanced", 4: "Expert and Mastery" };
 
 // ---------- outline (tracks, levels, modules, topics) ----------

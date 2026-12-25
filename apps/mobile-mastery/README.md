@@ -7,8 +7,8 @@ A learning platform for mobile engineering, written for a backend engineer (Java
 | Area | State |
 |---|---|
 | Flutter track | **Complete.** 15 modules in 4 levels, 15 lessons, about 26,000 words, 75 quiz questions, 42 exercises with reference solutions, 45 interview questions, official-docs links in every lesson |
-| React Native track | **Outline only.** 4 levels with every topic from the specification listed. No lessons yet, and the app says so |
-| Swift track | **Outline only.** 10 modules with every topic listed. No lessons yet |
+| React Native track | **Complete.** 8 modules in 4 levels (JavaScript and TypeScript through the New Architecture, testing, internals and enterprise production), 8 lessons covering all 99 topics from the specification |
+| Swift track | **Complete.** 10 modules (Swift fundamentals through production iOS engineering), 10 lessons covering every topic in the specification |
 | Comparison | Flutter vs React Native vs native iOS: concept table, twelve engineering areas and when to choose each |
 | Learning engine | Dashboard with next lesson and goals, track "spine" view, lesson reader with objectives, on-this-page navigation, notes, bookmarks, previous and next |
 | Practice | Quizzes, exercises (hints, then reference solution) and interview questions with difficulty filters |
@@ -17,10 +17,9 @@ A learning platform for mobile engineering, written for a backend engineer (Java
 
 ### Not built in this pass
 
-The specification has six delivery phases. This version covers phases 1 to 3 for the Flutter track. Not built:
+The specification has six delivery phases. This version covers phases 1 to 3 for all three tracks (33 lessons, about 62,000 words including code, 165 quiz questions, 96 exercises, 99 interview questions). Not built:
 
 - Phases 4 and 5: the projects academy, mobile system design, performance, security and debugging academies, mock interviews, custom learning paths.
-- React Native and Swift lessons (the curricula are outlined and ready to be filled in).
 - Accounts, cloud sync and a backend. Data stays on the device by design; use Export backup to move it.
 - A code snippet library beyond the per-block copy buttons.
 - Running code. See "Honesty rules" below.
@@ -29,7 +28,7 @@ The specification has six delivery phases. This version covers phases 1 to 3 for
 
 These come from the specification and are enforced by the build:
 
-- **No fake progress.** A track with no written lessons shows "Outline only", never a percentage. A level milestone is earned only when every module of that level is a finished lesson.
+- **No fake progress.** A module without a written lesson shows "Outline", and a track with no written lessons shows no percentage. A level milestone is earned only when every module of that level is a finished lesson.
 - **Code is labelled.** There is no Dart or Swift runtime in the app or in CI, so exercise solutions are marked "reference code, not executed". Treat them as studied examples and run them in your own project.
 - **Official sources.** Every lesson links to official documentation, and the build rejects links to hosts outside an allowlist.
 - **Version awareness.** Lessons state version-sensitive facts with care. Lesson 3 carries a note that Flutter 3.50 (Dart 3.14, November 2026) moved the bundled Material and Cupertino libraries to the `material_ui` and `cupertino_ui` packages. Where I could not confirm a detail (for example the current default renderer per platform), the lesson says to check the documentation for your version.
