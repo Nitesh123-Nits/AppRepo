@@ -1,7 +1,7 @@
 track: rn | React Native Development Mastery | TypeScript | Cross-platform apps with React, TypeScript and native components | #0d9488
 
 L 1 | Beginner
-M rn-1 | | Level 1 topics | outline
+M rn-m01 | 1 | JavaScript, TypeScript and the Platform | lesson
 - Introduction to React Native
 - React Native architecture
 - JavaScript fundamentals
@@ -13,6 +13,8 @@ M rn-1 | | Level 1 topics | outline
 - Promises
 - Async/await
 - Event loop
+- Android and iOS development environment
+M rn-m02 | 2 | React and Core Components | lesson
 - React fundamentals
 - JSX
 - Components
@@ -28,10 +30,9 @@ M rn-1 | | Level 1 topics | outline
 - Styling and Flexbox
 - Navigation
 - Forms and validation
-- Android and iOS development environment
 
 L 2 | Intermediate
-M rn-2 | | Level 2 topics | outline
+M rn-m03 | 3 | State, Data and Storage | lesson
 - Advanced React Hooks
 - Custom Hooks
 - State management
@@ -48,6 +49,7 @@ M rn-2 | | Level 2 topics | outline
 - AsyncStorage
 - SQLite
 - Offline-first applications
+M rn-m04 | 4 | Device Features and Motion | lesson
 - Push notifications
 - Deep linking
 - Navigation architecture
@@ -59,7 +61,7 @@ M rn-2 | | Level 2 topics | outline
 - Camera and location integration
 
 L 3 | Advanced
-M rn-3 | | Level 3 topics | outline
+M rn-m05 | 5 | New Architecture and Native Code | lesson
 - React Native New Architecture
 - Fabric Renderer
 - TurboModules
@@ -75,6 +77,7 @@ M rn-3 | | Level 3 topics | outline
 - Native thread
 - Thread communication
 - Memory management
+M rn-m06 | 6 | Performance, Architecture and Testing | lesson
 - Performance optimization
 - React rendering optimization
 - Profiling
@@ -89,7 +92,7 @@ M rn-3 | | Level 3 topics | outline
 - CI/CD and automated deployments
 
 L 4 | Expert and Mastery
-M rn-4 | | Level 4 topics | outline
+M rn-m07 | 7 | React Native Internals and Debugging | lesson
 - React Native internals
 - Native rendering pipeline
 - JSI deep dive
@@ -98,6 +101,7 @@ M rn-4 | | Level 4 topics | outline
 - Native performance debugging
 - Memory leak investigation
 - Thread contention
+M rn-m08 | 8 | Enterprise and Production | lesson
 - Large-scale application architecture
 - Monorepos
 - Enterprise design systems
