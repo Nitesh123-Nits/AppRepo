@@ -1,0 +1,31 @@
+name: Mobile Mastery checks
+
+# Web/PWA + Android share apps/mobile-mastery. Lessons are Markdown in tools/content; js/content.js is generated.
+#  1. the content validates (structure, quizzes, exercises, topic coverage, link allowlist)
+#  2. the committed js/content.js matches what the content produces
+#  3. unit tests for the pure core (progress, streaks, search, backup sanitising)
+on:
+  push:
+    paths: ['apps/mobile-mastery/**', '.github/workflows/mobile-mastery-tests.yml']
+  pull_request:
+    paths: ['apps/mobile-mastery/**']
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tz: [UTC, Asia/Kolkata, America/Los_Angeles]
+    env:
+      TZ: ${{ matrix.tz }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - name: Content is valid and js/content.js is up to date
+        run: node apps/mobile-mastery/tools/build.mjs --check
+      - name: Unit tests
+        run: node --test apps/mobile-mastery/tests/*.test.js
+      - name: Scripts parse
+        run: for f in apps/mobile-mastery/js/*.js apps/mobile-mastery/sw.js; do node --check "$f"; done

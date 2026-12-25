@@ -1,0 +1,226 @@
+track: flutter | Flutter Development Mastery | Dart | Cross-platform apps for Android, iOS and web from one Dart codebase | #2563eb
+
+L 1 | Absolute Beginner
+M f-m01 | 1 | Introduction to Flutter | lesson
+- What is Flutter
+- Flutter architecture
+- Flutter vs native development
+- Flutter vs React Native
+- How Flutter renders UI
+- Dart and Flutter relationship
+- Flutter SDK installation
+- Android Studio and VS Code setup
+- Creating the first Flutter application
+- Understanding Flutter project structure
+- Running applications on emulators and physical devices
+M f-m02 | 2 | Dart Programming Fundamentals | lesson
+- Variables and constants
+- Data types
+- Operators
+- Conditional statements
+- Loops
+- Functions
+- Optional and named parameters
+- Lists, Sets, and Maps
+- Null safety
+- Classes and objects
+- Constructors
+- Inheritance
+- Abstract classes
+- Interfaces and mixins
+- Encapsulation
+- Polymorphism
+- Extensions
+- Generics
+- Exception handling
+- Enums
+- Records and patterns
+- Functional programming concepts
+- Asynchronous programming
+- Future and Stream
+- async and await
+- Isolates
+M f-m03 | 3 | Flutter Fundamentals | lesson
+- Flutter widgets
+- StatelessWidget
+- StatefulWidget
+- Widget lifecycle
+- BuildContext
+- MaterialApp
+- Scaffold
+- Container
+- Row and Column
+- Stack
+- Expanded and Flexible
+- ListView and GridView
+- Text and Image
+- Buttons
+- Input fields
+- Forms and validation
+- Gesture detection
+- Navigation
+- Routes
+- Themes
+- Responsive layouts
+
+L 2 | Intermediate Flutter Development
+M f-m04 | 4 | UI Development | lesson
+- Advanced widget composition
+- Custom widgets
+- Reusable components
+- Custom painting
+- Animations
+- Hero animations
+- Implicit and explicit animations
+- Slivers
+- Custom scrolling
+- Responsive UI
+- Adaptive layouts
+- Accessibility
+- Internationalization
+- Dark and light themes
+M f-m05 | 5 | State Management | lesson
+- setState
+- InheritedWidget
+- Provider
+- Riverpod
+- BLoC
+- Cubit
+- GetX
+- State management comparison
+- State lifecycle
+- Dependency injection
+- Managing application-wide state
+- Managing asynchronous state
+M f-m06 | 6 | API Integration | lesson
+- REST API integration
+- HTTP package
+- Dio
+- JSON serialization
+- Model classes
+- API error handling
+- Interceptors
+- Request and response handling
+- Authentication
+- JWT
+- OAuth 2.0
+- Token refresh
+- Pagination
+- Retry mechanisms
+- Offline-first applications
+M f-m07 | 7 | Local Storage | lesson
+- SharedPreferences
+- SQLite
+- Drift
+- Hive
+- Isar
+- Secure storage
+- Caching
+- Database migrations
+- Data synchronization
+
+L 3 | Advanced Flutter Development
+M f-m08 | 8 | Architecture and Design Patterns | lesson
+- Clean Architecture
+- MVVM
+- MVC
+- Repository Pattern
+- Service Layer
+- Dependency Injection
+- SOLID principles
+- Separation of concerns
+- Feature-first architecture
+- Layer-first architecture
+- Modular architecture
+- Domain-driven design fundamentals
+- Scalable folder structures
+M f-m09 | 9 | Advanced Platform Integration | lesson
+- Platform channels
+- Native Android integration
+- Native iOS integration
+- MethodChannel
+- EventChannel
+- Native SDK integration
+- Camera
+- GPS and location
+- Bluetooth
+- NFC
+- Push notifications
+- Background tasks
+- Deep linking
+- App permissions
+- File handling
+M f-m10 | 10 | Performance Optimization | lesson
+- Widget rebuild optimization
+- Const constructors
+- Lazy loading
+- Memory management
+- Image optimization
+- Frame rendering
+- Jank detection
+- Flutter DevTools
+- Performance profiling
+- Isolates
+- Startup optimization
+- Battery optimization
+M f-m11 | 11 | Testing | lesson
+- Unit testing
+- Widget testing
+- Integration testing
+- Mocking
+- Golden testing
+- Test coverage
+- CI testing
+- Automated UI testing
+M f-m12 | 12 | Deployment | lesson
+- Android APK and AAB
+- iOS IPA
+- App signing
+- Provisioning profiles
+- App Store Connect
+- Google Play Console
+- Firebase App Distribution
+- CI/CD
+- Fastlane
+- Environment configuration
+- Release management
+- Versioning
+
+L 4 | Expert and Mastery
+M f-m13 | 13 | Flutter Internals | lesson
+- Flutter rendering pipeline
+- Widget, Element, and RenderObject
+- Layout and painting
+- Skia and Impeller
+- Frame scheduling
+- Dart VM
+- Garbage collection
+- Isolate architecture
+- Engine architecture
+- Platform embedding
+M f-m14 | 14 | Production Engineering | lesson
+- Production debugging
+- Crash reporting
+- Firebase Crashlytics
+- Logging
+- Analytics
+- Performance monitoring
+- Memory leaks
+- Network debugging
+- Observability
+- Feature flags
+- Remote configuration
+- App security
+- Secure API communication
+M f-m15 | 15 | Enterprise Flutter | lesson
+- Multi-module applications
+- Large-scale application architecture
+- Multiple environments
+- White-label applications
+- Multi-tenant applications
+- Reusable design systems
+- Plugin development
+- Custom packages
+- Monorepos
+- Large-team collaboration
+- Production release strategies

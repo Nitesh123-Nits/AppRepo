@@ -17,5 +17,6 @@
   {"id": "life-vault", "name": "Life Vault", "file": "Life-Vault", "appId": "io.github.nitesh123nits.lifevault", "glyph": "LV", "c1": "#d9b45f", "c2": "#0b0d10", "platforms": ["android"]},
   {"id": "stoa", "name": "Stoa", "file": "Stoa", "appId": "io.github.nitesh123nits.stoa", "glyph": "S", "c1": "#d8b46a", "c2": "#0b0e14", "platforms": ["android"]},
   {"id": "chromora", "name": "Chromora", "file": "Chromora", "appId": "io.github.nitesh123nits.chromora", "glyph": "C", "c1": "#635bff", "c2": "#0e111b", "platforms": ["android"]},
-  {"id": "offer-ready", "name": "Offer Ready", "file": "Offer-Ready", "appId": "io.github.nitesh123nits.offerready", "glyph": "OR", "c1": "#8b8cff", "c2": "#0c0d10", "platforms": ["android"], "nativeHttp": true}
+  {"id": "offer-ready", "name": "Offer Ready", "file": "Offer-Ready", "appId": "io.github.nitesh123nits.offerready", "glyph": "OR", "c1": "#8b8cff", "c2": "#0c0d10", "platforms": ["android"], "nativeHttp": true},
+  {"id": "mobile-mastery", "name": "Mobile Mastery", "file": "Mobile-Mastery", "appId": "io.github.nitesh123nits.mobilemastery", "glyph": "MM", "c1": "#2563eb", "c2": "#0d1522", "platforms": ["android"]}
 ]

@@ -1,0 +1,192 @@
+track: swift | Native iOS Development with Swift | Swift | Professional iOS development with Swift, SwiftUI, UIKit and Apple's ecosystem | #ea580c
+
+L 1 | Beginner
+M sw-m01 | 1 | Swift Fundamentals | outline
+- Introduction to Swift
+- Swift installation and Xcode
+- Variables and constants
+- Data types
+- Type inference
+- Optionals
+- Optional binding
+- Control flow
+- Functions
+- Closures
+- Arrays
+- Dictionaries
+- Sets
+- Tuples
+- Enums
+- Structs
+- Classes
+- Properties
+- Methods
+- Initializers
+- Access control
+- Protocols
+- Extensions
+- Generics
+- Error handling
+- Memory management fundamentals
+M sw-m02 | 2 | SwiftUI Fundamentals | outline
+- Introduction to SwiftUI
+- View protocol
+- Text and Image
+- VStack, HStack, ZStack
+- Buttons
+- Forms
+- TextField
+- Lists
+- NavigationStack
+- Sheets
+- Alerts
+- Modifiers
+- State
+- Binding
+- Observable state
+- Environment
+- View composition
+- Layout systems
+- Dark mode
+
+L 2 | Intermediate
+M sw-m03 | 3 | Professional UI Development | outline
+- Advanced SwiftUI
+- Custom views
+- Animations
+- Transitions
+- Gestures
+- ScrollView
+- LazyVStack and LazyHStack
+- Grid layouts
+- Navigation architecture
+- UIKit interoperability
+- UIViewRepresentable
+- UIViewControllerRepresentable
+- Adaptive interfaces
+- Accessibility
+M sw-m04 | 4 | Networking and Persistence | outline
+- URLSession
+- REST API integration
+- Codable
+- JSON parsing
+- Async/await
+- Combine
+- Error handling
+- Networking architecture
+- Core Data
+- SwiftData
+- SQLite
+- Keychain
+- UserDefaults
+- FileManager
+- Caching
+- Offline applications
+M sw-m05 | 5 | iOS Application Architecture | outline
+- MVC
+- MVVM
+- Clean Architecture
+- VIPER
+- Coordinator Pattern
+- Repository Pattern
+- Dependency Injection
+- Protocol-oriented programming
+- SOLID
+- Modular architecture
+- Testable architecture
+
+L 3 | Advanced
+M sw-m06 | 6 | Advanced Swift | outline
+- ARC
+- Strong, weak, and unowned references
+- Retain cycles
+- Copy-on-write
+- Value vs reference semantics
+- Stack and heap
+- Protocol-oriented design
+- Advanced generics
+- Property wrappers
+- Result builders
+- Structured concurrency
+- Tasks
+- TaskGroup
+- Actors
+- Sendable
+- MainActor
+- AsyncSequence
+- Combine internals
+M sw-m07 | 7 | iOS Platform Engineering | outline
+- App lifecycle
+- Scene lifecycle
+- Background execution
+- Push notifications
+- APNs
+- Universal links
+- Deep links
+- Location services
+- Core Location
+- Camera
+- Photos
+- Bluetooth
+- Core Bluetooth
+- Maps
+- Widgets
+- Live Activities
+- App extensions
+- Local authentication
+- Face ID
+- Touch ID
+- Keychain
+- Privacy and permissions
+M sw-m08 | 8 | Testing and Quality | outline
+- XCTest
+- Swift Testing
+- Unit testing
+- UI testing
+- Mocking
+- Dependency injection for testing
+- Snapshot testing
+- Performance testing
+- Memory debugging
+- Instruments
+- Thread Sanitizer
+- Address Sanitizer
+- Static analysis
+
+L 4 | Expert and Mastery
+M sw-m09 | 9 | iOS Internals | outline
+- Swift runtime
+- ARC internals
+- Objective-C interoperability
+- Runtime behavior
+- Dynamic dispatch
+- Static dispatch
+- Method swizzling concepts
+- Mach-O basics
+- App launch process
+- Main RunLoop
+- Rendering pipeline
+- Core Animation
+- Core Graphics
+- Metal fundamentals
+- Memory layout
+- Concurrency internals
+M sw-m10 | 10 | Production iOS Engineering | outline
+- Crash reporting
+- Crash logs
+- Symbolication
+- Instruments
+- Memory leak debugging
+- CPU profiling
+- Energy profiling
+- Network profiling
+- Security
+- Certificate pinning
+- Data protection
+- Secure storage
+- App Store deployment
+- TestFlight
+- CI/CD
+- Fastlane
+- Production monitoring
+- Release management

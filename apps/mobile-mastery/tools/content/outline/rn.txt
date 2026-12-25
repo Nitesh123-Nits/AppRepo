@@ -1,0 +1,112 @@
+track: rn | React Native Development Mastery | TypeScript | Cross-platform apps with React, TypeScript and native components | #0d9488
+
+L 1 | Beginner
+M rn-1 | | Level 1 topics | outline
+- Introduction to React Native
+- React Native architecture
+- JavaScript fundamentals
+- TypeScript fundamentals
+- Modern ES6+
+- Variables and data types
+- Functions and closures
+- Objects and arrays
+- Promises
+- Async/await
+- Event loop
+- React fundamentals
+- JSX
+- Components
+- Props and state
+- Hooks
+- useState
+- useEffect
+- useContext
+- useRef
+- React Native core components
+- View, Text, Image, ScrollView
+- FlatList and SectionList
+- Styling and Flexbox
+- Navigation
+- Forms and validation
+- Android and iOS development environment
+
+L 2 | Intermediate
+M rn-2 | | Level 2 topics | outline
+- Advanced React Hooks
+- Custom Hooks
+- State management
+- Redux Toolkit
+- Zustand
+- Context API
+- TanStack Query
+- API integration
+- Axios
+- Networking and interceptors
+- Authentication
+- JWT and OAuth
+- Secure storage
+- AsyncStorage
+- SQLite
+- Offline-first applications
+- Push notifications
+- Deep linking
+- Navigation architecture
+- Animations
+- Gesture Handler
+- Reanimated
+- Image optimization
+- File uploads
+- Camera and location integration
+
+L 3 | Advanced
+M rn-3 | | Level 3 topics | outline
+- React Native New Architecture
+- Fabric Renderer
+- TurboModules
+- JavaScript Interface (JSI)
+- Code generation
+- Native modules
+- Native Android integration with Kotlin
+- Native iOS integration with Swift
+- Bridgeless architecture
+- Hermes engine
+- JavaScript thread
+- UI thread
+- Native thread
+- Thread communication
+- Memory management
+- Performance optimization
+- React rendering optimization
+- Profiling
+- App startup optimization
+- Large-scale architecture
+- Modularization
+- Dependency injection approaches
+- Unit testing
+- Component testing
+- Integration testing
+- E2E testing with Detox or Maestro
+- CI/CD and automated deployments
+
+L 4 | Expert and Mastery
+M rn-4 | | Level 4 topics | outline
+- React Native internals
+- Native rendering pipeline
+- JSI deep dive
+- Native bridge evolution
+- Hermes internals
+- Native performance debugging
+- Memory leak investigation
+- Thread contention
+- Large-scale application architecture
+- Monorepos
+- Enterprise design systems
+- Native SDK development
+- Custom native modules
+- Production observability
+- Crash analysis
+- App security
+- OTA updates and their limitations
+- Release management
+- Store deployment
+- Production incident debugging
