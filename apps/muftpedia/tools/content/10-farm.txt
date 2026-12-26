@@ -67,5 +67,5 @@ i Bees earn twice, through honey and through better crop yields. Learn with an e
 1 Begin with two boxes near flowering crops.
 r National Bee Board | https://nbb.gov.in/ | gov | hi | Registration, training and the honey mission.
 r Khadi honey mission | https://www.kvic.gov.in/ | gov | hi | KVIC training and bee boxes.
-r Bee Health | https://bee-health.extension.org/ | guide | - | Research-based advice from US extension services.
+r Beekeeping on Wikibooks | https://en.wikibooks.org/wiki/Beekeeping | book | - | A free, editable introduction.
 r The Barefoot Beekeeper | https://www.barefootbeekeeper.com/ | guide | - | Simple, low-cost natural beekeeping.

@@ -55,6 +55,5 @@ i Good for parents, grandparents and first-time users. Go one task at a time, wi
 1 Write the steps on paper in large letters.
 1 Teach the three signs of a scam early.
 r LearnFree, formerly GCFGlobal | https://www.learnfree.org/ | course | - | Free lessons on computers, email and Office.
-r Android Digital Wellbeing | https://www.android.com/digital-wellbeing/ | guide | - | See and limit your screen time.
 r NPCI: UPI | https://www.npci.org.in/ | gov | hi | How UPI works and how to use it safely.
 r Senior Planet | https://seniorplanet.org/ | course | - | Technology classes and guides made for older adults.

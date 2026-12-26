@@ -15,7 +15,7 @@ i Costs, time and patience decide most results. Learn how each thing makes or lo
 1 Read the offer document of anything you're considering.
 1 Check that any adviser is SEBI-registered.
 r Zerodha Varsity | https://zerodha.com/varsity/ | course | hi | The most complete free course on Indian markets.
-r NSE Academy resources | https://www.nseindia.com/learn | guide | hi | Courses and booklets from the exchange.
+r NISM | https://www.nism.ac.in/ | guide | hi | SEBI's training institute, with investor education material.
 r SEBI Investor | https://investor.sebi.gov.in/ | gov | hi | The regulator's education site and free certification test.
 r AMFI: Mutual Funds Sahi Hai | https://www.mutualfundssahihai.com/en | guide | hi | Mutual fund basics from the industry body.
 r Bogleheads wiki | https://www.bogleheads.org/wiki/Main_Page | guide | - | Low-cost, long-term investing explained.

@@ -49,7 +49,6 @@ r Skill India Digital Hub | https://www.skillindiadigital.gov.in/ | gov | hi,acc
 r IBM SkillsBuild | https://skillsbuild.org/ | course | acct | Free courses with digital badges.
 r Cisco Networking Academy | https://www.netacad.com/ | course | acct | Free introductory networking and security courses.
 r Great Learning Academy | https://www.mygreatlearning.com/academy | course | mix,acct | Free short courses. Certificates may cost.
-r Infosys Springboard | https://infyspringboard.onwingspan.com/web/en/login | course | acct | Free courses for students in India.
 r HP LIFE | https://www.life-global.org/ | course | hi,acct | Free business and digital skills with certificates.
 # scholarships-abroad | Scholarships and study abroad | career | gre, visa, masters, ms, phd, funding, university
 i Fully funded places exist and most applicants never find them. Start twelve to fifteen months ahead.
