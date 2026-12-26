@@ -1,0 +1,227 @@
+From 63e26f172c4013bdcbfbee39b7bd8a1e99531d4f Mon Sep 17 00:00:00 2001
+From: Nitesh123-Nits <sahnitesh54@gmail.com>
+Date: Sat, 28 Nov 2026 16:34:06 +0530
+Subject: [PATCH] Fix open redirect on /authentication/login
+
+The login endpoint passed returnUrl straight into Results.Redirect (Provider=None) and into the OIDC RedirectUri, so a crafted login link could send a user to any external site after sign-in.
+
+- Add LocalReturnUrl.Resolve, which accepts only local absolute paths and
+  falls back to "/" for absolute URLs, protocol-relative URLs, backslash
+  variants (/\host), and values containing control characters.
+- Apply it to both login branches.
+- RedirectToLogin now sends the app-relative path instead of the absolute
+  Navigation.Uri, which the validator would otherwise reset to "/".
+- Add tests for the validator and for the login endpoint's Location header.
+
+Refs #81
+---
+ .../Auth/BethuyaAuthenticationExtensions.cs   |  6 +-
+ ServiceDefaults/Auth/LocalReturnUrl.cs        | 43 +++++++++
+ .../Components/Auth/RedirectToLogin.razor     |  4 +-
+ tasks/todo.md                                 |  6 ++
+ .../Auth/LocalReturnUrlTests.cs               | 89 +++++++++++++++++++
+ 5 files changed, 145 insertions(+), 3 deletions(-)
+ create mode 100644 ServiceDefaults/Auth/LocalReturnUrl.cs
+ create mode 100644 tests/Hackmum.Bethuya.Tests/Auth/LocalReturnUrlTests.cs
+
+diff --git a/ServiceDefaults/Auth/BethuyaAuthenticationExtensions.cs b/ServiceDefaults/Auth/BethuyaAuthenticationExtensions.cs
+index 93cbbb6..dae277c 100644
+--- a/ServiceDefaults/Auth/BethuyaAuthenticationExtensions.cs
++++ b/ServiceDefaults/Auth/BethuyaAuthenticationExtensions.cs
+@@ -159,8 +159,9 @@ public static class BethuyaAuthenticationExtensions
+ 
+         if (authOptions.Provider == AuthProviderType.None)
+         {
++            // Only local paths are honoured; anything else falls back to "/" to prevent open redirects.
+             group.MapGet("/login", (string? returnUrl) =>
+-                Results.Redirect(string.IsNullOrWhiteSpace(returnUrl) ? "/" : returnUrl));
++                Results.Redirect(LocalReturnUrl.Resolve(returnUrl)));
+ 
+             group.MapPost("/logout", () => Results.Redirect("/"));
+ 
+@@ -169,8 +170,9 @@ public static class BethuyaAuthenticationExtensions
+ 
+         group.MapGet("/login", async (string? returnUrl, HttpContext context) =>
+         {
++            // The post-sign-in redirect must stay on this site; reject absolute and protocol-relative targets.
+             await context.ChallengeAsync(OpenIdConnectDefaults.AuthenticationScheme,
+-                new AuthenticationProperties { RedirectUri = returnUrl ?? "/" });
++                new AuthenticationProperties { RedirectUri = LocalReturnUrl.Resolve(returnUrl) });
+         });
+ 
+         group.MapPost("/logout", async (HttpContext context) =>
+diff --git a/ServiceDefaults/Auth/LocalReturnUrl.cs b/ServiceDefaults/Auth/LocalReturnUrl.cs
+new file mode 100644
+index 0000000..786f861
+--- /dev/null
++++ b/ServiceDefaults/Auth/LocalReturnUrl.cs
+@@ -0,0 +1,43 @@
++namespace ServiceDefaults.Auth;
++
++/// <summary>
++/// Validates post-login <c>returnUrl</c> values so the login flow cannot be used as an open redirect.
++/// </summary>
++public static class LocalReturnUrl
++{
++    /// <summary>Destination used whenever a supplied value is missing or not a local path.</summary>
++    public const string DefaultPath = "/";
++
++    /// <summary>
++    /// Returns <paramref name="returnUrl"/> when it is a local absolute path such as <c>/events?tab=1</c>;
++    /// otherwise returns <see cref="DefaultPath"/>.
++    /// </summary>
++    /// <remarks>
++    /// Rejected: absolute URLs (<c>https://evil.example</c>), protocol-relative URLs (<c>//evil.example</c>),
++    /// backslash variants (<c>/\evil.example</c>, which browsers normalise to <c>//</c>), and any value
++    /// containing control characters (tabs and newlines are stripped by browsers, so <c>/\t/evil</c> would
++    /// otherwise become <c>//evil</c>).
++    /// </remarks>
++    public static string Resolve(string? returnUrl)
++    {
++        if (string.IsNullOrWhiteSpace(returnUrl))
++        {
++            return DefaultPath;
++        }
++
++        if (returnUrl[0] != '/' || (returnUrl.Length > 1 && (returnUrl[1] == '/' || returnUrl[1] == '\\')))
++        {
++            return DefaultPath;
++        }
++
++        foreach (var character in returnUrl)
++        {
++            if (character == '\\' || char.IsControl(character))
++            {
++                return DefaultPath;
++            }
++        }
++
++        return returnUrl;
++    }
++}
+diff --git a/src/Bethuya.Hybrid/Bethuya.Hybrid.Shared/Components/Auth/RedirectToLogin.razor b/src/Bethuya.Hybrid/Bethuya.Hybrid.Shared/Components/Auth/RedirectToLogin.razor
+index d7252eb..75bc298 100644
+--- a/src/Bethuya.Hybrid/Bethuya.Hybrid.Shared/Components/Auth/RedirectToLogin.razor
++++ b/src/Bethuya.Hybrid/Bethuya.Hybrid.Shared/Components/Auth/RedirectToLogin.razor
+@@ -3,6 +3,8 @@
+ @code {
+     protected override void OnInitialized()
+     {
+-        Navigation.NavigateTo($"/authentication/login?returnUrl={Uri.EscapeDataString(Navigation.Uri)}", forceLoad: true);
++        // The server only accepts local paths for returnUrl, so send the app-relative path, not the absolute URI.
++        var localReturnUrl = "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
++        Navigation.NavigateTo($"/authentication/login?returnUrl={Uri.EscapeDataString(localReturnUrl)}", forceLoad: true);
+     }
+ }
+diff --git a/tasks/todo.md b/tasks/todo.md
+index f00955b..cc76084 100644
+--- a/tasks/todo.md
++++ b/tasks/todo.md
+@@ -1202,3 +1202,9 @@ All work items must be added here **before** writing code (plan-first protocol).
+ - [x] Include the explicitly approved Aspire 17 AppHost SDK/API migration, preserving resource names, paths, launch-profile choices and existing configuration.
+ - [x] Use latest stable .NET 10 WebAssembly servicing packages, 10.0.15; .NET 11 packages require an excluded target-framework migration.
+ - [x] Normal solution restore and full Release build pass with zero warnings/errors. Release TUnit passes 605/605, zero skipped. All 17 solution projects report no vulnerable packages; no live archive writes, AppHost startup or deployment.
++
++## [2026-11-28] Fix open redirect on /authentication/login (issue #81, login portion)
++- **Status:** done (Web and test projects build with 0 errors/0 warnings; tests could not execute because Windows Application Control blocks TUnit.Core.dll)
++- **Agent/Owner:** Claude
++- **Description:** Validate `returnUrl` on both login branches (Provider=None redirect and OIDC RedirectUri) with `LocalReturnUrl.Resolve`, which accepts only local absolute paths. `RedirectToLogin.razor` now sends a base-relative path instead of the absolute `Navigation.Uri`, so post-login return still works.
++- **Acceptance:** External, protocol-relative, backslash and control-character targets fall back to `/`; local paths are preserved; endpoint tests assert the Location header.
+diff --git a/tests/Hackmum.Bethuya.Tests/Auth/LocalReturnUrlTests.cs b/tests/Hackmum.Bethuya.Tests/Auth/LocalReturnUrlTests.cs
+new file mode 100644
+index 0000000..e3f08f4
+--- /dev/null
++++ b/tests/Hackmum.Bethuya.Tests/Auth/LocalReturnUrlTests.cs
+@@ -0,0 +1,89 @@
++using System.Net;
++using Microsoft.AspNetCore.Builder;
++using Microsoft.AspNetCore.TestHost;
++using Microsoft.Extensions.Configuration;
++using Microsoft.Extensions.Hosting;
++using ServiceDefaults.Auth;
++
++namespace Hackmum.Bethuya.Tests.Auth;
++
++public sealed class LocalReturnUrlTests
++{
++    [Test]
++    [Arguments("/events", "/events")]
++    [Arguments("/events/create?tab=2", "/events/create?tab=2")]
++    [Arguments("/", "/")]
++    public async Task Resolve_KeepsLocalPaths(string input, string expected)
++    {
++        await Assert.That(LocalReturnUrl.Resolve(input)).IsEqualTo(expected);
++    }
++
++    [Test]
++    [Arguments(null)]
++    [Arguments("")]
++    [Arguments("   ")]
++    [Arguments("https://evil.example/phish")]
++    [Arguments("http://evil.example")]
++    [Arguments("//evil.example/phish")]
++    [Arguments("/\\evil.example")]
++    [Arguments("\\\\evil.example")]
++    [Arguments("/\t/evil.example")]
++    [Arguments("/\n/evil.example")]
++    [Arguments("javascript:alert(1)")]
++    [Arguments("events")]
++    public async Task Resolve_FallsBackToRootForExternalOrMalformedTargets(string? input)
++    {
++        await Assert.That(LocalReturnUrl.Resolve(input)).IsEqualTo(LocalReturnUrl.DefaultPath);
++    }
++
++    [Test]
++    public async Task LoginEndpoint_DoesNotRedirectToExternalReturnUrl()
++    {
++        var builder = WebApplication.CreateBuilder();
++        builder.WebHost.UseTestServer();
++        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
++        {
++            ["Authentication:Provider"] = "None"
++        });
++
++        await using var app = builder.Build();
++        app.MapBethuyaAuthEndpoints();
++        await app.StartAsync();
++
++        // Use the raw handler so the test observes the redirect instead of following it.
++        using var client = new HttpClient(app.GetTestServer().CreateHandler())
++        {
++            BaseAddress = new Uri("http://localhost")
++        };
++
++        var response = await client.GetAsync("/authentication/login?returnUrl=https%3A%2F%2Fevil.example%2Fphish");
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Redirect);
++        await Assert.That(response.Headers.Location?.ToString()).IsEqualTo("/");
++    }
++
++    [Test]
++    public async Task LoginEndpoint_KeepsLocalReturnUrl()
++    {
++        var builder = WebApplication.CreateBuilder();
++        builder.WebHost.UseTestServer();
++        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
++        {
++            ["Authentication:Provider"] = "None"
++        });
++
++        await using var app = builder.Build();
++        app.MapBethuyaAuthEndpoints();
++        await app.StartAsync();
++
++        using var client = new HttpClient(app.GetTestServer().CreateHandler())
++        {
++            BaseAddress = new Uri("http://localhost")
++        };
++
++        var response = await client.GetAsync("/authentication/login?returnUrl=%2Fevents%2Fcreate");
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Redirect);
++        await Assert.That(response.Headers.Location?.ToString()).IsEqualTo("/events/create");
++    }
++}
+-- 
+2.43.0
+

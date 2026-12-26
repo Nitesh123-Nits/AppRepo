@@ -1,0 +1,121 @@
+From f886da11bef0226db3075233795cd979f87ab4f7 Mon Sep 17 00:00:00 2001
+From: Nitesh Kumar Sah <sahnitesh54@gmail.com>
+Date: Sat, 26 Dec 2026 22:14:48 +0530
+Subject: [PATCH] Fix ClassPathDocumentLoader failing when a JAR is read
+ concurrently
+
+ClassPathDocumentLoader opened the JAR with
+FileSystems.newFileSystem(URI, Map), which allows only one open file
+system per JAR in the JVM. Loading documents from the same JAR in two
+threads failed with a FileSystemAlreadyExistsException.
+
+Open a private file system from the path of the JAR instead.
+---
+ .../loader/ClassPathDocumentLoader.java       | 20 +++++++++++++--
+ .../loader/ClassPathDocumentLoaderTest.java   | 25 +++++++++++++++++++
+ 2 files changed, 43 insertions(+), 2 deletions(-)
+
+diff --git a/langchain4j/src/main/java/dev/langchain4j/data/document/loader/ClassPathDocumentLoader.java b/langchain4j/src/main/java/dev/langchain4j/data/document/loader/ClassPathDocumentLoader.java
+index 23ff27b..a2e8ef9 100644
+--- a/langchain4j/src/main/java/dev/langchain4j/data/document/loader/ClassPathDocumentLoader.java
++++ b/langchain4j/src/main/java/dev/langchain4j/data/document/loader/ClassPathDocumentLoader.java
+@@ -13,7 +13,9 @@ import dev.langchain4j.data.document.parser.TextDocumentParser;
+ import dev.langchain4j.data.document.source.ClassPathSource;
+ import java.io.File;
+ import java.io.IOException;
++import java.net.URI;
+ import java.net.URISyntaxException;
++import java.nio.file.FileSystem;
+ import java.nio.file.FileSystems;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+@@ -111,7 +113,7 @@ public class ClassPathDocumentLoader {
+             var uri = classPathSource.url().toURI();
+ 
+             if (classPathSource.isInsideArchive()) {
+-                try (var fs = FileSystems.newFileSystem(uri, Map.of("create", "true"))) {
++                try (var fs = newArchiveFileSystem(uri)) {
+                     return loadDocument(classPathSource, fs.getPath(pathOnClasspath), documentParser);
+                 }
+             } else {
+@@ -302,6 +304,20 @@ public class ClassPathDocumentLoader {
+                 ClassPathDocumentLoader::getFilesInDirectory);
+     }
+ 
++    /**
++     * Opens a private {@link FileSystem} for the archive that contains the given {@code jar:} URI.
++     * <p>
++     * {@link FileSystems#newFileSystem(URI, Map)} can open an archive only once per JVM and fails with
++     * {@link java.nio.file.FileSystemAlreadyExistsException} when the same archive is already being read, for example
++     * by another thread. File systems created from a {@link Path} are independent of each other.
++     */
++    private static FileSystem newArchiveFileSystem(URI uri) throws IOException, URISyntaxException {
++        var archiveAndEntry = uri.getRawSchemeSpecificPart();
++        var separator = archiveAndEntry.indexOf("!/");
++        var archive = separator < 0 ? archiveAndEntry : archiveAndEntry.substring(0, separator);
++        return FileSystems.newFileSystem(Path.of(new URI(archive)), Map.of());
++    }
++
+     private static ClassLoader getDefaultClassloader() {
+         return Thread.currentThread().getContextClassLoader();
+     }
+@@ -318,7 +334,7 @@ public class ClassPathDocumentLoader {
+             var uri = classPathSource.url().toURI();
+ 
+             if (classPathSource.isInsideArchive()) {
+-                try (var fs = FileSystems.newFileSystem(uri, Map.of("create", "true"))) {
++                try (var fs = newArchiveFileSystem(uri)) {
+                     return loadDocuments(
+                             classPathSource,
+                             directoryOnClasspath,
+diff --git a/langchain4j/src/test/java/dev/langchain4j/data/document/loader/ClassPathDocumentLoaderTest.java b/langchain4j/src/test/java/dev/langchain4j/data/document/loader/ClassPathDocumentLoaderTest.java
+index ec226e0..b971dc6 100644
+--- a/langchain4j/src/test/java/dev/langchain4j/data/document/loader/ClassPathDocumentLoaderTest.java
++++ b/langchain4j/src/test/java/dev/langchain4j/data/document/loader/ClassPathDocumentLoaderTest.java
+@@ -11,11 +11,14 @@ import dev.langchain4j.data.document.DocumentParser;
+ import dev.langchain4j.data.document.parser.TextDocumentParser;
+ import java.io.IOException;
+ import java.io.InputStream;
++import java.net.URI;
+ import java.net.URL;
+ import java.net.URLClassLoader;
++import java.nio.file.FileSystem;
+ import java.nio.file.FileSystems;
+ import java.nio.file.PathMatcher;
+ import java.util.List;
++import java.util.Map;
+ import java.util.stream.Stream;
+ import org.assertj.core.api.WithAssertions;
+ import org.junit.jupiter.api.Test;
+@@ -314,6 +317,28 @@ class ClassPathDocumentLoaderTest implements WithAssertions {
+         assertThat(loadDocumentsRecursively(path, pathMatcher)).isEqualTo(documents);
+     }
+ 
++    @Test
++    void should_load_from_archive_that_is_already_open_as_file_system() throws Exception {
++        // given: another thread (or library) is reading the same archive
++        URI archiveUri = Thread.currentThread()
++                .getContextClassLoader()
++                .getResource(CLASSPATH_IN_ARCHIVE_CHECK_DIRECTORY)
++                .toURI();
++
++        try (FileSystem alreadyOpen = FileSystems.newFileSystem(archiveUri, Map.of())) {
++            // when
++            Document document = loadDocument(CLASSPATH_IN_ARCHIVE_CHECK_DIRECTORY + "/folderInsideJar/file4.txt");
++            List<Document> documents = loadDocuments(CLASSPATH_IN_ARCHIVE_CHECK_DIRECTORY);
++            List<Document> recursiveDocuments = loadDocumentsRecursively(CLASSPATH_IN_ARCHIVE_CHECK_DIRECTORY);
++
++            // then
++            assertThat(document.metadata().getString(Document.FILE_NAME)).isEqualTo("file4.txt");
++            assertThat(documents).hasSize(2);
++            assertThat(recursiveDocuments).hasSize(4);
++            assertThat(alreadyOpen.isOpen()).isTrue();
++        }
++    }
++
+     @Test
+     void should_use_provided_class_loader() throws Exception {
+         String testResourceName = "test-custom-classloader.txt";
+-- 
+2.43.0
+

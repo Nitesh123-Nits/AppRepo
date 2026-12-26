@@ -1,0 +1,72 @@
+From 68641710048d9139afd57b8fdfaaa7ba1eb0e4e3 Mon Sep 17 00:00:00 2001
+From: Nitesh Kumar Sah <sahnitesh54@gmail.com>
+Date: Thu, 24 Dec 2026 22:07:31 +0530
+Subject: [PATCH] Do not add missing parameter in MVC RewriteRequestParameter
+ filter
+
+When the request did not contain the parameter, the uri was left as is,
+but the replacement was still added to the request params. As the proxied
+url is built from the request params, the downstream service received a
+parameter which the client never sent.
+
+Return the request unchanged in this case, as documented and as the
+WebFlux RewriteRequestParameterGatewayFilterFactory already does.
+
+Signed-off-by: Nitesh Kumar Sah <sahnitesh54@gmail.com>
+---
+ .../server/mvc/filter/BeforeFilterFunctions.java  | 10 ++++++----
+ .../mvc/filter/BeforeFilterFunctionsTests.java    | 15 +++++++++++++++
+ 2 files changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/spring-cloud-gateway-server-webmvc/src/main/java/org/springframework/cloud/gateway/server/mvc/filter/BeforeFilterFunctions.java b/spring-cloud-gateway-server-webmvc/src/main/java/org/springframework/cloud/gateway/server/mvc/filter/BeforeFilterFunctions.java
+index 1aa2acd..6e9698c 100644
+--- a/spring-cloud-gateway-server-webmvc/src/main/java/org/springframework/cloud/gateway/server/mvc/filter/BeforeFilterFunctions.java
++++ b/spring-cloud-gateway-server-webmvc/src/main/java/org/springframework/cloud/gateway/server/mvc/filter/BeforeFilterFunctions.java
+@@ -346,12 +346,14 @@ public abstract class BeforeFilterFunctions {
+ 
+ 	public static Function<ServerRequest, ServerRequest> rewriteRequestParameter(String name, String replacement) {
+ 		return request -> {
+-			MultiValueMap<String, String> queryParams = new LinkedMultiValueMap<>(request.params());
+-			if (queryParams.containsKey(name)) {
+-				queryParams.remove(name);
+-				queryParams.add(name, replacement);
++			if (!request.params().containsKey(name)) {
++				return request;
+ 			}
+ 
++			MultiValueMap<String, String> queryParams = new LinkedMultiValueMap<>(request.params());
++			queryParams.remove(name);
++			queryParams.add(name, replacement);
++
+ 			MultiValueMap<String, String> encodedQueryParams = MvcUtils.encodeQueryParams(queryParams);
+ 			URI rewrittenUri = UriComponentsBuilder.fromUri(request.uri())
+ 				.replaceQueryParams(unmodifiableMultiValueMap(encodedQueryParams))
+diff --git a/spring-cloud-gateway-server-webmvc/src/test/java/org/springframework/cloud/gateway/server/mvc/filter/BeforeFilterFunctionsTests.java b/spring-cloud-gateway-server-webmvc/src/test/java/org/springframework/cloud/gateway/server/mvc/filter/BeforeFilterFunctionsTests.java
+index e8eb6c1..85eb549 100644
+--- a/spring-cloud-gateway-server-webmvc/src/test/java/org/springframework/cloud/gateway/server/mvc/filter/BeforeFilterFunctionsTests.java
++++ b/spring-cloud-gateway-server-webmvc/src/test/java/org/springframework/cloud/gateway/server/mvc/filter/BeforeFilterFunctionsTests.java
+@@ -178,6 +178,21 @@ class BeforeFilterFunctionsTests {
+ 		assertThat(result.uri().toString()).hasToString("http://localhost/path/%C3%A9/last?foo=replacement");
+ 	}
+ 
++	@Test
++	void rewriteRequestParameterDoesNotAddMissingParameter() {
++		MockHttpServletRequest servletRequest = MockMvcRequestBuilders.get("http://localhost/path")
++			.param("baz", "qux")
++			.buildRequest(null);
++
++		ServerRequest request = ServerRequest.create(servletRequest, Collections.emptyList());
++
++		ServerRequest result = BeforeFilterFunctions.rewriteRequestParameter("foo", "replacement").apply(request);
++
++		assertThat(result.param("foo")).isEmpty();
++		assertThat(result.param("baz")).hasValue("qux");
++		assertThat(result.uri()).isEqualTo(request.uri());
++	}
++
+ 	@Test
+ 	void stripPrefixWithPort() {
+ 		MockHttpServletRequest servletRequest = MockMvcRequestBuilders.get("http://localhost:77/depth1/depth2/depth3")
+-- 
+2.43.0
+

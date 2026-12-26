@@ -1,0 +1,106 @@
+From ddd490e37290363200a643c96d09c651e13f8f20 Mon Sep 17 00:00:00 2001
+From: Nitesh Kumar Sah <sahnitesh54@gmail.com>
+Date: Sat, 26 Dec 2026 22:12:07 +0530
+Subject: [PATCH] Keep `SimpleVectorStore` thread-safe after load
+
+SimpleVectorStore keeps its content in a ConcurrentHashMap, but both
+load methods replaced it with the plain HashMap created by Jackson.
+After loading a store, adding or deleting documents during a similarity
+search could fail with a ConcurrentModificationException.
+
+Read the content into a ConcurrentHashMap instead.
+
+Signed-off-by: Nitesh Kumar Sah <sahnitesh54@gmail.com>
+---
+ .../ai/vectorstore/SimpleVectorStore.java     |  5 +--
+ .../vectorstore/SimpleVectorStoreTests.java   | 37 +++++++++++++++++++
+ 2 files changed, 39 insertions(+), 3 deletions(-)
+
+diff --git a/spring-ai-vector-store/src/main/java/org/springframework/ai/vectorstore/SimpleVectorStore.java b/spring-ai-vector-store/src/main/java/org/springframework/ai/vectorstore/SimpleVectorStore.java
+index cb9d9c64..9b76a66b 100644
+--- a/spring-ai-vector-store/src/main/java/org/springframework/ai/vectorstore/SimpleVectorStore.java
++++ b/spring-ai-vector-store/src/main/java/org/springframework/ai/vectorstore/SimpleVectorStore.java
+@@ -15,7 +15,6 @@ import java.nio.charset.StandardCharsets;
+ import java.nio.file.FileAlreadyExistsException;
+ import java.nio.file.Files;
+ import java.util.Comparator;
+-import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Objects;
+@@ -205,7 +204,7 @@ public class SimpleVectorStore extends AbstractObservationVectorStore {
+ 	 * @param file the file to load the vector store content
+ 	 */
+ 	public void load(File file) {
+-		TypeReference<HashMap<String, SimpleVectorStoreContent>> typeRef = new TypeReference<>() {
++		TypeReference<ConcurrentHashMap<String, SimpleVectorStoreContent>> typeRef = new TypeReference<>() {
+ 
+ 		};
+ 		this.store = this.jsonMapper.readValue(file, typeRef);
+@@ -216,7 +215,7 @@ public class SimpleVectorStore extends AbstractObservationVectorStore {
+ 	 * @param resource the resource to load the vector store content
+ 	 */
+ 	public void load(Resource resource) {
+-		TypeReference<HashMap<String, SimpleVectorStoreContent>> typeRef = new TypeReference<>() {
++		TypeReference<ConcurrentHashMap<String, SimpleVectorStoreContent>> typeRef = new TypeReference<>() {
+ 
+ 		};
+ 		try {
+diff --git a/spring-ai-vector-store/src/test/java/org/springframework/ai/vectorstore/SimpleVectorStoreTests.java b/spring-ai-vector-store/src/test/java/org/springframework/ai/vectorstore/SimpleVectorStoreTests.java
+index 487a1375..2f291f3e 100644
+--- a/spring-ai-vector-store/src/test/java/org/springframework/ai/vectorstore/SimpleVectorStoreTests.java
++++ b/spring-ai-vector-store/src/test/java/org/springframework/ai/vectorstore/SimpleVectorStoreTests.java
+@@ -32,6 +32,7 @@ import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
+ import org.springframework.cglib.proxy.Enhancer;
+ import org.springframework.cglib.proxy.MethodInterceptor;
+ import org.springframework.core.io.ByteArrayResource;
++import org.springframework.core.io.FileSystemResource;
+ import org.springframework.core.io.Resource;
+ import org.springframework.util.MimeType;
+ 
+@@ -173,6 +174,42 @@ class SimpleVectorStoreTests {
+ 		});
+ 	}
+ 
++	@Test
++	void shouldAllowConcurrentModificationAfterLoadFromFile() {
++		File saveFile = saveStoreWithTwoDocuments();
++		SimpleVectorStore loadedStore = SimpleVectorStore.builder(this.mockEmbeddingModel).build();
++
++		loadedStore.load(saveFile);
++
++		assertStoreCanBeModifiedWhileIterating(loadedStore);
++	}
++
++	@Test
++	void shouldAllowConcurrentModificationAfterLoadFromResource() {
++		File saveFile = saveStoreWithTwoDocuments();
++		SimpleVectorStore loadedStore = SimpleVectorStore.builder(this.mockEmbeddingModel).build();
++
++		loadedStore.load(new FileSystemResource(saveFile));
++
++		assertStoreCanBeModifiedWhileIterating(loadedStore);
++	}
++
++	private File saveStoreWithTwoDocuments() {
++		this.vectorStore.add(List.of(Document.builder().id("1").text("first").build(),
++				Document.builder().id("2").text("second").build()));
++		File saveFile = this.tempDir.resolve("concurrent-store.json").toFile();
++		this.vectorStore.save(saveFile);
++		return saveFile;
++	}
++
++	private void assertStoreCanBeModifiedWhileIterating(SimpleVectorStore store) {
++		Document newDocument = Document.builder().id("3").text("third").build();
++
++		assertDoesNotThrow(() -> store.store.values().forEach(content -> store.add(List.of(newDocument))));
++
++		assertThat(store.store).containsOnlyKeys("1", "2", "3");
++	}
++
+ 	@Test
+ 	void shouldHandleLoadFromInvalidResource() throws IOException {
+ 		Resource mockResource = mock(Resource.class);
+-- 
+2.43.0
+

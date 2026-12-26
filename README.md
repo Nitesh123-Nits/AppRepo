@@ -30,6 +30,9 @@ A new release is published automatically on every push that changes an app.
 | 💡 **Kamai** | Business and income ideas for India: 141 ideas in 15 sectors from ₹0 to ₹50 lakh (alongside a job, full time or online), each with a start-up budget, editable profit calculator, first steps, licences and common mistakes; 34 full playbooks; a business plan maker, calculators and ready messages in English and Hindi; 60 permanent career paths by qualification; a matcher by money, time and skills; compare; and a guide to loans, licences and income scams. Offline, no account. Android + web |
 | 📚 **Engineer's bookshelf** | Chapter-by-chapter study notes for 20 software engineering books: summary, concepts, examples, tested code, flow diagrams, takeaways, interview Q&A and revision points for 350 chapters, with search, bookmarks and progress. React + TypeScript web app, native Kotlin/Compose Android app, optional Spring Boot + PostgreSQL sync. [Details](apps/engineer-bookshelf/README.md). Android + web |
 
+## 🔧 Open source contributions
+Bug fixes in Spring Cloud Gateway, Spring AI, LangChain4j, Testcontainers and others, with the problem, root cause, fix and patch for each: [open-source/](open-source/README.md).
+
 ## 🌐 Web versions (PWA)
 One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/kirana-khata/
@@ -65,6 +68,7 @@ apps/<app>/            web app (HTML/CSS/JS, PWA). Source of truth for every pla
 native/apps.json       which apps get native builds (name, file name, app id, icon colours)
 native/icons/<app>/    icon + splash sources per app
 java/offer-ready/      Spring Boot backend for Offer Ready (sync, content API, AI interviewer)
+open-source/           log of open source contributions, by project and issue
 scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ is the Market Pulse data job, scripts/algo/ the AlgoDesk candle snapshot
 .github/workflows/     build.yml → APKs + Release · pages.yml → web versions · market-data.yml → Market Pulse data · algo-data.yml → AlgoDesk web candles
 ```

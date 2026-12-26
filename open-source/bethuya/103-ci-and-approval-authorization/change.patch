@@ -1,0 +1,545 @@
+From 9005018f051d1e53da019f707da9ecb1ed5d480b Mon Sep 17 00:00:00 2001
+From: Nitesh Kumar Sah <67790419+Nitesh123-Nits@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 16:17:36 +0530
+Subject: [PATCH] Fix red main CI and require authorization on approval
+ endpoints (#1)
+
+CI (#83):
+- Pin the E2E job to ubuntu-24.04; Playwright 1.60 cannot install
+  Chromium on ubuntu-26.04.
+- Replace the SQL Server E2E service with postgres:17 and a health check,
+  since the backend and migration worker only use Npgsql. Point the E2E
+  run at the backend via BETHUYA_BACKEND_URL and ASPIRE_BACKEND_URL.
+- Add top-level `permissions: contents: read` to ci.yml.
+- security-scan.yml: stop referencing `secrets` in step `if:` expressions
+  (GitHub rejects it, so every run failed validation); expose the secret
+  through job env instead.
+
+Approvals (#70):
+- Give every /api/approvals route an explicit policy instead of relying on
+  the opt-in global authenticated fallback. Reads require
+  RequireOrganizerOrCurator; approve and reject require RequireOrganizer.
+- Add endpoint tests for anonymous, insufficient-role and authorized
+  callers across read and mutation routes, including that denied
+  mutations leave the decision unchanged.
+---
+ .github/workflows/ci.yml                      |  61 ++--
+ .github/workflows/security-scan.yml           |   9 +-
+ .../Endpoints/ApprovalEndpoints.cs            |  12 +-
+ tasks/lessons.md                              |  11 +
+ tasks/todo.md                                 |  12 +
+ .../ApprovalEndpointAuthorizationTests.cs     | 276 ++++++++++++++++++
+ 6 files changed, 335 insertions(+), 46 deletions(-)
+ create mode 100644 tests/Hackmum.Bethuya.Tests/Endpoints/ApprovalEndpointAuthorizationTests.cs
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 7d079e6..cf91f44 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -6,6 +6,9 @@ on:
+   pull_request:
+     branches: [ main ]
+ 
++permissions:
++  contents: read
++
+ jobs:
+   build-and-test:
+     name: Build & Test
+@@ -41,19 +44,26 @@ jobs:
+ 
+   e2e:
+     name: Playwright E2E
+-    runs-on: ubuntu-latest
++    # Pinned: ubuntu-latest now resolves to 26.04, which Playwright 1.60 cannot install Chromium on.
++    runs-on: ubuntu-24.04
+     if: github.ref == 'refs/heads/main'
+     needs: build-and-test
+ 
++    # Npgsql is the only database provider (see Hackmum.Bethuya.Infrastructure), so E2E uses PostgreSQL.
++    # GitHub waits for the health check to pass before the first step runs.
+     services:
+-      sqlserver:
+-        image: mcr.microsoft.com/mssql/server:2022-latest
++      postgres:
++        image: postgres:17
+         env:
+-          SA_PASSWORD: "BethuyaCI-Dev2025"
+-          ACCEPT_EULA: "Y"
+-          MSSQL_PID: Developer
++          POSTGRES_USER: postgres
++          POSTGRES_PASSWORD: bethuya-ci-postgres
+         ports:
+-          - 1433:1433
++          - 5432:5432
++        options: >-
++          --health-cmd "pg_isready -U postgres"
++          --health-interval 5s
++          --health-timeout 5s
++          --health-retries 20
+ 
+     steps:
+       - name: Checkout
+@@ -76,42 +86,11 @@ jobs:
+       - name: Install Playwright browsers
+         run: pwsh tests/Hackmum.Bethuya.E2E/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+ 
+-      - name: Wait for SQL Server
+-        run: |
+-          echo "Waiting for SQL Server to accept connections..."
+-          SQLCMD=""
+-          if [ -f /opt/mssql-tools18/bin/sqlcmd ]; then
+-            SQLCMD="/opt/mssql-tools18/bin/sqlcmd -C"
+-          elif [ -f /opt/mssql-tools/bin/sqlcmd ]; then
+-            SQLCMD="/opt/mssql-tools/bin/sqlcmd"
+-          fi
+-          if [ -z "$SQLCMD" ]; then
+-            echo "sqlcmd not found — falling back to nc + sleep..."
+-            for i in $(seq 1 30); do
+-              if nc -z -w 1 localhost 1433 2>/dev/null; then
+-                echo "Port 1433 open — sleeping 15s for SQL Server to initialise..."
+-                sleep 15
+-                break
+-              fi
+-              echo "Attempt $i/30 — retrying in 3s..."
+-              sleep 3
+-            done
+-          else
+-            for i in $(seq 1 30); do
+-              if $SQLCMD -S localhost,1433 -U sa -P "BethuyaCI-Dev2025" -Q "SELECT 1" -l 3 > /dev/null 2>&1; then
+-                echo "SQL Server is accepting connections."
+-                break
+-              fi
+-              echo "Attempt $i/30 — retrying in 3s..."
+-              sleep 3
+-            done
+-          fi
+-
+       - name: Create E2E database schema
+         env:
+           ASPNETCORE_ENVIRONMENT: Development
+           DOTNET_ENVIRONMENT: Development
+-          ConnectionStrings__BethuyaDb: "Server=localhost,1433;Database=BethuyaE2EDb;User Id=sa;Password=BethuyaCI-Dev2025;TrustServerCertificate=True;Encrypt=False"
++          ConnectionStrings__BethuyaDb: "Host=localhost;Port=5432;Database=BethuyaE2EDb;Username=postgres;Password=bethuya-ci-postgres"
+         run: |
+           dotnet run --project src/Bethuya.MigrationService/Bethuya.MigrationService.csproj \
+             --no-build --no-launch-profile --configuration Release
+@@ -119,7 +98,7 @@ jobs:
+       - name: Start backend API
+         env:
+           ASPNETCORE_ENVIRONMENT: Development
+-          ConnectionStrings__BethuyaDb: "Server=localhost,1433;Database=BethuyaE2EDb;User Id=sa;Password=BethuyaCI-Dev2025;TrustServerCertificate=True;Encrypt=False"
++          ConnectionStrings__BethuyaDb: "Host=localhost;Port=5432;Database=BethuyaE2EDb;Username=postgres;Password=bethuya-ci-postgres"
+         run: |
+           dotnet run --project src/Hackmum.Bethuya.Backend/Hackmum.Bethuya.Backend.csproj \
+             --no-build --no-launch-profile --configuration Release \
+@@ -171,6 +150,8 @@ jobs:
+       - name: Run E2E tests
+         env:
+           BETHUYA_BASE_URL: http://localhost:5095
++          BETHUYA_BACKEND_URL: http://localhost:5247
++          ASPIRE_BACKEND_URL: http://localhost:5247
+           BETHUYA_BUDGET_PAGE_LOAD_MS: 30000
+           BETHUYA_BUDGET_NAVIGATION_MS: 15000
+           BETHUYA_BUDGET_FORM_SUBMIT_MS: 30000
+diff --git a/.github/workflows/security-scan.yml b/.github/workflows/security-scan.yml
+index 8facb58..785a582 100644
+--- a/.github/workflows/security-scan.yml
++++ b/.github/workflows/security-scan.yml
+@@ -12,6 +12,9 @@ jobs:
+   gitleaks:
+     name: Gitleaks PR Diff Scan
+     runs-on: ubuntu-latest
++    # `secrets` is not available in step-level `if:` expressions; expose the presence check via job env instead.
++    env:
++      GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+ 
+     steps:
+       - name: Checkout
+@@ -20,16 +23,16 @@ jobs:
+           fetch-depth: 0
+ 
+       - name: Run gitleaks-action (licensed org mode)
+-        if: ${{ secrets.GITLEAKS_LICENSE != '' }}
++        if: ${{ env.GITLEAKS_LICENSE != '' }}
+         uses: gitleaks/gitleaks-action@v3
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+-          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
++          GITLEAKS_LICENSE: ${{ env.GITLEAKS_LICENSE }}
+           GITLEAKS_CONFIG: .security/gitleaks.toml
+           GITLEAKS_ENABLE_COMMENTS: false
+ 
+       - name: Run gitleaks CLI on PR commit range (license-free fallback)
+-        if: ${{ secrets.GITLEAKS_LICENSE == '' }}
++        if: ${{ env.GITLEAKS_LICENSE == '' }}
+         run: |
+           set -euo pipefail
+           GITLEAKS_VERSION=8.30.1
+diff --git a/src/Hackmum.Bethuya.Backend/Endpoints/ApprovalEndpoints.cs b/src/Hackmum.Bethuya.Backend/Endpoints/ApprovalEndpoints.cs
+index 8ac5c00..b17fe1f 100644
+--- a/src/Hackmum.Bethuya.Backend/Endpoints/ApprovalEndpoints.cs
++++ b/src/Hackmum.Bethuya.Backend/Endpoints/ApprovalEndpoints.cs
+@@ -1,6 +1,7 @@
+ using Hackmum.Bethuya.Agents.Workflows;
+ using Hackmum.Bethuya.Backend.Contracts;
+ using Hackmum.Bethuya.Core.Repositories;
++using ServiceDefaults.Auth;
+ 
+ namespace Hackmum.Bethuya.Backend.Endpoints;
+ 
+@@ -8,7 +9,12 @@ public static class ApprovalEndpoints
+ {
+     public static void MapApprovalEndpoints(this WebApplication app)
+     {
+-        var group = app.MapGroup("/api/approvals").WithTags("Approvals");
++        // Every route declares its own policy: the global authenticated fallback is opt-in and must not be
++        // the only guard. Reads mirror curation decision visibility (organizers and curators); decision
++        // changes are restricted to organizers.
++        var group = app.MapGroup("/api/approvals")
++            .WithTags("Approvals")
++            .RequireAuthorization(BethuyaPolicyNames.RequireOrganizerOrCurator);
+ 
+         group.MapGet("/pending", async (IDecisionRepository repo, CancellationToken ct) =>
+             Results.Ok(await repo.GetPendingAsync(ct)));
+@@ -30,7 +36,7 @@ public static class ApprovalEndpoints
+             workflow.Approve(decision, request.Reason);
+             await repo.UpdateAsync(decision, ct);
+             return Results.Ok(decision);
+-        });
++        }).RequireAuthorization(BethuyaPolicyNames.RequireOrganizer);
+ 
+         group.MapPost("/{id:guid}/reject", async (
+             Guid id,
+@@ -45,6 +51,6 @@ public static class ApprovalEndpoints
+             workflow.Reject(decision, request.Reason);
+             await repo.UpdateAsync(decision, ct);
+             return Results.Ok(decision);
+-        });
++        }).RequireAuthorization(BethuyaPolicyNames.RequireOrganizer);
+     }
+ }
+diff --git a/tasks/lessons.md b/tasks/lessons.md
+index 201194b..4172ccd 100644
+--- a/tasks/lessons.md
++++ b/tasks/lessons.md
+@@ -973,3 +973,14 @@ The original backend implementation deferred the organizer UI, but the PRD succe
+ 
+ ## 2026-11-20 - Outbox completion atomicity
+ - An EF execution strategy alone does not make multiple database operations atomic. When recording the external publication result, wrap the conditional outbox completion and event-state update in an explicit transaction inside the execution strategy, and test rollback when the event update fails.
++
++## [2026-11-28] Local TUnit runs can be blocked by Windows Application Control
++- **What happened:** After a clean Release build (0 errors, 0 warnings), running `--treenode-filter` against the test project failed: "An Application Control policy has blocked this file" for `TUnit.Core.dll`.
++- **Root cause:** A machine-level Windows Application Control policy rejects unsigned test-host DLLs under `tests/*/bin`. Not a code defect.
++- **Fix:** None applied; the policy was not bypassed. Tests must be run on a machine or CI runner where that policy allows the test host.
++- **Prevention:** Report test execution status separately from build status. Do not claim tests pass when only the build succeeded.
++
++## [2026-11-28] Editing a file with a large old_string can duplicate imports
++- **What happened:** A replacement that re-included the file's first lines duplicated two `using` directives (CS0105) in ApprovalEndpoints.cs.
++- **Fix:** Removed the duplicates; the build then passed.
++- **Prevention:** Anchor edits on lines that are actually changing, and rebuild after every edit of a file with a using block.
+diff --git a/tasks/todo.md b/tasks/todo.md
+index f00955b..60379c8 100644
+--- a/tasks/todo.md
++++ b/tasks/todo.md
+@@ -1202,3 +1202,15 @@ All work items must be added here **before** writing code (plan-first protocol).
+ - [x] Include the explicitly approved Aspire 17 AppHost SDK/API migration, preserving resource names, paths, launch-profile choices and existing configuration.
+ - [x] Use latest stable .NET 10 WebAssembly servicing packages, 10.0.15; .NET 11 packages require an excluded target-framework migration.
+ - [x] Normal solution restore and full Release build pass with zero warnings/errors. Release TUnit passes 605/605, zero skipped. All 17 solution projects report no vulnerable packages; no live archive writes, AppHost startup or deployment.
++
++## [2026-11-28] Fix CI red on main and secret scan validation (issue #83)
++- **Status:** done (code complete; GitHub Actions not executed locally)
++- **Agent/Owner:** Claude
++- **Description:** Pin the E2E job to ubuntu-24.04 (Playwright 1.60 lacks ubuntu26.04 Chromium support); replace the SQL Server service/wait/connection strings with PostgreSQL (Npgsql is the only DB provider) and set BETHUYA_BACKEND_URL/ASPIRE_BACKEND_URL for E2E; add top-level `permissions: contents: read` to ci.yml; move `secrets.GITLEAKS_LICENSE` out of step `if:` expressions into job `env:` in security-scan.yml. Out of scope (remains open in #83): azure-deploy gating and SHA-pinning of actions.
++- **Acceptance:** Workflow files are valid YAML and reference no SQL Server artifacts for E2E; `secrets` is never referenced in a step `if:`; ci.yml declares least-privilege permissions. Cannot run GitHub Actions locally; verification is by reading plus YAML parse.
++
++## [2026-11-28] Require authorization on approval API endpoints (issue #70)
++- **Status:** done (Release build 0 errors/0 warnings; new tests compile but could not execute: Windows Application Control blocks TUnit.Core.dll)
++- **Agent/Owner:** Claude
++- **Description:** Apply explicit policies to every `/api/approvals` route instead of relying on the opt-in global fallback: read routes require `RequireOrganizerOrCurator`, approve/reject require `RequireOrganizer`.
++- **Acceptance:** Endpoint tests cover anonymous (401), attendee (403) on read and mutation, curator read allowed and curator mutation forbidden, organizer read and mutation allowed (200), and no state change on denied mutations.
+diff --git a/tests/Hackmum.Bethuya.Tests/Endpoints/ApprovalEndpointAuthorizationTests.cs b/tests/Hackmum.Bethuya.Tests/Endpoints/ApprovalEndpointAuthorizationTests.cs
+new file mode 100644
+index 0000000..a7d6d40
+--- /dev/null
++++ b/tests/Hackmum.Bethuya.Tests/Endpoints/ApprovalEndpointAuthorizationTests.cs
+@@ -0,0 +1,276 @@
++using System.Net;
++using System.Net.Http.Headers;
++using System.Net.Http.Json;
++using System.Security.Claims;
++using System.Text.Encodings.Web;
++using Hackmum.Bethuya.Agents.Workflows;
++using Hackmum.Bethuya.Backend.Endpoints;
++using Hackmum.Bethuya.Core.Enums;
++using Hackmum.Bethuya.Core.Models;
++using Hackmum.Bethuya.Core.Repositories;
++using Microsoft.AspNetCore.Authentication;
++using Microsoft.AspNetCore.Builder;
++using Microsoft.AspNetCore.Hosting;
++using Microsoft.AspNetCore.TestHost;
++using Microsoft.Extensions.DependencyInjection;
++using Microsoft.Extensions.Hosting;
++using Microsoft.Extensions.Logging;
++using Microsoft.Extensions.Logging.Abstractions;
++using Microsoft.Extensions.Options;
++using NSubstitute;
++using ServiceDefaults.Auth;
++
++namespace Hackmum.Bethuya.Tests.Endpoints;
++
++public sealed class ApprovalEndpointAuthorizationTests
++{
++    private static readonly Guid TestDecisionId = Guid.Parse("01985f65-71aa-7e2b-9581-b3e8b0548b20");
++
++    [Test]
++    public async Task Pending_DeniesAnonymousRequests()
++    {
++        var repository = CreateRepository();
++        await using var app = await CreateAppAsync(role: null, repository);
++        using var client = app.GetTestClient();
++
++        var response = await client.GetAsync("/api/approvals/pending");
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Unauthorized);
++        await repository.DidNotReceive().GetPendingAsync(Arg.Any<CancellationToken>());
++    }
++
++    [Test]
++    public async Task Pending_ForbidsAttendeeRole()
++    {
++        var repository = CreateRepository();
++        await using var app = await CreateAppAsync(BethuyaRoleNames.Attendee, repository);
++        using var client = CreateClient(app);
++
++        var response = await client.GetAsync("/api/approvals/pending");
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Forbidden);
++        await repository.DidNotReceive().GetPendingAsync(Arg.Any<CancellationToken>());
++    }
++
++    [Test]
++    public async Task Pending_AllowsCuratorRole()
++    {
++        var repository = CreateRepository();
++        await using var app = await CreateAppAsync(BethuyaRoleNames.Curator, repository);
++        using var client = CreateClient(app);
++
++        var response = await client.GetAsync("/api/approvals/pending");
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.OK);
++    }
++
++    [Test]
++    public async Task EntityDecisions_DeniesAnonymousRequests()
++    {
++        var repository = CreateRepository();
++        await using var app = await CreateAppAsync(role: null, repository);
++        using var client = app.GetTestClient();
++
++        var response = await client.GetAsync($"/api/approvals/Agenda/{TestDecisionId}");
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Unauthorized);
++        await repository.DidNotReceive().GetByEntityAsync("Agenda", TestDecisionId, Arg.Any<CancellationToken>());
++    }
++
++    [Test]
++    public async Task EntityDecisions_ForbidsAttendeeRole()
++    {
++        var repository = CreateRepository();
++        await using var app = await CreateAppAsync(BethuyaRoleNames.Attendee, repository);
++        using var client = CreateClient(app);
++
++        var response = await client.GetAsync($"/api/approvals/Agenda/{TestDecisionId}");
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Forbidden);
++    }
++
++    [Test]
++    public async Task EntityDecisions_AllowsOrganizerRole()
++    {
++        var repository = CreateRepository();
++        await using var app = await CreateAppAsync(BethuyaRoleNames.Organizer, repository);
++        using var client = CreateClient(app);
++
++        var response = await client.GetAsync($"/api/approvals/Agenda/{TestDecisionId}");
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.OK);
++    }
++
++    [Test]
++    public async Task Approve_DeniesAnonymousRequestsWithoutChangingDecision()
++    {
++        var decision = CreatePendingDecision();
++        var repository = CreateRepository(decision);
++        await using var app = await CreateAppAsync(role: null, repository);
++        using var client = app.GetTestClient();
++
++        var response = await client.PostAsJsonAsync($"/api/approvals/{TestDecisionId}/approve", new { reason = "ok" });
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Unauthorized);
++        await Assert.That(decision.Status).IsEqualTo(DecisionStatus.Pending);
++        await repository.DidNotReceive().UpdateAsync(Arg.Any<Decision>(), Arg.Any<CancellationToken>());
++    }
++
++    [Test]
++    public async Task Approve_ForbidsCuratorRoleWithoutChangingDecision()
++    {
++        var decision = CreatePendingDecision();
++        var repository = CreateRepository(decision);
++        await using var app = await CreateAppAsync(BethuyaRoleNames.Curator, repository);
++        using var client = CreateClient(app);
++
++        var response = await client.PostAsJsonAsync($"/api/approvals/{TestDecisionId}/approve", new { reason = "ok" });
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Forbidden);
++        await Assert.That(decision.Status).IsEqualTo(DecisionStatus.Pending);
++        await repository.DidNotReceive().UpdateAsync(Arg.Any<Decision>(), Arg.Any<CancellationToken>());
++    }
++
++    [Test]
++    public async Task Approve_AllowsOrganizerRole()
++    {
++        var decision = CreatePendingDecision();
++        var repository = CreateRepository(decision);
++        await using var app = await CreateAppAsync(BethuyaRoleNames.Organizer, repository);
++        using var client = CreateClient(app);
++
++        var response = await client.PostAsJsonAsync($"/api/approvals/{TestDecisionId}/approve", new { reason = "ok" });
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.OK);
++        await Assert.That(decision.Status).IsEqualTo(DecisionStatus.Applied);
++        await repository.Received(1).UpdateAsync(decision, Arg.Any<CancellationToken>());
++    }
++
++    [Test]
++    public async Task Reject_DeniesAnonymousRequestsWithoutChangingDecision()
++    {
++        var decision = CreatePendingDecision();
++        var repository = CreateRepository(decision);
++        await using var app = await CreateAppAsync(role: null, repository);
++        using var client = app.GetTestClient();
++
++        var response = await client.PostAsJsonAsync($"/api/approvals/{TestDecisionId}/reject", new { reason = "no" });
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Unauthorized);
++        await Assert.That(decision.Status).IsEqualTo(DecisionStatus.Pending);
++        await repository.DidNotReceive().UpdateAsync(Arg.Any<Decision>(), Arg.Any<CancellationToken>());
++    }
++
++    [Test]
++    public async Task Reject_ForbidsAttendeeRoleWithoutChangingDecision()
++    {
++        var decision = CreatePendingDecision();
++        var repository = CreateRepository(decision);
++        await using var app = await CreateAppAsync(BethuyaRoleNames.Attendee, repository);
++        using var client = CreateClient(app);
++
++        var response = await client.PostAsJsonAsync($"/api/approvals/{TestDecisionId}/reject", new { reason = "no" });
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Forbidden);
++        await Assert.That(decision.Status).IsEqualTo(DecisionStatus.Pending);
++        await repository.DidNotReceive().UpdateAsync(Arg.Any<Decision>(), Arg.Any<CancellationToken>());
++    }
++
++    [Test]
++    public async Task Reject_AllowsOrganizerRole()
++    {
++        var decision = CreatePendingDecision();
++        var repository = CreateRepository(decision);
++        await using var app = await CreateAppAsync(BethuyaRoleNames.Organizer, repository);
++        using var client = CreateClient(app);
++
++        var response = await client.PostAsJsonAsync($"/api/approvals/{TestDecisionId}/reject", new { reason = "no" });
++
++        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.OK);
++        await Assert.That(decision.Status).IsEqualTo(DecisionStatus.Applied);
++        await repository.Received(1).UpdateAsync(decision, Arg.Any<CancellationToken>());
++    }
++
++    private static Decision CreatePendingDecision() => new()
++    {
++        Id = TestDecisionId,
++        EntityType = "Agenda",
++        EntityId = Guid.Parse("01985f65-71aa-7e2b-9581-b3e8b0548b21"),
++        DecidedBy = "agent",
++        Status = DecisionStatus.Pending
++    };
++
++    private static IDecisionRepository CreateRepository(Decision? decision = null)
++    {
++        var repository = Substitute.For<IDecisionRepository>();
++        repository.GetPendingAsync(Arg.Any<CancellationToken>()).Returns(Array.Empty<Decision>());
++        repository.GetByEntityAsync("Agenda", TestDecisionId, Arg.Any<CancellationToken>())
++            .Returns(Array.Empty<Decision>());
++        repository.GetByIdAsync(TestDecisionId, Arg.Any<CancellationToken>()).Returns(decision);
++        return repository;
++    }
++
++    private static HttpClient CreateClient(WebApplication app)
++    {
++        var client = app.GetTestClient();
++        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Test");
++        return client;
++    }
++
++    /// <summary>
++    /// Builds a host that maps only the approval routes. A null role means the request carries no
++    /// credentials, which exercises the anonymous path.
++    /// </summary>
++    private static async Task<WebApplication> CreateAppAsync(string? role, IDecisionRepository repository)
++    {
++        var builder = WebApplication.CreateBuilder();
++        builder.WebHost.UseTestServer();
++        builder.Services
++            .AddAuthentication("Test")
++            .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>("Test", _ => { });
++        builder.Services.AddSingleton(new TestRoleProvider(role));
++        builder.AddBethuyaAuthorization();
++        builder.Services.AddSingleton(repository);
++        builder.Services.AddSingleton(new ApprovalWorkflow(
++            NullLoggerFactory.Instance.CreateLogger<ApprovalWorkflow>()));
++
++        var app = builder.Build();
++        app.UseAuthentication();
++        app.UseAuthorization();
++        app.MapApprovalEndpoints();
++        await app.StartAsync();
++        return app;
++    }
++
++    private sealed class TestRoleProvider(string? role)
++    {
++        public string? Role { get; } = role;
++    }
++
++    private sealed class TestAuthHandler(
++        IOptionsMonitor<AuthenticationSchemeOptions> options,
++        ILoggerFactory logger,
++        UrlEncoder encoder,
++        TestRoleProvider roleProvider)
++        : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
++    {
++        protected override Task<AuthenticateResult> HandleAuthenticateAsync()
++        {
++            if (string.IsNullOrWhiteSpace(roleProvider.Role))
++            {
++                return Task.FromResult(AuthenticateResult.NoResult());
++            }
++
++            Claim[] claims =
++            [
++                new Claim("sub", "approval-role-test-user"),
++                new Claim("name", "Approval Role Test User"),
++                new Claim(ClaimTypes.Email, "approval-role-test@example.com"),
++                new Claim(ClaimTypes.Role, roleProvider.Role)
++            ];
++
++            var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, Scheme.Name));
++            return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal, Scheme.Name)));
++        }
++    }
++}
+-- 
+2.43.0
+
