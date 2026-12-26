@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <title>Muftpedia</title>
+  <meta name="claude:search" content="Muftpedia is an encyclopedia of free resources: 141 topics from software, AI and design to farming, health, side hustles, communication and money, each with first steps and hand-picked free links. Search it, browse by category or A to Z, save links and add your own. Bold link-blue pages built from large underlined text. Also a resource directory, link library or wiki of free courses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="An encyclopedia of free resources. 141 topics, nearly 800 hand-picked links, first steps for each, and endless search across open libraries.">
+  <meta name="theme-color" content="#1b2cff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#home">Muftpedia</a>
+    <form class="find" id="find" role="search">
+      <label class="sr" for="q">Search any subject</label>
+      <input id="q" type="search" placeholder="Search any subject" autocomplete="off" enterkeyhint="search" maxlength="120">
+      <button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    </form>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+      <a href="#az"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>A to Z</a>
+      <a href="#explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explore</a>
+      <a href="#saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>Saved</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p style="padding:20px">Muftpedia needs JavaScript.</p></noscript>
+  <script src="js/content.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

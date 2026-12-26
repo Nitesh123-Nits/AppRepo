@@ -1,0 +1,91 @@
+# side-hustle | Side hustles, where to start | earn | extra income, part time, earn money, passive income, second income
+i Sell a skill before you build a product. It needs no money, pays soonest and teaches you what people actually want.
+1 List what people already ask you for help with.
+1 Offer it to five people you know at a small price.
+1 Keep what sells, raise the price, drop the rest.
+r Kamai | https://nitesh123-nits.github.io/AppRepo/kamai/ | tool | - | Business and income ideas for India, with budgets and profit calculators.
+r Side Hustle School | https://sidehustleschool.com/ | video | - | Short daily episodes, each on one real side business.
+r Side Hustle Nation | https://www.sidehustlenation.com/ | guide | - | Ideas, reviews and income reports.
+r Indie Hackers | https://www.indiehackers.com/ | community | acct | Founders share revenue and mistakes openly.
+r Starter Story | https://www.starterstory.com/ | guide | mix | Case studies of small businesses, with numbers.
+# freelancing | Freelancing | earn | upwork, fiverr, client, gig, remote work, proposals
+i Your first three clients usually come from people you know. Marketplaces work better once you have samples and a clear offer.
+1 Describe one service, for one kind of client, with one result.
+1 Make two samples even if nobody asked for them.
+1 Take half the payment before starting and put the scope in writing.
+r Upwork resources | https://www.upwork.com/resources | guide | - | Guides to profiles, proposals and pricing.
+r Fiverr | https://www.fiverr.com/ | tool | mix,acct | Free to list. It keeps a share of each order.
+r Contra | https://contra.com/ | tool | mix,acct | Freelance portfolio and payments platform.
+r Freelancers Union blog | https://blog.freelancersunion.org/ | guide | - | Contracts, late payers and rates.
+r Bonsai free templates | https://www.hellobonsai.com/templates | assets | mix | Contract, proposal and invoice templates.
+r r/freelance wiki | https://www.reddit.com/r/freelance/wiki/index/ | community | - | Common questions answered by freelancers.
+# remote-jobs | Remote jobs | earn | work from home, wfh, online job
+i Real employers never charge you to apply. Remote roles draw many applicants, so apply early and show that you write clearly.
+1 Search the company's own careers page before applying anywhere.
+1 Tailor the first three lines of each application.
+1 Check tax and contract terms for foreign employers.
+r We Work Remotely | https://weworkremotely.com/ | tool | - | One of the largest remote boards.
+r Remote OK | https://remoteok.com/ | tool | - | Remote roles, mostly in tech.
+r Himalayas | https://himalayas.app/ | tool | - | Remote jobs you can filter by country and time zone.
+r Hacker News: Who is hiring | https://hnhiring.com/ | tool | - | Searchable monthly hiring threads.
+r GitLab remote guide | https://handbook.gitlab.com/handbook/company/culture/all-remote/guide/ | guide | - | How a fully remote company works.
+# selling-online | Selling online | earn | ecommerce, amazon, flipkart, meesho, dropshipping, shop, reselling
+i Test demand with a small batch before stocking up. Count returns, packing, fees and advertising before calling anything profit.
+1 Work out the profit on one order, with a return included.
+1 Sell ten pieces through WhatsApp or a marketplace.
+1 Reorder only what sold.
+r Amazon Seller University | https://sell.amazon.in/learn | course | hi | Free lessons on listing, shipping and advertising.
+r Flipkart Seller Hub | https://seller.flipkart.com/ | tool | hi,acct | Free registration, with learning material.
+r Meesho Supplier | https://supplier.meesho.com/ | tool | hi,acct | Sell with no commission on most categories.
+r ONDC | https://ondc.org/ | guide | hi | India's open network for selling through many apps at once.
+r Shopify Learn | https://www.shopify.com/learn | course | - | Free courses on running an online shop.
+r WooCommerce | https://woocommerce.com/ | tool | - | Free, open-source shop for WordPress.
+# digital-products | Digital products | earn | ebook, template, course creator, gumroad, notion
+i Make it once, sell it many times. It works only when it solves a specific problem for people you can already reach.
+1 Ask ten people what they would pay to have solved.
+1 Pre-sell a small version.
+1 Improve it from the first buyers' questions.
+r Gumroad | https://gumroad.com/ | tool | mix,acct | Free to start. It takes a share of each sale.
+r Amazon KDP | https://kdp.amazon.com/ | tool | acct | Publish e-books and print books for free.
+r KDP Jumpstart | https://kdp.amazon.com/en_US/help/topic/G202187740 | guide | - | Amazon's step-by-step publishing guide.
+r Payhip | https://payhip.com/ | tool | mix,acct | Sell downloads and courses on a free plan.
+r Reedsy Learning | https://reedsy.com/learning/ | course | acct | Free courses on writing and publishing.
+# affiliate-marketing | Affiliate marketing | earn | commission, amazon associates, referral
+i You earn when people trust your recommendation, so the audience comes first and the links second. Always say that you earn from them.
+1 Pick one subject you actually buy things for.
+1 Write five honest comparisons.
+1 Disclose every affiliate link.
+r Amazon Associates India | https://affiliate-program.amazon.in/ | tool | acct | Free programme, with commission rates by category.
+r Authority Hacker | https://www.authorityhacker.com/blog/ | guide | mix | Detailed case studies.
+r Ahrefs: affiliate marketing for beginners | https://ahrefs.com/blog/affiliate-marketing/ | guide | - | A realistic seven-step guide.
+r ASCI influencer guidelines | https://www.ascionline.in/ | guide | - | India's advertising code, with disclosure rules.
+r FTC endorsement guides | https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking | guide | - | US disclosure rules in question and answer form.
+# teach-online | Teaching and tutoring for money | earn | tuition, tutor, coaching, udemy, home tuition
+i Start with one student and a clear result. Word of mouth from two happy parents fills a small batch.
+1 Teach one trial class free and ask for a review.
+1 Set the outcome, schedule and fee in writing.
+1 Record your best explanations and reuse them.
+r Udemy instructor resources | https://teach.udemy.com/ | guide | - | Planning, recording and pricing a course.
+r Preply for tutors | https://preply.com/en/teach | tool | mix,acct | Teach languages online. Commission applies.
+r OpenBoard | https://openboard.ch/ | tool | - | Free interactive whiteboard for lessons.
+r Google Classroom | https://classroom.google.com/ | tool | acct | Assignments and class management.
+r Excalidraw | https://excalidraw.com/ | tool | mix | Quick shared whiteboard.
+# microtasks | Surveys, micro-tasks and testing | earn | data entry, survey, user testing, captcha, typing job
+i The pay is low and irregular, so treat it as pocket money. Anything that asks for a joining fee is a scam.
+1 Try one legitimate site for a week and work out your hourly rate.
+1 Put the time into a skill if the rate is poor.
+r Prolific | https://www.prolific.com/ | tool | acct | Paid academic studies with a minimum rate. Not open in every country.
+r UserTesting | https://www.usertesting.com/get-paid-to-test | tool | acct | Get paid to test websites aloud.
+r Amazon Mechanical Turk | https://www.mturk.com/ | tool | acct | Small online tasks.
+r Clickworker | https://www.clickworker.com/ | tool | acct | Text, data and survey jobs.
+# avoid-scams | Avoiding job and money scams | earn | fraud, cyber crime, fake job, upi fraud, phishing, digital arrest
+i Three signs give away nearly every scam: urgency, secrecy, and a request to pay or share a code. Stop and call back on a number you looked up yourself.
+1 Never pay to get a job, a loan, a prize or a refund.
+1 If money has gone, call 1930 at once in India. Early reports recover more.
+1 File the complaint at cybercrime.gov.in and tell your bank.
+r National Cyber Crime Reporting Portal | https://cybercrime.gov.in/ | gov | hi | Report online fraud in India. The helpline is 1930.
+r Sanchar Saathi | https://sancharsaathi.gov.in/ | gov | hi | Report fraud calls, block a lost phone and see SIMs in your name.
+r RBI Kehta Hai | https://rbikehtahai.rbi.org.in/ | gov | hi | The Reserve Bank on safe banking and common frauds.
+r SEBI investor alerts | https://investor.sebi.gov.in/ | gov | hi | Check whether an adviser is registered.
+r FTC scam alerts | https://consumer.ftc.gov/scams | guide | - | How each type of scam works.
+r ScamAdviser | https://www.scamadviser.com/ | tool | - | A quick trust check on a website.

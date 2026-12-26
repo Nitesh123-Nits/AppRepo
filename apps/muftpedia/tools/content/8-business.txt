@@ -1,0 +1,96 @@
+# start-business | Starting a business | business | startup, entrepreneur, business plan, idea, msme
+i Talk to buyers before you spend. A business is a repeatable way to find customers who pay more than it costs to serve them.
+1 Interview ten possible customers about their problem, not your idea.
+1 Fit the plan on one page.
+1 Get one paying customer, then register.
+r Startup School | https://www.startupschool.org/ | course | acct | Y Combinator's free course for founders.
+r Startup India learning programme | https://www.startupindia.gov.in/ | gov | hi,acct | Recognition, schemes and a free course.
+r Paul Graham's essays | https://paulgraham.com/articles.html | guide | - | Start with "Do Things that Don't Scale".
+r Lean Canvas | https://leanspark.ai/leancanvas | tool | mix | The one-page business plan.
+r SCORE template library | https://www.score.org/resource-library | assets | - | Free business plans, cash-flow sheets and checklists.
+r Y Combinator Library | https://www.ycombinator.com/library | video | - | Talks on ideas, users, pricing and fundraising.
+# register-business-india | Registering a business in India | business | udyam, gst, msme, company, llp, licence, fssai
+i Most small businesses can begin as a sole proprietorship with a PAN and bank account. Government registrations such as Udyam are free, so ignore sites that charge for them.
+1 Choose the structure: proprietorship, partnership, LLP or company.
+1 Register on Udyam for free.
+1 Check whether your turnover needs GST, and whether your trade needs a licence.
+r Udyam registration | https://udyamregistration.gov.in/ | gov | hi | The only official MSME registration, and it's free.
+r GST portal | https://www.gst.gov.in/ | gov | hi | Register, file returns and read the rules.
+r Ministry of Corporate Affairs | https://www.mca.gov.in/ | gov | hi | Company and LLP registration.
+r FSSAI FoSCoS | https://foscos.fssai.gov.in/ | gov | - | Food business licence.
+r National Single Window System | https://www.nsws.gov.in/ | gov | - | Tells you which approvals your business needs.
+r IP India | https://ipindia.gov.in/ | gov | hi | Search and file trademarks and patents.
+# funding-schemes | Loans, grants and schemes | business | mudra, pmegp, loan, subsidy, government scheme, standup india
+i Apply on official portals or at your bank. No agent can guarantee a government loan, and any who asks for a fee first is a fraud.
+1 Search myScheme for what you qualify for.
+1 Prepare a simple project report and six months of bank statements.
+1 Apply at the bank where you already have an account.
+r myScheme | https://www.myscheme.gov.in/ | gov | hi | Answer a few questions to see schemes you qualify for.
+r Mudra | https://www.mudra.org.in/ | gov | hi | Collateral-free loans for small businesses.
+r PMEGP portal | https://www.kviconline.gov.in/ | gov | hi | Subsidy-linked loans for new units.
+r JanSamarth | https://www.jansamarth.in/ | gov | hi | Compare and apply for government-backed loans.
+r SIDBI | https://www.sidbi.in/ | gov | hi | Small-business finance.
+r Startup India Seed Fund | https://seedfund.startupindia.gov.in/ | gov | - | Early funding through incubators.
+# marketing | Marketing | business | digital marketing, ads, branding, promotion, google ads, facebook ads
+i Say clearly who it's for and why it's better for them. Then show up where those people already are, every week.
+1 Write down the exact words customers use for their problem.
+1 Choose one channel and work it for ninety days.
+1 Track enquiries, not likes.
+r Google Skillshop | https://skillshop.withgoogle.com/ | course | acct | Free Google Ads and Analytics certifications.
+r Fundamentals of digital marketing | https://skillshop.exceedlms.com/student/collection/654330-digital-marketing | course | acct | Google's beginner digital marketing course.
+r HubSpot Academy | https://academy.hubspot.com/ | course | acct | Free certified courses on content, email and sales.
+r Meta Blueprint | https://www.facebook.com/business/learn | course | mix | Facebook and Instagram advertising lessons.
+r Seth Godin's blog | https://seths.blog/ | guide | - | A short daily thought on marketing.
+r Marketing Examples | https://marketingexamples.com/ | guide | - | Short real case studies.
+# seo | SEO, getting found on Google | business | search engine optimization, keywords, ranking, google my business
+i Answer the searcher's question better than the current first page, on a fast site others link to. Everything else is detail.
+1 Set up Search Console.
+1 List twenty questions your customers type.
+1 Write the best page for the easiest one.
+r Google SEO starter guide | https://developers.google.com/search/docs/fundamentals/seo-starter-guide | guide | hi | Straight from the source.
+r Google Search Console | https://search.google.com/search-console/about | tool | acct | See what you rank for and what's broken.
+r Ahrefs Academy | https://ahrefs.com/academy | course | - | Free video courses.
+r Beginner's Guide to SEO | https://moz.com/beginners-guide-to-seo | guide | - | Moz's classic introduction.
+r PageSpeed Insights | https://pagespeed.web.dev/ | tool | - | Test how fast your page loads.
+r Google Business Profile | https://business.google.com/ | tool | hi,acct | Free listing for local shops on Maps and Search.
+# sales | Sales | business | selling, cold email, cold call, closing, customers
+i Selling is finding out whether you can help. Ask more than you tell, and always agree the next step before you leave.
+1 Write five questions that reveal the problem.
+1 Contact ten people a day for two weeks.
+1 Follow up five times, politely.
+r HubSpot sales training | https://academy.hubspot.com/courses/inbound-sales | course | acct | Free certified course.
+r Close sales blog | https://www.close.com/blog | guide | - | Scripts for calls, emails and objections.
+r Khan Academy: entrepreneurship | https://www.khanacademy.org/college-careers-more/entrepreneurship2 | video | - | Interviews with founders on selling and starting.
+r Founding Sales | https://www.foundingsales.com/ | book | - | A free online book for founders who must sell.
+# accounting | Accounting and bookkeeping | business | tally, gst, balance sheet, invoice, finance, books
+i Three questions run a small business: what came in, what went out, what's owed. Write it down daily.
+1 Separate business and personal bank accounts.
+1 Record every transaction the same day.
+1 Read a profit and loss statement and a cash-flow statement each month.
+r AccountingCoach | https://www.accountingcoach.com/ | course | mix | Plain explanations of every topic, free.
+r ICAI study material | https://www.icai.org/post/bos-knowledge-portal | book | - | Official chartered accountancy study material.
+r GnuCash | https://www.gnucash.org/ | tool | - | Free double-entry accounting software.
+r Zoho Invoice | https://www.zoho.com/in/invoice/ | tool | acct | Free GST-ready invoicing.
+r Frappe Books | https://frappe.io/books | tool | - | Open-source desktop accounting, made in India.
+r OpenStax Principles of Accounting | https://openstax.org/details/books/principles-financial-accounting | book | - | Free textbook.
+# no-code | No-code and automation | business | website builder, zapier, notion, wix, app without coding
+i You can test most ideas without a developer. Build the smallest version, and rewrite it in code only if people use it.
+1 Draw the three screens you need.
+1 Build them in a weekend.
+1 Automate one repeated task.
+r n8n | https://n8n.io/ | tool | mix | Workflow automation, free if you host it yourself.
+r Glide | https://www.glideapps.com/ | tool | mix,acct | Turn a spreadsheet into an app.
+r Carrd | https://carrd.com/ | tool | mix | Simple one-page sites, free for three.
+r Google Sites | https://sites.google.com/ | tool | acct | Free basic websites.
+r Google Apps Script | https://developers.google.com/apps-script | tool | acct | Automate Sheets, Gmail and Forms.
+r MIT App Inventor | https://appinventor.mit.edu/ | tool | hi,acct | Build Android and iPhone apps with blocks.
+# product-management | Product management | business | product manager, pm, roadmap, user research
+i A product manager decides what not to build. The core skill is understanding users well enough to defend that.
+1 Interview five users of one product.
+1 Write a one-page brief for one improvement.
+1 Define how you would measure it.
+r SVPG articles | https://www.svpg.com/articles/ | guide | - | Marty Cagan on strong product teams.
+r Lenny's Newsletter | https://www.lennysnewsletter.com/ | guide | mix | Research-backed product advice. Some posts are free.
+r Atlassian product management guide | https://www.atlassian.com/agile/product-management | guide | - | Roles, roadmaps and requirements.
+r Shape Up | https://basecamp.com/shapeup | book | - | Basecamp's free book on planning and shipping work.
+r The Mom Test | https://www.momtestbook.com/ | guide | mix | How to interview customers without being lied to.

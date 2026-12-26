@@ -1,0 +1,95 @@
+# exercise | Exercise at home | health | workout, fitness, gym, strength, weight loss, bodyweight, home workout
+i The WHO suggests 150 to 300 minutes of moderate activity a week, plus muscle work on two days. The plan you'll repeat beats the perfect one.
+1 Walk briskly for ten minutes today.
+1 Add two short bodyweight sessions a week.
+1 Progress slowly. See a doctor first if you have a heart condition or chest pain.
+r WHO: physical activity | https://www.who.int/news-room/fact-sheets/detail/physical-activity | guide | hi | How much, for each age group.
+r NHS exercise guidelines and videos | https://www.nhs.uk/live-well/exercise/ | guide | - | Safe plans for all levels, with free videos.
+r Darebee | https://darebee.com/ | practice | - | Thousands of illustrated workouts and programmes.
+r r/bodyweightfitness routine | https://www.reddit.com/r/bodyweightfitness/wiki/kb/recommended_routine | practice | - | A complete strength plan without a gym.
+r Couch to 5K | https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/ | practice | - | Nine weeks from walking to a 5 km run.
+r wger | https://wger.de/ | tool | - | Open-source workout log.
+# nutrition | Food and nutrition | health | diet, healthy eating, protein, calories, vitamins
+i Mostly whole foods, plenty of vegetables, pulses and fruit, less sugar and salt. Be wary of anyone who sells the solution.
+1 Fill half your plate with vegetables and fruit.
+1 Read the ingredients on the packets you buy most.
+1 Ask a doctor or dietitian if you have a condition or are pregnant.
+r Dietary Guidelines for Indians | https://www.nin.res.in/ | gov | - | From ICAR's National Institute of Nutrition.
+r Healthy Eating Plate | https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/ | guide | hi | Harvard's one-picture guide.
+r Eat Right India | https://eatrightindia.gov.in/ | gov | hi | Safe and healthy food guides from FSSAI.
+r USDA FoodData Central | https://fdc.nal.usda.gov/ | tool | - | Nutrients in thousands of foods.
+r Examine | https://examine.com/ | guide | mix | What research says about supplements. Summaries are free.
+r WHO: healthy diet | https://www.who.int/news-room/fact-sheets/detail/healthy-diet | guide | hi | The global basics.
+# sleep | Sleep | health | insomnia, tired, bedtime, rest
+i A fixed waking time, a dark cool room and no screens in the last hour help most people. If poor sleep lasts more than a few weeks, see a doctor.
+1 Set one waking time for all seven days.
+1 Stop caffeine by early afternoon.
+1 Get daylight within an hour of waking.
+r Sleep Foundation | https://www.sleepfoundation.org/sleep-hygiene | guide | - | Practical habits, reviewed by doctors.
+r NHS: insomnia | https://www.nhs.uk/conditions/insomnia/ | guide | - | What helps and when to get help.
+r CDC: about sleep | https://www.cdc.gov/sleep/about/index.html | guide | - | How much each age needs.
+r CBT-i Coach | https://mobile.va.gov/app/cbt-i-coach | tool | - | Free app for a proven insomnia therapy.
+r myNoise | https://mynoise.net/ | tool | mix | Adjustable background sounds.
+# mental-health | Mental health | health | anxiety, depression, stress, counselling, therapy, helpline
+i Struggling is common and treatable, and asking for help is a sound decision. In India, Tele-MANAS on 14416 is free, day and night. If you're in immediate danger, call 112.
+1 Tell one person you trust how things are.
+1 Call Tele-MANAS or see a doctor if it has lasted two weeks.
+1 Keep sleep, food and daylight steady meanwhile.
+r Tele-MANAS | https://telemanas.mohfw.gov.in/ | gov | hi | Government helpline 14416, in many Indian languages.
+r Find A Helpline | https://findahelpline.com/ | tool | hi | Free support lines in over 130 countries.
+r Mind | https://www.mind.org.uk/information-support/ | guide | - | Clear information on conditions and support.
+r Centre for Clinical Interventions workbooks | https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself | book | - | Free therapy workbooks on worry, mood and self-esteem.
+r NIMHANS | https://nimhans.ac.in/ | gov | - | India's national mental health institute.
+r Doing What Matters in Times of Stress | https://www.who.int/publications/i/item/9789240003927 | book | hi | WHO's illustrated stress guide, with audio exercises.
+# yoga-meditation | Yoga and meditation | health | mindfulness, pranayama, breathing, calm, surya namaskar
+i Short and daily works. A pose should stretch, never hurt. If you have an injury, high blood pressure or are pregnant, learn from a teacher first.
+1 Sit and count ten breaths, once a day, for a week.
+1 Learn Surya Namaskar slowly.
+r Common Yoga Protocol | https://yoga.ayush.gov.in/ | gov | hi | The Ayush ministry's standard 45-minute routine.
+r Yoga With Adriene | https://yogawithadriene.com/free-yoga-videos/ | video | - | Hundreds of free classes for all levels.
+r UCLA guided meditations | https://www.uclahealth.org/uclamindful/guided-meditations | practice | hi | Free recordings in many languages.
+r Insight Timer | https://insighttimer.com/ | tool | mix,acct | Large free library of meditations.
+r Medito | https://meditofoundation.org/ | tool | - | A non-profit meditation app, free for good.
+r Palouse Mindfulness | https://palousemindfulness.com/ | course | - | A full eight-week stress reduction course.
+# first-aid | First aid and emergencies | health | cpr, bleeding, burn, choking, snake bite, emergency
+i Learn this before you need it. In India call 112 for any emergency and 108 for an ambulance. A web page doesn't replace hands-on training.
+1 Save 112 and 108 and your nearest hospital's number.
+1 Learn hands-only CPR this week.
+1 Book a practical course.
+r Indian Red Cross first aid | https://www.indianredcross.org/ | guide | hi | Training and guides.
+r British Red Cross first aid | https://www.redcross.org.uk/first-aid | guide | - | Steps and videos for each emergency.
+r Hands-only CPR | https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr | video | - | American Heart Association's short training.
+r St John Ambulance advice | https://www.sja.org.uk/first-aid-advice/ | guide | - | Clear steps by condition.
+r WHO: snakebite | https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming | guide | hi | What to do and what never to do.
+r Stop the Bleed | https://www.stopthebleed.org/ | course | - | How to control severe bleeding.
+# health-information | Trusted health information | health | symptoms, disease, medicine, doctor, hospital, ayushman
+i Use sources that sell nothing. They help you ask your doctor better questions and can't diagnose you.
+1 Look up the condition on MedlinePlus or NHS.
+1 Write your questions down before the visit.
+1 Check if your family qualifies for Ayushman Bharat.
+r MedlinePlus | https://medlineplus.gov/ | guide | hi | US National Library of Medicine, with some material in Hindi.
+r NHS A to Z | https://www.nhs.uk/conditions/ | guide | - | Conditions and medicines in plain words.
+r eSanjeevani | https://esanjeevani.mohfw.gov.in/ | gov | hi | Free online doctor consultation from the government.
+r Ayushman Bharat PM-JAY | https://pmjay.gov.in/ | gov | hi | Check eligibility for free hospital cover.
+r Jan Aushadhi | https://janaushadhi.gov.in/ | gov | hi | Find low-cost generic medicines nearby.
+r Cochrane | https://www.cochrane.org/ | guide | hi | Whether a treatment works, from all the evidence.
+# womens-health | Women's and maternal health | health | pregnancy, periods, pcos, menopause, breastfeeding, baby
+i Good information is free, and so are many government services for mothers. Heavy bleeding, severe pain or reduced baby movement needs a doctor straight away.
+1 Register a pregnancy early at a health centre.
+1 Track your cycle and note changes to discuss.
+r NHS: pregnancy | https://www.nhs.uk/pregnancy/ | guide | - | Week by week, from planning to birth.
+r Office on Women's Health | https://womenshealth.gov/ | guide | - | Topics from periods to menopause.
+r Hesperian HealthWiki | https://en.hesperian.org/hhg/Healthwiki | book | hi | Where Women Have No Doctor and more, free to read.
+r La Leche League | https://llli.org/ | community | hi | Breastfeeding support and answers.
+r drip | https://dripapp.org/ | tool | - | Private, open-source cycle tracker.
+r WHO: maternal health | https://www.who.int/health-topics/maternal-health | guide | - | Global guidance.
+# quit-addiction | Quitting tobacco and alcohol | health | smoking, gutkha, drinking, addiction, deaddiction
+i Most people need more than one try, and support roughly doubles the odds. If you drink heavily every day, don't stop suddenly without a doctor. Withdrawal can be dangerous.
+1 Set a quit date and tell someone.
+1 Call 1800-11-2356, India's free tobacco quitline.
+1 Plan for your three strongest triggers.
+r Smokefree | https://smokefree.gov/ | guide | - | Quit plans, apps and craving tools.
+r National Tobacco Control Programme | https://ntcp.mohfw.gov.in/ | gov | hi | India's quitline and quit programme.
+r Nasha Mukt Bharat | https://nmba.dosje.gov.in/ | gov | hi | De-addiction centres. The helpline is 14446.
+r Alcoholics Anonymous India | https://www.aagsoindia.org/ | community | hi | Free peer meetings.
+r NHS: quit smoking | https://www.nhs.uk/better-health/quit-smoking/ | guide | - | A personal quit plan.

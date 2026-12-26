@@ -1,0 +1,99 @@
+# graphic-design | Graphic design | design | canva, photoshop, poster, layout, visual design, branding
+i Design is arranging things so people understand them. Learn contrast, alignment, spacing and hierarchy and any tool will do.
+1 Study five posters you like and write why they work.
+1 Redesign a bad flyer using one font and two colours.
+1 Do one brief a week for two months. That's a portfolio.
+r Canva Design School | https://www.canva.com/design-school/ | course | - | Free beginner courses on layout, colour and branding.
+r Figma | https://www.figma.com/ | tool | mix,acct | Professional design tool with a generous free plan.
+r GIMP | https://www.gimp.org/ | tool | - | Free photo and image editor.
+r Inkscape | https://inkscape.org/ | tool | - | Free vector editor for logos and illustration.
+r Photopea | https://www.photopea.com/ | tool | - | Works like Photoshop, in the browser, and opens PSD files.
+r 7 practical tips for cheating at design | https://medium.com/refactoring-ui/7-practical-tips-for-cheating-at-design-40c736799886 | guide | - | Seven practical tips that improve any layout.
+r Briefz | https://briefz.biz/ | practice | - | Generates practice design briefs.
+# ui-ux | UI and UX design | design | user experience, figma, wireframe, product design, usability
+i Watch real people try to use the thing. Five short tests will teach you more than any trend article.
+1 Learn Nielsen's ten heuristics and critique an app you use daily.
+1 Redesign one flow in Figma.
+1 Test it with five people and write up what changed.
+r Laws of UX | https://lawsofux.com/ | guide | - | The psychology behind common design rules.
+r Nielsen Norman Group | https://www.nngroup.com/articles/ | guide | - | Decades of usability research, free to read.
+r Figma Learn | https://help.figma.com/hc/en-us/categories/360002051613 | course | - | Official tutorials and a design course.
+r Material Design 3 | https://m3.material.io/ | guide | - | Google's design system, with reasoning.
+r Apple Human Interface Guidelines | https://developer.apple.com/design/human-interface-guidelines/ | guide | - | How Apple thinks about interfaces.
+r Checklist Design | https://www.checklist.design/ | guide | - | Best practice for each common screen and component.
+r The A11Y Project | https://www.a11yproject.com/ | guide | - | Accessibility made practical.
+# typography-colour | Typography, fonts and colour | design | fonts, google fonts, palette, color
+i Most design problems are type problems. Pick one good family, set a clear size scale, and give text room.
+1 Read the ten-minute version of Practical Typography.
+1 Play the kerning game once.
+1 Check every colour pair for contrast.
+r Google Fonts | https://fonts.google.com/ | assets | - | Over 1,500 open font families, including Indian scripts.
+r Practical Typography | https://practicaltypography.com/ | book | - | Matthew Butterick's online book, with a ten-minute summary.
+r Fontshare | https://www.fontshare.com/ | assets | - | High-quality fonts free for commercial use, from an Indian foundry.
+r Coolors | https://coolors.co/ | tool | mix | Quick palette generator.
+r WebAIM contrast checker | https://webaim.org/resources/contrastchecker/ | tool | - | Is your text readable? Find out.
+r Kern Type | https://type.method.ac/ | practice | - | The letter-spacing game.
+r Chromora | https://nitesh123-nits.github.io/AppRepo/chromora/ | tool | - | Palettes, gradients and contrast tools in one place.
+# free-assets | Free photos, icons and sounds | design | stock photos, images, vectors, music, video, creative commons
+i Free to download isn't always free to use. Read the licence: CC0 needs nothing, CC BY needs credit, NC means no commercial use.
+1 Check the licence on each file, not just the site.
+1 Keep a note of where each asset came from.
+r Unsplash | https://unsplash.com/ | assets | mix | Photos free for commercial use.
+r Pexels | https://www.pexels.com/ | assets | - | Free photos and video clips.
+r Openverse | https://openverse.org/ | assets | - | Search 800 million openly licensed images and sounds.
+r Tabler Icons | https://tabler.io/icons | assets | - | Over 5,000 open-source icons.
+r unDraw | https://undraw.co/illustrations | assets | - | Illustrations you can recolour.
+r Freesound | https://freesound.org/ | assets | acct | Sound effects under Creative Commons.
+r YouTube Audio Library | https://support.google.com/youtube/answer/3376882 | assets | acct | Music and effects cleared for your videos.
+r Creative Commons licences | https://creativecommons.org/share-your-work/cclicenses/ | guide | - | What each licence allows, in plain words.
+# drawing | Drawing and illustration | design | sketch, art, painting, digital art, anatomy
+i Drawing is seeing. Daily short practice beats an occasional long session, and bad drawings are part of the count.
+1 Do Drawabox lesson one, on paper, with a pen.
+1 Draw from life for ten minutes a day.
+1 Spend half your time drawing for fun.
+r Drawabox | https://drawabox.com/ | course | - | Structured exercises in line, form and construction.
+r Proko | https://www.proko.com/ | video | mix | Figure drawing and anatomy. The videos are free.
+r Ctrl+Paint | https://www.ctrlpaint.com/library | video | mix | A large free library on digital painting.
+r Krita | https://krita.org/ | tool | - | Free professional painting software.
+r Line of Action | https://line-of-action.com/ | practice | - | Timed figure, hand and animal poses.
+# photography | Photography | design | camera, mobile photography, lightroom, photo editing
+i Light first, then background, then the moment. The phone you have is enough to learn all three.
+1 Shoot the same subject at morning, noon and evening.
+1 Learn aperture, shutter and ISO on a simulator.
+1 Edit gently and pick your best three.
+r Cambridge in Colour | https://www.cambridgeincolour.com/ | guide | - | Clear technical tutorials.
+r Digital Photography School | https://digital-photography-school.com/ | guide | - | Thousands of articles for beginners.
+r darktable | https://www.darktable.org/ | tool | - | Open-source alternative to Lightroom.
+r Snapseed | https://snapseed.online/ | tool | - | Google's free photo editor for phones.
+r Photography Life | https://photographylife.com/photography-basics | guide | - | A complete beginner's course in articles.
+# video-editing | Video editing | design | capcut, premiere, davinci, reels, youtube editing
+i Cut anything that doesn't move the story. Clean sound matters more than sharp pictures.
+1 Edit a one-minute video from your phone clips.
+1 Fix the audio before touching colour.
+1 Learn five keyboard shortcuts.
+r DaVinci Resolve | https://www.blackmagicdesign.com/products/davinciresolve | tool | mix | Hollywood-grade editor. The free version is enough for most.
+r DaVinci Resolve training | https://www.blackmagicdesign.com/products/davinciresolve/training | course | - | Official free books, project files and certification.
+r Shotcut | https://shotcut.org/ | tool | - | Light, open-source editor for older computers.
+r Kdenlive | https://kdenlive.org/ | tool | - | Open-source multi-track editor.
+r Audacity | https://www.audacityteam.org/ | tool | - | Record and clean audio.
+r OBS Studio | https://obsproject.com/ | tool | - | Record your screen or stream live.
+# animation-3d | Animation and 3D | design | blender, motion graphics, 3d modelling, after effects, cad
+i Blender alone covers modelling, animation, video effects and editing, and costs nothing. The learning curve is steep, so follow one course to the end.
+1 Make the doughnut. Everyone does.
+1 Animate a bouncing ball until it feels heavy.
+1 Model one object from your desk.
+r Blender | https://www.blender.org/ | tool | - | Free, open-source 3D suite.
+r Blender Studio fundamentals | https://studio.blender.org/training/ | course | mix | Official training, several courses free.
+r Blender Guru | https://www.blenderguru.com/ | video | - | Home of the famous doughnut tutorial.
+r Poly Haven | https://polyhaven.com/ | assets | - | Public-domain textures, models and lighting.
+r Tinkercad | https://www.tinkercad.com/ | tool | acct | Easy 3D design in the browser, good for 3D printing.
+r FreeCAD | https://www.freecad.org/ | tool | - | Open-source engineering CAD.
+r Pencil2D | https://www.pencil2d.org/ | tool | - | Simple hand-drawn animation.
+# interior-architecture | Interior and home design | design | room, floor plan, architecture, furniture, vastu
+i Measure first. Most rooms improve by moving furniture, adding light in layers and removing a third of what's in them.
+1 Draw your room to scale.
+1 Try three layouts on screen before lifting anything.
+r Sweet Home 3D | https://www.sweethome3d.com/ | tool | - | Free floor plans with a 3D view.
+r SketchUp for Web | https://www.sketchup.com/en/plans-and-pricing/sketchup-free | tool | mix,acct | 3D modelling with a free browser version.
+r ArchDaily | https://www.archdaily.com/ | guide | - | Projects and plans from around the world.
+r Instructables: living | https://www.instructables.com/living/ | guide | - | Free do-it-yourself home and furniture projects.

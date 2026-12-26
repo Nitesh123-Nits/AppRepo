@@ -1,0 +1,72 @@
+# productivity | Productivity and focus | mind | time management, procrastination, habits, deep work, todo
+i Decide the day's one important task, protect an hour for it, and put the phone in another room. That's most of the field.
+1 Write tomorrow's most important task tonight.
+1 Work on it for 25 minutes before opening messages.
+1 Review the week on Sunday.
+r Todoist productivity guides | https://www.todoist.com/productivity-methods | guide | - | Every major method compared.
+r James Clear on habits | https://jamesclear.com/habits | guide | - | The ideas behind Atomic Habits, free.
+r Cal Newport's blog | https://calnewport.com/blog/ | guide | - | Deep work and digital minimalism.
+r Pomofocus | https://pomofocus.io/ | tool | - | A simple focus timer.
+r Obsidian | https://obsidian.md/ | tool | mix | Notes stored as plain files on your device.
+r Super Productivity | https://super-productivity.com/ | tool | - | Open-source task and time tracker.
+# critical-thinking | Critical thinking | mind | logic, bias, fallacy, decision making, reasoning, mental models
+i Ask what would change your mind. If nothing would, it's not a conclusion, it's a loyalty.
+1 Learn ten common fallacies.
+1 Write your reasons before your next big decision and check them in six months.
+1 Read one good argument for the side you oppose.
+r Your Logical Fallacy Is | https://yourlogicalfallacyis.com/ | guide | hi | Fallacies in one sentence each, with a free poster.
+r Farnam Street mental models | https://fs.blog/mental-models/ | guide | - | A hundred useful ways to think.
+r LessWrong: Rationality A to Z | https://www.lesswrong.com/rationality | book | - | Long essays on thinking clearly.
+r Calling Bullshit | https://callingbullshit.org/ | course | - | University of Washington course on misleading data.
+r ClearerThinking | https://www.clearerthinking.org/ | practice | - | Interactive tools on bias and decisions.
+r Civic Online Reasoning | https://cor.inquirygroup.org/ | course | acct | Learn to check websites as fact-checkers do.
+# psychology | Psychology | mind | behaviour, mind, emotions, cognitive, happiness
+i Be careful with famous single studies, since many didn't replicate. Textbooks and reviews age better than headlines.
+1 Read three chapters of an open textbook.
+1 Try one tested habit, such as a gratitude note, for two weeks.
+r OpenStax Psychology | https://openstax.org/details/books/psychology-2e | book | - | A complete free textbook.
+r The Science of Well-Being | https://www.coursera.org/learn/the-science-of-well-being | course | mix,acct | Yale's most popular course. Preview free.
+r Noba | https://nobaproject.com/ | book | - | Free modules by leading researchers.
+r Greater Good in Action | https://ggia.berkeley.edu/ | practice | - | Research-based exercises for happiness and kindness.
+r Simply Psychology | https://www.simplypsychology.org/ | guide | - | Clear summaries of theories and studies.
+r Introduction to Psychology | https://oyc.yale.edu/introduction-psychology/psyc-110 | video | - | Paul Bloom's full Yale lectures.
+# philosophy | Philosophy | mind | stoicism, ethics, meaning, vedanta, gita, buddhism
+i Read the question before the answers. A good first question: what would a good life look like for me?
+1 Read one short dialogue, such as Plato's Apology.
+1 Write your own answer in a page.
+r Stanford Encyclopedia of Philosophy | https://plato.stanford.edu/ | guide | - | Authoritative and free. Scholars write every entry.
+r Internet Encyclopedia of Philosophy | https://iep.utm.edu/ | guide | - | Easier first reading.
+r Justice | https://pll.harvard.edu/course/justice | course | mix | Michael Sandel's famous Harvard lectures.
+r Crash Course Philosophy | https://www.youtube.com/playlist?list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR | video | - | Forty-six short episodes.
+r Stoa | https://nitesh123-nits.github.io/AppRepo/stoa/ | book | - | An illustrated library of Stoic and other philosophy.
+r Gita Supersite | https://www.gitasupersite.iitk.ac.in/ | book | hi | The Bhagavad Gita with many commentaries, from IIT Kanpur.
+# relationships | Relationships and family | mind | marriage, dating, love, partner, friendship
+i Small daily attention matters more than grand gestures. If you're being hurt or controlled, that isn't conflict to manage: in India call 181, or 112 in an emergency.
+1 Ask your partner one open question tonight and listen.
+1 Raise complaints gently and about one thing.
+1 Thank someone for something specific.
+r Gottman Institute blog | https://www.gottman.com/blog/ | guide | - | Advice from decades of couples research.
+r Greater Good Magazine | https://greatergood.berkeley.edu/ | guide | - | Research on love, friendship and family, from UC Berkeley.
+r love is respect | https://www.loveisrespect.org/ | guide | - | Healthy relationship basics and warning signs.
+r National Commission for Women | https://www.ncw.gov.in/ | gov | hi | File a complaint and find help in India.
+r Where Should We Begin | https://www.estherperel.com/podcast | video | mix | Real couples in therapy with Esther Perel.
+# parenting | Parenting | mind | child, baby, teenager, discipline, newborn
+i Warmth plus steady limits does best across most research. You don't need to be perfect to be good.
+1 Give ten minutes of undivided play a day.
+1 Name the feeling before correcting the behaviour.
+1 Check vaccinations against the official schedule.
+r UNICEF Parenting | https://www.unicef.org/parenting/ | guide | hi | Trustworthy advice from birth to the teens.
+r CDC: positive parenting tips | https://www.cdc.gov/child-development/positive-parenting-tips/index.html | guide | - | By age group.
+r HealthyChildren | https://www.healthychildren.org/ | guide | - | From the American Academy of Pediatrics.
+r Raising Children Network | https://raisingchildren.net.au/ | guide | - | Australia's government-backed parenting site.
+r Zero to Three | https://www.zerotothree.org/ | guide | - | The first three years.
+r Childline 1098 | https://www.childlineindia.org/ | gov | hi | India's free 24-hour helpline for children.
+# confidence | Confidence and self-esteem | mind | self improvement, personality development, shy, fear, motivation
+i Confidence follows evidence. Do small hard things, keep a record, and let the list argue with your doubts.
+1 Do one slightly uncomfortable thing today.
+1 Write down three things you handled this week.
+1 Talk to yourself as you would to a friend.
+r Building self-esteem workbook | https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Self-Esteem | book | - | Nine free modules by clinical psychologists.
+r Self-compassion exercises | https://self-compassion.org/self-compassion-practices/ | practice | - | Kristin Neff's guided practices.
+r NHS: raising low self-esteem | https://www.nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/ | guide | - | Short and practical.
+r The power of vulnerability | https://www.ted.com/talks/brene_brown_the_power_of_vulnerability | video | hi | Brené Brown's well-known talk.

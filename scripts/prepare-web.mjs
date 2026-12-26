@@ -11,7 +11,7 @@ if (existsSync(`apps/${id}/next.config.mjs`)) {
   const env = { ...process.env, NEXT_PUBLIC_BASE_PATH: '' };
   execSync('npm ci --no-audit --no-fund && npm run build', { cwd: `apps/${id}`, stdio: 'inherit', env });
   cpSync(`apps/${id}/out`, 'www', { recursive: true });
-} else cpSync(`apps/${id}`, 'www', { recursive: true, filter: s => !/apps[\\/]aahar[\\/]tools([\\/]|$)|apps[\\/]production-mastery[\\/]tools([\\/]|$)|apps[\\/]offer-ready[\\/]tools([\\/]|$)|apps[\\/]mobile-mastery[\\/]tools([\\/]|$)|apps[\\/]kamai[\\/]tools([\\/]|$)|README\.md$|[\\/](tests|node_modules)([\\/]|$)|package(-lock)?\.json$/.test(s) });
+} else cpSync(`apps/${id}`, 'www', { recursive: true, filter: s => !/apps[\\/]aahar[\\/]tools([\\/]|$)|apps[\\/]production-mastery[\\/]tools([\\/]|$)|apps[\\/]offer-ready[\\/]tools([\\/]|$)|apps[\\/]mobile-mastery[\\/]tools([\\/]|$)|apps[\\/]kamai[\\/]tools([\\/]|$)|apps[\\/]muftpedia[\\/]tools([\\/]|$)|README\.md$|[\\/](tests|node_modules)([\\/]|$)|package(-lock)?\.json$/.test(s) });
 if (app.start && app.start !== 'index.html') {
   // Make the start page the app's index (e.g. nk.books opens the admin dashboard; public store stays as store.html).
   renameSync('www/index.html', 'www/store.html');

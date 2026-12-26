@@ -1,0 +1,127 @@
+# learn-how-to-learn | Learning how to learn | learn | study skills, memory, revision, spaced repetition, notes
+i Most study time goes into rereading, which feels productive and fades fast. Testing yourself, spacing reviews out and mixing topics work far better, and the tools for all three cost nothing.
+1 Read the six strategies on The Learning Scientists and pick two to use this week.
+1 Turn today's notes into ten question cards in Anki.
+1 Review the cards daily for two weeks before adding more.
+r Learning How to Learn | https://www.coursera.org/learn/learning-how-to-learn | course | mix,acct | Barbara Oakley's short course on focus, chunking and procrastination. Lessons can be previewed free; the certificate is paid.
+r The Learning Scientists | https://www.learningscientists.org/ | guide | - | Six evidence-based study strategies explained by cognitive psychologists, with free posters.
+r Anki | https://apps.ankiweb.net/ | tool | - | Spaced-repetition flashcards. Free on computer, Android and web; only the iPhone app costs money.
+r How to Remember Anything Forever-ish | https://ncase.me/remember/ | guide | - | A playable comic that teaches spaced repetition while making you use it.
+r Augmenting Long-term Memory | https://augmentingcognition.com/ltm.html | guide | - | Michael Nielsen on how he uses Anki to understand research papers, not just to memorise.
+# free-universities | Free university courses | learn | mooc, online course, degree, lectures, college
+i Several top universities publish entire courses: lectures, notes, assignments and exams. You don't get a degree, but the material is the same one their students used.
+1 Choose one course, not five, and check its prerequisites.
+1 Watch at a fixed hour and do the problem sets, not just the videos.
+1 Finish by building or writing something you can show.
+r MIT OpenCourseWare | https://ocw.mit.edu/ | course | - | Materials from over 2,500 MIT courses. No sign-up.
+r SWAYAM | https://swayam.gov.in/ | course | hi,acct | India's national platform. Courses are free; the proctored exam for a certificate has a small fee.
+r NPTEL | https://nptel.ac.in/ | course | acct | Full engineering, science and management courses from the IITs and IISc.
+r Open Yale Courses | https://oyc.yale.edu/ | course | - | Recorded introductory lectures across the humanities and sciences.
+r Class Central | https://www.classcentral.com/ | tool | mix | Search engine for online courses with a filter for free ones.
+r Saylor Academy | https://www.saylor.org/ | course | acct | Self-paced college courses with free certificates of completion.
+r OpenLearn | https://www.open.edu/openlearn/ | course | acct | Short free courses from the UK's Open University, with a free statement of participation.
+# school-help | School subjects, class 1 to 12 | learn | cbse, ncert, icse, kids, homework, k12, board exam
+i Everything on the Indian school syllabus is available free from the people who write it, along with practice and video lessons in several languages.
+1 Read the NCERT chapter first. Board questions are built on it.
+1 Watch a lesson only for the part you didn't follow.
+1 Practise with last years' papers under a timer.
+r NCERT textbooks | https://ncert.nic.in/textbook.php | book | hi | Every NCERT textbook as a free PDF, in English, Hindi and Urdu.
+r Khan Academy | https://www.khanacademy.org/ | course | hi | Lessons and unlimited practice from counting to calculus. No ads.
+r DIKSHA | https://diksha.gov.in/ | course | hi | Government platform with lessons mapped to state board and CBSE textbooks, including QR codes in the books.
+r PhET simulations | https://phet.colorado.edu/ | practice | hi | Interactive physics, chemistry, biology and maths experiments.
+r CK-12 | https://www.ck12.org/ | book | acct | Free customisable textbooks and practice for maths and science.
+r National Digital Library of India | https://ndl.iitkgp.ac.in/ | book | hi,acct | Search across millions of textbooks, papers and question banks.
+# competitive-exams | Competitive exams in India | learn | upsc, ssc, jee, neet, gate, banking, cat, ias, government exam
+i The syllabus, past papers and a good part of the coaching are free. Start from the official body, because coaching sites often blur what is and isn't in the exam.
+1 Download the official syllabus and three past papers before buying anything.
+1 Sit one paper cold to see where you stand.
+1 Build a weekly plan around your weakest third.
+r UPSC previous papers | https://upsc.gov.in/examinations/previous-question-papers | practice | hi | Official question papers for civil services and other UPSC exams.
+r National Testing Agency | https://nta.ac.in/ | guide | hi | Official notices, syllabus and mock tests for JEE Main, NEET, CUET and UGC NET.
+r SATHEE | https://sathee.iitk.ac.in/ | course | hi,acct | Free preparation for JEE, NEET, SSC and more from IIT Kanpur and the Ministry of Education.
+r PIB | https://www.pib.gov.in/ | guide | hi | Government press releases, the primary source behind most current-affairs notes.
+r GATE Overflow | https://gateoverflow.in/ | community | - | Past GATE computer science questions with discussed answers.
+r Staff Selection Commission | https://ssc.gov.in/ | guide | hi | Official SSC notices, syllabus and answer keys.
+# english | English | learn | grammar, vocabulary, ielts, esl, language, spoken
+i Input comes first: read and listen to slightly difficult English every day. Then use it, in writing and aloud, long before it feels ready.
+1 Take a free level test to know where you are.
+1 Listen to one six-minute episode a day and note five phrases, not words.
+1 Write five sentences daily using those phrases.
+r BBC Learning English | https://www.bbc.co.uk/learningenglish | course | hi | Daily lessons, news English and the six-minute podcast.
+r British Council LearnEnglish | https://learnenglish.britishcouncil.org/ | course | - | Lessons and practice by level, with a free online level test.
+r VOA Learning English | https://learningenglish.voanews.com/ | video | - | News read slowly with simple vocabulary. The archive stays useful.
+r Cambridge Dictionary | https://dictionary.cambridge.org/ | tool | - | Clear definitions with audio, examples and grammar notes.
+r YouGlish | https://youglish.com/ | tool | - | Hear any word said by real people in videos.
+r Perfect English Grammar | https://www.perfect-english-grammar.com/ | practice | - | Short explanations and exercises for every tense and structure.
+# languages | Foreign languages | learn | spanish, french, german, japanese, korean, sanskrit, duolingo
+i An app can start a habit but won't make you fluent. Combine one structured course with listening and a real person to talk to.
+1 Learn the script and sounds first.
+1 Learn the 500 most common words with flashcards.
+1 Speak with an exchange partner by the end of the first month.
+r Language Transfer | https://www.languagetransfer.org/ | course | - | Audio courses that teach you to think out the grammar. Entirely free.
+r FSI language courses | https://www.livelingua.com/fsi | course | - | Public-domain courses made for US diplomats, with audio, in over 40 languages.
+r Tae Kim's Japanese guide | https://guidetojapanese.org/learn/ | guide | - | Japanese grammar explained from a Japanese point of view.
+r Deutsche Welle German | https://learngerman.dw.com/ | course | - | Complete German courses from A1 to B1 and beyond.
+r Tatoeba | https://tatoeba.org/ | tool | hi | Millions of example sentences translated across languages.
+r Forvo | https://forvo.com/ | tool | - | Words pronounced by native speakers.
+# maths | Mathematics | learn | algebra, calculus, geometry, statistics, math
+i Maths is a stack: gaps lower down make everything above feel impossible. Go back as far as you need, then work forward by solving, not watching.
+1 Use a Khan Academy course challenge to find your gaps.
+1 Work through one topic at a time in Paul's Online Notes.
+1 Watch the visual explanation after you can do the problems.
+r 3Blue1Brown | https://www.3blue1brown.com/ | video | - | The best visual intuition for linear algebra, calculus and neural networks.
+r Paul's Online Math Notes | https://tutorial.math.lamar.edu/ | guide | - | Algebra to differential equations, with worked problems.
+r OpenStax Math | https://openstax.org/subjects/math | book | - | Peer-reviewed textbooks from pre-algebra to calculus, free to download.
+r GeoGebra | https://www.geogebra.org/ | tool | - | Graphing, geometry and 3D in the browser.
+r Desmos | https://www.desmos.com/calculator | tool | - | The simplest good graphing calculator.
+r Project Euler | https://projecteuler.net/ | practice | - | Problems that need both maths and programming.
+# free-books | Free books and libraries | learn | ebook, novels, reading, pdf, audiobook, library
+i Books out of copyright, and many the authors chose to give away, can be read legally for nothing. Public libraries lend modern ones online.
+1 Pick a classic from Standard Ebooks and read twenty pages tonight.
+1 Join your local public library and ask about its e-book app.
+r Project Gutenberg | https://www.gutenberg.org/ | book | - | Over 70,000 public-domain books in every e-reader format.
+r Standard Ebooks | https://standardebooks.org/ | book | - | Public-domain classics, carefully typeset and proofread.
+r Open Library | https://openlibrary.org/ | book | acct | Read or borrow scanned books from the Internet Archive.
+r LibriVox | https://librivox.org/ | book | - | Public-domain audiobooks read by volunteers.
+r StoryWeaver | https://storyweaver.org.in/ | book | hi | Pratham Books' illustrated children's stories in hundreds of languages.
+r Rashtriya e-Pustakalaya | https://ndl.education.gov.in/ | book | hi,acct | Free digital library for children and teenagers from the Ministry of Education.
+# research-papers | Research papers | learn | journal, academic, thesis, citation, scholar, phd
+i Many papers have a legal free version: a preprint, an author's copy or an open-access journal. These tools find it.
+1 Read the abstract, figures and conclusion before the middle.
+1 Install Unpaywall so free versions appear as you browse.
+1 Keep everything in Zotero from day one.
+r Google Scholar | https://scholar.google.com/ | tool | - | The widest search. Look for the PDF link beside each result.
+r arXiv | https://arxiv.org/ | book | - | Free preprints in physics, maths, computer science and more.
+r Unpaywall | https://unpaywall.org/ | tool | - | Browser extension that finds legal free copies of paywalled papers.
+r PubMed Central | https://pmc.ncbi.nlm.nih.gov/ | book | - | Millions of free full-text medical and life-science papers.
+r Zotero | https://www.zotero.org/ | tool | mix | Collects, organises and cites sources. Free with 300 MB of sync.
+r Semantic Scholar | https://www.semanticscholar.org/ | tool | - | Search with summaries and citation graphs.
+# kids-learning | Learning for young children | learn | nursery, preschool, toddler, phonics, parenting, activities
+i Young children learn from play, talk and stories. Screens help most in short sessions with an adult beside them.
+1 Read one story aloud every day, in any language.
+1 Keep app time to one short session and talk about it afterwards.
+r Khan Academy Kids | https://www.khanacademy.org/kids | tool | - | Reading, maths and social skills for ages 2 to 8. No ads or subscriptions.
+r PBS KIDS | https://pbskids.org/ | practice | - | Educational games for young children. Some videos play only in the US.
+r Scratch | https://scratch.mit.edu/ | practice | hi | Make stories and games by snapping blocks together, from age 8.
+r Starfall | https://www.starfall.com/ | practice | mix | Phonics and early reading. A good part is free.
+r Global Digital Library | https://digitallibrary.io/ | book | hi | Free reading books in many languages, by level.
+r Arvind Gupta Toys | https://www.arvindguptatoys.com/ | guide | hi | Hundreds of science toys made from trash, with videos and books.
+# teaching | Teaching others | learn | teacher, lesson plan, tutor, classroom, pedagogy
+i Good teaching is mostly checking what the learner understood and adjusting. The materials are already out there and free to reuse.
+1 Write one thing the learner should be able to do by the end.
+1 Plan the question that will tell you if they can.
+1 Then choose the material.
+r OER Commons | https://oercommons.org/ | assets | - | Openly licensed lessons and materials for every level.
+r Khan Academy for teachers | https://www.khanacademy.org/teachers | tool | hi,acct | Assign practice and see where each student is stuck.
+r Moodle | https://moodle.org/ | tool | - | Open-source platform for running your own courses.
+r Education Endowment Foundation toolkit | https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit | guide | - | What raises results, with cost and strength of evidence.
+r TeachEngineering | https://www.teachengineering.org/ | assets | - | Hands-on science and engineering lessons for school classes.
+# general-knowledge | General knowledge and quizzes | learn | gk, trivia, facts, current affairs, quiz
+i Knowledge sticks when new facts have something to attach to. Read widely, then test yourself.
+1 Read one encyclopedia article a day and follow two of its links.
+1 Quiz yourself weekly.
+r Wikipedia | https://www.wikipedia.org/ | guide | hi | Start with the featured article, then follow the references.
+r Sporcle | https://www.sporcle.com/ | practice | - | Endless quizzes on every subject.
+r Our World in Data | https://ourworldindata.org/ | guide | - | Charts on the world's biggest problems, all free to reuse.
+r Encyclopaedia Britannica | https://www.britannica.com/ | guide | mix | Edited articles, most readable free with ads.
+r Seterra | https://www.geoguessr.com/quiz/seterra | practice | - | Map quizzes for countries, capitals and rivers.

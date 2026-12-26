@@ -1,0 +1,71 @@
+# cooking | Cooking | home | recipes, kitchen, beginner cooking, indian food, meal prep
+i Learn five techniques, not fifty recipes: tempering, sautéing, boiling, roasting and seasoning as you go.
+1 Cook one dal, one sabzi and rice until you don't need the recipe.
+1 Taste at every stage.
+1 Learn to hold a knife properly.
+r Budget Bytes | https://www.budgetbytes.com/ | guide | - | Good food at low cost, with step photos.
+r Serious Eats | https://www.seriouseats.com/ | guide | - | Recipes with the science behind them.
+r Dassana's Veg Recipes | https://www.vegrecipesofindia.com/ | guide | - | Tested Indian vegetarian recipes with photos.
+r Hebbar's Kitchen | https://hebbarskitchen.com/ | video | hi | Short Indian recipe videos.
+r Based Cooking | https://based.cooking/ | guide | - | Recipes only: no adverts, no life stories.
+r Seasoned Advice | https://cooking.stackexchange.com/ | community | - | Cooking questions answered properly.
+r Aahar | https://nitesh123-nits.github.io/AppRepo/aahar/ | tool | hi | 278 Indian recipes and week plans.
+# baking | Baking | home | bread, cake, sourdough, oven
+i Weigh your ingredients. Most baking failures are measuring failures.
+1 Bake no-knead bread. It needs four ingredients and patience.
+1 Get an oven thermometer or learn how yours lies.
+r King Arthur Baking | https://www.kingarthurbaking.com/learn | guide | - | Recipes, guides and a free baker's helpline.
+r The Perfect Loaf | https://www.theperfectloaf.com/ | guide | mix | Sourdough explained from the start.
+r Sally's Baking Addiction | https://sallysbakingaddiction.com/ | guide | - | Tested recipes with reasons.
+r The Fresh Loaf | https://www.thefreshloaf.com/ | community | - | Amateur bakers, with lessons and a handbook.
+# home-repair | Home repair | home | plumbing, electrical, tap, wall, paint, leak, handyman
+i Many repairs need a screwdriver and twenty minutes. Turn off water or power first and test that it's off. Leave the distribution board, gas and anything you're unsure of to a licensed person.
+1 Find your water valve and main switch today.
+1 Fix a dripping tap washer.
+1 Write down what you did.
+r iFixit | https://www.ifixit.com/Guide | guide | - | Repair guides for phones, appliances and more.
+r Family Handyman | https://www.familyhandyman.com/ | guide | - | Illustrated jobs by difficulty.
+r Home Improvement Stack Exchange | https://diy.stackexchange.com/ | community | - | Ask before you drill.
+r Instructables | https://www.instructables.com/ | guide | - | Step-by-step projects of every kind.
+r This Old House | https://www.thisoldhouse.com/ | video | mix | Decades of how-to articles and videos.
+# electronics-arduino | Electronics and robotics | home | arduino, raspberry pi, circuits, iot, soldering
+i Low-voltage kits are safe to learn on and simulators are free. Never open mains-powered equipment as a beginner.
+1 Blink an LED in the simulator.
+1 Buy a basic kit and repeat it with real parts.
+1 Build one thing that solves a problem at home.
+r Tinkercad Circuits | https://www.tinkercad.com/circuits | tool | acct | Simulate Arduino without buying anything.
+r Arduino documentation | https://docs.arduino.cc/ | guide | - | Official tutorials and reference.
+r Raspberry Pi projects | https://projects.raspberrypi.org/ | practice | hi | Free step-by-step projects for all ages.
+r All About Circuits textbook | https://www.allaboutcircuits.com/textbook/ | book | - | Electricity to semiconductors.
+r Adafruit Learn | https://learn.adafruit.com/ | guide | - | Thousands of well-written project guides.
+r Wokwi | https://wokwi.com/ | tool | mix | ESP32 and Arduino simulator.
+# sewing-crafts | Sewing, knitting and crafts | home | tailoring, stitching, crochet, embroidery, handicraft
+i Begin with straight lines: a bag or a pillow cover. The skill also earns, through alterations and small orders.
+1 Practise straight and curved lines on paper without thread.
+1 Sew a tote bag.
+1 Alter one garment you own.
+r Mood Sewciety free patterns | https://blog.moodfabrics.com/category/free-sewing-patterns/ | assets | - | Hundreds of free garment patterns.
+r FreeSewing | https://freesewing.eu/ | tool | - | Patterns made to your measurements.
+r Ravelry | https://www.ravelry.com/ | community | acct | Huge library of knitting and crochet patterns, many free.
+r Tilly and the Buttons | https://www.tillyandthebuttons.com/ | guide | mix | Friendly beginner sewing tutorials.
+r Craft Yarn Council | https://www.craftyarncouncil.com/ | guide | - | Learn to knit and crochet, plus standard sizes.
+# woodworking | Woodworking | home | carpentry, furniture, wood, tools
+i Three hand tools and pine boards will take you a long way. Wear eye protection and keep blades sharp, because blunt ones slip.
+1 Build a simple box.
+1 Learn to sharpen before buying another tool.
+r Paul Sellers | https://paulsellers.com/ | video | mix | Hand-tool woodworking from the ground up.
+r Ana White | https://www.ana-white.com/ | assets | - | Free furniture plans with cut lists.
+r Fix This Build That | https://fixthisbuildthat.com/ | guide | mix | Furniture and shop projects with clear steps.
+r The Wood Database | https://www.wood-database.com/ | guide | - | Properties of hundreds of woods.
+r Woodworking books on Project Gutenberg | https://www.gutenberg.org/ebooks/search/?query=woodworking | book | - | Classic public-domain woodworking manuals.
+# vehicle-care | Car, bike and bicycle care | home | mechanic, motorcycle, scooter, driving licence, engine
+i Tyres, oil, chain, brakes and lights: check these monthly and most breakdowns never happen.
+1 Check your tyre pressure this week.
+1 Read the maintenance pages of your manual.
+1 Learn to fix a puncture.
+r Park Tool repair help | https://www.parktool.com/en-us/blog/repair-help | guide | - | The standard bicycle repair library.
+r Sheldon Brown | https://www.sheldonbrown.com/ | guide | - | Everything about bicycles.
+r YourMechanic advice | https://www.yourmechanic.com/article/ | guide | - | Car problems and maintenance explained.
+r Parivahan | https://parivahan.gov.in/ | gov | hi | Licences, registration and challans in India.
+r Motor Vehicle Maintenance Stack Exchange | https://mechanics.stackexchange.com/ | community | - | Diagnose faults with mechanics.
+r How a Car Works | https://www.howacarworks.com/ | guide | mix | Illustrated articles on every system.

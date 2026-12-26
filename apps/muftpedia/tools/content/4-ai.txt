@@ -1,0 +1,85 @@
+# ai-basics | Artificial intelligence, the basics | ai | ai, chatgpt, machine learning, introduction, non technical
+i You don't need maths to understand what AI can and can't do. An evening with one of these will put you ahead of most headlines.
+1 Take Elements of AI, part one.
+1 Use an assistant on a task you know well and look for its mistakes.
+1 Learn what not to paste into it.
+r Elements of AI | https://www.elementsofai.com/ | course | acct | University of Helsinki's free course for everyone, with a certificate.
+r AI for Everyone | https://www.coursera.org/learn/ai-for-everyone | course | mix,acct | Andrew Ng's non-technical course. Preview free.
+r Google AI Essentials and training | https://grow.google/ai/ | course | mix | Google's AI learning hub.
+r But what is a neural network? | https://www.3blue1brown.com/lessons/neural-networks | video | - | The clearest visual explanation.
+r AI for All | https://ai-for-all.in/ | course | hi | Short awareness course from Intel, CBSE and the Ministry of Education.
+# prompting | Prompting AI well | ai | prompt engineering, chatgpt, claude, gemini
+i Say what you want, for whom, in what form, and show an example. Then check the answer, because fluent is not the same as right.
+1 Rewrite one vague prompt with context, format and an example.
+1 Ask for the reasoning or sources and verify one claim.
+1 Save prompts that worked.
+r Prompt Engineering Guide | https://www.promptingguide.ai/ | guide | - | Techniques from basic to research level.
+r Anthropic prompt engineering docs | https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview | guide | - | Practical methods in the order to try them.
+r OpenAI prompt engineering guide | https://platform.openai.com/docs/guides/prompt-engineering | guide | - | Strategies with examples.
+r Learn Prompting | https://learnprompting.org/ | course | mix | Beginner-friendly open course.
+r ChatGPT Prompt Engineering for Developers | https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/ | course | acct | Ninety-minute hands-on course.
+# free-ai-tools | Free AI tools | ai | chatbot, image generator, transcription, local ai, assistant
+i Most assistants have a free plan with limits, and open models run on your own computer with no limits at all.
+1 Try the same task in two assistants and compare.
+1 For private documents, run a local model.
+r Claude | https://claude.ai/ | tool | mix,acct | Assistant for writing, analysis and code. Free plan with limits.
+r ChatGPT | https://chatgpt.com/ | tool | mix | General assistant. Free plan with limits.
+r Gemini | https://gemini.google.com/ | tool | mix,acct | Google's assistant. Free plan with limits.
+r Gemini Notebook, formerly NotebookLM | https://notebook.google/ | tool | mix,acct | Ask questions of your own documents, with citations.
+r Ollama | https://ollama.com/ | tool | - | Run open models on your own computer.
+r Hugging Face Spaces | https://huggingface.co/spaces | tool | - | Thousands of free AI demos in the browser.
+# machine-learning | Machine learning | ai | ml, scikit, deep learning, neural network, pytorch
+i Get something working first, then study why. Most practical ML is careful data work with simple models.
+1 Finish Google's Crash Course.
+1 Enter a beginner Kaggle competition.
+1 Take fast.ai or CS229 depending on whether you prefer code or maths.
+r Machine Learning Crash Course | https://developers.google.com/machine-learning/crash-course | course | - | Google's fast, practical introduction.
+r Practical Deep Learning for Coders | https://course.fast.ai/ | course | - | Build working models from lesson one.
+r CS229 | https://cs229.stanford.edu/ | course | - | Stanford's mathematical course, with public notes.
+r Dive into Deep Learning | https://d2l.ai/ | book | - | Interactive book with runnable code.
+r Kaggle Learn | https://www.kaggle.com/learn | course | acct | Short hands-on courses, with free GPU notebooks.
+r scikit-learn user guide | https://scikit-learn.org/stable/user_guide.html | guide | - | Also one of the best ML textbooks.
+r An Introduction to Statistical Learning | https://www.statlearning.com/ | book | - | The standard text, free PDF in R and Python editions.
+# llm-engineering | Building with LLMs | ai | rag, agents, mcp, langchain, fine tuning, transformer, generative ai
+i Start with a plain API call and an evaluation set. Add retrieval, tools and agents only when the numbers say you need them.
+1 Watch Karpathy build a GPT from scratch.
+1 Build a small RAG app over your own notes.
+1 Write twenty test questions before tuning anything.
+r Neural Networks: Zero to Hero | https://karpathy.ai/zero-to-hero.html | video | - | Andrej Karpathy codes a GPT from scratch.
+r Hugging Face courses | https://huggingface.co/learn | course | - | LLMs, agents, MCP, diffusion and more.
+r The Illustrated Transformer | https://jalammar.github.io/illustrated-transformer/ | guide | - | The picture-by-picture explanation.
+r Building effective agents | https://www.anthropic.com/engineering/building-effective-agents | guide | - | Simple patterns that work in production.
+r DeepLearning.AI short courses | https://www.deeplearning.ai/courses/ | course | mix,acct | One to two-hour hands-on courses.
+r Generative AI for Beginners | https://github.com/microsoft/generative-ai-for-beginners | course | hi | Microsoft's 21-lesson course with code.
+r Model Context Protocol | https://modelcontextprotocol.io/ | guide | - | The open standard for connecting models to tools.
+# data-analysis | Data analysis | ai | excel, power bi, tableau, analyst, dashboard, visualization
+i Ask a question, get the data, clean it, look at it, say what it means. The tools are the easy part.
+1 Learn spreadsheets well, then SQL.
+1 Analyse a public dataset and write one page of findings.
+1 Publish it as your first portfolio piece.
+r Kaggle Datasets | https://www.kaggle.com/datasets | assets | acct | Hundreds of thousands of datasets to practise on.
+r Python for Data Analysis | https://wesmckinney.com/book/ | book | - | By the creator of pandas, free online.
+r Tableau Public | https://public.tableau.com/ | tool | acct | Free dashboards, published openly.
+r Power BI training | https://learn.microsoft.com/en-us/training/powerplatform/power-bi | course | - | Microsoft's official free modules.
+r From Data to Viz | https://www.data-to-viz.com/ | guide | - | Choose the right chart for your data.
+r R for Data Science | https://r4ds.hadley.nz/ | book | - | The standard introduction to R.
+# statistics | Statistics and probability | ai | stats, probability, hypothesis, bayes
+i Statistics is the skill of not fooling yourself. The ideas matter more than the formulas.
+1 Play through Seeing Theory.
+1 Watch one StatQuest a day for a month.
+1 Question the next statistic you see in the news.
+r StatQuest | https://statquest.org/video-index/ | video | - | Every idea explained slowly and clearly.
+r Seeing Theory | https://seeing-theory.brown.edu/ | guide | - | A visual, interactive introduction.
+r OpenIntro Statistics | https://www.openintro.org/book/os/ | book | - | Free college textbook with videos and labs.
+r Think Stats | https://greenteapress.com/wp/think-stats-3e/ | book | - | Statistics for people who can program.
+r Statistics on Khan Academy | https://www.khanacademy.org/math/statistics-probability | course | - | Lessons with practice.
+# ai-safety-ethics | Using AI responsibly | ai | bias, deepfake, ethics, privacy, misinformation
+i AI makes convincing mistakes and convincing fakes. A few habits protect you from both.
+1 Agree a family code word for urgent money calls.
+1 Check any surprising image or claim before sharing.
+1 Keep private and work data out of free tools.
+r Ethics of AI | https://ethics-of-ai.mooc.fi/ | course | acct | University of Helsinki's free course.
+r Data Detox Kit | https://datadetoxkit.org/ | guide | - | Everyday steps for privacy and misinformation.
+r AI Risk Management Framework | https://www.nist.gov/itl/ai-risk-management-framework | guide | - | NIST's framework used by companies.
+r Survival of the Best Fit | https://www.survivalofthebestfit.com/ | practice | - | A short game that shows how hiring AI learns bias.
+r Alt News | https://www.altnews.in/ | guide | hi | Indian fact-checking, with methods explained.
