@@ -25,13 +25,13 @@
     const stop = new AbortController(), t = setTimeout(() => stop.abort(), 12000);
     try { const r = await fetch(url, { signal: stop.signal }); if (!r.ok) throw new Error(r.status); const j = await r.json(); if (j.error) throw new Error("refused"); if (memo.size > 200) memo.clear(); memo.set(url, j); return j; } finally { clearTimeout(t); }
   }
-  const liveBox = title => `<section class="live"><h2>${title}</h2><p class="soft" style="margin-top:8px">Fetched as you scroll from open libraries. Unlike the links above, nobody has reviewed these.</p><div class="chips" data-chips="live"></div><ul class="links" data-live></ul><div class="load" data-foot></div></section>`;
+  const liveBox = title => `<section class="live"><h2>${title}</h2><p class="soft" style="margin-top:8px">Fetched as you scroll from open libraries. Unlike the links above, nobody has reviewed these.</p><div data-else></div><div class="chips" data-chips="live"></div><ul class="links" data-live></ul><div class="load" data-foot></div></section>`;
   function startLive(q, cat, ask) {
     const id = ++run, root = $(".live", main), list = $("[data-live]", root), foot = $("[data-foot]", root), names = Core.sourcesFor(cat, ask);
     let only = "", state, busy = false, seen;
     const chips = () => { $("[data-chips]", root).innerHTML = [["", "Everything"], ...names.map(n => [n, SOURCES[n].name])].map(([k, n]) => `<button type="button" data-src="${k}" aria-pressed="${k === only}">${n}</button>`).join(""); };
     const reset = () => { state = Object.fromEntries((only ? [only] : names).map(n => [n, { page: 0, more: true, failed: false }])); seen = new Set(); list.innerHTML = ""; chips(); more(); };
-    const elsewhere = () => `<p class="note">Search for “${esc(q)}” on ${Core.ELSEWHERE.map(([n, f]) => `<a href="${esc(f(q))}" target="_blank" rel="noopener">${n}</a>`).join(", ")}.</p>`;
+    $("[data-else]", root).innerHTML = `<p class="note">Search for “${esc(q)}” on ${Core.ELSEWHERE.map(([n, f]) => `<a href="${esc(f(q))}" target="_blank" rel="noopener">${n}</a>`).join(", ")}.</p>`;
     async function more() {
       if (busy || id !== run) return; const mine = state, live = Object.entries(mine).filter(([, s]) => s.more && !s.failed); if (!live.length) return finish(mine);
       busy = true; foot.textContent = "Loading more…";
@@ -46,7 +46,7 @@
     }
     function finish(mine) {
       const bad = Object.entries(mine).filter(([, s]) => s.failed).map(([n]) => n), all = bad.length === Object.keys(mine).length;
-      foot.innerHTML = (bad.length ? `<p>${all ? (navigator.onLine === false ? "You're offline, so live results can't load." : "Live results can't load here right now.") : "Some libraries didn't answer."} Open the search there: ${bad.map(n => `<a href="${esc(SOURCES[n].page(q, ask))}" target="_blank" rel="noopener">${SOURCES[n].name}</a>`).join(", ")}.</p><button class="btn line" type="button" data-retry style="margin-top:12px">Try again</button>` : `<p>${seen.size ? "That's everything these libraries have." : `Nothing in ${only ? SOURCES[only].name : "these libraries"} for “${esc(q)}”.`}</p>`) + elsewhere();
+      foot.innerHTML = (bad.length ? `<p>${all ? (navigator.onLine === false ? "You're offline, so live results can't load." : "Live results can't load here right now.") : "Some libraries didn't answer."} Open the search there: ${bad.map(n => `<a href="${esc(SOURCES[n].page(q, ask))}" target="_blank" rel="noopener">${SOURCES[n].name}</a>`).join(", ")}.</p><button class="btn line" type="button" data-retry style="margin-top:12px">Try again</button>` : `<p>${seen.size ? "That's everything these libraries have." : `Nothing in ${only ? SOURCES[only].name : "these libraries"} for “${esc(q)}”.`}</p>`);
     }
     root.onclick = e => { const b = e.target.closest("[data-src]"); if (b) { only = b.dataset.src; reset(); } else if (e.target.closest("[data-retry]")) reset(); };
     watcher?.disconnect(); watcher = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) state ? more() : reset(); }, { rootMargin: "700px" }); watcher.observe(foot);
