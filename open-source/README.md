@@ -24,7 +24,14 @@ open-source/
   <project>/<PR number>-<name>/
     README.md                      problem, cause, fix, checks, interview notes
     change.patch                   the exact commit
+  tools/                           build helpers and notes
 ```
+
+## Ready, waiting for a pull request
+
+Finished fixes whose pull request is not open yet. Each has its own folder, named `<project>/pending-<name>/`.
+
+None right now.
 
 ## Adding an entry
 
