@@ -1,0 +1,21 @@
+name: Kamai tests
+
+# Validates the content, checks that js/content.js is up to date, and runs the unit tests.
+on:
+  push:
+    paths: ['apps/kamai/**', '.github/workflows/kamai-tests.yml']
+  pull_request:
+    paths: ['apps/kamai/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node apps/kamai/tools/build.mjs && git diff --exit-code apps/kamai/js/content.js
+      - run: node --test apps/kamai/tests/*.test.js
+        env: { TZ: Asia/Kolkata }
+      - name: Scripts parse
+        run: for f in apps/kamai/js/*.js apps/kamai/sw.js; do node --check "$f"; done

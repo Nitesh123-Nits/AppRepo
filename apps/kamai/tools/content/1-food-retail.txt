@@ -1,0 +1,383 @@
+# tiffin | Home tiffin service | food
+m side,full | p home | h 25-45 | s 2 | r 1 | k cooking,selling | w homemaker,village
+c 10000-40000 | i 12000-45000
+d Cook simple daily meals at home and deliver them to office workers, students and hostel residents on a monthly plan.
+y Students and single working people want home-style food every day but cannot cook it. Monthly customers give you steady, predictable cash.
+b Extra vessels and pressure cooker=7000; 40 steel or insulated tiffins=9000; First week groceries and gas=6000; Pamphlets and FSSAI registration=1500
+u tiffin | 80 | 48 | 900 | 5000
+1 Pick one area with hostels, PGs or offices within 3 km. Ask 20 people what they pay now and what they hate about it.
+1 Fix a simple 7-day rotating menu: roti, sabzi, dal, rice. Avoid a big menu.
+1 Offer a 3-day paid trial, then a monthly plan paid in advance.
+1 Get FSSAI registration, keep hair caps and gloves, and note food cost daily for the first month.
+f PG owners and hostel wardens. Give the owner a free week and ask for a group introduction.
+l fssai
+x Letting customers pay at month end; dues pile up fast ; Buying vegetables daily at retail instead of the mandi ; Growing past 40 tiffins without a helper
+g Add a helper at 40 tiffins, then corporate lunch orders and weekend party trays.
+
+# pickle | Homemade pickles, papad and masala | food
+m side,full | p home | h 12-30 | s 3 | r 1 | k cooking,selling | w homemaker,village,retired
+c 12000-50000 | i 8000-40000
+d Make small-batch achar, papad, chutney powders and masalas from family recipes and sell them locally and on WhatsApp.
+y Regional taste is something big brands cannot copy, and pickles keep for months, so little is wasted.
+b Raw mango, oil, spices for first 40 kg=9000; Glass jars and labels=5000; Weighing scale and sealing machine=4500; FSSAI registration and shelf-life testing=4500
+u 500 g jar | 220 | 115 | 180 | 2500
+1 Choose two or three recipes that people already praise. Make 10 kg, not 100.
+1 Give tasting samples to 30 families and note what they would pay.
+1 Print proper labels: ingredients, net weight, batch, make date, best-before, FSSAI number, your address and price.
+1 Take orders on WhatsApp first, then sell through a local kirana on commission.
+f Housing society WhatsApp groups, festival melas and relatives in other cities who miss the taste.
+l fssai,label
+x Using a wet spoon or jar, which spoils the whole batch ; Pricing against factory brands ; Missing label details, which can bring a fine
+g Festival gift boxes, then online marketplaces once one recipe sells every week.
+
+# homebaker | Home bakery and custom cakes | food
+m side,full | p home | h 15-40 | s 4 | r 1 | k cooking,creative | w homemaker,student
+c 25000-90000 | i 12000-60000
+d Bake custom birthday cakes, brownies, cupcakes and cookies to order from your home kitchen.
+y Every family orders cakes several times a year, and people pay more for fresh, custom and eggless than for a shop cake.
+b Oven (OTG 40 L)=12000; Mixer, moulds and turntable=8000; First ingredients and boxes=7000; Short baking course=8000
+u 1 kg cake | 900 | 420 | 55 | 4000
+1 Learn one sponge and three flavours perfectly. Offer eggless from day one.
+1 Bake for ten friends at cost price in exchange for photos and honest reviews.
+1 Put photos and a clear price list on Instagram and WhatsApp catalogue.
+1 Take 50% advance on every custom order.
+f Parents of children aged 1 to 10. Join apartment groups and offer the first birthday cake at a small discount.
+l fssai
+x Not charging for design time ; Taking delivery risk for tall cakes on a bike ; Saying yes to every design
+g Weekend baking classes and dessert tables for small events.
+
+# chaat | Chaat or snack cart | food
+m full | p field | h 35-60 | s 3 | r 2 | k cooking,selling,physical | w village
+c 25000-100000 | i 15000-60000
+d Sell pani puri, momos, vada pav, chowmein or another fast snack from a cart at a busy spot in the evening.
+y Low prices, impulse buying and daily cash. One strong item at the right corner beats a restaurant with a big menu.
+b Cart with shade and light=22000; Burner, cylinder and vessels=12000; First stock and disposables=6000; Certificate and permissions=2000
+u plate | 40 | 17 | 1800 | 9000
+1 Stand at three possible spots from 5 to 9 pm and count how many people pass and stop to eat.
+1 Pick one main item and practise until ten strangers say it is good.
+1 Apply for a vending certificate at your municipal body and get FSSAI registration.
+1 Keep the cart visibly clean and accept UPI. Both bring families.
+f College gates, bus stands, coaching areas and evening walkers near parks.
+l fssai,vending
+x Choosing a spot without permission and losing goods in a drive ; Changing taste to save cost ; No plan for the rainy season
+g A second cart run by a trained helper, then a small shop.
+
+# tea | Tea and snacks stall | food
+m full | p shop,field | h 50-75 | s 2 | r 1 | k cooking,selling | w village,retired
+c 20000-120000 | i 15000-50000
+d Serve chai, coffee, biscuits and one or two hot snacks near offices, markets, hospitals or bus stops.
+y Tea is a daily habit with a good margin, and customers return several times a day.
+b Kiosk or table set-up=18000; Stove, kettles and glasses=9000; First stock and gas=5000; Rent deposit=15000
+u cup or snack | 14 | 6 | 5200 | 14000
+1 Look for a place with 300 or more people working within a two-minute walk.
+1 Fix one recipe and one cup size so that the taste never changes.
+1 Start with tea, coffee, bun-maska and biscuits. Add samosa later.
+1 Offer office delivery in flasks for a fixed monthly amount.
+f Offices and shops within 200 metres. Visit each with a free flask on day one.
+l fssai,vending
+x Giving udhaar to everyone ; High rent for a fancy look ; Low footfall on weekends near offices
+g Bulk supply to offices, then branded kiosks at other corners.
+
+# juice | Fresh juice and shake shop | food
+m full | p shop | h 50-70 | s 4 | r 2 | k selling,physical | w village
+c 80000-300000 | i 20000-70000
+d Sell fresh juice, sugarcane juice, shakes and fruit bowls near gyms, hospitals, colleges and parks.
+y Health-conscious buyers and long summers support good margins, though winter is slow.
+b Juicers, mixer and freezer=65000; Counter and signage=35000; Rent deposit=40000; First fruit and cups=10000
+u glass | 60 | 28 | 1900 | 26000
+1 Choose a location near a gym or hospital, not just a pretty street.
+1 Buy fruit at the wholesale mandi early in the morning, three times a week.
+1 Keep a short menu of eight drinks and one combo.
+1 Plan winter items such as hot soup, carrot juice and dry-fruit shakes.
+f Gym members on a monthly juice plan, and hospital visitors.
+l fssai,trade,shop
+x Fruit wastage above 10% ; Using unsafe ice or water ; No winter plan
+g Subscriptions for offices and gyms, then smoothies and salads.
+
+# cloudkitchen | Cloud kitchen for delivery apps | food
+m full | p home,shop | h 60-80 | s 6 | r 3 | k cooking,selling | w -
+c 150000-600000 | i 20000-120000
+d Run a delivery-only kitchen with one strong cuisine, sold on food apps and by direct WhatsApp orders.
+y No dining space means lower rent, but app commissions and discounts take a large share, so margins need care.
+b Kitchen equipment=140000; Rent deposit and basic fit-out=70000; Packaging and first stock=30000; Photos, listing and permissions=20000
+u order | 290 | 205 | 1100 | 48000
+1 Order from the top five kitchens near you and note price, weight and packing.
+1 Choose one cuisine with short cooking time, such as biryani, rolls or thali.
+1 Work out profit per order after food, packing, commission and discount before you list anything.
+1 Put a card in every packet asking for direct repeat orders.
+f People within 4 km. Good photos and a rating above 4 matter more than ads.
+l fssai,trade,gst,fire
+x Running deep discounts that lose money on every order ; Many cuisines from one small kitchen ; Ignoring packing leaks
+g A second brand from the same kitchen, then office catering.
+
+# foodtruck | Food truck or mobile kitchen | food
+m full | p field | h 50-70 | s 10 | r 3 | k cooking,selling,driving | w -
+c 400000-1200000 | i 30000-120000
+d Cook and sell from a modified vehicle at office zones, events and highways.
+y You go where the crowd is and earn extra from weddings and events, but vehicle rules and parking need patience.
+b Used vehicle=280000; Kitchen fabrication=220000; Equipment and generator=90000; Permits, insurance and stock=60000
+u order | 160 | 82 | 1300 | 45000
+1 Confirm vehicle modification and vending rules with your RTO and municipal body before buying.
+1 Finalise a menu of six items that cook in under five minutes.
+1 Test the menu at two melas with a rented stall.
+1 Tie up with office parks and event planners for fixed days.
+f Event organisers and tech parks that need food vendors on fixed days.
+l fssai,vending,vehicle,fire
+x Buying the truck before checking permission ; Breakdown with no backup money ; Depending on one parking spot
+g Event catering and a second vehicle.
+
+# millet | Millet and healthy snacks brand | food
+m side,full | p home,online | h 15-40 | s 6 | r 2 | k cooking,selling | w homemaker,village
+c 40000-200000 | i 10000-70000
+d Make ragi cookies, millet laddoos, roasted makhana and seed mixes for health-minded buyers.
+y Interest in low-sugar and traditional grains is growing, and dry snacks travel well by courier.
+b Oven, roaster and sealer=35000; Pouches and label design=15000; First raw material=12000; Lab nutrition testing=8000
+u 200 g pack | 160 | 85 | 420 | 8000
+1 Choose two products with at least 60 days of shelf life.
+1 Get nutrition values tested so your label is truthful. Never claim to cure any disease.
+1 Sell 100 packs to gyms, offices and schools before ordering printed pouches.
+1 List on a marketplace once customers start buying again without reminders.
+f Gyms, dieticians, school canteens and office pantries.
+l fssai,label,gstany
+x Making health claims you cannot prove ; Printing 5,000 pouches before testing the market ; Rancid oils and nuts
+g Monthly snack boxes and corporate gifting.
+
+# mess | Student mess or canteen | food
+m full | p shop | h 65-85 | s 5 | r 2 | k cooking,people | w village
+c 100000-400000 | i 25000-90000
+d Serve unlimited or fixed thali to students and workers near colleges, factories and coaching hubs.
+y Monthly passes bring advance cash, and volume keeps the cost per plate low.
+b Kitchen equipment and vessels=80000; Tables, chairs and fans=45000; Rent deposit=50000; First stock and permissions=20000
+u thali | 75 | 46 | 2600 | 38000
+1 Count students or workers within a ten-minute walk and check the rates of nearby messes.
+1 Sell 50 monthly passes in advance before signing a long rent agreement.
+1 Buy grain and oil monthly in bulk and vegetables from the mandi.
+1 Collect feedback weekly and change one dish at a time.
+f Hostels without a kitchen, coaching centres and factory supervisors.
+l fssai,trade,shop,fire
+x College holidays with no income ; Free extra guests on one pass ; Low quality in month two
+g Hostel catering contracts and tiffin delivery.
+
+# catering | Small event catering | food
+m side,full | p field,home | h 15-50 | s 4 | r 2 | k cooking,people | w homemaker,village
+c 60000-300000 | i 15000-100000
+d Cook for birthdays, pujas, engagements and office events of 30 to 200 guests.
+y Families are busy and want small functions handled. Work is seasonal, but each order pays well.
+b Large vessels and burners=45000; Serving counter and chafing dishes=25000; Transport and first orders=15000; FSSAI and photos=5000
+u plate | 260 | 185 | 500 | 8000
+1 Start with menus for 50 guests that you have cooked in practice.
+1 Keep three fixed packages with a clear list of what is included.
+1 Take 50% advance and the rest before serving.
+1 Build a list of five reliable helpers and two backup cooks.
+f Pandits, banquet halls, decorators and housing societies.
+l fssai,contract
+x Wrong guest estimate ; Not getting the final count in writing ; Food left out too long in summer
+g Tie-ups with halls and wedding planners.
+
+# frozen | Frozen snacks supply | food
+m side,full | p home | h 20-45 | s 5 | r 2 | k cooking,selling | w homemaker
+c 60000-250000 | i 15000-70000
+d Make ready-to-fry samosa, cutlet, spring roll, momos and paratha, and sell them frozen to homes and small cafes.
+y Working families want quick snacks, and cafes want consistent supply without a cook.
+b Deep freezer=28000; Prep tables and mixer=20000; Packing machine and pouches=12000; First stock and FSSAI=10000
+u pack of 12 | 150 | 85 | 550 | 9000
+1 Fix recipe, size and weight so every piece is the same.
+1 Freeze quickly and store at minus 18 degrees or below. Test how it fries after 30 days.
+1 Give samples to ten cafes and canteens.
+1 Deliver in insulated bags on fixed days of the week.
+f Cafes, school canteens, tea stalls and society groups.
+l fssai,label
+x Power cuts without backup ; Breaking the cold chain in delivery ; Too many varieties
+g Supply to supermarkets with your own label.
+
+# restaurant | Small restaurant or dhaba | food
+m full | p shop | h 70-90 | s 12 | r 3 | k cooking,people,money | w -
+c 800000-3500000 | i 40000-250000
+d Run a sit-down restaurant of 20 to 50 seats with a focused menu.
+y Eating out keeps growing, but many restaurants close in the first two years, mostly because of rent and food cost.
+b Kitchen and exhaust=450000; Interior and furniture=450000; Rent deposit=250000; Licences, staff and first stock=150000; Three months reserve=300000
+u customer | 230 | 95 | 2600 | 230000
+1 Work in someone else's restaurant for a month if you have never done this.
+1 Keep rent below about 12% of expected sales.
+1 Test the menu through a cloud kitchen or weekend stall first.
+1 Arrange fire, trade and FSSAI permissions before the interiors are finished.
+f Families and offices within 2 km. A strong opening month of local reviews.
+l fssai,trade,shop,gst,fire
+x No cash reserve for six slow months ; Huge menu with high wastage ; Absent owner and stock theft
+g Delivery, party orders, then a second outlet.
+
+# kirana | Kirana or general store | retail
+m full | p shop | h 70-90 | s 5 | r 2 | k selling,money | w village,retired
+c 200000-800000 | i 18000-70000
+d A neighbourhood shop for groceries, snacks, dairy and daily needs.
+y Daily demand is certain. Margins are thin, so location, stock rotation and udhaar control decide profit.
+b First stock=220000; Racks, counter and fridge=70000; Rent deposit=60000; Billing set-up and permissions=20000
+u bill | 170 | 148 | 2400 | 22000
+1 Check that there are at least 300 homes without a good shop within 300 metres.
+1 Buy fast-moving items first. Leave slow premium items for later.
+1 Join two or three wholesale apps and compare with the local distributor.
+1 Offer phone orders and free delivery within 500 metres.
+f Nearby homes. Put your WhatsApp order number on every carry bag.
+l fssai,shop,gst
+x Unlimited udhaar ; Expired stock ; Competing on price with quick-delivery apps instead of service
+g Home delivery, dairy booth, bill payments and parcel pick-up.
+
+# vegcart | Fruit and vegetable delivery | retail
+m full | p field | h 45-65 | s 1 | r 2 | k selling,physical | w village
+c 10000-60000 | i 15000-45000
+d Buy fresh produce at the mandi each morning and sell it door to door or in apartment groups.
+y Households buy vegetables almost daily, and freshness wins over supermarket stock.
+b Cart or used cycle rickshaw=12000; Weighing scale and crates=4000; First day stock and working cash=8000
+u customer order | 110 | 82 | 1150 | 6000
+1 Visit the mandi for a week and learn rates before buying.
+1 Send a daily price list to society WhatsApp groups by 7 am and deliver by 10 am.
+1 Sell yesterday's stock the same evening at a discount.
+1 Get a vending certificate and ask about a PM SVANidhi loan.
+f Two apartment buildings. Offer a free coriander bunch with every order.
+l vending
+x Buying too much on day one ; Uncertified scale ; No shade in summer
+g Fixed society stalls and pre-cut vegetable packs.
+
+# resale | Reselling clothes on WhatsApp and Instagram | retail
+m side | p home,online | h 8-20 | s 1 | r 1 | k selling,people | w homemaker,student
+c 5000-40000 | i 5000-30000
+d Buy kurtis, sarees or kidswear from a wholesaler and sell through WhatsApp status, Instagram and home visits.
+y People trust someone they know, and you can begin with a small stock or order only after a sale.
+b First 25 pieces=9000; Hanger, backdrop and light=1500; Packing material=1000
+u piece | 650 | 430 | 65 | 1000
+1 Choose one category you understand, such as cotton kurtis.
+1 Visit a wholesale market (Surat, Jaipur, Delhi, Kolkata or your city's own) or a trusted reseller app.
+1 Post three clear photos, a size chart and the final price. No "DM for price".
+1 Collect payment before dispatch, and write a simple exchange rule.
+f Friends, relatives and colleagues. Invite ten people to a home preview.
+l gstany
+x Blocked money in unsold sizes ; Copying brand names or logos, which is illegal ; Giving credit
+g Your own Instagram store and festive exhibitions.
+
+# ecom | Selling on Amazon, Flipkart and Meesho | retail
+m side,full | p home,online | h 15-50 | s 4 | r 2 | k computer,selling | w student
+c 40000-300000 | i 10000-120000
+d Source a product, list it on marketplaces and ship orders from home or through their warehouses.
+y Marketplaces bring buyers from the whole country, but returns, ads and fees decide whether you make money.
+b First stock (100 to 200 units)=35000; Product photos=5000; Packing and label printer=9000; Ads test budget=8000; GST and bank set-up=2000
+u order | 499 | 385 | 400 | 12000
+1 Pick a small, light, unbreakable product priced ₹300 to ₹1,000 that is not dominated by big brands.
+1 Add up product, packing, shipping, commission, ads and a 10-20% return loss. Continue only if money is left.
+1 Buy 100 units, not 1,000. List with real photos.
+1 Improve the photo and title until it sells without heavy ads.
+f Marketplace search. Your first 20 honest reviews matter most.
+l gstany,label
+x Ignoring returns ; Copying a trending product after it peaks ; Selling items that need BIS or other approval without having it
+g Your own brand and website, then export.
+
+# mobileshop | Mobile accessories and recharge shop | retail
+m full | p shop | h 60-75 | s 4 | r 2 | k selling,hands | w -
+c 150000-500000 | i 18000-65000
+d Sell covers, chargers, glass guards and earphones, with recharge and basic repairs.
+y Accessories have strong margins, and repairs bring people back.
+b First stock=110000; Counter, glass and lights=60000; Repair tools=12000; Rent deposit=40000
+u sale | 220 | 120 | 620 | 26000
+1 Choose a spot near a bus stand, college or market.
+1 Stock covers for the 30 most-used phones in your area. Ask a repair shop which ones.
+1 Offer free glass-guard fitting.
+1 Learn screen and battery replacement within three months.
+f Walk-ins. A bright board and a price tag on every item help.
+l shop,gst,bis
+x Fake branded goods, which can be seized ; Dead stock for old models ; Accepting stolen phones
+g Repairs, used phones with proper bills, and finance tie-ups.
+
+# stationery | Stationery, printing and xerox shop | retail
+m full | p shop | h 50-65 | s 4 | r 1 | k selling,computer | w retired
+c 120000-450000 | i 15000-50000
+d Photocopy, printing, lamination, form filling and school supplies near schools, courts or offices.
+y Government forms, projects and exams keep demand steady near the right buildings.
+b Multifunction copier=85000; Computer and printer=40000; Stock and furniture=35000; Rent deposit=30000
+u job or sale | 45 | 20 | 1550 | 19000
+1 Look near a school, college, court, RTO or tehsil office.
+1 Buy a reconditioned copier with a service contract.
+1 Add form filling, passport photos and spiral binding.
+1 Accept files on WhatsApp so people only come to collect.
+f School teachers and advocates. Offer monthly billing to two offices.
+l shop
+x Machine without service support ; Copying full books, which breaks copyright ; Quiet summer months
+g Bulk printing, ID cards and online form services.
+
+# pharmacy | Medical store | retail
+m full | p shop | h 70-85 | s 12 | r 2 | k selling,money | w -
+c 600000-2000000 | i 30000-120000
+d A licensed chemist shop run by or with a registered pharmacist.
+y Demand does not depend on season or fashion. The drug licence and a pharmacist keep casual competitors out.
+b First medicines stock=350000; Racks, fridge and AC=150000; Rent deposit=100000; Licence, software and signage=60000
+u bill | 310 | 248 | 1500 | 48000
+1 Arrange a registered pharmacist. It is a legal need, not a formality.
+1 Check your state drug department's rules on shop area and storage.
+1 Choose a place near clinics that has no strong shop within 200 metres.
+1 Use billing software with expiry alerts from day one.
+f Doctors and clinics nearby, and home delivery for elderly patients.
+l drug,shop,gst
+x Selling prescription medicines without a prescription ; Expired stock ; Renting a pharmacist's certificate, which is illegal
+g Jan Aushadhi generics, surgical items and diagnostics tie-up.
+
+# secondhand | Used goods: furniture, phones, books | retail
+m side,full | p home,online,shop | h 10-40 | s 2 | r 2 | k selling,hands | w student
+c 15000-150000 | i 8000-50000
+d Buy used items cheaply, clean or repair them and resell on OLX, Facebook Marketplace or from a small godown.
+y Students and new families want good items at half price, and people who are moving sell in a hurry.
+b First items=16000; Cleaning and repair tools=4000; Transport and storage=5000
+u item | 2200 | 1350 | 28 | 5000
+1 Choose one line, such as study tables, books or washing machines.
+1 Learn real resale prices by watching sold listings for two weeks.
+1 Always take an ID copy and a bill or written receipt from the seller.
+1 Clean, photograph in daylight and reply quickly.
+f Students at the start of a college term, and PG owners.
+l gst
+x Buying stolen goods without papers ; Paying before seeing the item ; No storage space
+g A refurbish workshop and warranty.
+
+# dairybooth | Milk and dairy booth | retail
+m full | p shop | h 40-70 | s 4 | r 1 | k selling | w village,retired
+c 100000-400000 | i 15000-45000
+d Sell packet milk, curd, paneer and butter as an outlet of a dairy such as your state cooperative.
+y Everyone buys milk every morning. The margin per packet is small, but the volume is daily.
+b Deep fridge and cooler=60000; Booth or shop set-up=45000; Security deposit to dairy=25000; First stock=10000
+u item | 48 | 42 | 5400 | 9000
+1 Contact your state cooperative dairy or a private brand and ask for the outlet form.
+1 Confirm the commission rate and the return rule for unsold milk in writing.
+1 Sign up 100 homes for morning delivery.
+1 Add bread, eggs and paneer, which earn more than milk.
+f Homes within 500 metres, on a monthly subscription.
+l fssai,shop
+x Paying an agent for a "guaranteed franchise" ; Weak power backup ; Late morning opening
+g Ice cream, sweets and tea counter.
+
+# franchise | Food or retail franchise outlet | retail
+m full | p shop | h 60-75 | s 12 | r 3 | k people,money,selling | w -
+c 1000000-5000000 | i 40000-250000
+d Run an outlet of an established brand using its products, training and name.
+y You get a tested system, but you pay a fee and royalty and must follow the brand's rules.
+b Franchise fee=350000; Interior and equipment=850000; Rent deposit=250000; First stock and staff=150000; Reserve=250000
+u bill | 280 | 165 | 3300 | 255000
+1 Talk to at least five existing franchisees, chosen by you and not by the company.
+1 Ask for actual monthly sales of similar outlets in writing.
+1 Have a lawyer read the agreement: exit clause, territory, royalty and refund.
+1 Visit the head office. Pay only to the company bank account.
+f The brand brings people. Local service and reviews keep them.
+l contract,fssai,shop,gst,fire
+x Fake franchise websites asking for an online fee ; No exit clause ; Believing promised returns
+g A second outlet once the first repays its cost.
+
+# gift | Customised gifts and printing | retail
+m side,full | p home,online | h 12-40 | s 3 | r 1 | k creative,computer | w student,homemaker
+c 25000-150000 | i 8000-50000
+d Print names and photos on mugs, T-shirts, frames, keychains and boxes for birthdays, weddings and offices.
+y Personal gifts have a good margin and repeat every festival.
+b Heat press combo machine=18000; Sublimation printer=16000; Blank mugs, T-shirts=8000; Design software and packing=3000
+u item | 349 | 165 | 150 | 4000
+1 Start with mugs, T-shirts and frames. Learn printing on 20 test pieces.
+1 Build 30 ready designs so customers can choose quickly.
+1 Offer two-day delivery within the city.
+1 Quote bulk rates to schools, gyms and offices.
+f Colleges, offices and small brands that need 20 to 100 pieces.
+l udyam
+x Printing cartoon characters, film stars or logos without permission ; Colour fading from cheap ink ; Taking urgent orders without extra charge
+g Corporate gifting and wedding favours.

@@ -1,0 +1,463 @@
+# tailoring | Tailoring and boutique | craft
+m side,full | p home,shop | h 20-60 | s 6 | r 1 | k hands,creative | w homemaker,village
+c 15000-250000 | i 10000-60000
+d Stitch blouses, suits, uniforms and alterations, and later your own designs.
+y Fitting is personal, so tailoring survives ready-made clothes. Blouse and alteration work never stops.
+b Power sewing machine=14000; Overlock or accessories=7000; Table, iron and mirror=6000; Threads and lining stock=4000
+u piece | 420 | 85 | 90 | 4000
+1 Learn cutting properly through a six-month course.
+1 Begin with alterations and blouses to build regular customers.
+1 Note measurements in a register and give exact delivery dates.
+1 Take school or office uniform orders in the off season.
+f Neighbours, saree shops and beauty parlours.
+l shop
+x Late delivery before festivals ; No advance on costly work ; Losing the customer's cloth sample
+g A boutique with two or three tailors.
+
+# handicraft | Handmade crafts and home decor | craft
+m side,full,online | p home,online | h 10-35 | s 4 | r 1 | k creative,hands | w homemaker,village,student,retired
+c 5000-60000 | i 5000-50000
+d Sell macrame, terracotta, Madhubani, crochet, resin or wood work online and at exhibitions.
+y Buyers in cities and abroad value handmade Indian work with a real story.
+b Raw material=6000; Tools=4000; Photo set-up and packing=3000
+u piece | 750 | 260 | 48 | 2500
+1 Pick one craft and make ten pieces in one consistent style.
+1 Count your hours. Price is material plus labour plus margin.
+1 Shoot in daylight and show how it is made.
+1 Sell at two exhibitions to learn what people touch and buy.
+f Instagram, craft fairs, cafes and interior designers.
+l gstany
+x Pricing only for material ; Fragile packing ; Copying another artist's design
+g Bulk gifting, export and training other women.
+
+# jewellery | Imitation and handmade jewellery | craft
+m side,full,online | p home,online | h 10-35 | s 3 | r 2 | k creative,selling | w homemaker,student
+c 10000-150000 | i 8000-60000
+d Make or source earrings, terracotta sets and bridal jewellery on rent, and sell online or at stalls.
+y Small, light and easy to courier, with a high margin when the design is right.
+b First stock or beads=12000; Tools and display=4000; Boxes and photos=4000
+u set | 480 | 210 | 75 | 3000
+1 Study wholesale hubs such as Sadar Bazaar, Jaipur, Mumbai or Rajkot for rates.
+1 Pick one style, such as oxidised, kundan or terracotta.
+1 Post worn photos, not only product shots.
+1 Offer bridal sets on rent for higher income per piece.
+f College stalls, make-up artists and Instagram.
+l gstany
+x Calling it silver or gold when it is not ; Dead stock of old trends ; Allergic metals without warning
+g Your own label and wholesale to boutiques.
+
+# candle | Candles, agarbatti and home fragrance | make
+m side,full | p home | h 12-40 | s 3 | r 1 | k hands,creative | w homemaker,village
+c 10000-150000 | i 6000-50000
+d Make scented candles, diyas, dhoop and agarbatti for homes, temples and gifting.
+y Diwali and wedding gifting bring big orders. Agarbatti sells all year.
+b Wax, wicks and fragrance=6000; Melting pot, moulds and scale=5000; Jars, boxes and labels=5000
+u candle or pack | 240 | 115 | 130 | 2500
+1 Test burning time and safety for every size.
+1 Make a small range: three scents, two sizes.
+1 Start gifting samples in July for Diwali orders.
+1 Keep a fire extinguisher and never leave wax on heat.
+f Corporate HR teams, gift shops, yoga studios and temples.
+l label,fire
+x Fire risk at home ; Stock bought for one season only ; Cheap fragrance that smells harsh
+g Corporate gifting and private label.
+
+# soap | Handmade soap and skincare | make
+m side,full | p home,shop | h 12-40 | s 12 | r 2 | k hands,creative | w homemaker
+c 60000-400000 | i 8000-70000
+d Make natural soaps, body butter and lip balm in small batches.
+y Demand for natural products is strong, but making cosmetics for sale needs a state licence. Plan for it.
+b Moulds, mixer and scale=18000; Raw material=14000; Formulation course=12000; Licence, testing and label=30000
+u bar | 160 | 62 | 260 | 9000
+1 Learn formulation and safety from a proper course.
+1 Speak to the State Licensing Authority about a cosmetics manufacturing licence, or use a licensed third-party maker.
+1 Test pH and stability, and patch test.
+1 Sell through salons, hotels and gifting before online ads.
+f Boutique hotels, salons and gift hampers.
+l cosmetic,label,gstany
+x Selling without a cosmetics licence ; Claims such as "cures acne" ; No batch records
+g Your brand made in a licensed unit.
+
+# paperbag | Paper bags and eco packaging | make
+m side,full | p home,shop | h 20-50 | s 4 | r 2 | k hands,selling | w homemaker,village
+c 20000-600000 | i 8000-60000
+d Make paper bags, boxes and food packets for shops that must avoid banned plastic.
+y Single-use plastic rules and brand image push shops towards paper. Margins are thin, so volume matters.
+b Paper stock=12000; Cutting, creasing and punching tools=9000; Samples and printing screens=5000
+u bag | 9 | 5.8 | 4800 | 3500
+1 Collect bag sizes and rates from 20 shops first.
+1 Start by hand with sweet shops, boutiques and chemists.
+1 Offer the shop's name in one-colour print.
+1 Buy a machine only when hand orders are full for three months.
+f Boutiques, bakeries, sweet shops and chemists.
+l udyam,gst
+x Buying an automatic machine on a dealer's promise of buy-back ; Weak handles ; Long credit to shops
+g Semi-automatic machine and food-grade boxes.
+
+# flourmill | Flour mill and masala grinding | make
+m full | p shop | h 45-65 | s 6 | r 1 | k physical,selling | w village,homemaker
+c 100000-500000 | i 15000-60000
+d Grind wheat, besan, multigrain and spices for customers, and sell your own packed atta.
+y People trust flour ground in front of them, and multigrain earns more than plain wheat.
+b Flour mill with motor=65000; Pulveriser for masala=35000; Power connection and scale=20000; First grain stock=15000
+u kg | 14 | 5 | 4200 | 12000
+1 Check three-phase power and noise permission at the site.
+1 Offer grinding for customers' own grain first.
+1 Sell packed multigrain and besan in 1 and 5 kg bags.
+1 Clean the machine between spice types.
+f Homes within 1 km, sweet shops and small hotels.
+l fssai,trade,label
+x Mixing of flavours ; Moisture and insects ; Loose electrical wiring
+g Your own packed atta and masala brand.
+
+# oilmill | Cold-pressed oil unit | make
+m full | p shop | h 45-60 | s 10 | r 2 | k physical,selling | w village
+c 250000-1200000 | i 20000-100000
+d Press mustard, groundnut, sesame and coconut oil slowly in small batches.
+y Health-minded families pay more for pure oil pressed before their eyes, and the leftover cake sells as cattle feed.
+b Cold press machine=170000; Filter, tanks and bottles=45000; Shop deposit and power=50000; First seeds stock=45000
+u litre | 320 | 235 | 700 | 25000
+1 Visit two working units and note real oil yield per kg of seed.
+1 Buy seed after harvest when rates are low.
+1 Let customers see the pressing. It is your best advertisement.
+1 Get lab tests for purity and label correctly.
+f Housing societies, organic shops and family doctors' waiting areas.
+l fssai,label,trade
+x Blending cheap oil, which is a crime ; Believing the machine seller's yield ; Seed price jumps
+g Subscription bottles and online sales.
+
+# bricks | Fly-ash bricks or paver blocks | make
+m full | p shop | h 55-70 | s 16 | r 3 | k people,money,physical | w village
+c 1500000-5000000 | i 50000-300000
+d Make fly-ash bricks, solid blocks or interlocking pavers for builders and roads.
+y Construction continues in every town, and heavy goods are bought locally, so distant factories cannot compete.
+b Machine and mixer=900000; Shed and yard=450000; Power, water and moulds=250000; Working capital=400000
+u brick | 7.2 | 5.4 | 95000 | 95000
+1 Confirm a fly-ash or raw material source within 50 km.
+1 Get pollution board consent and land permission first.
+1 Take test certificates for strength from an approved lab.
+1 Sign two contractors before you order the machine.
+f Contractors, builders, panchayat works and hardware dealers.
+l pollution,udyam,gst,labour
+x Long credit to builders ; Rainy season stoppage ; Weak curing
+g Pavers, tiles and ready-mix supply.
+
+# printingtshirt | Garment unit: T-shirts and uniforms | make
+m full | p shop | h 55-70 | s 10 | r 2 | k people,hands,selling | w homemaker,village
+c 400000-2500000 | i 35000-200000
+d Stitch and print T-shirts, school uniforms and work wear in bulk.
+y Schools, companies and local brands reorder every year, and small runs are ignored by big factories.
+b Eight sewing machines=220000; Cutting and printing set-up=110000; Rent deposit and wiring=80000; Fabric and wages reserve=150000
+u piece | 260 | 185 | 1500 | 62000
+1 Take job-work stitching first to fill machines.
+1 Hire one strong cutting master. This role decides quality.
+1 Win two schools or security agencies for steady orders.
+1 Inspect every tenth piece.
+f Schools, security agencies, hospitals and event organisers.
+l udyam,gst,labour
+x Orders without advance ; Fabric shrinkage ; Copying brand logos
+g Your own label and export job work.
+
+# waterplant | Drinking water supply (RO plant) | make
+m full | p shop | h 55-70 | s 14 | r 2 | k physical,selling | w village
+c 400000-2500000 | i 30000-150000
+d Purify and supply 20-litre cans to offices, shops, events and homes.
+y Offices and events need daily supply, but packaged water is a high-risk food with strict licensing.
+b RO plant and tanks=280000; Cans and chiller=110000; Borewell or water connection=80000; Lab testing and licences=90000; Used delivery vehicle=140000
+u can | 30 | 12 | 5500 | 48000
+1 Ask your FSSAI office which licence your plant type needs before you order machines.
+1 Check groundwater permission in your area.
+1 Test water monthly and display the report.
+1 Sign ten offices on monthly supply.
+f Offices, clinics, coaching centres and tent houses.
+l fssai,water,label,pollution
+x Running without the right licence ; Unwashed cans ; Unreturned cans
+g Bottled water brand with full certification.
+
+# scrap | Scrap and recycling | make
+m full | p field,shop | h 50-65 | s 4 | r 2 | k physical,selling | w village
+c 50000-1000000 | i 20000-150000
+d Collect, sort and sell paper, plastic, metal and e-waste to recyclers.
+y Prices of clean, sorted scrap are much higher than mixed scrap. Offices and societies need regular pick-up.
+b Weighing machines=12000; Used cart or loading vehicle down payment=35000; Godown deposit=25000; Working cash=30000
+u kg | 21 | 14 | 7500 | 20000
+1 Learn the day's rates from three recyclers.
+1 Offer apartments fixed-day pick-up with an accurate scale.
+1 Sort into at least eight types.
+1 Take e-waste and batteries only through authorised channels.
+f Societies, offices, schools and printing presses.
+l trade,pollution,gst
+x Buying stolen metal ; Fire in the godown ; Untrained e-waste handling
+g Baling machine and direct supply to mills.
+
+# threed | 3D printing service | make
+m side,full | p home,online | h 10-40 | s 5 | r 2 | k computer,creative,hands | w student
+c 35000-300000 | i 8000-70000
+d Print prototypes, spare parts, architecture models, nameplates and custom gifts.
+y Colleges, inventors and clinics need small quantities that factories refuse.
+b 3D printer=26000; Filament and spares=8000; Finishing tools=4000
+u print job | 650 | 190 | 60 | 5000
+1 Learn a modelling tool. Printing alone is easy to copy.
+1 Pick a niche, such as engineering projects, dental models or lamps.
+1 Quote by weight and print hours.
+1 Sell ready products online to fill idle machine time.
+f Engineering colleges, architects and product startups.
+l gstany
+x Printing copyrighted characters ; Weak parts used for safety ; Competing only on price
+g More printers and small-batch manufacturing.
+
+# export | Export of Indian products | make
+m side,full | p home,online | h 15-50 | s 16 | r 3 | k selling,computer,money | w -
+c 50000-1000000 | i 15000-300000
+d Sell spices, handicrafts, textiles or food products to buyers abroad, in small parcels or full shipments.
+y Overseas buyers pay more, and small parcel exports by post or courier are now easy to try.
+b IEC, bank and registrations=8000; Samples and couriers=30000; Website and catalogue=20000; First order working cash=45000
+u small order | 9500 | 7300 | 20 | 14000
+1 Pick one product and learn its export code, rules and buyers.
+1 Get an Import Export Code from the DGFT site. The fee is small.
+1 Try 20 small parcel orders before a container.
+1 Use advance payment or a letter of credit and credit insurance.
+f Indian stores abroad, craft marketplaces and trade fairs.
+l iec,gst,fssai,udyam
+x Shipping on credit to unknown buyers ; Ignoring food and label rules of the other country ; Agents promising "ready buyers" for a fee
+g Long-term buyers and your own brand abroad.
+
+# dairyfarm | Dairy farm | farm
+m full | p farm | h 35-65 | s 10 | r 2 | k farming,physical | w village
+c 250000-1500000 | i 15000-90000
+d Keep 4 to 20 cows or buffaloes and sell milk, curd, ghee and manure.
+y Milk gives money every ten days. Selling directly to homes earns far more than to a collection centre.
+b Four good animals=240000; Shed and water=80000; Chaff cutter and utensils=30000; Feed for two months=35000
+u litre | 52 | 34 | 1500 | 9000
+1 Work on a dairy for a month and learn feeding and disease signs.
+1 Grow green fodder. Bought feed kills profit.
+1 Buy animals in milk after a vet check, half now and half six months later.
+1 Vaccinate and insure every animal.
+f Homes for direct morning supply, sweet shops and the cooperative.
+l animal,fssai
+x Buying all animals in one season ; No fodder land ; Ignoring mastitis
+g Paneer and ghee, biogas and vermicompost.
+
+# goat | Goat farming | farm
+m side,full | p farm | h 15-40 | s 6 | r 2 | k farming,physical | w village
+c 80000-600000 | i 7000-50000
+d Raise goats for meat, milk and breeding.
+y Low feed cost where grazing is available, and prices rise before Bakrid. First sales take 8 to 12 months.
+b Ten females and one male=75000; Raised shed=35000; Vaccines, feed and insurance=15000
+u goat sold | 9500 | 4200 | 2.5 | 3000
+1 Choose a breed suited to your area, such as Black Bengal, Sirohi, Barbari or Jamunapari.
+1 Start with ten and learn kidding and disease control.
+1 Vaccinate for PPR and deworm on schedule.
+1 Ask the animal husbandry office about current livestock subsidies.
+f Local meat shops, breeders and Bakrid buyers.
+l animal
+x Jumping to 100 goats ; Damp shed ; No fodder in summer
+g Breeding stock and stall-fed units.
+
+# poultry | Poultry: eggs or country chicken | farm
+m side,full | p farm | h 20-50 | s 6 | r 3 | k farming,physical | w village
+c 100000-1000000 | i 10000-80000
+d Raise layers for eggs, broilers on contract or country chicken for better prices.
+y Protein demand is steady. Disease and feed price are the main risks.
+b Shed for 500 birds=90000; Chicks and brooding=35000; Feeders, drinkers and feed=55000
+u bird sold | 310 | 235 | 340 | 7000
+1 Start with 300 to 500 country birds or a company contract.
+1 Learn brooding temperature and vaccination dates.
+1 Keep visitors out and use a foot-dip at the gate.
+1 Fix buyers before birds are ready. Every extra day costs feed.
+f Local restaurants, meat shops and weekly markets.
+l animal,pollution
+x Bird flu with no insurance ; Smell complaints ; No buyer on the ready date
+g Own feed mixing and egg brand.
+
+# mushroom | Mushroom cultivation | farm
+m side,full | p home,farm | h 10-35 | s 4 | r 2 | k farming,hands | w village,homemaker,student
+c 15000-250000 | i 6000-60000
+d Grow oyster, milky or button mushrooms in a dark room on straw.
+y Little space and a crop in 25 to 45 days. Fresh stock spoils quickly, so arrange buyers first.
+b Racks and room preparation=12000; Spawn, straw and bags=6000; Sprayer, thermometer and training=4000
+u kg | 170 | 75 | 180 | 3500
+1 Take the short course at your Krishi Vigyan Kendra.
+1 Begin with 50 bags of oyster. It is the easiest.
+1 Clean strictly. One infected bag spreads.
+1 Dry unsold mushrooms into powder or pickle.
+f Restaurants, vegetable shops and society groups.
+l fssai
+x Buy-back companies that sell costly kits and vanish ; Contamination ; Growing without buyers
+g Button mushroom in a controlled room, and dried products.
+
+# beekeeping | Beekeeping and honey | farm
+m side,full | p farm | h 8-30 | s 8 | r 2 | k farming,physical | w village
+c 50000-400000 | i 6000-60000
+d Keep bee boxes on farms, sell honey and wax, and rent boxes for pollination.
+y Pure honey earns a premium, and mustard, litchi and sunflower belts need bees.
+b Ten bee boxes with colonies=45000; Extractor and tools=15000; Training and safety suit=6000
+u kg honey | 380 | 165 | 65 | 3000
+1 Train at KVK, KVIC or the National Bee Board partner centre.
+1 Start with ten boxes near flowering crops.
+1 Plan movement of boxes through the year.
+1 Test honey purity and sell with the report.
+f Direct customers, ayurvedic shops and fairs.
+l fssai,label
+x Pesticide spray killing bees ; Adulterating honey ; Buying weak colonies
+g Flavoured honey, wax products and pollination rent.
+
+# nursery | Plant nursery and terrace gardens | farm
+m side,full | p home,farm | h 15-45 | s 5 | r 1 | k farming,creative | w village,homemaker,retired
+c 20000-250000 | i 10000-70000
+d Grow and sell plants, seedlings, pots and compost, and maintain home and office gardens.
+y City homes love plants but lack time. Garden maintenance adds monthly income.
+b Shade net and beds=15000; Mother plants, seeds and pots=11000; Tools and compost=5000
+u plant or pot | 130 | 50 | 320 | 6000
+1 Learn cutting and grafting. Making plants yourself is the profit.
+1 Stock 30 easy plants for local weather.
+1 Sell ready balcony sets with pots and care cards.
+1 Offer monthly garden visits.
+f Apartments, schools, cafes and new home owners.
+l udyam
+x Overwatering losses ; Carrying costly plants with no buyer ; Summer deaths without shade
+g Landscaping contracts and online plant sales.
+
+# vermicompost | Vermicompost and organic inputs | farm
+m side,full | p farm,home | h 8-25 | s 10 | r 1 | k farming,physical | w village,retired
+c 15000-200000 | i 5000-45000
+d Turn cow dung and farm waste into compost with worms and sell it to gardeners and farmers.
+y Raw material is cheap in villages. Small packs for city gardeners earn several times the bulk rate.
+b Beds and shade=11000; Earthworms=6000; Bags, sieve and sealing=5000
+u kg | 14 | 5 | 1500 | 2500
+1 Start four beds and learn moisture and temperature.
+1 Never use fresh dung. Let it cool for two weeks.
+1 Pack 1 and 5 kg bags for homes and 40 kg for farms.
+1 Check fertiliser rules if you sell in packed form.
+f Nurseries, terrace gardeners and organic farmers.
+l fertiliser,label
+x Ants and heat killing worms ; Selling only in bulk ; Heavy transport cost
+g Worm sales, potting mix and training.
+
+# fishery | Fish farming and Biofloc | farm
+m full,side | p farm | h 20-45 | s 10 | r 3 | k farming,physical | w village
+c 150000-1000000 | i 10000-80000
+d Raise rohu, catla, pangasius or tilapia in a pond or tanks.
+y Fish demand is strong in the east and south. Ponds are safer for beginners than biofloc tanks.
+b Pond repair or tanks=100000; Aerator and testing kit=30000; Fingerlings=20000; Feed for the first cycle=60000
+u kg | 145 | 100 | 480 | 7000
+1 Visit your district fisheries office for training and current subsidies.
+1 Test water before stocking.
+1 Stock fewer fish than the seller suggests.
+1 Arrange sale at harvest time with two wholesalers.
+f Local fish market, restaurants and weekend pond-side sale.
+l animal
+x Power failure stopping air for even one night ; Biofloc sold as easy money ; Poisoning by neighbours or run-off
+g Fingerling supply and integrated duck or vegetable farming.
+
+# hydroponic | Exotic vegetables and microgreens | farm
+m side,full | p home,farm | h 10-35 | s 4 | r 2 | k farming,selling | w student,homemaker
+c 15000-1500000 | i 6000-80000
+d Grow microgreens, lettuce, basil or cherry tomato for restaurants, gyms and health-minded homes.
+y Restaurants pay well for fresh local greens. Microgreens can start on one rack at home.
+b Rack and grow lights=9000; Trays, seeds and coco peat=5000; Packing boxes and labels=3000
+u box | 110 | 42 | 220 | 3000
+1 Start with microgreens on one rack. A crop takes 7 to 14 days.
+1 Give samples to ten restaurants and two gyms.
+1 Grow to order. Leftover greens have no value.
+1 Move to a polyhouse only after a year of sure buyers.
+f Hotels, cafes, dieticians and gym groups.
+l fssai
+x Costly hydroponic set-up before finding buyers ; Mould from poor airflow ; Vendors promising returns
+g Salad boxes and a small polyhouse.
+
+# farmprocessing | Farm produce processing (dal, ghee, jaggery) | farm
+m full | p farm,shop | h 45-60 | s 12 | r 2 | k farming,selling,people | w village
+c 300000-3000000 | i 25000-200000
+d Clean, pack and sell what your district grows: dal, rice, turmeric, makhana, jaggery or millets.
+y Farmers sell raw at a low rate. Cleaning, grading and packing can add a third or more to the value.
+b Processing machine=190000; Shed and power=110000; Packing and lab test=35000; First raw material=90000
+u kg | 135 | 108 | 2600 | 30000
+1 Find what your district is known for and who buys it now.
+1 Do 100 kg on job work before buying a machine.
+1 Get the FSSAI registration and lab report.
+1 Sell to city shops and societies as farm-direct.
+f Organic stores, housing societies and hotel suppliers.
+l fssai,label,udyam,gst
+x Buying at peak rate ; Storage insects ; Machine too big for your supply
+g A farmer group brand and export.
+
+# agriservice | Tractor, harvester and drone service | farm
+m full,side | p farm | h 25-60 | s 8 | r 2 | k driving,hands,farming | w village
+c 200000-1200000 | i 20000-120000
+d Rent farm machines or spray by drone for farmers who cannot buy their own.
+y Labour is short at sowing and harvest. One machine can serve dozens of small farms.
+b Down payment on used machine=160000; Repairs and implements=55000; Licence, insurance and fuel=35000
+u acre | 900 | 420 | 110 | 17000
+1 Count acres and existing machines in five villages.
+1 For drones, get the remote pilot certificate from a DGCA-approved school.
+1 Book the season in advance with a small deposit.
+1 Ask the agriculture office about custom hiring centre support.
+f Farmer groups, FPOs and nearby villages.
+l vehicle,drone
+x Idle machine off season ; Breakdown at harvest ; Udhaar until crop sale
+g A custom hiring centre with several machines.
+
+# solar | Rooftop solar installation | tech
+m full | p field | h 45-60 | s 10 | r 2 | k hands,selling,people | w village
+c 150000-1000000 | i 30000-200000
+d Sell and install rooftop solar for homes, shops and farms, and maintain it.
+y The home solar subsidy and high power bills drive demand. Trained installers are few in small towns.
+b Tools and safety gear=45000; Training and vendor registration=35000; Demo kit and marketing=30000; Working cash=70000
+u kW installed | 52000 | 46500 | 11 | 28000
+1 Take a certified solar technician course.
+1 Begin as an installer for a registered vendor.
+1 Register as a vendor with your power company once you have experience.
+1 Show customers their bill before and after.
+f Homes with bills above ₹2,000, schools, petrol pumps and cold stores.
+l electrical,udyam,gst
+x Work at height without safety ropes ; Poor structures in high wind ; Waiting on subsidy for your own cash flow
+g Cleaning contracts, pumps and batteries.
+
+# evcharging | EV charging point | tech
+m side,full | p shop | h 5-25 | s 10 | r 3 | k money,people | w -
+c 60000-2500000 | i 3000-80000
+d Offer paid charging for e-rickshaws, scooters and cars at a shop, parking or highway stop.
+y Electric two- and three-wheelers are growing fast. Earnings depend fully on the site, so begin with slow chargers.
+b Two slow chargers=45000; Wiring and power load increase=30000; Canopy, board and app set-up=15000
+u charge | 95 | 58 | 340 | 5000
+1 Count EVs passing or parked within 500 metres.
+1 Ask your power company for the EV tariff and load cost.
+1 Start with e-rickshaw and scooter charging.
+1 Add a tea stall or waiting area for extra income.
+f E-rickshaw drivers, delivery fleets and dhabas.
+l electrical
+x Buying a fast charger with no traffic ; Unsafe wiring ; Dealers promising fixed monthly income
+g Fast charging near highways and fleet contracts.
+
+# cctv | CCTV, Wi-Fi and smart home fitting | tech
+m side,full | p field | h 15-50 | s 5 | r 1 | k hands,computer | w student
+c 25000-200000 | i 18000-90000
+d Install cameras, networks, video doorbells and attendance machines, with yearly service.
+y Every shop and society wants cameras, and yearly contracts bring repeat income.
+b Tool kit, crimper and tester=10000; Demo cameras and DVR=14000; Ladder and drill=8000
+u installation | 9500 | 6400 | 14 | 7000
+1 Learn from a distributor's training day and assist an installer.
+1 Pick two camera brands and get dealer rates.
+1 Give a written quote with cable, storage and warranty.
+1 Sell a yearly service contract with every job.
+f Shops, schools, clinics and new buildings.
+l shop,gst
+x Cameras in private areas ; Default passwords left unchanged ; No service follow-up
+g Access control, networking and solar cameras.
+
+# localapp | Hyperlocal services platform | tech
+m full | p online | h 50-70 | s 20 | r 3 | k computer,selling,people | w -
+c 300000-3000000 | i 0-200000
+d Connect local customers with maids, plumbers, tutors or tiffins in one city through WhatsApp and an app.
+y Big platforms ignore small cities. The hard part is trust and enough good workers, not the app.
+b Basic app and website=150000; Field team for three months=120000; Marketing=60000; Verification and legal=30000
+u booking | 95 | 25 | 1700 | 75000
+1 Run it by phone and WhatsApp for three months without any app.
+1 Do one service in one area until customers come back.
+1 Verify and train the first 50 workers yourself.
+1 Build software only for steps that waste your time.
+f Two or three large apartment complexes.
+l contract,gst,police
+x Building the app first ; Discounts that attract one-time users ; Workers and customers dealing directly
+g More services, then the next city.
