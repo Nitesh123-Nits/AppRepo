@@ -1,0 +1,479 @@
+# icecream | Ice cream and kulfi parlour | food
+m full | p shop | h 50-70 | s 5 | r 2 | k selling,people | w village
+c 120000-600000 | i 18000-75000
+d Sell branded ice cream, kulfi, falooda and sundaes from a small parlour or evening kiosk.
+y Families go out for ice cream in the evening, and toppings and sundaes earn far more than packed cups.
+b Deep freezers=65000; Counter, board and lights=45000; Rent deposit=40000; First stock and toppings=20000
+u order | 95 | 52 | 1350 | 27000
+1 Ask three ice cream companies what they give: freezer, board, credit and return of melted stock.
+1 Choose a spot near a park, a food street or a family market.
+1 Add five of your own items, such as falooda, brownie with ice cream and matka kulfi.
+1 Plan for winter with hot chocolate, gulab jamun with ice cream and gajar halwa.
+f Families who walk past between 7 and 11 pm. Give one free tasting spoon to every child.
+l fssai,shop,trade
+x No power backup for the freezers ; Paying shop rent through winter with no plan ; Refreezing melted stock
+g Wedding and party counters, then a second kiosk.
+
+# bakeryshop | Neighbourhood bakery | food
+m full | p shop | h 60-80 | s 12 | r 2 | k cooking,people,money | w -
+c 500000-2000000 | i 35000-150000
+d Bake fresh bread, pav, puffs, cookies and cakes in your own unit and sell over the counter.
+y Bread and snacks sell every day and cakes bring the profit. A shop can also supply hotels and tea stalls.
+b Deck oven, mixer and trays=280000; Display counter and fridge=110000; Rent deposit and power load=110000; First stock, licences and reserve=100000
+u bill | 130 | 74 | 2600 | 88000
+1 Hire or become a trained baker first. The shop fails if one worker leaves and nobody else can bake.
+1 Start with ten items that sell daily and one cake counter.
+1 Bake twice a day so that evening buyers also get fresh items.
+1 Sign up ten tea stalls and hotels for morning supply.
+f Nearby homes in the morning, and schools and offices for birthday orders.
+l fssai,trade,shop,fire,gst
+x High wastage of unsold puffs ; Depending on one baker ; Underestimating the power bill
+g Cafe seating, wholesale rusk and cookies, then a second counter.
+
+# namkeen | Namkeen and chips making unit | make
+m full | p shop | h 50-65 | s 10 | r 2 | k cooking,selling | w homemaker,village
+c 200000-1200000 | i 25000-120000
+d Make sev, mixture, banana chips or potato wafers and supply packets to shops.
+y Snacks sell in every village at ₹5, ₹10 and in loose kilos, and local taste protects you from big brands.
+b Fryer, slicer and mixer=120000; Packing machine=45000; Shop deposit and gas line=45000; First oil, besan and pouches=40000
+u kg | 210 | 158 | 1050 | 24000
+1 Pick two items your district already loves and match the best local taste.
+1 Test 50 kg through five shops before you buy a packing machine.
+1 Change frying oil on a fixed schedule. Stale oil ruins the name.
+1 Fix a delivery route and collect payment on the next visit.
+f Kirana shops, tea stalls, bars and sweet shops within 15 km.
+l fssai,label,trade,gst,fire
+x Long credit to shopkeepers ; Oil price jumps ; Air left in packets making them soft
+g Your own brand with a distributor in each nearby town.
+
+# pooja | Pooja items and gift shop | retail
+m full,side | p shop | h 25-60 | s 4 | r 1 | k selling | w homemaker,retired,village
+c 80000-400000 | i 12000-50000
+d Sell agarbatti, diyas, idols, clothes for deities, havan items and ready pooja kits.
+y Demand comes daily and jumps many times at festivals. Items do not spoil and margins are healthy.
+b First stock=65000; Racks and counter=25000; Rent deposit=25000; Board and packing=5000
+u bill | 160 | 98 | 620 | 14000
+1 Look for a place near a temple or a flower market.
+1 Make complete kits for Satyanarayan, griha pravesh and Diwali, with a printed list.
+1 Tie up with ten pandits who can send you their item lists.
+1 Take orders on WhatsApp and deliver within the area.
+f Pandits, temple committees and new home owners.
+l shop
+x Too much money in costly idols ; Missing the festival calendar ; Dusty display
+g Kits sold online across India and abroad.
+
+# optical | Optical shop | retail
+m full | p shop | h 55-70 | s 10 | r 2 | k people,selling | w -
+c 350000-1200000 | i 30000-120000
+d Test eyes with a qualified optometrist and sell spectacles, lenses and sunglasses.
+y Screens and age keep demand rising, and margins on frames and lenses are among the best in retail.
+b Eye testing equipment=130000; Frames and lens stock=120000; Display and mirrors=90000; Rent deposit and board=60000
+u pair of glasses | 1450 | 640 | 95 | 34000
+1 Hire or partner with a qualified optometrist.
+1 Buy frames in small lots and watch which shapes sell.
+1 Tie up with a lens lab that delivers in two days.
+1 Run a free eye-check camp at a school or housing society every month.
+f Schools, offices and senior citizen groups through check-up camps.
+l shop,gst,clinic
+x Testing eyes without a trained person ; Copies of branded frames ; Slow lens delivery
+g Contact lenses, home eye tests and a second branch.
+
+# hardware | Hardware, paint and electrical shop | retail
+m full | p shop | h 60-75 | s 6 | r 2 | k selling,money | w village,retired
+c 400000-2000000 | i 30000-120000
+d Sell tools, pipes, paint, switches, locks and fittings to homes and contractors.
+y Every new house and repair needs these. Goods last long and contractors buy again and again.
+b First stock=330000; Racks and counter=60000; Rent deposit=60000; Billing set-up and board=20000
+u bill | 420 | 335 | 780 | 26000
+1 Choose an area where houses are being built.
+1 Ask five plumbers and electricians which brands and sizes they use most.
+1 Take dealership of one paint brand and its mixing machine only after six months.
+1 Mark each rack. Finding a small part fast is your advantage.
+f Plumbers, electricians, painters and small contractors.
+l shop,gst,trade
+x Credit to contractors ; Slow stock of odd sizes ; Theft of small costly items
+g Paint mixing, tiles and home delivery to sites.
+
+# organicstore | Organic and farm-direct store | retail
+m full,side | p shop,online | h 20-60 | s 6 | r 2 | k selling,farming | w homemaker,retired
+c 100000-500000 | i 12000-70000
+d Sell cold-pressed oil, millets, jaggery, A2 ghee and fresh farm produce from known farmers.
+y Health-minded families pay more when they can trace the source. Trust is the product.
+b First stock=75000; Racks, bins and scale=35000; Rent deposit=30000; Packing, board and FSSAI=10000
+u order | 520 | 395 | 270 | 13000
+1 Visit the farms and mills yourself. Photograph and name them.
+1 Sell the first month from home to 25 families by weekly pre-order.
+1 Keep 40 items that people buy every month, not 300.
+1 Test one product a month in a lab and share the report.
+f Mothers' groups, yoga classes and housing societies.
+l fssai,shop,label
+x Calling food "organic" without certification ; Insects in millets ; Prices that jump every week
+g Monthly box plans and your own label.
+
+# resumewriting | Resume and LinkedIn writing | freelance
+m side,online | p home,online | h 6-20 | s 2 | r 1 | k writing,people | w homemaker,retired
+c 0-10000 | i 6000-50000
+d Rewrite resumes, LinkedIn profiles and cover letters, and practise interviews with job seekers.
+y Lakhs of people change jobs each year and cannot describe their own work. A clear resume saves them months.
+b Resume templates and tools=2000; Portfolio page=1000
+u resume | 1500 | 60 | 14 | 500
+1 Learn how applicant tracking systems and recruiters read a resume.
+1 Rewrite five resumes free for friends in different fields and keep before-and-after samples.
+1 Choose a field you know, such as IT freshers, nurses or bank staff.
+1 Interview the client for 30 minutes. Good points come from talking, not from their old file.
+f LinkedIn posts with one before-and-after example each week.
+l tax
+x Writing false experience ; Promising a job ; One template for everyone
+g Interview coaching and college workshops.
+
+# uiux | App and website design (UI/UX) | freelance
+m side,full,online | p home,online | h 10-40 | s 12 | r 1 | k creative,computer | w student
+c 5000-60000 | i 20000-150000
+d Design screens and flows that people find easy, for apps, dashboards and online stores.
+y Companies can generate quick layouts with AI, but still need someone who watches users and fixes confusion.
+b Design tool for a quarter=4000; Course or books=5000; Portfolio site=1500
+u project | 18000 | 1200 | 2.5 | 3500
+1 Learn design basics and one tool deeply, such as Figma.
+1 Redesign one local app after watching five people use it. Write what you learned.
+1 Offer a fixed-price "design check" as an easy first purchase.
+1 Hand over clean files that developers can build from.
+f Software agencies without a designer, and founders in startup groups.
+l contract,tax
+x Pretty screens with no testing ; Free test projects ; No limit on changes
+g Monthly retainers and design systems.
+
+# tender | GeM and tender filing support | freelance
+m side,full | p home,online | h 12-40 | s 6 | r 1 | k computer,money,people | w retired
+c 5000-60000 | i 15000-90000
+d Help small firms register on the Government e-Marketplace, prepare tender papers and submit bids.
+y Government buys a huge range of goods from small firms, but owners get lost in the paperwork.
+b Printer, scanner and files=7000; Tender alert service=5000
+u bid or listing | 2500 | 250 | 12 | 3000
+1 Learn GeM through its free official training and register one friend's firm.
+1 Pick one category, such as office supplies, security or cleaning.
+1 Build a checklist: Udyam, GST, turnover, experience and declarations.
+1 Charge for the work done, not for winning.
+f Printers, security agencies, caterers and suppliers with a Udyam certificate.
+l contract,tax
+x Promising that a client will win ; Bribes or fake certificates, which are crimes ; Missing the closing time
+g Yearly contracts and bank guarantee or loan support.
+
+# voiceover | Voice-over and dubbing | creator
+m side,online | p home,online | h 6-25 | s 4 | r 2 | k creative,people | w student,homemaker,retired
+c 10000-60000 | i 6000-60000
+d Record voices for ads, e-learning, audiobooks, phone systems and regional dubbing.
+y Regional language content keeps growing. Cheap reads are moving to AI voices, so acting skill and local accents matter.
+b Microphone and stand=9000; Foam and blankets for the room=3000; Editing software=2000
+u script | 1300 | 80 | 14 | 1000
+1 Record in a cupboard full of clothes. A silent room matters more than a costly microphone.
+1 Make a one-minute sample with four styles: ad, story, training and character.
+1 Send it to 50 production houses and e-learning firms.
+1 Write in the contract that your voice cannot be used to train or clone an AI voice without payment.
+f E-learning companies, local ad agencies and YouTube channels.
+l contract,tax
+x Paying for a "guaranteed" dubbing role ; Background noise ; Giving away voice rights unknowingly
+g Audiobook series and a small recording studio.
+
+# newsletter | Paid newsletter or community | creator
+m side,online | p home,online | h 6-20 | s 20 | r 3 | k writing,people | w retired
+c 0-20000 | i 0-80000
+d Send a weekly email or run a private group on one subject and charge members or sponsors.
+y A small group that trusts you can pay better than a large crowd of followers. You own the contact list.
+b Domain and email tool=3000
+u paid member | 199 | 15 | 90 | 1000
+1 Choose a narrow promise: "tenders for Gujarat printers" or "government exam dates for Bihar".
+1 Write ten free issues before asking for money.
+1 Move readers to a paid plan with something they can use at once, such as a list or template.
+1 Ask three members every month what they would miss.
+f LinkedIn, WhatsApp channels and guest posts where your readers already are.
+l tax,ads
+x Copying news without adding value ; Stock tips, which need SEBI registration ; Irregular issues
+g Sponsors, events and a job board.
+
+# pod | Print-on-demand T-shirts and posters | creator
+m side,online | p home,online | h 6-20 | s 4 | r 2 | k creative,computer | w student,homemaker
+c 0-20000 | i 1000-40000
+d Upload your own designs. A partner prints and ships each T-shirt, mug or poster after it is ordered.
+y You hold no stock. The hard part is a design for a group that feels it was made for them.
+b Design tool=1800; Five sample prints=2500; Domain=900
+u order | 599 | 440 | 55 | 1500
+1 Choose a group with pride, such as nurses, trekkers, Maithili speakers or coders.
+1 Make 20 designs with words and drawings that are your own.
+1 Order samples to check colour, fabric and washing.
+1 Post in groups of that community, not only on general ads.
+f Colleges, clubs and city pride pages.
+l gstany,tax
+x Film lines, cartoons or cricket logos ; Ads that cost more than the margin ; Skipping sample checks
+g Your own stock of best sellers for a better margin.
+
+# kidscoding | Coding and robotics classes for children | teach
+m side,full,online | p home,online,shop | h 8-35 | s 5 | r 1 | k teaching,computer | w student,homemaker
+c 10000-150000 | i 10000-90000
+d Teach children aged 8 to 16 block coding, Python, AI basics and simple robots in small batches.
+y Schools now include coding and AI, but many lack teachers. Parents like seeing a working project.
+b Two robotics kits=12000; Projector or display=9000; Posters and demo day=3000
+u student per month | 1500 | 120 | 20 | 4000
+1 Plan 12 classes, each ending with something the child can show at home.
+1 Hold a free Sunday workshop in a society hall.
+1 Limit batches to eight children.
+1 End each term with a parents' demo day.
+f School principals, society groups and parents of your first ten students.
+l tax
+x Promising a future salary to parents ; Teaching theory for weeks ; Mixing ages 8 and 15
+g Tie-ups with schools as their coding partner.
+
+# turf | Box cricket and football turf | events
+m full | p shop | h 40-65 | s 16 | r 3 | k people,money | w -
+c 1200000-5000000 | i 50000-300000
+d Rent a floodlit turf by the hour for cricket, football, coaching and corporate matches.
+y Young people in cities have no open grounds. Evenings and weekends fill first; the money is made or lost on weekday mornings.
+b Turf, nets and base=850000; Floodlights and power=300000; Land deposit=200000; Office, booking app and permissions=100000
+u hour booked | 1050 | 130 | 190 | 95000
+1 Visit six turfs on a Tuesday morning and a Saturday night and count bookings.
+1 Lease land for at least five years with written permission for sports use.
+1 Fill the mornings with coaching academies and schools at a lower rate.
+1 Start a monthly league. Regular teams beat one-time players.
+f Office teams, college clubs and coaching academies.
+l contract,fire,trade,gst
+x Neighbours' noise and light complaints ; Short land lease ; No drainage in the rains
+g Leagues, coaching, birthday packages and a second ground.
+
+# drivingschool | Driving school | transport
+m full | p field,shop | h 50-65 | s 14 | r 2 | k driving,teaching,people | w -
+c 250000-900000 | i 25000-90000
+d Teach car and two-wheeler driving with a dual-control car and help learners with the licence process.
+y Many adults, and especially women, want patient teachers. Stricter tests increase the need for proper training.
+b Down payment on car=130000; Dual controls and boards=25000; Office deposit and simulator=60000; Licence and insurance=35000
+u learner | 5500 | 2600 | 17 | 18000
+1 Ask your RTO for the driving school licence rules on instructor, vehicle, space and records.
+1 Hire a calm instructor, and a woman instructor if you can.
+1 Sell a clear 15-class plan with a written checklist.
+1 Offer pick-up from home for an extra charge.
+f Colleges, offices and women's groups.
+l vehicle,trade,contract
+x Running without an RTO licence ; "Licence without test" offers, which are illegal ; Old cars that break down
+g More cars, heavy vehicle training and corporate safety classes.
+
+# erickshaw | E-rickshaw or electric auto | transport
+m full | p field | h 50-70 | s 3 | r 2 | k driving,people | w village
+c 50000-400000 | i 14000-35000
+d Drive an electric three-wheeler on short shared routes near stations, markets and colleges.
+y Running cost is a fraction of a petrol auto, and passengers pay a fixed small fare.
+b Down payment=35000; Registration, permit and insurance=18000; Charger and accessories=7000
+u shared ride | 15 | 3.5 | 2400 | 7500
+1 Check which routes and vehicle types your city permits.
+1 Compare lead-acid and lithium by total cost over three years, not just price.
+1 Keep registration, insurance and driving licence complete.
+1 Fix a morning school contract for steady income.
+f School children, daily office riders and market shops.
+l vehicle
+x Unregistered vehicles, which are seized ; Battery replacement money not saved ; Overloading
+g Goods e-loader or renting a second vehicle.
+
+# djsound | Sound, light and DJ service | events
+m side,full | p field | h 10-40 | s 6 | r 2 | k hands,creative,physical | w village
+c 100000-800000 | i 15000-100000
+d Rent and run speakers, lights and a projector for weddings, school functions and events.
+y Weddings, festivals and school functions repeat every year, and equipment earns for five years or more.
+b Speakers, mixer and mics=85000; Lights and stands=30000; Cables, cases and cover=15000
+u event | 7000 | 2300 | 8 | 7000
+1 Assist an experienced operator for one wedding season.
+1 Buy good speakers first. Add lights from earnings.
+1 Learn the local time and loudness limits. The night limit is strict.
+1 Carry spare cables, fuses and a backup player.
+f Tent houses, banquet halls, schools and temple committees.
+l contract,trade
+x Playing beyond permitted hours ; Playing music without the needed licence at commercial events ; Untrained wiring
+g LED walls, stage and full event packages.
+
+# tourguide | Local guide and city walks | events
+m side,full | p field,online | h 6-35 | s 3 | r 1 | k people,teaching | w student,retired,village
+c 0-20000 | i 6000-50000
+d Lead food walks, heritage tours, village visits or treks and sell seats online.
+y Travellers want stories from a local person. You need knowledge and warmth, not money.
+b Portable speaker and first-aid kit=3000; Printed cards and page=1500
+u guest | 600 | 130 | 45 | 1500
+1 Design one three-hour walk with six stops and a surprise in the middle.
+1 Run it free for ten people and record where they lose interest.
+1 Check whether protected monuments and your state need a licensed guide.
+1 List it on activity websites and with ten hotels.
+f Hotels, hostels, photography clubs and company outings.
+l tourism,tax
+x Guiding inside monuments without a licence ; Pushing guests to commission shops ; No rain or emergency plan
+g Themed walks led by others and multi-day tours.
+
+# leafplate | Leaf plates and eco tableware | make
+m full,side | p home,shop | h 20-50 | s 6 | r 2 | k hands,selling | w village,homemaker
+c 80000-600000 | i 12000-60000
+d Press areca, sal or palash leaves into plates and bowls for caterers and temples.
+y Weddings and temples are moving away from plastic and thermocol, and the raw material is a farm by-product.
+b Hydraulic plate press with dies=75000; First leaves and packing=12000; Power and water set-up=8000
+u plate | 4.2 | 2.5 | 13500 | 7500
+1 Confirm leaf supply for the whole year before you buy the machine.
+1 Take a written order for 5,000 plates from a caterer first.
+1 Dry and store leaves properly. Damp leaves grow fungus.
+1 Sell samples to hotels in the nearest big city.
+f Caterers, temples, tent houses and organic stores.
+l udyam,trade
+x Buy-back promises from machine sellers ; Fungus in the rains ; Selling only at local wholesale rates
+g More dies, printed packs and export.
+
+# sanitarypads | Sanitary pad unit | make
+m full | p shop | h 45-55 | s 14 | r 2 | k people,selling | w homemaker,village
+c 300000-1500000 | i 20000-90000
+d Make low-cost pads with a small team of women and sell to schools, shops and self-help groups.
+y Need is constant and local selling by women builds trust that advertising cannot.
+b Semi-automatic machine set=220000; First raw material=50000; Room, power and steriliser=50000; Testing and packing=30000
+u pack of 8 | 32 | 20 | 4200 | 24000
+1 Visit a running unit run by a self-help group.
+1 Check the BIS standard for sanitary napkins and test your first batch.
+1 Get a school, panchayat or NGO order before full production.
+1 Train ten women to sell door to door on commission.
+f Schools, hostels, ASHA workers and women's groups.
+l udyam,bis,label,gst
+x Weak quality in the first batch ; Depending on one government order ; No disposal advice for users
+g Maternity pads, incinerator tie-ups and nearby districts.
+
+# cattlefeed | Cattle feed making and supply | make
+m full | p shop | h 45-60 | s 8 | r 2 | k farming,selling | w village
+c 200000-1500000 | i 25000-110000
+d Mix and pack balanced feed for cows, goats and poultry from local grain and oil cake.
+y Dairy farmers buy feed every week, and transport cost protects a local maker.
+b Grinder and mixer=130000; Shed deposit and power=40000; First raw material=90000; Bags, scale and testing=20000
+u 50 kg bag | 1250 | 1130 | 480 | 21000
+1 Talk to 30 dairy farmers about the feed they use and what they pay.
+1 Take a formula from a qualified animal nutritionist.
+1 Test the feed and keep a sample of every batch.
+1 Prove it: let five farmers compare milk for 15 days.
+f Dairy farmers through milk collection centres.
+l udyam,bis,gst,label
+x Mouldy grain, which can kill animals ; Credit until milk payment ; Copying a formula blindly
+g Mineral mixture, poultry feed and dealer network.
+
+# flowers | Flower farming and supply | farm
+m side,full | p farm | h 15-45 | s 12 | r 2 | k farming,selling | w village
+c 30000-500000 | i 8000-70000
+d Grow marigold, rose, jasmine or gerbera and supply temples, decorators and shops.
+y Temples need flowers daily and weddings pay high rates. Income per acre can beat grain.
+b Seeds or saplings=11000; Drip and beds=18000; Fertiliser and first labour=9000
+u kg | 62 | 33 | 620 | 6000
+1 Visit the flower market at 4 am and learn rates by month.
+1 Plant marigold in three batches, 15 days apart, so that flowers do not all come together.
+1 Time the crop for Dussehra, Diwali and the wedding season.
+1 Pick before sunrise and deliver the same morning.
+f Temple sellers, garland makers and event decorators.
+l udyam
+x One harvest date for the whole field ; Rate crash on a glut day ; No cold storage or buyer
+g Garlands, rose water, and gerbera in a polyhouse with a subsidy.
+
+# medicinal | Medicinal and aromatic crops | farm
+m side,full | p farm | h 12-35 | s 26 | r 3 | k farming | w village
+c 40000-500000 | i 5000-60000
+d Grow lemongrass, tulsi, ashwagandha, aloe vera or mint for oil and herbal companies.
+y Some crops grow on poor land and animals avoid them. The buyer matters more than the crop.
+b Planting material=18000; Land preparation and drip=22000; First-year care=12000
+u kg | 95 | 52 | 260 | 3500
+1 Speak to CIMAP, your KVK or the state medicinal plants board about crops for your soil.
+1 Get a written buyer before planting, with grade and price rule.
+1 Begin with half an acre.
+1 Dry and grade well. Poor drying halves the price.
+f Oil distillation units, ayurvedic makers and herbal tea brands.
+l udyam
+x Companies selling costly plants with buy-back promises ; Planting without a buyer ; Protected plants without permission
+g A shared distillation unit and your own oils.
+
+# pestcontrol | Pest control service | repair
+m full,side | p field | h 20-50 | s 8 | r 2 | k hands,people | w village
+c 40000-250000 | i 20000-90000
+d Treat homes, shops and restaurants for cockroaches, termites, bed bugs and mosquitoes.
+y Restaurants and food units need it regularly, and homes pay well when the problem is urgent.
+b Sprayers and drill=16000; Safety kit=6000; Chemicals=12000; Training and licence=14000
+u visit | 1300 | 360 | 45 | 9000
+1 Learn from an experienced operator and get the state licence for commercial pest control.
+1 Buy chemicals only from licensed dealers and follow the label exactly.
+1 Offer yearly contracts with four visits.
+1 Give written safety instructions for children, food and pets.
+f Restaurants, hostels, offices and housing societies.
+l pest,shop
+x Spraying near food or children ; Working without a mask and gloves ; Guaranteeing "forever" results
+g Termite work for builders and hospital contracts.
+
+# roservice | RO water purifier sales and service | repair
+m full,side | p field | h 20-50 | s 5 | r 1 | k hands,selling | w village
+c 25000-150000 | i 18000-65000
+d Install and service water purifiers and sell filter changes on a yearly plan.
+y Every purifier needs new filters each year, so 300 customers give steady income.
+b Tools and TDS meter=6000; First filters and parts=16000; Two units for sale=11000
+u service | 650 | 330 | 90 | 5000
+1 Train with a dealer for a month.
+1 Give every customer a sticker with the next service date and your number.
+1 Test the water in front of the customer. Do not sell an RO where simple filtering is enough.
+1 Offer a yearly plan with two visits and filters.
+f Housing societies, small clinics and shops selling purifiers.
+l shop,gst
+x Frightening people with fake water tests ; Cheap copied filters ; Forgetting renewal dates
+g Commercial RO, softeners and tank cleaning.
+
+# interior | Interior design and home set-up | repair
+m full,side | p field,home | h 20-55 | s 12 | r 2 | k creative,people,money | w -
+c 40000-300000 | i 30000-200000
+d Plan and deliver kitchens, wardrobes, lighting and full home interiors through trusted workers.
+y New flats need everything at once, and buyers want one person who answers the phone.
+b Design software and course=25000; Material samples=10000; Portfolio shoot and website=15000
+u project | 65000 | 21000 | 1.6 | 16000
+1 Learn space planning and costing. Good taste alone does not make a profit.
+1 Finish one room for a friend at cost and photograph it well.
+1 Give a drawing, a material list with brands and a payment schedule.
+1 Keep three carpenters, two electricians and one painter you can rely on.
+f Property brokers and flat owners' groups in newly finished buildings.
+l contract,gst,labour
+x Quoting without a site measurement ; Running one job on another client's money ; Verbal changes
+g A design studio, modular factory tie-up and offices.
+
+# vending | Vending machines and office pantry | retail
+m side,full | p field | h 8-30 | s 8 | r 2 | k people,money | w -
+c 120000-1000000 | i 8000-80000
+d Place snack, coffee or sanitary product machines in offices, gyms, hostels and hospitals.
+y Machines sell at midnight without staff. Only the right location makes money.
+b Snack vending machine=135000; First stock=12000; Transport and set-up=8000; UPI and SIM plan=5000
+u item | 38 | 24 | 1250 | 5000
+1 Look for a building with 150 or more people and no shop inside.
+1 Sign a one-year agreement on rent or share, power and safety.
+1 Start with one machine and track sales by slot each week.
+1 Refill twice a week and remove slow items.
+f Factory HR teams, hostels, gyms and hospitals.
+l fssai,contract,gst
+x Buying five machines on a seller's income promise ; Breakdown with no service ; Expired snacks
+g Five to ten machines on one refill route.
+
+# physio | Physiotherapy clinic and home visits | care
+m full,side | p field,shop | h 15-50 | s 5 | r 1 | k care,hands | w -
+c 40000-600000 | i 25000-120000
+d Treat pain, injury and recovery after surgery at home or in a small clinic. Only for qualified physiotherapists.
+y Desk work, sports and an ageing population bring steady demand, and home visits need little capital.
+b Portable machines=32000; Treatment table and bands=15000; Website, cards and records=5000
+u session | 550 | 90 | 105 | 8000
+1 Complete your degree and state registration.
+1 Begin with home visits within 5 km.
+1 Write a plan with number of sessions and home exercises.
+1 Track pain and movement so that families see progress.
+f Orthopaedic doctors, gyms, sports clubs and senior citizen groups.
+l clinic,contract
+x Treating without registration ; Paying doctors for referrals ; Endless sessions with no goal
+g A clinic with two therapists and corporate posture programmes.
+
+# farmstay | Farm stay and weekend picnic spot | farm
+m side,full | p farm | h 12-45 | s 14 | r 2 | k people,farming,cooking | w village,homemaker
+c 200000-2000000 | i 15000-150000
+d Host city families on your farm for a day or a night with local food, bullock cart rides and farm work.
+y City parents want children to see real farms. You earn from land you already own.
+b Clean toilets and water=90000; Two simple rooms or tents=130000; Seating, shade and lights=35000; Signs, photos and registration=15000
+u guest | 1100 | 480 | 75 | 14000
+1 Start with day visits at weekends. Build rooms only after steady demand.
+1 Make toilets, drinking water and safety better than guests expect.
+1 Plan the day: welcome drink, farm walk, lunch, activity and tea.
+1 Ask the tourism or agriculture department about agri-tourism registration.
+f Schools, office teams and family groups within two hours by road.
+l tourism,fssai,police
+x Building costly cottages first ; Open wells and animals without safety ; Loud parties that upset the village
+g Festivals, workshops and farm products sold to guests.

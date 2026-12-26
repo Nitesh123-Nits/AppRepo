@@ -1,0 +1,407 @@
+# tiffin
+1 Week 1-2 | Interview 20 people in one area. Cook the seven-day menu at home twice and write the cost of each meal. Apply for FSSAI registration.
+1 Week 3-4 | Sell a paid three-day trial to 10 people. Fix delivery time within 15 minutes and learn who leaves food uneaten.
+1 Week 5-8 | Move to monthly plans paid in advance. Reach 25 tiffins and buy grain and oil for the whole month.
+1 Week 9-12 | Reach 40 tiffins, hire a part-time helper and stop any item that costs above 60% of its price.
+p One meal=₹70-90; Two meals a day, monthly=₹3,600-4,500; Trial, 3 days=₹210; Sunday special=₹120
+s Namaste! I cook fresh home food for people in [area]: 4 roti, sabzi, dal, rice and salad for ₹80, delivered by 1 pm. Would you like a 3-day trial for ₹210? This week's menu is below.
+b Tiffin boxes from a steel utensil wholesaler; grain and oil from the wholesale market once a month; vegetables from the mandi twice a week.
+q What if someone cancels in the middle of the month? | Adjust the remaining days next month instead of returning cash. Say this before they join.
+q Can I deliver without a vehicle? | Yes. Begin within one kilometre or pay a student ₹5 to ₹8 a tiffin.
+q How do I handle different tastes? | Keep spice at medium and offer one extra: pickle, chutney or green chilli. Do not cook separate meals.
+
+# pickle
+1 Week 1-2 | Choose two family recipes. Make 5 kg of each, note the exact weight of every ingredient and give 30 tasting cups.
+1 Week 3-4 | Get FSSAI registration, design a simple label and sell the first 40 jars at full price.
+1 Week 5-8 | Place jars with five kirana shops on commission and collect feedback on oil, salt and heat.
+1 Week 9-12 | Make a festival gift box of three jars and take orders from offices and relatives in other cities.
+p 250 g jar=₹120-150; 500 g jar=₹200-260; Gift box of three=₹499-599; Bulk per kg=₹350-420
+s Hello! I make small batches of [mango] pickle from my grandmother's recipe, with no added colour. A 500 g jar is ₹220. The next batch is ready on [date], only 40 jars. Shall I keep one for you?
+b Fruit directly from farmers in season; whole spices from the wholesale spice market; glass jars from a packaging trader in boxes of 48.
+q How long does it last? | Properly dried pickle under oil often keeps for months, but get a shelf-life test before you print a date.
+q Glass or plastic? | Glass looks better and is safer for oil and acid. Use food-grade pouches for courier.
+q How do I send jars by courier? | Seal with an inner lid, tape, bubble wrap and a carton with 3 cm of space on each side. Test by dropping it.
+
+# homebaker
+1 Week 1-2 | Bake the same vanilla and chocolate sponge five times until it is perfect. Learn smooth cream finishing.
+1 Week 3-4 | Make ten cakes for friends at cost. Photograph near a window and ask for written reviews.
+1 Week 5-8 | Publish a price list with six designs. Take 50% advance and deliver two to three cakes a week.
+1 Week 9-12 | Add brownies and dry cakes that use quiet weekdays, and raise prices 10% for custom work.
+p Half kg cake=₹450-600; 1 kg cake=₹850-1,200; Theme cake per kg=₹1,400-2,200; Brownie box of 6=₹350
+s Hi! I bake fresh eggless cakes at home in [area]. Half kg starts at ₹450 with free name writing. I need two days' notice. May I share my designs?
+b Whipping cream, premix and boxes from a bakery supply shop; fresh fruit locally; fondant and colours only from food-grade brands.
+q My cake melts on the way. | Chill it for four hours, use a rigid box, drive with AC in summer and refuse long bike trips for tall cakes.
+q How do I price a design? | Ingredients, box, gas and delivery, plus your hours at a fair rate. A three-hour design cannot cost the same as a simple one.
+q Do I need a shop? | No. FSSAI registration covers a home kitchen, but check your society and local rules.
+
+# chaat
+1 Week 1-2 | Count people at three spots from 5 to 9 pm. Practise one item until strangers praise it.
+1 Week 3-4 | Rent a cart for a month instead of buying. Track plates sold, waste and rain days.
+1 Week 5-8 | Buy your cart if you sell 60 plates a day. Apply for a vending certificate and a SVANidhi loan.
+1 Week 9-12 | Add one premium plate and one combo. Take party orders at ₹60 to ₹100 a guest.
+p Regular plate=₹30-50; Premium plate=₹60-80; Family pack=₹150; Party, per guest=₹60-100
+s We are at [spot] every evening from 5 pm. Clean RO water, fresh chutney made daily. Show this message for one free extra puri. For parties, call [number].
+b Flour, oil and masala from the wholesale market; disposable plates in cartons; ice and water only from safe sources.
+q What if officials remove my cart? | Carry your certificate or application receipt, keep the footpath clear and join the local vendors' association.
+q How do I keep quality with a helper? | Pre-measure masala and chutney in packets each morning.
+q What about rain? | Fix a covered back-up spot and take home orders on WhatsApp.
+
+# tea
+1 Week 1-2 | Sit near three possible spots and count tea drinkers by hour. Fix your recipe by weight and minutes.
+1 Week 3-4 | Open with tea, coffee and biscuits only. Give free cups to 30 shops on the first morning.
+1 Week 5-8 | Start flask delivery to offices on a monthly bill. Add one hot snack for 5 to 7 pm.
+1 Week 9-12 | Measure milk, sugar and gas per 100 cups. Cut waste, then decide on a helper.
+p Cutting chai=₹10; Special chai=₹15-20; Office flask, 10 cups=₹120; Bun maska=₹30
+s Good morning! We deliver hot ginger tea in a flask to offices in [building]. Ten cups for ₹120, at 11 am and 4 pm. Can I send a free flask today so your team can taste it?
+b Tea dust from a tea trader in 5 kg packs; milk directly from a dairy outlet; paper cups in cartons.
+q Is the margin really good? | Yes per cup, but rent decides everything. Keep rent below 15% of sales.
+q Should I buy a tea franchise? | Try your own stall first. A franchise brings a name, not footfall.
+q How do I stop udhaar? | Use a prepaid card: pay for 20 cups, get 22.
+
+# kirana
+1 Week 1-2 | List all shops within 500 metres with their timing, prices and missing items. Ask 30 families what they travel to buy.
+1 Week 3-4 | Agree rent, buy fast-moving stock worth ₹1.5 lakh and keep ₹50,000 as reserve.
+1 Week 5-8 | Collect 200 WhatsApp numbers with a small opening offer. Deliver orders above ₹300 free.
+1 Week 9-12 | Remove items that did not sell in 45 days. Add milk, bread and eggs for daily visits.
+p Staples margin=3-8%; Packaged food margin=8-15%; Loose spices and dry fruit margin=15-30%; Home delivery=free above ₹300
+s Namaste! [Shop name] is now open near [landmark], 7 am to 10 pm. Send your list on WhatsApp and get delivery in 30 minutes. First order: 1 kg sugar at half price.
+b Compare the company distributor, the wholesale market and business-to-business apps for each item. No single source is cheapest for all.
+q How do I compete with 10-minute apps? | Open early, stock local brands, sell small loose quantities, give a human answer and take returns easily.
+q How much udhaar is safe? | Only for known families, with a limit, a written date and no new credit until the old amount is paid.
+q Do I need software? | A simple billing app is enough. It must show stock, expiry and dues.
+
+# resale
+1 Week 1-2 | Choose one category. Visit two wholesale markets and compare fabric, not only price. Buy 25 pieces.
+1 Week 3-4 | Hold a home preview for ten people. Note which colour and size sells first.
+1 Week 5-8 | Post one product each evening with price and size. Create a broadcast list with permission.
+1 Week 9-12 | Buy again only what sold within ten days. Clear the rest at cost and never repeat that design.
+p Cotton kurti=₹450-750; Kurta set=₹900-1,600; Saree=₹700-2,500; Courier=₹60-90
+s New cotton kurtis have come! Sizes M to XXL, ₹650 including delivery in [city]. Reply with the photo number and your size. I have only two pieces in each size.
+b Surat for sarees and dress material, Jaipur for prints and cotton, Tiruppur for knitwear, Delhi's Gandhi Nagar for mixed wholesale. Visit first, order online later.
+q Someone wants to return after wearing it. | Print a clear rule: exchange within three days, tag attached, no cash refund on sale items.
+q Do I need GST? | Rules depend on where and how you sell. Sales to other states and marketplaces usually need it; check before listing.
+q How do I grow without stock? | Ask suppliers for ready photos and buy after the order, but check quality yourself first.
+
+# ecom
+1 Week 1-2 | Shortlist ten products. Work out profit after commission, shipping, ads and 15% returns. Keep the best two.
+1 Week 3-4 | Register for GST and the seller account. Order 30 samples, test for a week and take real photos.
+1 Week 5-8 | List with a precise title and five photos. Spend up to ₹200 a day on ads and stop words that do not sell.
+1 Week 9-12 | Read every return reason. Improve packing or description, then reorder 150 units if profit is real.
+p Selling price to aim for=3x the landed cost; Marketplace fees and shipping=25-40% of price; Returns to plan for=10-20%; Ad spend limit=10% of sales
+s Dear supplier, I sell [product] online. Please share your price for 100, 300 and 1,000 pieces with GST, packing size and weight, dispatch time and the policy for damaged pieces. Can you send two paid samples?
+b IndiaMART for finding makers, then a factory visit. Clusters: Moradabad for metal, Rajkot for kitchenware, Panipat for home textiles, Tiruppur for knitwear.
+q Which marketplace first? | Meesho for low prices, Flipkart and Amazon for branded and higher prices. Begin with one.
+q How do I handle fake returns? | Record a packing video, use tamper-proof tape and file claims within the time limit.
+q When should I start my own website? | After you know your repeat buyers. Until then the marketplace brings traffic you cannot afford.
+
+# freelancewriting
+1 Week 1-2 | Choose one industry and one format. Write three samples of the standard you want to be paid for.
+1 Week 3-4 | Send ten personal messages a day. Point out one specific improvement on each company's site.
+1 Week 5-8 | Take two small paid jobs, finish early and ask for a testimonial and one introduction.
+1 Week 9-12 | Offer a monthly plan of four articles. Raise your rate for every new client.
+p Blog, 1,000 words=₹1,500-4,000; Website page=₹2,000-5,000; Product description=₹80-200; Monthly plan=₹12,000-30,000
+s Hi [name], I read your page on [topic]. It does not answer [question], which buyers often ask. I write for [industry] companies and have drafted an opening paragraph below. Shall I send a price for the full page?
+b Free: company blogs in your niche, Google's helpful content guidance, style guides. Paid later: a grammar tool and one keyword tool.
+q Will AI end this work? | It has ended cheap generic articles. Interviews, original examples, fact checking and judgement are still paid for.
+q How do I avoid non-payment? | Take 50% first, send the final file after the balance, and stop work after one unpaid invoice.
+q My English is not perfect. | Write in Hindi or your own language. Good regional writers have less competition.
+
+# webdev
+1 Week 1-2 | Build a fast demo site for a clinic. Aim for loading in under two seconds on a phone.
+1 Week 3-4 | List 50 clinics or schools with poor sites. Record a one-minute video for ten of them showing three problems.
+1 Week 5-8 | Close the first two projects with 50% advance and written scope. Launch each within 14 days.
+1 Week 9-12 | Sell yearly care plans to all clients. Turn your two sites into short case studies.
+p One-page site=₹8,000-12,000; Five-page site=₹15,000-30,000; Online store=₹35,000-80,000; Yearly care=₹5,000-12,000
+s Dr [name], I searched for a dentist in [area]. Your clinic has good reviews, but the website does not open properly on a phone. I made a sample home page for you: [link]. If you like it, the full site is ₹18,000, ready in two weeks.
+b Free: MDN, web.dev and WordPress documentation. Buy the domain in the client's own name and account.
+q The client keeps asking for changes. | Write two rounds of changes in the scope. After that charge per hour.
+q Who writes the text? | You do, after a 30-minute interview. Waiting for the client's content delays most projects.
+q WordPress, a builder or code? | Use what the client can update. Speed, contact buttons and local search matter more than the tool.
+
+# aiautomation
+1 Week 1-2 | Pick one trade. Sit with an owner for two hours and list every repeated task with minutes spent.
+1 Week 3-4 | Automate one task end to end, with a person approving each message. Measure time saved.
+1 Week 5-8 | Show the two-minute demo to 30 similar owners. Sell the same set-up to three.
+1 Week 9-12 | Package it: fixed price, fixed steps, monthly support. Write down what data you store and who can see it.
+p Process check=₹3,000-5,000; One workflow=₹15,000-35,000; WhatsApp enquiry assistant=₹20,000-50,000; Monthly support=₹3,000-8,000
+s Hello [name], your clinic misses calls after 8 pm. I set up a WhatsApp assistant that answers timings, fees and location and books a slot, while your staff see every chat. May I show you a two-minute demo?
+b Free: n8n and Make documentation, WhatsApp Business Platform documentation. Use the official WhatsApp API, not unofficial senders, which can get a number banned.
+q What if the AI gives a wrong answer? | Limit it to approved answers, pass anything else to a person and never let it give medical, legal or money advice.
+q What do I need to know about privacy? | Collect only what is needed, tell customers, delete on request and follow the Digital Personal Data Protection law.
+q Do I need to code? | Not for the first jobs, but knowing APIs lets you charge more and fix failures.
+
+# digitalmarketing
+1 Week 1-2 | Learn Google Business Profile and one ad platform. Spend ₹2,000 on a real test and write down cost per enquiry.
+1 Week 3-4 | Fix one local listing free: photos, categories, 10 new reviews. Record calls before and after.
+1 Week 5-8 | Offer the same result to 40 businesses of that type. Sign two monthly clients.
+1 Week 9-12 | Send a one-page report each month: money spent, enquiries, visits, sales. Remove clients who do not answer enquiries.
+p Listing set-up=₹3,000-6,000; Ads management, monthly=₹8,000-20,000; Social and ads=₹15,000-35,000; Landing page=₹6,000-12,000
+s Hi, I searched "[service] near me" in [area]. You appear eighth, though your rating is better than the first three. I can fix five things in your listing this week. May I send you the list?
+b Free: Google Skillshop, Meta Blueprint and HubSpot Academy courses with certificates.
+q Can I promise a number of leads? | Promise work and reporting, not sales. Share a range only after one month of data.
+q Who pays for ads? | The client, from their own card and account. Your fee is separate.
+q How do I show results? | Track calls and WhatsApp clicks, and ask the client weekly how many became customers.
+
+# socialmedia
+1 Week 1-2 | Run your own page on one topic for 14 days. Save screenshots of reach and messages.
+1 Week 3-4 | Offer a 30-day paid pilot to one cafe or salon at a low price.
+1 Week 5-8 | Shoot a month of content in one morning. Reply to messages within two hours.
+1 Week 9-12 | Use the pilot's results to sign three more clients on yearly terms.
+p Starter, 8 posts=₹5,000-7,000; Standard, 12 posts and 8 reels=₹9,000-15,000; Shoot day=₹3,000-5,000; Festival pack=₹2,500
+s Hi! I love your [dish] and see that your last post was in [month]. I manage Instagram for local businesses: 12 posts, 8 reels and message replies for ₹9,000 a month. Can we try one month?
+b Free: Canva templates, Meta Business Suite for scheduling, the platform's own music library for business accounts.
+q The client wants followers. | Explain that 500 nearby people are worth more than 50,000 strangers. Report enquiries.
+q What about music copyright? | Business accounts must use licensed music. Popular film songs can get the video removed.
+q How many clients can one person handle? | About five with a shoot day system. After that hire an editor.
+
+# youtube
+1 Week 1-2 | List 50 video ideas from questions people type into search. Record three to learn sound and light.
+1 Week 3-6 | Publish one video a week. Write the title before you record.
+1 Week 7-12 | Study where viewers leave. Cut the introduction and get to the answer in 20 seconds.
+1 Month 4-12 | Keep the weekly rhythm. Add one small product or service and mention it only where it helps.
+p Ad income per 1,000 views=₹20-150 by topic; Small sponsor=₹3,000-15,000; Affiliate sale=2-8% commission; Own workshop=₹299-999
+s Hello [brand], my channel helps [audience] with [topic]. My last ten videos average [number] views, mostly from [states]. I would like to make an honest review of [product]. Here is my rate card.
+b Free: YouTube Creators channel, YouTube Audio Library, DaVinci Resolve. Buy a ₹1,500 microphone before a better camera.
+q When does money start? | You must first meet the platform's current subscriber and watch-time rules. Many good channels take a year.
+q Hindi or English? | The language you think in. A clear niche in a regional language often grows faster.
+q Can I use film clips? | Avoid it. Use your own footage, licensed stock or public domain material.
+
+# ebook
+1 Week 1-2 | Write down ten questions people ask you. Ask 15 people which one they would pay to solve.
+1 Week 3-4 | Make a short product: 20 pages, 5 templates or one worksheet set. Get three people to use it.
+1 Week 5-8 | Give one part free on social media. Sell the rest at a launch price to the first 50 buyers.
+1 Week 9-12 | Improve with buyer questions, raise the price and create a second product for the same people.
+p Template or checklist=₹99-199; Guide=₹199-499; Bundle of three=₹599-999; Guide with a live call=₹1,499
+s I made a [resume kit] for [freshers in commerce]: 5 formats, 60 ready lines and an interview checklist. It is ₹149 this week. Here is one page free. Tell me if it helps.
+b Free: Canva or LibreOffice for layout. Sell through a payment page or digital store that delivers the file automatically.
+q People will copy my file. | Some will. Add the buyer's email on each page and keep improving. Most people pay for convenience and updates.
+q What about GST? | Digital products sold online can bring GST duties earlier than you expect. Ask a CA as sales grow.
+q I have no audience. | Work with someone who has one. Offer 40% on each sale.
+
+# onlinecourse
+1 Week 1-2 | Teach a free one-hour class. Ask what people want to be able to do after a month.
+1 Week 3-4 | Sell ten seats for a four-week live batch before you prepare week three.
+1 Week 5-8 | Teach, record and note every doubt. Give one small task after each class.
+1 Week 9-12 | Collect results and testimonials with permission. Repeat with a higher price and 20 seats.
+p Trial workshop=₹99-299; Four-week batch=₹1,500-4,000; One-to-one hour=₹500-1,500; Recorded version=₹999-2,499
+s I am starting a 4-week spoken English batch for working people: Monday, Wednesday and Friday, 9 pm, only 12 seats, ₹1,800. Come to a free class this Sunday at 11 am. Reply YES for the link.
+b Free: Google Meet for short classes, OBS for recording. Pay for a class tool only after the first full batch.
+q Students stop coming in week three. | Send a reminder two hours before, begin with a five-minute win and call absent students.
+q Should I refund? | Offer a full refund within the first two classes. It increases trust and sales.
+q Can I issue a certificate? | Yes, a completion certificate in your own name. Do not suggest it is a government or university one.
+
+# bookkeeping
+1 Week 1-2 | Practise with sample data: purchase, sale, bank match and a GST summary. Learn the due dates.
+1 Week 3-4 | Meet three CAs and offer to take their data entry overflow.
+1 Week 5-8 | Sign five shops from one market on a fixed monthly fee. Collect bills every Saturday.
+1 Week 9-12 | Create a checklist per client. Add payroll or stock reports for a higher fee.
+p Up to 50 bills a month=₹1,500-2,500; Up to 200 bills=₹3,000-5,000; Payroll, per employee=₹80-150; Old-year clean-up=₹8,000-25,000
+s Namaste [name], late GST filing costs you a fee and blocks your buyer's credit. I collect your bills every Saturday and keep everything ready for filing by the due date, for ₹2,500 a month. Can I look at last month's file free?
+b Free: GST portal tutorials, accounting software documentation and ICAI's public guides.
+q Can I sign returns or audits? | Clients approve their own returns. Audits and certificates need a CA. Be clear about this.
+q How do I stay safe with passwords? | Ask for a separate user login, never share OTPs on groups and use a password manager.
+q What if the client hides sales? | Refuse in writing. You can be held responsible for knowingly false records.
+
+# csc
+1 Week 1-2 | Finish the entrepreneur certificate and apply on the official portal. Practise ten common forms.
+1 Week 3-4 | Open near the panchayat or bank. Display a printed rate list in the local language.
+1 Week 5-8 | Hold a camp day each week: pension, PAN, ration card, exam forms.
+1 Week 9-12 | Add banking, insurance and printing. Note which service earns the most per hour.
+p Form filling=₹30-100; Print and scan=₹5-20; PAN application help=government fee plus small charge; Resume and exam form=₹50-150
+s Need PAN, pension, exam form, bill payment or insurance? Visit [centre name] near [landmark], 9 am to 7 pm. Fixed government rates. Bring your Aadhaar and mobile phone.
+b Register only at csc.gov.in. No agent can sell or speed up a CSC ID.
+q How long does approval take? | It varies by district. Begin printing and form work while you wait.
+q Internet fails often. | Keep two connections and take documents for later submission with a receipt.
+q What are the biggest risks? | Misuse of biometrics and wrong entries. Let customers read the form before you submit it.
+
+# hometuition
+1 Week 1-2 | Choose classes and subjects. Prepare a 20-minute test for each and one good demo lesson.
+1 Week 3-4 | Give free demo classes in your building. Begin with four students.
+1 Week 5-8 | Send parents a short monthly note: what improved, what needs work, next plan.
+1 Week 9-12 | Fill two batches of six to eight. Start a waiting list and raise the fee for new students.
+p Primary, group=₹600-1,000 a month; Class 8-10 maths and science=₹1,200-2,500; One-to-one=₹3,000-7,000; Exam crash course=₹2,000-4,000
+s Hello! I teach maths and science for Classes 8 to 10 in [society], six students a batch, Monday to Friday, 5 to 6:30 pm. The first two classes are free, with a test to find weak areas. Would you like a seat?
+b Free: NCERT books and exemplar problems, DIKSHA and Khan Academy videos.
+q Parents delay fees. | Collect in the first week. Give a small discount for paying three months together.
+q One child disturbs the batch. | Move the seat, speak privately, then to parents. Do not shame a child in front of others.
+q Can school teachers do this? | Many school and government rules forbid it. Check yours first.
+
+# library
+1 Week 1-3 | Visit eight study rooms and count full seats at 10 am and 8 pm. Collect 30 pre-bookings with a small token.
+1 Week 4-7 | Sign rent, fix power load, then furniture. Test light and noise at every desk.
+1 Week 8-10 | Open with shift plans and a clean silence rule. Give one free day to coaching students.
+1 Week 11-14 | Track renewals weekly. Call each student who did not renew and fix the reason.
+p Four-hour shift=₹500-800 a month; Full day=₹1,000-1,800; Reserved seat=₹300 extra; Locker=₹100
+s Preparing for an exam? [Name] Library near [landmark]: AC, Wi-Fi, silent hall, open 6 am to 11 pm. Monthly from ₹600. Come for a free day tomorrow.
+b Buy used office chairs from liquidators, ply desks from a local carpenter, and an inverter sized by an electrician.
+q How many seats do I need? | Work out rent plus power plus staff, then divide by the fee. Many rooms need 60% full to break even.
+q Summer power bills are high. | Use inverter ACs, thick curtains and seat zones so that half the hall can stay off.
+q How do I keep girls safe? | Good light at the entrance, CCTV in common areas only, a visible contact number and strict entry records.
+
+# salon
+1 Week 1-3 | Finish training and practise each service on ten people. Time yourself.
+1 Week 4-5 | Open one chair at home with five services and printed prices.
+1 Week 6-9 | Keep a diary of every client and remind them after 25 days.
+1 Week 10-13 | Add bridal trial packages before the wedding season and a second chair if you are booked four days a week.
+p Threading=₹30-60; Haircut=₹150-400; Facial=₹500-1,500; Party make-up=₹1,500-3,500
+s Hi! I have opened a home salon for women in [area]. Clean tools, fresh towels, by appointment. This week: haircut with threading for ₹249. Which day suits you?
+b Buy from an authorised distributor and check the batch and expiry. Use disposable strips, sheets and blades.
+q A client got a rash. | Stop, wash with cool water, note the product and advise a doctor. Patch test next time.
+q How do I raise prices? | Announce one month ahead, improve one visible thing and keep old prices for prepaid packages.
+q Commission or salary for staff? | A basic salary plus a share above a target keeps both quality and energy.
+
+# mobilerepair
+1 Week 1-4 | Learn at an institute and open 20 dead phones. Master screens, batteries and charging ports.
+1 Week 5-6 | Set up a clean bench with good light. Buy parts for the ten most common models in your area.
+1 Week 7-10 | Offer pick-up to phone shops that do not repair. Give a written warranty card.
+1 Week 11-14 | Track parts that fail and change that supplier. Add laptop cleaning and upgrades.
+p Battery change=₹500-1,500; Screen change=₹1,200-6,000; Charging port=₹300-800; Water damage check=₹200
+s Broken screen or weak battery? [Shop] near [landmark] repairs most phones in one hour, with a 90-day written warranty. Send your model on WhatsApp for an exact price.
+b Parts from a city wholesale market or a trusted online trade supplier. Grade the screen honestly: original, high-quality copy or basic.
+q A customer says I damaged the phone. | Check and note every function in front of them before opening it.
+q How do I protect their photos? | Do not ask for the PIN unless needed. Never browse. Repair in their view when you can.
+q Someone sells me a cheap phone. | Refuse without a bill and ID. Buying stolen phones is a crime.
+
+# homecleaning
+1 Week 1-2 | Clean three homes yourself. Write the order of work and time for each room.
+1 Week 3-4 | Rent machines for the first jobs. Take before-and-after photos with permission.
+1 Week 5-8 | Hire two verified workers and train with the checklist. You inspect each job.
+1 Week 9-12 | Win two monthly office contracts so that weekdays are filled.
+p Kitchen deep clean=₹1,500-2,500; 2 BHK full=₹3,500-5,500; Sofa, per seat=₹250-400; Office, monthly=₹6,000-15,000
+s Moving in or moving out? We deep clean a 2 BHK in one day: kitchen, bathrooms, fans, windows. Trained team, own machines, ₹4,200. We return free if you are not satisfied. Shall I block a date?
+b Chemicals from a professional cleaning supplier with safety sheets. Never mix bleach and acid: the gas is poisonous.
+q Something breaks. | Photograph valuables before starting, keep a small damage fund and tell the client yourself.
+q Workers leave quickly. | Pay on time each week, give uniforms and add a bonus for no complaints.
+q How do I quote? | By visit or video. Dirt level matters more than square feet.
+
+# carwash
+1 Week 1-2 | Get written permission from one society. Wash ten cars free and ask for honest feedback.
+1 Week 3-4 | Sign 15 cars on monthly plans. Work 5:30 to 9 am.
+1 Week 5-8 | Reach 35 cars. Hire one helper and keep separate cloths for body, glass and wheels.
+1 Week 9-12 | Add interior cleaning on Sundays and approach the next society with a letter from the first.
+p Daily exterior, monthly=₹400-600; Plus weekly interior=₹700-1,000; One-time interior=₹600-1,200; Polish=₹1,000-2,000
+s Good morning! I clean cars in [society] every morning before 9 am using very little water. ₹500 a month, with one interior cleaning free this month. May I start with a free wash tomorrow?
+b Microfibre cloths, pH-neutral shampoo and spray bottles from a car care wholesaler. Wash cloths daily.
+q The owner blames me for a scratch. | Photograph all four sides on day one and send the photos to the owner.
+q The society already has cleaners. | Offer what they do not: interior, bikes, polishing or fixed timing.
+q Can I do this with a job? | Yes, if you finish by 9 am. A helper covers the days you cannot come.
+
+# photography
+1 Week 1-4 | Assist at two weddings. Learn light, order of events and how families behave.
+1 Week 5-6 | Shoot three free sessions for a portfolio: a baby, a product set and a couple.
+1 Week 7-10 | Sell short shoots for ₹3,000 to ₹8,000. Deliver in five days.
+1 Week 11-14 | Tie up with two make-up artists and one decorator. Take your first full event with a second shooter.
+p Baby or couple shoot=₹4,000-10,000; Product photos, each=₹100-400; Event, per day=₹12,000-35,000; Wedding, full=₹50,000-2,00,000
+s Hi! I photograph babies at home in [city] with natural light. A one-hour session with 20 edited photos is ₹4,500. I bring simple props and work around the nap. Shall I send a sample album?
+b Buy a used camera from a trusted shop with a shutter count check. Rent costly lenses until you use them monthly.
+q What if a card fails? | Shoot on two cards, copy the same night to two drives and never format before delivery.
+q The client wants all raw files. | Say in the contract what is included. Offer raw files for a separate price.
+q How do I get paid on time? | 30% to book, 60% on the day, 10% on delivery.
+
+# homestay
+1 Week 1-3 | Check state registration and society rules. Repair the bathroom, mattress, light and lock first.
+1 Week 4-5 | Invite two friends to stay and write every complaint.
+1 Week 6-9 | List with 15 honest photos and an opening price. Reply within an hour.
+1 Week 10-14 | Collect ten reviews. Raise weekend prices and offer one paid local experience.
+p Room, weekday=₹1,200-2,000; Room, weekend=₹1,800-3,500; Home meal=₹200-350; Local walk=₹300-600
+s Thank you for booking! We are 200 metres from [landmark]. Please share your arrival time and ID. Dinner today is [menu], ₹250. Do you need a taxi from the station? We know a reliable driver.
+b White cotton sheets, two sets per bed, from a hotel linen wholesaler. Fix good Wi-Fi before decoration.
+q Do I need a commercial licence? | Many states treat a registered homestay as residential within a room limit. Read your own state's rule.
+q What about difficult guests? | Clear house rules in the listing, ID at the door, and one calm warning.
+q Foreign guests? | You must report their stay through Form C within the required time.
+
+# tailoring
+1 Week 1-4 | Practise ten blouses on old cloth. Learn padding, neck shapes and fitting correction.
+1 Week 5-6 | Open with alterations at home. They bring people daily.
+1 Week 7-10 | Give every order a slip with measurement, design photo, date and advance.
+1 Week 11-14 | Take one bulk order, such as 30 uniforms, and hire a helper for buttons and hems.
+p Alteration=₹50-200; Simple blouse=₹300-500; Designer blouse=₹900-2,500; Suit=₹450-900
+s Hello! I stitch blouses and suits in [area]. A simple blouse is ₹350, ready in five days, with one free alteration. Bring a well-fitting blouse for measurement. Shall I book you before the wedding rush?
+b Thread, lining and hooks from a tailoring material wholesaler. Get the machine serviced every three months.
+q The blouse does not fit. | Correct it once free. Keep extra margin in the seams for this.
+q How do I avoid the festival rush? | Stop simple orders 15 days before Diwali and add an urgent charge.
+q Can I get government help? | Tailors are covered under PM Vishwakarma. It offers training, a toolkit and low-interest loans.
+
+# candle
+1 Week 1-2 | Test three waxes, wicks and jar sizes. Burn each for its full life and note soot and heat.
+1 Week 3-4 | Settle on three scents. Take good photos and sell 30 pieces to friends at full price.
+1 Week 5-8 | Send sample kits to ten companies, yoga studios and gift shops.
+1 Week 9-12 | Sell at one exhibition. Start Diwali or wedding orders 90 days in advance.
+p Tealights, set of 6=₹120-180; Jar candle=₹249-499; Gift box=₹599-1,200; Corporate, 100+ boxes=₹350-700 each
+s Dear [name], we make hand-poured candles in [city]. For Diwali we can print your company name on a gift box of two jars and a card, from ₹449 for 50 boxes or more. May I send a sample to your office?
+b Wax and fragrance oil from a specialist supplier; ask for safety sheets. Jars must be heat-safe glass.
+q The top becomes uneven. | Pour cooler, warm the jar slightly and top up with a second thin pour.
+q Is it safe to make at home? | Use a double boiler, a thermometer, a clear table and a dry powder extinguisher. Never pour water on burning wax.
+q Sales stop after Diwali. | Sell wedding favours, birthdays, hotel supply and workshops.
+
+# mushroom
+1 Week 1-2 | Take the KVK course. Meet three buyers and note the daily quantity they need.
+1 Week 3-4 | Prepare a clean dark room. Start 25 oyster bags with certified spawn.
+1 Week 5-8 | First flush. Record yield per bag, temperature and spoiled bags.
+1 Week 9-12 | Start 25 bags each week so that you harvest all month. Dry the surplus.
+p Fresh oyster, retail=₹200-300 a kg; To restaurants=₹140-200; Dried oyster=₹700-1,200 a kg; Ready-to-grow kit=₹199-349
+s Chef, I grow fresh oyster mushrooms in [area] and deliver on the morning of harvest. Can I leave a half-kilo sample today? The regular price is ₹170 a kilo, minimum 3 kg, twice a week.
+b Spawn from an agricultural university, KVK or a trusted lab, no older than a month. Clean, dry straw from the new crop.
+q Green patches appear. | It is mould. Remove the bag at once, clean the room and boil straw longer next time.
+q Is summer possible? | Grow milky mushroom in heat and oyster in cooler months instead of paying for AC.
+q A company offers buy-back at a high price. | Ask to speak to ten growers paid in the last three months. Most such offers are for selling kits.
+
+# dairyfarm
+1 Month 1 | Work at a farm for 15 days. Count fodder land, water and milk buyers within 10 km.
+1 Month 2-3 | Build a dry, airy shed. Sow green fodder before you buy animals.
+1 Month 4-6 | Buy two or three animals in milk after a vet check. Sell directly to 20 homes.
+1 Month 7-12 | Buy the next two so that calving is spread out. Start curd and ghee with extra milk.
+p Collection centre=₹38-50 a litre; Direct to homes=₹60-80; Paneer=₹380-480 a kg; Dung manure=₹1-3 a kg
+s Fresh cow milk from our farm in [village], delivered by 7 am in clean bottles, ₹65 a litre. You can visit the farm any Sunday. Shall I send one litre tomorrow to try?
+b Buy from farmers you can revisit, not only from fairs. Watch two milkings yourself before paying.
+q Which animal is best? | Crossbred cows for volume, buffalo for fat, local breeds for heat and lower care. Choose for your climate and buyers.
+q What kills profit? | Bought feed, repeat breeding and mastitis. Keep a record for every animal.
+q Is a loan wise? | Start with animals you can pay for. Take a loan only after six months of written accounts.
+
+# goat
+1 Month 1-2 | Train at KVK. Build a raised, dry shed and plant fodder trees.
+1 Month 3 | Buy ten healthy females and one unrelated male from two farms. Keep them apart for 21 days.
+1 Month 4-8 | Vaccinate, deworm and tag. Record kidding, weight and deaths.
+1 Month 9-14 | Sell males by live weight before festivals. Keep the best females.
+p Live weight=₹350-550 a kg; Breeding female=₹8,000-18,000; Festival male=₹15,000-50,000; Manure=₹2-4 a kg
+s Healthy [breed] goats for sale at our farm in [village]. Vaccinated, weight shown on a scale in front of you, ₹450 a kilo. Bookings for Bakrid are open with a small advance.
+b Buy from farms that show vaccination and kidding records. Avoid the cheapest animals from a fair.
+q How many do I need for a living? | Usually 50 or more breeding females with your own fodder. Ten is for learning.
+q Kids die in winter. | Keep the floor dry, give first milk within an hour and block cold wind at floor level.
+q Can I leave them with a worker? | Not in the first year. Most losses come from poor daily attention.
+
+# solar
+1 Month 1 | Take a certified installer course. Study five electricity bills and learn to size a system.
+1 Month 2-3 | Work with an established vendor on ten rooftops. Learn structure, earthing and paperwork.
+1 Month 4-5 | Sell on commission to homes with high bills. Give a one-page saving estimate.
+1 Month 6-12 | Register as a vendor with the power company. Offer a yearly cleaning and check-up plan.
+p 1 kW home system=₹55,000-75,000 before subsidy; 3 kW=₹1.6-2.1 lakh before subsidy; Cleaning visit=₹500-1,000; Yearly plan=₹2,000-4,000
+s Namaste! Your bill of ₹3,500 can fall sharply with a 3 kW rooftop system. I will check your roof and shade free and give a written estimate with the government subsidy. Is Saturday morning fine?
+b Use panels on the approved government list for subsidy work, branded inverters and hot-dip galvanised structures.
+q How does the subsidy reach the customer? | It goes to the customer's bank account after inspection. Never promise a date.
+q Is it safe to work on roofs alone? | No. Always two people, a harness, and no work in rain or wind.
+q What about old buildings? | Get the roof strength checked. Refuse the job if it is weak.
+
+# export
+1 Month 1 | Choose one product. Find its HS code, buyer countries and food or safety rules.
+1 Month 2 | Get the IEC, open a current account and complete Udyam and GST. Prepare a two-page catalogue with real photos.
+1 Month 3-4 | Send ten small parcels to paid customers abroad. Learn packing, duty and delivery time.
+1 Month 5-8 | Meet buyers at a trade fair or through the export council. Take the first bulk order with 50% advance.
+p Small craft parcel=₹2,500-8,000; Sample kit=₹1,500 with courier; Bulk margin=10-25%; Agent commission=2-5%
+s Dear [name], we make [hand-block printed table linen] in [Jaipur]. Minimum order is 50 pieces with dispatch in 21 days. Attached are our catalogue, FOB prices and care details. May we send a paid sample set to your store?
+b Join the export promotion council for your product. Use a customs broker for the first three shipments.
+q How do I avoid payment fraud? | Take advance, use a letter of credit for big orders and buy cover from ECGC. Check any changed bank details by phone.
+q Do I need a big factory? | No. You can buy from makers and export, if quality control is yours.
+q Is GST charged on exports? | Exports are generally zero-rated with a proper undertaking or refund. Let a CA set it up.
+
+# insurance
+1 Week 1-2 | Complete the required training and exam. Read one term plan and one health plan fully.
+1 Week 3-4 | Review your own family's policies. Practise explaining waiting periods in one minute.
+1 Week 5-8 | Offer a free policy check to 30 people you know. Start with motor renewals.
+1 Week 9-12 | Keep a renewal calendar. Help with one claim from start to end.
+p Your income=commission from the insurer, never from the customer; Policy check=free; Motor renewal=small and quick; Health and term=larger, with renewals
+s Hi [name], I am now a certified insurance adviser. I am checking family policies free this month: what is covered, what is not, and whether you pay too much. It takes 15 minutes, and you need not buy anything. Is Sunday fine?
+b Official policy wordings on insurer websites, and IRDAI's consumer education pages.
+q A customer wants to hide diabetes on the form. | Refuse. The claim can be rejected and the family will suffer.
+q May I return part of my commission? | No. Giving rebates is not allowed under insurance law.
+q How do I talk to friends without losing them? | Offer the check once. If they say no, stop.
