@@ -463,3 +463,201 @@ y Several countries face worker shortages and have hiring agreements with India.
 a emigrate.gov.in, skillindiadigital.gov.in
 x Never travel for work on a tourist visa ; "Data entry" jobs in Southeast Asia have trapped Indians in cyber-crime camps
 g Permanent residence, or savings for a business at home.
+
+# je | Junior Engineer in government | engg | gov
+q dip | p 50000-70000 | l 80000-120000 | t 6-15
+d Supervise roads, buildings, power and water works in central and state departments.
+y One of the best jobs open to diploma holders, with field work and clear promotions.
+1 Diploma or degree in civil, electrical or mechanical engineering.
+1 Prepare for SSC JE, RRB JE and your state's JE exam together.
+1 Practise technical questions daily. They decide the rank.
+a ssc.gov.in, rrbapply.gov.in, state power and works departments
+x Site postings and contractor pressure ; Keep records honest and complete
+g Assistant and executive engineer.
+
+# forest | Forest guard and forest ranger | defence | gov
+q 12 | p 30000-60000 | l 48000-90000 | t 6-15
+d Protect forests and wildlife, stop illegal cutting and work with villages.
+y Suits people who love the outdoors. Fitness matters as much as the written test.
+1 Forest guard usually needs Class 12. Ranger needs a science or engineering degree.
+1 Build stamina for the long walking test, often 25 km for men and 14 km for women.
+1 Watch your state's forest department for notices.
+a State forest department and state selection boards
+x Remote postings, night duty and real danger ; Rules differ by state
+g Deputy ranger, ranger and assistant conservator.
+
+# rbi | RBI, NABARD and SEBI officer | bank | gov
+q grad | p 115000-150000 | l 190000-300000 | t 8-18
+d Regulate banks, markets and rural credit as a Grade A or Grade B officer.
+y Among the highest starting salaries in public service, with good housing and learning.
+1 Check the marks rule: RBI Grade B general asks for 60% in graduation.
+1 Study economics, finance, management and English writing.
+1 Clear two written phases and the interview.
+a opportunities.rbi.org.in, nabard.org, sebi.gov.in
+x Few seats and strong competition ; Transfers to regional offices
+g Manager, general manager and executive director.
+
+# court | Court staff and stenographer | gov | gov
+q 12 | p 32000-60000 | l 55000-90000 | t 6-15
+d Maintain case records, type orders and run courtrooms in district courts, High Courts and tribunals.
+y Fixed hours and home-state posting. Shorthand skill cuts the competition sharply.
+1 Learn shorthand at 80 to 100 words a minute and typing. Allow six to nine months.
+1 Apply to SSC Stenographer, district courts and High Courts.
+1 A law degree by evening study opens higher posts.
+a ssc.gov.in, High Court websites
+x Skill tests fail many who pass the written exam ; Check the age limit for each court
+g Private secretary, court master or registrar.
+
+# postal | Gramin Dak Sevak and postal jobs | gov | gov
+q 10 | p 12000-20000 | l 18000-35000 | t 1-4
+d Deliver mail, run a village branch post office and offer savings and payment bank services.
+y No written exam: selection is on Class 10 marks. Duty is about four to five hours a day.
+1 Pass Class 10 with maths and English and know the local language.
+1 Learn basic computer use and cycling.
+1 Apply online when the cycle opens and choose nearby offices with care.
+a indiapostgdsonline.gov.in
+x It is not a regular full-pay post at entry ; Nobody can change the merit list for money
+g Department exams to MTS, postman and postal assistant.
+
+# scientist | Scientist in ISRO, DRDO, CSIR or BARC | engg | gov
+q grad | p 95000-125000 | l 160000-260000 | t 8-24
+d Design satellites, defence systems, reactors and new materials.
+y Work on national projects with deep technical growth.
+1 Engineering or master's degree in science with strong marks.
+1 Prepare for GATE and each body's own test and interview.
+1 Know your final-year project inside out. Interviews go deep.
+a isro.gov.in, drdo.gov.in, barconlineexam.com
+x Few vacancies in some branches ; Long security and medical checks
+g Senior scientist and project director.
+
+# physiojob | Physiotherapist and allied health | health | private
+q 12 | p 18000-40000 | l 40000-120000 | t 54-60
+d Help patients recover movement in hospitals, sports teams and at home.
+y A growing field with the option of your own practice.
+1 Class 12 with biology, then the four-and-a-half-year BPT degree with internship.
+1 Choose a college attached to a busy hospital.
+1 Take short training in sports, neuro or cardiac care.
+a Hospital websites, state health recruitment
+x Entry pay is modest ; Check recognition of the college
+g Specialist, sports team physio or your own clinic.
+
+# foodtech | Food technologist and quality officer | engg | private
+q grad | p 22000-45000 | l 60000-150000 | t 3-12
+d Develop products, check safety and run lines in food, dairy and beverage plants.
+y Packaged food is growing, and every plant needs trained quality staff.
+1 B.Tech, B.Sc or diploma in food or dairy technology.
+1 Learn HACCP, FSSAI rules and lab testing.
+1 Look for food safety officer posts in state services.
+a Food company career pages, fssai.gov.in, state PSC
+x Shift duty in plants ; Never sign a false test report
+g Quality head, product developer or your own brand.
+
+# pharmajob | Pharma production, quality and research | health | private
+q grad | p 20000-40000 | l 60000-200000 | t 3-10
+d Make and test medicines and vaccines, or manage clinical trial and safety data.
+y India supplies medicines to the world. Hyderabad, Ahmedabad, Baddi and Pune hire regularly.
+1 B.Pharm, M.Sc or biotech degree.
+1 Learn good manufacturing practice and documentation.
+1 Consider drug safety and clinical research for office roles.
+a Company career pages, naukri.com
+x Shift work and strict rules ; Avoid costly clinical research courses that promise jobs
+g Plant quality head or regulatory affairs manager.
+
+# tester | Software tester and test automation | it | private
+q grad | p 22000-55000 | l 80000-250000 | t 4-9
+d Find problems before users do, by hand and with automated tests.
+y A practical way into IT. Purely manual testing is shrinking, so learn automation early.
+1 Learn test design, SQL and API testing.
+1 Learn one language and one automation tool.
+1 Test three public apps and write clear bug reports as your portfolio.
+a linkedin.com, naukri.com, company career pages
+x Institutes selling fake experience letters ; Staying only in manual testing
+g Automation lead, performance engineer or developer.
+
+# product | Product manager and business analyst | it | private
+q grad | p 50000-150000 | l 180000-500000 | t 6-24
+d Decide what a software product should do, and work with design, engineering and sales to deliver it.
+y Highly paid, but freshers rarely enter directly. Most move from engineering, support or analysis.
+1 Work two or three years close to customers or data.
+1 Write case studies: a problem, what you learned, what changed.
+1 Volunteer for product tasks in your present company first.
+a linkedin.com, startup career pages
+x Certificates alone do not get this job ; Long hours of meetings
+g Senior product manager, director or founder.
+
+# digimarketer | Digital marketing executive | creative | private
+q 12 | p 16000-35000 | l 50000-180000 | t 2-6
+d Run search ads, social media, email and website content for companies.
+y Openings in every city. Results are measured, so good work is noticed quickly.
+1 Take free certificates from Google and Meta.
+1 Run a small real campaign with ₹2,000 and note cost per enquiry.
+1 Learn analytics and writing. AI tools handle routine work.
+a linkedin.com, local agencies, naukri.com
+x Institutes with "100% placement" claims ; Agencies that buy fake followers
+g Performance lead, marketing head or your own agency.
+
+# finanalyst | Financial analyst and investment jobs | finance | private
+q grad | p 40000-120000 | l 150000-600000 | t 12-36
+d Study companies, build models and support decisions in banks, funds and corporate finance.
+y Strong pay in Mumbai, Bengaluru and Gurugram. Global back offices hire many analysts.
+1 Commerce, engineering or economics degree plus advanced Excel.
+1 Study for CFA or an MBA in finance if you want front-office roles.
+1 Write three short company reports as samples.
+a linkedin.com, bank and fund career pages
+x Costly courses with weak placement ; Long hours
+g Portfolio manager, CFO or adviser.
+
+# merchantnavy | Merchant navy | transport | private
+q 10 | p 25000-90000 | l 150000-600000 | t 6-48
+d Work on cargo ships as a rating, deck officer or marine engineer.
+y Tax rules and dollar pay can make it very rewarding, but you spend months away from home.
+1 Class 10 for GP Rating. Class 12 science for officer courses through IMU-CET.
+1 Join only institutes approved by the Directorate General of Shipping.
+1 Pass the medical and eyesight tests before paying fees.
+a dgshipping.gov.in, imu.edu.in
+x Fake joining letters are common. Use only licensed recruiting agents ; Months at sea are hard on families
+g Captain, chief engineer or shore management.
+
+# pilot | Commercial pilot | transport | private
+q 12 | p 150000-300000 | l 400000-900000 | t 20-36
+d Fly passenger or cargo aircraft for an airline.
+y Airlines have large orders, but training is very costly and hiring comes in waves.
+1 Class 12 with physics and maths. Get the DGCA Class 1 medical before spending anything.
+1 Complete 200 flying hours and DGCA exams, or join an airline cadet programme.
+1 Budget for the type rating too.
+a dgca.gov.in, airline cadet pages
+x Total cost is often ₹50 lakh to ₹1 crore ; Waiting months without a job after training
+g Captain and trainer.
+
+# beautician | Beautician, hair stylist and spa therapist | trade | trade
+q b10 | p 12000-28000 | l 30000-90000 | t 3-9
+d Work in salons, hotels and film units with skills in hair, skin and make-up.
+y Good stylists build personal clients and earn commission. Skill matters, not your marks.
+1 Take a recognised course with practice on real people.
+1 Work in a busy salon for two years.
+1 Specialise in hair colour, bridal or skin.
+a skillindiadigital.gov.in, salon chains
+x Long standing hours ; Read any training bond before signing
+g Senior stylist, trainer or your own salon.
+
+# cnc | CNC, robotics and factory automation operator | trade | trade
+q iti | p 18000-32000 | l 35000-90000 | t 3-12
+d Set, run and repair computer-controlled machines and robots in modern factories.
+y Auto, electronics and defence plants cannot find enough skilled operators.
+1 ITI or diploma, then a CNC or mechatronics course at a government tool room.
+1 Learn to read drawings and measure accurately.
+1 Do an apprenticeship in a plant that uses recent machines.
+a msme.gov.in tool rooms, apprenticeshipindia.gov.in
+x Safety rules save fingers ; Avoid courses without machine time
+g Programmer, line in-charge or your own job shop.
+
+# semicon | Electronics and chip factory technician | trade | trade
+q iti | p 18000-35000 | l 40000-100000 | t 3-12
+d Assemble, test and maintain equipment in mobile, electronics and semiconductor plants.
+y New plants in Gujarat, Assam, Tamil Nadu, Karnataka and Uttar Pradesh are hiring technicians.
+1 ITI, diploma or B.Sc in electronics or a related trade.
+1 Take a short course on clean-room work and soldering standards.
+1 Apply directly to company pages and state skill missions.
+a Company career pages, skillindiadigital.gov.in
+x Shift work and living away from home ; Check who the employer is: the plant or a contractor
+g Process technician, shift lead or equipment engineer.

@@ -8,8 +8,23 @@ const Icons = (() => {
     transport: "M2 6h12v10H2zM14 10h4l4 3v3h-8M5.500 18.500a2 2 0 104 0 2 2 0 00-4 0zM15.500 18.500a2 2 0 104 0 2 2 0 00-4 0z", events: "M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M9 15l2 2 4-4", care: "M12 21C5 16 2 12 3 8c1-4 6-5 9-1 3-4 8-3 9 1 1 4-2 8-9 13zM12 10v5M9.500 12.500h5", money: "M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6",
     home: "M3 11l9-8 9 8M5 10v11h14V10", ideas: "M9 18h6M10 21h4M8 15a7 7 0 118 0v1H8z", jobs: "M3 8h18v12H3zM8 8V4h8v4M3 13h18", guide: "M4 4h7a1 1 0 011 1v16a3 3 0 00-3-2H4zM20 4h-7a1 1 0 00-1 1v16a3 3 0 013-2h5z", saved: "M6 3h12v18l-6-5-6 5z",
     back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", search: "M4 11a7 7 0 1014 0 7 7 0 00-14 0zM20 20l-4-4", share: "M12 15V3M8 7l4-4 4 4M5 12v9h14v-9", theme: "M12 3a9 9 0 100 18zM12 3a9 9 0 010 18", warn: "M12 3l10 18H2zM12 10v5M12 18v.500", out: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
+    tools: "M5 2h14v20H5zM8 5h8v4H8zM8.500 13v.500M12 13v.500M15.500 13v.500M8.500 17.500v.500M12 17.500v.500M15.500 17v1", copy: "M8 8h12v13H8zM16 8V3H4v13h4", plan: "M6 2h9l4 4v16H6zM9 11h7M9 15h7M9 7h3", percent: "M5 19L19 5M6 7a2 2 0 104 0 2 2 0 00-4 0zM14 17a2 2 0 104 0 2 2 0 00-4 0z", exit: "M10 4H4v16h6M9 12h11M16 8l4 4-4 4", tag: "M3 3h9l9 9-9 9-9-9zM8 8v.500", chat: "M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6", book: "M4 4h7a1 1 0 011 1v16a3 3 0 00-3-2H4zM20 4h-7a1 1 0 00-1 1v16a3 3 0 013-2h5z",
     gov: "M3 21h18M4 10h16L12 4zM6 10v8M10 10v8M14 10v8M18 10v8", bank: "M3 6h18v12H3zM9 12a3 3 0 106 0 3 3 0 00-6 0zM6 9v.500M18 15v.500", defence: "M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z", it: "M4 5h16v11H4zM9 20h6M12 16v4", finance: "M5 20V11M12 20V4M19 20v-6", office: "M5 21V3h9v18M14 9h5v12M8 7h3M8 11h3M8 15h3M3 21h18", engg: "M9 12a3 3 0 106 0 3 3 0 00-6 0zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3", hosp: "M3 18a9 9 0 0118 0zM2 21h20M12 9V6M10 6h4", creative: "M4 20l4-1L20 7l-3-3L5 16z",
   };
   P.edu = P.teach; P.health = P.care; P.trade = P.repair; P.agri = P.farm;
-  return n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+  const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+  // A painted bazaar street for the home banner: shop, tea umbrella, auto, laptop shop, tree, solar house, tractor.
+  const awn = (x, y, w, n) => Array.from({ length: n }, (_, i) => `<path d="M${x + i * w / n} ${y}h${w / n}l${(i - n / 2 + 1) * 1.500} 16a${w / n / 2} 7 0 01-${w / n} 0z" fill="${i % 2 ? "#fff" : "#16140d"}"/>`).join("");
+  const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#16140d"/><circle cx="${x}" cy="${y}" r="${r / 2.800}" fill="#fff"/>`;
+  icon.bazaar = `<svg class="bazaar" viewBox="0 0 980 104" fill="none" stroke="#16140d" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M-3000 101H4000"/>
+    <g><path d="M20 101V30h118v71" fill="#fff"/><path d="M30 14h98v16H30z" fill="#16140d"/>${awn(20, 32, 118, 8)}<path d="M34 101V72h40v29M84 62h42v22H84z"/><path d="M90 84v-9h8v9M104 84V72h8v12M116 84v-6h6v6" fill="#16140d"/></g>
+    <g><path d="M196 101V24M156 40a40 24 0 0180 0z" fill="#fff"/><path d="M182 40a14 24 0 0128 0z" fill="#16140d"/><path d="M160 66h72v24h-72z" fill="#fff"/><path d="M160 78h72"/><path d="M172 66V56h14v10M206 66v-7h12v7" fill="#16140d"/>${wheel(174, 93, 8)}${wheel(218, 93, 8)}</g>
+    <g><path d="M262 90V62q4-24 26-24h36q8 0 8 10v42z" fill="#fff"/><path d="M262 66h70v24h-70z" fill="#16140d"/><path d="M272 62q3-16 16-16h6v16zM302 46h20v16h-20z"/>${wheel(276, 92, 9)}${wheel(320, 92, 9)}</g>
+    <g><path d="M362 101V18h104v83" fill="#fff"/><path d="M362 18h104v14H362z" fill="#16140d"/><path d="M374 42h36v24h-36zM370 72h44M424 101V46h30v55"/><path d="M386 50l-5 4 5 4M398 50l5 4-5 4M447 74v2"/></g>
+    <g><path d="M506 101V62" stroke-width="6"/><path d="M506 12c16 0 24 12 20 24 12 6 8 28-8 28h-24c-16 0-20-22-8-28-4-12 4-24 20-24z" fill="#16140d"/></g>
+    <g><path d="M556 101V52l46-30 46 30v49" fill="#fff"/><path d="M546 58l56-37 56 37"/><path d="M610 24l34 22-6 9-34-22z" fill="#16140d"/><path d="M621 31l-6 9M632 38l-6 9" stroke="#fff" stroke-width="1.500"/><path d="M590 101V72h24v29M566 66h14v14h-14zM624 66h14v14h-14z"/></g>
+    <g><path d="M694 82V56h30l6-24h32v26h30v24z" fill="#fff"/><path d="M738 40h16v18h-20zM782 58V40"/><path d="M730 32h38"/>${wheel(716, 82, 19)}${wheel(784, 90, 11)}</g>
+    <g><path d="M836 101V34h118v67" fill="#fff"/>${awn(836, 34, 118, 8)}<path d="M846 14h98v18h-98z" fill="#16140d"/><path d="M850 101V66h26v35M888 68h56v22h-56z"/><path d="M898 90V76l6-4 6 4v14M922 90V74h12v16"/></g></svg>`;
+  return icon;
 })();

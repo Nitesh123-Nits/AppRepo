@@ -23,6 +23,39 @@ const Core = (() => {
     return { sales: unit.qty * unit.price, margin, profit, breakEven: margin > 0 ? Math.ceil(unit.fixed / margin) : null, payback: profit > 0 ? Math.max(1, Math.ceil(outlay / profit)) : null };
   }
 
+  // Slow, normal and good months: same prices, different sales.
+  const scenarios = unit => [["Slow month", .6], ["Normal month", 1], ["Good month", 1.3]].map(([name, k]) => ({ name, k, profit: month({ ...unit, qty: unit.qty * k }).profit }));
+  // Money position over the first year. Sales climb in a straight line to the normal level; ideas that take long to set up climb slower.
+  function year(unit, outlay, setup = 4) {
+    const ramp = Math.min(12, Math.max(4, Math.round(setup / 4.3) + 3)), cash = [-outlay];
+    for (let m = 1; m <= 12; m++) cash.push(Math.round(cash[m - 1] + month({ ...unit, qty: unit.qty * Math.min(1, m / ramp) }).profit));
+    const back = cash.findIndex((c, i) => i > 0 && c >= 0);
+    return { cash, ramp, need: Math.max(0, -Math.min(...cash)), back: back === -1 ? null : back };
+  }
+
+  // ---------- Toolkit ----------
+  function emi(p, rate, months) {
+    if (!(p > 0) || !(months > 0)) return null; const r = rate / 1200;
+    const e = r ? p * r * (1 + r) ** months / ((1 + r) ** months - 1) : p / months;
+    return { emi: Math.round(e), total: Math.round(e * months), interest: Math.round(e * months - p) };
+  }
+  // Fee and margin are shares of the selling price, so they are taken out of it and not added on top of cost.
+  function price({ material, waste, hours, rate, other, fee, margin }) {
+    const cost = material * (1 + waste / 100) + hours * rate + other, left = 1 - (fee + margin) / 100;
+    if (left <= 0) return null; const p = cost / left; return { cost: Math.round(cost), price: Math.ceil(p), profit: Math.round(p * margin / 100), fee: Math.round(p * fee / 100), least: Math.ceil(cost / (1 - fee / 100)) };
+  }
+  const gst = (amount, rate, inclusive) => { const base = inclusive ? amount / (1 + rate / 100) : amount; return { base, tax: base * rate / 100, total: base * (1 + rate / 100) }; };
+  function quit({ salary, expense, side, savings }) {
+    const gap = expense - side;
+    return { runway: gap <= 0 ? Infinity : savings / gap, checks: [["Side income covers your home expenses", side >= expense, Math.max(0, expense - side)], ["Side income is at least 60% of your salary", side >= salary * .6, Math.max(0, salary * .6 - side)], ["You have saved six months of expenses", savings >= expense * 6, Math.max(0, expense * 6 - savings)]] };
+  }
+  function planText(i, { name, city, own, rate, years }, D) {
+    const t = total(i), y = year(i.unit, t, i.setup), need = Math.max(t, y.need), loan = Math.max(0, need - own), e = loan ? emi(loan, rate, years * 12) : null, m = month(i.unit, t), u = i.unit, after = m.profit - (e ? e.emi : 0);
+    return [`BUSINESS PLAN: ${(name || i.name).toUpperCase()}`, city ? `Place: ${city}` : "", "", "1. THE BUSINESS", i.what, `Why it can work: ${i.why}`, "", "2. CUSTOMERS", i.first, "", "3. MONEY NEEDED", ...i.budget.map(([n, v]) => `- ${n}: ${full(v)}`), `Start-up cost: ${full(t)}`, need > t ? `Cash for the first slow months: ${full(need - t)}` : "", `Total money needed: ${full(need)}`, `My own money: ${full(Math.min(own, need))}`, loan ? `Loan needed: ${full(loan)}` : "Loan needed: none", e ? `EMI at ${rate}% for ${years} year${years > 1 ? "s" : ""}: ${full(e.emi)} a month` : "",
+      "", "4. A NORMAL MONTH", `- Sales: ${u.qty.toLocaleString("en-IN")} x ${full(u.price)} (${u.name}) = ${full(m.sales)}`, `- Direct cost: ${full(u.qty * u.vc)}`, `- Rent, wages and other costs: ${full(u.fixed)}`, `- Profit before EMI: ${full(m.profit)}`, e ? `- ${after >= 0 ? "Left" : "Short"} after EMI: ${full(Math.abs(after))}` : "", `- Sales needed to cover costs${e ? " and EMI" : ""}: ${Math.ceil((u.fixed + (e ? e.emi : 0)) / m.margin).toLocaleString("en-IN")} a month`, ...scenarios(u).filter(s => s.k !== 1).map(s => `- ${s.name}: ${s.profit >= 0 ? "profit" : "loss"} ${full(Math.abs(s.profit))}${e ? " before EMI" : ""}`),
+      "", "5. FIRST STEPS", ...i.steps.map((s, n) => `${n + 1}. ${s}`), "", "6. REGISTRATIONS", ...i.lic.map(k => `- ${D.LICENCES[k].name}`), "", "7. RISKS I WILL WATCH", ...i.risks.map(r => `- ${r}`), "", "8. GROWTH", i.grow, "", "Figures are planning estimates to be replaced with local quotes."].filter((l, n, a) => l !== "" || (n && a[n - 1] !== "")).join("\n");
+  }
+
   const norm = s => String(s).toLowerCase().replace(/[^a-z0-9₹ ]+/g, " ").trim();
   function hit(text, q) { const t = norm(text); return norm(q).split(/\s+/).filter(Boolean).every(w => t.includes(w)); }
   const ideaText = i => [i.name, i.what, i.sector, i.grow, i.first].join(" ");
@@ -31,7 +64,7 @@ const Core = (() => {
   function filterIdeas(ideas, f = {}) {
     return ideas.filter(i => (!f.mode || i.modes.includes(f.mode)) && (!f.sector || i.sector === f.sector) && (!f.place || i.place.includes(f.place))
       && (!f.who || i.who.includes(f.who)) && (!f.risk || i.risk <= +f.risk) && (f.max === undefined || f.max === "" || i.cost[0] <= +f.max)
-      && (!f.hours || i.hours[0] <= +f.hours) && (!f.q || hit(ideaText(i), f.q)));
+      && (!f.book || i.book) && (!f.hours || i.hours[0] <= +f.hours) && (!f.q || hit(ideaText(i), f.q)));
   }
   const SORTS = {
     fit: null,
@@ -75,6 +108,8 @@ const Core = (() => {
     if (ARTISAN.has(i.id)) out.push("vishwakarma");
     if (t >= 20000 && !["creator", "freelance"].includes(i.sector)) out.push("mudra");
     if (i.cost[1] > 1000000) out.push("standup");
+    if (["goat", "poultry", "cattlefeed"].includes(i.id)) out.push("nlm");
+    if (["farmprocessing", "agriservice"].includes(i.id)) out.push("aif");
     if (["make", "craft", "repair", "beauty"].includes(i.sector) && t >= 100000) out.push("pmegp");
     return out;
   }
@@ -84,7 +119,6 @@ const Core = (() => {
     const pick = (xs, src) => { const ids = new Set(src.map(x => x.id)); return Array.isArray(xs) ? [...new Set(xs)].filter(x => ids.has(x)) : []; };
     return { ideas: pick(raw && raw.ideas, ideas), jobs: pick(raw && raw.jobs, jobs) };
   }
-  const dayIndex = (n, d = new Date()) => { const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return (day * 37) % n; };
-  return { money, full, range, total, month, filterIdeas, sortIdeas, filterJobs, match, similar, schemesFor, cleanSaved, dayIndex, QORDER };
+  return { money, full, range, total, month, filterIdeas, sortIdeas, filterJobs, match, similar, schemesFor, cleanSaved, scenarios, year, emi, price, gst, quit, planText, QORDER };
 })();
 if (typeof module !== "undefined") module.exports = Core;

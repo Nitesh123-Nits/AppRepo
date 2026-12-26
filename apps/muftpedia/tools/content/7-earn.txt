@@ -3,7 +3,7 @@ i Sell a skill before you build a product. It needs no money, pays soonest and t
 1 List what people already ask you for help with.
 1 Offer it to five people you know at a small price.
 1 Keep what sells, raise the price, drop the rest.
-r Kamai | https://nitesh123-nits.github.io/AppRepo/kamai/ | tool | - | 111 business and income ideas for India, with budgets and profit calculators.
+r Kamai | https://nitesh123-nits.github.io/AppRepo/kamai/ | tool | - | Business and income ideas for India, with budgets and profit calculators.
 r Side Hustle School | https://sidehustleschool.com/ | video | - | Short daily episodes, each on one real side business.
 r Side Hustle Nation | https://www.sidehustlenation.com/ | guide | - | Ideas, reviews and income reports.
 r Indie Hackers | https://www.indiehackers.com/ | community | acct | Founders share revenue and mistakes openly.
