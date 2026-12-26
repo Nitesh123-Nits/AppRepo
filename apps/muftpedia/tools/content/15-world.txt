@@ -1,0 +1,85 @@
+# science | Science for everyone | world | physics, chemistry, biology, experiment
+i Science is a way of checking, not a list of facts. Try something at home and see whether it does what you expected.
+1 Watch one Veritasium video and predict the answer before it's shown.
+1 Run one kitchen experiment.
+r The Feynman Lectures on Physics | https://www.feynmanlectures.caltech.edu/ | book | - | All three volumes, free online.
+r HyperPhysics | http://hyperphysics.phy-astr.gsu.edu/hbase/index.html | guide | - | A linked map of physics.
+r LibreTexts | https://libretexts.org/ | book | - | Open textbooks across the sciences.
+r Crash Course | https://thecrashcourse.com/ | video | - | Quick, well-made courses in most subjects.
+r Quanta Magazine | https://www.quantamagazine.org/ | guide | - | Excellent reporting on maths and science.
+r Science Buddies | https://www.sciencebuddies.org/ | practice | - | Experiments and science fair projects.
+r Veritasium | https://www.youtube.com/@veritasium | video | hi | Science films that start from misconceptions.
+# astronomy | Astronomy and space | world | stars, planets, isro, nasa, telescope, universe
+i Your eyes and a dark evening are enough to begin. Learn five constellations before buying a telescope.
+1 Open Stellarium and identify the brightest thing in tonight's sky.
+1 Watch the Space Station pass overhead.
+r Stellarium Web | https://stellarium-web.org/ | tool | - | A planetarium in the browser.
+r NASA | https://science.nasa.gov/ | guide | - | Missions, images and explanations.
+r ISRO | https://www.isro.gov.in/ | gov | hi | India's missions and free online courses.
+r Astronomy Picture of the Day | https://apod.nasa.gov/apod/astropix.html | guide | - | One image and explanation every day since 1995.
+r Spot the Station | https://spotthestation.nasa.gov/ | tool | - | When the Space Station passes over you.
+r Zooniverse | https://www.zooniverse.org/ | community | - | Help with real research, from galaxies to wildlife.
+# history | History | world | ancient, india history, world war, civilisation, freedom struggle
+i Read more than one account of anything that matters, and go to the original documents when you can.
+1 Choose one century and one place.
+1 Read an overview, then one source from the time.
+r World History Encyclopedia | https://www.worldhistory.org/ | guide | hi | Reviewed articles, maps and timelines.
+r Indian Culture portal | https://indianculture.gov.in/ | guide | hi | Rare books, archives, paintings and forts.
+r Heilbrunn Timeline of Art History | https://www.metmuseum.org/toah/ | guide | - | The Met's essays on world art and history.
+r Internet History Sourcebooks | https://sourcebooks.fordham.edu/ | book | - | Original historical texts in translation.
+r Fall of Civilizations | https://fallofcivilizationspodcast.com/ | video | - | Long, beautiful documentaries.
+r National Archives of India: Abhilekh Patal | https://www.abhilekh-patal.in/ | assets | hi,acct | Digitised government records.
+# geography-maps | Geography and maps | world | gis, countries, climate, earth, atlas
+i Maps answer questions words can't. The best data and software for making them are free.
+1 Find your home on OpenStreetMap and add something missing.
+1 Make one map in QGIS.
+r OpenStreetMap | https://www.openstreetmap.org/ | assets | hi | The free map of the world, made by volunteers.
+r QGIS | https://qgis.org/ | tool | - | Professional open-source mapping software.
+r Bhuvan | https://bhuvan.nrsc.gov.in/ | gov | - | ISRO's satellite maps of India.
+r Google Earth | https://earth.google.com/web/ | tool | - | The planet in the browser, with guided tours.
+r Gapminder | https://www.gapminder.org/ | guide | hi | Test your ideas about the world against data.
+r Natural Earth | https://www.naturalearthdata.com/ | assets | - | Public-domain map data.
+# law-rights | Law and your rights | world | rti, consumer, legal aid, constitution, fir, labour
+i Knowing which office to write to solves many problems without a lawyer. For your own case, get advice from one. Many people qualify for free legal aid.
+1 Put your complaint in writing and keep a copy.
+1 Try the official grievance portal first.
+1 Ask your District Legal Services Authority about free aid.
+r NALSA legal aid | https://nalsa.gov.in/ | gov | hi | Free legal services. The helpline is 15100.
+r RTI Online | https://rtionline.gov.in/ | gov | hi | Ask central government for information.
+r National Consumer Helpline | https://consumerhelpline.gov.in/ | gov | hi | Complain about a product or service. Call 1915.
+r India Code | https://www.indiacode.nic.in/ | gov | hi | Every central act, free and current.
+r CPGRAMS | https://pgportal.gov.in/ | gov | hi | Lodge a grievance with any ministry.
+r Nyaaya | https://nyaaya.org/ | guide | hi | Indian law in simple language.
+r Indian Kanoon | https://indiankanoon.org/ | tool | - | Search court judgments.
+# government-services | Government services in India | world | aadhaar, pan, passport, digilocker, umang, voter id
+i Nearly everything is on an official site ending in .gov.in or .nic.in, usually free or for a small fixed fee. Search adverts often lead to agents.
+1 Set up DigiLocker and pull in your main documents.
+1 Bookmark the official pages below.
+r DigiLocker | https://www.digilocker.gov.in/ | gov | hi,acct | Valid digital copies of your documents.
+r UMANG | https://web.umang.gov.in/ | gov | hi,acct | Hundreds of services in one app.
+r myAadhaar | https://myaadhaar.uidai.gov.in/ | gov | hi | Update and download Aadhaar.
+r Passport Seva | https://www.passportindia.gov.in/ | gov | hi | The only official passport site.
+r Voters' Services Portal | https://voters.eci.gov.in/ | gov | hi | Register and check your entry.
+r National Government Services Portal | https://services.india.gov.in/ | gov | hi | A directory of services by state.
+# environment | Climate and environment | world | sustainability, waste, recycling, solar, water, energy
+i The largest savings at home usually come from cooling, water heating and transport, not from small gestures.
+1 Compare two months of electricity bills and find the big load.
+1 Separate wet and dry waste.
+1 Check the rooftop solar subsidy if you own your roof.
+r NASA climate | https://science.nasa.gov/climate-change/ | guide | - | Evidence, causes and effects.
+r Project Drawdown | https://drawdown.org/ | guide | - | Solutions ranked by impact.
+r PM Surya Ghar | https://pmsuryaghar.gov.in/ | gov | hi | Rooftop solar subsidy and calculator.
+r Down To Earth | https://www.downtoearth.org.in/ | guide | hi | Indian environmental reporting.
+r Electricity Maps | https://app.electricitymaps.com/ | tool | mix | How clean your region's power is right now.
+r MIT Climate Portal | https://climate.mit.edu/ | guide | - | Clear explainers from MIT.
+# travel | Travel | world | trip, visa, budget travel, backpacking, packing
+i Go to fewer places for longer. Check visa rules only with the country's own government or embassy.
+1 Choose the season before the place.
+1 Book refundable stays first.
+1 Share your plan with someone at home.
+r Wikivoyage | https://www.wikivoyage.org/ | guide | hi | The free travel guide anyone can edit.
+r Rome2Rio | https://www.rome2rio.com/ | tool | - | Every way to get from one place to another.
+r BeWelcome | https://www.bewelcome.org/ | community | acct | Free, volunteer-run hospitality exchange.
+r Incredible India | https://www.incredibleindia.gov.in/ | gov | hi | Official destination guide.
+r IRCTC | https://www.irctc.co.in/ | gov | hi,acct | Official train booking.
+r Organic Maps | https://organicmaps.app/ | tool | - | Offline maps with no tracking.

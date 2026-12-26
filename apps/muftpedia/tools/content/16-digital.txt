@@ -1,0 +1,61 @@
+# free-software | Free software for everyday work | digital | open source, alternatives, windows, office
+i For almost every paid program there's a free one good enough for home, study and small business. Download from the maker's own site only.
+1 List the software you pay for.
+1 Try one replacement for a month.
+r LibreOffice | https://www.libreoffice.org/ | tool | hi | Free documents, sheets and slides that open Office files.
+r AlternativeTo | https://alternativeto.net/ | tool | - | Find free replacements for any program.
+r VLC | https://www.videolan.org/vlc/ | tool | hi | Plays any video or audio.
+r 7-Zip | https://www.7-zip.org/ | tool | - | Compress and extract files.
+r Linux Mint | https://linuxmint.com/ | tool | hi | Give an old computer a second life.
+r PortableApps | https://portableapps.com/ | tool | - | Free programs that run from a USB drive.
+# excel-sheets | Excel and Google Sheets | digital | spreadsheet, formulas, pivot table, vlookup, macros
+i Tables, lookups and pivot tables cover nine jobs in ten. Learn them on your own data.
+1 Turn a messy list into a proper table.
+1 Learn XLOOKUP and SUMIFS.
+1 Build a pivot table from your bank statement.
+r Exceljet | https://exceljet.net/formulas | guide | - | Clear formula examples for every task.
+r Chandoo | https://chandoo.org/ | guide | mix | Friendly tutorials and templates.
+r Microsoft Excel training | https://support.microsoft.com/en-us/excel | guide | hi | Official videos and help.
+r Excel for the web | https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web | tool | mix,acct | Use Excel in the browser for free.
+r Google Sheets function list | https://support.google.com/docs/table/25273 | guide | hi | Every function with examples.
+r Excel Practice Online | https://excel-practice-online.com/ | practice | - | Exercises you do in the page.
+# typing | Typing and keyboard skills | digital | touch typing, wpm, hindi typing, shortcuts
+i Accuracy first and speed follows. Fifteen minutes a day for a month is usually enough to stop looking down.
+1 Take a test to get a starting number.
+1 Practise home-row keys daily without looking.
+r keybr | https://www.keybr.com/ | practice | - | Lessons that adapt to your weak keys.
+r Monkeytype | https://monkeytype.com/ | practice | - | A clean, customisable typing test.
+r TypingClub | https://www.typingclub.com/ | course | mix | A full beginner course.
+r Google Input Tools | https://www.google.com/inputtools/ | tool | hi | Type in Hindi and other scripts.
+r India Typing | https://indiatyping.com/ | practice | hi | Hindi and regional typing practice.
+# online-safety | Online safety and privacy | digital | password, hacked, 2fa, vpn, backup, virus
+i Two habits stop most attacks: a password manager and two-step login on your email. Do those before anything else.
+1 Turn on two-step login for your email today.
+1 Move your passwords to a manager.
+1 Check whether your address has appeared in a leak.
+r Have I Been Pwned | https://haveibeenpwned.com/ | tool | - | See whether your email was in a data breach.
+r Bitwarden | https://bitwarden.com/ | tool | mix,acct | Open-source password manager with a strong free plan.
+r Surveillance Self-Defense | https://ssd.eff.org/ | guide | - | The EFF's guides to safer communication.
+r Privacy Guides | https://www.privacyguides.org/ | guide | - | Tested recommendations for private tools.
+r VirusTotal | https://www.virustotal.com/ | tool | - | Scan a file or link with many antivirus engines. Files you upload are shared.
+r CERT-In | https://www.cert-in.org.in/ | gov | - | India's official security alerts.
+r Google Security Checkup | https://myaccount.google.com/security-checkup | tool | acct | Two minutes to review your account.
+# pdf-files | PDF and file tools | digital | convert pdf, merge, compress, ocr, scanner
+i Avoid uploading private documents to unknown converter sites. Several of these work entirely on your own device.
+1 Use an offline tool for IDs and bank papers.
+r PDFsam Basic | https://pdfsam.org/ | tool | mix | Split and merge on your computer. Basic is free.
+r Stirling PDF | https://www.stirling.com/ | tool | mix | Open-source toolkit you can run yourself.
+r Squoosh | https://squoosh.app/ | tool | - | Shrink images in the browser without uploading.
+r OCRmyPDF | https://ocrmypdf.readthedocs.io/ | tool | - | Make scans searchable.
+r Pandoc | https://pandoc.org/ | tool | - | Convert between almost any document formats.
+r LocalSend | https://localsend.org/ | tool | - | Send files between nearby devices with no internet.
+# digital-basics | Using a computer and phone | digital | beginner computer, senior citizens, smartphone, internet, email, upi
+i Good for parents, grandparents and first-time users. Go one task at a time, with their own phone in their own hands.
+1 Pick the one thing they want most, such as a video call.
+1 Write the steps on paper in large letters.
+1 Teach the three signs of a scam early.
+r PMGDISHA | https://www.pmgdisha.in/ | gov | hi | India's rural digital literacy course.
+r GCFGlobal | https://edu.gcfglobal.org/en/ | course | - | Free lessons on computers, email and Office.
+r Google Digital Wellbeing | https://wellbeing.google/ | guide | - | Healthier habits with technology.
+r NPCI: UPI | https://www.npci.org.in/ | gov | hi | How UPI works and how to use it safely.
+r TechBoomers | https://techboomers.com/ | course | - | Plain guides to popular websites and apps.

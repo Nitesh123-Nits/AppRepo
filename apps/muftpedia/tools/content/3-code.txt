@@ -1,0 +1,191 @@
+# start-programming | Start programming | code | coding, beginner, learn to code, cs50, computer science
+i The language matters less than finishing something. Choose one course, type every example yourself, and build a small thing you'd use.
+1 Do the first three weeks of CS50 or The Odin Project's Foundations.
+1 Build something tiny without a tutorial.
+1 Put it on GitHub and show someone.
+r CS50x | https://cs50.harvard.edu/x/ | course | - | Harvard's introduction to computer science, with a free certificate.
+r freeCodeCamp | https://www.freecodecamp.org/ | course | - | Interactive curriculum and free certifications.
+r The Odin Project | https://www.theodinproject.com/ | course | - | Full-stack path built around projects.
+r Python Tutor | https://pythontutor.com/ | tool | - | See code run line by line, in Python, Java, C and JavaScript.
+r Exercism | https://exercism.org/ | practice | acct | Exercises in 70+ languages with free mentoring.
+r Teach Yourself Computer Science | https://teachyourselfcs.com/ | guide | - | The nine subjects worth learning, and one book and course for each.
+# web-development | Web development | code | html, css, frontend, react, website, javascript
+i HTML and CSS first, then JavaScript, then a framework. Skipping the middle is why so many people get stuck in React.
+1 Build a one-page site by hand with HTML and CSS.
+1 Add behaviour with plain JavaScript.
+1 Learn React from its own docs, then deploy for free.
+r MDN Web Docs | https://developer.mozilla.org/en-US/docs/Learn_web_development | guide | - | The reference every web developer keeps open, with a full beginner path.
+r JavaScript.info | https://javascript.info/ | book | - | Modern JavaScript from basics to depth.
+r web.dev Learn | https://web.dev/learn | course | - | Google's courses on CSS, accessibility, performance and forms.
+r React docs | https://react.dev/learn | guide | - | The official interactive tutorial.
+r Frontend Mentor | https://www.frontendmentor.io/ | practice | mix,acct | Real designs to build. Many challenges are free.
+r Flexbox Froggy | https://flexboxfroggy.com/ | practice | - | Learn CSS flexbox by moving frogs.
+r GitHub Pages | https://pages.github.com/ | tool | acct | Free hosting for static sites.
+# python | Python | code | django, flask, scripting, automation
+i Readable, everywhere, and the shortest path to automating something dull in your own work.
+1 Work through the first eleven chapters of Automate the Boring Stuff.
+1 Automate one real chore.
+1 Read other people's code and learn to test your own.
+r Automate the Boring Stuff with Python | https://automatetheboringstuff.com/ | book | - | Free online. Practical from the first chapter.
+r Official Python tutorial | https://docs.python.org/3/tutorial/ | guide | - | Precise and complete, good as a second read.
+r CS50's Introduction to Programming with Python | https://cs50.harvard.edu/python/ | course | - | Harvard's Python course with graded problems.
+r Real Python | https://realpython.com/ | guide | mix | Deep tutorials. Many are free.
+r Think Python | https://greenteapress.com/wp/think-python-3rd-edition/ | book | - | Third edition, free online, as notebooks.
+r Google Colab | https://colab.research.google.com/ | tool | acct | Run Python in the browser with free GPU time.
+# java-spring | Java and Spring Boot | code | jvm, backend, spring, kotlin, concurrency
+i The official material is better than most paid courses. Learn the language, then what the JVM does, then let Spring save you typing.
+1 Work through dev.java's language and collections sections.
+1 Build a REST service from the Spring guides.
+1 Add tests, a real database and metrics.
+r Dev.java | https://dev.java/learn/ | guide | - | Oracle's current tutorials, covering records, streams, virtual threads and more.
+r Java Programming MOOC | https://java-programming.mooc.fi/ | course | acct | University of Helsinki's full course with automatic checking.
+r Spring Guides | https://spring.io/guides | guide | - | Short, official, working examples.
+r Spring Initializr | https://start.spring.io/ | tool | - | Generates a ready-to-run project.
+r Baeldung | https://www.baeldung.com/ | guide | mix | Focused tutorials on almost every Java and Spring question.
+r Java Concurrency tutorial | https://jenkov.com/tutorials/java-concurrency/index.html | guide | - | Jakob Jenkov's thorough series on threads, locks and the memory model.
+r Inside Java | https://inside.java/ | guide | - | Articles and podcasts from the JDK team.
+# dsa | Data structures and algorithms | code | leetcode, coding interview, competitive programming, algorithms
+i Learn the pattern, solve five problems with it, then come back a week later. Volume without review is why people plateau.
+1 Learn arrays, hashing, two pointers and binary search first.
+1 Solve from one curated list, not at random.
+1 Redo every failed problem after seven days.
+r NeetCode | https://neetcode.io/ | practice | mix | Curated roadmap with free video explanations.
+r LeetCode | https://leetcode.com/ | practice | mix,acct | The standard question bank. Most problems are free.
+r Algorithms, by Jeff Erickson | https://jeffe.cs.illinois.edu/teaching/algorithms/ | book | - | An excellent free university textbook.
+r VisuAlgo | https://visualgo.net/ | tool | - | Animated data structures and algorithms.
+r CP-Algorithms | https://cp-algorithms.com/ | guide | - | Clear write-ups of advanced algorithms with code.
+r CSES Problem Set | https://cses.fi/problemset/ | practice | acct | 400 well-ordered problems and a free companion handbook.
+r takeUforward | https://takeuforward.org/ | guide | mix | Striver's popular A2Z sheet with explanations.
+# system-design | System design | code | hld, architecture, scalability, distributed systems, microservices
+i Learn how real systems fail and what each fix costs. Interviews test your trade-offs, not your vocabulary.
+1 Read the primer's index and mark what you can't explain.
+1 Study one real company design a week.
+1 Design a URL shortener on paper, then break it.
+r System Design Primer | https://github.com/donnemartin/system-design-primer | guide | - | The best-known free overview, with exercises.
+r MIT 6.5840 Distributed Systems | https://pdos.csail.mit.edu/6.824/ | course | - | Lectures, papers and the Raft labs.
+r Martin Fowler | https://martinfowler.com/ | guide | - | Essays on architecture, microservices and refactoring.
+r Google SRE books | https://sre.google/books/ | book | - | Three books on running reliable systems, free to read online.
+r Azure cloud design patterns | https://learn.microsoft.com/en-us/azure/architecture/patterns/ | guide | - | Circuit breaker, saga, CQRS and 40 more, each with trade-offs.
+r Jepsen | https://jepsen.io/analyses | guide | - | What really happens to databases when networks fail.
+r The Architecture of Open Source Applications | https://aosabook.org/ | book | - | Maintainers explain how their systems are built.
+# databases-sql | Databases and SQL | code | postgres, mysql, mongodb, redis, query, index
+i SQL is one of the most useful skills outside engineering too. Learn to query first, then learn why queries are slow.
+1 Finish SQLBolt in an evening.
+1 Solve the PostgreSQL Exercises.
+1 Learn indexes and read your first query plan.
+r SQLBolt | https://sqlbolt.com/ | practice | - | Interactive lessons, from select to joins.
+r PostgreSQL Exercises | https://pgexercises.com/ | practice | - | Graded questions on one realistic dataset.
+r Use The Index, Luke | https://use-the-index-luke.com/ | book | - | Indexing and performance explained for developers.
+r CMU database courses | https://15445.courses.cs.cmu.edu/ | course | - | How databases work inside, with public lectures and projects.
+r Select Star SQL | https://selectstarsql.com/ | book | - | An interactive book built on real data.
+r MongoDB University | https://learn.mongodb.com/ | course | acct | Free official courses.
+r DB Fiddle | https://www.db-fiddle.com/ | tool | - | Try queries on several databases in the browser.
+# git | Git and version control | code | github, commit, branch, merge
+i Learn what a commit and a branch actually are and the commands stop feeling random.
+1 Play the first levels of Learn Git Branching.
+1 Use Git for a project of your own for one week.
+1 Practise undoing mistakes on purpose.
+r Pro Git | https://git-scm.com/book/en/v2 | book | - | The complete book, free.
+r Learn Git Branching | https://learngitbranching.js.org/ | practice | - | Visual puzzles for branching, rebasing and more.
+r Oh Shit, Git!?! | https://ohshitgit.com/ | guide | - | How to get out of common messes.
+r GitHub Skills | https://skills.github.com/ | course | acct | Hands-on courses inside real repositories.
+r Conventional Commits | https://www.conventionalcommits.org/ | guide | - | A simple standard for readable history.
+# devops-cloud | DevOps and cloud | code | docker, kubernetes, aws, azure, gcp, ci cd, terraform, linux
+i Start with Linux and containers. Kubernetes makes sense only after you've felt the problem it solves.
+1 Containerise one app you wrote.
+1 Add a pipeline that tests and deploys it.
+1 Then try Kubernetes in a free lab, and set a billing alert on any cloud account.
+r Docker: get started | https://docs.docker.com/get-started/ | guide | - | The official workshop.
+r Kubernetes tutorials | https://kubernetes.io/docs/tutorials/ | guide | hi | Official hands-on introduction.
+r Killercoda | https://killercoda.com/ | practice | mix,acct | Free browser labs for Kubernetes and Linux.
+r AWS Skill Builder | https://skillbuilder.aws/ | course | mix,acct | Hundreds of free official AWS courses.
+r Microsoft Learn | https://learn.microsoft.com/en-us/training/ | course | hi | Free paths for Azure, .NET, data and AI.
+r KodeKloud Engineer | https://engineer.kodekloud.com/ | practice | mix,acct | Real sysadmin tasks on live systems.
+r DevOps Roadmap | https://roadmap.sh/devops | guide | - | What to learn, in order.
+# linux | Linux and the command line | code | bash, shell, terminal, ubuntu
+i An hour with the shell repays itself for the rest of your working life.
+1 Read the first part of The Linux Command Line.
+1 Play Bandit to level 10.
+1 Write one script you'll reuse.
+r The Linux Command Line | https://linuxcommand.org/tlcl.php | book | - | William Shotts' full book as a free PDF.
+r OverTheWire: Bandit | https://overthewire.org/wargames/bandit/ | practice | - | Learn commands by solving a security game.
+r Explainshell | https://explainshell.com/ | tool | - | Paste a command and see what each part does.
+r The Missing Semester | https://missing.csail.mit.edu/ | course | - | MIT's class on shell, editors, Git and debugging.
+r Linux Journey | https://linuxjourney.com/ | course | - | Friendly short lessons.
+r ArchWiki | https://wiki.archlinux.org/ | guide | - | The best Linux documentation, whatever your distribution.
+# cybersecurity | Cybersecurity | code | ethical hacking, infosec, owasp, ctf, security
+i Learn how systems work, then how they break. Practise only on systems you own or on labs made for it.
+1 Learn networking basics and the OWASP Top 10.
+1 Complete the beginner labs at PortSwigger.
+1 Try a beginner capture-the-flag contest.
+r PortSwigger Web Security Academy | https://portswigger.net/web-security | course | acct | The best free web security training, with labs.
+r OWASP Top Ten | https://owasp.org/www-project-top-ten/ | guide | hi | The most critical web risks and how to prevent them.
+r picoCTF | https://picoctf.org/ | practice | acct | Carnegie Mellon's beginner-friendly security game.
+r TryHackMe | https://tryhackme.com/ | practice | mix,acct | Guided rooms. Many are free.
+r Cybrary | https://www.cybrary.it/ | course | mix,acct | Career paths with a free tier.
+r Professor Messer | https://www.professormesser.com/ | video | - | Complete free video courses for CompTIA exams.
+# mobile-apps | Mobile app development | code | android, ios, flutter, react native, swift, kotlin
+i Native gives the most control, Flutter and React Native share one codebase. Any of them can be learned from the official docs.
+1 Pick one platform and finish its official starter course.
+1 Build an app with a list, a form and saved data.
+1 Put it on a real phone.
+r Android Basics with Compose | https://developer.android.com/courses/android-basics-compose/course | course | - | Google's beginner course in Kotlin.
+r Flutter: learn | https://docs.flutter.dev/get-started/learn-flutter | course | - | Official path from zero to a working app.
+r React Native docs | https://reactnative.dev/docs/getting-started | guide | - | Official guide.
+r Develop in Swift tutorials | https://developer.apple.com/tutorials/develop-in-swift/ | course | - | Apple's introduction. Needs a Mac.
+r 100 Days of SwiftUI | https://www.hackingwithswift.com/100/swiftui | course | - | A free daily plan with projects.
+r F-Droid | https://f-droid.org/ | tool | - | Open-source Android apps whose code you can read.
+# game-dev | Game development | code | unity, godot, unreal, games, pixel art
+i Make very small games and finish them. Ten tiny games teach more than one abandoned epic.
+1 Copy Pong, then change one rule.
+1 Follow Godot's first 2D game tutorial.
+1 Enter a weekend game jam.
+r Godot | https://godotengine.org/ | tool | - | A free, open-source engine with no royalties.
+r Godot: your first 2D game | https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html | guide | - | The official tutorial.
+r Unity Learn | https://learn.unity.com/ | course | acct | Free pathways and projects.
+r Kenney | https://kenney.nl/assets | assets | - | Thousands of public-domain game assets.
+r Game Programming Patterns | https://gameprogrammingpatterns.com/ | book | - | Robert Nystrom's book, free online.
+r itch.io game jams | https://itch.io/jams | community | - | A calendar of jams you can join any week.
+# open-source | Open source contribution | code | github, first pr, gsoc, community
+i Start with a tool you already use. Fixing its docs or a small bug teaches you the workflow and gives you public work to show.
+1 Make a practice pull request.
+1 Read the contributing guide of a project you use.
+1 Comment on an issue before you start work.
+r First Contributions | https://github.com/firstcontributions/first-contributions | practice | hi | Make your first pull request in a safe practice repository.
+r Open Source Guides | https://opensource.guide/ | guide | hi | How to contribute, start and maintain projects.
+r Good First Issue | https://goodfirstissue.dev/ | tool | - | Beginner-friendly issues from popular projects.
+r Google Summer of Code | https://summerofcode.withgoogle.com/ | community | acct | Paid, mentored contributions for beginners.
+r Up For Grabs | https://up-for-grabs.net/ | tool | - | Projects that want new contributors.
+# software-testing | Software testing and QA | code | junit, selenium, playwright, qa, automation testing
+i Good tests describe behaviour, run fast and fail for one reason. QA is also one of the shorter routes into tech work.
+1 Learn to write a good bug report and test case.
+1 Automate one flow with Playwright.
+1 Read the pyramid article and rebalance your suite.
+r Ministry of Testing | https://www.ministryoftesting.com/ | community | mix | Articles and community for testers.
+r Playwright docs | https://playwright.dev/docs/intro | guide | - | Modern browser testing.
+r Test Automation University | https://testautomationu.applitools.com/ | course | acct | Free courses on every major tool.
+r The Practical Test Pyramid | https://martinfowler.com/articles/practical-test-pyramid.html | guide | - | How many of which tests, with Java examples.
+r JUnit user guide | https://docs.junit.org/current/user-guide/ | guide | - | The official reference.
+# apis | APIs and free public data | code | rest, graphql, openapi, json, public api
+i Good APIs are predictable. Learn the conventions, then practise against the many services that let you call them for free.
+1 Call a public API from your browser or curl.
+1 Read one company's API guidelines.
+1 Design your own in OpenAPI before coding it.
+r Public APIs list | https://github.com/public-apis/public-apis | assets | - | Hundreds of free APIs by category, showing which need a key.
+r Google API design guide | https://cloud.google.com/apis/design | guide | - | How Google names and structures its APIs.
+r Hoppscotch | https://hoppscotch.io/ | tool | - | Open-source API client in the browser.
+r JSONPlaceholder | https://jsonplaceholder.typicode.com/ | tool | - | Fake REST data for prototypes.
+r How to GraphQL | https://www.howtographql.com/ | course | - | Full free tutorial with several backends.
+r data.gov.in | https://www.data.gov.in/ | assets | acct | Open government datasets and APIs for India.
+# developer-tools | Free developer tools and hosting | code | free tier, ide, vscode, deploy, hosting
+i You can build, host and monitor a real product for nothing. Free tiers change, so check limits before relying on one.
+1 Pick an editor and learn ten shortcuts.
+1 Deploy a small project on a free tier.
+1 Note what happens when you exceed the limit.
+r free-for.dev | https://free-for.dev/ | guide | - | The maintained list of services with free tiers.
+r Visual Studio Code | https://code.visualstudio.com/ | tool | - | Free editor with an extension for everything.
+r IntelliJ IDEA | https://www.jetbrains.com/idea/ | tool | mix | Strong Java and Kotlin IDE. The core features are free.
+r Cloudflare Pages | https://pages.cloudflare.com/ | tool | mix,acct | Free static hosting with generous limits.
+r Neon | https://neon.com/ | tool | mix,acct | Serverless Postgres with a free plan.
+r regex101 | https://regex101.com/ | tool | - | Test and understand regular expressions.
+r DevDocs | https://devdocs.io/ | guide | - | Many API docs in one fast, offline interface.

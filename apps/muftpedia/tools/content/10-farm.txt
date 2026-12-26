@@ -1,0 +1,72 @@
+# farming-basics | Farming basics | farm | agriculture, crops, kisan, soil, irrigation, seeds
+i Your soil test, your water and your nearest market decide what to grow, in that order. Speak to your Krishi Vigyan Kendra before you spend.
+1 Get your soil tested.
+1 Visit the nearest KVK and two successful farmers.
+1 Try any new crop on a small plot for one season.
+r ICAR | https://icar.org.in/ | gov | hi | India's agricultural research council, with crop advisories.
+r KVK Portal | https://kvk.icar.gov.in/ | gov | hi | Find your district farm science centre and its training.
+r TNAU Agritech Portal | https://agritech.tnau.ac.in/ | guide | - | The most detailed free Indian guide, crop by crop.
+r Vikaspedia Agriculture | https://agriculture.vikaspedia.in/ | guide | hi | Practices and schemes in many Indian languages.
+r Plantix | https://plantix.net/ | tool | hi | Photograph a sick plant and get a likely diagnosis.
+r FAO e-learning Academy | https://elearning.fao.org/ | course | acct | Free certified courses on food and farming.
+r Digital Green | https://www.youtube.com/@DigitalGreenorg | video | hi | Farmer-to-farmer training videos.
+# farm-schemes-prices | Farm prices, insurance and schemes | farm | mandi, pm kisan, msp, kcc, enam, subsidy
+i Check the price in three markets before selling. Use official portals for schemes, because fake PM-KISAN sites and apps are common.
+1 Look up today's price for your crop.
+1 Check that your PM-KISAN and insurance records are right.
+1 Ask your bank about a Kisan Credit Card.
+r Agmarknet | https://agmarknet.gov.in/ | gov | hi | Daily mandi prices across India.
+r eNAM | https://www.enam.gov.in/ | gov | hi | The national online market.
+r PM-KISAN | https://pmkisan.gov.in/ | gov | hi | Income support status and registration.
+r PMFBY crop insurance | https://pmfby.gov.in/ | gov | hi | Premium calculator, application and claims.
+r Soil Health Card | https://soilhealth.dac.gov.in/ | gov | hi | Find a soil testing lab.
+r Mausam | https://mausam.imd.gov.in/ | gov | hi | Official weather forecasts and warnings.
+# organic-farming | Organic and natural farming | farm | jaivik, compost, permaculture, vermicompost, zero budget
+i Feed the soil and the soil feeds the crop. Yields can dip in the first seasons, so convert part of the farm at a time.
+1 Start a compost or vermicompost pit.
+1 Convert a small area and keep records.
+1 Find the buyer before paying for certification.
+r Natural farming mission | https://naturalfarming.dac.gov.in/ | gov | hi | Government guides and training.
+r NCONF | https://nconf.dac.gov.in/ | gov | hi | National centre for organic and natural farming, with PGS certification.
+r Jaivik Kheti | https://www.jaivikkheti.in/ | gov | hi | Organic marketplace and learning material.
+r ATTRA | https://attra.ncat.org/ | guide | - | Hundreds of free sustainable farming publications.
+r Permaculture Research Institute | https://www.permaculturenews.org/ | guide | - | Articles on designing self-sustaining systems.
+# kitchen-garden | Kitchen and terrace garden | farm | gardening, balcony, vegetables, herbs, home garden, plants
+i Four hours of sun, a pot with holes and a loose soil mix will grow most herbs and greens. Overwatering kills more plants than drought.
+1 Watch where the sun falls for a day.
+1 Start with mint, coriander, chilli and one tomato.
+1 Water only when the top inch is dry.
+r Royal Horticultural Society | https://www.rhs.org.uk/advice | guide | - | Trusted advice for thousands of plants. UK climate.
+r Old Farmer's Almanac gardening | https://www.almanac.com/gardening | guide | - | Growing guides for every common vegetable.
+r Gardenate | https://www.gardenate.com/ | tool | - | What to plant this month, by climate.
+r Gardening Stack Exchange | https://gardening.stackexchange.com/ | community | - | Diagnose problems with experienced growers.
+r Pl@ntNet | https://plantnet.org/en/ | tool | - | Identify a plant from a photo.
+r NHB, National Horticulture Board | https://www.nhb.gov.in/ | gov | hi | Indian horticulture guides and support.
+# hydroponics-mushroom | Hydroponics and mushrooms | farm | polyhouse, mushroom farming, soilless, vertical farming
+i Both grow a lot in little space, and both fail through poor hygiene or no buyer. Learn at home scale before investing.
+1 Grow one bag of oyster mushrooms, or one tray of lettuce.
+1 Find three buyers and their price.
+1 Then plan a paid unit.
+r ICAR Directorate of Mushroom Research | https://dmrsolan.icar.gov.in/ | gov | hi | Official training and growing guides.
+r Penn State Extension: mushrooms | https://extension.psu.edu/forage-and-food-crops/mushrooms | guide | - | Detailed production articles.
+r University of Minnesota hydroponics | https://extension.umn.edu/how/small-scale-hydroponics | guide | - | Small-scale setups explained.
+r Oklahoma State hydroponics | https://extension.okstate.edu/fact-sheets/hydroponics.html | guide | - | Fact sheet with nutrient recipes.
+r FreshCap Mushrooms | https://learn.freshcap.com/ | guide | - | Friendly growing tutorials.
+# dairy-poultry-fish | Dairy, poultry, goats and fish | farm | cow, buffalo, goat, fishery, livestock, animal husbandry, hen
+i Feed is the biggest cost and disease the biggest risk. Learn both before you buy a single animal.
+1 Work for a week on someone's farm.
+1 Price the feed for a full cycle.
+1 Set up the vaccination plan before the animals arrive.
+r National Dairy Development Board | https://www.nddb.coop/ | gov | hi | Breeding, feeding and animal health guides.
+r Department of Animal Husbandry | https://www.dahd.gov.in/ | gov | hi | Schemes and vaccination programmes.
+r National Fisheries Development Board | https://nfdb.gov.in/ | gov | hi | Fish farming guides and support.
+r FAO poultry | https://www.fao.org/poultry-production-products/en/ | guide | - | Small-scale poultry production and health.
+r Merck Veterinary Manual | https://www.merckvetmanual.com/ | guide | - | Free reference on animal disease.
+# beekeeping | Beekeeping | farm | honey, bees, apiculture, madhumakhi
+i Bees earn twice, through honey and through better crop yields. Learn with an experienced beekeeper for one season.
+1 Join a training course and check whether you react badly to stings.
+1 Begin with two boxes near flowering crops.
+r National Bee Board | https://nbb.gov.in/ | gov | hi | Registration, training and the honey mission.
+r Khadi honey mission | https://www.kvic.gov.in/ | gov | hi | KVIC training and bee boxes.
+r Penn State Extension: beekeeping | https://extension.psu.edu/insects-pests-and-diseases/pollinators/beekeeping-and-honey-bees | guide | - | Penn State's beekeeping articles.
+r The Barefoot Beekeeper | https://www.biobees.com/ | guide | - | Simple, low-cost natural beekeeping.

@@ -1,0 +1,38 @@
+name: Muftpedia tests
+
+# Validates the content, checks that js/content.js is up to date and runs the unit tests on every push.
+# Opens every link on Mondays and whenever the app changes; the run fails if any are dead.
+on:
+  push:
+    paths: ['apps/muftpedia/**', '.github/workflows/muftpedia-tests.yml']
+  pull_request:
+    paths: ['apps/muftpedia/**']
+  schedule: [{ cron: '43 3 * * 1' }]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node apps/muftpedia/tools/build.mjs && git diff --exit-code apps/muftpedia/js/content.js
+      - run: node --test apps/muftpedia/tests/*.test.js
+      - name: Scripts parse
+        run: for f in apps/muftpedia/js/*.js apps/muftpedia/sw.js; do node --check "$f"; done
+
+  links:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node apps/muftpedia/tools/check-links.mjs links.tsv
+      - if: always()
+        run: cat links.tsv

@@ -1,0 +1,84 @@
+# public-speaking | Public speaking | talk | speech, stage fear, presentation, confidence, toastmasters
+i Nerves shrink with repetitions, not with reading. Speak often in small, safe rooms, record yourself, and fix one thing each time.
+1 Record a two-minute talk on your phone today and watch it once.
+1 Cut it to one point, one story and one ask.
+1 Deliver it to three people this week, then join a club.
+r Toastmasters club finder | https://www.toastmasters.org/find-a-club | community | mix | Practice clubs worldwide. Visiting as a guest is free; membership is paid.
+r How to speak so that people want to listen | https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen | video | - | Julian Treasure on voice, pace and tone, with vocal warm-ups.
+r Think Fast Talk Smart | https://www.gsb.stanford.edu/business-podcasts/think-fast-talk-smart-podcast | video | - | Stanford podcast on speaking clearly when put on the spot.
+r Introduction to Public Speaking | https://www.edx.org/learn/public-speaking/university-of-washington-introduction-to-public-speaking | course | mix,acct | University of Washington course. Audit free.
+r American Rhetoric | https://www.americanrhetoric.com/ | video | - | Audio and transcripts of famous speeches to study.
+# conversation | Conversation and small talk | talk | social skills, shy, introvert, talk to people, networking, friends
+i People remember how much interest you showed far more than what you said. Ask, listen, then ask about the answer.
+1 Ask three people a follow-up question today.
+1 Prepare two open questions before your next gathering.
+1 End conversations on time and by name.
+r 10 ways to have a better conversation | https://www.ted.com/talks/celeste_headlee_10_ways_to_have_a_better_conversation | video | - | Radio host Celeste Headlee's practical rules, in twelve minutes.
+r Improve Your Social Skills | https://www.improveyoursocialskills.com/ | guide | mix | Free written lessons on conversation, body language and empathy.
+r The 36 Questions | https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness | practice | - | The research-based question set for getting to know someone.
+r Interpersonal Skills Stack Exchange | https://interpersonal.stackexchange.com/ | community | - | Tricky everyday situations answered with experience.
+r SkillsYouNeed | https://www.skillsyouneed.com/ | guide | - | Plain guides to listening, assertiveness and rapport.
+# listening | Listening | talk | active listening, empathy, attention
+i Listening is an action: hold back your reply, say back what you heard, and check you got it right.
+1 In your next conversation, don't interrupt once.
+1 Summarise what they said before giving a view.
+r 5 ways to listen better | https://www.ted.com/talks/julian_treasure_5_ways_to_listen_better | video | - | A short talk with exercises.
+r Active Listening practice | https://ggia.berkeley.edu/practice/active_listening | practice | - | Step-by-step exercise from UC Berkeley's Greater Good centre.
+r MindTools: Active Listening | https://www.mindtools.com/az4wxv7/active-listening | guide | mix | The five techniques with examples.
+r Active listening on Wikipedia | https://en.wikipedia.org/wiki/Active_listening | guide | - | Background, history and the research behind it.
+# clear-writing | Clear writing | talk | email, plain english, grammar, business writing, documentation
+i Clear writing is clear thinking on paper. Lead with the point, use short sentences, and cut a third.
+1 Put the ask in the first line of your next email.
+1 Read it aloud and fix whatever you stumble on.
+1 Cut a third of the words.
+r Plain language guidelines | https://digital.gov/guides/plain-language | guide | - | How the US government teaches its staff to write clearly.
+r Purdue OWL | https://owl.purdue.edu/ | guide | - | Grammar, structure, citation and professional writing.
+r Hemingway Editor | https://hemingwayapp.com/ | tool | mix | Highlights long and tangled sentences. The web editor is free.
+r LanguageTool | https://languagetool.org/ | tool | mix | Open-source grammar checker for many languages.
+r Google Technical Writing | https://developers.google.com/tech-writing | course | - | Two short courses written for engineers, useful to anyone.
+r The Elements of Style | https://www.gutenberg.org/ebooks/37134 | book | - | Strunk's original 1918 edition.
+# presentations | Presentations and slides | talk | powerpoint, ppt, slides, pitch, deck
+i Slides support what you say; they are not the script. One idea per slide, in words big enough for the back row.
+1 Write your message in one sentence before opening any software.
+1 Draft the slide titles so they tell the story alone.
+1 Rehearse aloud twice.
+r Presentation Zen | https://www.presentationzen.com/ | guide | - | Garr Reynolds on simple, visual slides.
+r Google Slides | https://workspace.google.com/products/slides/ | tool | acct | Free, collaborative slides.
+r Slidesgo | https://slidesgo.com/ | assets | mix,acct | Slide templates, many free with credit.
+r reveal.js | https://revealjs.com/ | tool | - | Open-source slides in HTML and Markdown.
+r Nancy Duarte: the secret structure of great talks | https://www.ted.com/talks/nancy_duarte_the_secret_structure_of_great_talks | video | - | The pattern shared by famous speeches.
+# negotiation | Negotiation | talk | bargaining, salary, deal, persuasion, influence
+i Prepare your alternative first. Knowing what you'll do if there's no deal gives you more power than any clever phrase.
+1 Write down your best alternative and your walk-away point.
+1 List what the other side needs.
+1 Ask for more than you'll accept, with a reason.
+r Harvard Program on Negotiation blog | https://www.pon.harvard.edu/blog/ | guide | mix | Daily articles and free reports from the authors of principled negotiation.
+r Introduction to Negotiation | https://www.coursera.org/learn/negotiation | course | mix,acct | Yale's Barry Nalebuff on splitting the pie fairly. Preview free.
+r Salary negotiation: make more money, be more valued | https://www.kalzumeus.com/2012/01/23/salary-negotiation/ | guide | - | The classic essay for engineers, useful for all.
+r Ten rules for negotiating a job offer | https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/ | guide | - | A detailed real example with scripts.
+# difficult-conversations | Difficult conversations | talk | conflict, feedback, disagreement, apology, manager
+i Describe what happened, say how it affected you, ask for their side, then agree one next step. Do it early and in private.
+1 Write the facts without any judgement words.
+1 Open with what you want for both of you.
+1 Agree who does what by when.
+r Center for Nonviolent Communication | https://www.cnvc.org/ | guide | - | The observation, feeling, need, request method.
+r Crucial Learning blog | https://cruciallearning.com/blog/ | guide | - | Weekly answers to real workplace and family conflicts.
+r Radical Candor: what it is | https://www.radicalcandor.com/our-approach/ | guide | - | A simple model for caring and being direct.
+r Making an effective apology | https://ggia.berkeley.edu/practice/making_an_effective_apology | practice | - | What an apology needs in order to work.
+# storytelling | Storytelling | talk | story, narrative, script, pixar
+i Somebody wanted something, but something stood in the way, so they changed. Most good stories fit that line, including the ones in business.
+1 Write down one small moment from today.
+1 Find the point where something changed and build around it.
+1 Tell it aloud in under two minutes.
+r Pixar in a Box: the art of storytelling | https://www.khanacademy.org/computing/pixar/storytelling | course | - | Free lessons from Pixar artists on character, structure and pitching.
+r The Moth | https://themoth.org/stories | video | - | True stories told live. Study how they open.
+r The clues to a great story | https://www.ted.com/talks/andrew_stanton_the_clues_to_a_great_story | video | - | The Toy Story writer on making people care.
+r StoryCorps | https://storycorps.org/ | video | - | Short interviews, and tools for recording your own.
+r Reedsy: story structure | https://reedsy.com/blog/guide/story-structure/ | guide | - | Seven common structures with examples.
+# sign-language | Sign language | talk | deaf, isl, asl, accessibility
+i Sign languages are full languages with their own grammar, and they differ by country. Learn the one used where you live.
+1 Learn the fingerspelling alphabet this week.
+1 Learn twenty everyday signs, then meet Deaf signers.
+r ISLRTC | https://islrtc.nic.in/ | guide | hi | India's official centre, with the Indian Sign Language dictionary.
+r Lifeprint ASL University | https://www.lifeprint.com/ | course | - | A complete American Sign Language course.
+r SpreadTheSign | https://spreadthesign.com/ | tool | hi | Video dictionary covering many national sign languages.

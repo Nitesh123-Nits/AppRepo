@@ -1,0 +1,66 @@
+# music-theory | Music theory and singing | create | notes, chords, singing, vocals, sargam, ear training
+i Theory is a set of names for what your ear already hears. Learn it beside an instrument or your voice.
+1 Do the first ten lessons at musictheory.net.
+1 Sing a scale with a tuner for five minutes a day.
+r musictheory.net | https://www.musictheory.net/lessons | course | - | Animated lessons and exercises.
+r Teoria | https://www.teoria.com/ | practice | - | Ear training and theory exercises.
+r Open Music Theory | https://viva.pressbooks.pub/openmusictheory/ | book | - | A complete college textbook.
+r Learning Music | https://learningmusic.ableton.com/ | course | - | Make beats and basslines in the browser, by Ableton.
+r IMSLP | https://imslp.org/ | assets | - | Public-domain sheet music.
+# guitar-piano | Guitar and piano | create | keyboard, ukulele, instrument, chords
+i Ten slow minutes every day beats two hours on Sunday. Practise at the speed where you make no mistakes.
+1 Learn three chords and one song with them.
+1 Use a metronome from the first week.
+r JustinGuitar | https://www.justinguitar.com/ | course | - | The best free guitar course, beginner to advanced.
+r Pianote blog | https://www.pianote.com/blog/ | guide | mix | Free lessons and practice advice.
+r Hoffman Academy | https://www.hoffmanacademy.com/ | course | mix | Piano lessons for children. The videos are free.
+r MuseScore | https://musescore.org/ | tool | - | Free notation software.
+r Ultimate Guitar | https://www.ultimate-guitar.com/ | assets | mix | Chords and tabs for most songs.
+# music-production | Music production | create | beats, daw, mixing, fl studio, edm
+i A free audio workstation and headphones are enough. Finish short pieces and compare them with songs you like.
+1 Remake eight bars of a song you love.
+1 Finish one track a week for a month.
+r BandLab | https://www.bandlab.com/ | tool | mix,acct | Free online studio for phone and computer.
+r LMMS | https://lmms.io/ | tool | - | Open-source music maker.
+r Learning Synths | https://learningsynths.ableton.com/ | course | - | How synthesisers work, by playing one.
+r Vital | https://vital.audio/ | tool | mix | Powerful synth with a free version.
+r Sound on Sound techniques | https://www.soundonsound.com/techniques | guide | mix | Deep articles on recording and mixing.
+# creative-writing | Creative writing | create | novel, fiction, poetry, author, book, script
+i Write badly on purpose, finish, then revise. Nobody can fix a blank page.
+1 Write 300 words a day for two weeks.
+1 Finish one short story before starting a novel.
+1 Trade critiques with another writer.
+r Brandon Sanderson's lectures | https://www.brandonsanderson.com/pages/writing-advice | video | - | A novelist's full university course.
+r Purdue OWL creative writing | https://owl.purdue.edu/owl/subject_specific_writing/creative_writing/index.html | guide | - | Fiction, poetry and non-fiction basics.
+r Reedsy Prompts | https://reedsy.com/creative-writing-prompts/ | practice | acct | Weekly prompts and contests.
+r NovelWriter | https://novelwriter.io/ | tool | - | Open-source editor for long fiction.
+r Pratilipi | https://www.pratilipi.com/ | community | hi,mix,acct | Publish and read stories in Indian languages.
+r Fountain | https://fountain.io/ | tool | - | Write screenplays in plain text.
+# blogging | Blogging and newsletters | create | blog, substack, wordpress, medium, writing online
+i Pick a narrow subject and a schedule you can keep for a year. Own your email list, because platforms change their minds.
+1 List twenty posts you could write. If you can't, narrow or change the subject.
+1 Publish the first one this week.
+1 Collect email addresses from day one.
+r WordPress | https://wordpress.org/ | tool | - | Free, open-source publishing software. You supply the hosting.
+r Substack | https://substack.com/ | tool | acct | Free newsletters. It takes a share only if you charge readers.
+r Hashnode | https://hashnode.com/ | tool | acct | Free developer blogs on your own domain.
+r Ahrefs blog | https://ahrefs.com/blog/ | guide | - | Detailed free guides to growing search traffic.
+r Write of Passage essays | https://perell.com/essay/the-ultimate-guide-to-writing-online/ | guide | - | David Perell's long guide to writing online.
+# podcasting | Podcasting | create | audio, microphone, interview, spotify
+i Good sound and a clear promise to the listener are most of it. Record in a room full of soft things.
+1 Write your show's promise in one sentence.
+1 Record three episodes before launching.
+r NPR: starting your podcast | https://www.npr.org/2018/11/15/662070097/starting-your-podcast-a-guide-for-students | guide | - | A practical student guide from NPR.
+r Spotify for Creators | https://creators.spotify.com/ | tool | acct | Free hosting and distribution.
+r Transom | https://transom.org/ | guide | - | Craft advice from working audio producers.
+r Buzzsprout: how to start | https://www.buzzsprout.com/how-to-make-a-podcast | guide | - | Step-by-step, with equipment by budget.
+# youtube | YouTube and short video | create | youtuber, reels, instagram, content creator, shorts, vlog
+i Title and thumbnail earn the click, the first thirty seconds keep it, and the topic decides the ceiling. Plan those three first.
+1 Write ten titles before filming one video.
+1 Publish ten videos before judging the channel.
+1 Study the retention graph and cut what loses people.
+r YouTube Creators | https://www.youtube.com/creators/ | guide | hi | Official advice on growth, rules and earning.
+r YouTube Partner Programme rules | https://support.google.com/youtube/answer/72851 | guide | hi | The current requirements for earning.
+r YouTube copyright basics | https://support.google.com/youtube/answer/2797466 | guide | hi | What you may and may not use.
+r Instagram for Creators | https://creators.instagram.com/ | guide | - | Official tips and best practice.
+r Google Trends | https://trends.google.com/trends/ | tool | - | See what people are looking for.

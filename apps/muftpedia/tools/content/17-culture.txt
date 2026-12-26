@@ -1,0 +1,48 @@
+# chess | Chess and board games | culture | chess openings, tactics, games, puzzles
+i Until you're strong, games are decided by simple blunders. Ten minutes of puzzles a day improves you fastest.
+1 Learn the basic mates.
+1 Solve puzzles daily and play slow games.
+1 Review each loss for one mistake.
+r Lichess | https://lichess.org/ | practice | hi | Free forever, with no ads: play, puzzles, lessons and analysis.
+r Chess.com lessons | https://www.chess.com/lessons | course | mix,acct | Free lessons and videos with limits.
+r ChessTempo | https://chesstempo.com/ | practice | mix | Tactics trainer.
+r Board Game Arena | https://boardgamearena.com/ | practice | mix,acct | Play hundreds of board games online.
+r Chess Fundamentals | https://www.gutenberg.org/ebooks/33870 | book | - | Capablanca's classic, in the public domain.
+# films-documentaries | Free films and documentaries | culture | movies, cinema, watch, documentary
+i Thousands of films are legally free: public domain, public broadcasters or made to be shared.
+1 Pick one documentary for this weekend.
+r Internet Archive films | https://archive.org/details/feature_films | video | - | Classic public-domain features.
+r Films Division, NFDC | https://nfdcindia.com/ | guide | hi | India's public film body and archive.
+r Open Culture free movies | https://www.openculture.com/freemoviesonline | video | - | Curated list of over 4,000 films.
+r National Film Board of Canada | https://www.nfb.ca/ | video | mix | Award-winning documentaries and animation.
+r Prasar Bharati Archives | https://www.youtube.com/@PrasarBharatiArchives | video | hi | Decades of Doordarshan and All India Radio recordings.
+r Kanopy | https://www.kanopy.com/ | video | acct | Free films through member libraries.
+# art-museums | Museums and art | culture | painting, gallery, art history, exhibition
+i The world's great collections are online in more detail than you'd see standing in the room.
+1 Look at one painting for five full minutes.
+1 Read about it afterwards.
+r Google Arts and Culture | https://artsandculture.google.com/ | guide | hi | Thousands of museums, with virtual tours.
+r Smarthistory | https://smarthistory.org/ | video | - | Short conversations about works of art.
+r Rijksmuseum | https://www.rijksmuseum.nl/en/collection | assets | - | High-resolution images free to use.
+r The Met Open Access | https://www.metmuseum.org/art/collection | assets | - | Hundreds of thousands of public-domain images.
+r Museums of India | https://museumsofindia.gov.in/ | gov | hi | National collections digitised.
+r Smithsonian Open Access | https://www.si.edu/openaccess | assets | - | Millions of images and 3D models.
+# sports | Sports and coaching | culture | cricket, football, running, swimming, badminton
+i Coaching basics are free, and so are most government sports programmes for young people. Warm up first.
+1 Find your nearest ground or Khelo India centre.
+1 Practise one skill for twenty minutes, three times a week.
+r Khelo India | https://kheloindia.gov.in/ | gov | hi | National youth sports programme and talent search.
+r Fit India | https://fitindia.gov.in/ | gov | hi | Free fitness tests, plans and app.
+r BBC Sport: get inspired | https://www.bbc.co.uk/sport/get-inspired | guide | - | How to start almost any sport.
+r Hal Higdon running plans | https://www.halhigdon.com/training/ | practice | mix | Free plans from 5 km to marathon.
+r World Athletics | https://worldathletics.org/ | guide | - | Rules, events and training advice.
+# volunteering | Volunteering and helping others | culture | ngo, donate, charity, community
+i Skills are often worth more to a charity than hours. Ask what they need before offering what you like.
+1 Pick one cause and one regular hour.
+1 Check that the organisation is registered before giving money.
+r UN Volunteers | https://app.unv.org/ | community | acct | Online assignments you can do from home.
+r iVolunteer | https://www.ivolunteer.in/ | community | acct | Opportunities across India.
+r Be My Eyes | https://www.bemyeyes.com/ | tool | hi | Lend your sight to blind people by video call.
+r NGO Darpan | https://ngodarpan.gov.in/ | gov | - | Check a charity's registration.
+r Translators without Borders | https://translatorswithoutborders.org/ | community | acct | Translate for humanitarian work.
+r Freerice | https://freerice.com/ | practice | - | Quiz questions that raise food aid.

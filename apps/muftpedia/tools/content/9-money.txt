@@ -1,0 +1,51 @@
+# personal-finance | Personal finance | money | budget, saving, emergency fund, money management, debt
+i Spend less than you earn, keep a few months' expenses safe, clear costly debt, then invest simply. The order matters.
+1 Write down every expense for one month.
+1 Build an emergency fund before investing.
+1 Clear any debt above about 12% interest first.
+r Zerodha Varsity: personal finance | https://zerodha.com/varsity/module/personalfinance/ | course | hi | Clear Indian guide to goals, funds and retirement.
+r NCFE | https://ncfe.org.in/ | gov | hi | National Centre for Financial Education: free handbooks and workshops.
+r Freefincal | https://freefincal.com/ | guide | - | Free calculators and research from an IIT professor.
+r r/personalfinance wiki | https://www.reddit.com/r/personalfinance/wiki/index/ | guide | - | The step-by-step order for handling money. US examples.
+r Khan Academy financial literacy | https://www.khanacademy.org/college-careers-more/financial-literacy | course | - | Budgeting, credit, insurance and scams.
+r Actual Budget | https://actualbudget.org/ | tool | - | Open-source envelope budgeting.
+# investing | Investing basics | money | stock market, mutual funds, sip, shares, trading, index fund
+i Costs, time and patience decide most results. Learn how each thing makes or loses money before you put any in. SEBI's own studies show most individual futures and options traders lose money.
+1 Learn what an index fund is and what an expense ratio costs you.
+1 Read the offer document of anything you're considering.
+1 Check that any adviser is SEBI-registered.
+r Zerodha Varsity | https://zerodha.com/varsity/ | course | hi | The most complete free course on Indian markets.
+r NSE Academy resources | https://www.nseindia.com/learn | guide | hi | Courses and booklets from the exchange.
+r SEBI Investor | https://investor.sebi.gov.in/ | gov | hi | The regulator's education site and free certification test.
+r AMFI: Mutual Funds Sahi Hai | https://www.mutualfundssahihai.com/en | guide | hi | Mutual fund basics from the industry body.
+r Bogleheads wiki | https://www.bogleheads.org/wiki/Main_Page | guide | - | Low-cost, long-term investing explained.
+r Investopedia | https://www.investopedia.com/ | guide | - | Every financial term defined.
+r Screener | https://www.screener.in/ | tool | mix,acct | Financials of every listed Indian company.
+# taxes-india | Income tax in India | money | itr, tax saving, old regime, new regime, tds
+i Rates and limits change most years, so check the official site, not a forwarded message. Filing yourself is free.
+1 Download your AIS and Form 26AS and check them.
+1 Compare both regimes with the official calculator.
+1 File, then e-verify within the deadline.
+r Income Tax e-filing portal | https://www.incometax.gov.in/iec/foportal/ | gov | hi | File free, with calculators and guides.
+r Income Tax Department tools | https://incometaxindia.gov.in/Pages/tools.aspx | gov | hi | Official calculators, acts and circulars.
+r ClearTax guides | https://cleartax.in/s/income-tax | guide | hi,mix | Plain-language explanations.
+r TaxGuru | https://taxguru.in/ | guide | - | Articles by professionals on rules and changes.
+# insurance-banking | Insurance, credit and banking | money | term insurance, health insurance, cibil, credit score, loan, upi, credit card
+i Insure what you can't afford to lose: life if others depend on you, and health for everyone. Keep insurance and investment separate.
+1 Get term cover if anyone depends on your income.
+1 Read the exclusions and waiting periods, not the brochure.
+1 Check your credit report once a year for free.
+r Policyholder education, IRDAI | https://policyholder.gov.in/ | gov | hi | The regulator's guide to buying and claiming.
+r Bima Bharosa | https://bimabharosa.irdai.gov.in/ | gov | hi | Complain about an insurer.
+r Beshak | https://www.beshak.org/ | guide | - | Independent Indian insurance comparisons and guides.
+r RBI Ombudsman, CMS | https://cms.rbi.org.in/ | gov | hi | Free complaint against a bank or lender.
+r Jan Suraksha schemes | https://www.jansuraksha.gov.in/ | gov | hi | Low-cost government life, accident and pension cover.
+# economics | Economics | money | inflation, gdp, macro, micro, trade
+i Economics is about incentives and trade-offs. Once you see them you can't stop.
+1 Watch the first ten micro lessons.
+1 Explain a recent price change using supply and demand.
+r Marginal Revolution University | https://mru.org/ | video | - | Friendly full courses from two economists.
+r CORE Econ | https://www.core-econ.org/ | book | - | A modern free textbook used worldwide.
+r Khan Academy economics | https://www.khanacademy.org/economics-finance-domain | course | - | Micro and macro with practice.
+r World Bank Open Data | https://data.worldbank.org/ | assets | - | Data for every country.
+r FRED | https://fred.stlouisfed.org/ | assets | - | Economic charts and data from the US Federal Reserve.

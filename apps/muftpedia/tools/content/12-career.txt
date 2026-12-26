@@ -1,0 +1,74 @@
+# resume | Resume and cover letter | career | cv, resume template, ats, cover letter, portfolio
+i One page, results before duties, numbers where you have them. Match the words in the job advert, truthfully.
+1 Rewrite each line as: did what, how, with what result.
+1 Match the top third to the job advert.
+1 Ask two people to read it for ten seconds and say what you do.
+r Harvard resume guide | https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/ | guide | - | Templates and action verbs.
+r Reactive Resume | https://rxresu.me/ | tool | - | Free, open-source resume builder.
+r Overleaf CV templates | https://www.overleaf.com/latex/templates/tagged/cv | assets | acct | Clean LaTeX resumes.
+r Tech Interview Handbook: resume | https://www.techinterviewhandbook.org/resume/ | guide | - | For software roles.
+r Ask a Manager | https://www.askamanager.org/ | guide | - | Straight answers from a hiring manager.
+# interviews | Job interviews | career | hr interview, behavioural, mock interview, star method
+i Prepare six stories that show problems you solved. They will answer most questions you're asked.
+1 Write six stories in situation, action, result form.
+1 Say them aloud, timed to two minutes.
+1 Do one mock interview with a friend.
+r Tech Interview Handbook | https://www.techinterviewhandbook.org/ | guide | - | Coding, behavioural and negotiation in one place.
+r Google Interview Warmup | https://grow.google/certificates/interview-warmup/ | practice | - | Answer aloud and see what you covered.
+r Pramp | https://www.pramp.com/ | practice | mix,acct | Free mock interviews with other candidates.
+r Big Interview: STAR method | https://resources.biginterview.com/behavioral-interviews/star-interview-method/ | guide | - | Examples of good behavioural answers.
+r Corner Office | https://nitesh123-nits.github.io/AppRepo/corner-office/ | practice | - | HR rounds, salary talks and emails, with sample answers you can hear.
+r Offer Ready | https://nitesh123-nits.github.io/AppRepo/offer-ready/ | practice | - | Backend engineering interview preparation.
+# job-search | Finding a job | career | naukri, linkedin, vacancy, referral, hiring
+i Referrals beat applications by a wide margin. Spend half your job-hunting time talking to people.
+1 List thirty companies you'd join.
+1 Message one person at each with a specific question.
+1 Apply within two days of a post going up.
+r National Career Service | https://www.ncs.gov.in/ | gov | hi,acct | Government job portal, free for seekers.
+r LinkedIn Jobs | https://www.linkedin.com/jobs/ | tool | mix,acct | Largest professional network.
+r Indeed | https://in.indeed.com/ | tool | - | Search across many sites.
+r What Color Is Your Parachute | https://www.parachutebook.com/ | guide | mix | From the classic job-hunting book.
+r Glassdoor | https://www.glassdoor.co.in/ | tool | acct | Salaries and reviews from employees.
+r Levels.fyi | https://www.levels.fyi/ | tool | mix | Tech pay by company and level.
+# government-jobs | Government jobs in India | career | sarkari naukri, ssc, railway, bank, defence, psu
+i Apply only on the recruiting body's own site. Nobody can sell you a government job, and anyone offering to is a criminal.
+1 Check your age and qualification against the notice itself.
+1 Save the official pages below and look weekly.
+1 Keep scanned documents ready in the right sizes.
+r Employment News | https://employmentnews.gov.in/ | gov | hi | The government's weekly list of vacancies.
+r UPSC | https://upsc.gov.in/ | gov | hi | Civil services and other central posts.
+r SSC | https://ssc.gov.in/ | gov | hi | Central ministries and departments.
+r Indian Railways recruitment | https://www.rrbapply.gov.in/ | gov | hi | Railway Recruitment Boards' application site.
+r IBPS | https://www.ibps.in/ | gov | hi | Public-sector bank recruitment.
+r Join Indian Army | https://joinindianarmy.nic.in/ | gov | hi | Official army entries.
+# certificates | Free certificates and skilling | career | certification, skill india, vocational, iti, training
+i A certificate opens a door; the work you can show gets you through. Choose ones employers in your field recognise.
+1 Look at ten job adverts and note which certificates they mention.
+1 Finish one and build something with it.
+r Skill India Digital Hub | https://www.skillindiadigital.gov.in/ | gov | hi,acct | Free government courses, many with certificates.
+r IBM SkillsBuild | https://skillsbuild.org/ | course | acct | Free courses with digital badges.
+r Cisco Networking Academy | https://www.netacad.com/ | course | acct | Free introductory networking and security courses.
+r Great Learning Academy | https://www.mygreatlearning.com/academy | course | mix,acct | Free short courses. Certificates may cost.
+r Infosys Springboard | https://infyspringboard.onwingspan.com/ | course | acct | Free courses for students in India.
+r HP LIFE | https://www.life-global.org/ | course | hi,acct | Free business and digital skills with certificates.
+# scholarships-abroad | Scholarships and study abroad | career | gre, visa, masters, ms, phd, funding, university
+i Fully funded places exist and most applicants never find them. Start twelve to fifteen months ahead.
+1 List programmes, deadlines and requirements in one sheet.
+1 Write to possible supervisors for research degrees.
+1 Check visa rules on the embassy's own site.
+r National Scholarship Portal | https://scholarships.gov.in/ | gov | hi,acct | Central and state scholarships in India.
+r EducationUSA | https://educationusa.state.gov/ | gov | - | Official free advice on studying in the US.
+r DAAD | https://www.daad.in/en/ | gov | - | Study and scholarships in Germany, where most public universities charge no tuition.
+r Study UK scholarships | https://study-uk.britishcouncil.org/scholarships-funding | guide | - | Chevening, GREAT and others.
+r Erasmus Mundus | https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters | gov | - | Funded joint master's degrees across Europe.
+r Buddy4Study | https://www.buddy4study.com/ | tool | hi,acct | Search Indian and foreign scholarships.
+# leadership | Leadership and management | career | manager, team, people management, delegation
+i Your job changes from doing the work to making the work possible. One-to-ones, clear goals and prompt feedback do most of it.
+1 Hold a weekly half-hour with each person.
+1 Say what good looks like, in writing.
+1 Give feedback within two days.
+r Manager Tools basics | https://www.manager-tools.com/manager-tools-basics | video | - | Free podcasts on one-to-ones, feedback and delegation.
+r re:Work | https://rework.withgoogle.com/ | guide | - | Google's research on teams and managers.
+r StaffEng | https://staffeng.com/guides/ | guide | - | Leading as a senior engineer without managing people.
+r Julie Zhuo | https://www.juliezhuo.com/ | guide | - | Julie Zhuo's essays for new managers.
+r First Round Review | https://review.firstround.com/ | guide | - | Long interviews with experienced operators.
