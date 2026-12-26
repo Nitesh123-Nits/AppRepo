@@ -47,4 +47,24 @@ test("content: numbers agree and links resolve", () => {
 });
 test("schemes fit the idea", () => { assert.ok(C.schemesFor(by("chaat")).includes("svanidhi")); assert.ok(C.schemesFor(by("tailoring")).includes("vishwakarma")); assert.ok(!C.schemesFor(by("blog")).includes("mudra")); });
 test("saved list drops unknown and repeated ids", () => { assert.deepEqual(C.cleanSaved({ ideas: ["tiffin", "nope", "tiffin"], jobs: "x" }, D.ideas, D.jobs), { ideas: ["tiffin"], jobs: [] }); assert.deepEqual(C.cleanSaved(null, D.ideas, D.jobs), { ideas: [], jobs: [] }); });
-test("idea of the day is stable in a day and in range", () => { const d = new Date(2026, 11, 26, 1), e = new Date(2026, 11, 26, 23); assert.equal(C.dayIndex(111, d), C.dayIndex(111, e)); assert.notEqual(C.dayIndex(111, d), C.dayIndex(111, new Date(2026, 11, 27))); });
+test("scenarios and first year", () => {
+  const u = { name: "x", price: 100, vc: 50, qty: 400, fixed: 5000 }; assert.deepEqual(C.scenarios(u).map(s => s.profit), [7000, 15000, 21000]);
+  const y = C.year(u, 30000, 2); assert.equal(y.cash.length, 13); assert.equal(y.cash[0], -30000); assert.equal(y.ramp, 4); assert.equal(y.cash[1], -30000); assert.equal(y.cash[2], -25000); assert.equal(y.need, 30000); assert.equal(y.back, 4);
+  const bad = C.year({ ...u, price: 40 }, 1000, 2); assert.equal(bad.back, null); assert.ok(bad.need > 1000);
+});
+test("EMI", () => { assert.deepEqual(C.emi(100000, 12, 12), { emi: 8885, total: 106619, interest: 6619 }); assert.equal(C.emi(12000, 0, 12).emi, 1000); assert.equal(C.emi(0, 10, 12), null); assert.equal(C.emi(1000, 10, 0), null); });
+test("price covers cost, fee and margin exactly", () => {
+  const p = C.price({ material: 100, waste: 10, hours: 1, rate: 40, other: 0, fee: 10, margin: 15 }); assert.deepEqual(p, { cost: 150, price: 200, profit: 30, fee: 20, least: 167 }); assert.equal(C.price({ material: 1, waste: 0, hours: 0, rate: 0, other: 0, fee: 50, margin: 50 }), null);
+});
+test("GST both ways", () => { assert.equal(C.gst(1000, 18, false).total, 1180); assert.ok(Math.abs(C.gst(1180, 18, true).base - 1000) < 1e-9); });
+test("leaving a job", () => { const q = C.quit({ salary: 40000, expense: 20000, side: 10000, savings: 50000 }); assert.equal(q.runway, 5); assert.deepEqual(q.checks.map(c => c[1]), [false, false, false]); assert.equal(C.quit({ salary: 1, expense: 10, side: 10, savings: 60 }).runway, Infinity); });
+test("a plan can be written for every idea", () => {
+  for (const i of D.ideas) { const p = C.planText(i, { name: "", city: "Pune", own: 10000, rate: 11, years: 3 }, D); assert.ok(p.includes("Total money needed") && !/undefined|NaN|Infinity|null/.test(p), i.id); }
+  assert.ok(C.planText(by("tiffin"), { own: 1e9, rate: 11, years: 3 }, D).includes("Loan needed: none"));
+});
+test("playbooks, collections and months are complete", () => {
+  assert.ok(D.ideas.filter(i => i.book).length >= 30); assert.equal(D.MONTHS.length, 12); assert.ok(C.filterIdeas(D.ideas, { book: "1" }).every(i => i.book));
+  for (const c of D.COLLECTIONS) assert.equal(new Set(c.ids).size, c.ids.length, c.id);
+  for (const t of D.TEMPLATES) { assert.ok(/[\u0900-\u097f]/.test(t.hi), t.id); assert.equal((t.en.match(/\[/g) || []).length > 0, true); }
+  for (const g of D.RESOURCES) for (const r of g.items) assert.ok(r.link.startsWith("https://"), r.name);
+});
