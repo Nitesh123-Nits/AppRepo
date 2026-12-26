@@ -42,7 +42,7 @@ r Java Programming MOOC | https://java-programming.mooc.fi/ | course | acct | Un
 r Spring Guides | https://spring.io/guides | guide | - | Short, official, working examples.
 r Spring Initializr | https://start.spring.io/ | tool | - | Generates a ready-to-run project.
 r Baeldung | https://www.baeldung.com/ | guide | mix | Focused tutorials on almost every Java and Spring question.
-r Java Concurrency tutorial | https://jenkov.com/tutorials/java-concurrency/index.html | guide | - | Jakob Jenkov's thorough series on threads, locks and the memory model.
+r Java Tutorials: concurrency | https://docs.oracle.com/javase/tutorial/essential/concurrency/ | guide | - | Oracle's lesson on threads, locks and executors.
 r Inside Java | https://inside.java/ | guide | - | Articles and podcasts from the JDK team.
 # dsa | Data structures and algorithms | code | leetcode, coding interview, competitive programming, algorithms
 i Learn the pattern, solve five problems with it, then come back a week later. Volume without review is why people plateau.

@@ -6,7 +6,7 @@ i Talk to buyers before you spend. A business is a repeatable way to find custom
 r Startup School | https://www.startupschool.org/ | course | acct | Y Combinator's free course for founders.
 r Startup India learning programme | https://www.startupindia.gov.in/ | gov | hi,acct | Recognition, schemes and a free course.
 r Paul Graham's essays | https://paulgraham.com/articles.html | guide | - | Start with "Do Things that Don't Scale".
-r Lean Canvas | https://www.leanfoundry.com/tools/lean-canvas | tool | mix | The one-page business plan.
+r Lean Canvas | https://leanspark.ai/leancanvas | tool | mix | The one-page business plan.
 r SCORE template library | https://www.score.org/resource-library | assets | - | Free business plans, cash-flow sheets and checklists.
 r Y Combinator Library | https://www.ycombinator.com/library | video | - | Talks on ideas, users, pricing and fundraising.
 # register-business-india | Registering a business in India | business | udyam, gst, msme, company, llp, licence, fssai
@@ -80,7 +80,7 @@ i You can test most ideas without a developer. Build the smallest version, and r
 1 Automate one repeated task.
 r n8n | https://n8n.io/ | tool | mix | Workflow automation, free if you host it yourself.
 r Glide | https://www.glideapps.com/ | tool | mix,acct | Turn a spreadsheet into an app.
-r Carrd | https://carrd.co/ | tool | mix | Simple one-page sites, free for three.
+r Carrd | https://carrd.com/ | tool | mix | Simple one-page sites, free for three.
 r Google Sites | https://sites.google.com/ | tool | acct | Free basic websites.
 r Google Apps Script | https://developers.google.com/apps-script | tool | acct | Automate Sheets, Gmail and Forms.
 r MIT App Inventor | https://appinventor.mit.edu/ | tool | hi,acct | Build Android and iPhone apps with blocks.

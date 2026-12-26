@@ -79,9 +79,9 @@ i Good information is free, and so are many government services for mothers. Hea
 1 Track your cycle and note changes to discuss.
 r NHS: pregnancy | https://www.nhs.uk/pregnancy/ | guide | - | Week by week, from planning to birth.
 r Office on Women's Health | https://womenshealth.gov/ | guide | - | Topics from periods to menopause.
-r Hesperian health guides | https://hesperian.org/books-and-resources/ | book | hi | Where Women Have No Doctor and more, free to read.
+r Hesperian HealthWiki | https://en.hesperian.org/hhg/Healthwiki | book | hi | Where Women Have No Doctor and more, free to read.
 r La Leche League | https://llli.org/ | community | hi | Breastfeeding support and answers.
-r drip | https://bloodyhealth.gitlab.io/ | tool | - | Private, open-source cycle tracker.
+r drip | https://dripapp.org/ | tool | - | Private, open-source cycle tracker.
 r WHO: maternal health | https://www.who.int/health-topics/maternal-health | guide | - | Global guidance.
 # quit-addiction | Quitting tobacco and alcohol | health | smoking, gutkha, drinking, addiction, deaddiction
 i Most people need more than one try, and support roughly doubles the odds. If you drink heavily every day, don't stop suddenly without a doctor. Withdrawal can be dangerous.

@@ -13,7 +13,7 @@ r Veritasium | https://www.youtube.com/@veritasium | video | hi | Science films 
 i Your eyes and a dark evening are enough to begin. Learn five constellations before buying a telescope.
 1 Open Stellarium and identify the brightest thing in tonight's sky.
 1 Watch the Space Station pass overhead.
-r Stellarium Web | https://stellarium-web.org/ | tool | - | A planetarium in the browser.
+r Stellarium Web | https://stellarium.com/sky/ | tool | - | A planetarium in the browser.
 r NASA | https://science.nasa.gov/ | guide | - | Missions, images and explanations.
 r ISRO | https://www.isro.gov.in/ | gov | hi | India's missions and free online courses.
 r Astronomy Picture of the Day | https://apod.nasa.gov/apod/astropix.html | guide | - | One image and explanation every day since 1995.
@@ -47,7 +47,7 @@ i Knowing which office to write to solves many problems without a lawyer. For yo
 r NALSA legal aid | https://nalsa.gov.in/ | gov | hi | Free legal services. The helpline is 15100.
 r RTI Online | https://rtionline.gov.in/ | gov | hi | Ask central government for information.
 r National Consumer Helpline | https://consumerhelpline.gov.in/ | gov | hi | Complain about a product or service. Call 1915.
-r India Code | https://www.indiacode.nic.in/ | gov | hi | Every central act, free and current.
+r India Code | https://indiacode.gov.in/ | gov | hi | Every central act, free and current.
 r CPGRAMS | https://pgportal.gov.in/ | gov | hi | Lodge a grievance with any ministry.
 r Nyaaya | https://nyaaya.org/ | guide | hi | Indian law in simple language.
 r Indian Kanoon | https://indiankanoon.org/ | tool | - | Search court judgments.

@@ -45,7 +45,7 @@ i Begin with straight lines: a bag or a pillow cover. The skill also earns, thro
 1 Sew a tote bag.
 1 Alter one garment you own.
 r Mood Sewciety free patterns | https://blog.moodfabrics.com/category/free-sewing-patterns/ | assets | - | Hundreds of free garment patterns.
-r FreeSewing | https://freesewing.org/ | tool | - | Patterns made to your measurements.
+r FreeSewing | https://freesewing.eu/ | tool | - | Patterns made to your measurements.
 r Ravelry | https://www.ravelry.com/ | community | acct | Huge library of knitting and crochet patterns, many free.
 r Tilly and the Buttons | https://www.tillyandthebuttons.com/ | guide | mix | Friendly beginner sewing tutorials.
 r Craft Yarn Council | https://www.craftyarncouncil.com/ | guide | - | Learn to knit and crochet, plus standard sizes.
@@ -55,7 +55,7 @@ i Three hand tools and pine boards will take you a long way. Wear eye protection
 1 Learn to sharpen before buying another tool.
 r Paul Sellers | https://paulsellers.com/ | video | mix | Hand-tool woodworking from the ground up.
 r Ana White | https://www.ana-white.com/ | assets | - | Free furniture plans with cut lists.
-r Woodworking for Mere Mortals | https://woodworkingformeremortals.com/ | video | mix | Affordable, approachable projects.
+r Fix This Build That | https://fixthisbuildthat.com/ | guide | mix | Furniture and shop projects with clear steps.
 r The Wood Database | https://www.wood-database.com/ | guide | - | Properties of hundreds of woods.
 r Woodworking books on Project Gutenberg | https://www.gutenberg.org/ebooks/search/?query=woodworking | book | - | Classic public-domain woodworking manuals.
 # vehicle-care | Car, bike and bicycle care | home | mechanic, motorcycle, scooter, driving licence, engine

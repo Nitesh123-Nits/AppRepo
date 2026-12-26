@@ -16,7 +16,6 @@ i Check the price in three markets before selling. Use official portals for sche
 1 Check that your PM-KISAN and insurance records are right.
 1 Ask your bank about a Kisan Credit Card.
 r Agmarknet | https://agmarknet.gov.in/ | gov | hi | Daily mandi prices across India.
-r eNAM | https://www.enam.gov.in/ | gov | hi | The national online market.
 r PM-KISAN | https://pmkisan.gov.in/ | gov | hi | Income support status and registration.
 r PMFBY crop insurance | https://pmfby.gov.in/ | gov | hi | Premium calculator, application and claims.
 r Soil Health Card | https://soilhealth.dac.gov.in/ | gov | hi | Find a soil testing lab.
@@ -68,5 +67,5 @@ i Bees earn twice, through honey and through better crop yields. Learn with an e
 1 Begin with two boxes near flowering crops.
 r National Bee Board | https://nbb.gov.in/ | gov | hi | Registration, training and the honey mission.
 r Khadi honey mission | https://www.kvic.gov.in/ | gov | hi | KVIC training and bee boxes.
-r Penn State Extension: beekeeping | https://extension.psu.edu/insects-pests-and-diseases/pollinators/beekeeping-and-honey-bees | guide | - | Penn State's beekeeping articles.
-r The Barefoot Beekeeper | https://www.biobees.com/ | guide | - | Simple, low-cost natural beekeeping.
+r Bee Health | https://bee-health.extension.org/ | guide | - | Research-based advice from US extension services.
+r The Barefoot Beekeeper | https://www.barefootbeekeeper.com/ | guide | - | Simple, low-cost natural beekeeping.

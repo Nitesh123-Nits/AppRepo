@@ -38,7 +38,7 @@ i Apply only on the recruiting body's own site. Nobody can sell you a government
 r Employment News | https://employmentnews.gov.in/ | gov | hi | The government's weekly list of vacancies.
 r UPSC | https://upsc.gov.in/ | gov | hi | Civil services and other central posts.
 r SSC | https://ssc.gov.in/ | gov | hi | Central ministries and departments.
-r Indian Railways recruitment | https://www.rrbapply.gov.in/ | gov | hi | Railway Recruitment Boards' application site.
+r Indian Railways recruitment | https://www.rrbcdg.gov.in/ | gov | hi | Railway Recruitment Board notices. Apply only through the link given in the notice.
 r IBPS | https://www.ibps.in/ | gov | hi | Public-sector bank recruitment.
 r Join Indian Army | https://joinindianarmy.nic.in/ | gov | hi | Official army entries.
 # certificates | Free certificates and skilling | career | certification, skill india, vocational, iti, training
@@ -49,7 +49,7 @@ r Skill India Digital Hub | https://www.skillindiadigital.gov.in/ | gov | hi,acc
 r IBM SkillsBuild | https://skillsbuild.org/ | course | acct | Free courses with digital badges.
 r Cisco Networking Academy | https://www.netacad.com/ | course | acct | Free introductory networking and security courses.
 r Great Learning Academy | https://www.mygreatlearning.com/academy | course | mix,acct | Free short courses. Certificates may cost.
-r Infosys Springboard | https://infyspringboard.onwingspan.com/ | course | acct | Free courses for students in India.
+r Infosys Springboard | https://infyspringboard.onwingspan.com/web/en/login | course | acct | Free courses for students in India.
 r HP LIFE | https://www.life-global.org/ | course | hi,acct | Free business and digital skills with certificates.
 # scholarships-abroad | Scholarships and study abroad | career | gre, visa, masters, ms, phd, funding, university
 i Fully funded places exist and most applicants never find them. Start twelve to fifteen months ahead.

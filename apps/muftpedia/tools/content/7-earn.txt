@@ -78,7 +78,6 @@ r Prolific | https://www.prolific.com/ | tool | acct | Paid academic studies wit
 r UserTesting | https://www.usertesting.com/get-paid-to-test | tool | acct | Get paid to test websites aloud.
 r Amazon Mechanical Turk | https://www.mturk.com/ | tool | acct | Small online tasks.
 r Clickworker | https://www.clickworker.com/ | tool | acct | Text, data and survey jobs.
-r Toloka | https://toloka.ai/ | tool | acct | Data labelling for AI.
 # avoid-scams | Avoiding job and money scams | earn | fraud, cyber crime, fake job, upi fraud, phishing, digital arrest
 i Three signs give away nearly every scam: urgency, secrecy, and a request to pay or share a code. Stop and call back on a number you looked up yourself.
 1 Never pay to get a job, a loan, a prize or a refund.

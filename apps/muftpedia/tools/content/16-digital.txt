@@ -54,8 +54,7 @@ i Good for parents, grandparents and first-time users. Go one task at a time, wi
 1 Pick the one thing they want most, such as a video call.
 1 Write the steps on paper in large letters.
 1 Teach the three signs of a scam early.
-r PMGDISHA | https://www.pmgdisha.in/ | gov | hi | India's rural digital literacy course.
-r GCFGlobal | https://edu.gcfglobal.org/en/ | course | - | Free lessons on computers, email and Office.
-r Google Digital Wellbeing | https://wellbeing.google/ | guide | - | Healthier habits with technology.
+r LearnFree, formerly GCFGlobal | https://www.learnfree.org/ | course | - | Free lessons on computers, email and Office.
+r Android Digital Wellbeing | https://www.android.com/digital-wellbeing/ | guide | - | See and limit your screen time.
 r NPCI: UPI | https://www.npci.org.in/ | gov | hi | How UPI works and how to use it safely.
-r TechBoomers | https://techboomers.com/ | course | - | Plain guides to popular websites and apps.
+r Senior Planet | https://seniorplanet.org/ | course | - | Technology classes and guides made for older adults.

@@ -29,7 +29,7 @@ r The Science of Well-Being | https://www.coursera.org/learn/the-science-of-well
 r Noba | https://nobaproject.com/ | book | - | Free modules by leading researchers.
 r Greater Good in Action | https://ggia.berkeley.edu/ | practice | - | Research-based exercises for happiness and kindness.
 r Simply Psychology | https://www.simplypsychology.org/ | guide | - | Clear summaries of theories and studies.
-r Introduction to Psychology | https://oyc.yale.edu/psychology/psyc-110 | video | - | Paul Bloom's full Yale lectures.
+r Introduction to Psychology | https://oyc.yale.edu/introduction-psychology/psyc-110 | video | - | Paul Bloom's full Yale lectures.
 # philosophy | Philosophy | mind | stoicism, ethics, meaning, vedanta, gita, buddhism
 i Read the question before the answers. A good first question: what would a good life look like for me?
 1 Read one short dialogue, such as Plato's Apology.
@@ -46,7 +46,7 @@ i Small daily attention matters more than grand gestures. If you're being hurt o
 1 Raise complaints gently and about one thing.
 1 Thank someone for something specific.
 r Gottman Institute blog | https://www.gottman.com/blog/ | guide | - | Advice from decades of couples research.
-r Greater Good: relationships | https://greatergood.berkeley.edu/topic/relationships | guide | - | Research on love, friendship and family.
+r Greater Good Magazine | https://greatergood.berkeley.edu/ | guide | - | Research on love, friendship and family, from UC Berkeley.
 r love is respect | https://www.loveisrespect.org/ | guide | - | Healthy relationship basics and warning signs.
 r National Commission for Women | https://www.ncw.gov.in/ | gov | hi | File a complaint and find help in India.
 r Where Should We Begin | https://www.estherperel.com/podcast | video | mix | Real couples in therapy with Esther Perel.

@@ -15,7 +15,7 @@ r Internet Archive films | https://archive.org/details/feature_films | video | -
 r Films Division, NFDC | https://nfdcindia.com/ | guide | hi | India's public film body and archive.
 r Open Culture free movies | https://www.openculture.com/freemoviesonline | video | - | Curated list of over 4,000 films.
 r National Film Board of Canada | https://www.nfb.ca/ | video | mix | Award-winning documentaries and animation.
-r Prasar Bharati Archives | https://www.youtube.com/@PrasarBharatiArchives | video | hi | Decades of Doordarshan and All India Radio recordings.
+r Prasar Bharati Archives | https://prasarbharati.gov.in/prasar-bharati-archives/ | gov | hi | The home of Doordarshan and All India Radio's old recordings, with links to its channels.
 r Kanopy | https://www.kanopy.com/ | video | acct | Free films through member libraries.
 # art-museums | Museums and art | culture | painting, gallery, art history, exhibition
 i The world's great collections are online in more detail than you'd see standing in the room.

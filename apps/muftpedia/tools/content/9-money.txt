@@ -28,7 +28,7 @@ i Rates and limits change most years, so check the official site, not a forwarde
 1 File, then e-verify within the deadline.
 r Income Tax e-filing portal | https://www.incometax.gov.in/iec/foportal/ | gov | hi | File free, with calculators and guides.
 r Income Tax Department tools | https://incometaxindia.gov.in/Pages/tools.aspx | gov | hi | Official calculators, acts and circulars.
-r ClearTax guides | https://cleartax.in/s/income-tax | guide | hi,mix | Plain-language explanations.
+r ClearTax guides | https://cleartax.in/ | guide | hi,mix | Plain-language explanations. Filing through them can cost money.
 r TaxGuru | https://taxguru.in/ | guide | - | Articles by professionals on rules and changes.
 # insurance-banking | Insurance, credit and banking | money | term insurance, health insurance, cibil, credit score, loan, upi, credit card
 i Insure what you can't afford to lose: life if others depend on you, and health for everyone. Keep insurance and investment separate.

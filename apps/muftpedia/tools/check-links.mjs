@@ -18,7 +18,8 @@ async function visit(url, attempt = 0) {
   } catch (e) {
     const code = e.cause?.code || e.name;
     if (attempt < 1) { await sleep(3000); return visit(url, attempt + 1); }
-    return { state: code === 'ENOTFOUND' ? 'dead' : 'unsure', why: code, final: '', page: '' };
+    const india = /\.(gov|nic)\.in$/.test(new URL(url).hostname); // many of these names only resolve inside India
+    return { state: code === 'ENOTFOUND' && !india ? 'dead' : 'unsure', why: code, final: '', page: '' };
   }
 }
 const queue = [...links.values()], rows = [];

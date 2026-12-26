@@ -25,7 +25,7 @@ i Most assistants have a free plan with limits, and open models run on your own 
 r Claude | https://claude.ai/ | tool | mix,acct | Assistant for writing, analysis and code. Free plan with limits.
 r ChatGPT | https://chatgpt.com/ | tool | mix | General assistant. Free plan with limits.
 r Gemini | https://gemini.google.com/ | tool | mix,acct | Google's assistant. Free plan with limits.
-r NotebookLM | https://notebooklm.google/ | tool | mix,acct | Ask questions of your own documents, with citations.
+r Gemini Notebook, formerly NotebookLM | https://notebook.google/ | tool | mix,acct | Ask questions of your own documents, with citations.
 r Ollama | https://ollama.com/ | tool | - | Run open models on your own computer.
 r Hugging Face Spaces | https://huggingface.co/spaces | tool | - | Thousands of free AI demos in the browser.
 # machine-learning | Machine learning | ai | ml, scikit, deep learning, neural network, pytorch
