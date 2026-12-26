@@ -1,0 +1,465 @@
+# civil | Civil services (IAS, IPS, IFS and others) | gov | gov
+q grad | p 85000-110000 | l 130000-220000 | t 18-36
+d Lead districts, police, foreign missions and national departments through the UPSC Civil Services Examination.
+y The most influential government career, and among the hardest exams. Always keep a second plan.
+1 Complete graduation in any subject.
+1 Study NCERT basics, one newspaper and standard books for a year.
+1 Clear prelims, mains and the personality test.
+1 Keep a parallel option such as state PSC or a job after two attempts.
+a upsc.gov.in
+x General category age is usually 21 to 32 with six attempts; relaxations apply ; Costly coaching is not compulsory
+g Joint Secretary and above, or state leadership posts.
+
+# statepsc | State civil services (PCS) | gov | gov
+q grad | p 60000-90000 | l 95000-160000 | t 12-30
+d Become a deputy collector, DSP, BDO, tax officer or similar through your State Public Service Commission.
+y You work in your own state, and much of the UPSC syllabus is shared.
+1 Read your state commission's syllabus and last five papers.
+1 Prepare state history, economy and geography well.
+1 Clear prelims, mains and interview.
+a Your state PSC website
+x Calendars can be delayed for years ; Age limits differ by state
+g Promotion to IAS or IPS cadre after long service.
+
+# ssccgl | SSC CGL: central government officer posts | gov | gov
+q grad | p 45000-75000 | l 75000-120000 | t 8-24
+d Posts such as Income Tax Inspector, Assistant Section Officer, Auditor and Excise Inspector.
+y Many vacancies each year, any graduate can apply, and city postings are common.
+1 Focus on maths, reasoning, English and general awareness.
+1 Solve previous papers with a timer.
+1 Give a mock every two days in the last three months.
+a ssc.gov.in
+x Age limit changes by post, commonly 18-30 or 18-32 ; Read post preferences carefully before submitting
+g Department exams lead to Group A posts.
+
+# sscchsl | SSC CHSL, MTS and state clerk | gov | gov
+q 12 | p 28000-45000 | l 45000-70000 | t 6-18
+d Clerk, data entry operator and multi-tasking staff in government offices.
+y A secure entry after Class 12 (CHSL) or Class 10 (MTS) while you finish graduation.
+1 Learn typing early: 35 words a minute in English or 30 in Hindi for many posts.
+1 Practise arithmetic, English and reasoning daily.
+1 Apply for both SSC and state staff selection exams.
+a ssc.gov.in and your state selection board
+x Do not pay anyone for a "direct joining" ; Continue your degree by distance or evening classes
+g Promotions and CGL after graduation.
+
+# bankpo | Bank PO and specialist officer | bank | gov
+q grad | p 70000-95000 | l 110000-190000 | t 6-15
+d Handle loans, customers and branch work in public sector banks.
+y Fast selection, good pay and quick promotions. Transfers and targets are part of the job.
+1 Prepare for IBPS PO, SBI PO and RRB together. The syllabus is similar.
+1 Build speed in reasoning, data interpretation and English.
+1 Read banking and economy news daily for the interview.
+a ibps.in, sbi.co.in, rbi.org.in
+x Usual age is 20-30 ; Sales pressure and rural posting are common
+g Branch manager in five to eight years.
+
+# bankclerk | Bank clerk (customer service associate) | bank | gov
+q grad | p 38000-52000 | l 60000-85000 | t 5-12
+d Manage counters, cash, accounts and customer service in a bank branch of your state.
+y Usually stays in the home state, with fixed hours in most branches.
+1 Prepare the IBPS Clerk and SBI Clerk pattern.
+1 Learn the local language of the state you apply for.
+1 Practise speed with daily sectional tests.
+a ibps.in, sbi.co.in
+x Usual age is 20-28 ; Knowledge of the local language is tested
+g Internal exam to officer grade.
+
+# railways | Railway jobs (NTPC, ALP, technician, Group D) | gov | gov
+q 10 | p 28000-60000 | l 50000-95000 | t 8-24
+d Station master, goods manager, clerk, assistant loco pilot, technician and track maintainer.
+y One of India's biggest employers, with posts from Class 10 to engineering.
+1 Match your qualification: Class 10 or ITI for Group D and ALP, Class 12 or graduation for NTPC.
+1 Prepare maths, science, reasoning and general awareness.
+1 Check medical and vision standards before choosing loco pilot.
+a rrbapply.gov.in and your RRB website
+x Long recruitment cycles ; Many fake railway job rackets take money
+g Department promotions and section engineer posts.
+
+# police | Police constable and sub-inspector | defence | gov
+q 12 | p 32000-65000 | l 50000-100000 | t 6-18
+d Maintain law and order, investigate cases and serve in state police or central forces.
+y Large regular recruitment. Fitness gives you an edge over people who only study.
+1 Constable usually needs Class 12 (Class 10 for some forces). Sub-inspector needs graduation.
+1 Run and train six days a week from the first month.
+1 Check height, chest and vision rules before you prepare.
+a Your state police board, ssc.gov.in for CAPF and Delhi Police
+x Long and irregular duty hours ; Age limits differ by state and category
+g Inspector and DSP through promotion or exam.
+
+# armyofficer | Armed forces officer (NDA, CDS, AFCAT) | defence | gov
+q 12 | p 90000-125000 | l 140000-220000 | t 12-60
+d Lead soldiers, sailors or air warriors as a commissioned officer.
+y Respect, adventure, training and lifelong skills, with strong post-service options.
+1 After Class 12, take NDA. After graduation, take CDS or AFCAT.
+1 Prepare for the SSB interview: communication, group tasks and fitness.
+1 Stay medically fit. Small issues can be corrected early.
+a upsc.gov.in, joinindianarmy.nic.in, afcat.cdac.in, joinindiannavy.gov.in
+x Strict age and medical limits ; Short service commission is not a full-career guarantee
+g Permanent commission and higher command.
+
+# agniveer | Agniveer in Army, Navy and Air Force | defence | gov
+q 10 | p 21000-28000 | l 28000-45000 | t 4-12
+d Serve four years in the armed forces after a written test and physical.
+y Discipline, training and a tax-free exit fund. It is a four-year engagement. Under the original scheme up to 25% are kept as regular soldiers.
+1 Check age (usually 17.5 to 21) and education for your trade.
+1 Prepare a 1.6 km run, pull-ups and the common entrance exam.
+1 Use the four years to finish a degree or skill certificate.
+a joinindianarmy.nic.in, agnipathvayu.cdac.in, joinindiannavy.gov.in
+x Not a permanent job for most ; Plan your next career from year two
+g Reserved seats in several police and central forces.
+
+# schoolteacher | Government school teacher | edu | gov
+q grad | p 45000-75000 | l 70000-110000 | t 24-60
+d Teach primary, middle or secondary classes in state or central schools.
+y Secure, respected and family-friendly work, but vacancies depend on state recruitment.
+1 Primary: Class 12 or graduation with D.El.Ed. Middle and secondary: graduation with B.Ed.
+1 Clear CTET or your state TET.
+1 Take state, KVS, NVS and DSSSB exams.
+a ctet.nic.in and your state board
+x B.Ed is not accepted for primary (class 1-5) posts after the 2023 Supreme Court ruling ; Check the college is NCTE recognised
+g Principal and education officer.
+
+# privateteacher | Private school teacher or trainer | edu | private
+q grad | p 15000-45000 | l 35000-90000 | t 12-24
+d Teach in private schools, coaching centres or corporate training companies.
+y Openings are regular in every town. Good subject teachers in coaching earn several times a school salary.
+1 Complete B.Ed for schools. Coaching cares more about subject skill and results.
+1 Record a five-minute demo lesson for applications.
+1 Apply in January to March for the April session.
+a School websites, local job groups, naukri.com
+x Low starting pay in small schools ; Get your appointment letter in writing
+g Head of department, academic coordinator or your own coaching.
+
+# professor | College lecturer and researcher | edu | gov
+q pg | p 75000-105000 | l 120000-220000 | t 36-96
+d Teach and do research in colleges and universities.
+y Intellectual freedom and good government pay, after a long academic path.
+1 Complete a master's degree with at least 55%.
+1 Clear UGC-NET or CSIR-NET. JRF gives a monthly fellowship.
+1 Do a PhD and publish in genuine journals.
+a ugcnet.nta.ac.in, university websites
+x Many posts are contractual at lower pay ; Avoid paid fake journals
+g Associate professor, professor and dean.
+
+# nurse | Nurse (GNM or B.Sc Nursing) | health | private
+q 12 | p 18000-55000 | l 40000-100000 | t 36-54
+d Care for patients in hospitals, clinics and homes.
+y Shortage in India and abroad. Germany, Japan, the UK and the Gulf recruit Indian nurses.
+1 Class 12 with science for B.Sc Nursing. GNM is a three-year option.
+1 Register with your State Nursing Council.
+1 Take NORCET for AIIMS and state nursing officer exams.
+1 For work abroad, prepare language and licensing tests early.
+a aiimsexams.ac.in, hospital websites
+x Check the college is recognised by the nursing council ; Overseas agents must be registered with the Ministry of External Affairs
+g Nurse in charge, educator or work abroad.
+
+# paramedical | Lab, X-ray and OT technician | health | private
+q 12 | p 15000-35000 | l 30000-65000 | t 12-48
+d Run blood tests, imaging, operation theatre and dialysis equipment.
+y Every new hospital and diagnostic chain needs technicians, and courses are shorter than nursing.
+1 Class 12 science, then a diploma (DMLT, DMRT) or B.Sc degree.
+1 Choose a course attached to a hospital for real practice.
+1 Apply to hospitals, diagnostic chains and state health missions.
+a Hospital and state health recruitment sites
+x Avoid unrecognised short certificates ; Follow radiation and infection safety
+g Senior technologist or your own collection centre.
+
+# pharmacist | Pharmacist | health | private
+q 12 | p 16000-40000 | l 35000-80000 | t 24-48
+d Dispense medicines in hospitals, shops and pharma companies.
+y A registered pharmacist is legally required at every medical store.
+1 D.Pharm (two years) or B.Pharm (four years) after Class 12 science.
+1 Register with the State Pharmacy Council.
+1 Choose between retail, hospital, drug inspector exams or industry.
+a State pharmacy council and hospital recruitment pages
+x Never rent out your certificate. It is illegal ; Check PCI approval of the college
+g Your own medical store or drug inspector.
+
+# doctor | Doctor (MBBS, BDS, AYUSH) | health | private
+q 12 | p 55000-120000 | l 120000-500000 | t 66-110
+d Diagnose and treat patients in hospitals, government service or your own clinic.
+y High respect and security, after long and demanding study.
+1 Class 12 with physics, chemistry and biology, then NEET-UG.
+1 Compare government and private college fees honestly before joining.
+1 After MBBS, choose NEET-PG, medical officer posts or practice.
+a neet.nta.nic.in, mcc.nic.in
+x For study abroad, check NMC rules and the licensing exam first ; Avoid heavy loans without a plan
+g Specialist, hospital owner or public health leader.
+
+# softwareeng | Software engineer | it | private
+q grad | p 25000-100000 | l 80000-350000 | t 6-24
+d Build and maintain applications, websites and backend systems.
+y Still among the best-paid fields. AI tools raise the bar: companies want people who understand systems, not only syntax.
+1 Learn one language deeply, data structures, databases and Git.
+1 Build two real projects that people can use.
+1 Practise interviews and contribute to open source.
+1 Apply through referrals more than job portals.
+a linkedin.com, naukri.com, company career pages
+x Never pay for a job offer ; Long bonds in small training firms
+g Senior engineer, architect or engineering manager.
+
+# dataai | Data analyst, data scientist, AI engineer | it | private
+q grad | p 35000-120000 | l 100000-400000 | t 8-24
+d Turn data into decisions, and build machine learning and AI products.
+y Every sector is adding data teams. Analysts have more entry openings than data scientists.
+1 Learn Excel, SQL, statistics and Python in that order.
+1 Do three projects with messy, real public data.
+1 For AI roles, learn software engineering as well.
+a linkedin.com, naukri.com, kaggle.com for practice
+x Expensive bootcamps promising a job ; Certificates without projects
+g Senior data scientist or head of analytics.
+
+# cloudcyber | Cloud, DevOps and cyber security | it | private
+q grad | p 30000-90000 | l 90000-300000 | t 8-20
+d Keep systems running, automated and safe from attack.
+y Banks, hospitals and government bodies need security staff, and good people are scarce.
+1 Learn Linux and networking first.
+1 Choose cloud (AWS, Azure) or security and take one respected certificate.
+1 Practise in home labs and legal capture-the-flag sites.
+a linkedin.com, company career pages, CERT-In and government notices
+x Test only systems you have permission for ; Night shifts in operations roles
+g Cloud architect or security lead.
+
+# itsupport | IT support and hardware technician | it | private
+q dip | p 14000-28000 | l 28000-60000 | t 3-9
+d Set up computers, networks and accounts, and solve user problems.
+y A practical entry into IT without a costly degree.
+1 Learn hardware, Windows, Linux basics and networking.
+1 Get certified in networking or cloud basics.
+1 Work in a service centre to gain real cases.
+a naukri.com, local IT service companies
+x Do not stay in the same role for years without new skills
+g Network engineer, cloud support or your own service shop.
+
+# bpo | Customer support, KPO and back office | office | private
+q 12 | p 15000-32000 | l 30000-70000 | t 1-3
+d Handle calls, chats, claims, billing or research for Indian and foreign companies.
+y Quick hiring for freshers with good communication. AI is taking simple queries, so move towards complex work.
+1 Improve spoken English or a regional language.
+1 Learn typing and spreadsheets.
+1 Choose a process with skill: finance, health claims or tech support.
+a Company career pages, naukri.com, walk-in drives
+x Leave any "support" job that asks you to cheat foreigners. It is a crime ; Night shift affects health
+g Team leader, quality and operations manager.
+
+# ca | Chartered Accountant, CMA or CS | finance | private
+q 12 | p 60000-110000 | l 140000-450000 | t 48-66
+d Audit, tax, accounts and company law for firms or your own practice.
+y Strong demand with few qualified people. Fees are low compared with an MBA, but the exams are tough.
+1 Register for Foundation after Class 12, or direct entry after graduation.
+1 Do articleship in a firm that gives audit and tax exposure.
+1 Study daily along with the training. Do not leave it for the last six months.
+a icai.org, icmai.in, icsi.edu
+x Low pass rates. Keep a graduation degree alongside ; Choose articleship for learning, not for easy leave
+g CFO, partner or your own firm.
+
+# accountant | Accountant and GST executive | finance | private
+q grad | p 15000-30000 | l 35000-75000 | t 3-6
+d Record bills, file returns, handle payroll and reconcile accounts for businesses.
+y Every registered business needs one, in every town.
+1 B.Com or equivalent plus accounting software and Excel.
+1 Learn GST returns, TDS and payroll by working with a CA firm.
+1 Prepare sample reconciliations to show in interviews.
+a CA firms near you, naukri.com
+x Never sign or file anything you know is false
+g Accounts manager or your own bookkeeping practice.
+
+# banksales | Private bank, NBFC and insurance sales | finance | private
+q grad | p 20000-35000 | l 45000-150000 | t 1-3
+d Open accounts and sell loans, cards and insurance to customers.
+y Easy to enter and rewarding for strong sellers. Targets are the hard part.
+1 Prepare to explain one product simply.
+1 Ask about fixed pay, incentives and area before joining.
+1 Take NISM or IRDAI certificates to move to better roles.
+a Bank career pages, linkedin.com
+x Do not mis-sell to meet targets ; High staff turnover
+g Relationship manager, branch head or credit manager.
+
+# sales | Sales and marketing executive | office | private
+q grad | p 18000-40000 | l 60000-250000 | t 1-4
+d Sell products or services to shops, companies or customers, or run marketing campaigns.
+y Every company needs sales. Skill counts more than college, and top sellers out-earn engineers.
+1 Learn to listen, note and follow up.
+1 Choose a good product and a manager who trains you.
+1 Track your own numbers. They are your resume.
+a linkedin.com, naukri.com, company distributors
+x Avoid commission-only offers and pyramid schemes
+g Area manager, business head or your own agency.
+
+# hr | HR, admin and recruitment | office | private
+q grad | p 18000-35000 | l 45000-140000 | t 3-24
+d Hire people, manage payroll, policies and employee issues.
+y Steady demand in every medium and large company.
+1 An MBA in HR helps but recruitment firms take graduates directly.
+1 Learn labour law basics, payroll and Excel.
+1 Begin in recruitment and move to generalist HR in two years.
+a linkedin.com, staffing companies
+x Never charge candidates money for jobs
+g HR manager, HR business partner or consultant.
+
+# engineer | Core engineer: civil, mechanical, electrical | engg | private
+q dip | p 18000-50000 | l 50000-150000 | t 3-12
+d Design, build and run machines, factories, roads, buildings and power systems.
+y Infrastructure, electronics, EV and chip plants are hiring. Pay starts low and grows with site experience.
+1 Diploma or B.Tech with real internship in a plant or site.
+1 Learn tools used in jobs: AutoCAD, Revit, PLC or SolidWorks.
+1 Take GATE for PSUs, and JE exams of SSC, railways and states.
+a gate portal of the year, ssc.gov.in, apprenticeshipindia.gov.in
+x Check site safety and accommodation ; Do not depend only on campus placement
+g Project manager, PSU executive or contractor.
+
+# psu | PSU and government engineer | engg | gov
+q grad | p 60000-125000 | l 130000-250000 | t 8-24
+d Work for ONGC, NTPC, BHEL, power companies, ISRO, DRDO or state engineering departments.
+y Strong pay, townships and technical work with job security.
+1 Prepare for GATE, or ESE for central engineering services.
+1 Apply also for company-run tests and state JE or AE posts.
+1 Prepare projects and basics well for the interview.
+a upsc.gov.in for ESE, company career pages
+x GATE cut-offs are high and vacancies vary each year
+g General manager and director posts.
+
+# iti | ITI trades: electrician, fitter, welder, machinist | trade | trade
+q 10 | p 14000-28000 | l 28000-70000 | t 12-24
+d Skilled hands-on work in factories, railways, metros and on your own.
+y Low fees, quick entry and constant shortage of good technicians. Welders and CNC operators do well abroad too.
+1 Take admission in a government ITI after Class 8, 10 or 12, depending on the trade.
+1 Choose a trade with local factories: electrician, fitter, CNC, welder or mechatronics.
+1 Do an apprenticeship and get the National Trade Certificate.
+a ncvtmis.gov.in, apprenticeshipindia.gov.in
+x Practice matters more than the paper ; Use safety gear always
+g Supervisor, railway technician or your own workshop.
+
+# solartech | Solar, EV and battery technician | trade | trade
+q iti | p 15000-28000 | l 30000-65000 | t 2-9
+d Install solar panels, service electric vehicles and maintain batteries and chargers.
+y New industries with too few trained people. An early start gives you seniority quickly.
+1 ITI electrician or diploma, then a certified solar or EV course.
+1 Join an installer as a helper to learn at site.
+1 Learn inverter settings and fault finding.
+a skillindiadigital.gov.in, solar companies near you
+x Work at height and with high voltage only after training
+g Team lead or your own installation business.
+
+# plumbing | Plumber, AC technician, mason, carpenter | trade | trade
+q b10 | p 15000-30000 | l 30000-75000 | t 3-12
+d Build and repair homes, offices and hotels with a skilled trade.
+y Skilled workers often earn more than office freshers, and AI cannot replace them.
+1 Learn under an experienced person or a short certified course.
+1 Get your skill certified under Recognition of Prior Learning.
+1 Register on e-Shram, and on PM Vishwakarma if your trade is covered.
+a skillindiadigital.gov.in, contractors, home-service apps
+x Take accident insurance ; Agree the rate before work starts
+g Contractor with your own team.
+
+# driver | Driver: car, truck, bus, crane | transport | trade
+q b10 | p 15000-32000 | l 25000-60000 | t 1-4
+d Drive for companies, schools, transport firms, state buses or heavy machines.
+y Trained heavy vehicle drivers are short in India and the Gulf.
+1 Get a light licence first, then a commercial or heavy licence.
+1 Complete proper training at a recognised school.
+1 Learn crane, forklift or excavator operation for higher pay.
+a parivahan.gov.in, state transport corporations, logistics firms
+x Never drive tired or without insurance papers ; Regular eye check-ups
+g Fleet supervisor or your own vehicle.
+
+# warehouse | Warehouse and logistics executive | transport | private
+q 12 | p 14000-25000 | l 28000-80000 | t 1-3
+d Manage stock, dispatch, returns and delivery teams.
+y E-commerce, quick delivery and exports have opened large warehouses near most cities.
+1 Learn Excel and inventory software basics.
+1 Take a forklift or supply chain certificate.
+1 Move to planning roles within two years.
+a Logistics company career pages, local staffing agencies
+x Check overtime, PF and ESI in the contract
+g Warehouse manager or supply chain planner.
+
+# cabincrew | Aviation: cabin crew and ground staff | transport | private
+q 12 | p 20000-55000 | l 45000-120000 | t 2-8
+d Look after passengers in flight or at the airport.
+y New airports and aircraft orders are creating jobs.
+1 Check the airline's height, age and language needs first.
+1 Practise grooming, English and group discussion.
+1 Attend open interviews listed on airline websites. A costly course is not required.
+a Airline career pages only
+x Airlines never charge for interviews ; Avoid fake airport job calls
+g Senior crew, trainer or airport manager.
+
+# hotel | Hotel, chef and hospitality | hosp | private
+q 12 | p 14000-28000 | l 35000-150000 | t 6-36
+d Cook, serve, host and manage in hotels, restaurants and cruise ships.
+y Travel is growing. Pay begins low, but good chefs and managers rise quickly and can work abroad.
+1 Take the NCHM JEE for hotel management institutes or a chef diploma.
+1 Train in a busy kitchen or front office.
+1 Learn one more language if you want to work abroad.
+a nchmjee.nta.nic.in, hotel group career pages
+x Long hours and festival duty ; Check cruise agents are licensed
+g Head chef, hotel manager or your own restaurant.
+
+# designjob | UI/UX and graphic designer | creative | private
+q 12 | p 20000-50000 | l 60000-250000 | t 4-18
+d Design apps, websites, brands and packaging for companies.
+y A portfolio matters more than a degree. AI makes drafts, so thinking and user research are your edge.
+1 Learn design basics and Figma.
+1 Redesign three real apps and explain your decisions.
+1 Take NID or UCEED if you want a design degree.
+a linkedin.com, behance.net, dribbble.com
+x Refuse long unpaid test work
+g Product designer, design lead or studio owner.
+
+# media | Journalism, content and video production | creative | private
+q grad | p 18000-35000 | l 45000-150000 | t 3-18
+d Report, write, edit or shoot for news, brands, OTT and film units.
+y Newsrooms are shrinking while brand and regional video teams are growing.
+1 Publish work every week on your own page.
+1 Learn to write, shoot and edit. One-skill people find it harder.
+1 Intern in a regional newsroom or production house.
+a Media company career pages, linkedin.com
+x Unpaid internships without end ; Irregular income in film work
+g Editor, producer or your own channel.
+
+# lawyer | Lawyer and legal associate | office | private
+q 12 | p 15000-90000 | l 60000-400000 | t 36-60
+d Argue in court, draft contracts or advise companies.
+y Company law teams pay well. Court practice starts slowly and grows with reputation.
+1 Five-year law after Class 12 (CLAT and others) or three-year LLB after graduation.
+1 Intern every vacation in a court, firm and company.
+1 Clear the All India Bar Examination to practise.
+a consortiumofnlus.ac.in, barcouncilofindia.org
+x The first years in litigation are lean. Keep savings
+g Judge through judicial service, partner or general counsel.
+
+# agriofficer | Agriculture officer and agri-business jobs | agri | gov
+q grad | p 45000-80000 | l 80000-130000 | t 6-18
+d Advise farmers, manage schemes, or work with seed, fertiliser and food companies.
+y Agriculture graduates have reserved posts in states, banks (AFO) and research bodies.
+1 B.Sc Agriculture through ICAR or state exams.
+1 Prepare for IBPS AFO, FCI, NABARD and state agriculture posts.
+1 Private companies hire for field sales and research farms.
+a ibps.in, nabard.org, fci.gov.in, state PSC
+x Field work and rural posting ; Check vacancies in your state
+g District agriculture officer or your own agri-business.
+
+# anganwadi | Anganwadi, ASHA and gram panchayat posts | gov | gov
+q 10 | p 5000-16000 | l 9000-22000 | t 1-6
+d Support child nutrition, health and village services close to home.
+y Local work for women in villages. It pays an honorarium, so treat it as part income.
+1 Watch the notice board of your block, CDPO or health office.
+1 Keep residence, education and caste certificates ready.
+1 Apply on your state's official portal when it opens.
+a State women and child development portal
+x Not a regular pay-scale job ; Nobody can legally sell you the post
+g Supervisor posts through state exams.
+
+# abroad | Overseas jobs: Gulf, Germany, Japan | trade | private
+q iti | p 45000-150000 | l 90000-300000 | t 4-18
+d Work as a nurse, technician, driver, caregiver, welder or engineer in another country.
+y Several countries face worker shortages and have hiring agreements with India.
+1 Learn the language: German B1 or Japanese N4 opens many doors.
+1 Use only recruiting agents registered on the eMigrate portal.
+1 Read the contract for salary, hours, housing and leave before paying anything.
+1 Keep copies of your passport and visa with your family.
+a emigrate.gov.in, skillindiadigital.gov.in
+x Never travel for work on a tourist visa ; "Data entry" jobs in Southeast Asia have trapped Indians in cyber-crime camps
+g Permanent residence, or savings for a business at home.

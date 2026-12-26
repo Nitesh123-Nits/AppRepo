@@ -1,0 +1,591 @@
+# hometuition | Home tuition | teach
+m side,full | p home,field | h 8-30 | s 1 | r 1 | k teaching | w student,homemaker,retired
+c 0-10000 | i 6000-45000
+d Teach school subjects to small groups at your home or theirs.
+y Parents spend on education before almost anything else, and results bring referrals.
+b Whiteboard, books and prints=2500
+u student per month | 1200 | 60 | 16 | 1000
+1 Choose the classes and subjects you can teach without preparation stress.
+1 Give one free demo class with a short test.
+1 Keep batches of six to eight and send parents a monthly note.
+1 Take fees in the first week of the month.
+f Your own building and the nearest two schools' parent groups.
+l tax
+x School teachers taking tuition where their rules forbid it ; Too many levels in one batch ; Irregular timing
+g A coaching centre or online batches.
+
+# coaching | Coaching centre | teach
+m full | p shop | h 45-65 | s 8 | r 2 | k teaching,people,money | w retired
+c 150000-800000 | i 30000-200000
+d Run classes for boards, entrance exams, banking, SSC or skills from a rented space.
+y Demand is strong in small cities where good teachers are few. Results and discipline build the name.
+b Rent deposit=60000; Benches, boards and fans=90000; Study material=25000; Marketing and registration=25000
+u student per month | 1500 | 220 | 75 | 45000
+1 Begin with one exam or class level and two good teachers.
+1 Check central guidelines and your state's coaching rules on age, fees and safety.
+1 Enrol 30 students through a free test before renting a big hall.
+1 Hold weekly tests and send parents the marks.
+f Schools, toppers' families and a free scholarship test.
+l shop,fire,contract
+x False "selection" ads, which can be penalised ; Hall without fire exit ; Depending on one star teacher
+g Hybrid classes, library and hostel tie-up.
+
+# library | Self-study library | teach
+m side,full | p shop | h 15-50 | s 6 | r 2 | k people | w retired
+c 250000-900000 | i 15000-90000
+d Rent out quiet desks with Wi-Fi, AC and lockers to exam aspirants by month and by shift.
+y Students from small homes need silence. One seat can be sold in two or three shifts.
+b Desks, chairs and partitions=140000; AC and inverter=110000; Rent deposit=60000; CCTV, Wi-Fi and lockers=40000
+u seat-shift per month | 800 | 80 | 95 | 38000
+1 Find a first-floor space near coaching centres. It need not face the road.
+1 Pre-book 30 seats at an early price.
+1 Offer morning, evening and full-day passes.
+1 Keep washrooms clean and phones silent. This decides renewals.
+f Coaching centres and aspirant Telegram groups.
+l shop,fire
+x High summer electricity bill ; Overcrowded seats ; No safe exit
+g Mock tests, tea corner and a second floor.
+
+# daycare | Day care and playschool | teach
+m full | p home,shop | h 50-60 | s 10 | r 2 | k care,teaching,people | w homemaker
+c 200000-1000000 | i 20000-120000
+d Look after children aged 1 to 5 while parents work, with learning and play.
+y Two-income families need a safe place close to home and pay monthly.
+b Toys, mats and furniture=110000; CCTV and child-safety changes=50000; Rent deposit=70000; Registration and marketing=30000
+u child per month | 4800 | 900 | 21 | 45000
+1 Check your state's playschool and day-care rules, staff ratio and verification.
+1 Child-proof the space: sockets, corners, gates and CCTV.
+1 Start with six to eight children from your own locality.
+1 Give parents daily photos and a pick-up authorisation system.
+f Apartment groups, HR teams of nearby offices and paediatricians.
+l shop,fire,police,contract
+x Unverified staff ; Weak pick-up control ; Taking sick children
+g After-school club and summer camp.
+
+# musicdance | Music, dance or art classes | teach
+m side,full | p home,shop,online | h 8-30 | s 2 | r 1 | k creative,teaching | w homemaker,student,retired
+c 5000-80000 | i 8000-60000
+d Teach an art form you have trained in, to children and adults, in batches or online.
+y Parents want activities away from screens, and Indians abroad look for online classical teachers.
+b Mats, speaker or instrument=12000; Posters and demo day=2000
+u student per month | 1100 | 80 | 20 | 3000
+1 Set clear levels and a three-month plan for each.
+1 Hold a free demo in a society clubhouse.
+1 Do two shows a year. Parents invite others.
+1 Offer weekend online batches for families abroad.
+f Housing societies and schools without an arts teacher.
+l tax
+x No fixed fee date ; Too many ages in one batch ; Performing copyrighted songs commercially without a licence
+g A studio with other teachers on revenue share.
+
+# yoga | Yoga or fitness training | care
+m side,full,online | p home,field,online | h 10-35 | s 8 | r 1 | k physical,teaching,people | w homemaker,retired
+c 8000-60000 | i 12000-80000
+d Run morning batches, home sessions or online classes for beginners, seniors or offices.
+y Early hours fit around a job, and health awareness keeps growing.
+b Certification course=18000; Mats and speaker=5000
+u client per month | 1500 | 80 | 24 | 4000
+1 Get certified by a recognised body. It protects you and your students.
+1 Choose a group: seniors, office workers or mothers.
+1 Start in a park or society hall with a one-week paid trial.
+1 Ask about injuries first, and refer medical cases to a doctor.
+f Society morning walkers and HR managers.
+l tax,contract
+x Treating medical problems ; No written health declaration ; Irregular attendance
+g Corporate wellness and online groups.
+
+# salon | Beauty parlour or salon | beauty
+m full,side | p home,shop | h 20-65 | s 8 | r 2 | k creative,people,hands | w homemaker
+c 60000-600000 | i 15000-90000
+d Threading, facials, hair, waxing and bridal make-up from home or a shop.
+y Regular monthly visits and wedding season make it steady. Skill and hygiene bring repeat clients.
+b Course and practice=30000; Chair, mirror and equipment=45000; Products=20000; Board and basic interior=15000
+u visit | 380 | 95 | 160 | 12000
+1 Train properly and practise on 30 people.
+1 Begin with one chair at home and five services.
+1 Keep a client diary with last visit and preferences, and send reminders.
+1 Do patch tests before colour and chemical treatments.
+f Women within one kilometre. A free threading card for the first visit.
+l shop,trade
+x Cheap products that cause reactions ; Dirty tools ; High rent before you have clients
+g Bridal packages, staff chairs and academy.
+
+# makeup | Bridal make-up artist | beauty
+m side,full | p field,home | h 8-35 | s 10 | r 2 | k creative,people | w student,homemaker
+c 60000-250000 | i 15000-120000
+d Offer bridal, engagement and party make-up at the client's home or venue.
+y Weddings are a big spend, and brides book early on the strength of photos. Income drops outside season.
+b Professional course=35000; Make-up kit=40000; Lighting and carry case=8000; Portfolio shoot=7000
+u booking | 7000 | 1500 | 7 | 6000
+1 Do a proper course, then assist a senior artist for a season.
+1 Build a portfolio of 10 looks on different skin tones.
+1 Tie up with photographers and mehndi artists.
+1 Take 30% advance to block the date, with a clear cancellation rule.
+f Photographers, wedding planners and relatives' weddings.
+l contract,tax
+x Duplicate cosmetics ; Double booking ; Not charging for travel
+g Your own team and classes.
+
+# mehndi | Mehndi artist | beauty
+m side,full | p field,home | h 6-25 | s 3 | r 1 | k creative | w student,homemaker
+c 2000-10000 | i 6000-50000
+d Apply mehndi at weddings, festivals and parties.
+y Almost no investment. A good hand and speed earn well around Karva Chauth, Eid, Teej and weddings.
+b Natural henna, oils and cones=1500; Practice sheets and design book=1000; Business cards=500
+u hand set | 450 | 40 | 42 | 500
+1 Practise daily until you can finish a hand in 15 minutes.
+1 Make your own natural cones. Never use "black henna", which can burn skin.
+1 Put 50 designs on Instagram with prices per hand.
+1 Hire helpers for festival days in advance.
+f Beauty parlours, colleges and wedding planners.
+l tax
+x Chemical black henna ; Unclear pricing for guests ; Late arrival
+g Bridal packages and a team of artists.
+
+# electrician | Electrician and appliance service | repair
+m full | p field | h 40-60 | s 12 | r 1 | k hands,physical | w village
+c 15000-60000 | i 20000-60000
+d Wiring, fan and light fitting, inverter set-up and small appliance repair at homes and shops.
+y Skilled technicians are always short. People save your number for years.
+b Tool kit and tester=9000; Safety gear=3000; Training or ITI short course=8000
+u job | 480 | 90 | 90 | 5000
+1 Train through ITI or work under a licensed electrician for six months.
+1 Check your state's wireman or electrical licence rule for paid wiring work.
+1 Print a fixed rate card and give a 15-day service promise.
+1 Ask every happy customer to save your number and share it.
+f Society managers, hardware shops and home-service apps.
+l shop,electrical
+x Working on live wires ; Skipping earthing ; Not giving a bill
+g AC, solar and CCTV work with a team.
+
+# acrepair | AC and fridge repair | repair
+m full | p field | h 45-65 | s 14 | r 2 | k hands,physical | w village
+c 40000-150000 | i 25000-90000
+d Service, gas filling, installation and repair of ACs, fridges and washing machines.
+y Summers are hotter and AC ownership is rising. April to July can earn half the year's money.
+b Vacuum pump, gauges and tools=28000; Pressure washer and ladder=11000; Technician training=15000
+u job | 850 | 260 | 80 | 8000
+1 Do a certified RAC technician course.
+1 Work one summer with an experienced technician.
+1 Sell yearly service contracts in February, before the season.
+1 Learn inverter AC boards. They pay the most.
+f Society offices, small hotels and clinics needing yearly contracts.
+l shop,gst
+x Venting gas or working without safety gear ; No winter income plan ; Using poor quality parts
+g Yearly contracts and brand service partner.
+
+# mobilerepair | Mobile and laptop repair | repair
+m full | p shop,home | h 40-65 | s 10 | r 2 | k hands,computer | w student
+c 50000-250000 | i 18000-70000
+d Replace screens and batteries, repair charging ports and fix software problems.
+y Phones cost more now, so people repair instead of replacing.
+b Repair course=20000; Tools, microscope and station=25000; Spare parts stock=20000
+u repair | 750 | 330 | 85 | 12000
+1 Learn at a good institute and practise on dead phones.
+1 Begin with screen, battery and charging port only.
+1 Show the customer the old part and give a written warranty.
+1 Record IMEI and an ID for every device.
+f Shops that sell phones but do not repair, and college hostels.
+l shop,gst
+x Losing customer data or privacy ; Touching stolen phones ; Fake parts sold as original
+g Chip-level repair and laptop service.
+
+# homecleaning | Deep cleaning service | repair
+m full,side | p field | h 20-55 | s 3 | r 1 | k physical,people | w village
+c 25000-150000 | i 18000-90000
+d Clean homes, sofas, kitchens, tanks and offices with trained staff and machines.
+y Busy families and tenants moving house pay for one-time deep cleaning, and offices need it every month.
+b Vacuum and scrubber=32000; Chemicals and tools=8000; Uniforms and ID cards=5000; Online listing=5000
+u job | 2400 | 1350 | 32 | 9000
+1 Learn the work yourself before hiring.
+1 Make a checklist for a 2 BHK with a time target.
+1 Take before-and-after photos with permission.
+1 Verify staff and cover damage with a clear policy.
+f Property brokers, painters and society managers.
+l shop,labour,police
+x Using acid on marble ; Unverified workers ; Quoting without a visit
+g Office contracts and pest control.
+
+# painting | Painting and waterproofing contractor | repair
+m full | p field | h 45-60 | s 5 | r 2 | k hands,physical,people | w village
+c 40000-200000 | i 25000-120000
+d Take home and shop painting jobs with a small crew, plus waterproofing and texture work.
+y Homes are painted every few years, and reliable, clean contractors are rare.
+b Ladders, rollers and sander=18000; Moisture meter and safety gear=7000; Working cash for first job=25000
+u sq ft painted | 16 | 11.5 | 11000 | 9000
+1 Work with a crew for a season and learn area measurement.
+1 Do a paint company's free or low-cost applicator training.
+1 Quote per square foot with brand, coats and finish in writing.
+1 Take money in stages: 30, 40 and 30 percent.
+f Paint shops, architects and brokers who hand over flats.
+l contract,labour
+x No written quote ; Ignoring damp before painting ; Paying labour in full before finish
+g Full interiors and waterproofing with warranty.
+
+# carpentry | Modular furniture and carpentry | repair
+m full | p shop,field | h 50-65 | s 12 | r 2 | k hands,creative | w village
+c 150000-900000 | i 30000-150000
+d Make kitchens, wardrobes and beds, or repair and polish furniture.
+y Every new flat needs storage, and custom sizes beat online furniture.
+b Cutting and edge-banding tools=130000; Workshop deposit=50000; Hand tools and safety=25000; First material=45000
+u sq ft of work | 1250 | 920 | 220 | 30000
+1 Begin with repairs and single wardrobes while you learn costing.
+1 Use simple design software so the customer approves a drawing.
+1 Visit two hardware wholesalers and get trade rates.
+1 Get 50% advance for material.
+f Interior designers, builders and new apartment groups.
+l contract,shop,gst,labour
+x Underestimating plywood wastage ; Delays that lose reputation ; No dust and hand protection
+g A small factory with machine cutting.
+
+# carwash | Doorstep car and bike wash | transport
+m side,full | p field | h 15-50 | s 2 | r 1 | k physical,people | w student,village
+c 15000-80000 | i 12000-55000
+d Wash cars in apartment parking every morning on a monthly plan, with interior cleaning as an extra.
+y Monthly payments, early hours and very little equipment. One society can give 40 cars.
+b Pressure washer=9000; Cloths, foam and shampoo=4000; Uniform and pamphlets=3000
+u car per month | 550 | 170 | 65 | 4000
+1 Get written permission from the society office.
+1 Offer a free wash to the first ten cars.
+1 Use low-water methods. Many societies insist on them.
+1 Add monthly interior cleaning and polish.
+f Society managers. Then ask owners to share your number at their office.
+l labour
+x Scratches from dirty cloths ; Staff absence ; Wasting water
+g Detailing and ceramic coating.
+
+# bikerepair | Two-wheeler garage | transport
+m full | p shop | h 55-70 | s 14 | r 2 | k hands,physical | w village
+c 100000-400000 | i 20000-70000
+d Service and repair bikes and scooters, with EV scooters as a growing line.
+y Two-wheelers are how India travels, and company service centres are costly and slow.
+b Tools and compressor=55000; Spares and oil=35000; Shop deposit=35000; Board and permissions=10000
+u service | 620 | 330 | 145 | 13000
+1 Work in a garage for a year or finish an ITI course.
+1 Set up near a petrol pump or a busy residential road.
+1 Show old parts and give a written job card.
+1 Learn EV basics now. Few garages can do it.
+f Delivery riders, who need a quick low-cost service every month.
+l shop,trade
+x Fake spare parts ; Udhaar to regulars ; Oil dumped in the drain
+g Doorstep service, EV repair and used bikes.
+
+# taxi | Own cab or commercial car | transport
+m full | p field | h 60-75 | s 6 | r 2 | k driving,people | w village
+c 200000-1000000 | i 18000-55000
+d Drive your own commercial taxi with apps, travel desks or a monthly office contract.
+y Flexible and quick to start, but the EMI, fuel and app commission eat most of the fare.
+b Down payment=170000; Permit, insurance and tax=60000; Phone mount, seat covers and reserve=20000
+u trip | 330 | 165 | 300 | 21000
+1 Talk to ten drivers in your city about real take-home income.
+1 Compare a CNG or electric car with petrol by cost per kilometre.
+1 Get a commercial permit, fitness certificate and proper insurance.
+1 Keep outstation and office contracts so you do not depend on apps.
+f Hotels, hospitals and offices needing monthly cars.
+l vehicle
+x Buying a costly car on a long loan ; Running a private-number car as a taxi ; No health or accident cover
+g Two or three cars with drivers.
+
+# logistics | Mini truck transport (Tata Ace type) | transport
+m full | p field | h 55-70 | s 6 | r 2 | k driving,physical | w village
+c 200000-900000 | i 22000-70000
+d Move goods for shops, factories and house shifting with a small commercial vehicle.
+y E-commerce and local trade need daily pick-ups. Fixed contracts beat waiting on apps.
+b Down payment=160000; Permit, insurance and body work=65000; Ropes, cover and reserve=20000
+u trip | 1150 | 560 | 80 | 23000
+1 List 30 factories, wholesalers and furniture shops within 10 km.
+1 Get at least one fixed monthly client before you buy.
+1 Track cost per kilometre including tyres and service.
+1 Use apps only to fill empty time.
+f Furniture shops, wholesalers and packers-and-movers firms.
+l vehicle,gst
+x Overloading fines ; Return trips empty ; EMI with no fixed client
+g A small fleet and warehouse work.
+
+# delivery | Delivery partner with bike | transport
+m side,full | p field | h 15-60 | s 1 | r 2 | k driving,physical | w student,village
+c 2000-30000 | i 6000-25000
+d Deliver food, groceries or parcels through apps in hours you choose.
+y You can start this week and earn while you plan something bigger. Pay changes often and accidents are a real risk.
+b Helmet, rain gear and bag=3500; Phone holder and power bank=1500
+u delivery | 42 | 13 | 620 | 1500
+1 Compare two or three apps by asking riders about this month's pay.
+1 Work lunch, dinner and rainy peaks, when incentives are higher.
+1 Track petrol and service cost, not just the payout.
+1 Take accident insurance and register on the e-Shram portal.
+f The app brings the orders.
+l vehicle
+x Speeding for incentives ; Paying anyone for an ID ; Treating it as a lifetime plan
+g Save for your own shop, courier franchise or skill course.
+
+# courier | Courier and parcel franchise | transport
+m full | p shop | h 55-65 | s 6 | r 2 | k people,computer | w -
+c 100000-500000 | i 20000-80000
+d Run a pick-up and delivery point for a courier company.
+y Online shopping reaches every pin code, and small sellers need a nearby drop-off point.
+b Security deposit=60000; Shop, racks and computer=50000; Scale, scanner and signage=20000
+u parcel | 75 | 47 | 1900 | 19000
+1 Contact courier companies through their official website only.
+1 Ask for rates, area rights and payment cycle in writing.
+1 Hire local riders per parcel at first.
+1 Visit small online sellers and offer daily pick-up.
+f Instagram sellers, exporters and shops within 5 km.
+l contract,shop,gst
+x Fake franchise calls asking for a fee ; Late payments from the company ; Lost parcels without a record
+g Several companies from one counter.
+
+# photography | Photography and videography | events
+m side,full | p field | h 10-40 | s 12 | r 2 | k creative,people | w student
+c 80000-500000 | i 15000-120000
+d Shoot weddings, babies, products, food and events.
+y Weddings pay the most. Product and reel shoots fill the quiet months.
+b Used camera and lens=65000; Flash, tripod and cards=15000; Laptop storage and software=8000
+u shoot | 11000 | 3800 | 5 | 9000
+1 Assist a wedding photographer for ten events.
+1 Choose one line first: weddings, babies or products.
+1 Show 20 best photos, not 200.
+1 Use a contract with dates, deliverables and balance due before final files.
+f Make-up artists, decorators and small online sellers.
+l contract,tax
+x One camera with no backup ; Drones without registration and permission ; Late delivery of albums
+g A team, studio and albums.
+
+# eventdecor | Birthday and event decoration | events
+m side,full | p field,home | h 10-40 | s 3 | r 2 | k creative,physical | w homemaker,student
+c 25000-200000 | i 12000-80000
+d Balloon, flower and theme decoration for birthdays, anniversaries, baby showers and shop openings.
+y People want photo-worthy set-ups at home, and props are used again and again.
+b Backdrop stands and lights=14000; Balloons, pump and props=9000; Sample shoot=4000
+u event | 4500 | 2000 | 15 | 5000
+1 Practise three set-ups at home and photograph them.
+1 Make packages at ₹2,500, ₹5,000 and ₹10,000.
+1 Reach the venue two hours early with a printed checklist.
+1 Tie up with bakers and small halls for referrals.
+f Home bakers, restaurants and apartment groups.
+l contract
+x Cartoon characters used commercially without permission ; Helium handled unsafely ; Low quote for far venues
+g Weddings and corporate events.
+
+# weddingplanner | Wedding and event planning | events
+m full,side | p field | h 25-60 | s 10 | r 2 | k people,creative,money | w -
+c 50000-300000 | i 25000-250000
+d Plan and manage weddings or company events: venue, vendors, budget and the day itself.
+y Families want one responsible person. Vendor contacts and calm management are your real product.
+b Website and portfolio=25000; Laptop tools and walkie-talkies=18000; First event working cash=30000
+u event | 55000 | 14000 | 1.5 | 18000
+1 Work as an assistant on five weddings.
+1 Build a list of 40 vendors with rates and reliability notes.
+1 Offer day-of-event management first. It is easier to sell.
+1 Use a written contract, a payment calendar and a rain plan.
+f Relatives' weddings, banquet halls and photographers.
+l contract,gst
+x Paying vendors from your own pocket ; Vague scope ; No backup for sound, light and food
+g Destination weddings and corporate events.
+
+# rentals | Rent out party, camera or baby gear | events
+m side,full | p home | h 6-30 | s 3 | r 2 | k selling,people | w student,homemaker
+c 50000-400000 | i 8000-60000
+d Buy items people need for a few days, such as cameras, lehengas, tents, projectors or wheelchairs, and rent them out.
+y One item can earn back its cost in 15 to 25 rentals and then keep earning.
+b First items to rent=65000; Bags, cleaning and tags=5000; Listing and agreement=3000
+u rental | 900 | 160 | 42 | 4000
+1 Check what is hard to rent in your city by calling five shops.
+1 Buy one or two items that get booked every weekend.
+1 Take an ID copy, a refundable deposit and a signed form with photos.
+1 Service and clean after every return.
+f Photographers, college clubs, new parents and event decorators.
+l contract
+x Damage with no deposit ; Buying trendy items that date quickly ; No serial number record
+g A full rental catalogue with delivery.
+
+# travelagent | Travel planning and ticketing | events
+m side,full,online | p home,online | h 10-45 | s 4 | r 2 | k people,computer,selling | w homemaker,retired
+c 15000-150000 | i 10000-80000
+d Plan trips, book tickets and hotels, and run small group tours or pilgrimages.
+y Families trust a person over a website for char dham, group and first foreign trips.
+b Portal deposit=15000; Website and brochure=8000; Visiting cards and phone line=2000
+u traveller | 1300 | 200 | 27 | 5000
+1 Choose a speciality, such as pilgrimages, Himachal groups or student tours.
+1 Take one trip yourself with ten people and note every cost.
+1 Partner with a bigger operator for hotels and transport.
+1 Give written inclusions, exclusions and a refund rule.
+f Retired groups, temple committees, colleges and offices.
+l contract,gst
+x Unauthorised e-ticket software, which is a crime ; Collecting money without a clear refund rule ; No local contact at the destination
+g Your own fixed departure tours.
+
+# homestay | Homestay | events
+m side,full | p home | h 10-40 | s 8 | r 2 | k people,cooking | w village,homemaker,retired
+c 100000-800000 | i 10000-100000
+d Host tourists in spare rooms of your home with local food and experiences.
+y Travellers want a real local stay. Hills, beaches, temple towns and business cities all work.
+b Beds, linen and bathroom repair=95000; Wi-Fi, geyser and inverter=35000; Registration and photos=12000
+u room night | 1600 | 500 | 32 | 8000
+1 Check your state tourism department's homestay registration and benefits.
+1 Make one room excellent before adding more.
+1 List on two booking sites with honest photos.
+1 Register guests properly. Foreign guests need Form C reporting.
+f Booking sites first, then repeat guests who contact you directly.
+l tourism,fssai,police
+x No guest ID record ; Ignoring society rules ; Season-only income
+g Local tours, cooking classes and more rooms.
+
+# elderly | Elderly and patient care service | care
+m full,side | p field | h 20-60 | s 6 | r 2 | k care,people | w homemaker
+c 30000-250000 | i 20000-100000
+d Provide trained attendants, doctor-visit companions and check-in visits for seniors.
+y Many children live in other cities and will pay for someone trustworthy to look after their parents.
+b Training and first-aid kit=15000; Uniforms, ID and verification=8000; Website and agreements=12000
+u visit-day | 900 | 640 | 140 | 11000
+1 Take a certified caregiver course and basic life support training.
+1 Start with companion visits, not nursing.
+1 Police-verify every attendant and keep a replacement ready.
+1 Send the family a daily update.
+f Hospitals' discharge desks, physiotherapists and NRI groups.
+l contract,police,labour
+x Offering medical care without a nurse ; Unverified staff ; No emergency plan
+g Nursing at home, equipment rental and care plans.
+
+# petcare | Pet sitting, grooming and boarding | care
+m side,full | p home,field | h 10-45 | s 4 | r 2 | k care,physical | w student,homemaker
+c 15000-200000 | i 8000-60000
+d Walk, groom, feed and host pets while owners work or travel.
+y Pet ownership is rising in cities, and owners pay for trust.
+b Grooming kit and dryer=12000; Crates, bowls and leashes=6000; Training course=8000
+u service | 550 | 120 | 65 | 5000
+1 Start with walking and sitting for five pets in your area.
+1 Learn handling and first aid from a vet or groomer.
+1 Take vaccination proof and an emergency vet number for every pet.
+1 Send photos during every stay.
+f Vet clinics, pet shops and apartment pet groups.
+l shop
+x Keeping aggressive and shy dogs together ; No written consent for emergency treatment ; Neighbour complaints
+g Mobile grooming van and pet products.
+
+# gym | Neighbourhood gym or fitness studio | care
+m full | p shop | h 60-80 | s 10 | r 3 | k physical,people | w -
+c 700000-3000000 | i 30000-200000
+d A clean local gym with trainers, or a small functional training studio.
+y Memberships bring advance cash, but equipment and rent are heavy and many members quit in three months.
+b Equipment=550000; Rent deposit=150000; Flooring, mirrors and AC=180000; Marketing and permissions=50000
+u member per month | 1100 | 150 | 150 | 82000
+1 Survey 100 people nearby for price and timing.
+1 Buy good used commercial equipment from closed gyms.
+1 Pre-sell 60 memberships before opening.
+1 Hire one certified trainer who can keep members motivated.
+f Colleges, offices and apartment groups within 2 km.
+l shop,trade,fire,contract
+x Selling steroids or unapproved supplements ; Yearly plans spent in the first month ; Poor cleaning
+g Personal training, nutrition plans and a women's batch.
+
+# diagnostic | Sample collection centre | care
+m full | p shop | h 55-65 | s 6 | r 2 | k people,care | w -
+c 150000-600000 | i 20000-90000
+d Collect blood samples for a big accredited lab as its franchise point, with home visits.
+y Routine tests for sugar, thyroid and health check-ups repeat all year.
+b Franchise deposit=80000; Interior, chair and fridge=70000; Computer and signage=25000; Trained phlebotomist first month=18000
+u patient | 520 | 335 | 330 | 32000
+1 Contact labs with NABL accreditation and compare sharing terms.
+1 Hire a qualified phlebotomist.
+1 Follow bio-medical waste rules from day one.
+1 Offer free sugar tests at society camps.
+f Clinics without a lab, senior citizen groups and offices.
+l clinic,contract,shop
+x Paying doctors for referrals, which is unethical and banned for them ; Poor sample handling ; Giving medical advice
+g Several collection points and corporate check-ups.
+
+# propertydealer | Property broker | money
+m side,full | p field | h 15-50 | s 4 | r 2 | k selling,people | w retired
+c 10000-100000 | i 10000-150000
+d Help people rent, buy and sell homes and shops for a commission.
+y Little investment is needed. Rentals bring quick income while sales take months.
+b RERA registration=12000; Listing portal and board=9000; Visiting cards and phone=3000
+u rental deal | 12000 | 2000 | 4 | 6000
+1 Register as an agent under your state's RERA before dealing in registered projects.
+1 Start with rentals in a 2 km area and know every building.
+1 Shoot honest videos of each flat.
+1 Write the commission on paper before showing property.
+f Society guards and managers, PGs and company HR teams.
+l rera,contract
+x Fake listings ; Taking token money in your own account ; Unclear title papers
+g Property management for NRIs and builder tie-ups.
+
+# insurance | Insurance advisor (POSP or agent) | money
+m side,full | p field,online | h 8-35 | s 4 | r 1 | k selling,people,money | w homemaker,retired
+c 0-10000 | i 5000-80000
+d Sell term, health and motor insurance after training, and earn commission including renewals.
+y Low cost to begin, and renewals add up over the years. It needs patience and honesty.
+b Training material and travel=2500
+u policy | 1500 | 150 | 15 | 1500
+1 Complete the IRDAI-required training and exam as a POSP or agent (minimum Class 10).
+1 Learn term and health policies well enough to explain what is not covered.
+1 Start with motor renewals, which are easy to sell.
+1 Help with claims. It brings more referrals than any advertisement.
+f Family's existing policies, car owners and small shop owners.
+l irdai,tax
+x Mis-selling savings plans as FD ; Giving commission back to the customer ; Hiding health conditions on the form
+g Business insurance and a small team.
+
+# mutualfund | Mutual fund distributor | money
+m side,full,online | p field,online | h 8-35 | s 6 | r 2 | k money,people,selling | w retired,homemaker
+c 5000-40000 | i 2000-80000
+d Help people start SIPs in regular plans and earn a small yearly trail commission on their investment.
+y Income is tiny in year one and grows with your clients' money. Think in five-year terms.
+b NISM exam and AMFI registration=6000; Study material and platform=3000
+u ₹1 lakh managed | 65 | 5 | 180 | 2000
+1 Pass the NISM Series V-A exam and get an ARN from AMFI.
+1 Use a distributor platform to handle paperwork.
+1 Ask about goals and risk first. Never promise returns.
+1 Review every client once a year.
+f Colleagues, relatives and local doctors or traders.
+l amfi,tax
+x Promising fixed returns ; Pushing risky funds to seniors ; Giving stock tips, which needs SEBI registration
+g A family-office style practice.
+
+# coworking | Co-working and meeting space | money
+m full | p shop | h 35-55 | s 12 | r 3 | k people,money | w -
+c 800000-4000000 | i 30000-250000
+d Rent desks, cabins and meeting rooms to freelancers, startups and small teams.
+y Tier-2 cities have few good spaces, and remote workers need a place outside home.
+b Furniture and partitions=450000; AC, power backup and internet=250000; Rent deposit=250000; Interior and marketing=200000
+u seat per month | 4800 | 750 | 48 | 125000
+1 Collect 25 written interests before signing a lease.
+1 Ask the landlord for a revenue share or a rent-free fit-out period.
+1 Rent cabins to small teams first. They stay longer.
+1 Earn extra from meeting rooms, events and virtual office address.
+f Startups, CAs, exam institutes and company branch teams.
+l shop,fire,gst,contract
+x Long lease with no exit ; Weak internet ; Half-empty hall after launch
+g A second floor or managed offices.
+
+# pg | PG or hostel | money
+m full,side | p shop | h 20-50 | s 10 | r 2 | k people,money | w retired,homemaker
+c 300000-2000000 | i 25000-200000
+d Rent beds with food and Wi-Fi to students and working people.
+y Colleges and office areas always need clean, safe rooms, especially for women.
+b Beds, mattresses and cupboards=220000; Building deposit=200000; Kitchen, geyser and CCTV=110000; Registration and marketing=20000
+u bed per month | 7500 | 3500 | 28 | 65000
+1 Count beds and rates in ten nearby PGs, and find what guests complain about.
+1 Lease a building only if you can profit at 70% occupancy.
+1 Check local registration, fire and police verification rules.
+1 Keep food honest and fix problems the same day.
+f Colleges, HR teams and coaching centres.
+l fire,police,fssai,trade
+x Overcrowding ; No fire exit ; Holding back deposits unfairly
+g More buildings on lease and a women-only brand.
+
+# laundry | Laundry and ironing service | repair
+m full | p shop,home | h 35-65 | s 4 | r 1 | k physical,people | w village,homemaker
+c 40000-500000 | i 15000-70000
+d Wash, iron and dry-clean with pick-up and drop for homes, PGs and hotels.
+y Working couples and hostels outsource ironing and washing, and it repeats every week.
+b Washing machine and steam iron=38000; Racks, tags and bags=7000; Shop deposit=20000
+u kg | 85 | 38 | 750 | 13000
+1 Begin with ironing and wash-and-fold. Send dry-cleaning to a bigger unit.
+1 Tag every piece and count it in front of the customer.
+1 Offer a monthly plan by weight.
+1 Promise 48 hours and keep the promise.
+f PGs, small hotels, salons and gyms with towels.
+l shop,trade
+x Colour bleeding and lost clothes ; Hard water ; High power bills
+g A machine unit serving several pick-up counters.

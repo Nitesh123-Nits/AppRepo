@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Engineer's bookshelf
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Engineer's bookshelf
 
-Twenty apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Twenty-one apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -27,6 +27,7 @@ A new release is published automatically on every push that changes an app.
 | 🎨 **Chromora** | Color palette discovery and design platform: 100+ curated palettes plus an endless deterministic library across 18 categories, a 15-mode palette generator with locking, undo/redo and shortcuts, WCAG contrast checker, live preview on 8 design templates, gradient studio, image-to-palette, color detail pages, favorites and shareable collections, and export to CSS, SCSS, Tailwind, JSON, JS, PNG, SVG and PDF. Local-first, no account. Android + web |
 | 🎯 **Offer Ready** | Interview preparation for senior Java backend roles at top product and financial companies: pattern-based DSA (30 patterns, Top 50/Top 75 with Java solutions), Core Java and concurrency, Spring Boot, microservices, 25 LLD and 25 HLD problems, databases, cloud/DevOps, AI engineering, 25 production incident scenarios, behavioral structures, 18 company paths, daily plan, spaced repetition, weak-area analysis and mock interviews. Optional Spring Boot backend (`java/offer-ready`) for sync and an AI interviewer. Android + web |
 | 📱 **Mobile Mastery** | Learning platform for mobile engineering, built for a backend engineer moving into Flutter, React Native and Swift. All three tracks are written: Flutter (15 lessons), React Native (8) and Swift (10), each lesson with objectives, worked examples, knowledge-check quizzes, exercises with reference solutions, interview questions and official-docs links. Search with filters, spaced practice, bookmarks, notes, streaks and milestones; on-device only. Android + web |
+| 💡 **Kamai** | Business and income ideas for India: 111 ideas in 15 sectors from ₹0 to ₹50 lakh (alongside a job, full time or online), each with a start-up budget, editable profit calculator, first steps, licences and common mistakes; 42 permanent career paths by qualification; a matcher by money, time and skills; compare; and a guide to loans, licences and income scams. Offline, no account. Android + web |
 | 📚 **Engineer's bookshelf** | Chapter-by-chapter study notes for 20 software engineering books: summary, concepts, examples, tested code, flow diagrams, takeaways, interview Q&A and revision points for 350 chapters, with search, bookmarks and progress. React + TypeScript web app, native Kotlin/Compose Android app, optional Spring Boot + PostgreSQL sync. [Details](apps/engineer-bookshelf/README.md). Android + web |
 
 ## 🌐 Web versions (PWA)
@@ -48,6 +49,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/chromora/
 - https://nitesh123-nits.github.io/AppRepo/offer-ready/
 - https://nitesh123-nits.github.io/AppRepo/mobile-mastery/
+- https://nitesh123-nits.github.io/AppRepo/kamai/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -67,6 +69,7 @@ scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ 
 .github/workflows/     build.yml → APKs + Release · pages.yml → web versions · market-data.yml → Market Pulse data · algo-data.yml → AlgoDesk web candles
 ```
 `apps/mobile-mastery` content is Markdown in `apps/mobile-mastery/tools/content/`; `node apps/mobile-mastery/tools/build.mjs` validates it and regenerates `js/content.js`, and `node --test apps/mobile-mastery/tests/*.test.js` runs the unit tests (both run in CI by `mobile-mastery-tests.yml`).
+`apps/kamai` content is text in `apps/kamai/tools/content/` and `tools/guide.mjs`; `node apps/kamai/tools/build.mjs` checks that budgets and profits agree and writes `js/content.js`, and `node --test apps/kamai/tests/*.test.js` runs the tests (both in CI by `kamai-tests.yml`).
 `apps/kirana-khata` has its own unit and IndexedDB tests (`cd apps/kirana-khata && npm ci && npm test`), run in CI by `kirana-tests.yml`.
 `apps/gyan-kosh` content is JSON in `apps/gyan-kosh/data/`; `python3 apps/gyan-kosh/tools/build_content.py` adds Devanagari and validates every reference (run in CI by `gyan-content.yml`).
 `apps/glow-grow` content (routines, products, guide, sources) lives in `apps/glow-grow/js/data.js`; `node apps/glow-grow/tools/build_pdf.mjs` regenerates `playbook.pdf` from it so the app and PDF never drift.
