@@ -1,0 +1,40 @@
+name: Nazar index
+
+# Rebuilds Nazar's visual index (catalogue + CLIP vectors), publishes it to the `nazar-index` branch and measures it
+# on unseen pictures. Review the numbers in the log, then bring it in with:
+#   git fetch origin nazar-index && git checkout origin/nazar-index -- apps/nazar/index
+on:
+  workflow_dispatch:
+  push:
+    branches: [nazar-build]
+    paths: ['apps/nazar/tools/**', '.github/workflows/nazar-index.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nazar-index
+  cancel-in-progress: true
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: { NAZAR_CACHE: '${{ github.workspace }}/.nazar-cache' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - uses: actions/cache@v4
+        with: { path: .nazar-cache, key: 'nazar-pictures-${{ github.run_id }}', restore-keys: nazar-pictures- }
+      - run: npm install --no-audit --no-fund
+        working-directory: apps/nazar/tools
+      - run: node apps/nazar/tools/build-index.mjs apps/nazar/index
+      - name: Publish
+        run: |
+          AUTHOR=$(git log -1 --format=%an); MAIL=$(git log -1 --format=%ae)
+          mkdir -p /tmp/out/apps/nazar && cp -r apps/nazar/index /tmp/out/apps/nazar/ && cd /tmp/out
+          git init -q -b nazar-index && git config user.name "$AUTHOR" && git config user.email "$MAIL"
+          git add -A && git commit -qm "Nazar index"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" nazar-index
+      - run: node apps/nazar/tools/evaluate.mjs apps/nazar/index
