@@ -129,7 +129,7 @@
     fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${enc(x.w.replace(/ /g, "_"))}`).then(r => r.ok ? r.json() : null).then(s => { if (s?.extract && s.type === "standard" && here()) $("#about").textContent = s.extract; }).catch(() => {});
     try {
       const p = new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", generator: "search", gsrnamespace: "6", gsrlimit: "24", gsrsearch: `filetype:bitmap "${x.k === "plant" ? x.s || x.n : x.n}"`, prop: "imageinfo", iiprop: "url|extmetadata", iiextmetadatafilter: "Artist|LicenseShortName", iiurlwidth: "330" });
-      const d = await (await fetch(`https://commons.wikimedia.org/w/api.php?${p}`)).json(); if (!here()) return;
+      const d = await (await fetch(`https://commons.wikimedia.org/w/api.php?${p}`)).json(); if (!here()) return; if (d.error) throw new Error(d.error.code);
       const list = (d.query?.pages || []).sort((a, b) => a.index - b.index).map(f => ({ f: f.title.replace(/^File:|\.\w+$/g, ""), ...f.imageinfo?.[0] })).filter(f => f.thumburl);
       const wall = $("#wall"); if (!list.length) { wall.innerHTML = '<p class="fine">Nothing more on Wikimedia Commons.</p>'; return; }
       const plain = h => { const t = document.createElement("template"); t.innerHTML = h || ""; return t.content.textContent.trim().slice(0, 60); };
@@ -138,7 +138,7 @@
       const cells = [...wall.children]; // second stage: re-rank the live pictures against the person's own
       await Promise.all(list.slice(0, 14).map((f, n) => call("rank", { url: f.thumburl, vec }).then(r => { cells[n].dataset.s = r.s; }).catch(() => {})));
       if (here()) cells.sort((a, b) => (b.dataset.s || 0) - (a.dataset.s || 0)).forEach(c => wall.append(c));
-    } catch { if (here()) $("#wall").innerHTML = '<p class="fine">Couldn\'t reach Wikimedia Commons. Check your connection.</p>'; }
+    } catch { if (here()) $("#wall").innerHTML = '<p class="fine">Wikimedia Commons isn\'t answering right now. Check your connection or try again later.</p>'; }
   }
 
   let textTurn = 0;
