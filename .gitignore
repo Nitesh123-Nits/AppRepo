@@ -9,3 +9,4 @@ capacitor.config.json
 .DS_Store
 .env
 java/offer-ready/target/
+apps/nazar/js/vendor/

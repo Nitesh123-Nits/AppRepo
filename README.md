@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Engineer's bookshelf
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Nazar · Engineer's bookshelf
 
-Twenty-three apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Twenty-four apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -30,6 +30,7 @@ A new release is published automatically on every push that changes an app.
 | 💡 **Kamai** | Business and income ideas for India: 141 ideas in 15 sectors from ₹0 to ₹50 lakh (alongside a job, full time or online), each with a start-up budget, editable profit calculator, first steps, licences and common mistakes; 34 full playbooks; a business plan maker, calculators and ready messages in English and Hindi; 60 permanent career paths by qualification; a matcher by money, time and skills; compare; and a guide to loans, licences and income scams. Offline, no account. Android + web |
 | 🔗 **Muftpedia** | Encyclopedia of free resources: 141 topics in 17 subjects (learning, communication, software, AI, design, side hustles, business, money, farming, health, career, home, science and more), each with first steps and hand-picked free links marked for cost, sign-in and Hindi; endless live search across Wikipedia, Open Library, Wikiversity, Wikibooks, Stack Exchange and GitHub; saved links, your own links, backup. Every link is opened weekly by CI. No account. Android + web |
 | 🌒 **Penumbra** | Psychology and dark psychology academy: 121 in-depth topics in 15 subjects (behaviour, manipulation, social psychology, influence, body language, brain, relationships and more), each with mechanisms, examples, myths, ethics, graded evidence and references, in quick and deep reading levels; 12 case studies; 12 interactive labs (bias challenges, decision experiments, memory and Stroop tests, conversation simulations, Big Five, quizzes, spaced learning cards); learning paths, search, bookmarks, progress. Optional Spring Boot + PostgreSQL server for accounts, sync and a content studio. [Details](apps/penumbra/README.md). Android + web |
+| 🧿 **Nazar** | Search by picture: photograph a place, plant, artwork or everyday product and get the closest matches from a prebuilt visual index, with a crop box, similar items, live Wikimedia pictures re-ranked against yours, and search by description. A CLIP model runs on the device, so pictures are never uploaded; pictures of people are refused. Works offline after the first search. [Details](apps/nazar/README.md). Android + web |
 | 📚 **Engineer's bookshelf** | Chapter-by-chapter study notes for 20 software engineering books: summary, concepts, examples, tested code, flow diagrams, takeaways, interview Q&A and revision points for 350 chapters, with search, bookmarks and progress. React + TypeScript web app, native Kotlin/Compose Android app, optional Spring Boot + PostgreSQL sync. [Details](apps/engineer-bookshelf/README.md). Android + web |
 
 ## 🔧 Open source contributions
@@ -57,6 +58,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/kamai/
 - https://nitesh123-nits.github.io/AppRepo/muftpedia/
 - https://nitesh123-nits.github.io/AppRepo/penumbra/
+- https://nitesh123-nits.github.io/AppRepo/nazar/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -80,6 +82,7 @@ scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ 
 `apps/mobile-mastery` content is Markdown in `apps/mobile-mastery/tools/content/`; `node apps/mobile-mastery/tools/build.mjs` validates it and regenerates `js/content.js`, and `node --test apps/mobile-mastery/tests/*.test.js` runs the unit tests (both run in CI by `mobile-mastery-tests.yml`).
 `apps/kamai` content is text in `apps/kamai/tools/content/` and `tools/guide.mjs`; `node apps/kamai/tools/build.mjs` checks that budgets and profits agree and writes `js/content.js`, and `node --test apps/kamai/tests/*.test.js` runs the tests (both in CI by `kamai-tests.yml`).
 `apps/muftpedia` content is text in `apps/muftpedia/tools/content/`; `node apps/muftpedia/tools/build.mjs` validates it and writes `js/content.js`, and `node apps/muftpedia/tools/check-links.mjs` opens every link (tests, and a weekly link check, run in CI by `muftpedia-tests.yml`).
+`apps/nazar` index (catalogue + CLIP vectors) is generated by `nazar-index.yml`; its model runtime is installed from npm at build time (`apps/nazar/tools/vendor.mjs`).
 `apps/kirana-khata` has its own unit and IndexedDB tests (`cd apps/kirana-khata && npm ci && npm test`), run in CI by `kirana-tests.yml`.
 `apps/gyan-kosh` content is JSON in `apps/gyan-kosh/data/`; `python3 apps/gyan-kosh/tools/build_content.py` adds Devanagari and validates every reference (run in CI by `gyan-content.yml`).
 `apps/glow-grow` content (routines, products, guide, sources) lives in `apps/glow-grow/js/data.js`; `node apps/glow-grow/tools/build_pdf.mjs` regenerates `playbook.pdf` from it so the app and PDF never drift.

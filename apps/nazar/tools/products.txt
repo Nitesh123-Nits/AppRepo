@@ -1,0 +1,349 @@
+# Everyday products. One per line: English Wikipedia title, or "Title | shown name | words for the model".
+Sneakers | Sneakers
+High-heeled shoe | High heels
+Sandal | Sandals
+Flip-flops
+Boot | Boots
+Cowboy boot | Cowboy boots
+Loafer | Loafers | loafer shoes
+Brogue shoe | Brogues | leather brogue shoes
+Jutti | Jutti | embroidered Indian jutti shoes
+Kolhapuri chappal | Kolhapuri chappals | leather Kolhapuri sandals
+Handbag
+Backpack
+Briefcase
+Suitcase
+Tote bag
+Messenger bag
+Wallet
+Belt (clothing) | Belt | leather belt
+Wristwatch
+Smartwatch
+Pocket watch
+Sunglasses
+Glasses | Eyeglasses
+Necklace
+Earring | Earrings
+Ring (jewellery) | Ring | finger ring jewellery
+Bracelet
+Bangle | Bangles
+Anklet
+Mangala sutra | Mangalsutra
+T-shirt
+Dress shirt
+Polo shirt
+Jeans
+Hoodie
+Sweater
+Jacket
+Denim jacket
+Leather jacket
+Suit
+Tuxedo
+Necktie
+Bow tie
+Skirt
+Dress
+Sari
+Shalwar kameez | Salwar kameez
+Kurta
+Sherwani
+Lehenga
+Dupatta
+Nehru jacket
+Dhoti
+Lungi
+Scarf
+Shawl
+Turban
+Baseball cap
+Fedora
+Beanie (seamed cap) | Beanie | knitted beanie hat
+Sun hat
+Glove | Gloves
+Sock | Socks
+Umbrella
+Laptop
+Desktop computer
+Computer monitor
+Computer keyboard
+Mechanical keyboard
+Computer mouse
+Printer (computing) | Printer | office printer
+Router (computing) | Wi-Fi router | wifi router with antennas
+USB flash drive
+Hard disk drive
+Solid-state drive
+Graphics card
+Motherboard
+Raspberry Pi
+Webcam
+Smartphone
+Tablet computer
+E-reader
+Headphones
+Earphone | Earphones
+Loudspeaker
+Smart speaker
+Microphone
+Digital single-lens reflex camera | DSLR camera
+Mirrorless camera
+Instant camera
+Action camera
+Camera lens
+Tripod (photography) | Camera tripod
+Unmanned aerial vehicle | Drone | quadcopter drone
+Television set | Television
+Remote control
+Game controller
+Video game console
+Virtual reality headset
+Battery charger
+Power bank
+AC power plugs and sockets | Power socket | electrical wall socket
+Extension cord
+LED lamp | LED bulb
+Incandescent light bulb
+Lava lamp
+Desk lamp
+Chandelier
+Lantern
+Flashlight
+Candle
+Refrigerator
+Washing machine
+Dishwasher
+Microwave oven
+Oven
+Toaster
+Kettle
+Coffeemaker
+Espresso machine
+Moka pot
+French press
+Blender
+Mixer (appliance) | Stand mixer
+Food processor
+Rice cooker
+Pressure cooker
+Air fryer
+Wet grinder
+Gas stove
+Induction cooking | Induction cooktop
+Vacuum cleaner
+Robotic vacuum cleaner | Robot vacuum
+Air conditioning | Air conditioner | wall mounted split air conditioner
+Evaporative cooler | Air cooler
+Fan (machine) | Table fan | electric table fan
+Ceiling fan
+Clothes iron
+Sewing machine
+Hair dryer
+Electric shaver
+Safety razor
+Hair clipper
+Toothbrush
+Electric toothbrush
+Comb
+Hairbrush
+Lipstick
+Nail polish
+Perfume | Perfume | perfume bottle
+Mascara
+Soap | Soap | bar of soap
+Frying pan
+Wok
+Tava | Tawa
+Saucepan
+Karahi | Kadhai
+Rolling pin
+Cutting board
+Chef's knife
+Swiss Army knife
+Scissors
+Corkscrew
+Whisk
+Ladle (spoon) | Ladle
+Colander
+Mortar and pestle
+Tiffin carrier | Tiffin box
+Lunchbox
+Water bottle
+Vacuum flask | Thermos flask
+Mug
+Teapot
+Teacup
+Wine glass
+Plate (dishware) | Plate | dinner plate
+Bowl
+Fork
+Spoon
+Chopsticks
+Vase
+Matki (earthen pot) | Clay matka | earthen clay water pot
+Diya (lamp) | Diya | clay diya oil lamp
+Chair
+Office chair
+Armchair
+Rocking chair
+Folding chair
+Stool (seat) | Stool
+Bar stool
+Couch | Sofa
+Bean bag
+Bench (furniture) | Bench
+Coffee table
+Desk
+Table (furniture) | Table
+Bookcase | Bookshelf
+Wardrobe
+Chest of drawers
+Nightstand
+Bed
+Bunk bed
+Hammock
+Charpai
+Mattress
+Pillow
+Blanket
+Quilt
+Carpet
+Persian carpet
+Curtain
+Window blind | Window blinds
+Mirror
+Clock | Wall clock
+Alarm clock
+Cuckoo clock
+Longcase clock | Grandfather clock
+Picture frame
+Flowerpot
+Watering can
+Lawn mower
+Wheelbarrow
+Shovel
+Hammer
+Screwdriver
+Wrench
+Pliers
+Drill
+Hand saw
+Chainsaw
+Angle grinder
+Tape measure
+Toolbox
+Ladder
+Padlock
+Key (lock) | Key
+Fire extinguisher
+First aid kit
+Stethoscope
+Sphygmomanometer | Blood pressure monitor
+Thermometer
+Wheelchair
+Bicycle
+Mountain bike
+Electric bicycle
+Motorcycle
+Scooter (motorcycle) | Scooter | motor scooter
+Auto rickshaw
+Kick scooter
+Skateboard
+Roller skates
+Bicycle helmet
+Motorcycle helmet
+Sedan (automobile) | Sedan car
+Sport utility vehicle | SUV
+Hatchback
+Pickup truck
+Sports car
+Tractor
+Cricket bat
+Cricket ball
+Racket (sports equipment) | Tennis racket
+Shuttlecock
+Tennis ball
+Table tennis racket
+Ball (association football) | Football
+Basketball (ball) | Basketball
+Volleyball (ball) | Volleyball
+Rugby ball
+Golf club
+Carrom | Carrom board
+Boxing glove | Boxing gloves
+Dumbbell
+Barbell
+Kettlebell
+Treadmill
+Stationary bicycle | Exercise bike
+Yoga mat
+Skipping rope
+Surfboard
+Kayak
+Ski | Skis
+Ice skate | Ice skates
+Snowboard
+Tent
+Sleeping bag
+Binoculars
+Telescope
+Microscope
+Compass
+Globe
+Acoustic guitar
+Electric guitar
+Bass guitar
+Ukulele
+Violin
+Cello
+Piano
+Electronic keyboard
+Pump organ | Harmonium | Indian harmonium
+Sitar
+Tabla
+Dholak
+Bansuri
+Veena
+Flute
+Trumpet
+Saxophone
+Drum kit
+Harmonica
+Accordion
+Phonograph | Gramophone
+Phonograph record | Vinyl record
+Chess set
+Playing card | Playing cards
+Teddy bear
+Doll
+Jigsaw puzzle
+Dice
+Yo-yo
+Kite
+Baby transport | Baby stroller
+Child safety seat | Child car seat
+Infant bed | Baby crib
+Baby bottle
+Book | Book | a hardcover book
+Notebook
+Ballpoint pen
+Fountain pen
+Pencil
+Stapler
+Calculator
+Typewriter
+Whiteboard
+Broom
+Mop
+Bucket
+Waste container | Dustbin
+Clothespin | Clothes pegs
+Ironing board
+Solar panel
+Water dispenser
+Water filter | Water purifier
+Shower
+Toilet
+Sink
+Bathtub
+Tap (valve) | Tap
