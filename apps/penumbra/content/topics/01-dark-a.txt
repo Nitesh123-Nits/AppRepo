@@ -1,0 +1,484 @@
+# gaslighting | Gaslighting | dark, manipulation, relationships | 1 | mixed
+safety: yes
+sum: Gaslighting is a pattern of behaviour that makes someone doubt their own memory, perception or sanity. It works by attacking the tools a person uses to know what is true, and it matters because a person who no longer trusts their own judgement starts borrowing someone else's.
+def: The word comes from Patrick Hamilton's 1938 play Gas Light, in which a husband dims the lamps and insists his wife is imagining it. In psychology it describes repeated denial, distortion or ridicule aimed at another person's account of reality. One lie is not gaslighting. The defining features are repetition, a target who is told the problem is their mind, and a payoff for the person doing it.
+bg: For decades the term lived in clinical case reports and therapy books rather than experiments. Sociologist Paige Sweet's 2019 work reframed it as a social phenomenon: it bites hardest where there is already inequality, because the target has less power to have their version believed. There is still no standard diagnostic test for it, and prevalence figures vary with the definition used.
+brain: Memory is rebuilt every time it is recalled, not replayed. That makes it open to suggestion, as misinformation experiments have shown since the 1970s. When a trusted person confidently contradicts a memory, the conflict is uncomfortable, and lowering confidence in your own version is one way to settle it. Long-running stress adds to this by impairing concentration and recall, which then looks like proof of the accusation.
+mech:
+- Source trust: We calibrate reality against people close to us. Gaslighting uses that normal reliance.
+- Memory reconstruction: Recall is flexible, so a confident counter-story can weaken certainty even when it is false.
+- Isolation: With no outside witness, the only available check on reality is the person distorting it.
+- Self-doubt loop: Doubt causes hesitation and mistakes, which are then offered as evidence of instability.
+why: Motives range from planned control to reflexive self-protection. Some people do it knowingly to escape consequences. Others deny facts because admitting them would damage how they see themselves. The effect on the target can be the same, which is why the pattern matters more than the presumed intent.
+ex:
+- A manager gives a verbal instruction, then says "I never asked for that, you're getting confused again" each time it goes wrong.
+- A partner insists an argument the previous night did not happen, then tells friends you have been "imagining things lately".
+- A clinician repeatedly dismisses reported pain as anxiety without examining it, and the patient stops reporting it.
+daily:
+- Conversations about money, messages or plans where only one person is ever "misremembering"
+- Workplaces where instructions are deliberately kept verbal
+- Families where a painful event is officially denied
+signs:
+- You apologise often without knowing what you did
+- You keep records or screenshots to prove ordinary events to yourself
+- You feel clear-headed with other people and confused with one person
+- Facts turn into a discussion of your stability
+scene: Asha tells her partner she is upset that he joked about her salary at dinner. He laughs: "I never said that. You always twist things. Ask anyone, you've been so paranoid." She remembers the exact sentence. By the end of the evening she is apologising for spoiling the night, and she decides not to raise things in future.
+harm: People describe chronic self-doubt, anxiety, indecision and withdrawal from friends. Decision-making suffers because every choice needs outside approval. The most damaging effect is quiet: they stop reporting problems, including to themselves.
+respond:
+- Write events down soon after they happen. A dated note is for your clarity, not for winning an argument.
+- Check the facts with someone outside the situation.
+- Step out of the debate: "We remember this differently. I'm confident about what I heard."
+- Judge the pattern over weeks instead of trying to win a single exchange.
+- If you feel afraid, talk to a support service before confronting the person.
+notthis: Disagreeing about what happened is normal, because two honest people really do store different memories. Forgetting, being defensive once, or saying "I don't see it that way" is not gaslighting. Ask whether the person stays curious about your version, whether facts can ever settle the question, and whether your sanity is being put on trial.
+myth:
+- Gaslighting means lying => Lying hides a fact. Gaslighting attacks your ability to judge facts.
+- Only weak or naive people are affected => It relies on trust and normal memory, which everyone has. Strong attachment makes it more effective, not low intelligence.
+- It is always a calculated strategy => Some is deliberate and some is habitual defensiveness. Impact and repetition matter more than intent.
+use:
+- Use neutral language at work: "Let me confirm in writing what we agreed."
+- Teach young people that being told what they feel is a warning sign.
+- When you are the one accused, ask "What do you remember?" before defending yourself.
+ethics: The label is powerful and easily overused. Calling every disagreement gaslighting can itself shut down another person's version of events. Describe the behaviour first and use the label carefully.
+ev:
+- solid: Memory is reconstructive and confidence can be shifted by other people.
+- mixed: Gaslighting as a distinct, measurable construct. Scales exist but are recent.
+- weak: Claims that a set list of phrases proves someone is a gaslighter.
+rel: coercive-control, memory-formation, emotional-manipulation, power-imbalances
+refs: sweet-2019, stern-2007, loftus-palmer-1974
+
+# love-bombing | Love Bombing | dark, manipulation, relationships, mind-games | 1 | mixed
+safety: yes
+sum: Love bombing is an overwhelming rush of affection, attention and promises early in a relationship that creates obligation and closeness faster than real knowledge can grow. The danger lies in what the intensity is used for once you are attached.
+def: The term was used in the 1970s for the intense warmth some high-control groups showed recruits. It now describes dating behaviour too: constant messages, extravagant gifts, "soulmate" language within days, and pressure to commit quickly. It becomes manipulative when the affection is conditional and is withdrawn or cashed in to gain compliance.
+bg: Direct research is thin. One 2017 study of young adults linked love-bombing behaviour to narcissistic traits and insecure attachment, but it surveyed students at one university and relied on self-report. The better-supported parts are the ingredients: reciprocity, rapid self-disclosure and intermittent reinforcement each have a long research history of their own.
+brain: Early romantic interest engages the brain's reward and motivation circuits, including dopamine-rich regions tied to pursuit. Novelty and unpredictability raise attention further. In that state people tend to overweight positive evidence and discount warnings, which is a normal feature of infatuation rather than a personal failing.
+mech:
+- Reciprocity pressure: Large gifts and sacrifices create a feeling of debt.
+- Accelerated intimacy: Closeness is declared before trust has been tested by time or disagreement.
+- Idealisation: You are praised for a perfect image, so having ordinary needs later feels like a failure.
+- Withdrawal contrast: When warmth drops, the memory of the peak motivates you to earn it back.
+why: Some people use intensity to secure control. Many others are anxious, impulsive or in love with the feeling of falling in love. Insecure attachment can produce the same rush without any plan to exploit.
+ex:
+- Forty messages a day in week one, followed by anger when you take an evening off.
+- An expensive trip after three dates, later mentioned whenever you say no.
+- A group that surrounds a lonely newcomer with praise, then makes the warmth depend on attendance.
+daily:
+- Dating apps and long-distance online relationships
+- High-pressure recruitment into groups, courses or sales networks
+- A returning ex who promises total change overnight
+signs:
+- Future plans arrive before basic knowledge of each other
+- Slowing down is treated as rejection
+- Praise is about destiny and perfection, rarely about things you actually did
+- Friends and routines quietly fall away because there is no time left
+scene: Within ten days Rohan has met Mira's parents on video, sent flowers to her office twice and talked about moving cities for her. When she says she needs a weekend for exams, he goes silent for two days, then writes: "I gave you everything and you couldn't give me one call."
+harm: It can compress judgement, crowd out other relationships and leave the person chasing the first version of the relationship. Shame is common afterwards, because the early stage felt so good.
+respond:
+- Slow the pace and watch the reaction. Respect for a slower pace is the best single piece of information you can get.
+- Say no to one small thing early on.
+- Keep friends, work and sleep where they were.
+- Return or decline gifts that feel like debts.
+notthis: Enthusiasm is not manipulation. Plenty of good relationships begin intensely, and cultures differ in how openly affection is shown. The difference shows up at a boundary: an enthusiastic person can hear "slower, please" and stay kind.
+myth:
+- Big gestures early on prove bad intent => They prove intensity. The response to a boundary tells you more.
+- Only narcissists love bomb => Anxious attachment, inexperience and plain excitement can look identical at first.
+- You should have seen it coming => The behaviour resembles what films call romance, so missing it is normal.
+use:
+- Give new relationships a "two seasons" rule before irreversible decisions.
+- In recruitment or sales, treat instant belonging as a reason to ask more questions.
+- If you are the intense one, ask how fast feels comfortable for them.
+ethics: Labelling someone a love bomber after a week of texting can be unfair. Treat the idea as a prompt to slow down and observe, not as a verdict.
+ev:
+- solid: Unsolicited favours raise feelings of obligation.
+- mixed: Links between love bombing and narcissistic traits, based on few studies.
+- weak: Fixed timelines such as "idealise, devalue, discard" as a universal cycle.
+rel: intermittent-reinforcement, reciprocity, emotional-dependency, attachment-styles
+refs: strutzenberg-2017, regan-1971, ferster-skinner-1957
+
+# emotional-manipulation | Emotional Manipulation | dark, manipulation, emotional-intelligence | 1 | mixed
+sum: Emotional manipulation means steering someone's behaviour by provoking feelings while hiding the aim. Guilt, fear, pity and flattery are the usual levers, and concealment is what separates it from honest emotional communication.
+def: All communication carries emotion, and saying "I'm hurt" will influence people. It becomes manipulation when a feeling is produced or exaggerated in order to bypass someone's judgement, and when the real goal would be refused if it were said out loud.
+bg: Researchers have studied it as a personality strategy. Work on Machiavellianism and on emotional manipulation scales suggests that understanding emotions and using them against people are separate skills. High emotional ability is not automatically kind.
+brain: Emotions change what we attend to and how we weigh risk. Fear narrows attention to threat, and guilt focuses us on repair. These shifts are quick and usually helpful. A manipulator needs only to trigger the state and offer one convenient exit from it.
+mech:
+- Emotion as a shortcut: Under strong feeling people rely on fast judgement instead of checking facts.
+- Relief as reward: Giving in ends the discomfort, so the giving-in is reinforced.
+- Moral framing: The request is turned into a test of whether you are a good person.
+- Moving target: The complaint changes whenever it is answered, so the tension never resolves.
+why: Indirect tactics feel safer to people who expect a direct request to be refused. They are often learned in families where needs were met only through crisis. In others the motive is simple advantage.
+ex:
+- "After everything I've done, you can't do this one thing?"
+- A colleague cries in private each time feedback is due, then boasts about avoiding the review.
+- A friend announces a crisis whenever you make plans with someone else.
+daily:
+- Family requests that arrive with a history lesson
+- Fundraising that shames instead of informing
+- Relationships where one person's mood sets everyone's schedule
+signs:
+- You agree, then feel resentment instead of generosity
+- Your reasons are treated as proof that you don't care
+- The emotion disappears the moment the goal is met
+- You can predict the reaction before you say no
+scene: Dev tells his brother he can't lend money this month. The brother replies, "Fine. I'll tell Mum her medicine has to wait, since your holiday matters more." Dev pays. A week later he learns the medicine had already been bought.
+harm: Over time people lose track of which feelings are their own. They become vigilant, over-responsible and slow to state preferences. Resentment builds and closeness drops, even when nobody can say why.
+respond:
+- Name the request underneath: "Are you asking me to change my plans?"
+- Separate empathy from agreement: "I can see you're upset, and my answer is still no."
+- Buy time. Pressure loses strength when you say you'll answer tomorrow.
+- Watch what happens after several calm refusals.
+notthis: Someone crying during a hard talk, asking for reassurance or telling you they are disappointed is being honest, not manipulative. The question is whether you are free to say no without punishment, and whether the feeling is offered as information or as a lever.
+myth:
+- Manipulators feel nothing => Many feel plenty. What is missing is openness about the aim.
+- Emotionally intelligent people don't manipulate => Ability and ethics are different things.
+- If I felt manipulated, I was => The feeling is a useful signal to investigate, not proof.
+use:
+- Make requests directly and make refusal safe.
+- In families, separate "I need help" from "you owe me".
+- In leadership, share stakes honestly instead of manufacturing urgency.
+ethics: Most people have used guilt or sulking at some point. Studying these tactics works best when we look for them in ourselves first.
+ev:
+- solid: Emotional states shift attention, risk perception and choices.
+- mixed: Self-report scales of emotional manipulation predict real behaviour only modestly.
+- weak: Checklists that diagnose a manipulator from single phrases.
+rel: guilt-tripping, fear-based-influence, emotional-intelligence, emotional-regulation
+refs: baumeister-1994, joseph-newman-2010, christie-geis-1970
+
+# guilt-tripping | Guilt Tripping | dark, manipulation, mind-games | 1 | mixed
+sum: Guilt tripping provokes guilt to get compliance, usually by exaggerating harm or reminding you of past sacrifices. Guilt itself is healthy; the trip is the attempt to manufacture it.
+def: Guilt is the uncomfortable sense of having wronged someone, and it motivates repair. A guilt trip borrows that motivation when no real wrong has occurred, or when the wrong is far smaller than the reaction suggests.
+bg: Baumeister, Stillwell and Heatherton described guilt as an interpersonal emotion that protects relationships. They noted that people deliberately induce it in close partners, that it works, and that it has a cost: the target may comply but feel resentful.
+brain: Guilt draws on networks used for self-reflection and for thinking about other minds, including medial prefrontal areas and the temporoparietal junction. There is no single guilt centre. The state is effective because it is self-directed: you become the enforcer.
+mech:
+- Obligation accounting: Past favours are brought back as unpaid debts.
+- Harm inflation: Ordinary inconvenience is described as serious injury.
+- Indirectness: Sighs and "never mind" keep the pressure deniable.
+- Repair drive: You act to end the feeling, not because you agree.
+why: It often comes from people who feel unable to ask directly. In cultures that place strong value on duty, it can be the normal family language for disappointment. It also persists because it works in the short term.
+ex:
+- "Go and enjoy yourselves. I'll be fine alone, as usual."
+- A company's cancel button that reads "No thanks, I don't care about my health".
+- A team lead who says "Some of us stayed until midnight" without asking for anything.
+daily:
+- Holiday planning between two families
+- Charity and subscription pop-ups
+- Friends who keep score of who called last
+signs:
+- Requests come disguised as statements
+- Old favours reappear when you decline something new
+- You feel guilty before you have worked out what you did
+- An apology never quite closes the matter
+scene: Farah tells her mother she will visit for three days instead of a week. "It's fine," her mother says. "When I'm gone you'll have all the time you want." Farah changes her tickets and is short-tempered for the whole visit.
+harm: Compliance goes up while warmth goes down. People begin avoiding calls, hiding plans and giving grudgingly. Some develop a reflexive sense of guilt whenever they have a preference.
+respond:
+- Check the facts first: did I break a promise or cause harm?
+- Invite the direct version: "It sounds like you'd like me to stay longer. Is that right?"
+- Offer what you can freely give, and stop there.
+- Let someone be disappointed without rushing to fix it.
+notthis: If you did cause harm and someone tells you so, the guilt is doing its job. Being reminded of a promise you made is fair. It becomes a trip when no explanation is accepted and the feeling is the point.
+myth:
+- Guilt is a toxic emotion => Guilt about specific acts tends to prompt repair. Shame about the whole self is the more damaging one.
+- Guilt trips don't work => They often do in the short term, and that is why they continue.
+- Saying no means you are selfish => Declining one request says very little about your character.
+use:
+- Replace "you never call" with "I miss you. Can we talk on Sundays?"
+- Designers can write cancel buttons that simply say "Cancel".
+- When apologising, repair the specific harm and then allow it to end.
+ethics: Appeals to conscience have a rightful place, including in activism and parenting. They need to be proportionate, true and open to a reply.
+ev:
+- solid: Guilt motivates repair and people induce it in close relationships.
+- mixed: Long-term effects of frequent guilt induction on relationships.
+- weak: The idea that guilt trippers share one personality type.
+rel: emotional-manipulation, boundaries, reciprocity, passive-aggression
+refs: baumeister-1994, tangney-2007
+
+# fear-based-influence | Fear-Based Influence | dark, manipulation, persuasion | 2 | solid
+sum: Fear-based influence uses a threat, real or exaggerated, to push someone toward a specific action. Honest warnings give accurate risk and a real way to act. Manipulative ones inflate the danger and sell the only exit.
+def: Fear appeals appear in public health, politics, security, advertising and private relationships. The technique has two parts: raise a threat and then attach relief to one behaviour. Whether it is ethical depends on whether the threat is true and the options are complete.
+bg: A 2015 meta-analysis of 127 articles found that fear appeals do change attitudes, intentions and behaviour on average, more so when they also tell people what they can do. The older belief that frightening messages usually backfire was not supported overall.
+brain: Threat detection involves the amygdala and connected circuits that prepare the body for quick action. The conscious feeling of fear involves cortical areas as well. Under high arousal attention narrows, and long-term consequences are easier to overlook.
+mech:
+- Narrowed attention: The threat crowds out alternatives.
+- Urgency: A deadline removes the time needed for checking.
+- Efficacy: Offering a simple action gives relief and is the part that converts fear into behaviour.
+- Availability: A vivid example makes a rare event feel likely.
+why: Fear gets attention cheaply. People use it because they truly believe in the danger, because they want obedience, or because they are afraid themselves and are passing it on.
+ex:
+- A scam caller says you will be arrested within the hour unless you transfer money.
+- A partner says "If you leave, you'll never see the children".
+- A security product claims your phone is already infected.
+daily:
+- Phishing messages and fake "digital arrest" calls
+- News alerts that emphasise rare dangers
+- Managers who hint at layoffs to stop questions
+signs:
+- One acceptable option and very little time
+- Instructions to keep it secret
+- Statistics without a base rate or source
+- The fear returns the moment you ask a question
+scene: Kabir gets a video call from a man in uniform who says a parcel in his name held drugs. He must stay on camera, tell nobody and pay a "verification deposit". He is close to paying when his sister walks in and asks why a police officer would want a gift card.
+harm: Short term, people make rushed and costly choices. Over longer periods, constant threat produces hypervigilance, poor sleep, and compliance that looks like agreement.
+respond:
+- Break the clock: hang up, leave the room, or say you will reply tomorrow.
+- Verify through a channel you find yourself, not one you were given.
+- Ask three things: how likely, compared with what, and who gains?
+- Tell one other person. Secrecy is what the tactic needs.
+notthis: A doctor describing a real risk, a parent warning about traffic, or a colleague flagging a deadline is giving you information. Good warnings survive questions and leave the decision with you.
+myth:
+- Fear appeals always backfire => On average they work moderately, best when paired with a clear action.
+- Educated people don't fall for threats => Panic, not ignorance, is the usual opening, and it affects everyone.
+- Fear is irrational => It is a fast protective system. The problem is a false alarm that someone else is pulling.
+use:
+- Agree a family rule: nobody sends money during a first call.
+- In health messages, pair every risk with a doable step.
+- In management, state consequences plainly instead of hinting.
+ethics: Fear is defensible when the danger is real, stated in proportion and paired with a genuine choice. Exaggerating a threat for someone's own good still removes their informed consent.
+ev:
+- solid: Fear appeals influence attitudes and behaviour, with small to moderate effects.
+- solid: Messages work better when they include a doable response.
+- weak: Simple stories in which the amygdala "hijacks" all reasoning.
+rel: scarcity, psychological-intimidation, fear-and-threat, emotional-appeals
+refs: tannenbaum-2015, ledoux-pine-2016, cialdini-2021
+
+# psychological-intimidation | Psychological Intimidation | dark, manipulation | 2 | mixed
+safety: yes
+sum: Intimidation gets compliance by making resistance feel dangerous without always stating a threat. Tone, posture, reputation and unpredictability can do the work, which makes it hard to report.
+def: It includes shouting, looming, staring, breaking objects, veiled comments and public humiliation. The message is "imagine what I could do". Because it is often deniable, targets are frequently told they are overreacting.
+bg: Research on workplace bullying, abusive supervision and intimate partner violence all describe it. In studies of social hierarchy, dominance is rank gained by inducing fear, in contrast with prestige, which is rank freely given to people who are skilled or helpful.
+brain: Cues of threat such as a raised voice or an approaching body are processed quickly and prime defensive responses: freeze, flight, fight or appease. Freezing and going along are common, involuntary reactions. They are not consent.
+mech:
+- Uncertainty: Not knowing when the next outburst will come keeps attention fixed on the person.
+- Example setting: One target humiliated in public teaches the whole room.
+- Appeasement: Targets learn to pre-empt anger by giving way early.
+- Deniability: Ambiguous acts force the target to argue about interpretation.
+why: It works fast and hides weakness. Some people learned that fear equals respect. Others hold positions where nobody has made it costly for them.
+ex:
+- A manager stands over a junior's desk and says "Careful, it's a small industry".
+- A neighbour parks across your drive after a complaint and watches from the window.
+- A partner punches the wall beside you, then says "I didn't touch you".
+daily:
+- Meetings where one person's mood is monitored by all
+- Road rage and aggressive bargaining
+- Online pile-ons and threats to expose private information
+signs:
+- People rehearse sentences before speaking to one person
+- Bad news gets hidden or delayed
+- Jokes carry a warning
+- Your body tenses before you have a reason
+scene: In a design review, Meera points out a security flaw. The director looks at her in silence, writes something down and says, "Interesting that you'd say that in front of the client." Nobody raises a concern in the next four reviews. The flaw ships.
+harm: Targets show stress symptoms, reduced creativity and withdrawal. Groups lose information, because mistakes are concealed until they are expensive.
+respond:
+- Put safety first. If you feel physically at risk, leave and get help before anything else.
+- Record dates, words and witnesses.
+- Use short, neutral statements: "I'll continue when we can both speak calmly."
+- Move contact into writing or bring another person.
+- Use formal routes such as HR, a union, legal advice or police where appropriate.
+notthis: Firm feedback, a deep voice, bluntness or a tall person standing nearby is not intimidation. Look for repeated use of fear to stop you from disagreeing, and for whether calm disagreement is ever safe.
+myth:
+- If nobody was hit, it wasn't abuse => Threat alone can control behaviour and cause lasting harm.
+- Standing up to a bully always ends it => Sometimes it escalates. Allies, records and formal routes are safer.
+- Intimidating leaders get results => They get short-term compliance and lose information they need.
+use:
+- Leaders can thank the first person who brings bad news.
+- Teams can agree that disagreement goes to the idea.
+- Bystanders can check in with the target afterwards, which counts for a lot.
+ethics: Learning to appear intimidating is often sold as confidence. Influence that depends on fear ends when the fear does, and other people pay for it meanwhile.
+ev:
+- solid: Dominance and prestige are distinct routes to influence.
+- solid: Bullying is associated with poorer mental health in targets.
+- weak: Advice that specific stances or stares guarantee dominance.
+rel: coercive-control, social-dominance, power-dynamics, stress-responses
+refs: cheng-2013, stark-2007, edmondson-1999
+
+# silent-treatment | The Silent Treatment | dark, manipulation, relationships, mind-games | 1 | solid
+sum: The silent treatment is deliberate withdrawal of communication to punish or control. It hurts because humans detect exclusion quickly and strongly, and because the target is left to guess the offence.
+def: Also called ostracism in research, it includes refusing to speak, reply or acknowledge someone who is present. It differs from taking a break because there is no explanation, no end point and usually a hidden condition for restoring contact.
+bg: Kipling Williams' research programme, including a simple online ball-tossing game called Cyberball, shows that even brief exclusion by strangers lowers mood and a sense of belonging, control and self-worth. Couple research on demand and withdrawal links the pattern to lower satisfaction.
+brain: Early brain imaging reported overlap between social and physical pain, notably in the dorsal anterior cingulate. Later work questioned how specific that overlap is, since the region responds to many salient events. The distress is well supported. "Rejection is literally pain" is a simplification.
+mech:
+- Threatened needs: Belonging, control, self-esteem and a feeling of existing meaningfully are all hit at once.
+- Ambiguity: The target searches their memory for the crime.
+- Pursuit: Anxiety drives repeated apologies, which rewards the silence.
+- Power by absence: The silent person decides when the relationship resumes.
+why: Some use it to punish. Many shut down because they are overwhelmed and never learned to say so. Physiological flooding makes conversation hard, and silence prevents saying something worse.
+ex:
+- A father who does not speak to his son for a month after a career choice.
+- A flatmate who answers everyone at dinner except you.
+- A partner who blocks you for three days, then returns as though nothing happened.
+daily:
+- After arguments, especially when nobody says when they will talk again
+- Group chats that go quiet for one member
+- Teams that stop including someone on invites
+signs:
+- Contact stops without explanation and restarts only after you give in
+- Others receive normal warmth in front of you
+- Asking "what's wrong?" gets "nothing"
+- You apologise to end the silence, not because you agree
+scene: Neel forgets to call from the airport. Sara says "It's fine" and does not speak for four days. He cooks, apologises and buys tickets to a show. On the fifth day she talks normally. The missed call is never discussed.
+harm: Targets report anxiety, sadness and anger, and under long-term ostracism can become resigned. The relationship loses its ability to repair, since the issue is buried under the punishment.
+respond:
+- Say it once, calmly: "I want to sort this out. I'm available when you're ready to talk."
+- Then stop pursuing, and carry on with your day.
+- Afterwards, agree a rule: breaks are fine if someone says when they will be back.
+- If silence is a regular punishment, treat that as the main issue.
+notthis: Asking for space is healthy. "I'm too angry to talk, can we do it after dinner?" is a time-out. Going quiet out of grief, exhaustion, shyness or autism-related shutdown is not punishment. Limiting contact with someone harmful is a boundary.
+myth:
+- Silence is the mature response => A stated pause is mature. An unexplained one leaves the other person to guess.
+- It teaches people a lesson => It mostly teaches them to fear your displeasure.
+- Rejection and physical pain are the same in the brain => They share some features, but the claim has been overstated.
+use:
+- Use a script: "I need an hour. I'll come and find you at eight."
+- For children, stay present even when enforcing limits.
+- In teams, tell people why they are not in a meeting.
+ethics: Silence can be the only safe option for someone with little power. Before judging it, ask who has the freedom to speak.
+ev:
+- solid: Brief ostracism reliably lowers mood and need satisfaction.
+- solid: Demand and withdrawal cycles go with poorer relationships.
+- mixed: Social and physical pain share the same neural system.
+rel: social-exclusion, passive-aggression, conflict-resolution, emotional-regulation
+refs: williams-2007, eisenberger-2003, christensen-heavey-1990
+
+# triangulation | Triangulation | dark, manipulation, mind-games, relationships | 2 | mixed
+sum: Triangulation brings a third person into a two-person tension to gain leverage, create rivalry or avoid a direct conversation. It ranges from an unconscious family habit to a deliberate tactic.
+def: Family therapist Murray Bowen used "triangle" for the way anxious pairs pull in a third person to steady themselves. In popular use the word means something sharper: playing people against each other by comparison, gossip or carrying messages.
+bg: Bowen's theory is influential in family therapy, and studies link children's involvement in their parents' conflicts with poorer adjustment. The dating version, where someone mentions rivals to provoke jealousy, is supported by research on jealousy induction but less studied as "triangulation".
+brain: Social comparison is automatic and matters for how we track our standing. Hearing that someone else is preferred can activate threat and reward-seeking responses together, so attention locks onto the rival and away from the person who set up the contest.
+mech:
+- Divide: Two people who might compare notes are kept suspicious of each other.
+- Comparison: Your worth is measured against someone chosen for the purpose.
+- Message control: The person in the middle edits what each side hears.
+- Tension relief: Talking about a problem to a third party feels like progress without solving it.
+why: Direct conflict is uncomfortable. Many people triangulate to avoid it without noticing. A smaller number do it to stay at the centre and keep others competing.
+ex:
+- "Even your sister thinks you're being unreasonable."
+- A manager tells two engineers separately that the other wants their job.
+- A parent asks a child to report on the other parent's spending.
+daily:
+- Families after divorce
+- Office politics and private side channels
+- Social media posts aimed at making one person jealous
+signs:
+- You hear criticism second-hand from someone who "wasn't supposed to tell you"
+- You are often compared with an ex, a sibling or a colleague
+- Two people in conflict have only heard each other through one person
+- Direct meetings are discouraged
+scene: Priya's team lead tells her that Arjun complained about her code. She becomes cold toward him. At a farewell lunch they finally talk and find that the lead had told Arjun exactly the same thing about her.
+harm: It erodes trust across a whole group, not just between two people. Children put in the middle carry loyalty conflicts. Adults waste energy competing for approval.
+respond:
+- Go to the source: "I heard you had a concern. Can you tell me directly?"
+- Decline the messenger role: "That sounds like something to tell her yourself."
+- Do not compete for the prize. Ask why there is a contest.
+- Compare notes gently, with facts and no accusation.
+notthis: Asking a friend for advice, involving a mediator or telling HR about a problem is reasonable. The test is purpose: does the third person help the two of you talk, or replace the conversation?
+myth:
+- Only narcissists triangulate => It is a very common way for families to manage anxiety.
+- Venting to others is harmless => It helps with support, and it can also harden a dispute if the original person never hears it.
+- Jealousy proves love => It shows perceived threat, and provoking it tends to lower trust.
+use:
+- Families can agree that children never carry adult messages.
+- Leaders can bring both people into the same room.
+- Before venting, decide whether you will also raise it directly.
+ethics: Seeking allies is part of social life, and people with less power often need them. The line is crossed when information is distorted or people are used without knowing.
+ev:
+- mixed: Bowen's broader theory; parts are supported, others hard to test.
+- solid: Involving children in parental conflict is associated with worse outcomes for them.
+- weak: Internet claims that triangulation is a signature proving a personality disorder.
+rel: jealousy, narcissistic-patterns, communication-patterns, conflict-resolution
+refs: bowen-1978, harris-2003
+
+# narcissistic-patterns | Narcissistic Patterns | dark, personality | 2 | solid
+sum: Narcissism is a trait everyone has to some degree, combining self-importance, need for admiration and low concern for others. Narcissistic Personality Disorder is a clinical diagnosis, and most people called narcissists online have never been assessed for it.
+def: Researchers separate grandiose narcissism, which is bold and attention-seeking, from vulnerable narcissism, which is defensive and easily wounded. Both share entitlement and self-focus. The disorder requires a lasting, inflexible pattern that causes distress or impairment.
+bg: The Narcissistic Personality Inventory made the trait measurable from the late 1970s. DSM-5-TR lists nine criteria, five of which are needed for diagnosis by a clinician. Reviews by Pincus and Lukowitsky describe how grandiose and vulnerable features can fluctuate in the same person.
+brain: Imaging findings are small and inconsistent. Some studies report differences in regions linked with empathy and self-reflection, but no scan can identify narcissism. Behavioural research is more informative: people high in the trait often can read emotions but may not be motivated to.
+mech:
+- Self-esteem regulation: Admiration from outside props up the self-image.
+- Entitlement: Special treatment feels fair, and refusal feels like injustice.
+- Ego-threat response: Criticism can bring anger or contempt that is out of proportion.
+- Selective empathy: Others' feelings are noticed when useful.
+why: The evidence points to a mix of genetic influence and environment. Parental overvaluation has been linked with later grandiose traits, and cold or invalidating care with vulnerable ones. Neither route is certain, and most children with these experiences do not develop the disorder.
+ex:
+- A founder credits himself for the launch and blames the team for the delay in the same speech.
+- A friend turns your bereavement into a story about how they coped.
+- A charming date who is rude to the waiter and furious at mild teasing.
+daily:
+- Conversations that always return to one person
+- Leadership selection, where confidence is mistaken for ability
+- Social media, which rewards self-promotion in everyone
+signs:
+- Little interest in your inner life once the audience has gone
+- Anger or contempt at small criticism
+- Rules that apply to others only
+- Apologies that explain why it was your fault
+scene: At her promotion dinner, Ritu's partner spends an hour describing how he coached her. When she says, smiling, that she did work rather hard, he goes silent and later says she humiliated him in front of everyone.
+harm: People close to someone high in these traits may feel invisible, responsible for that person's mood, and unsure of their own achievements. At work, credit-taking and blame lower morale and hide problems.
+respond:
+- Decide based on behaviour, not on whether a label fits.
+- Keep limits short and concrete, and follow through.
+- Do not expect insight in the middle of an argument.
+- Build recognition and support from other people.
+notthis: Confidence, ambition, posting selfies or having one selfish week is not narcissism. People in pain can be self-absorbed for a time. Look for a pattern across years and settings, and leave the diagnosis to professionals.
+myth:
+- Narcissists secretly hate themselves => This fits some people, mainly the vulnerable type. Many high in grandiosity report feeling good about themselves.
+- Narcissists cannot change => Change is difficult and slow, but traits do shift and therapy can help some people.
+- There is an epidemic of narcissism => Claims of a generational surge are disputed.
+use:
+- In hiring, ask referees how the person shares credit.
+- Notice your own reaction to criticism for one week.
+- Praise children for effort and kindness instead of telling them they are better than others.
+ethics: The diagnosis is stigmatised and used as an insult. People who live with the disorder also suffer. Describe conduct, hold people responsible for it, and avoid armchair diagnosis.
+ev:
+- solid: Narcissism is a measurable trait with grandiose and vulnerable forms.
+- mixed: Childhood causes; associations exist but are modest.
+- weak: Online typologies with dozens of "narcissist types".
+rel: dark-triad, big-five, validation-seeking, defensiveness
+refs: pincus-lukowitsky-2010, dsm-5-tr, paulhus-williams-2002
+
+# machiavellianism | Machiavellianism | dark, personality | 2 | solid
+sum: Machiavellianism is a personality trait marked by cynicism, strategic thinking and willingness to use people. High scorers are not necessarily more intelligent or more successful; they are more comfortable treating relationships as moves.
+def: The name comes from Niccolò Machiavelli, though the trait should not be confused with his political writing. In the 1960s Richard Christie and Florence Geis turned statements from his books into a questionnaire and found that people differ reliably in how far they agree.
+bg: Early laboratory studies found that high scorers did best in face-to-face bargaining with loose rules. The trait later joined narcissism and psychopathy in the Dark Triad. Some researchers argue that current scales measure something very close to psychopathy, so the boundary is debated.
+brain: There is little specific neuroscience. Behaviourally, high scorers show emotional detachment in bargaining and a focus on outcomes. Studies do not find that they are unusually good at reading minds. They seem more willing to use what they notice.
+mech:
+- Cynical worldview: Expecting others to exploit you makes exploiting first feel like common sense.
+- Long planning: Impulse control separates it from psychopathy in theory.
+- Emotional distance: Detachment keeps attention on advantage.
+- Situational flexibility: Honest when honesty pays.
+why: A harsh or competitive environment can make mistrust feel realistic. Incentives matter too: organisations that reward results and never ask about methods will see more of it from everybody.
+ex:
+- A colleague befriends the assistant only during budget season.
+- A politician supports a bill privately and opposes it publicly.
+- A flatmate who keeps careful notes of everyone's mistakes for later use.
+daily:
+- Office alliances that dissolve when a role changes
+- Negotiations with vague rules
+- Games of strategy, where it is harmless
+signs:
+- Helpful upward, careless downward
+- Information is offered in pieces, with a reason
+- Commitments stay verbal
+- Statements like "everyone's out for themselves"
+scene: Two weeks before a restructure, Vikram invites three rivals to coffee and asks each what worries them about the others. In the meeting he raises every concern "on behalf of the team" and is asked to lead it.
+harm: Those around a high scorer often learn slowly that friendliness had a price. Trust in the wider group falls, and cooperation becomes contractual.
+respond:
+- Put agreements in writing, and make it routine for everyone.
+- Share sensitive views only where you would be comfortable hearing them repeated.
+- Notice how people treat those who cannot help them.
+- Reduce ambiguity, since clear rules shrink the advantage.
+notthis: Planning ahead, being diplomatic, networking or keeping a confidence is ordinary social skill. The trait involves willingness to deceive and use people for gain.
+myth:
+- Machiavellians are masterminds => The trait is largely unrelated to general intelligence.
+- It is the secret to career success => Findings are mixed. It can help in the short term and damage reputation later.
+- Machiavelli himself was simply evil => His writing is debated by historians and is not the source of the psychology.
+use:
+- Design teams so that credit is visible and shared.
+- In negotiation, ask for objective criteria.
+- Check whether your own cynicism is prediction or habit.
+ethics: Material that teaches people to be "more Machiavellian" sells a trait associated with lower trust and poorer relationships. It is better understood than imitated.
+ev:
+- solid: The trait can be measured and predicts exploitative choices in games.
+- mixed: Whether it is truly separate from psychopathy.
+- weak: Claims that it reliably brings power or wealth.
+rel: dark-triad, psychopathy, negotiation-psychology, trust-formation
+refs: christie-geis-1970, paulhus-williams-2002, furnham-2013

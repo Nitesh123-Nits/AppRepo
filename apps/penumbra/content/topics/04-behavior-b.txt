@@ -1,0 +1,401 @@
+# defensiveness | Why People Become Defensive | human, relationships, emotional-intelligence | 1 | solid
+sum: Defensiveness is self-protection against a threat to self-image. The person hears "you did something wrong" as "you are something wrong", and answers the second message.
+def: It appears as denial, excuses, counter-attack, sarcasm or silence. The information in the criticism may be useful, but the need to feel like a good and competent person takes priority over learning from it.
+bg: Self-affirmation research, reviewed by Sherman and Cohen, found that people take in threatening information more openly after reflecting on something they value. Gottman lists defensiveness among four habits that mark distressed couples.
+brain: Social threat can raise heart rate and stress hormones as physical threat does. In that state people listen for danger instead of content, and it is harder to hold two ideas at once, such as "I am good" and "I did that badly".
+mech:
+- Identity threat: One act is felt as a verdict on the whole self.
+- Counter-attack: Shifting blame lowers discomfort.
+- Selective hearing: The unfair 10% is answered and the fair 90% is ignored.
+- Shame history: People who were humiliated for mistakes react earlier.
+why: A positive self-view helps people persist, and reputation affects belonging. Protecting both is sensible. It misfires when a small correction is treated as an attack.
+ex:
+- "The report has two errors." "Well, nobody gave me the data on time."
+- A doctor who bristles when a nurse questions a dose.
+- A partner who replies to "I miss you" with "So I'm a bad husband?"
+daily:
+- Code reviews and appraisals
+- Parenting advice from relatives
+- Conversations that begin with "you always"
+signs:
+- An answer begins before the sentence ends
+- "But you" appears early
+- Long explanation, no acknowledgement
+- Arms, jaw and voice tighten, although this can also mean cold or stress
+myth:
+- Being defensive proves guilt => Innocent people defend themselves too.
+- They just can't take criticism => Often they can take it in private, about a specific act.
+- Telling someone to calm down helps => It usually adds a second criticism.
+use:
+- When criticised, first find the part that is true and say it.
+- Give feedback about an event, with one example and a request.
+- Ask for ten minutes before replying to difficult messages.
+ethics: Do not use "you're being defensive" to avoid the possibility that your criticism was unfair or badly delivered.
+ev:
+- solid: Threats to self-image reduce openness to information.
+- mixed: Size and reliability of brief self-affirmation exercises.
+- weak: Reading defensiveness from crossed arms.
+rel: cognitive-dissonance, avoiding-accountability, conflict-resolution, manipulative-communication
+refs: sherman-cohen-2006, gottman-1999, tavris-aronson-2007
+
+# avoiding-accountability | Why People Avoid Accountability | human, relationships | 1 | solid
+sum: People avoid accountability because admitting harm threatens their self-image, reputation or safety. Self-justification often happens before any lie is told to others: they convince themselves first.
+def: Accountability means acknowledging what you did, its effect and what you will change. Avoidance includes blaming, minimising, vague apologies, or attacking the person who raised it.
+bg: Festinger's cognitive dissonance theory explains the pressure to make beliefs and actions fit. Tavris and Aronson describe how small justifications accumulate, until people who began with similar choices hold opposite positions and each feels certain.
+brain: Memory is edited in the direction of consistency. After making a choice, people often rate it more favourably, and they recall their role in events in flattering ways without noticing any change.
+mech:
+- Dissonance reduction: "I am decent" plus "I hurt someone" becomes "they deserved it".
+- Diffusion of responsibility: When many are involved, each feels less responsible.
+- Euphemism: "Mistakes were made."
+- Fear of cost: Punishing systems teach people to hide.
+why: Admission can lead to real loss: jobs, relationships, legal trouble. Where honesty is punished harder than concealment, concealment is rational.
+ex:
+- "I'm sorry you feel that way."
+- A company calls a data leak "an incident involving some records".
+- A driver who says the cyclist "came from nowhere".
+daily:
+- Shared flats and unwashed dishes
+- Project failures
+- Family arguments about the past
+signs:
+- Passive sentences with nobody in them
+- Explaining intent whenever impact is raised
+- The apology includes the word "but"
+- The timeline becomes strangely vague
+myth:
+- They know they're wrong and are lying => Many truly believe their revised version.
+- Shaming people makes them responsible => Shame tends to produce hiding or anger. Guilt about a specific act supports repair.
+- An apology settles it => Changed behaviour does.
+use:
+- Use four parts: what I did, how it affected you, no excuse, what I'll do now.
+- Run blameless reviews that look for causes and still assign actions.
+- Thank people who report their own mistakes.
+ethics: Compassion for why someone avoids responsibility does not cancel your right to expect it.
+ev:
+- solid: People reduce dissonance by adjusting beliefs.
+- solid: Guilt is linked with repair, and shame with avoidance.
+- mixed: How far public accountability improves behaviour.
+rel: cognitive-dissonance, defensiveness, why-people-lie, emotional-maturity
+refs: tavris-aronson-2007, festinger-1957, tangney-2007
+
+# trusting-strangers | Why People Trust Strangers | human, social, manipulation | 2 | solid
+sum: People trust strangers more than pure self-interest would predict. The default pays off because most interactions are honest, and the same default is what fraudsters depend on.
+def: This is generalised trust: belief that most people will not harm you. It varies strongly by country and neighbourhood, and is separate from trust in someone you know.
+bg: In Berg, Dickhaut and McCabe's 1995 trust game, most people sent money to an anonymous partner with no guarantee, and many partners returned some. Levine's Truth-Default Theory argues that believing others is the normal state and suspicion needs a trigger.
+brain: Judgements of trustworthiness from faces are made within a tenth of a second and people agree on them, but they are poor predictors of actual honesty. Early studies suggested that the hormone oxytocin increases trust. Larger replications have not supported that clearly.
+mech:
+- Truth default: Doubt costs effort, belief does not.
+- Reciprocity: Being trusted encourages people to be trustworthy.
+- Cues: Uniforms, accents, reviews and shared groups stand in for knowledge.
+- Institutions: Courts, ratings and refunds make trust safer.
+why: Cooperation beyond family gave humans trade, cities and science. Groups that could trust with safeguards did better than groups that could not.
+ex:
+- Asking a stranger to watch your laptop.
+- Sleeping in the house of someone you met through an app.
+- Eating food prepared by people you never see.
+daily:
+- Taxis, online marketplaces and shared trains
+- Asking for directions
+- Medical care
+signs:
+- Lower guard when someone shares your language or hometown
+- Relying on star ratings you haven't read
+- Discomfort about checking credentials
+- Trusting calm confidence
+myth:
+- Honest faces belong to honest people => Agreement about a face is not accuracy.
+- Trusting people are naive => People with high trust are not reliably worse at spotting cheats.
+- Oxytocin is the trust hormone => The evidence is inconsistent.
+use:
+- Trust in stages: small stakes first.
+- Verify identity through a route you choose.
+- Build trust by keeping small promises early.
+ethics: A society where nobody trusts anybody is not safer, only poorer. Fraud harms that shared resource.
+ev:
+- solid: People cooperate with strangers more than simple self-interest predicts.
+- solid: Face-based trust judgements are fast and weakly accurate.
+- weak: Oxytocin as a simple trust switch.
+rel: trust-formation, exploitation-of-trust, first-impressions, reciprocity
+refs: berg-1995, levine-2014, willis-todorov-2006
+
+# emotional-attachment | Why People Become Emotionally Attached | human, relationships | 1 | solid
+sum: Attachment is a biological system that keeps us close to people who make us feel safe. It begins in infancy, continues through life and explains why separation can hurt more than it seems it should.
+def: An attachment bond has four marks: seeking closeness, distress at separation, turning to the person for comfort, and using them as a secure base from which to explore.
+bg: John Bowlby combined evolution, animal behaviour and clinical work to argue that attachment is a need in itself and not a by-product of feeding. Mary Ainsworth's Strange Situation showed different patterns in how infants use caregivers. Hazan and Shaver extended the model to romantic love in 1987.
+brain: Bonding involves oxytocin, vasopressin, dopamine and opioid systems, best mapped in prairie voles. In people the same systems appear relevant, but we cannot simply read across from voles to marriages.
+mech:
+- Proximity and repetition: Regular contact makes someone part of daily regulation.
+- Responsiveness: Being comforted reliably builds security.
+- Shared vulnerability: Difficult times deepen bonds.
+- Investment: Time and memories increase what would be lost.
+why: Human infants are helpless for years. Those who stayed near a protector survived. The system was later used for partnerships and close friendship.
+ex:
+- Keeping a friend's old voice messages.
+- A child who needs one particular blanket.
+- Missing a flatmate you argued with constantly.
+daily:
+- Moving out, graduating or changing teams
+- Pets and places
+- Fictional characters in a long series
+signs:
+- You think of telling them first when something happens
+- Your mood settles when they arrive
+- Their absence changes your routine
+- You worry about their safety more than is logical
+myth:
+- Attachment is neediness => Secure attachment makes independence easier.
+- Early attachment fixes your life => Stability from infancy to adulthood is moderate at best, and change is common.
+- You only attach to people who are good for you => Bonds form with harmful people too.
+use:
+- Keep small rituals with people who matter.
+- Expect grief when ordinary routines with someone end.
+- Before a long separation, agree how you'll stay in touch.
+ethics: Animal companies, apps and chatbots can also become attachment figures. Those designing them have responsibilities toward lonely users.
+ev:
+- solid: Attachment is a basic system with lifelong influence.
+- mixed: How directly infant patterns shape adult romance.
+- weak: Oxytocin as the "love molecule" that explains bonding alone.
+rel: attachment-styles, love-bonding, emotional-dependency, breakups
+refs: bowlby-1969, ainsworth-1978, hazan-shaver-1987, fraley-2002
+
+# ghosting | Why People Ghost Others | human, relationships, mind-games | 1 | mixed
+sum: Ghosting is ending contact with no explanation. It usually reflects avoidance of an awkward conversation, and hurts mainly because it leaves the ending ambiguous.
+def: The term covers dating, friendship and recruitment. It can be sudden or a slow fade. It differs from blocking someone for safety, which needs no explanation.
+bg: The word is new and the research is young. Interview studies by LeFebvre and colleagues found reasons such as convenience, lost interest, avoiding conflict and safety. Older work on break-up strategies found that avoidant endings are associated with more distress for the person left.
+brain: The mind handles bad news better than missing news. Uncertainty keeps attention searching for a cause, and unanswered questions tend to stay active in memory.
+mech:
+- Conflict avoidance: Silence costs the sender nothing immediately.
+- Low accountability: No shared friends means no reputational price.
+- Choice overload: Apps make each person seem replaceable.
+- Ambiguous loss: The receiver cannot decide whether to wait or grieve.
+why: People tend to overestimate how badly an honest message will be received. Many ghosts feel guilty and tell themselves the other person didn't care much either.
+ex:
+- Six good dates, then no reply.
+- A company that stops responding after a final interview.
+- A school friend who slowly leaves every message unread.
+daily:
+- Dating apps
+- Hiring and freelance work
+- Friendships after a move or marriage
+signs:
+- Replies shorten, then stop
+- Plans remain vague
+- They are active online but silent to you
+- You draft and redraft a last message
+myth:
+- Ghosting means you did something terrible => It says more about how they handle discomfort.
+- It's kinder than rejection => Most people say they would prefer a clear message.
+- Only cruel people do it => Surveys find that many people have both ghosted and been ghosted.
+use:
+- Send two sentences: "I enjoyed meeting you, but I don't feel a romantic connection. I wish you well."
+- If ghosted, send one message, then set your own end date.
+- Recruiters can automate a decent rejection.
+ethics: You owe most people a brief ending. You owe nothing to someone who frightens or harasses you.
+ev:
+- mixed: Reasons and effects of ghosting, mostly from surveys of young adults.
+- solid: Ambiguity prolongs distress after social loss.
+- weak: Claims that ghosting reveals an attachment style by itself.
+rel: rejection, silent-treatment, breakups, fear-of-rejection
+refs: lefebvre-2019, williams-2007
+
+# group-behavior | Why People Behave Differently in Groups | human, social, behavioral | 2 | solid
+sum: Groups change what people notice, feel responsible for and think is normal. They can make us braver, kinder, lazier or crueller, depending on the norms of that group.
+def: The key effects are social facilitation, social loafing, diffusion of responsibility, groupthink, polarisation and social identity. None of them makes a crowd mindless.
+bg: Older crowd theories described people losing their minds. Postmes and Spears' 1998 meta-analysis found that anonymous people follow group norms more, not that they lose control. Tajfel and Turner showed that merely belonging to a category can create favouritism.
+brain: Being with others raises arousal, which helps practised tasks and can harm new ones. Belonging to a group also changes whose feelings we attend to, with stronger responses to in-group members on average.
+mech:
+- Diffusion of responsibility: More witnesses means less personal pressure to act.
+- Norm salience: The group's rule becomes the relevant one.
+- Polarisation: Discussion among people who agree moves them further in the same direction.
+- Loafing: Effort falls when contributions are invisible.
+why: Coordinated groups outcompeted individuals. Sensitivity to group norms is what makes coordination possible.
+ex:
+- Fans who sing in a stadium and would never sing on a bus.
+- Six people on an email thread each assume someone else replied.
+- Strangers forming a human chain in a flood.
+daily:
+- Meetings, protests and queues
+- Family gatherings, where old roles return
+- Online communities
+signs:
+- People look around before reacting
+- "We" replaces "I"
+- Doubts are shared after the meeting
+- The extreme voices speak more
+myth:
+- Bystanders never help => In CCTV studies of real street conflicts, at least one person helped in about nine cases out of ten.
+- Crowds panic => In many emergencies strangers cooperate.
+- Brainstorming in groups yields more ideas => People working alone and then pooling often produce more.
+use:
+- In an emergency, point at one person: "You in the blue shirt, call an ambulance."
+- Collect written opinions before discussion.
+- Make contributions visible.
+ethics: "Everyone was doing it" explains behaviour. It does not remove individual responsibility.
+ev:
+- solid: Social loafing and group polarisation.
+- mixed: The bystander effect; real, but weaker in dangerous situations.
+- weak: The mindless mob.
+rel: conformity, social-proof, peer-pressure, authority-obedience
+refs: postmes-spears-1998, tajfel-turner-1979, philpot-2020, fischer-2011
+
+# negativity-bias | Why Negative Experiences Stick | human, biases, neuroscience | 1 | solid
+sum: Bad events generally have a stronger effect than equally good ones on attention, emotion and memory. The bias protects us from danger and quietly distorts our picture of our own lives.
+def: Negativity bias is the greater weight given to negative information. It appears in impressions of people, in relationships, in learning and in news consumption.
+bg: Baumeister and colleagues reviewed evidence across many fields in 2001 under the title "Bad is stronger than good". There are exceptions: positive events are more frequent, and older adults tend to show a relative preference for positive information.
+brain: Emotional arousal strengthens memory storage, through the amygdala's influence on the hippocampus. Negative events are often more arousing and more thoroughly analysed, since we want to know how to avoid them.
+mech:
+- Attention capture: Threats are noticed faster.
+- Deeper processing: We search for causes of bad events.
+- Rumination: Repeated recall strengthens the memory.
+- Asymmetric cost: Missing a danger costs more than missing a pleasure.
+why: An ancestor who forgot where the good fruit grew was hungry. One who forgot the snake was dead.
+ex:
+- Remembering one rude comment from a day of praise.
+- A single betrayal outweighing years of friendship.
+- Reading one-star reviews first.
+daily:
+- Lying awake with a mistake from 2014
+- Appraisals and exam results
+- News feeds
+signs:
+- You retell the bad part of a good trip
+- Compliments feel like politeness and criticism feels like truth
+- You predict the worst and call it realism
+- One failure rewrites the whole story
+myth:
+- You need exactly five positives for every negative => Gottman reported about five to one in stable couples during conflict. It is an observation, not a formula.
+- Think positive and it disappears => It weakens with attention to good events, not with denial of bad ones.
+- Memories of trauma are always accurate => Vivid memory can still contain errors.
+use:
+- End the day by recalling three specific good moments and why they happened.
+- After criticism, write down the useful sentence and set the rest aside.
+- Give praise with the same detail you give criticism.
+ethics: Media and politics profit from negativity. Consider what a headline wants you to feel before you share it.
+ev:
+- solid: Negative events have stronger effects in many domains.
+- mixed: How universal it is across ages and cultures.
+- weak: Precise "magic ratios" for happiness.
+rel: loss-aversion, memory-formation, fear-and-threat, attention
+refs: baumeister-bad-2001, gottman-levenson-1992
+
+# attraction-to-confidence | Why Confidence Attracts Us | human, relationships, biases | 1 | solid
+sum: Confidence works as a signal of competence and status, so people are drawn to it. The signal is imperfect: we often mistake confidence for ability.
+def: Confidence is belief in your ability to do something. Overconfidence is belief beyond the evidence. Observers struggle to tell them apart, at least at first.
+bg: Anderson and colleagues found in 2012 that overconfident people were given higher status in groups because they acted in ways that looked competent, and that they often kept that status even when their real performance became known.
+brain: We estimate other people's knowledge partly from their certainty, and tend to give confident advice more weight. When confidence repeatedly proves wrong, that advantage can reverse.
+mech:
+- Competence cue: Speaking first, clearly and calmly suggests knowledge.
+- Uncertainty relief: A certain person makes a decision feel safer.
+- Status inference: Relaxed people seem to have options.
+- Halo: Confidence spreads to how attractive or intelligent someone seems.
+why: Checking ability directly takes time. Following visible certainty was often good enough, especially when the confident person had to live with the results.
+ex:
+- Choosing the consultant who never says "it depends".
+- A plain joke that works because of delivery.
+- A first date who is comfortable with silence.
+daily:
+- Interviews, pitches and elections
+- Classrooms, where the first hand up looks cleverest
+- Buying a used car
+signs:
+- You recall how someone spoke and not what they said
+- Hesitant experts are ignored
+- Nobody asks for evidence
+- Doubt is treated as weakness
+myth:
+- Fake it until you make it => Acting can help you begin. Pretending to have a skill gets found out.
+- Confident people are never anxious => Many are and act anyway.
+- Power poses change your hormones => The hormonal claim failed to replicate.
+use:
+- State how certain you are: "About 70% sure, because..."
+- Ask confident people what would change their mind.
+- Build confidence through preparation and small successes.
+ethics: Rewarding confidence over competence harms careful people and those taught not to boast.
+ev:
+- solid: Expressed confidence increases perceived competence and influence.
+- mixed: Its role in long-term romantic attraction.
+- weak: That confidence can be installed by posture.
+rel: halo-effect, status-seeking, posture, attraction
+refs: anderson-confidence-2012, ranehill-2015
+
+# fear-of-being-alone | Why People Fear Being Alone | human, relationships, self | 1 | solid
+sum: Loneliness is a signal, like hunger, that connection is needed. Fear of it can push people into poor company. Solitude you choose is a different state and can be restorative.
+def: Loneliness is the gap between the relationships you want and those you have. You can feel it in a marriage or a crowd. Being alone is a physical fact and solitude is time alone that you welcome.
+bg: Cacioppo's research described loneliness as an evolved alarm that also makes people more watchful for rejection. A 2010 meta-analysis found stronger social relationships were associated with about 50% higher odds of survival over the study periods. Spielmann's studies found fear of being single predicted settling for less responsive partners.
+brain: Loneliness is associated with greater attention to social threat and poorer sleep. That creates a loop in which someone who needs people becomes more guarded around them.
+mech:
+- Belonging alarm: Discomfort motivates reconnection.
+- Threat bias: Neutral faces look less friendly.
+- Avoided thoughts: Silence leaves room for worries we postpone.
+- Social script: Being single is treated as a problem to fix.
+why: For our ancestors, alone meant exposed. Today a flat with a lock is safe, and the alarm still sounds.
+ex:
+- Staying in a relationship because weekends alone feel worse.
+- Leaving the television on for the voices.
+- Saying yes to every invitation, then feeling empty.
+daily:
+- Sunday evenings
+- Moving cities, retirement and new parenthood
+- After children leave home
+signs:
+- You choose any company over none
+- Your phone comes out in every pause
+- Relationships overlap so there is never a gap
+- You avoid quiet because of what comes up
+myth:
+- Lonely people lack social skills => Most don't. The state makes people guarded.
+- Loneliness is a problem of old age => Young adults often report high levels.
+- Living alone means being lonely => Many people who live alone are well connected.
+use:
+- Practise short, chosen solitude: a walk without headphones.
+- Favour repeated contact, such as a weekly class, over big events.
+- Before saying yes to a partner, compare them with a good single life.
+ethics: If being alone brings thoughts of harming yourself, that is a reason to contact someone today: a friend, a doctor or a crisis line.
+ev:
+- solid: Social connection is linked with better health and survival.
+- mixed: Direction of cause between loneliness and depression; probably both.
+- weak: Precise comparisons such as "as bad as fifteen cigarettes a day".
+rel: emotional-dependency, social-exclusion, friendship, self-compassion
+refs: cacioppo-patrick-2008, holt-lunstad-2010, spielmann-2013
+
+# hurting-loved-ones | Why People Hurt Those They Love | human, relationships, emotional-intelligence | 2 | solid
+safety: yes
+sum: We hurt people close to us because they are near, because they matter and because we expect to be forgiven. Explanation is useful for changing the pattern. It does not make repeated harm acceptable.
+def: This topic covers snapping, criticism, neglect and betrayal by people who care. Abuse, meaning a pattern of control or violence, is a separate matter where the priority is safety.
+bg: Eli Finkel's I3 model describes harmful behaviour in couples as the result of provocation, impulse and weak restraint acting together. Gottman's observational studies identified contempt and criticism as especially damaging in arguments.
+brain: Stress, poor sleep and alcohol weaken self-control, while old memories and present anger add force. With people we feel safe with, we spend less effort on control, so they often receive what the rest of the day held back.
+mech:
+- Displaced stress: Anger from work is released at home.
+- Hidden hurt: Attack feels safer than saying "I needed you".
+- Learned models: We repeat how conflict was handled around us.
+- Assumed permanence: "They'll understand."
+why: Close relationships have more friction points, more expectations and greater ability to wound. A stranger's opinion matters less.
+ex:
+- A father who shouts about spilled milk after losing a contract.
+- Insulting a partner's family in the middle of an argument about laundry.
+- Forgetting a friend's surgery because "she's always fine".
+daily:
+- The first half-hour after work
+- Travel, weddings and money talks
+- Illness and caring duties
+signs:
+- You are politer to colleagues than to family
+- The reaction is bigger than the trigger
+- Regret arrives quickly, and the change doesn't
+- The same argument returns with new subjects
+myth:
+- You only hurt the ones you love => You also have a choice about it.
+- If they loved me they'd never hurt me => Loving people do cause hurt. What counts is repair and change.
+- Venting clears the air => Aggressive venting usually keeps anger going.
+use:
+- Create a ten-minute buffer between work and home.
+- Repair fast: "That was about my day, not you. I'm sorry."
+- Tackle the repeating cause, not only the last incident.
+ethics: Being understood is not the same as being excused. If you are afraid of someone or are being hurt repeatedly, support services can help you think about safety.
+ev:
+- solid: Stress and reduced self-control increase conflict behaviour.
+- solid: Contempt is associated with relationship breakdown.
+- weak: "Hurt people hurt people" as an inevitable law. Most people who were hurt do not go on to abuse.
+rel: conflict-resolution, emotional-regulation, relationship-patterns, stress-responses
+refs: finkel-2014, gottman-1999
+reflect: Name the last time you were sharper than you meant to be. What had happened in the two hours before it, and what would you say to repair it today?

@@ -1,0 +1,484 @@
+# psychopathy | Psychopathy and Antisocial Traits | dark, personality | 3 | solid
+sum: Psychopathy describes a cluster of traits including shallow emotion, low empathy, boldness and impulsive rule-breaking. It exists on a spectrum, is not the same as violence, and cannot be spotted by charm or a cold stare.
+def: In research it is measured by trained assessors using tools such as Hare's Psychopathy Checklist-Revised, or by self-report scales. DSM-5-TR does not list psychopathy as a separate diagnosis. It includes antisocial personality disorder, which focuses on behaviour and overlaps only partly.
+bg: Hervey Cleckley's 1941 book The Mask of Sanity shaped the modern idea. Robert Hare's work made it measurable in prisons. A 2011 review by Skeem and colleagues argued that several popular beliefs, including untreatability, go further than the evidence.
+brain: Group studies report reduced responses to others' distress and differences in amygdala and prefrontal function. These are averages with a lot of overlap. No brain scan can diagnose an individual, and different traits seem to have different correlates.
+mech:
+- Low threat sensitivity: Punishment teaches less when fear is muted.
+- Reduced distress response: Another person's pain does not interrupt behaviour as strongly.
+- Reward focus: Attention locks on a goal and ignores side information.
+- Disinhibition: Acting on impulse, with little planning, drives much of the harm.
+why: Twin studies suggest a substantial genetic contribution to callous traits, combined with environments that make them better or worse. Warm, consistent parenting is associated with better outcomes even in children who show early callousness.
+ex:
+- A fraudster who describes victims' losses as "their own stupidity", without anger.
+- A person who switches from tears to small talk the moment an official leaves.
+- A thrill-seeker with low fear who works in rescue services and harms nobody.
+daily:
+- Rarely in everyday life: estimates for high clinical levels in the general population are around one per cent or lower
+- More often in prisons, though still a minority there
+- Constantly in films, which are a poor guide
+signs:
+- A long record of exploiting people across settings
+- Remorse that is about consequences and never about the person harmed
+- Repeated lies when nothing is at stake
+- Irresponsibility with money, work and dependants over years
+scene: A housing agent collects deposits for the same flat from six families. When one mother confronts him with her children beside her, he listens, compliments the children and asks whether she would like to see another property.
+harm: Victims often report disbelief that anyone could act this way, followed by self-blame. Financial loss and damaged trust can outlast the contact by years.
+respond:
+- Rely on records, checks and contracts, not on your reading of someone's sincerity.
+- Limit contact and avoid emotional bargaining.
+- Report fraud or violence to the proper authorities.
+- Get support. Being deceived by a practised liar is not a failure of intelligence.
+notthis: Being calm in a crisis, disliking small talk, being blunt, or showing emotion differently, as some autistic people do, is not psychopathy. One cruel act is not enough either.
+myth:
+- Psychopaths are serial killers => Most people with high traits are not killers, and many violent people are not psychopathic.
+- You can see it in their eyes => There is no reliable visual sign.
+- Nothing can be done => Some programmes reduce reoffending, especially with young people.
+use:
+- Build controls that do not depend on judging character, such as two signatures and reference checks.
+- Read true-crime profiles sceptically.
+- Support early help for children with serious conduct problems.
+ethics: The label can influence sentencing and parole, so misuse has serious consequences. It should never be applied from an online checklist.
+ev:
+- solid: Psychopathic traits are dimensional and measurable by trained raters.
+- mixed: How far the condition can be treated.
+- weak: That a large share of chief executives are psychopaths. The often-quoted figures come from small or misreported studies.
+rel: dark-triad, empathy, machiavellianism, nature-nurture
+refs: skeem-2011, hare-1993, dsm-5-tr
+
+# dark-triad | The Dark Triad | dark, personality | 2 | solid
+sum: The Dark Triad groups three overlapping traits: narcissism, Machiavellianism and psychopathy. They share a callous, self-serving core, and each has its own flavour of admiration, strategy or impulse.
+def: Delroy Paulhus and Kevin Williams coined the term in 2002 to describe socially aversive traits in ordinary, non-clinical people. Everyone scores somewhere. Being above average on one scale is not a disorder.
+bg: Thousands of studies have followed, many using short online questionnaires with students. The traits correlate with each other and with low agreeableness and low honesty-humility. Some researchers add everyday sadism to make a Dark Tetrad, and others argue that a single common "dark factor" explains most of it.
+brain: There is no Dark Triad brain signature. Research on the common core points to reduced concern for others' distress and stronger weighting of one's own rewards. Most of this comes from behaviour and self-report, not imaging.
+mech:
+- Narcissism: Seeks admiration and reacts to threatened image.
+- Machiavellianism: Seeks advantage and plans for it.
+- Psychopathy: Seeks stimulation and disregards consequences.
+- Shared core: Others' interests carry little weight.
+why: Twin research indicates both genetic and environmental influence. An evolutionary account sees them as short-term strategies that work while they are rare and partners are trusting. That idea is plausible and hard to test directly.
+ex:
+- The star performer who humiliates juniors, charms the board and leaves before the losses show.
+- A dating profile built from borrowed stories.
+- A gamer who enjoys spoiling matches for strangers.
+daily:
+- Workplaces with weak accountability
+- Short-term dating settings
+- Online spaces with anonymity
+signs:
+- Charm that is strongest at the start
+- Rules bent often, with good stories attached
+- Contempt for people seen as useless
+- Harm explained as the victim's mistake
+scene: Three colleagues take credit for one project. One does it to be admired, one because it helps next quarter's plan, and one on a whim because the slide was open. The behaviour is the same and the motives differ.
+harm: Teams and partners report more conflict, dishonesty and stress. The effects are usually moderate, and context decides a lot: clear rules and feedback reduce the damage.
+respond:
+- Watch behaviour over time, since first impressions favour these traits.
+- Rely on structure: references, records, shared credit.
+- Set limits early and keep them.
+- Do not try to win by using the same tactics.
+notthis: Ambition, assertiveness, dark humour and introversion are not Dark Triad traits. Anyone can act selfishly under pressure.
+myth:
+- A quiz can tell you if your ex is a Dark Triad person => Self-report scales describe the person who fills them in. You cannot validly complete one for someone else in anger.
+- Dark traits are attractive => They can make a stronger first impression, partly through confidence and appearance. Long-term ratings fall.
+- They are three separate conditions => They overlap a lot.
+use:
+- Use structured interviews, which are less swayed by charm.
+- Reflect on your own scores as tendencies you can manage.
+- Reward cooperation explicitly.
+ethics: Popular content often sells the traits as edgy power. The research describes people whose relationships and reputations tend to suffer.
+ev:
+- solid: The three traits correlate and predict antagonistic behaviour.
+- mixed: Whether they are three traits or mostly one.
+- weak: That they offer reliable long-term advantages.
+rel: narcissistic-patterns, machiavellianism, psychopathy, big-five
+refs: paulhus-williams-2002, furnham-2013, skeem-2011
+
+# coercive-control | Coercive Control | dark, manipulation, relationships | 2 | solid
+safety: yes
+sum: Coercive control is an ongoing pattern of domination that takes away a partner's freedom through isolation, monitoring, rules and threats. Physical violence may be rare or absent. The harm lies in the pattern, not in any single incident.
+def: Sociologist Evan Stark compared it to being taken hostage in everyday life. It can include controlling money, sleep, clothing, movement, phones, medication, immigration papers or access to children. Several countries, including England and Wales in 2015, have made it a criminal offence.
+bg: It grew out of work with survivors, who said the constant rules were worse than individual assaults. Research links it to poorer mental health and, in reviews of domestic homicide, to increased risk. Most severe cases documented involve men controlling women, and it occurs in every kind of relationship.
+brain: Living under unpredictable threat keeps the stress system active. Over months that can disturb sleep, memory and concentration. Attention becomes organised around the controlling person's mood, which is an adaptive response to danger and is often mistaken for devotion.
+mech:
+- Isolation: Contact with friends and family is made costly.
+- Micro-regulation: Small rules multiply until ordinary choices need permission.
+- Surveillance: Passwords, location and spending are checked.
+- Intermittent kindness: Good days renew hope and delay leaving.
+why: Common drivers are entitlement, fear of abandonment and beliefs about ownership in relationships. Stress or alcohol can worsen it but do not explain it, because the control is often selective and hidden from outsiders.
+ex:
+- A husband keeps his wife's salary and gives her an allowance with receipts required.
+- A partner insists on video calls to prove where you are.
+- An adult son controls his elderly mother's phone and tells relatives she is asleep.
+daily:
+- Shared bank accounts and phones
+- Pregnancy, migration and illness, when dependence rises
+- After separation, through children, courts and messages
+signs:
+- You plan the day around avoiding a reaction
+- You need permission for ordinary things
+- Contact with others has shrunk, with reasons that sounded sensible at the time
+- Rules change, and breaking them has a price
+scene: At first Leena's husband only asked her to share her location "for safety". Then came questions about each stop, then a rule about replying within ten minutes. She stopped seeing her cousin because it caused trouble. He has never hit her. She cannot buy shoes without explaining them.
+harm: Effects include anxiety, depression, trauma symptoms and a shrinking sense of self. Judgement is affected because the person must weigh every choice against possible punishment.
+respond:
+- Safety comes first. Leaving can be the most dangerous period, so plan it with a specialist service if you can.
+- Use a device the other person cannot check when you look for help.
+- Tell one trusted person and agree a code word.
+- Keep copies of documents and some money somewhere safe.
+- To help someone else, stay in touch without pressuring them. "I'm here whenever" keeps a door open.
+notthis: Couples negotiate about money, time and privacy, and some sharing is mutual and freely chosen. Worrying once, or asking for a text on arrival, is not coercive control. Look for fear, one-way rules and punishment.
+myth:
+- If it were that bad they would leave => Fear, money, children, housing and danger all make leaving hard.
+- It isn't abuse without violence => Law and research in many places now recognise it as abuse.
+- It only happens to a certain type of person => It crosses class, education, gender and culture.
+use:
+- Friends can ask "Do you feel free to say no?" instead of "Does he hit you?"
+- Employers and banks can offer private ways to flag financial abuse.
+- Couples can agree that both have independent access to money.
+ethics: Learning these signs is for safety, not for accusing people after one argument. If someone may be in danger, their judgement about timing should lead.
+ev:
+- solid: Coercive control is a recognised pattern linked with serious harm.
+- mixed: The best way to measure and prosecute it.
+- weak: The idea that it always escalates in the same order.
+rel: gaslighting, psychological-intimidation, power-imbalances, intermittent-reinforcement
+refs: stark-2007, dutton-painter-1993, sweet-2019
+
+# deceptive-persuasion | Deceptive Persuasion | dark, persuasion, manipulation | 2 | solid
+sum: Deceptive persuasion changes minds with false, missing or misleading information. Much of it uses no outright lie: true facts are arranged so that you draw a false conclusion.
+def: It covers fake reviews, hidden fees, invented scarcity, disguised adverts, doctored charts and "dark patterns" in apps that steer users against their own interests. Honest persuasion would still work if the audience knew how it was done. Deceptive persuasion would not.
+bg: Timothy Levine's Truth-Default Theory explains why it succeeds. People normally assume honesty, which is efficient because most messages are honest. A small number of prolific deceivers take advantage of that default. Regulators in the EU, US and India have issued rules against dark patterns.
+brain: Understanding a statement and provisionally accepting it happen together, while doubting takes extra effort. When we are busy or tired, that second step is skipped more often. Repetition also makes claims feel truer, an effect found even when people know better.
+mech:
+- Selective truth: Accurate details hide the important omission.
+- Default trust: We notice lies only when something triggers suspicion.
+- Illusory truth: Repetition increases a sense of familiarity and accuracy.
+- Friction design: The option that suits the seller takes one tap, and the other takes six screens.
+why: It is profitable, and the cost falls on someone out of sight. Many people who take part do not see it as lying, since each sentence could be defended on its own.
+ex:
+- "Up to 70% off", where one item is 70% off.
+- A countdown timer that restarts when you refresh the page.
+- A chart whose axis begins at 98 to make a tiny rise look huge.
+daily:
+- Checkout pages, subscriptions and cookie banners
+- Investment tips from influencers with undisclosed payments
+- Job adverts that leave out the salary structure
+signs:
+- Key terms appear late or in small print
+- Direct questions get long, indirect answers
+- The claim cannot be checked, or checking is discouraged
+- You feel rushed at the moment you want to read
+scene: An app offers Sana a free trial. The page shows seven smiling reviews and a large green button. The renewal price is grey text below the fold. Cancelling requires a call between ten and four on weekdays.
+harm: Money is lost, but so is general trust. People who have been misled often become cynical about honest sources as well, which makes them easier to mislead later.
+respond:
+- Ask "What would I want to know that this isn't telling me?"
+- Read the page from the bottom up.
+- Search the product name with the word "complaint".
+- Set a reminder on the day you start any free trial.
+notthis: Enthusiasm, simplification and a good headline are not deception. An advert may present its best side. The line is crossed when a reasonable person would form a false belief that matters to their decision.
+myth:
+- I can tell when someone is lying => Average accuracy in lie detection studies is about 54%, barely above chance.
+- Fine print makes it honest => Disclosure that is designed not to be read does not inform anyone.
+- Only the gullible get fooled => Trust is the default for everyone and is usually sensible.
+use:
+- Product teams can ask whether they would be comfortable explaining the design to the user.
+- Teach children to look for who paid for a message.
+- Compare total cost, not the first price.
+ethics: A simple rule: if the method depends on people not noticing it, do not use it.
+ev:
+- solid: People default to believing others and detect lies poorly.
+- solid: Repetition increases perceived truth.
+- mixed: How much warning labels help.
+rel: why-people-lie, persuasive-communication, scarcity, exploitation-of-trust
+refs: levine-2014, bond-depaulo-2006, cialdini-2021
+
+# exploitation-of-trust | Exploitation of Trust | dark, manipulation, social | 2 | mixed
+sum: Exploiting trust means building or borrowing credibility in order to take something that would otherwise be refused. The betrayal often hurts more than the loss, because it damages the ability to trust at all.
+def: It appears in affinity fraud, romance scams, grooming, abuse by professionals and betrayal by friends. The pattern is an investment in reliability, a small test, and then a large withdrawal.
+bg: Trust research defines trust as willingness to be vulnerable based on expectations of ability, benevolence and integrity. Exploiters imitate those three signals. Jennifer Freyd's betrayal trauma theory proposes that harm from someone you depend on is processed differently, although parts of that theory remain debated.
+brain: Once someone is categorised as trustworthy, we monitor them less. That saves effort and is the reason relationships are restful. Experiments show that people update slowly when a trusted partner begins to cheat.
+mech:
+- Borrowed credibility: Shared religion, language, school or a friend's introduction.
+- Small proofs: Early promises are kept so that later ones are not checked.
+- Incremental requests: Each step is only slightly bigger than the last.
+- Shame: Victims stay silent, which protects the exploiter.
+why: Trust is valuable, so it attracts theft. Some people set out to exploit it. Others begin honestly, get into difficulty, and use trust to hide the first loss.
+ex:
+- An investment scheme spreads through one community, with real "returns" paid to early members.
+- A coach singles out one child for private lessons, gifts and secrets.
+- A colleague asks for your password "just this once" and does it again in an audit week.
+daily:
+- Loans between friends without a written note
+- Online romances that never reach a video call
+- Community leaders recommending financial products
+signs:
+- You are asked to keep something from people who care about you
+- Checking is treated as an insult
+- Requests grow gradually
+- Credibility rests on who they know instead of what can be verified
+scene: Mr Rao joins a savings circle run by a man from his temple. For eight months payments arrive on time. When he is offered a "special round" with triple the amount, he puts in his retirement money. The man's phone is off the next Monday.
+harm: Victims report grief, shame and general suspicion. Some withdraw from the community that could support them.
+respond:
+- Verify because the amount is large, not because you distrust the person.
+- Break secrecy early by telling someone.
+- Report it, even if you feel foolish. Reports protect the next person.
+- Rebuild trust in small steps instead of closing it off.
+notthis: A friend who fails to repay because of hardship, or a professional who makes an honest mistake, is not exploiting you. Look at openness: do they explain, take responsibility and try to repair?
+myth:
+- Good judges of character don't get exploited => Skilled exploiters are chosen by circumstance and show what you hope to see.
+- Greed is why people get scammed => Loneliness, loyalty, urgency and hope are just as common.
+- Trust nobody => High general trust is linked with better lives in many studies. Verify in proportion to the stakes.
+use:
+- Set family thresholds for a second opinion on any payment.
+- Organisations working with children should avoid one-to-one secrecy by policy.
+- Agree that "let me check" is a normal sentence.
+ethics: Victims are not to blame for trusting. Prevention should fall mainly on institutions and safeguards.
+ev:
+- solid: Trust reduces monitoring and speeds cooperation.
+- mixed: Betrayal trauma as a distinct mechanism.
+- weak: Profiles that claim to describe the typical victim.
+rel: trust-formation, trusting-strangers, deceptive-persuasion, commitment-consistency
+refs: mayer-1995, freyd-1996, levine-2014
+
+# emotional-dependency | Emotional Dependency | dark, relationships, manipulation | 2 | mixed
+sum: Emotional dependency is relying on one person to regulate your feelings and self-worth, to the point that losing them feels unsurvivable. Needing people is human. Having only one source of stability is the risk.
+def: It sits between ordinary interdependence, where two people lean on each other and can also stand alone, and a condition in which one person's approval decides whether the other is all right. It is not a formal diagnosis. Dependent personality disorder is a separate clinical category.
+bg: Attachment theory describes how anxious attachment heightens the need for reassurance. Research on contingent self-worth shows that people who stake their value on approval have bigger emotional swings. Studies of traumatic bonding found that power imbalance and intermittent abuse can strengthen attachment.
+brain: Close partners really do help regulate each other's stress. That is called co-regulation and begins in infancy. When contact becomes unpredictable, seeking it can take on a craving quality, and studies of people recently rejected in love show activity in reward and motivation areas.
+mech:
+- Reassurance loop: Relief lasts briefly, so more reassurance is needed.
+- Narrowed life: As other sources fade, each one lost makes the remaining one weightier.
+- Contingent worth: A good day means they were kind.
+- Intermittent reward: Unpredictable warmth strengthens pursuit.
+why: Early inconsistency in care, loss, low self-esteem, isolation, or a partner who encourages dependence can all contribute. It can also be created in someone who had none of these.
+ex:
+- Checking a "last seen" status thirty times in one evening.
+- Giving up a course because a partner dislikes you being busy.
+- Staying in a friendship that hurts, because no other one feels possible.
+daily:
+- First serious relationships
+- After moving to a new city
+- Intense online friendships
+signs:
+- Your mood follows their tone in messages
+- You hide opinions to avoid distance
+- Time alone feels like abandonment
+- Hobbies and friends have faded
+scene: When Tara's boyfriend is cheerful, she works well. When he replies with one word, she reads the last fifty messages for clues and cannot focus on her report. She has stopped going to choir, because he might call.
+harm: Anxiety rises, decisions are handed to the other person, and tolerance for poor treatment grows because leaving means losing the only regulator.
+respond:
+- Rebuild other sources first: one friend, one routine, one interest.
+- Delay reassurance seeking by ten minutes, then twenty.
+- Write down what you would do if they were unavailable this week, and do some of it.
+- Consider therapy, particularly if the fear is overwhelming.
+notthis: Missing someone, wanting comfort after a bad day, or relying on a partner through illness or grief is healthy. Interdependence is the norm in good relationships and in many cultures.
+myth:
+- You must love yourself before anyone else can => Being loved well is one way people learn self-worth.
+- Dependency means weakness => It often reflects a system that learned support was unreliable.
+- Total independence is the goal => Humans do best with several secure connections.
+use:
+- List five people or activities that steady you. If there is one, begin with a second.
+- Partners can encourage each other's separate friendships.
+- After a break-up, plan the evenings, since they are often the hardest.
+ethics: Deliberately fostering dependence, whether by a partner, a guru, a company or an app, is exploitation even when it is described as care.
+ev:
+- solid: Anxious attachment and contingent self-worth are linked with emotional volatility.
+- mixed: Traumatic bonding as a general theory.
+- weak: "Codependency" as a precise clinical condition.
+rel: attachment-styles, fear-of-being-alone, intermittent-reinforcement, self-compassion
+refs: mikulincer-shaver-2016, crocker-wolfe-2001, dutton-painter-1993
+reflect: Draw a circle for each person or activity that helps you feel steady, sized by how much you rely on it. If one circle fills the page, choose one small one to grow this month.
+
+# social-dominance | Social Dominance | dark, social | 2 | solid
+sum: Social dominance means gaining rank through force, fear or control over resources. It is one of two main routes to influence. The other, prestige, comes from skill and generosity and tends to last better.
+def: The phrase has two meanings. In small groups it is a person's ability to win influence by intimidation. In political psychology, social dominance orientation is a preference for some groups being ranked above others.
+bg: Cheng and colleagues found in 2013 that both dominance and prestige predicted influence in small groups, and that dominant people were less liked. Sidanius and Pratto's theory explains how societies justify and keep group hierarchies through shared beliefs.
+brain: People read rank rapidly from posture, voice and others' reactions. Testosterone is often described as the dominance hormone, but its effect depends on context and is entangled with cortisol, competition and status. It does not simply cause aggression.
+mech:
+- Fear: Costs are imposed on people who disagree.
+- Resource control: Access to work, money or information is used as leverage.
+- Interruption and space: Talking over others signals rank and tests resistance.
+- Legitimising stories: The hierarchy is presented as natural or deserved.
+why: Rank gives access to resources, and competition for it is found in many social animals. In humans, culture decides whether dominance or prestige is rewarded.
+ex:
+- A captain who shouts keeps order, until a quieter, better player earns the team's loyalty.
+- One relative decides every family purchase and nobody asks why.
+- A meeting where the loudest view becomes the decision.
+daily:
+- Schoolyards, sports teams and shared flats
+- Meetings without a chair
+- Traffic
+signs:
+- Agreement in the room, disagreement in the corridor
+- Interruptions flow in one direction
+- People look at one person before answering
+- Questions are handled as challenges
+scene: A new manager arrives and, on day one, publicly corrects a senior engineer over a trivial point. The point is wrong. Nobody says so, and everyone has learned how disagreement will go.
+harm: Those beneath may show more stress and speak less. The group loses knowledge held by lower-ranked members.
+respond:
+- Ask process questions: "Can we hear from everyone before deciding?"
+- Support interrupted people: "I'd like to hear the end of that point."
+- Correct facts calmly and briefly, without joining a contest.
+- Build your influence through competence and helping others.
+notthis: Taking charge in an emergency, being decisive or holding legitimate authority is not domination. The test is whether people can object without paying for it.
+myth:
+- Humans follow the alpha => The alpha-wolf idea came from captive wolves, and its best-known author later withdrew it. Wild packs are mostly families.
+- Dominance is the only way to lead => Prestige works as well and is better liked.
+- Aggression shows strength => It often appears when status is insecure.
+use:
+- Rotate the chair and use rounds in meetings.
+- Teach children about earned respect.
+- If you hold rank, speak last.
+ethics: Books that promise to teach you how to dominate describe the short game. They rarely mention what happens when people get a chance to leave.
+ev:
+- solid: Dominance and prestige both predict influence.
+- mixed: Testosterone's role in human status seeking.
+- weak: "Alpha male" and "beta male" as human types.
+rel: social-hierarchy, power-dynamics, psychological-intimidation, status-seeking
+refs: cheng-2013, sidanius-pratto-1999, sapolsky-2017
+
+# manipulative-communication | Manipulative Communication | dark, manipulation, mind-games | 1 | mixed
+sum: Manipulative communication uses the form of a conversation to block its purpose. Deflection, false choices and loaded questions keep the other person busy defending themselves, so the original point is never answered.
+def: Common moves include whataboutism, moving goalposts, false dilemmas, loaded questions, strategic vagueness, "just joking" and quoting anonymous others. Each can occur innocently. Used together and repeatedly, they make resolution impossible.
+bg: Many of these have been known since antiquity as informal fallacies. Communication researchers such as Watzlawick described how every message carries content and also a statement about the relationship, and how contradictory messages leave the listener in a bind.
+brain: Working memory holds only a few items. A burst of side-issues pushes out the original topic. Being accused also triggers self-defence, which redirects attention from the issue to your image.
+mech:
+- Topic switching: A new accusation replaces the unanswered one.
+- Frame control: "Why are you so angry?" makes tone the subject.
+- False dilemma: "Either you trust me or you don't."
+- Plausible deniability: Ambiguity lets the speaker choose the meaning later.
+why: Often it is a reflex to escape shame. Sometimes it is learned from arguments on television and in public life. A few people use it knowingly, because exhaustion is a kind of victory.
+ex:
+- "You were late." "And you've never been late? What about June?"
+- "Everyone thinks you've changed." Nobody is named.
+- "I was joking. You can't take anything."
+daily:
+- Family arguments that end in 2009
+- Political interviews
+- Comment threads
+signs:
+- You began with one concern and are now defending three
+- You cannot summarise what was decided
+- Your words are repeated back slightly changed
+- Questions contain the verdict
+scene: Isha asks why the rent was not transferred. In six minutes they have covered her tone, her mother, a holiday two years ago and whether she respects him. She goes to bed having apologised. The rent is still unpaid.
+harm: Confusion, fatigue and giving up on raising issues. In groups it rewards the most stubborn talker instead of the best idea.
+respond:
+- Return to the point: "I'm happy to talk about June. First, the rent."
+- Reject the frame: "That's not the choice I see."
+- Ask for specifics: "Who said that, and what exactly?"
+- End circular talks: "We're going round. Let's continue tomorrow with one topic."
+notthis: People ramble, get defensive and bring up old hurts because they still hurt. If they can return to the topic when asked, it is ordinary messy conversation.
+myth:
+- The better debater is right => Fluency and truth are separate.
+- You must answer every point => You can choose which one to discuss.
+- Calm people are never manipulative => Tone is easy to control, and content matters more.
+use:
+- Write the one sentence you want answered before a hard conversation.
+- In meetings, keep the question visible on a board.
+- Check your own replies for "yes, but you".
+ethics: Knowing fallacy names can turn into a weapon too. Pointing out a pattern should help the talk continue, not score a win.
+ev:
+- solid: Working memory is limited and easily overloaded.
+- mixed: Effectiveness of specific counter-techniques.
+- weak: That certain phrases always reveal bad faith.
+rel: gaslighting, communication-patterns, defensiveness, cognitive-overload
+refs: watzlawick-1967, cowan-2001, gottman-1999
+
+# boundary-violations | Boundary Violations | dark, relationships, manipulation | 1 | mixed
+safety: yes
+sum: A boundary violation happens when someone knowingly overrides a limit you have set on your body, time, privacy, money or emotions. The most telling moment is how a person responds after being told.
+def: A boundary states what you will do or accept. A violation ignores it, argues it away or punishes you for it. Some limits are so basic, such as bodily consent and privacy of messages, that they do not need to be announced.
+bg: The concept comes largely from clinical practice and professional ethics, where therapists, doctors and teachers follow explicit rules. Experimental research is limited, but related work on autonomy, reactance and consent supports the central idea: people do worse when their choices are overridden.
+brain: Unwanted intrusion produces a quick bodily alarm, such as tension, heat or a wish to step back. The feeling often arrives before the reasoning. It is worth treating as information, although past trauma can make the alarm sound early.
+mech:
+- Testing: A small push shows what will be tolerated.
+- Normalising: "Everyone does this", or "we're family".
+- Reversal: Your limit becomes the offence.
+- Erosion: Repetition wears down the energy needed to enforce it.
+why: Some people grew up where limits were not respected and genuinely do not notice. Others feel entitled. The response to a clear statement usually tells you which you are dealing with.
+ex:
+- A relative keeps feeding your child something you said no to.
+- A boss messages at midnight and mentions your slow reply.
+- A partner reads your phone and says honest people have nothing to hide.
+daily:
+- Open-plan offices and family homes
+- Social media tagging and photo sharing
+- Weddings, funerals and holidays
+signs:
+- You explain the same limit repeatedly
+- "No" starts a negotiation
+- You avoid the person to avoid the argument
+- Jokes are made about your sensitivity
+scene: "Please don't tell people about my interview," says Nikhil. By evening three uncles have called with advice. "I was proud of you," says his father. "Is it a crime to be proud?" The next time, Nikhil says nothing at all.
+harm: People become guarded, resentful or numb to their own discomfort. Closeness shrinks, because sharing no longer feels safe.
+respond:
+- State it plainly, with what you will do: "If it's shared again, I'll stop telling you early."
+- Follow through the first time.
+- Keep the reasons short, since long reasons invite debate.
+- For physical or sexual violations, seek help. You owe no explanation to anyone.
+notthis: Someone who crosses a line they did not know about, apologises and changes has made a mistake. Having a different boundary from yours is not a violation. Nor is being hurt by yours.
+myth:
+- Boundaries are selfish => Clear limits make generosity sustainable.
+- A boundary controls the other person => It describes your own action. "You can't see your friends" is a rule, not a boundary.
+- Close families don't need them => They usually have them, unspoken.
+use:
+- Ask before posting someone's photo.
+- Agree working hours for messages in teams.
+- Teach children that they can refuse a hug.
+ethics: Boundary language can be misused to control or to avoid every uncomfortable talk. The honest version limits what you do, not what others may feel.
+ev:
+- solid: Autonomy support predicts better wellbeing and relationships.
+- mixed: Evidence for specific boundary-setting scripts.
+- weak: The idea that healthy boundaries look the same in every culture.
+rel: boundaries, coercive-control, guilt-tripping, personal-space
+refs: ryan-deci-2000, brehm-1966
+
+# power-imbalances | Power Imbalances in Relationships | dark, relationships, social | 2 | solid
+safety: yes
+sum: A power imbalance exists when one person can affect the other's life far more than the reverse. Imbalance is common and not always harmful. The danger is when it is denied, exploited or impossible to question.
+def: Power can come from money, age, status, immigration position, physical strength, knowledge, or simply from caring less about whether the relationship lasts. Sociologists have long called that last one the principle of least interest.
+bg: Keltner, Gruenfeld and Anderson proposed that power increases approach behaviour and reduces attention to others. Many later studies support the general direction, though some individual findings have not replicated well. Relationship research links perceived unfairness and low influence with lower satisfaction.
+brain: Having less control over important outcomes is one of the more reliable sources of psychological stress. People in low-power positions tend to track the powerful person closely. The powerful person has less need to look back.
+mech:
+- Asymmetric attention: The less powerful person studies moods, and the other may not notice.
+- Costly exit: Dependence makes disagreement risky.
+- Consent pressure: "Yes" is harder to interpret when "no" is expensive.
+- Invisible defaults: The stronger party's preferences look like the normal way to do things.
+why: Most imbalances are created by circumstance and not by design. They become harmful through habit, entitlement, or because nobody names them.
+ex:
+- A partner on a dependent visa who cannot work legally.
+- A famous mentor and a student who needs a reference.
+- A couple where one earns everything and decides everything.
+daily:
+- Parent and teenager, landlord and tenant, doctor and patient
+- Family businesses
+- Friendships where one person always chooses the plan
+signs:
+- One person apologises more, whoever was wrong
+- Big decisions are announced instead of discussed
+- One person's time is treated as flexible
+- Disagreement is saved for when the other is in a good mood
+scene: When Anu stopped work to raise their daughter, they agreed it was a joint decision. Four years later she asks before buying a coat. He has never refused. He has also never noticed that she asks.
+harm: Resentment, self-silencing and stress in the person with less power. The person with more may be sincerely surprised when it surfaces.
+respond:
+- Map it: who can say no, and what would it cost them?
+- Protect exit options, such as savings, skills, documents and friends.
+- Ask for process: "I want us both to agree before we commit."
+- If power is used to punish or frighten you, see coercive control and seek support.
+notthis: Unequal income, age gaps or different roles are not abuse. Many couples and teams balance influence in other ways. Ask whether influence flows in both directions over time.
+myth:
+- Love makes power irrelevant => It makes it easier to overlook.
+- The one who cares less wins => They have leverage. They also get less closeness.
+- Equality means splitting everything evenly => It means both have a real say.
+use:
+- Couples can each have personal money with no questions asked.
+- Managers can ask for feedback anonymously and show what changed.
+- Mentors can state clearly that help does not depend on agreement.
+ethics: The person with more power carries more responsibility for making refusal safe.
+ev:
+- solid: Low control over outcomes is stressful, and power shapes attention.
+- mixed: Several laboratory effects of power, which vary in replication.
+- weak: The claim that power always corrupts.
+rel: power-dynamics, coercive-control, boundaries, workplace-psychology
+refs: keltner-2003, french-raven-1959, stark-2007

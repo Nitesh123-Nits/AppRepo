@@ -1,0 +1,640 @@
+# conscious-unconscious | Conscious and Unconscious Processing | neuroscience, cognitive, human | 2 | mixed
+sum: Most of what the brain does happens outside awareness, from balancing to recognising a face. That doesn't mean a secret mind controls you. Conscious thought still plans, checks and overrides.
+def: Unconscious processing here means mental work you cannot report on. It is different from Freud's idea of a hidden store of forbidden wishes, which has little experimental support in its original form.
+bg: Blindsight patients, who report seeing nothing in part of their visual field, can still guess the location of objects there. Classic studies show people often explain their choices with reasons that did not influence them. How much complex reasoning can occur unconsciously is still argued about.
+brain: Current theories link awareness to information being shared widely across the brain, or to feedback between regions. No theory has won. Libet's experiments, often used to deny free will, are open to several readings.
+mech:
+- Automaticity: Practised skills run with little attention.
+- Parallel work: Many processes run together, and awareness takes a few at a time.
+- Confabulation: We invent sincere reasons after the fact.
+- Override: Conscious goals can redirect automatic responses.
+why: Conscious attention is limited. Handing routine work to automatic systems frees it for new problems.
+ex:
+- Driving home and not remembering the route.
+- Knowing something is wrong with a sentence before knowing the rule.
+- Waking with the solution to a bug.
+daily:
+- Typing
+- Taking a dislike to someone "for no reason"
+- Hearing your name across a noisy room
+signs:
+- You acted before deciding
+- Your explanation came easily and can't be checked
+- The skill gets worse when you think about it
+- A feeling comes before its reason
+myth:
+- We use only 10% of our brains => We use all of it, though not all at once.
+- 95% of decisions are unconscious => There is no sound way to calculate such a number.
+- Subliminal messages control people => Effects are small and brief.
+use:
+- Practise basics until automatic, then attend to strategy.
+- Trust intuition where you have had plenty of clear feedback.
+- Take a break when stuck.
+ethics: "Your unconscious wanted it" is a claim nobody can disprove. Be careful with people who say they know your hidden motives.
+ev:
+- solid: Much processing happens without awareness.
+- mixed: Complex unconscious reasoning.
+- weak: Repressed wishes as the main cause of behaviour.
+rel: priming, attention, mental-shortcuts, self-awareness
+refs: wilson-dunn-2004, kahneman-2011, lilienfeld-2010
+
+# memory-formation | Memory Formation | neuroscience, cognitive | 1 | solid
+sum: Memory is a construction made in stages: encoding, storage and retrieval. Each recall can alter it. That makes memory flexible and useful, and makes confidence a poor guarantee of accuracy.
+def: Working memory holds a few things for seconds. Long-term memory includes episodes, facts and skills, which rely on partly different brain systems.
+bg: Henry Molaison, known as H.M., lost the ability to form new conscious memories after surgery on his medial temporal lobes in 1953, yet he could learn new motor skills. Loftus and Palmer showed that changing "hit" to "smashed" in a question changed people's speed estimates.
+brain: The hippocampus binds elements of an event together. Over time, and partly during sleep, memories come to depend more on the cortex. Changes in the strength of synapses are the physical basis.
+mech:
+- Attention: What isn't attended to is rarely stored.
+- Meaning: Links to existing knowledge help.
+- Retrieval practice: Recalling strengthens more than rereading.
+- Reconstruction: Gaps are filled with expectation.
+why: Memory exists to guide the future. Keeping the gist and dropping details is a good design for that.
+ex:
+- Siblings who remember the same holiday differently.
+- Students who highlight everything and recall little.
+- A smell that brings back a grandmother's kitchen.
+daily:
+- Names at parties
+- Passwords
+- Arguments about who said what
+signs:
+- Very vivid memories can still contain errors
+- A story becomes smoother each time it's told
+- You remember yourself from the outside
+- Details match a photo instead of the event
+myth:
+- Memory works like a video => It is rebuilt each time.
+- Some people have photographic memory => True photographic memory has not been convincingly shown in adults.
+- Hypnosis recovers accurate memories => It increases confidence and errors.
+use:
+- Test yourself and space your sessions out.
+- Say a new name aloud and connect it to something.
+- Write down important conversations soon after.
+ethics: Eyewitness error has contributed to wrongful convictions. Leading questions can create false memories, so interviews need care.
+ev:
+- solid: Retrieval practice and spacing improve learning.
+- solid: Memory can be distorted by suggestion.
+- mixed: How easily whole false memories can be implanted.
+rel: sleep-cognition, attention, gaslighting, negativity-bias
+refs: loftus-palmer-1974, roediger-karpicke-2006, squire-2009
+
+# attention | Attention | neuroscience, cognitive | 1 | solid
+sum: Attention selects a small part of the world for full processing. What you don't attend to you may simply not see, even when it is in front of you.
+def: It has several forms: being alert, selecting one thing, sustaining focus over time, and controlling conflict between competing responses.
+bg: In Simons and Chabris' 1999 study, about half the viewers counting basketball passes missed a person in a gorilla suit walking through. The Stroop task has shown since 1935 that reading a word interferes with naming its ink colour.
+brain: A frontal and parietal network directs attention by goals. A second system reacts to sudden or important events. They compete, which is why a buzz can defeat a plan.
+mech:
+- Goal-driven selection: You find what you're looking for.
+- Capture: Movement, threat and your own name break in.
+- Switch cost: Changing tasks leaves a residue.
+- Limited capacity: Attention given to one thing is taken from another.
+why: The senses deliver far more than can be used. Selection is what makes action possible.
+ex:
+- Not noticing a friend waving while you look for your keys.
+- Missing a road sign while on a hands-free call.
+- A tester who overlooks a huge bug beside the small one.
+daily:
+- Studying with a phone nearby
+- Open offices
+- Listening to partners while reading messages
+signs:
+- You reread the same line
+- You can't recall the last ten minutes
+- You open the phone without a reason
+- Small errors increase
+myth:
+- I'm good at multitasking => People switch quickly and pay a cost. Those most confident often do worse.
+- Human attention is now shorter than a goldfish's => The figure has no scientific source.
+- Attention is willpower => Sleep, interest, environment and conditions such as ADHD all affect it.
+use:
+- Put the phone in another room.
+- Work in blocks with one written goal.
+- In safety checks, use a list and not your eye.
+ethics: Many products earn money from captured attention. Designs that remove stopping points deserve scrutiny.
+ev:
+- solid: Inattentional blindness and switch costs.
+- mixed: Brain-training that transfers to daily life.
+- weak: The eight-second attention span.
+rel: cognitive-overload, perception-reality, mental-shortcuts, reward-systems
+refs: simons-chabris-1999, stroop-1935, baddeley-2003
+
+# decision-making | Decision-Making | neuroscience, cognitive, biases | 1 | solid
+sum: Decisions combine prediction, value, emotion and habit. Good decision-making is more about process than brilliance: clear criteria, useful feedback and enough rest.
+def: Normative theories describe how an ideal chooser would act. Descriptive theories, such as prospect theory, describe what people do. Bounded rationality describes doing well enough with limited time and information.
+bg: Herbert Simon introduced satisficing, which means choosing the first option that is good enough. Kahneman and Tversky mapped departures from ideal choice. Gigerenzer showed that simple rules can equal complex models when the world is uncertain.
+brain: The ventromedial prefrontal cortex and striatum help to compare value, and lateral prefrontal areas hold goals and rules. Damasio's patients with ventromedial damage could reason but chose badly, though the somatic marker theory built on them is still debated.
+mech:
+- Valuation: Options are turned into something comparable.
+- Prediction: We imagine how each will feel, and overestimate how long it will last.
+- Stopping rule: Deciding when enough has been considered.
+- Outcome learning: Results adjust the next choice.
+why: An organism that deliberated perfectly would be eaten. Speed and accuracy must be traded.
+ex:
+- Choosing a flat after seeing 40 and regretting it more than someone who saw four.
+- A doctor using a three-question rule in an emergency.
+- Buying the insurance with the longest name.
+daily:
+- Meals, routes and replies
+- Career moves
+- Treatment options
+signs:
+- You collect more information to avoid choosing
+- You decide first and research later
+- You judge the choice only by how it turned out
+- Every option is compared with one you can't have
+myth:
+- Good decisions give good results => Luck intervenes. Judge the process as well.
+- Decision fatigue is a proven energy shortage => The famous theory of ego depletion has not replicated well.
+- Always sleep on it => It helps with emotional choices, but "unconscious thought" advantages are doubtful.
+use:
+- Separate reversible from irreversible decisions, and be quick with the first.
+- Keep a decision journal: what you expected and why.
+- Set the criteria and their weight before looking.
+ethics: Decisions for other people need their values, not just your estimate of what is best.
+ev:
+- solid: People depart from ideal models in predictable ways.
+- solid: Simple rules can work well in uncertain settings.
+- weak: Ego depletion as a general law.
+rel: mental-shortcuts, loss-aversion, cognitive-biases, emotional-regulation
+refs: kahneman-2011, gigerenzer-2011, damasio-1994
+
+# emotional-regulation | Emotional Regulation | neuroscience, emotional-intelligence, self | 1 | solid
+sum: Emotional regulation is influencing which emotions you have, when, and how you express them. The aim is flexibility, not constant calm.
+def: James Gross's process model lists five places to act: choosing situations, changing them, directing attention, reinterpreting and altering the response. Earlier steps usually cost less effort.
+bg: Many studies compare reappraisal with suppression. Reappraisal is linked with better mood and relationships on average. More recent research stresses fit: reappraising an injustice you could fix may be worse than acting.
+brain: Reappraisal tends to engage prefrontal and parietal control regions, and is often followed by lower amygdala activity. Naming a feeling in words may have a similar, smaller effect.
+mech:
+- Situation selection: Avoid the argument at midnight.
+- Attention: Look at the task and not at the crowd.
+- Reappraisal: "They're stressed", not "they hate me".
+- Physiology: Slow breathing, movement and sleep.
+why: Emotions are fast suggestions. Regulation lets a person use the information without always obeying the suggestion.
+ex:
+- A goalkeeper who follows a routine after each goal.
+- A parent who leaves the room for one minute.
+- Writing the angry email and not adding the address.
+daily:
+- Traffic
+- Feedback at work
+- Bedtime with small children
+signs:
+- You can name what you feel
+- There's a gap between impulse and action
+- You recover, even if slowly
+- You have more than one strategy
+myth:
+- Regulating means suppressing => It includes expressing, using and sometimes increasing emotion.
+- Negative emotions are bad => They carry information.
+- Calm people feel less => Some do. Many are skilled or rested.
+use:
+- Name it specifically: disappointed, not "bad".
+- Breathe out longer than you breathe in for a minute.
+- Ask "What else could this mean?" and "What needs doing?"
+ethics: Telling people to regulate their feelings about unfair treatment can protect the unfairness.
+ev:
+- solid: Reappraisal reduces negative emotion on average.
+- mixed: Which strategy is best; it depends on context.
+- weak: One technique that suits everyone.
+rel: hiding-emotions, emotional-intelligence, stress-responses, emotional-maturity
+refs: gross-1998, ochsner-gross-2005, gross-john-2003
+reflect: Take one recent strong emotion. Which of the five points could you have used, and which would have been honest to the situation?
+
+# habit-formation | Habit Formation | neuroscience, behavioral, self | 1 | solid
+sum: Habits form when a behaviour is repeated in the same context until the context itself triggers it. That takes weeks to months, and design works better than motivation.
+def: A habit is a learned link between cue and response that runs with little thought. It is not the same as doing something frequently, nor as addiction.
+bg: Phillippa Lally followed people building daily habits in 2010. The median time to near-automatic was 66 days, with a range from 18 to an estimated 254. Missing one day made little difference. Wendy Wood's diary studies suggest that around 40% of daily behaviour is repeated in the same place.
+brain: Control shifts with practice from goal-directed circuits toward parts of the basal ganglia. The habit can continue even when the reward no longer matters.
+mech:
+- Stable cue: Same time, place or preceding action.
+- Repetition: Small and regular beats large and rare.
+- Friction: Every extra step reduces the behaviour.
+- Immediate reward: Something pleasant now, not in ten years.
+why: Automating what works saves attention. The system does not check whether the behaviour is good for you.
+ex:
+- Turning on a light switch during a power cut.
+- Keeping running shoes by the door.
+- Eating popcorn in a cinema even when it's stale.
+daily:
+- Morning phone checks
+- Snacks at a desk
+- Your route to work
+signs:
+- You act before deciding
+- It feels strange not to
+- It happens in one place and not elsewhere
+- You continue without enjoying it
+myth:
+- It takes 21 days => That figure came from a surgeon's remark, not a study.
+- Willpower builds habits => People who seem disciplined tend to arrange fewer temptations.
+- One lapse ruins it => It has little effect if you continue.
+use:
+- Attach it: "After I make tea, I write one line."
+- Make it so small you can do it on a bad day.
+- To stop one, change the place or add twenty seconds of effort.
+ethics: Products designed to be habit-forming should serve the user's own goals.
+ev:
+- solid: Repetition in a stable context builds automaticity.
+- solid: If-then plans help people act on intentions.
+- weak: A fixed number of days.
+rel: operant-conditioning, reward-systems, motivation, addiction
+refs: lally-2010, wood-2019, gollwitzer-1999
+
+# motivation | Motivation | neuroscience, human, self | 1 | solid
+sum: Motivation is what starts, directs and sustains action. People keep going when they have some choice, feel capable and feel connected. Rewards help and can also get in the way.
+def: Intrinsic motivation is doing something for its own sake. Extrinsic motivation aims at a separate outcome, and ranges from pressure to goals you fully agree with.
+bg: Ryan and Deci's self-determination theory names three needs: autonomy, competence and relatedness. A 1999 meta-analysis of 128 experiments found that expected, tangible rewards reduced intrinsic interest in enjoyable tasks. Praise with real information did not.
+brain: Dopamine systems are involved in the willingness to spend effort. In animals, reducing dopamine leaves liking intact and reduces working for a reward.
+mech:
+- Expectation times value: Will I succeed, and do I care?
+- Need support: Choice, progress and belonging.
+- Goal gradient: Effort rises near the finish.
+- Overjustification: Paying for play can turn it into work.
+why: Effort costs energy. Motivation systems estimate whether it's worth it.
+ex:
+- A child who loves drawing until there are gold stars.
+- Someone who works all weekend on open source and struggles on Monday.
+- A loyalty card that already has two stamps.
+daily:
+- Homework
+- Exercise
+- Returning to a stuck project
+signs:
+- You lose track of time
+- You work only when watched
+- You're busy with everything except the task
+- You talk about the prize and not the activity
+myth:
+- Motivation comes before action => Often it follows a small start.
+- Some people are lazy => Look first for fear, exhaustion, illness or a pointless task.
+- Money doesn't motivate => It does, especially for dull tasks and when pay is unfair.
+use:
+- Shrink the task to two minutes.
+- Offer real choices, even small ones.
+- Make progress visible each day.
+ethics: Motivation techniques shouldn't replace decent conditions. If a task harms people, the lack of motivation is information.
+ev:
+- solid: Autonomy, competence and relatedness support lasting motivation.
+- mixed: When rewards undermine interest in real workplaces.
+- weak: Fixed "learning styles" or types of motivation.
+rel: habit-formation, human-needs, reward-systems, growth-mindset
+refs: ryan-deci-2000, deci-1999
+
+# cognitive-overload | Cognitive Overload | neuroscience, cognitive | 1 | solid
+sum: Working memory can hold only a few items at once. When demands exceed that, understanding collapses, mistakes multiply and people fall back on shortcuts.
+def: Cognitive load theory separates the difficulty of the material, the load caused by poor presentation, and the effort that builds understanding.
+bg: George Miller's 1956 "seven, plus or minus two" was partly a playful title. Nelson Cowan's review places the core limit nearer four chunks. John Sweller's work showed that beginners learn more from worked examples than from solving problems without help.
+brain: Working memory relies on prefrontal and parietal networks with limited capacity. Experts get round this by using large chunks from long-term memory.
+mech:
+- Capacity limit: New items push out old ones.
+- Chunking: Meaningful groups count as one.
+- Split attention: Matching a diagram with distant text uses space.
+- Stress: Worry takes up room too.
+why: Keeping few things active may protect them from interfering with each other.
+ex:
+- Forgetting the first instruction by the time you hear the fifth.
+- A dashboard with 60 graphs during an incident.
+- A new parent reading a car-seat manual at night.
+daily:
+- Checkout forms
+- First days in a job
+- Conversations with the television on
+signs:
+- You read but nothing goes in
+- Irritation at small questions
+- Choosing the default
+- Returning to old habits
+myth:
+- Seven items is the limit => About four, depending on the material.
+- More information helps decisions => After a point it lowers quality and confidence.
+- Overload shows low ability => It reflects design and familiarity.
+use:
+- Write things down; paper has no capacity limit.
+- Show one idea per screen, slide or paragraph.
+- For beginners: example first, then practice.
+ethics: Overloading people so that they accept the default is manipulation. Long terms and conditions are a familiar case.
+ev:
+- solid: Working memory limits and worked examples.
+- mixed: Measuring types of load separately.
+- weak: Exact figures for daily decisions or "information received".
+rel: attention, mental-shortcuts, manipulative-communication, decision-making
+refs: sweller-1988, cowan-2001, baddeley-2003
+
+# stress-responses | Stress Responses | neuroscience, emotional-intelligence | 1 | solid
+sum: The stress response mobilises energy for a challenge. In short bursts it helps. When it stays on for months, it wears down sleep, mood, memory and health.
+def: Stress occurs when demands seem greater than resources. The word covers the event, the body's reaction and the feeling, which don't always go together.
+bg: Walter Cannon described fight or flight, and Hans Selye studied long-term stress. Bruce McEwen introduced allostatic load, the accumulated wear from repeated adaptation. Freezing and turning to others for safety are also recognised responses.
+brain: The sympathetic nervous system acts within seconds. The HPA axis releases cortisol over minutes, which then signals the brain to stop. In chronic stress that regulation can become disturbed.
+mech:
+- Appraisal: Threat or challenge?
+- Fast wave: Adrenaline, heart rate and focus.
+- Slow wave: Cortisol, energy and memory effects.
+- Recovery: Shutting off is as important as turning on.
+why: As Robert Sapolsky puts it, zebras don't get ulcers, because their stress ends. People can activate the same system by thinking about a mortgage.
+ex:
+- Exam nerves that sharpen recall, and panic that wipes it.
+- Falling ill on the first day of a holiday.
+- Snapping at a child about nothing.
+daily:
+- Deadlines, commuting and debt
+- Caring for relatives
+- Noise and poor sleep
+signs:
+- Shallow sleep and early waking
+- Tense jaw, headaches or stomach trouble
+- Irritability or numbness
+- Forgetting ordinary things
+myth:
+- All stress is bad => Manageable challenge with recovery builds ability.
+- Stress is all in the mind => It is measurable throughout the body.
+- Everyone reacts with fight or flight => Freezing and seeking support are common.
+use:
+- Schedule recovery like a meeting.
+- Move your body: a brisk walk uses what stress mobilised.
+- Regain control over one small part of the problem.
+ethics: Resilience courses are a poor answer to impossible workloads. If symptoms continue or feel unmanageable, a doctor or therapist can help.
+ev:
+- solid: Chronic stress is associated with poorer health.
+- mixed: How far changing your view of stress improves health.
+- weak: "Adrenal fatigue" as a medical condition.
+rel: emotional-regulation, fear-and-threat, sleep-cognition, psychological-intimidation
+refs: sapolsky-2004, mcewen-1998
+
+# reward-systems | Reward Systems | neuroscience, behavioral | 2 | solid
+sum: The brain's reward systems teach us what is worth pursuing. Dopamine is less about pleasure than about learning and wanting, which is why we can crave things we no longer enjoy.
+def: Reward has three parts: liking, wanting and learning. They usually travel together and can be separated.
+bg: Wolfram Schultz's recordings showed that dopamine neurons respond to unexpected rewards, then shift to the cue that predicts them, and dip when the reward doesn't come. Kent Berridge's work separated wanting from liking.
+brain: Pathways run from the midbrain to the ventral striatum and prefrontal cortex. Dopamine also has roles in movement and attention, so calling it the pleasure chemical is misleading.
+mech:
+- Prediction error: Better than expected means do it again.
+- Cue power: The notification sound becomes exciting.
+- Variable reward: Unpredictability keeps the system engaged.
+- Adaptation: Familiar rewards lose their force.
+why: An animal needs to learn which cues lead to food, safety and partners.
+ex:
+- Refreshing for likes and not looking at who sent them.
+- The holiday is more exciting before it starts.
+- Slot machines.
+daily:
+- Snacks, shopping and games
+- Checking email
+- Praise from a boss who seldom gives it
+signs:
+- Wanting grows as enjoyment falls
+- Anticipation is the best part
+- You seek the cue without a plan
+- Ordinary pleasures seem dull after intense ones
+myth:
+- Dopamine is pleasure => It relates more to motivation and learning.
+- A dopamine detox resets your brain => Breaks from habits may help. Dopamine isn't a toxin and doesn't drain.
+- Social media is as addictive as heroin => Seeing overlap in reward regions doesn't make them equal.
+use:
+- Put a small reward right after a difficult start.
+- Remove cues instead of fighting urges.
+- Vary pleasures and savour them slowly.
+ethics: Designers know that unpredictable rewards hold attention. Using that on children or people at risk is hard to defend.
+ev:
+- solid: Dopamine signals prediction errors in learning.
+- solid: Wanting and liking can separate.
+- weak: Dopamine fasting as neuroscience.
+rel: intermittent-reinforcement, addiction, habit-formation, motivation
+refs: schultz-1997, berridge-2009
+
+# fear-and-threat | Fear and Threat Perception | neuroscience, emotional-intelligence | 2 | solid
+sum: The brain detects possible danger quickly and prefers false alarms to missed ones. Fear responses in the body and the conscious feeling of fear are related but not identical.
+def: Fear is a reaction to an immediate threat. Anxiety is anticipation of an uncertain one. Both can be useful, and both can become disorders when they are excessive and limit life.
+bg: Joseph LeDoux mapped threat learning in rodents and later argued that calling the amygdala the "fear centre" confuses defensive reactions with experience. Patient S.M., who lacks amygdalae, rarely feels fear of outside threats, yet panicked when breathing air rich in carbon dioxide.
+brain: Sensory signals reach the amygdala through faster and slower routes, and the prefrontal cortex and hippocampus add context: a snake behind glass is not the same as one on the path.
+mech:
+- Smoke-detector principle: False alarms are cheap.
+- Conditioning: A neutral cue becomes a warning.
+- Generalisation: Fear spreads to similar things.
+- Extinction: New safe learning competes with the old, and does not erase it.
+why: Animals that hesitated left fewer descendants.
+ex:
+- Jumping at a rope in the grass.
+- Avoiding a street after a theft there.
+- Fear of flying together with ease in cars.
+daily:
+- Late-night noises
+- Public speaking
+- News of rare crimes
+signs:
+- Your attention jumps to exits or faces
+- Avoidance brings relief and shrinks your life
+- Your body reacts before your thoughts
+- You need more and more certainty
+myth:
+- The amygdala hijacks your brain => A vivid phrase that oversimplifies interacting systems.
+- Facing your worst fear at once cures it => Gradual, planned exposure is better supported.
+- Fearless people are brave => Courage is acting while afraid.
+use:
+- Approach in small steps and stay until the fear drops.
+- Ask "Is this dangerous or just uncomfortable?"
+- Check base rates of the thing you fear.
+ethics: Do not force exposure on anyone. For phobias, panic or trauma, a trained professional makes it safer and more effective.
+ev:
+- solid: Exposure-based therapies work for many anxiety problems.
+- mixed: Whether animal threat circuits explain human feeling.
+- weak: The "amygdala hijack" as a literal description.
+rel: fear-based-influence, stress-responses, classical-conditioning, negativity-bias
+refs: ledoux-pine-2016, sapolsky-2017
+
+# neuroplasticity | Neuroplasticity | neuroscience, self | 2 | solid
+sum: The brain changes with experience throughout life. Change is real, specific and gradual, and marketing often promises much more than the science does.
+def: Plasticity includes stronger or weaker synapses, new connections, changes in insulation and remapping after injury. How many new neurons adult humans produce is disputed.
+bg: Maguire and colleagues found in 2000 that London taxi drivers had a larger posterior hippocampus on average, linked to years of driving. A later study followed trainees and found changes in those who qualified. Rehabilitation after stroke relies on the same general principles.
+brain: Connections used together tend to strengthen, and unused ones may be pruned. Childhood contains sensitive periods, and adult learning is slower but continues.
+mech:
+- Use: Practise the skill you want.
+- Specificity: You improve at what you practise, and less elsewhere.
+- Challenge: Tasks need to be a bit beyond you.
+- Rest: Sleep supports consolidation.
+why: A brain that can adjust fits the environment it finds itself in.
+ex:
+- Learning to read with your fingertips.
+- Recovering speech after a stroke.
+- A pianist's finger control.
+daily:
+- Learning a language at fifty
+- Changing a tennis serve
+- Adapting to new glasses
+signs:
+- Awkward becomes smooth
+- Mistakes change type
+- Skills fade when neglected
+- Progress is visible in weeks, not hours
+myth:
+- You can rewire your brain in 21 days => Change begins at once and mastery takes time.
+- Brain games make you smarter => You get better at the game, with limited transfer.
+- After 25 the brain is fixed => It remains plastic.
+use:
+- Practise deliberately, with feedback, in short sessions.
+- Learn whole useful skills instead of training abstract capacity.
+- Protect sleep and exercise.
+ethics: Overselling plasticity can blame patients who don't recover: "You didn't try hard enough."
+ev:
+- solid: Learning changes brain structure and function.
+- mixed: New neurons in the adult human brain.
+- weak: Commercial claims for general brain training.
+rel: habit-formation, growth-mindset, memory-formation, sleep-cognition
+refs: maguire-2000, lilienfeld-2010
+
+# sleep-cognition | Sleep and Cognition | neuroscience, self | 1 | solid
+sum: Sleep supports attention, memory and emotional balance. People who are short of it often stop noticing how impaired they are.
+def: Sleep cycles through non-REM and REM stages, roughly every 90 minutes. Most adults need seven to nine hours, with some individual variation.
+bg: Van Dongen and colleagues restricted people to six hours a night for two weeks in 2003. Their attention fell to levels similar to one or two nights without sleep, while their self-rated sleepiness levelled off.
+brain: During deep sleep the hippocampus appears to replay recent patterns, helping memories to settle in the cortex. After sleep loss, prefrontal control weakens and emotional responses become stronger.
+mech:
+- Consolidation: Memories stabilise.
+- Restoration: Alertness and energy recover.
+- Emotional tuning: Reactions become more measured.
+- Body clock: Timing matters as well as length.
+why: Almost all animals studied sleep, in spite of the danger. The full reason is still being worked out.
+ex:
+- A bug that takes four hours at night and ten minutes in the morning.
+- Arguments that only happen after midnight.
+- A student who revises all night and blanks.
+daily:
+- Shift work and new babies
+- Screens and late coffee
+- Weekend lie-ins
+signs:
+- You need several alarms
+- You doze off in quiet rooms
+- You're irritable or tearful at small things
+- Lapses while driving, which are dangerous
+myth:
+- I'm fine on five hours => True short sleepers are very rare.
+- You can catch up at weekends => Partly, not entirely.
+- Everyone needs exactly eight hours => The range is wider.
+use:
+- Keep a steady wake time and get morning light.
+- Study, sleep, then test yourself.
+- Do not make big decisions or drive when exhausted.
+ethics: Workplaces that celebrate sleeplessness transfer risk to other people on the road and in hospitals. Continuing insomnia is worth discussing with a doctor; CBT for insomnia has good evidence.
+ev:
+- solid: Sleep loss harms attention and mood.
+- solid: Sleep supports memory.
+- mixed: Exactly how, and how much each stage contributes.
+rel: memory-formation, stress-responses, emotional-regulation, attention
+refs: van-dongen-2003, diekelmann-born-2010
+
+# perception-reality | Perception and Reality | neuroscience, cognitive, human | 2 | solid
+sum: Perception is the brain's best interpretation of incomplete signals. It is reliable enough to live by, and illusions show the assumptions it makes.
+def: Sensation is the signal, such as light on the retina. Perception is the experience built from it, using context, memory and expectation.
+bg: Hermann von Helmholtz described perception as unconscious inference in the 1800s. Richard Gregory compared it with forming hypotheses. Current predictive processing theories, reviewed by Andy Clark, propose that the brain constantly predicts its input. They are influential and not settled.
+brain: Visual areas send as many signals back as forward. In ambiguous pictures, such as the face and vase figure on our front page, the image stays the same and the experience flips.
+mech:
+- Prediction: Expected things are seen faster.
+- Constancy: White paper looks white at sunset.
+- Grouping: Parts are organised into wholes.
+- Figure and ground: One side becomes the object, and the other background.
+why: Signals are noisy and late. Guessing well is faster than waiting for certainty.
+ex:
+- The dress that some saw as blue and black, others as white and gold.
+- Feeling a phone vibrate when it didn't.
+- A half-heard sentence completed by your mind.
+daily:
+- Proofreading your own work
+- Judging someone's tone in a message
+- Finding faces in sockets
+signs:
+- Two honest witnesses disagree
+- You can't unsee it
+- Knowledge doesn't make the illusion vanish
+- You saw what you feared or hoped
+myth:
+- Seeing is believing => Believing also shapes seeing.
+- Reality is just an illusion => The world pushes back. Perception is constrained by it.
+- People see colour identically => We can't compare experience directly, and vision varies.
+use:
+- Read your text aloud to find errors.
+- Ask others what they saw before saying what you saw.
+- Treat strong first readings of messages as guesses.
+ethics: "That's just your perception" can be used to dismiss someone. Perception varies, and facts still exist.
+ev:
+- solid: Context and expectation influence perception.
+- mixed: Predictive processing as a complete theory of mind.
+- weak: Claims that thoughts create physical reality.
+rel: attention, conscious-unconscious, confirmation-bias, memory-formation
+refs: gregory-1997, clark-2013
+
+# mental-shortcuts | Mental Shortcuts | neuroscience, biases, cognitive | 1 | solid
+sum: Heuristics are simple rules that give quick answers with little information. They are often excellent, and they fail in predictable situations.
+def: Examples include availability, judging by what comes to mind; representativeness, judging by resemblance; and recognition, choosing the option you know.
+bg: Two traditions study them. Kahneman and Tversky examined their errors. Gigerenzer's group studied when they win, and showed that using less information can sometimes give better predictions.
+brain: Ideas that come easily feel more likely or true. The brain uses this ease as evidence.
+mech:
+- Availability: Vivid means frequent.
+- Representativeness: Looks like one, so it probably is one.
+- Affect: Like it, so it's safe.
+- Take the best: Use the most useful cue and ignore the rest.
+why: Life rarely waits for complete information, and extra data often contain noise.
+ex:
+- Catching a ball by keeping its angle constant, without physics.
+- Fearing sharks more than stairs.
+- Choosing a doctor because a friend was happy.
+daily:
+- Supermarkets
+- Estimating traffic
+- Judging risk after a news story
+signs:
+- An example convinces you quickly
+- "It just seems right"
+- You ignore the base rate
+- The situation is unusual, and you use the usual rule
+myth:
+- Shortcuts are errors => They're tools.
+- Slow thinking is always better => It can be slow and wrong.
+- Experts don't use them => They use better ones.
+use:
+- Ask "How would I know if this rule failed here?"
+- Use numbers for rare, dramatic risks.
+- Create your own rules: "I never buy on the first visit."
+ethics: Teaching people good rules, such as how to read risks, respects them more than steering them.
+ev:
+- solid: Availability and representativeness effects.
+- solid: Simple rules can match complex models.
+- mixed: Which shortcut people use, and when.
+rel: cognitive-biases, decision-making, social-proof, cognitive-overload
+refs: tversky-kahneman-1974, gigerenzer-2011
+
+# addiction | Addiction and Compulsive Behaviour | neuroscience, behavioral, human | 3 | mixed
+sum: Addiction is continued use or behaviour in spite of harm, with loss of control and craving. Brain, learning, choice and environment all matter, and most people who recover do so through several routes over time.
+def: Clinically it is a pattern causing significant distress or impairment. Gambling disorder is recognised in DSM-5-TR, and gaming disorder in ICD-11. Liking something a lot is not addiction. Obsessive-compulsive disorder is a different condition, driven mainly by anxiety.
+bg: The brain disease model, set out by Volkow and colleagues, emphasises lasting changes in reward, stress and control circuits. Gene Heyman and others point out that many people stop, often without treatment, when circumstances change. The views are partly compatible.
+brain: Repeated use can strengthen cue-driven wanting, dull ordinary rewards and weaken control under stress. Many changes improve with abstinence, over months.
+mech:
+- Cue reactivity: Places and people trigger craving.
+- Negative reinforcement: Using to stop feeling bad.
+- Tolerance and withdrawal: More is needed, and stopping hurts.
+- Narrowing: Other rewards fade.
+why: Substances and some products activate systems that evolved to teach us about food and bonding. Genes account for roughly half of the variation in risk; trauma, access, isolation and stress matter as well.
+ex:
+- A gambler who hates the machine and can't pass it.
+- Someone who drinks to sleep and wakes to worry.
+- Heavy gaming that ends when a job and friends arrive.
+daily:
+- Alcohol, nicotine and medication
+- Betting and trading apps
+- Work or exercise used to avoid everything else
+signs:
+- Repeated failed attempts to cut down
+- Hiding or minimising
+- Giving up things that mattered
+- Continuing in spite of clear harm
+myth:
+- They lack willpower => Control is impaired, not absent, and support improves the odds.
+- You must hit rock bottom => Earlier help works better.
+- Relapse means failure => It is common and can be learned from.
+use:
+- Change the environment: remove cues, add distance, block payments.
+- Replace the function, not only the behaviour.
+- To support someone, be warm, honest and clear about limits.
+ethics: Shame drives hiding. If you're worried about yourself or someone else, a doctor can help. Stopping alcohol or some medicines suddenly can be dangerous without medical advice.
+ev:
+- solid: Addiction involves learned cue-driven motivation.
+- mixed: Disease, disorder of choice, or both.
+- weak: An "addictive personality" type.
+rel: reward-systems, habit-formation, stress-responses, operant-conditioning
+refs: volkow-2016, heyman-2009, berridge-2009

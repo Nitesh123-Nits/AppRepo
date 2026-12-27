@@ -1,0 +1,400 @@
+# why-people-lie | Why People Lie | human, manipulation, social | 1 | solid
+sum: People lie mostly to protect themselves, protect others or gain an advantage. Most people tell few lies on a given day, and a small number of prolific liars account for a large share.
+def: A lie is a statement the speaker believes to be false, made to create a false belief. It ranges from "I love it" about a gift to fraud. Leaving things out, exaggerating and answering a different question do similar work without a false sentence.
+bg: In DePaulo's 1996 diary studies, people reported one or two lies a day on average. Later analyses showed the average is misleading, because many reported none and a few reported many. Lies to close partners were less frequent, although serious lies were usually told to people who mattered most.
+brain: Lying usually takes extra mental work: holding the truth back, building an alternative and watching the listener. Imaging often shows more prefrontal activity during instructed lies. That is an average effect and not a lie detector.
+mech:
+- Self-protection: Avoiding punishment, embarrassment or conflict.
+- Impression management: Appearing more capable, kind or interesting.
+- Prosocial motive: Sparing feelings or keeping harmony.
+- Moral flexibility: People often cheat only as far as they can still think of themselves as honest.
+why: Social life requires both cooperation and competition. Lies sit where those meet. Children begin to lie at around three or four, when they realise that other people can hold false beliefs, so early lying is a sign of normal development.
+ex:
+- Telling a friend you are ill because you are too tired to go out.
+- A trader hiding a small loss that later becomes enormous.
+- "I've read the terms and conditions."
+daily:
+- Being asked "How are you?"
+- CVs, dating profiles and sales calls
+- Teenagers negotiating freedom
+signs:
+- No single cue is reliable, including averted eyes and fidgeting
+- Statements that conflict with checkable facts are far more useful
+- Stories that change in substance and not just in detail
+- A strong motive to mislead together with resistance to checking
+myth:
+- Liars avoid eye contact => Studies find almost no link. Some liars look at you more.
+- I can always tell => Average accuracy is about 54%, and confidence does not predict it.
+- Polygraphs detect lies => They detect arousal, which has many causes.
+use:
+- Make truth cheaper: respond calmly to bad news and you will hear more of it.
+- Ask open questions and check facts instead of watching faces.
+- Before a kind lie, look for a kind truth.
+ethics: Small prosocial lies are widely accepted, but they reduce the other person's ability to choose. Ask whether they would thank you if they knew.
+ev:
+- solid: People detect lies only slightly above chance.
+- solid: Lying is unevenly distributed, with a few people telling most lies.
+- weak: Body language systems sold as lie detection.
+rel: deceptive-persuasion, microexpressions, avoiding-accountability, trust-formation
+refs: depaulo-1996, bond-depaulo-2006, depaulo-2003, ariely-lies-2012
+
+# validation-seeking | Why People Seek Validation | human, self, relationships | 1 | solid
+sum: We look to others to learn whether we are acceptable, competent and safe in the group. That is normal. It becomes a trap when approval is the only thing that makes you feel worthwhile.
+def: Validation is confirmation from others that your feelings, choices or qualities make sense. Seeking it can be healthy, as when you check a plan with a friend, or compulsive, as when no amount is enough.
+bg: Leary and Baumeister's sociometer theory suggests that self-esteem works like a gauge of social acceptance. Crocker and Wolfe showed that people differ in where they stake their worth: approval, appearance, achievement, family, virtue and more.
+brain: Social approval engages some of the same reward regions as other pleasures, including the ventral striatum. Teenagers appear particularly responsive to peer feedback. Unpredictable approval, such as likes, keeps people checking.
+mech:
+- Belonging monitor: Mood drops as a warning when acceptance seems to fall.
+- Uncertainty reduction: Without clear standards we use other people's reactions.
+- Contingent worth: Value is tied to a particular outcome.
+- Short relief: Praise calms doubt briefly without resolving it.
+why: For most of human history being excluded was dangerous. A sensitive approval gauge was useful. It now meets audiences of thousands.
+ex:
+- Posting a photo and removing it because it got few likes.
+- Asking five people about a decision that is already made.
+- An executive who hears one criticism among forty compliments.
+daily:
+- After sending a risky message
+- Performance reviews
+- Showing someone your home, partner or art
+signs:
+- You feel good only when told
+- You change your opinion as faces change
+- Compliments fade within minutes
+- You describe your work by how it was received
+myth:
+- Confident people don't need validation => They use it as information and it doesn't decide their worth.
+- Seeking validation is attention-seeking => It is usually a check on acceptance.
+- Just stop caring what people think => Total indifference is neither possible nor desirable. Choose whose opinion counts.
+use:
+- Write your own verdict before asking for others'.
+- Ask for specific feedback: "Is the opening clear?"
+- Validate others' feelings without agreeing with every conclusion.
+ethics: Platforms and people can profit from keeping others unsure of their worth. Be suspicious of anyone whose approval is always slightly out of reach.
+ev:
+- solid: Social acceptance affects state self-esteem.
+- mixed: How much social media use itself lowers wellbeing.
+- weak: The idea that needing validation shows a damaged childhood.
+rel: attention-seeking, self-compassion, human-needs, status-seeking
+refs: leary-baumeister-2000, crocker-wolfe-2001, baumeister-leary-1995
+
+# attention-seeking | Why People Crave Attention | human, self | 1 | mixed
+sum: Attention is how social animals learn that they exist for others. Craving it usually signals a need for connection, status or stimulation and not simple vanity.
+def: Attention seeking is behaviour aimed at being noticed. It can be prosocial, like telling a joke, neutral, like dressing vividly, or costly, like provoking arguments. The same act can come from loneliness, ambition, habit or illness.
+bg: Developmental research shows infants protest when a caregiver's face goes blank, as in the "still face" procedure. In classrooms, behaviour analysts often find that disruptive behaviour is maintained by the attention it receives, even when that attention is negative.
+brain: Being looked at and responded to is rewarding and alerting. Unpredictable attention is particularly engaging, in line with what we know about variable rewards. Extraversion is associated with stronger pursuit of social reward.
+mech:
+- Reinforcement: Whatever wins attention gets repeated.
+- Any attention counts: For someone ignored, criticism can beat silence.
+- Status display: Attention signals importance to others.
+- Emotional signalling: Drama may be the only distress language someone has learned.
+why: Human infants survive only if someone notices them. That need does not disappear; adults meet it through conversation, work, love and audiences.
+ex:
+- A child who spills things when a new baby arrives.
+- A colleague who sends "urgent" emails about routine matters.
+- A teenager whose posts become more extreme as views fall.
+daily:
+- Group chats, classrooms and dinner tables
+- Livestreams and comment sections
+- Family gatherings with a new focus of interest
+signs:
+- Behaviour increases with an audience
+- Stories escalate when interest fades
+- Calm moments make the person restless
+- Warmth and one-to-one time reduce it
+myth:
+- They're only doing it for attention, so ignore it => Need for attention is a real need. Cries for help must always be taken seriously.
+- Attention seekers are narcissists => Most are not.
+- Quiet people don't want attention => Many want it from fewer people and in calmer forms.
+use:
+- With children, give attention for the behaviour you want to see.
+- Offer time before it is demanded.
+- Notice what you do when you feel overlooked.
+ethics: "Attention-seeking" is often used to dismiss pain. If someone mentions self-harm or suicide, respond with care and get help, whatever you think the motive is.
+ev:
+- solid: Attention can reinforce behaviour, including unwanted behaviour.
+- mixed: Links between social media and attention craving.
+- weak: Any reading of the motive from one act.
+rel: validation-seeking, operant-conditioning, reward-systems, social-exclusion
+refs: skinner-1953, baumeister-leary-1995, schultz-1997
+
+# fear-of-rejection | Why People Fear Rejection | human, relationships, self | 1 | solid
+sum: Rejection threatens the need to belong, so the mind treats it as a serious danger. The fear protects us from exclusion, and can also cause the distance it is trying to prevent.
+def: Fear of rejection is anticipating that others will refuse, dislike or abandon you. When it is strong and constant, researchers call it rejection sensitivity: a tendency to expect, quickly perceive and overreact to signs of rejection.
+bg: Baumeister and Leary's 1995 review set out belonging as a basic motivation. Downey and Feldman found that people high in rejection sensitivity read ambiguous acts as deliberate rejection, and that the behaviour which followed strained their relationships.
+brain: Exclusion recruits regions involved in salience and distress. The similarity to physical pain is real at the level of feelings and partly shared at the level of brain activity, though researchers disagree on how specific it is.
+mech:
+- Ambiguity reading: A late reply becomes evidence.
+- Pre-emptive defence: Leaving first, joking or never asking.
+- Self-fulfilling pattern: Suspicion and testing push people away.
+- Spotlight effect: We overestimate how much others notice our awkwardness.
+why: Early humans depended on groups for food and protection. A system that overreacts to possible exclusion was cheaper than one that missed it. Personal history then sets the volume.
+ex:
+- Not applying for a job because "they'll have someone better".
+- Rewriting a two-line message for half an hour.
+- Ending a relationship the week after it starts to feel serious.
+daily:
+- Asking for a raise, a date or help
+- Joining a new class or team
+- Sharing creative work
+signs:
+- You prepare apologies in advance
+- You say "it doesn't matter" about things that do
+- You test people instead of telling them
+- One refusal decides how you see the week
+myth:
+- Rejection means something is wrong with you => It usually reflects fit, timing and the other person's needs.
+- Confident people don't fear it => They act while afraid and recover sooner.
+- You can think your way out => Repeated safe exposure usually works better than argument.
+use:
+- Make small requests where "no" is harmless, and make them often.
+- Ask instead of guessing: "I noticed you were quiet. Is everything okay between us?"
+- Write three explanations for a slow reply before choosing one.
+ethics: When you reject someone, being clear is kinder than being vague. False hope extends the harm.
+ev:
+- solid: The need to belong is a fundamental motive.
+- solid: Rejection sensitivity predicts relationship difficulty.
+- mixed: Neural overlap of social and physical pain.
+rel: social-exclusion, rejection, attachment-styles, ghosting
+refs: downey-feldman-1996, baumeister-leary-1995, eisenberger-2003
+
+# jealousy | Why People Become Jealous | human, relationships, mind-games | 1 | mixed
+sum: Jealousy is the reaction to a perceived threat to a valued relationship. It mixes fear, anger and sadness. The feeling is common and human; what people do with it decides whether it causes harm.
+def: Jealousy involves three parties: you, someone you value and a rival. Envy involves two: you and someone who has what you want. The rival can be a person, a job, a phone or a new baby.
+bg: David Buss proposed in 1992 that men react more to sexual infidelity and women more to emotional infidelity. Forced-choice studies often show the pattern. Christine Harris and others found it weakens or disappears with different methods, and both sexes are distressed by both kinds.
+brain: No jealousy centre exists. Studies implicate networks for threat, reward and self-relevant thinking. Attention becomes biased toward signs of the rival, so searching tends to find more.
+mech:
+- Threat appraisal: Something valued could be lost.
+- Comparison: The rival's strengths look larger than yours.
+- Hypervigilance: Checking lowers anxiety briefly and then feeds it.
+- Uncertainty: Unclear agreements leave room for alarm.
+why: Protecting important bonds has obvious value, and infants as young as several months show jealous-like responses. Insecure attachment, past betrayal and low self-worth raise the intensity.
+ex:
+- An older child who "forgets" how to use the toilet when a baby arrives.
+- Scrolling through a partner's new colleague's photos at one in the morning.
+- A friend who turns cold when you mention someone new.
+daily:
+- New friendships, jobs and social media follows
+- A partner's contact with an ex
+- Family attention during weddings and births
+signs:
+- Questions repeated after they have been answered
+- Checking phones, times and receipts
+- Belittling the rival
+- Sudden affection when others are watching
+myth:
+- Jealousy proves love => It proves perceived threat. Security is a better sign of love.
+- A trustworthy partner removes jealousy => It helps, but the feeling can come from old injuries.
+- Men and women are jealous about opposite things => There is overlap and disagreement among studies.
+use:
+- Say the fear, not the accusation: "I felt left out on Friday."
+- Agree what counts as a breach for both of you.
+- Delay checking and see whether the urge falls.
+ethics: Jealousy explains feelings. It never justifies surveillance, isolation or violence. If someone's jealousy controls where you go, read about coercive control.
+ev:
+- solid: Attachment anxiety is associated with stronger jealousy.
+- mixed: Sex differences in what triggers it.
+- weak: The claim that provoking jealousy strengthens relationships.
+rel: triangulation, attachment-styles, trust-formation, coercive-control
+refs: buss-1992, harris-2003, mikulincer-shaver-2016
+reflect: Recall a recent moment of jealousy. Write the trigger, the story you told yourself and the need beneath it. Then write one sentence that asks for that need directly.
+
+# social-chameleon | Why People Change Around Different People | human, social, personality | 1 | solid
+sum: Everyone shifts their manner with the audience. It reflects social skill, role demands and self-protection. It becomes a problem when the shifts contradict your values or leave you unsure who you are.
+def: Erving Goffman described social life as performance with a front stage and a back stage. Mark Snyder called individual differences in this skill self-monitoring: high self-monitors adjust to the situation, and low self-monitors behave more consistently.
+bg: Fleeson's experience-sampling research shows that one person's behaviour varies widely during a single week, while their averages stay stable. So "I'm different with my family" and "I have a personality" are both true.
+brain: Conversation involves constant prediction of what the other person expects. We adjust vocabulary, accent and humour with little awareness, a process linguists call accommodation. Suppressing large parts of yourself for hours takes effort and is tiring.
+mech:
+- Role expectations: Being a parent, boss and friend call for different behaviour.
+- Mimicry: We drift toward others' gestures and speech.
+- Impression goals: We highlight what this audience values.
+- Safety: People hide what might be punished.
+why: Groups need people who can fit different roles. Adjusting shows respect and reduces friction. Pressure to hide identity, such as an accent, faith or orientation, is a different and more costly matter.
+ex:
+- Speaking more formally on the phone to a bank.
+- A strict surgeon who is silly with her niece.
+- Laughing at a joke at work that you would challenge at home.
+daily:
+- When friend groups meet at a party
+- Switching languages between home and office
+- First weeks in a new job
+signs:
+- Voice, posture and vocabulary shift on certain calls
+- Anxiety when two audiences mix
+- Relief when you are alone
+- Friends are surprised by how others describe you
+myth:
+- Changing means being fake => Emphasising different true parts is normal. Claiming false ones is deception.
+- The real you appears when nobody is watching => You are also real when being considerate.
+- Consistent people are more honest => Some are simply less aware of the room.
+use:
+- List your values, and check whether they survive each audience.
+- Choose one place where you say one more honest sentence than usual.
+- As a leader, notice who has to hide the most to belong.
+ethics: Judging someone as two-faced for ordinary adjustment is unfair, particularly if they are adapting to prejudice.
+ev:
+- solid: Behaviour varies across situations while trait averages remain stable.
+- mixed: Whether high self-monitoring is good for careers and relationships.
+- weak: The belief that one true self is hidden beneath all roles.
+rel: person-situation, imitation, self-awareness, hiding-emotions
+refs: goffman-1959, snyder-1974, fleeson-2001
+
+# hiding-emotions | Why People Hide Their Emotions | human, emotional-intelligence, self | 1 | solid
+sum: People hide feelings to stay safe, to follow social rules, to protect others or to keep control. Doing it occasionally is useful. As a constant habit it has costs for connection and wellbeing.
+def: Psychologists call it expressive suppression: feeling something and holding back its outward signs. It differs from reappraisal, which changes how you interpret an event before the emotion fully develops.
+bg: Gross and John found that people who habitually suppress report less positive emotion and less closeness, while habitual reappraisers do better on average. Later research adds culture: the costs appear smaller where restraint is valued.
+brain: Suppression acts late, after an emotion has begun, so the body often stays aroused. It uses self-control resources and can impair memory for the conversation taking place. Reappraisal tends to engage control regions earlier.
+mech:
+- Display rules: Families and cultures teach which feelings are allowed.
+- Vulnerability cost: Showing hurt gives others information.
+- Learned futility: Nobody responded in the past, so expressing stopped.
+- Role demands: Nurses, pilots and hosts are paid to stay composed.
+why: Emotional openness is rewarded only where it is received well. Boys in many societies are punished for sadness and girls for anger, so what is hidden follows the punishment.
+ex:
+- "I'm fine", said while washing dishes loudly.
+- A nurse who cries in the car after a shift.
+- A new father who mentions exhaustion as a joke only.
+daily:
+- Workplaces and customer service
+- After bad news, "to stay strong for the family"
+- Early dating
+signs:
+- Quick change of subject
+- Humour at painful moments
+- Physical complaints or irritability instead of named feelings
+- Words and tone that do not match
+myth:
+- Expressing anger releases it => Venting by acting aggressively tends to maintain anger.
+- Hiding emotion is dishonest => Choosing when and with whom to share is a skill.
+- Strong people don't feel it => They often feel it and decide what to do with it.
+use:
+- Name the feeling privately in one specific word.
+- Offer a low-pressure opening: "You don't have to talk. I'm around."
+- Schedule the feeling: "I can't deal with this now. I'll call you at seven."
+ethics: Nobody is owed your inner life. Pushing someone to open up can be another kind of pressure.
+ev:
+- solid: Habitual suppression is associated with poorer social outcomes on average.
+- mixed: How much culture changes those costs.
+- weak: The belief that buried emotions directly cause disease.
+rel: emotional-regulation, emotional-leakage, emotional-availability, social-chameleon
+refs: gross-john-2003, gross-1998
+
+# judging-others | Why People Judge Others | human, social, biases | 1 | solid
+sum: Judging is fast, automatic and sometimes useful. The predictable error is explaining other people's behaviour by character and our own by circumstances.
+def: Judgement here means forming an evaluation of someone's character from limited evidence. We do it within a fraction of a second, mostly along two dimensions: are they warm, and are they competent?
+bg: Lee Ross named the fundamental attribution error in 1977. Reviews by Gilbert and Malone examined why we infer traits so readily. Susan Fiske's work shows that warmth and competence organise impressions of people and groups across cultures.
+brain: Snap evaluation happens with little effort. Correcting it for the situation takes attention, so tired, rushed or distracted people correct less.
+mech:
+- Trait inference: We see "rude", not "just had bad news".
+- Self-protection: Finding fault can lift us by comparison.
+- Projection of rules: Others are measured by our own upbringing.
+- In-group favour: Our side gets context and the other side gets character.
+why: Deciding quickly who was safe and dependable was valuable. Judgement also enforces group norms through gossip and reputation.
+ex:
+- "He's careless," about a late colleague; "traffic was terrible," about yourself.
+- Assuming a quiet newcomer is arrogant.
+- Judging a parent by one minute of a child's tantrum.
+daily:
+- Driving, queues and shared kitchens
+- Social media clips without context
+- Interviews and first dates
+signs:
+- Words like "always", "typical" and "that kind of person"
+- Certainty after one meeting
+- Irritation at traits you dislike in yourself
+- No curiosity about the reason
+myth:
+- I don't judge people => Everyone does. The choice is whether to revise.
+- First instincts are usually right => They contain some signal and a lot of confidence.
+- Understanding someone means excusing them => You can explain an act and still hold them responsible.
+use:
+- Ask "What would have to be true for a reasonable person to do this?"
+- Use the same evidence standard for allies and opponents.
+- In hiring, score answers before discussing impressions.
+ethics: Judgements have weight when power is attached. A teacher's or police officer's snap view can change someone's life.
+ev:
+- solid: People infer traits from behaviour quickly and under-correct for situations.
+- mixed: The size of the effect across cultures; it appears weaker in some.
+- weak: "We only dislike in others what we have in ourselves" as a universal rule.
+rel: first-impressions, halo-effect, person-situation, empathy
+refs: ross-1977, gilbert-malone-1995, fiske-2007
+
+# imitation | Why People Imitate Others | human, social, behavioral | 1 | solid
+sum: Imitation is how humans learn, bond and fit in. Much of it is unconscious. It spreads language, skills and kindness as easily as fashion and bad habits.
+def: Imitation includes deliberate copying of skills, automatic mimicry of gestures and accents, and following behaviour because others seem to know something we don't.
+bg: Bandura's work on social learning showed that children copy modelled behaviour without direct reward, especially from admired or rewarded models. Chartrand and Bargh described the chameleon effect: people unconsciously mirrored a partner's foot-shaking and face-touching, and liked those who mirrored them a little more.
+brain: Watching an action engages some regions used in performing it. Mirror neurons were recorded in macaque monkeys in the 1990s. Claims that they explain human empathy, language or autism go well past the evidence.
+mech:
+- Observational learning: Seeing consequences for others saves us trial and error.
+- Automatic mimicry: Perceiving a behaviour makes doing it slightly more likely.
+- Prestige copying: We imitate successful people, including in irrelevant details.
+- Conformity: Matching reduces the risk of standing out.
+why: Human culture is too complex to reinvent. Children copy even pointless steps in a task, called over-imitation, which chimpanzees tend to skip. It looks foolish and allows traditions to accumulate.
+ex:
+- Picking up a colleague's catchphrase.
+- A toddler "talking" on a remote control.
+- A new developer copying the style of the codebase, including the mistakes.
+daily:
+- Yawns, laughter and applause
+- Workplace dress and jargon
+- Trends in music, slang and food
+signs:
+- Posture and speed of speech converge in good conversations
+- Newcomers watch before acting
+- Children repeat what you do and not what you say
+- A group shares phrases outsiders find odd
+myth:
+- Copying shows a lack of originality => Most creative people begin by copying many sources.
+- Mirroring someone will make them like you => The effect is small, and obvious mirroring backfires.
+- Mirror neurons make us empathic => Their role in humans is still debated.
+use:
+- Choose your surroundings with care, since they teach you.
+- Learn a skill by copying a master, then vary one thing at a time.
+- Model the behaviour you ask for.
+ethics: Copying technique is learning. Copying someone's work and hiding the source is not.
+ev:
+- solid: Observational learning in children and adults.
+- mixed: Size of the liking effect from mimicry.
+- weak: Mirror neurons as the basis of human empathy.
+rel: conformity, social-proof, peer-pressure, empathy
+refs: bandura-1977, chartrand-bargh-1999
+
+# status-seeking | Why People Seek Social Status | human, social | 2 | solid
+sum: Status is respect and influence given by others. The desire for it appears to be a basic motive, found across cultures, though what earns it varies enormously.
+def: Status is different from power, which is control over resources, and from wealth. A respected teacher may have high status and little money. It exists only in other people's minds, which is why it must be displayed and defended.
+bg: A 2015 review by Anderson, Hildreth and Howland concluded that the desire for status meets the criteria for a fundamental human motive. People's wellbeing tracks respect from their immediate group more closely than their standing in society at large.
+brain: Gains in social standing engage reward-related regions, and threats to standing raise stress responses. Losing status usually has more effect than failing to gain it.
+mech:
+- Social comparison: We measure ourselves against near peers, not billionaires.
+- Signalling: Costly or rare items are hard to fake.
+- Dominance or prestige: Rank through fear or through contribution.
+- Positional goods: Their worth depends on others not having them.
+why: Higher standing brought better access to allies, partners and resources. Culture then defines the currency: cattle, degrees, follower counts, piety or humility.
+ex:
+- Choosing a phone by what it says instead of what it does.
+- Academics competing for citations and not for pay.
+- A retired officer who still introduces himself by rank.
+daily:
+- Seating at weddings, job titles and car parks
+- Name-dropping
+- Competitive busyness
+signs:
+- Mentioning credentials without being asked
+- Strong reactions to small slights
+- Comparing constantly with one particular person
+- Buying for the audience
+myth:
+- Some people don't care about status => Some reject one currency and compete in another.
+- Status seeking is always shallow => It also drives scholarship, craft and public service.
+- Money buys status => Only where the group values money, and with quick inflation.
+use:
+- Notice which group's respect you are working for, and whether you chose it.
+- Give people recognition; it costs little and motivates.
+- Seek status through usefulness.
+ethics: Systems that make status scarce and visible produce competition and shame. Leaders decide what earns respect.
+ev:
+- solid: The desire for status is widespread and affects wellbeing.
+- mixed: How strongly income rank matters compared with income.
+- weak: That status can be raised by body-language tricks.
+rel: social-hierarchy, social-dominance, attraction-to-confidence, reputation
+refs: anderson-2015, cheng-2013

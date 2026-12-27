@@ -1,0 +1,629 @@
+# cognitive-biases | Cognitive Biases | biases, cognitive, persuasion | 1 | solid
+sum: Cognitive biases are systematic patterns in judgement that depart from a standard such as logic or probability. They come from shortcuts that usually serve us well, and knowing their names does not make you immune.
+def: A bias is predictable, not random. If people err in the same direction again and again, something about the way they are judging is responsible.
+bg: Tversky and Kahneman's 1974 paper described heuristics such as availability, representativeness and anchoring. Gerd Gigerenzer and others argue that many so-called biases are sensible in real environments, and that the test questions were misleading. Both sides have good evidence.
+brain: "System 1" and "System 2" are useful names for fast and slow ways of thinking. They are not places in the brain. Most judgements involve both.
+mech:
+- Attribute substitution: A hard question is swapped for an easier one.
+- Limited attention: We use what comes to mind.
+- Motivation: We examine unwelcome evidence harder.
+- Feedback gaps: Without clear results, errors survive.
+why: Decisions have deadlines. A good-enough answer now often beats a perfect one later.
+ex:
+- Fearing flights and texting while driving.
+- Judging a lottery syndicate by the last winner.
+- Doctors who fix on the first diagnosis.
+daily:
+- Shopping, voting and hiring
+- Reading news
+- Estimating how long work will take
+signs:
+- Certainty with little evidence
+- The same mistake made repeatedly
+- You can list biases in others but not in yourself
+- Nobody asked for the base rate
+myth:
+- Smart people are less biased => They may be better at defending their conclusions. The bias blind spot is not smaller in clever people.
+- Learning the list cures it => Changing the process works better: checklists, outside views, second opinions.
+- Every quick decision is biased => Expert intuition is good where feedback is quick and regular.
+use:
+- Do a premortem: imagine the plan failed and write why.
+- Ask how often similar cases turn out this way.
+- Decide the criteria before you see the options.
+limits: Not every named bias is robust. The popular lists of 180 or more contain overlaps and effects with weak evidence.
+misuse:
+- "That's just your bias" used to dismiss an argument
+- Interfaces designed around known errors
+- Consultants selling training that promises to remove bias
+ethics: Designing around biases can help people, for example by making saving the default. It should be open and easy to reverse.
+ev:
+- solid: Several biases, including anchoring and framing, replicate well.
+- mixed: Whether they are errors or good adaptations.
+- weak: Bias training that changes behaviour long term.
+rel: mental-shortcuts, confirmation-bias, anchoring, decision-making
+refs: tversky-kahneman-1974, kahneman-2011, gigerenzer-2011
+
+# framing | Framing Effects | persuasion, biases | 1 | solid
+sum: The same facts described differently lead to different choices. Framing selects what stands out: gains or losses, people saved or people lost.
+def: A frame is the way information is presented. A framing effect occurs when choices change although the options are logically equivalent.
+bg: In the 1981 "Asian disease" problem, most people chose the certain option when told 200 of 600 would be saved, and the gamble when told 400 would die. The options were identical. Large replication projects have confirmed the effect, although it is smaller than in the original.
+brain: Losses and gains are evaluated relative to a reference point, and the frame sets that point. Emotional reactions to words like "die" come before calculation.
+mech:
+- Reference point: Compared with what?
+- Loss sensitivity: Possible losses encourage risk.
+- Emphasis: What is mentioned feels important.
+- Metaphor: "War on" suggests enemies, and "care for" suggests patience.
+why: No information comes without a form. We take the form as a hint about what the speaker thinks matters.
+ex:
+- "90% fat free" or "10% fat".
+- A surgeon who says 95 of 100 survive.
+- "Collateral damage" and "civilian deaths".
+daily:
+- Headlines and poll questions
+- Salary and price talks
+- How you describe your own year
+signs:
+- One side of a ratio is shown
+- Strong words arrive before facts
+- The alternative is missing
+- Your answer changes when you flip the wording
+myth:
+- Framing is lying => Each frame can be true. It can still mislead through omission.
+- Experts are immune => Doctors and judges show framing effects too.
+- There is a neutral frame => Showing both sides is the nearest thing.
+use:
+- Restate a choice in the opposite frame before deciding.
+- Give both numbers when you inform people.
+- Reframe setbacks accurately: "Version one has shown us where it fails."
+limits: Effects shrink when people have strong prior views, know the subject or see both frames.
+misuse:
+- Percentages without the base: "doubles your risk"
+- "Only ₹33 a day" for a yearly contract
+- Questions that contain the answer
+ethics: Choose the frame you would still defend if the listener saw the other one.
+ev:
+- solid: Risky-choice framing replicates across many samples.
+- mixed: Size of framing effects in politics when opponents reply.
+- weak: That one magic word transforms sales.
+rel: loss-aversion, anchoring, persuasive-communication, emotional-appeals
+refs: tversky-kahneman-1981, klein-2014, kahneman-2011
+
+# anchoring | Anchoring | persuasion, biases | 1 | solid
+sum: The first number you hear pulls your estimate toward it, even when it's irrelevant. It is one of the most reliable effects in judgement research.
+def: An anchor is an initial value that influences later estimates. People move away from it but usually not far enough.
+bg: Tversky and Kahneman spun a wheel rigged to stop at 10 or 65, then asked what percentage of African countries were in the United Nations. Median guesses were 25 and 45. The Many Labs project found several anchoring effects that were as large as, or larger than, the originals.
+brain: Two processes seem to matter: insufficient adjustment from a starting value, and selective recall of facts that fit it.
+mech:
+- Insufficient adjustment: We stop at the first plausible number.
+- Selective access: A high anchor brings high-value features to mind.
+- Assumed relevance: People think the number was given for a reason.
+- Uncertainty: The less you know, the stronger the pull.
+why: Starting points usually carry information. Ignoring them all would be foolish.
+ex:
+- A ₹4,999 shirt marked down to ₹1,499.
+- A first salary figure that defines the whole negotiation.
+- Prosecutors' demands influencing sentences in experiments with judges.
+daily:
+- Property prices
+- Restaurant menus with one very expensive dish
+- Project estimates
+signs:
+- You are discussing distance from their number
+- "Was" prices
+- Suggested tips and donations
+- The first estimate survives new evidence
+myth:
+- Only believable anchors work => Implausible ones have an effect as well.
+- Never make the first offer => If you know the range, going first often helps.
+- Knowing about it protects you => Warnings help a little.
+use:
+- Write down your own estimate before you hear theirs.
+- Reply to an extreme anchor by resetting: "That's not a basis we can use. Let's look at comparable cases."
+- Break estimates into parts.
+limits: It is weaker when you have solid knowledge. An outrageous offer may end the conversation.
+misuse:
+- Invented original prices
+- Decoy packages that nobody is meant to buy
+- An inflated repair quote followed by a "special" rate
+ethics: Opening ambitiously with reasons is normal bargaining. Inventing a reference price is deceptive and often illegal.
+ev:
+- solid: Anchoring in estimates replicates strongly.
+- mixed: Effects of purely incidental numbers, such as digits of your phone number.
+- weak: Exact pricing tricks sold as guaranteed.
+rel: negotiation-psychology, framing, cognitive-biases, decision-making
+refs: tversky-kahneman-1974, klein-2014, galinsky-mussweiler-2001
+
+# priming | Priming | persuasion, cognitive, biases | 2 | contested
+sum: Exposure to one thing can influence how you process the next. This is well established for words and perception. The dramatic claims, such as elderly-related words making people walk slowly, have not held up.
+def: Semantic priming means related ideas speed each other up: "doctor" makes "nurse" quicker to recognise. Social or behavioural priming claims that subtle cues change complex actions.
+bg: Meyer and Schvaneveldt demonstrated semantic priming in 1971. In 1996 Bargh and colleagues reported that people exposed to words linked with old age walked more slowly. A 2012 replication by Doyen and colleagues did not find it unless the experimenters expected it. Several other famous primes have failed since.
+brain: Concepts are connected, so activating one makes neighbours easier to reach. The effect usually lasts for seconds, not hours.
+mech:
+- Spreading activation: Related ideas become more available.
+- Perceptual fluency: Seen before, easier to process.
+- Context cues: A setting suggests which behaviour fits.
+- Expectancy: Participants or experimenters guess the purpose.
+why: Predicting what comes next using context is efficient, and language would be impossible without it.
+ex:
+- Finishing SO_P as SOUP after a talk about food.
+- Seeing your new car model everywhere.
+- Hearing misheard lyrics once somebody tells you them.
+daily:
+- Search suggestions
+- Film music
+- Reading a review before a meal
+signs:
+- An idea seems to arrive from nowhere just after a related cue
+- Ambiguous things are read one way
+- You cannot unsee an interpretation
+- The effect fades quickly
+myth:
+- A hidden message can make you buy things => The famous 1957 cinema claim about popcorn and cola was made up.
+- Words of old age make you walk slowly => Not reliably reproduced.
+- All priming is false => Semantic and perceptual priming are solid.
+use:
+- Read an example of the style you want before writing.
+- Set up the room for the behaviour: book on the pillow, phone outside.
+- Ask your questions before the leading example.
+limits: Effects are small, short and depend on context. They do not override goals.
+misuse:
+- Courses that teach "subliminal influence"
+- Surveys with a leading first question
+- Neuromarketing without published tests
+ethics: Because it works outside awareness, hiding a prime raises consent issues even when its power is small.
+ev:
+- solid: Semantic and repetition priming.
+- mixed: Priming of goals and norms in everyday settings.
+- weak: Most dramatic behavioural priming results.
+rel: conscious-unconscious, framing, mere-exposure, attention
+refs: meyer-schvaneveldt-1971, bargh-1996, doyen-2012, osc-2015
+
+# scarcity | Scarcity | persuasion, biases | 1 | solid
+sum: Things seem more valuable when they are rare or running out. Real scarcity is information. Invented scarcity is pressure.
+def: The principle covers limited quantity, limited time, exclusive access and restricted information.
+bg: In Worchel's 1975 study, people rated cookies from a nearly empty jar as more desirable than identical ones from a full jar, especially when the supply had just fallen. Brehm's reactance theory adds that losing a freedom makes us want it back.
+brain: Potential loss attracts attention and creates arousal. That narrows thinking to the item and away from alternatives, including not buying.
+mech:
+- Loss anticipation: Missing out feels like losing.
+- Reactance: Restriction increases wanting.
+- Quality cue: If it's nearly gone, others wanted it.
+- Competition: A rival raises the stakes.
+why: Rare resources were often worth pursuing quickly. The rule fails when someone else controls the counter.
+ex:
+- "Only 2 rooms left at this price."
+- Limited-edition trainers.
+- A forbidden book that becomes a bestseller.
+daily:
+- Festival sales
+- Concert tickets
+- Dating someone who is always busy
+signs:
+- The deadline is mentioned before the benefits
+- The timer resets
+- You want it more after hearing it's unavailable
+- You haven't thought about it since you bought it
+myth:
+- Scarce means good => It means scarce.
+- Scarcity always raises sales => When noticed as a trick, it reduces trust.
+- Playing hard to get works => Being selective may attract. Appearing uninterested usually doesn't.
+use:
+- Ask "Would I want this if there were a thousand?"
+- Wait 24 hours. Most offers return.
+- Tell people about genuine limits early.
+limits: It has little effect on things people never wanted, and wears off with repetition.
+misuse:
+- Fake countdowns and stock numbers
+- "This offer is only while I'm on the phone"
+- Relationships where affection is rationed
+ethics: State limits only if they are true and you would keep to them.
+ev:
+- solid: Scarcity increases perceived value under many conditions.
+- mixed: Size in online shopping, where people have become used to it.
+- weak: Universal claims about fear of missing out.
+rel: loss-aversion, fear-based-influence, social-proof, deceptive-persuasion
+refs: worchel-1975, brehm-1966, cialdini-2021
+
+# authority-bias | Authority Bias | persuasion, biases, social | 1 | solid
+sum: We give extra weight to the views of people who appear to be authorities, sometimes outside their expertise or on the strength of symbols alone.
+def: Relying on experts is reasonable, because no one can check everything. The bias appears when the title, coat, accent or number of followers replaces the evidence.
+bg: Obedience studies show the strongest form. In persuasion research, source credibility changes attitudes most when listeners are not able or motivated to assess the argument itself.
+brain: Expert cues reduce the effort we spend evaluating. Several studies suggest people think less critically about a claim when it comes with expert advice.
+mech:
+- Credential shortcut: The title stands for the evidence.
+- Symbol transfer: Uniforms and equipment suggest knowledge.
+- Halo across fields: Skill in physics seems to include diet.
+- Cost of dissent: Disagreeing looks arrogant.
+why: Societies depend on specialised knowledge. Deferring to real experts beats guessing.
+ex:
+- An actor in a white coat advertising toothpaste.
+- A Nobel winner recommending vitamins far outside the evidence.
+- Following the satnav into a river.
+daily:
+- Health advice online
+- Financial experts on television
+- "The computer says no"
+signs:
+- The expert is unnamed: "scientists say"
+- Relevant qualification is missing
+- Questions are answered with a CV
+- Payment isn't disclosed
+myth:
+- Doubting experts is critical thinking => Ignoring consensus is an error too.
+- One expert equals another => The question is what most qualified people conclude, and why.
+- Confidence shows expertise => Real experts usually state limits.
+use:
+- Ask: expert in what, paid by whom, agreed by how many?
+- Look for a systematic review, not a single voice.
+- As an expert, say what you don't know.
+limits: People reject authorities who seem biased or from the opposing side, so credentials alone rarely persuade a hostile audience.
+misuse:
+- Borrowed logos and fake certificates
+- Calls claiming to be from the bank or police
+- "Doctor recommended" without a doctor
+ethics: Display credentials to inform and not to silence questions.
+ev:
+- solid: Source credibility influences persuasion, particularly at low involvement.
+- mixed: Effect of clothing alone.
+- weak: That people blindly believe anyone in a uniform.
+rel: authority-obedience, halo-effect, social-proof, persuasive-communication
+refs: milgram-1974, petty-cacioppo-1986, cialdini-2021
+
+# confirmation-bias | Confirmation Bias | biases, cognitive, persuasion | 1 | solid
+sum: We look for, notice and remember information that supports what we already believe. It is less a love of being right than a habit of asking questions that can only be answered "yes".
+def: It covers biased search, biased interpretation and biased memory. A related effect, motivated reasoning, is stronger when we want something to be true.
+bg: In Wason's 1960 task, people were told that 2, 4, 6 fits a rule and asked to find it. Most tested only examples that fitted their guess and announced the wrong rule. Nickerson's 1998 review traced the pattern across science, medicine and law.
+brain: Expected information is processed more easily, and fluent processing feels true. Contradiction demands extra work and can be unpleasant when identity is involved.
+mech:
+- Positive testing: Checking cases where the idea should be right.
+- Uneven scrutiny: "Can I believe it?" and "Must I believe it?"
+- Selective memory: Hits are kept and misses forgotten.
+- Chosen sources: We meet people who agree.
+why: Stable beliefs make action possible. Arguing for a view may also be what reasoning is partly for, and groups do better when members argue different sides.
+ex:
+- An astrologer remembered for one correct prediction.
+- Debugging the module you already suspect for three hours.
+- Noticing only the rude drivers from one city.
+daily:
+- News feeds
+- Judging a new daughter-in-law
+- Checking symptoms online
+signs:
+- You feel pleased by evidence before you have read it
+- You can't state the best opposing argument
+- Every result fits
+- You search "why X is bad"
+myth:
+- Other people have it => So do you, and me, and scientists.
+- More information solves it => It can give stronger material to both sides.
+- Facts always backfire => The backfire effect is rarer than once thought. Corrections usually help a bit.
+use:
+- Ask "What would I expect to see if I were wrong?"
+- Search for the opposite claim using neutral words.
+- Give someone the job of disagreeing, and thank them.
+limits: Some positive testing is efficient, and prior knowledge should count. Doubting everything equally isn't rational either.
+misuse:
+- Cold readers who rely on you to recall the hits
+- Media that sells agreement
+- Interviewers who search for proof of a first impression
+ethics: Point to evidence and leave people a dignified way to change their minds.
+ev:
+- solid: Positive test strategy and selective exposure.
+- mixed: Size of political filter bubbles.
+- weak: A strong general backfire effect.
+rel: cognitive-dissonance, barnum-effect, cognitive-biases, judging-others
+refs: wason-1960, nickerson-1998, kahneman-2011
+
+# loss-aversion | Loss Aversion | biases, persuasion, cognitive | 2 | solid
+sum: Losing something often feels worse than gaining the same thing feels good. It helps to explain why people hold on to bad investments, resist change and respond to threats of losing out.
+def: In prospect theory outcomes are judged as changes from a reference point, and the curve is steeper for losses. A commonly quoted ratio is about two to one.
+bg: Kahneman and Tversky introduced the model in 1979. Gal and Rucker argued in 2018 that loss aversion has been overstated and depends on context. A 2020 study by Ruggeri and colleagues in 19 countries replicated most of prospect theory's patterns.
+brain: The same valuation regions track both gains and losses, with stronger changes for losses in some studies. There is no separate loss centre.
+mech:
+- Reference dependence: "Compared with what I have."
+- Endowment: Owning something raises its price.
+- Status quo: Change includes a sure loss and an uncertain gain.
+- Sunk costs: Stopping makes the loss final.
+why: For creatures near survival level, losing today's food mattered more than doubling it.
+ex:
+- Refusing to sell a falling share until it "gets back to what I paid".
+- Keeping a gym membership you don't use.
+- Demanding more for your ticket than you'd pay for it.
+daily:
+- Decluttering
+- Career moves
+- Free trials
+signs:
+- "At least I won't lose"
+- Comparing with the purchase price and not today's value
+- Irritation at a small fee, indifference to an equal discount
+- Bigger risks to avoid a loss
+myth:
+- Losses always hurt exactly twice as much => The ratio varies widely with stakes, people and method.
+- It is irrational => Caution about ruin is sensible.
+- Loss framing always works => Results in health campaigns are mixed.
+use:
+- Ask "If I didn't own this, would I buy it now?"
+- Set exit conditions before you start.
+- Pilot changes so that people can go back.
+limits: For small amounts it may be weak or absent. Experienced traders show it less.
+misuse:
+- "Don't lose your bonus" for something never earned
+- Trials that rely on you not cancelling
+- Threatening to withdraw love or status
+ethics: Mention real losses that matter to someone's decision. Do not create them for the purpose of selling the cure.
+ev:
+- solid: Reference dependence and general prospect theory patterns.
+- mixed: How large and universal loss aversion is.
+- weak: A fixed 2:1 constant.
+rel: framing, negativity-bias, scarcity, decision-making
+refs: kahneman-tversky-1979, gal-rucker-2018, ruggeri-2020, arkes-blumer-1985
+
+# halo-effect | The Halo Effect | biases, persuasion, social | 1 | solid
+sum: One strong quality colours how we see everything else about a person, brand or idea. Its opposite, the horn effect, works the same way with faults.
+def: The halo effect is the tendency for a general impression to influence ratings of separate traits that should be judged on their own.
+bg: Edward Thorndike noticed in 1920 that officers' ratings of soldiers' physique, intelligence and character were correlated too highly to be true. In 1977 Nisbett and Wilson showed students a lecturer acting warm or cold. Those who saw the warm version also liked his accent more, and denied being influenced.
+brain: We form an overall feeling first and look for details that fit. Keeping traits separate takes effort.
+mech:
+- Global impression: Good or bad comes before the details.
+- Consistency: Mixed pictures are uncomfortable.
+- Ambiguity filling: Unknown traits are guessed from known ones.
+- Unawareness: We believe we rated each trait separately.
+why: Some good traits do go together, so guessing isn't foolish. It becomes a problem when the guess is counted as evidence.
+ex:
+- Assuming a good-looking applicant is competent.
+- A company praised as visionary until its share price falls, then called reckless for the same strategy.
+- Teachers marking a neat essay higher.
+daily:
+- Celebrity endorsements
+- Marking and appraisals
+- New romances
+signs:
+- All your ratings of someone are similar
+- "They couldn't have done that"
+- You like the design and trust the claims
+- One mistake suddenly explains everything
+myth:
+- It is only about beauty => Any strong trait can do it.
+- I would notice => Participants typically deny it.
+- Attractive people have easy lives => There are advantages on average and also penalties, such as not being taken seriously.
+use:
+- Score one criterion for all candidates, then the next.
+- Hide names when marking.
+- Ask what evidence you have for each claim.
+limits: Clear, specific evidence reduces it. Attractiveness effects are moderate and vary across cultures.
+misuse:
+- Trustworthy faces selling financial products
+- Charity work used to deflect questions
+- Beautiful packaging on empty claims
+ethics: In hiring, justice and education the halo produces real injustice, so use structure and not good intentions.
+ev:
+- solid: Ratings of separate traits influence each other.
+- mixed: Size of attractiveness effects in real careers.
+- weak: Precise earnings premiums for height or beauty applied to individuals.
+rel: first-impressions, attraction-to-confidence, authority-bias, judging-others
+refs: thorndike-1920, nisbett-wilson-1977
+
+# mere-exposure | The Mere Exposure Effect | persuasion, biases, relationships | 1 | solid
+sum: We tend to like things more simply because we have encountered them before. Familiarity feels safe, and we mistake that ease for quality.
+def: Repeated, neutral exposure increases liking without any reward. It has been shown with shapes, words, faces, music and people.
+bg: Robert Zajonc reported in 1968 that people preferred nonsense words and characters they had seen more often. Bornstein's meta-analysis of over 200 experiments supported the effect and found it was often stronger with brief exposures.
+brain: Familiar things are processed more fluently, and fluency feels mildly pleasant. People often don't recognise that they've seen the item before.
+mech:
+- Fluency: Easy to process feels right.
+- Safety learning: Nothing bad happened last time.
+- Misattribution: "I like it", when it's "I've seen it".
+- Overexposure: Too much brings boredom.
+why: New things might be dangerous. What you have met repeatedly without harm probably isn't.
+ex:
+- A song you disliked until its tenth play.
+- Preferring your mirror image to photographs.
+- Voting for the only surname you recognise.
+daily:
+- Adverts you don't remember seeing
+- Classmates and neighbours
+- Logos
+signs:
+- "It's grown on me"
+- You can't explain the preference
+- A known brand feels safer without evidence
+- New ideas feel wrong at first
+myth:
+- Repetition always works => Disliked things may become more disliked.
+- Seeing someone often makes them love you => It helps mild liking when contact is welcome. Unwanted contact is harassment.
+- Adverts work only if you notice => Low attention exposure can still build familiarity.
+use:
+- Give new food, music or ideas several fair tries.
+- Introduce changes early and in small amounts.
+- Distinguish "familiar" from "good" when choosing.
+limits: The gains level off after a modest number of exposures, and depend on a neutral or pleasant start.
+misuse:
+- Repeating a false claim until it sounds true
+- Flooding attention instead of giving reasons
+- Turning up uninvited
+ethics: Familiarity is not consent and repetition is not evidence.
+ev:
+- solid: Exposure increases liking for neutral stimuli.
+- mixed: The best number of exposures outside the laboratory.
+- weak: That you must see an advert exactly seven times.
+rel: attraction, friendship, priming, persuasive-communication
+refs: zajonc-1968, bornstein-1989
+
+# commitment-consistency | Commitment and Consistency | persuasion, behavioral, biases | 1 | solid
+sum: Once we take a position, we feel pressure to act in line with it. Small, public and voluntary commitments can lead to bigger ones.
+def: The principle covers the foot-in-the-door technique, public pledges, sunk costs and the wish to appear reliable.
+bg: Freedman and Fraser found in 1966 that homeowners who first agreed to a tiny request were far more likely later to accept a large, ugly sign on the lawn. Meta-analyses confirm the effect and show that it is usually much smaller than in that famous study.
+brain: People infer who they are from what they have done: "I signed, so I must care." Contradicting that creates dissonance.
+mech:
+- Self-perception: Actions teach us our attitudes.
+- Public record: Others expect us to follow through.
+- Effort: What cost us something seems worthwhile.
+- Escalation: Each step justifies the previous one.
+why: Reliable people make better allies, so consistency is rewarded.
+ex:
+- Signing a petition, then being asked to donate.
+- Finishing a terrible film because you've watched an hour.
+- Telling friends you'll run a race.
+daily:
+- Free trials and loyalty cards
+- Long relationships and long projects
+- "You said you'd come"
+signs:
+- "I've already started"
+- New reasons appear for an old choice
+- You are repeating a promise you regret
+- The request grew after you said yes
+myth:
+- Changing your mind shows weakness => It shows new information was used.
+- Announcing goals helps everyone => Sometimes praise for the goal replaces the work.
+- Big first steps are best => Small ones that you complete work better.
+use:
+- Make commitments specific: when, where and with whom.
+- Say "Knowing what I know now, would I begin this?"
+- Offer others an easy way out; those who stay are committed.
+limits: Commitments made under pressure have little hold, and repeated requests cause fatigue.
+misuse:
+- Raising the price after you've agreed
+- Groups that require more and more proof of loyalty
+- Using an early yes to dismiss a later no
+ethics: Consent can be withdrawn at any time. A previous yes never settles a present question.
+ev:
+- solid: Foot-in-the-door works on average, with a small effect.
+- solid: Sunk costs influence decisions.
+- mixed: Whether public goals improve follow-through.
+rel: cognitive-dissonance, habit-formation, loss-aversion, exploitation-of-trust
+refs: freedman-fraser-1966, arkes-blumer-1985, cialdini-2021
+
+# emotional-appeals | Emotional Appeals | persuasion, emotional-intelligence | 1 | solid
+sum: Emotional appeals move people by making them feel something about the issue. They're legitimate when the feeling fits the facts, and manipulative when it replaces them.
+def: Aristotle called this pathos, alongside logos, the argument, and ethos, the speaker's character. Common appeals use fear, hope, pity, pride, anger, humour and belonging.
+bg: Small, Loewenstein and Slovic found that people gave more to one identified child than to statistics about millions, and that adding the statistics reduced giving to the child. Later work suggests the identifiable victim effect is real but modest.
+brain: Emotion assigns importance. Patients with damage to ventromedial prefrontal areas can reason about options and still decide badly, which suggests that feeling is part of good judgement and not its enemy.
+mech:
+- Attention: Emotional content is noticed and remembered.
+- Affect heuristic: "How do I feel about it?" stands in for "What do I think?"
+- Identification: One face is easier to care about than a number.
+- Action tendency: Anger attacks, fear avoids, hope tries.
+why: Emotions evolved to prepare action. A message that raises none is likely to be agreed with and then forgotten.
+ex:
+- A road safety film showing an empty chair.
+- "Imagine your daughter's face."
+- A leader who names a common enemy.
+daily:
+- Fundraising and films
+- Political speeches
+- Family arguments
+signs:
+- You are ready to act before you know what is proposed
+- One story represents a whole issue
+- Doubting it feels heartless
+- Music does a lot of the work
+myth:
+- Rational people ignore emotion => Nobody does. Good thinkers check whether it fits.
+- People decide emotionally and justify logically => Sometimes. It isn't a law.
+- Sad messages raise the most money => Hope and a clear effect also matter, and constant guilt tires people.
+use:
+- Pair a story with a number that shows its scale.
+- Ask "Would I agree if the same argument were told calmly?"
+- Match the emotion to the action you are asking for.
+limits: Strong emotion fades quickly, and repeated appeals lead to numbness or avoidance.
+misuse:
+- Suffering shown without consent
+- Outrage used to collect clicks
+- A tearful story placed just before a price
+ethics: Use real stories with permission. Ask for a response that suits the facts.
+ev:
+- solid: Emotion influences attention, memory and persuasion.
+- mixed: Size of the identifiable victim effect.
+- weak: Claims that 95% of purchases are unconscious.
+rel: fear-based-influence, empathy, persuasive-communication, framing
+refs: small-2007, damasio-1994, tannenbaum-2015
+
+# negotiation-psychology | Negotiation Psychology | persuasion, social, mind-games | 2 | solid
+sum: Negotiation is joint decision-making between people who want different things and need each other. Preparation, alternatives and curiosity about interests do more than tough tactics.
+def: Distributive bargaining divides a fixed amount. Integrative negotiation makes the total larger by trading things each side values differently. Most real cases contain both.
+bg: Fisher and Ury distinguished positions from interests and introduced BATNA, the best alternative to a negotiated agreement. Galinsky and Mussweiler showed that first offers anchor results. Ultimatum game studies found that people reject unfair offers at a cost to themselves.
+brain: Unfair offers provoke anger that can outweigh profit. People assume the other side wants the opposite of what they want, a mistake called the fixed-pie bias.
+mech:
+- Alternatives: Power comes from being able to walk away.
+- Anchors: The first number sets the range.
+- Reciprocal concession: Movement invites movement.
+- Fairness: Process and respect influence acceptance.
+why: Exchange requires agreement on terms. Humans care about gain, face and fairness together.
+ex:
+- A candidate accepts lower pay in exchange for a four-day week.
+- Two departments share a room by swapping hours.
+- A tourist and a shopkeeper who both enjoy bargaining.
+daily:
+- Rent, salary and holidays
+- Bedtime
+- Who drives
+signs:
+- Both sides repeat positions
+- Nobody has asked "why is that important?"
+- Deadlines appear suddenly
+- Agreement is reached and nobody writes it down
+myth:
+- The toughest negotiator wins => Hard tactics can win a single deal and lose the next five.
+- Never reveal anything => Sharing priorities often creates value.
+- Good negotiators are born => Preparation and practice explain a lot.
+use:
+- Before you begin, write your alternative, your target and your limit.
+- Offer two or three equivalent packages and see which they prefer.
+- After stating a number, stop talking.
+limits: Techniques differ across cultures, and gender norms affect how assertive requests are received.
+misuse:
+- Good cop, bad cop
+- Extra demands added after agreement
+- False deadlines and invented rival offers
+ethics: Not volunteering your limit is accepted. Lying about facts is not, and may be fraud.
+ev:
+- solid: First offers and alternatives influence outcomes.
+- solid: People reject unfair offers at a cost.
+- mixed: Effects of displaying anger.
+rel: anchoring, reciprocity, power-dynamics, conflict-resolution
+refs: fisher-ury-1981, galinsky-mussweiler-2001, guth-1982
+
+# persuasive-communication | Persuasive Communication | persuasion, social | 2 | solid
+sum: Persuasion depends on who speaks, what they say, how, and to whom. Lasting change comes when people think the argument through. Surface cues work faster and fade sooner.
+def: Persuasion is an open attempt to change attitudes or behaviour while the audience remains free to refuse. That freedom separates it from coercion, and openness separates it from manipulation.
+bg: Petty and Cacioppo's elaboration likelihood model describes a central route, where people weigh arguments, and a peripheral route, where they rely on cues such as attractiveness or number of reasons. McGuire's inoculation research showed that weak doses of a counter-argument help people resist it later.
+brain: Attention and working memory limit what can be processed. When people are tired or the subject seems irrelevant, cues carry more weight.
+mech:
+- Credibility: Expertise and trustworthiness.
+- Relevance: "How does this affect me?" opens the central route.
+- Clarity: Simple structure is easier to believe and to repeat.
+- Self-persuasion: People believe the reasons they produce themselves.
+why: Groups work through agreement. Language let humans change minds without force.
+ex:
+- A doctor who asks "What worries you about the tablets?" instead of repeating instructions.
+- A pitch that opens with the customer's problem.
+- Teenagers who design their own anti-smoking campaign.
+daily:
+- Emails that need a decision
+- Convincing a parent to see a doctor
+- Proposals at work
+signs:
+- The audience asks questions about how, not whether
+- People repeat your idea in their own words
+- Objections become specific
+- They bring up the benefit before you do
+myth:
+- More arguments are better => Weak ones dilute strong ones.
+- Mention only your side => With an informed audience, answering the other side works better.
+- Persuasion is a trick => At its best it is giving someone good reasons.
+use:
+- Begin with their goal, then your idea, then one strong reason.
+- State the main objection fairly, and answer it.
+- End with one clear, small next step.
+limits: A single message seldom changes deep beliefs. Trusted relationships and time do more.
+misuse:
+- Overloading people so they rely on cues
+- Hiding who is speaking or paying
+- Asking when someone is exhausted
+ethics: Ask whether the person would still agree tomorrow, rested and with all the facts.
+ev:
+- solid: Strong arguments persuade engaged audiences more.
+- solid: Inoculation builds some resistance to misleading messages.
+- mixed: Whether there are two routes or one continuum.
+rel: framing, emotional-appeals, social-proof, deceptive-persuasion
+refs: petty-cacioppo-1986, mcguire-1964, cialdini-2021

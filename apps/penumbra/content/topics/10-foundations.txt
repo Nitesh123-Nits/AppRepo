@@ -1,0 +1,649 @@
+# big-five | The Big Five Personality Traits | personality, human | 1 | solid
+sum: The Big Five describe personality using five broad dimensions: openness, conscientiousness, extraversion, agreeableness and neuroticism. They're the best-supported general model, and they describe tendencies, not destiny.
+def: A trait is a stable average, not a rule about each moment. Everyone has a position on each scale, and most people sit near the middle.
+bg: The model came from analysing the words people use to describe each other, and was supported by research from McCrae, Costa, Goldberg and others. Christopher Soto's 2019 project found that about 87% of tested links between traits and life outcomes replicated, though effects were somewhat smaller than first reported.
+brain: Attempts to match each trait to a brain area have given inconsistent results. Twin studies suggest that around 40 to 50% of the variation between people is associated with genetic differences.
+mech:
+- Openness: Curiosity, imagination and interest in ideas.
+- Conscientiousness: Order, reliability and self-control.
+- Extraversion: Sociability, energy and positive emotion.
+- Agreeableness: Compassion, politeness and cooperation.
+- Neuroticism: Sensitivity to threat and negative emotion.
+why: Variety may persist because different traits suit different environments. Caution helps in one place and boldness in another.
+ex:
+- A conscientious friend who books tickets in January.
+- An introvert who presents brilliantly, then goes home to recover.
+- Two parents who disagree about how tidy "tidy" is.
+daily:
+- Shared houses and teams
+- Travel plans
+- Study habits
+signs:
+- Patterns across years and situations count
+- Friends often see visible traits more accurately than you do
+- Behaviour varies widely day to day
+- Extremes have costs in both directions
+myth:
+- High scores are good => Each end has advantages. Very high agreeableness can mean never negotiating.
+- Personality is fixed by thirty => Change continues through life, usually slowly.
+- The model covers everything => It leaves out values, abilities and life story. Some researchers prefer six factors.
+use:
+- Shape your environment to your traits: reminders if you're low in conscientiousness.
+- Explain difference without blame: "I plan early because I worry less that way."
+- Take our questionnaire for reflection, not for decisions about others.
+ethics: Trait scores predict groups better than individuals. They shouldn't decide on their own who gets a job, a loan or a partner.
+ev:
+- solid: Structure and usefulness of the five traits in many samples.
+- mixed: How well it fits small-scale, non-literate societies.
+- weak: Claims to read traits accurately from a photo.
+rel: personality-types, person-situation, self-awareness, nature-nurture
+refs: mccrae-costa-1987, soto-2019, roberts-2006, donnellan-2006
+
+# personality-types | Personality Types and Their Problems | personality, human | 1 | contested
+sum: Type systems such as the MBTI, and popular ones like the Enneagram, feel accurate and are fun to discuss. They have weaker scientific support than trait models because people don't fall into neat boxes.
+def: A type system sorts people into categories. A trait system places them on scales. The MBTI gives four letters based on Jung's ideas, developed by Katharine Briggs and Isabel Briggs Myers.
+bg: David Pittenger's review found that a substantial share of people get a different type when they retake the MBTI after a few weeks. Scores tend to cluster near the middle and not in two separate groups, so a small change flips the letter.
+brain: Being told who you are is rewarding, and vague descriptions feel personal. This is known as the Barnum effect.
+mech:
+- Categorisation: Boxes are easier to remember than scales.
+- Identity: A type gives language and belonging.
+- Confirmation: You notice moments that fit.
+- Flattery: Most descriptions are kind.
+why: People want to understand themselves and predict others. A short label promises both.
+ex:
+- A dating profile that says "INFJ only".
+- A team that finally discusses how they like to work, thanks to coloured cards.
+- "I can't do paperwork, I'm a Perceiver."
+daily:
+- Workshops
+- Social media quizzes
+- Horoscopes
+signs:
+- The description would suit most people
+- Nobody is told anything unpleasant
+- Results differ from last year
+- The type is used to excuse behaviour
+myth:
+- Introverts and extraverts are two kinds of people => Most people are in between.
+- If it feels accurate, it's valid => Horoscopes feel accurate too.
+- Type tests are worthless => They can start a useful conversation. They shouldn't guide selection.
+use:
+- Use a type result as a question: "Is this true of me at work?"
+- Prefer trait measures when accuracy matters.
+- Ask colleagues how they like to be contacted, and skip the letters.
+ethics: The publisher of the MBTI itself says it should not be used for hiring. Labels can limit what people try.
+ev:
+- weak: Clear-cut personality types.
+- mixed: MBTI dimensions overlap partly with four of the Big Five.
+- solid: People rate vague descriptions as accurate.
+rel: big-five, barnum-effect, person-situation, confirmation-bias
+refs: pittenger-2005, forer-1949, mccrae-costa-1987
+
+# person-situation | Personality or Situation? | personality, social, behavioral | 2 | solid
+sum: Do people behave as they do because of who they are or where they are? Both. Situations explain a lot about one moment, and traits explain a lot about patterns over time.
+def: The debate was started by Walter Mischel's 1968 argument that traits predicted single behaviours weakly. It ended in broad agreement that both matter and interact.
+bg: Fleeson recorded people's behaviour several times a day and found the typical person acted across nearly the whole range of a trait within two weeks. Yet each person's average was very stable from one week to the next.
+brain: Mood, roles, hunger and other people's behaviour change what we do. Traits influence how we respond, and also which situations we choose.
+mech:
+- Aggregation: One act is noisy and an average is informative.
+- Strong situations: Funerals and red lights make everyone similar.
+- Selection: Extraverts choose parties.
+- If-then patterns: "Relaxed, except when criticised in public."
+why: An animal needs to be flexible and also predictable enough for others to cooperate with.
+ex:
+- A strict teacher who is chaotic at home.
+- An honest person who pays for the bus only when there's an inspector.
+- A shy child who leads the game with younger cousins.
+daily:
+- Judging a colleague on their worst day
+- New jobs
+- Holidays with friends
+signs:
+- Ask what others do in the same situation
+- Ask what this person does in other situations
+- Look for the condition that changes them
+- Beware of one-word explanations
+myth:
+- Personality doesn't exist => Averages are stable and predict real outcomes.
+- Anyone would do the same => Situations are powerful, and people still differ.
+- Character shows in one big moment => It shows better in many small ones.
+use:
+- To change behaviour, change the situation first.
+- Before saying "he's lazy", look at his incentives and instructions.
+- Learn your own if-then patterns.
+ethics: Explaining harm by the situation shouldn't remove responsibility, and blaming character shouldn't excuse a bad system.
+ev:
+- solid: Behaviour varies within a person while averages remain stable.
+- solid: Situations and traits interact.
+- weak: "It's all situation" readings of the classic experiments.
+rel: big-five, social-chameleon, judging-others, authority-obedience
+refs: mischel-1968, fleeson-2001, ross-1977
+
+# emotional-intelligence | Emotional Intelligence | emotional-intelligence, self, human | 1 | mixed
+sum: Emotional intelligence is the ability to perceive, understand, use and manage emotion. The core skills are real and useful. Some famous claims about it are much larger than the evidence.
+def: Ability models treat it like other forms of intelligence, tested with problems. Mixed models add motivation, optimism and social skill, and so overlap with personality.
+bg: Peter Salovey and John Mayer defined it in 1990. Daniel Goleman's 1995 bestseller made it famous. Joseph and Newman's meta-analysis found that ability-based measures added only a little to predicting job performance beyond cognitive ability and personality, with more benefit in emotionally demanding jobs.
+brain: Different abilities rely on different systems, from recognising faces to controlling impulses. There's no separate EQ region.
+mech:
+- Perceive: Notice feelings in yourself and others.
+- Understand: Know what leads to what, and how feelings mix.
+- Use: Choose moods that suit a task.
+- Manage: Influence feelings kindly and effectively.
+why: Group life depends on predicting and adjusting to others' feelings.
+ex:
+- A nurse who notices that a joking patient is frightened.
+- A manager who moves a hard talk from Friday evening to Monday morning.
+- Someone who says "I'm not angry with you, I'm hungry."
+daily:
+- Family dinners
+- Feedback
+- Messages that could be read two ways
+signs:
+- A wide vocabulary for feelings
+- Curiosity when others are upset
+- Quick repair after mistakes
+- Reading the room and changing plan
+myth:
+- EQ matters more than IQ => The evidence doesn't support that as a general statement.
+- It means being nice => It can be used to comfort or to manipulate.
+- You either have it or you don't => Training studies show moderate gains.
+use:
+- Swap "fine" and "bad" for precise words.
+- Ask "What makes you feel that?" and wait.
+- After a conflict, write what each person was probably feeling.
+ethics: Skill without concern for others is only influence. Workplaces shouldn't demand cheerful faces and call it intelligence.
+ev:
+- solid: Emotional abilities differ between people and can be measured to a degree.
+- mixed: How much it predicts success.
+- weak: "EQ explains 80% of success."
+rel: empathy, emotional-regulation, self-awareness, emotional-maturity
+refs: salovey-mayer-1990, joseph-newman-2010
+
+# empathy | Empathy | emotional-intelligence, social, human | 1 | solid
+sum: Empathy includes feeling with someone, understanding their view and caring about what happens to them. The three can come apart, and each has its limits.
+def: Affective empathy is sharing a feeling. Cognitive empathy is working out what someone thinks or feels. Compassion, or empathic concern, is wanting to help.
+bg: Decety and Jackson described empathy as several cooperating processes. Paul Bloom argues in Against Empathy that sharing feelings is biased toward people who are close, attractive and similar, and that reasoned compassion is a better moral guide.
+brain: Seeing someone in pain engages parts of the network involved in our own emotional response to pain. Perspective-taking uses different regions, including the temporoparietal junction.
+mech:
+- Resonance: Catching a feeling.
+- Perspective: Imagining their position.
+- Self and other: Knowing it's their pain, not yours.
+- Motivation: We can turn empathy up or down.
+why: Caring for infants and cooperating with allies both depend on it.
+ex:
+- Wincing when someone hits their thumb.
+- A salesperson who understands your worry and uses it.
+- A volunteer who burns out by carrying every story home.
+daily:
+- Listening to a friend
+- Reading novels
+- Customer complaints
+signs:
+- They ask before they assume
+- They stay when it's uncomfortable
+- They don't bring the story back to themselves
+- They remember to ask next week
+myth:
+- Put yourself in their shoes and you'll know => We often imagine ourselves, not them. Asking is more accurate.
+- Autistic people lack empathy => Research shows a more complex picture, including misunderstanding in both directions.
+- More empathy is always better => It can exhaust you or favour your own side.
+use:
+- Say what you understood, then ask "Is that right?"
+- Offer presence before solutions.
+- In caring work, aim for compassion with recovery time.
+ethics: Notice who doesn't receive your empathy, and use fairness to correct it.
+ev:
+- solid: Emotional and cognitive empathy are separable.
+- mixed: Whether training creates lasting change.
+- weak: Mirror neurons as the full explanation.
+rel: emotional-intelligence, imitation, judging-others, psychopathy
+refs: decety-jackson-2004, bloom-2016
+
+# classical-conditioning | Classical Conditioning | behavioral, neuroscience | 1 | solid
+sum: Classical conditioning is learning that one thing predicts another. It explains why a sound, smell or place can bring hunger, comfort or fear before you've had time to think.
+def: A neutral cue, repeatedly followed by something meaningful, begins to produce a response by itself.
+bg: Ivan Pavlov noticed it while studying digestion in dogs. Robert Rescorla later showed that simple pairing isn't enough: the cue must give information about what will happen.
+brain: Fear conditioning relies on the amygdala, and learned eye-blink timing on the cerebellum. Prediction errors drive learning in both cases.
+mech:
+- Acquisition: The cue becomes a signal.
+- Generalisation: Similar cues work as well.
+- Extinction: The cue without the event weakens the response.
+- Spontaneous recovery: It may return after a break.
+why: Predicting food or danger even a second early is a large advantage.
+ex:
+- Feeling hungry at the smell of a cinema.
+- Feeling sick at the food you ate before a stomach bug.
+- Tensing at a ringtone from an old job.
+daily:
+- Advertising with pleasant music
+- Dentists' waiting rooms
+- Songs from a past relationship
+signs:
+- The reaction comes before a thought
+- It's linked to one cue
+- It seems out of proportion to the present
+- It fades with repeated safe experience
+myth:
+- Pavlov always used a bell => He used several signals, including metronomes and buzzers.
+- It only applies to animals => It affects human emotion, immunity research and advertising.
+- Conditioning is automatic pairing => What matters is what the cue predicts.
+use:
+- Keep your bed for sleep, so that it signals sleep.
+- Weaken a fear by meeting the cue safely, many times.
+- Notice what an advert is pairing with its product.
+ethics: Early experiments, such as the one on "Little Albert", caused fear in a child and would be prohibited now.
+ev:
+- solid: The basic laws of conditioning.
+- solid: Extinction creates new learning and doesn't erase the old.
+- mixed: Size of conditioning effects in advertising.
+rel: fear-and-threat, operant-conditioning, habit-formation, priming
+refs: rescorla-1988, ledoux-pine-2016
+
+# operant-conditioning | Reinforcement and Punishment | behavioral, human | 1 | solid
+sum: Behaviour that brings good results tends to be repeated, and behaviour that brings bad results tends to fade. Timing, consistency and what counts as "good" matter more than intention.
+def: Reinforcement increases a behaviour, by adding something pleasant (positive) or removing something unpleasant (negative). Punishment reduces it. "Positive" and "negative" mean adding and removing, not good and bad.
+bg: Edward Thorndike's law of effect came first, and B. F. Skinner developed the experimental analysis. Today it's used in teaching, behaviour therapy, animal training and app design.
+brain: Dopamine signals help to strengthen actions that lead to better results than expected.
+mech:
+- Immediate consequence: Sooner is stronger.
+- Shaping: Reward steps toward the goal.
+- Schedule: Unpredictable rewards produce persistent behaviour.
+- Extinction burst: It often gets worse just before it fades.
+why: Repeating what works is the simplest form of intelligence.
+ex:
+- Buying sweets to stop a tantrum, and getting more tantrums.
+- Taking a painkiller, then taking it sooner next time.
+- A manager who only speaks to people when something's wrong.
+daily:
+- Parenting
+- Streaks in apps
+- Silence after good work
+signs:
+- Look at what happens straight after the behaviour
+- Ask who else is being trained
+- The stated rule and the rewarded behaviour differ
+- Behaviour returns when rewards are irregular
+myth:
+- Negative reinforcement means punishment => It means removing something unpleasant, which increases the behaviour.
+- Punishment teaches what to do => It teaches what to hide.
+- It reduces humans to rats => Thoughts and values also guide us. Consequences still matter.
+use:
+- Praise the specific thing, soon.
+- Reward small progress and gradually ask for more.
+- To stop a behaviour, remove its reward and offer an alternative.
+ethics: Changing people's behaviour without their agreement needs strong justification. Harsh punishment is linked with worse outcomes for children.
+ev:
+- solid: Reinforcement shapes behaviour across species.
+- solid: Physical punishment is associated with poorer outcomes for children.
+- mixed: When rewards reduce intrinsic interest.
+rel: intermittent-reinforcement, habit-formation, attention-seeking, motivation
+refs: skinner-1953, ferster-skinner-1957, deci-1999
+
+# intermittent-reinforcement | Hot and Cold: Intermittent Reinforcement | mind-games, behavioral, dark, relationships | 2 | solid
+sum: When warmth arrives unpredictably, people often pursue it harder than when it's reliable. This helps to explain why inconsistent relationships can feel so compelling.
+def: In learning research, intermittent reinforcement means rewarding only some responses. In relationships it describes alternating affection and coldness, including "breadcrumbing": just enough contact to keep someone waiting.
+bg: Ferster and Skinner found that variable schedules produce steady responding that is slow to extinguish. Dutton and Painter proposed that alternating mistreatment and kindness, together with an imbalance of power, strengthens attachment to an abusive partner. Applying animal schedules directly to love is an analogy, though a helpful one.
+brain: Unpredictable rewards maintain prediction signals, so anticipation remains high. Relief after distress adds to the reward.
+mech:
+- Uncertainty: "Maybe this time" keeps you trying.
+- Contrast: Ordinary kindness feels extraordinary.
+- Persistence: Occasional success teaches you not to stop.
+- Self-blame: You search for what you did right last time.
+why: Foragers who gave up after one empty bush starved. Persistence paid, on average.
+ex:
+- Three weeks of silence, then "thinking of you" at midnight.
+- A boss who humiliates you on Monday and praises you on Thursday.
+- A slot machine that nearly paid.
+daily:
+- Dating apps
+- Unpredictable parents
+- Loot boxes in games
+signs:
+- You think more about them on bad weeks
+- You explain away the cold and live for the warm
+- You're proud of "earning" a reply
+- Calm people seem boring
+scene: Jai replies in seconds for four days, then disappears. Lakshmi rereads his messages to find her mistake. When he returns with a voice note and a joke, the relief is enormous. She tells a friend, "When it's good, it's amazing." The friend asks how often it's good.
+harm: Attention narrows to one person, self-worth begins to depend on their mood and consistent people get overlooked.
+respond:
+- Judge the average, not the best day. Mark warm and cold days on a calendar for a month.
+- Say what you need once: "I'd like regular contact. Does that work for you?"
+- If it doesn't change, step back completely, because occasional contact restarts the cycle.
+- Expect the urge to be strongest just after you stop.
+notthis: Everyone has busy weeks and moods. Someone inconsistent because of work, illness or depression will generally explain and care about the effect.
+myth:
+- Chemistry is anxiety => Sometimes excitement is just excitement. Look at whether you feel safe.
+- They're doing it on purpose => Some are. Many are ambivalent.
+- If you were enough they'd be consistent => Consistency describes them.
+use:
+- Be predictable with children, teams and partners.
+- Remove notification badges from apps that pull you in.
+- Learn to notice calm interest as interest.
+ethics: Deliberately running hot and cold to increase someone's attachment is manipulation, however often it's sold as dating advice.
+ev:
+- solid: Variable schedules create persistent behaviour.
+- mixed: Direct application to human relationships.
+- weak: "Trauma bond" for any intense relationship.
+rel: reward-systems, love-bombing, emotional-dependency, operant-conditioning
+refs: ferster-skinner-1957, dutton-painter-1993, schultz-1997
+
+# passive-aggression | Passive Aggression | mind-games, relationships, manipulation | 1 | mixed
+sum: Passive aggression expresses anger indirectly: delay, sarcasm, "forgetting" or a pleasant yes that means no. It usually shows that open disagreement feels unsafe or forbidden.
+def: The hostility can be denied, which is the point. It is no longer listed as a personality disorder in DSM, and is better seen as a behaviour anyone may use.
+bg: The term was used by the US military in the 1940s to describe soldiers who resisted orders through inefficiency. Later attempts to define it as a disorder were criticised for weak evidence.
+brain: Anger that's held back doesn't disappear. The body can remain aroused while the words are polite, which is why others sense something is wrong.
+mech:
+- Deniability: "I was only joking."
+- Low-risk revenge: The cost lands without a confrontation.
+- Unspoken rule: "They should know."
+- Reward: The other person apologises or does the job.
+why: Where anger was punished, or where rank makes disagreement dangerous, indirect resistance may be the only kind available.
+ex:
+- "No, it's fine. I'll do it. Like always."
+- Loading the dishwasher very loudly.
+- "Per my last email."
+daily:
+- Shared kitchens
+- Work chat
+- In-laws
+signs:
+- Agreement followed by delay
+- Compliments with a hook
+- Sighs and slammed doors
+- "I'm not angry"
+myth:
+- It's harmless => It erodes trust because nothing can be settled.
+- Only cowards do it => People with little power often have good reasons to be careful.
+- Respond in kind => This starts a silent war.
+use:
+- Name the contradiction kindly: "You said yes, but I sense you'd rather not. Honestly, which is it?"
+- Make a straight no welcome.
+- If it's you: "I'm annoyed about something and want to say it properly."
+ethics: Quiet, late or literal people are easily misread. Ask before you accuse.
+ev:
+- mixed: Usefulness as a trait or disorder.
+- solid: Unresolved hostility harms relationships.
+- weak: Lists of passive-aggressive phrases as proof of intent.
+rel: silent-treatment, guilt-tripping, communication-patterns, conflict-resolution
+refs: hopwood-wright-2012, gottman-1999
+
+# self-awareness | Self-Awareness | self, emotional-intelligence, personality | 1 | solid
+sum: Self-awareness means seeing your feelings, values and effect on others with reasonable accuracy. Thinking about yourself more doesn't guarantee it. Feedback and better questions do more.
+def: Internal self-awareness is knowing your own states and values. External self-awareness is knowing how others see you. The two are only loosely related.
+bg: Wilson and Dunn reviewed the limits of introspection: much of what drives us isn't directly visible. Vazire found that friends judge observable traits, such as talkativeness, better than we do, while we judge inner traits, such as anxiety, better. Eurich reported that most people think they're self-aware and far fewer meet her criteria.
+brain: Self-reflection engages medial prefrontal and other midline regions. The same network is active during rumination, so activity is not the same as insight.
+mech:
+- Blind spots: Some of our behaviour is visible only from outside.
+- Motivated views: We protect a flattering picture.
+- Asking why: Often produces convincing stories.
+- Asking what: Produces usable information.
+why: Modelling ourselves helps with planning and cooperation. Perfect accuracy wasn't necessary, and slight optimism may help.
+ex:
+- Hearing your recorded voice.
+- Learning that your "quick questions" frighten the team.
+- Noticing that you get critical when you're tired.
+daily:
+- Appraisals
+- Arguments
+- Choosing work and partners
+signs:
+- You can name a weakness that isn't a disguised strength
+- Feedback surprises you less over time
+- You can predict your reactions
+- You notice feelings early
+myth:
+- More introspection means more insight => Unstructured introspection can turn into rumination.
+- I know myself best => In some areas, yes.
+- Self-aware people don't have blind spots => They know they do.
+use:
+- Ask one person "What's one thing I do that makes your work harder?"
+- Replace "Why am I like this?" with "What do I feel, what happened, what do I need?"
+- Write predictions about yourself and check them.
+ethics: Self-knowledge should lead to better behaviour toward others and not only a more interesting self-description.
+ev:
+- solid: Introspection has limits, and others see some things better.
+- mixed: Exact number of self-aware people.
+- weak: Tests claiming to reveal your true self.
+rel: big-five, emotional-intelligence, barnum-effect, defensiveness
+refs: wilson-dunn-2004, vazire-2010, eurich-2017
+reflect: Write three words you'd use for yourself. Ask two people for three words each. Which differences interest you?
+
+# growth-mindset | Growth Mindset | self, human | 1 | contested
+sum: A growth mindset is believing that abilities can develop. The idea is encouraging and partly supported, but average effects on school results are small, and slogans alone don't help.
+def: Carol Dweck contrasts it with a fixed mindset, which sees ability as set. Most people hold a mixture and vary by subject.
+bg: A 2018 meta-analysis by Sisk and colleagues found weak overall links with achievement. A large, pre-registered US study by Yeager and colleagues in 2019 found that a short online programme slightly improved grades among lower-achieving pupils, particularly in supportive schools.
+brain: Learning does change the brain. This supports the general claim, though not the promise that anyone can do anything.
+mech:
+- Interpreting setbacks: "Not yet" instead of "not me".
+- Choosing challenge: Harder tasks offer more learning.
+- Strategy: Effort in a new way, not only more effort.
+- Context: Teachers and systems must allow retrying.
+why: How we explain failure influences whether trying again seems sensible.
+ex:
+- "I'm bad at maths" becoming "I haven't learned this step".
+- A coach who praises the choice and not the talent.
+- A poster about growth in a class where retakes aren't allowed.
+daily:
+- Homework
+- Career changes
+- Learning technology late in life
+signs:
+- Questions about how, after failure
+- Interest in others' methods
+- Hiding mistakes, which suggests the opposite
+- Praise for being "gifted"
+myth:
+- Believe and you'll achieve => Belief helps when methods and support are there.
+- Praise effort, whatever happens => Praise effective strategies and progress.
+- Talent doesn't exist => It does. Practice still matters for everyone.
+use:
+- After failure, ask "What will I do differently?"
+- Give feedback with a next step and time to use it.
+- Say "yet", then teach.
+ethics: Telling people that success is a matter of attitude can hide poverty, prejudice and bad teaching.
+ev:
+- mixed: Small average benefits, larger for some groups.
+- solid: Abilities improve with good practice and teaching.
+- weak: Large, general effects from short courses.
+rel: neuroplasticity, motivation, self-compassion, habit-formation
+refs: dweck-2006, yeager-2019, sisk-2018
+
+# self-compassion | Self-Compassion | self, emotional-intelligence | 1 | solid
+sum: Self-compassion means treating yourself in failure as you'd treat a good friend. Contrary to popular fear, it's linked with more responsibility and persistence, not less.
+def: Kristin Neff describes three parts: kindness instead of harsh judgement, common humanity instead of isolation, and mindfulness instead of drowning in the feeling.
+bg: Neff published the scale in 2003. Many studies link it with lower anxiety and depression, and training programmes show moderate improvements. Much of the evidence relies on self-report, and some researchers think the scale also measures a lack of neuroticism.
+brain: Kind self-talk may calm threat responses. Direct evidence is limited, and claims about switching on a "care system" are partly metaphor.
+mech:
+- Lower threat: Mistakes can be looked at.
+- Perspective: "Other people struggle with this."
+- Stable worth: Self-esteem based less on comparison.
+- Repair: Energy goes to the next step.
+why: Harsh self-criticism may be an attempt to avoid punishment by getting in first.
+ex:
+- "That was hard, and I handled part of it badly. What now?"
+- An athlete who reviews a loss without insulting herself.
+- Putting a hand on your chest before a difficult call.
+daily:
+- Exams, parenting and dieting
+- Mirrors
+- Late-night replays of conversations
+signs:
+- Your inner voice uses words you'd say to a friend
+- You can admit fault quickly
+- You ask for help earlier
+- A bad day stays a day
+myth:
+- It's self-pity => Self-pity says "only me". This says "me too".
+- It makes you lazy => Studies suggest people are more willing to improve after failure.
+- It means letting yourself off => You can be kind and still responsible.
+use:
+- Write to yourself as a friend would, about one mistake.
+- Swap "What's wrong with me?" for "What do I need?"
+- Practise in small moments first.
+ethics: If your inner voice is relentlessly cruel or tells you to harm yourself, please talk to a doctor, therapist or someone you trust. You don't need to earn that help.
+ev:
+- solid: Links with better wellbeing.
+- mixed: Long-term effects of training and how it differs from related traits.
+- weak: Claims about specific hormones.
+rel: validation-seeking, rejection, emotional-regulation, self-awareness
+refs: neff-2003, tangney-2007
+
+# human-needs | Human Needs | human, self | 1 | mixed
+sum: People share basic needs: safety, sustenance, connection, competence, autonomy and respect. Maslow's famous pyramid captured much of this, but the fixed order of steps isn't well supported.
+def: A need is something whose lack harms people, whatever their culture or wishes. That is different from a want.
+bg: Abraham Maslow set out his hierarchy in 1943. He never drew it as a pyramid. Tay and Diener's study of people in 123 countries found that need fulfilment was linked to wellbeing everywhere, and that people benefited from social and respect needs even when basic ones weren't fully met.
+brain: Deprivation focuses attention. Hungry, lonely or frightened people think about food, people or safety.
+mech:
+- Deficit: Lack creates urgency.
+- Satisfaction: Meeting several needs works best.
+- Substitution: Unmet needs may be pursued indirectly.
+- Culture: Needs are shared, and ways of meeting them differ.
+why: These needs track conditions in which humans survived and raised children.
+ex:
+- Refugees who organise a school in a camp.
+- A wealthy man with nobody to call.
+- A teenager who joins a gang for respect and belonging.
+daily:
+- Conflicts about chores that are really about fairness
+- Buying things when lonely
+- Choosing a job
+signs:
+- Ask what a behaviour gives the person
+- Look for strong reactions to small events
+- Notice what they protect
+- Notice what they envy
+myth:
+- Needs must be met in order => People create art, love and faith in the worst conditions.
+- Maslow drew the pyramid => Others did.
+- Self-actualisation is the goal for everybody => It reflects particular cultural ideas.
+use:
+- When someone is difficult, guess the need and ask.
+- Check your week: safety, connection, competence, choice.
+- As a leader, fix basics before slogans.
+ethics: Understanding needs can support people or exploit them. Cults and scams begin by meeting a real one.
+ev:
+- solid: Need satisfaction is associated with wellbeing across cultures.
+- weak: The strict hierarchy.
+- mixed: Which list of needs is complete.
+rel: motivation, validation-seeking, emotional-attachment, status-seeking
+refs: maslow-1943, tay-diener-2011, ryan-deci-2000
+
+# nature-nurture | Nature and Nurture | human, neuroscience, personality | 2 | solid
+sum: Genes and environments don't compete; they work through each other. Nearly every psychological trait shows both influences, and neither one is destiny.
+def: Heritability is the share of variation between people in a certain population that's associated with genetic differences. It says nothing about how much of one person is genetic, or whether a trait can change.
+bg: Polderman's 2015 analysis combined fifty years of twin studies covering more than 14 million twin pairs, and found an average heritability of 49% across traits. Most traits involve thousands of genetic variants with tiny effects.
+brain: Genes guide development, and experience shapes connections. Stress, nutrition, language and learning all leave traces.
+mech:
+- Interaction: The same event affects people differently.
+- Correlation: Children receive genes and homes from the same parents, and choose settings that suit them.
+- Many small causes: There's rarely a gene "for" a behaviour.
+- Chance: Development includes randomness.
+why: Flexible development lets one genome cope with many environments.
+ex:
+- Height is highly heritable, and average height rose with better food.
+- Twins raised together who are very different.
+- A musical family with instruments in every room.
+daily:
+- "She gets that from you"
+- School results
+- Family illness
+signs:
+- Single-cause stories are nearly always incomplete
+- Ask "compared with whom?"
+- Heritable doesn't mean unchangeable
+- Environmental doesn't mean easily changed
+myth:
+- Half of your personality comes from genes => Heritability describes populations, not you.
+- There is a gene for aggression => Single-gene stories, such as the "warrior gene", are oversimplified.
+- Parents control how children turn out => They matter, along with genes, peers and luck.
+use:
+- Replace blame with "What helps, given who they are?"
+- Learn your family health history and tell your doctor.
+- Change environments, which are the part we can alter.
+ethics: Genetic claims have been used to justify eugenics and racism. Differences between groups can't be explained by heritability within them.
+ev:
+- solid: Nearly all measured traits show genetic and environmental influence.
+- mixed: How specific environments have their effects.
+- weak: Predicting an individual's character from DNA.
+rel: big-five, neuroplasticity, psychopathy, person-situation
+refs: polderman-2015, sapolsky-2017, henrich-2010
+
+# cognitive-dissonance | Cognitive Dissonance | cognitive, human, biases | 2 | mixed
+sum: When our actions and beliefs clash, we feel tension and often change the belief. That is why people defend choices they'd have criticised a week earlier.
+def: Dissonance is the discomfort of holding inconsistent thoughts, especially about ourselves. We can reduce it by changing the behaviour, changing the belief or adding an excuse.
+bg: Leon Festinger studied a group whose predicted end of the world didn't come, and saw some members become more committed. In 1959 he and Carlsmith found that people paid $1 to call a dull task fun later liked it more than people paid $20. A 2024 replication across 39 laboratories, using a related essay-writing method, did not find the difference that the theory expects between people who felt free to choose and people who didn't.
+brain: Studies connect inconsistency with regions that detect conflict. The feeling is mildly unpleasant and motivating.
+mech:
+- Self-image: "I'm sensible, so it must have been a good purchase."
+- Effort justification: Hard entry makes a group seem better.
+- Spreading alternatives: The chosen option improves after choosing.
+- Minimal pressure: Small rewards change attitudes more than big ones.
+why: Coherent people act decisively and look trustworthy. Constant self-doubt is expensive.
+ex:
+- A smoker who says "My grandfather smoked until ninety".
+- Defending a phone brand after spending a month's salary.
+- Being kinder to someone after you've helped them.
+daily:
+- After big purchases
+- Changing political parties
+- Diets
+signs:
+- New reasons appear after the decision
+- Irritation at neutral questions
+- "Everyone does it"
+- Critics are attacked, not answered
+myth:
+- Dissonance means hypocrisy => Everybody feels it. Hypocrisy is one way to handle it.
+- Facts resolve it => Facts may increase it. People need a way to change without humiliation.
+- It is always bad => It can push us to live closer to our values.
+use:
+- Say "I made the best choice I could with what I knew."
+- Let others change their minds without a victory lap.
+- Ask what you'd advise a friend in this position.
+ethics: Getting people to act publicly against their values in order to change them is a known tactic of coercive groups.
+ev:
+- solid: People justify effort and choices after the fact.
+- mixed: Strength of some classic laboratory paradigms.
+- weak: That failed prophecies always strengthen belief.
+rel: commitment-consistency, confirmation-bias, defensiveness, avoiding-accountability
+refs: festinger-1957, tavris-aronson-2007, vaidis-2024
+
+# barnum-effect | The Barnum Effect | biases, personality, mind-games | 1 | solid
+sum: People accept vague, general descriptions as uniquely accurate about themselves. It is a large part of why horoscopes, cold readings and weak personality tests feel so convincing.
+def: Also called the Forer effect. The statements are true of nearly everyone, often flattering, and offered as personal.
+bg: In 1948 Bertram Forer gave students a "personal" personality profile and asked for an accuracy rating. The average was above 4 out of 5. Every student had received the same text, assembled largely from an astrology book.
+brain: We search memory for matches, and any life contains enough examples to find some.
+mech:
+- Double-headed statements: "Sometimes outgoing, at other times reserved."
+- Personalisation: "Based on your answers."
+- Flattery: Pleasant claims are examined less.
+- Authority: A test, title or algorithm adds weight.
+why: We're skilled at finding meaning, and being understood feels good.
+ex:
+- "You have a great need for others to like you."
+- A cold reader who mentions "someone with a J".
+- Year-end app summaries of your "listening personality".
+daily:
+- Horoscopes
+- Online quizzes
+- Some coaching sessions
+signs:
+- It would fit your neighbour as well
+- It contains its own opposite
+- It can't be wrong
+- It was free, and then there's a paid version
+myth:
+- Only gullible people fall for it => Psychology students did.
+- If it feels accurate, the method works => Feeling is not a test.
+- All personality feedback is Barnum => Good tests make specific claims that could be false.
+use:
+- Swap test: read someone else's result and see whether it fits.
+- Ask what result would have shown the method was wrong.
+- Look for one unflattering, specific statement.
+ethics: Readers who know the trick and sell certainty to grieving people cause real harm.
+ev:
+- solid: The effect has been repeated many times.
+- solid: Flattery and personalisation increase it.
+- weak: That it explains every report of insight.
+rel: personality-types, confirmation-bias, self-awareness, deceptive-persuasion
+refs: forer-1949, lilienfeld-2010

@@ -20,5 +20,6 @@
   {"id": "offer-ready", "name": "Offer Ready", "file": "Offer-Ready", "appId": "io.github.nitesh123nits.offerready", "glyph": "OR", "c1": "#8b8cff", "c2": "#0c0d10", "platforms": ["android"], "nativeHttp": true},
   {"id": "mobile-mastery", "name": "Mobile Mastery", "file": "Mobile-Mastery", "appId": "io.github.nitesh123nits.mobilemastery", "glyph": "MM", "c1": "#2563eb", "c2": "#0d1522", "platforms": ["android"]},
   {"id": "kamai", "name": "Kamai", "file": "Kamai", "appId": "io.github.nitesh123nits.kamai", "glyph": "₹", "c1": "#ffc61a", "c2": "#16140d", "platforms": ["android"]},
-  {"id": "muftpedia", "name": "Muftpedia", "file": "Muftpedia", "appId": "io.github.nitesh123nits.muftpedia", "glyph": "m", "c1": "#1b2cff", "c2": "#1b2cff", "platforms": ["android"], "nativeHttp": true}
+  {"id": "muftpedia", "name": "Muftpedia", "file": "Muftpedia", "appId": "io.github.nitesh123nits.muftpedia", "glyph": "m", "c1": "#1b2cff", "c2": "#1b2cff", "platforms": ["android"], "nativeHttp": true},
+  {"id": "penumbra", "name": "Penumbra", "file": "Penumbra", "appId": "io.github.nitesh123nits.penumbra", "glyph": "P", "c1": "#dcb66c", "c2": "#080a13", "platforms": ["android"]}
 ]
