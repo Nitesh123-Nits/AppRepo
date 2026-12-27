@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { AutoProcessor, AutoTokenizer, CLIPVisionModelWithProjection, CLIPTextModelWithProjection, RawImage } from '@huggingface/transformers';
 import { collect } from './collect.mjs';
-import { image, pool } from './net.mjs';
+import { image, kept, pool } from './net.mjs';
 const Core = createRequire(import.meta.url)('../js/core.js');
 
 const out = process.argv[2] || 'index'; mkdirSync(out, { recursive: true });
@@ -25,16 +25,17 @@ const prompts = i => ({
   product: [`a photo of ${i.words}`, `a product photo of ${i.words}`],
 }[i.kind]);
 
-console.log('Collecting'); const items = await collect();
+console.log('Collecting'); const items = await kept('entries-v2', collect); // change the name after editing collect.mjs or products.txt
 const count = {}; for (const i of items) count[i.kind] = (count[i.kind] || 0) + 1; console.log('Collected', count);
 console.log('Downloading pictures');
-let n = 0; const bufs = await pool(items, 5, async i => { const b = await image(i.img); if (++n % 500 === 0) console.log(`  ${n}`); return b; });
+let n = 0; const bufs = new Map(), fetchAll = (list, size) => pool(list, size, async i => { bufs.set(i, await image(i.img)); if (++n % 500 === 0) console.log(`  ${n}`); });
+await Promise.all([fetchAll(items.filter(i => i.kind === 'plant'), 4), fetchAll(items.filter(i => i.kind !== 'plant'), 3)]); // two hosts, two lanes
 console.log('Embedding');
 const keep = [], imgVecs = [], txtVecs = [];
 for (let k = 0; k < items.length; k++) {
   if (k % 500 === 0) console.log(`  ${k}`);
-  if (!bufs[k]) continue;
-  try { const v = await embedImage(bufs[k]); if (!v.every(Number.isFinite)) throw new Error('bad vector'); const t = await embedText(prompts(items[k])); keep.push(items[k]); imgVecs.push(v); txtVecs.push(t); } catch (e) { console.log(`  skipped ${items[k].name}: ${e.message}`); }
+  if (!bufs.has(items[k])) continue;
+  try { const v = await embedImage(bufs.get(items[k])); if (!v.every(Number.isFinite)) throw new Error('bad vector'); const t = await embedText(prompts(items[k])); keep.push(items[k]); imgVecs.push(v); txtVecs.push(t); } catch (e) { console.log(`  skipped ${items[k].name}: ${e.message}`); }
 }
 const N = keep.length, bin = new Int8Array(2 * N * DIM);
 imgVecs.forEach((v, r) => bin.set(Core.quantize(v), r * DIM)); txtVecs.forEach((v, r) => bin.set(Core.quantize(v), (N + r) * DIM));

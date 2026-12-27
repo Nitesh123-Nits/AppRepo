@@ -19,17 +19,22 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 170
     env: { NAZAR_CACHE: '${{ github.workspace }}/.nazar-cache' }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: '24' }
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with: { path: .nazar-cache, key: 'nazar-pictures-${{ github.run_id }}', restore-keys: nazar-pictures- }
       - run: npm install --no-audit --no-fund
         working-directory: apps/nazar/tools
-      - run: node apps/nazar/tools/build-index.mjs apps/nazar/index
+      - id: build
+        run: timeout 145m node apps/nazar/tools/build-index.mjs apps/nazar/index
+      - name: Keep downloaded pictures for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with: { path: .nazar-cache, key: 'nazar-pictures-${{ github.run_id }}' }
       - name: Publish
         run: |
           AUTHOR=$(git log -1 --format=%an); MAIL=$(git log -1 --format=%ae)

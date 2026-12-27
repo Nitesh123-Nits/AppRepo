@@ -7,13 +7,13 @@ const sparql = q => json(`https://query.wikidata.org/sparql?format=json&query=${
 const fileOf = u => decodeURIComponent(u.split('/Special:FilePath/')[1]).replace(/_/g, ' ');
 // Wikidata class -> how many Wikipedias must cover an item for it to be famous enough.
 const PLACES = { Q570116: 28, Q23413: 25, Q12518: 28, Q1440300: 22, Q12280: 28, Q537127: 28, Q158555: 25, Q12570: 25, Q11303: 40, Q16560: 25, Q44539: 22, Q842402: 12, Q32815: 28, Q16970: 40, Q2977: 35, Q56242215: 35, Q1785071: 10, Q57831: 25, Q92026: 12, Q4989906: 28, Q179700: 28, Q839954: 35, Q33506: 40, Q207694: 40, Q8502: 60, Q23397: 60, Q34038: 25, Q46169: 40, Q8072: 50, Q162875: 20, Q12516: 28, Q180987: 14, Q120560: 40, Q483110: 45, Q174782: 28, Q39715: 28, Q44613: 35, Q22698: 35, Q697295: 25, Q317557: 40, Q160742: 40 };
-const ART = { Q3305213: 9, Q860861: 12, Q11060274: 9, Q93184: 12, Q22669139: 15, Q134194: 12, Q134307: 15 };
+const ART = { Q3305213: 12, Q860861: 12, Q11060274: 8, Q93184: 12, Q22669139: 15, Q134194: 12, Q134307: 15 };
 
 async function wikidata(classes, kind) {
   const found = new Map();
   await pool(Object.entries(classes), 2, async ([c, min]) => {
     const ask = (extra, m) => sparql(`SELECT ?i ?s ?p WHERE { ?i wdt:P31 wd:${c}; ${extra} wikibase:sitelinks ?s; wdt:P18 ?p. FILTER(?s >= ${m}) }`).catch(e => (console.log(`  ${c}: ${e.message.slice(0, 80)}`), []));
-    const rows = await ask('', min), india = kind === 'place' ? await ask('wdt:P17 wd:Q668;', Math.max(6, Math.floor(min / 3))) : [];
+    const rows = await ask('', min), india = kind === 'place' ? await ask('wdt:P17 wd:Q668;', Math.max(8, Math.floor(min / 3))) : [];
     for (const r of [...rows, ...india]) { const id = r.i.value.split('/').pop(); if (!found.has(id)) found.set(id, { id, s: +r.s.value, file: fileOf(r.p.value) }); }
     console.log(`  ${kind} ${c}: ${rows.length} + ${india.length}`);
   });
