@@ -1,0 +1,367 @@
+# attachment-styles | Attachment Styles | relationships, human, personality | 1 | solid
+sum: Attachment styles describe how people tend to handle closeness, dependence and separation. They are tendencies on a scale, not fixed types, and they can change with experience.
+def: Adult attachment is measured on two dimensions. Anxiety is worry about being left. Avoidance is discomfort with closeness. Low on both is called secure. High on both is often called fearful or disorganised.
+bg: Ainsworth identified patterns in infants, and Hazan and Shaver applied them to adult love in 1987. Fraley's analysis found only moderate stability from infancy to adulthood. Researchers now mostly use dimensions and not boxes.
+brain: Anxious patterns involve stronger monitoring for signs of rejection. Avoidant patterns involve turning attention away from need, and studies of physiology suggest that stress may continue inside.
+mech:
+- Working models: Expectations about whether others will be there.
+- Hyperactivation: Protest, checking and pursuit.
+- Deactivation: Distance, busyness and self-reliance.
+- Pair dynamics: One pursues, the other retreats, and each confirms the other's fear.
+why: Children adapt to the care available. Strategies that made sense then are carried into places where they no longer fit.
+ex:
+- Reading a full stop as anger.
+- Feeling trapped the day after a wonderful weekend.
+- A steady partner who makes someone gradually less anxious.
+daily:
+- Slow replies
+- Saying goodbye at airports
+- Moving in together
+signs:
+- Anxious: reassurance helps for an hour
+- Avoidant: you list a partner's faults when they get close
+- Secure: you can ask, hear no and stay warm
+- Most people show some of each, depending on the partner
+myth:
+- Your style is set by age two => Relationships and therapy can shift it.
+- Avoidant people don't care => They often do, and signal it badly.
+- An anxious and avoidant pair is doomed => It's harder, and it improves when both can see the loop.
+use:
+- Name the pattern and not the person: "I'm getting anxious. Can you tell me when you'll call?"
+- If you withdraw, give a return time.
+- Choose people whose behaviour is consistent.
+ethics: Do not use styles as an excuse, "I'm avoidant, deal with it", or as a diagnosis of an ex.
+ev:
+- solid: Attachment anxiety and avoidance predict relationship behaviour.
+- mixed: How much childhood determines adult style.
+- weak: Online quizzes that give you one permanent type.
+rel: emotional-attachment, emotional-availability, fear-of-rejection, emotional-dependency
+refs: hazan-shaver-1987, mikulincer-shaver-2016, fraley-2002
+reflect: Think of your last worry about someone close. Did you move towards, away, or against? What did you need, and how could you have asked for it?
+
+# emotional-intimacy | Emotional Intimacy | relationships, emotional-intelligence | 1 | solid
+sum: Emotional intimacy grows when one person shares something real and the other responds with understanding and care. Responsiveness matters as much as openness.
+def: It is the sense of being known, accepted and valued. It can exist without romance or sex, and either can exist without it.
+bg: Reis and Shaver described intimacy as a process: disclosure, response, feeling understood. Aron's 1997 study had pairs of strangers answer increasingly personal questions for 45 minutes and report more closeness than those who made small talk. The aim was closeness, not falling in love, whatever the headlines said.
+brain: Feeling understood lowers stress and is rewarding. A supportive partner's presence, even holding hands, can reduce reactions to threat in some studies.
+mech:
+- Gradual disclosure: Each step invites the next.
+- Reciprocity: Openness on both sides.
+- Responsiveness: "I see why that mattered."
+- Shared meaning: Jokes, rituals and stories.
+why: Allies who know your real situation can help better than those who know your image.
+ex:
+- Saying "I was jealous of you", and laughing about it together.
+- A silent drive that feels like company.
+- Two old friends who can tell from the first word.
+daily:
+- Conversations in the kitchen
+- Illness and failure
+- The quiet minutes before sleep
+signs:
+- You can share good news without shrinking it
+- You are curious and not just informed
+- Difficult topics can be raised
+- They remember what you said
+myth:
+- Intimacy means telling everything => Privacy and closeness go together.
+- It should happen naturally => It needs time and attention, especially after children.
+- Oversharing is intimacy => Without a response and some trust it can overwhelm.
+use:
+- Ask one question deeper: "What was that like?"
+- Respond before you advise.
+- Spend ten minutes a day on something other than logistics.
+ethics: Someone's disclosure is a loan. Don't repeat it or bring it out in an argument.
+ev:
+- solid: Perceived responsiveness predicts intimacy and wellbeing.
+- mixed: How long closeness created in laboratories lasts.
+- weak: 36 questions that make anyone fall in love.
+rel: trust-formation, communication-patterns, love-bonding, friendship
+refs: reis-shaver-1988, aron-1997
+reflect: What is one true thing you haven't told someone close to you because it seemed too small? Tell them this week.
+
+# attraction | Attraction | relationships, human | 1 | solid
+sum: Attraction grows from proximity, familiarity, similarity, appearance and the sense that someone likes us back. What people say they want predicts their real choices less well than expected.
+def: It can be physical, emotional, intellectual or social. Attraction is a pull and not a decision, and it doesn't tell you whether someone is good for you.
+bg: Eastwick and Finkel found that people's stated preferences hardly predicted whom they liked after speed dating. Montoya's meta-analysis showed that perceived similarity matters more than actual similarity in existing relationships. Agreement on physical attractiveness exists and falls as people get to know each other.
+brain: Early attraction engages dopamine-rich reward regions and focused attention. Exciting situations may add to it when arousal is attributed to the person, though the size of that effect varies.
+mech:
+- Proximity: We meet those nearby.
+- Reciprocal liking: Being liked is attractive.
+- Similarity: Shared values and humour.
+- Setting and mood: We like people more when we meet them in pleasant surroundings.
+why: Attraction directs time toward possible partners. Evolutionary accounts explain some average patterns; culture and opportunity explain a lot too.
+ex:
+- Falling for a colleague you barely noticed in the first month.
+- A perfect profile and no spark.
+- Someone more attractive after they helped a stranger.
+daily:
+- University, work and shared hobbies
+- Dating apps
+- Weddings
+signs:
+- You remember small details
+- You find reasons to be nearby
+- Time goes quickly
+- You overlook things you'd normally notice
+myth:
+- Opposites attract => Similarity is much better supported.
+- Pheromones make people irresistible => No human sex pheromone has been established.
+- You know your type => Choices in person often disagree.
+use:
+- Join something that meets weekly.
+- Show interest clearly and accept the answer.
+- Wait for ordinary days before you judge compatibility.
+ethics: Tricks that create attraction through insecurity or pressure are manipulation. Interest needs to be welcome.
+ev:
+- solid: Proximity, reciprocity and similarity.
+- mixed: Sex differences in actual partner choice.
+- weak: Pheromone products and opening lines.
+rel: mere-exposure, attraction-to-confidence, love-bonding, attachment-styles
+refs: eastwick-finkel-2008, montoya-2008, zajonc-1968
+
+# love-bonding | Love and Bonding | relationships, neuroscience, human | 1 | solid
+sum: Love is several systems working together: attraction, attachment and care. Early intensity usually settles, and what follows depends on trust, kindness and shared life.
+def: Robert Sternberg's triangular theory describes intimacy, passion and commitment. Many cultures and languages use separate words for different kinds of love.
+bg: Studies of long-term couples suggest a minority continue to report intense love after decades. Rusbult's investment model shows that commitment depends on satisfaction, alternatives and what has been invested, which explains why people stay when they're unhappy.
+brain: Early romantic love is associated with activity in reward regions. Long-term love shows overlap with regions linked with attachment. Oxytocin and vasopressin are important for pair bonding in voles, and human evidence is less clear.
+mech:
+- Idealisation: A slightly generous view of a partner often helps.
+- Interdependence: Goals and routines join.
+- Shared novelty: New experiences refresh interest.
+- Everyday kindness: Small acts outweigh grand gestures.
+why: Human children need long care. Bonds that keep adults cooperating improved survival, and love extends well beyond reproduction.
+ex:
+- Making tea the way they like without being asked.
+- A couple who still flirt at seventy.
+- Loving a brother you'd never choose as a friend.
+daily:
+- Shared meals and bills
+- Caring when someone is ill
+- Holidays and boredom
+signs:
+- Their wellbeing matters to you apart from what you get
+- You plan with "we"
+- You can be ordinary together
+- Affection returns after conflict
+myth:
+- Love is enough => Respect, timing and compatible lives matter as well.
+- Real love feels like the first month => It usually changes form.
+- There is one soulmate => Believing in destiny can make people give up at the first difficulty.
+use:
+- Try something new together each month.
+- Thank them for one specific thing a day.
+- Ask what makes them feel loved instead of guessing.
+ethics: "If you loved me you would" is pressure. Love doesn't require giving up safety or consent.
+ev:
+- solid: Commitment, trust and responsiveness predict lasting relationships.
+- mixed: Human effects of oxytocin.
+- weak: Five "love languages" as fixed types.
+rel: emotional-intimacy, emotional-attachment, attraction, relationship-patterns
+refs: sternberg-1986, rusbult-1998, gottman-1999
+reflect: Finish these: I feel most cared for when... They seem to feel most cared for when... Where do the lists differ?
+
+# emotional-availability | Emotional Availability | relationships, emotional-intelligence | 1 | mixed
+sum: Emotional availability is being able and willing to notice, share and respond to feelings. It varies with stress and life stage, so ask whether it's a season or a pattern.
+def: In research the term mostly describes caregivers' sensitivity to children. In everyday use it describes whether a partner can take part in emotional closeness.
+bg: Infant studies link caregiver sensitivity to attachment security, with modest effects. For adults, related ideas such as responsiveness and attachment avoidance have stronger evidence than availability itself.
+brain: Exhaustion, depression and chronic stress reduce capacity for others' feelings. Someone may care and have nothing left.
+mech:
+- Capacity: Energy, health and time.
+- Skill: Naming feelings and listening.
+- Safety: Openness that wasn't punished.
+- Willingness: Wanting closeness with this person.
+why: Emotional distance can be protection learned early, or an honest sign that someone doesn't want this relationship.
+ex:
+- A partner who can discuss anything except the two of you.
+- A father who fixes your car and never asks how you are.
+- Someone recently divorced who says "let's keep it light".
+daily:
+- After a bad day
+- When you cry
+- Talks about the future
+signs:
+- Feelings are met with advice, jokes or silence
+- Plans stay vague
+- You know their opinions, not their worries
+- Warmth disappears as you get closer
+myth:
+- Unavailable people can be loved into opening up => They have to want it.
+- Quiet people are unavailable => Many are attentive.
+- Availability means constant access => Everyone needs rest.
+use:
+- Ask directly: "Are you looking for something serious?" Then believe the answer.
+- Offer small emotional moments and see how they're met.
+- Check your own: do you choose people who can't come close?
+ethics: People may limit what they share. They should be honest about it, so that others can decide.
+ev:
+- solid: Responsiveness predicts satisfaction.
+- mixed: "Emotional availability" as an adult trait.
+- weak: Lists that diagnose unavailability from texting habits.
+rel: attachment-styles, hiding-emotions, emotional-intimacy, emotional-maturity
+refs: reis-shaver-1988, mikulincer-shaver-2016
+reflect: On a scale of one to ten, how much space did you have for other people's feelings this week? What would raise it by one?
+
+# rejection | Rejection | relationships, self | 1 | solid
+sum: Rejection hurts out of proportion because it touches belonging and self-worth at once. Most people recover sooner than they predict, and the explanation they give themselves affects how.
+def: It is being refused as a partner, friend, colleague or member of a group. This page is about recovery; the fear beforehand has its own page.
+bg: Studies of affective forecasting find that people overestimate how long they'll feel bad after a break-up or a lost opportunity. Fisher's brain imaging of people recently rejected in love found activity associated with reward and craving when they looked at photos of the person.
+brain: The mix of longing and distress resembles withdrawal in some respects. That helps to explain why checking their profile gives brief relief and then makes it worse.
+mech:
+- Self-blame: "Not enough" replaces "not a fit".
+- Rumination: Replaying without learning.
+- Protest: Trying to win them back.
+- Rebuilding: Returning to other sources of worth.
+why: Losing a bond or a place in a group mattered for survival, and pain motivates repair. Sometimes there's nothing to repair, only something to accept.
+ex:
+- A polite no after months of hope.
+- Twenty job applications and no reply.
+- A friend group that carries on without you.
+daily:
+- Dating and hiring
+- Creative work
+- Teams and schools
+signs:
+- You look for the exact moment it went wrong
+- You reread messages
+- One no becomes a statement about you
+- You feel better, then a song starts
+myth:
+- Rejection is feedback => Sometimes. Often it holds no information.
+- You need closure from them => You can write your own ending.
+- Getting over it quickly means you didn't care => People differ.
+use:
+- Mute, remove and take a break from checking.
+- Write the kindest accurate explanation.
+- Spend time with people who already chose you.
+ethics: Accept a no the first time. Persistence after a clear refusal is pressure, and can become harassment.
+ev:
+- solid: Rejection lowers mood and self-esteem in the short term.
+- solid: People overestimate how long distress will last.
+- mixed: Neural similarity to addiction.
+rel: fear-of-rejection, breakups, self-compassion, ghosting
+refs: fisher-2010, leary-baumeister-2000, williams-2007
+
+# breakups | Break-ups | relationships, self | 1 | solid
+sum: A break-up ends a relationship and also a routine, a future and part of your identity. Recovery is usually uneven and usually happens. Contact, rumination and isolation tend to slow it.
+def: Distress may include grief, relief, anger and longing on the same day. The person who chose to leave often suffers too, sometimes earlier.
+bg: Research by Sbarra and colleagues finds that most people adapt over time after separation, while a minority have lasting difficulty. Studies also show that the sense of who you are becomes less clear, and that rebuilding it goes with recovery.
+brain: Partners help regulate each other's sleep, mood and stress. Losing that system can cause restlessness and poor concentration, quite apart from sadness.
+mech:
+- Attachment protest: Searching, checking and bargaining.
+- Identity gap: "Who am I on Sundays?"
+- Cue reactivation: Songs, places and smells.
+- Meaning-making: A story you can live with.
+why: Attachment doesn't switch off on the day someone leaves. It was built to last.
+ex:
+- Setting two plates.
+- Dreaming they came back.
+- Feeling fine for three weeks, then crying in a supermarket.
+daily:
+- The first weekend
+- Mutual friends
+- Birthdays and shared subscriptions
+signs:
+- Good days become more frequent
+- You remember faults as well as charms
+- You make plans without checking how they'd fit
+- You can wish them well, or feel nothing much
+myth:
+- It takes half the length of the relationship => There's no such rule.
+- A new partner is always a mistake => Research doesn't show that rebounds always fail.
+- You must stay friends to be mature => Some people need distance.
+use:
+- Take a contact break of a set length.
+- Keep three anchors: sleep, movement, people.
+- Write the full story, including what didn't work.
+ethics: End it clearly and privately, unless safety requires distance. Do not share private photos or messages, which is cruel and in many places illegal.
+ev:
+- solid: Most people recover with time and support.
+- mixed: Effects of continued contact and of social media checking; mostly unhelpful.
+- weak: Fixed stages or timelines.
+rel: rejection, emotional-attachment, self-compassion, fear-of-being-alone
+refs: sbarra-2015, fisher-2010, mikulincer-shaver-2016
+reflect: Write two lists: what I miss about them, and what I miss about my life then. Which items could come back without them?
+
+# emotional-maturity | Emotional Maturity | relationships, emotional-intelligence, self | 1 | mixed
+sum: Emotional maturity is handling feelings, responsibility and other people's differences without making everyone else pay for it. It's a set of habits, not an age.
+def: It isn't a formal scientific construct. It overlaps with emotion regulation, perspective-taking, accountability and tolerance of uncertainty.
+bg: Personality research shows that on average people become more agreeable, conscientious and emotionally stable from their twenties to their forties, a pattern called the maturity principle. The averages hide a lot of variety.
+brain: Networks for impulse control continue developing into the twenties. Practice, relationships and responsibility also shape how well they're used.
+mech:
+- Pause: Space between feeling and action.
+- Ownership: "I did that."
+- Perspective: Two things can be true.
+- Tolerance: Discomfort doesn't need an immediate cure.
+why: Adult roles reward reliability. People grow into them, if they have support and room to fail.
+ex:
+- "You're right, I was short with you. I'm sorry."
+- Being happy for a friend who got what you wanted.
+- Leaving a party early without drama.
+daily:
+- Disagreements
+- Disappointments
+- Waiting
+signs:
+- They apologise without a speech
+- They can hear no
+- They talk about an ex without only blaming
+- They're the same with the waiter
+myth:
+- Mature people don't get angry => They do, and use it with care.
+- It comes with age => Only on average.
+- It means being serious => Playfulness fits well.
+use:
+- Before replying, ask whether you want to be right or understood.
+- Admit one mistake a week, out loud.
+- Learn to say "I don't know yet."
+ethics: Calling someone immature is often a way to end a discussion. Name the behaviour.
+ev:
+- solid: Average personality change in a mature direction in adulthood.
+- mixed: How to teach the skills reliably.
+- weak: Scores for "emotional age".
+rel: emotional-regulation, avoiding-accountability, conflict-resolution, self-awareness
+refs: roberts-2006, gross-1998, tangney-2007
+reflect: Which is hardest for you: pausing, owning, seeing another side, or sitting with discomfort? Choose one situation this week to practise it.
+
+# relationship-patterns | Healthy and Unhealthy Patterns | relationships, dark | 1 | solid
+safety: yes
+sum: Healthy relationships are not free of conflict. They have respect, freedom, repair and influence in both directions. Unhealthy ones make you smaller, more anxious and less free.
+def: Think of a range. Healthy patterns allow both people to grow. Unhealthy ones contain repeated disrespect or neglect. Abusive ones involve control, fear or violence.
+bg: Decades of observation find that kindness, responsiveness and successful repair go with stability, and contempt and withdrawal with break-up. Work on coercive control adds that freedom is a better test than how often a couple argues.
+brain: A safe partner is calming. An unpredictable one keeps the stress system on alert, and that state can be mistaken for passion.
+mech:
+- Mutual influence: Both change their minds sometimes.
+- Repair: Problems are followed by mending.
+- Autonomy: Friends, work and opinions of your own.
+- Contempt: Mockery and superiority, among the strongest warning signs.
+why: People repeat what they learned, and partners train each other through what they accept and reward.
+ex:
+- "I disagree, and I'm glad you told me."
+- A partner who sulks each time you see friends.
+- A couple who divide chores badly and laugh about it while fixing it.
+daily:
+- Money decisions
+- Time with family and friends
+- How plans are changed
+signs:
+- Healthy: you feel more like yourself
+- Healthy: no is an ordinary word
+- Unhealthy: you edit what you say
+- Dangerous: you're afraid of their reaction
+myth:
+- Passionate couples fight wildly => Intensity isn't intimacy.
+- Every relationship is hard work => Some effort, yes. Constant struggle is information.
+- They'll change after marriage or a baby => Pressure usually magnifies patterns.
+use:
+- Each month ask: what's working, what isn't, what do we want more of?
+- Notice how you feel in the hour after you've been together.
+- If fear is present, speak to a support service before raising it with them.
+ethics: Do not advise someone to stay or leave from one story. Offer support, information and time.
+ev:
+- solid: Contempt, control and withdrawal predict poor outcomes.
+- solid: Responsiveness and repair predict stability.
+- weak: Compatibility tests that promise a result.
+rel: coercive-control, conflict-resolution, love-bonding, boundaries
+refs: gottman-1999, stark-2007, reis-shaver-1988
+reflect: Answer about one relationship: Can I say no? Can I have a bad day? Can I succeed? Can I leave the room? What do the answers tell you?

@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Engineer's bookshelf
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Engineer's bookshelf
 
-Twenty-two apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Twenty-three apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -29,6 +29,7 @@ A new release is published automatically on every push that changes an app.
 | 📱 **Mobile Mastery** | Learning platform for mobile engineering, built for a backend engineer moving into Flutter, React Native and Swift. All three tracks are written: Flutter (15 lessons), React Native (8) and Swift (10), each lesson with objectives, worked examples, knowledge-check quizzes, exercises with reference solutions, interview questions and official-docs links. Search with filters, spaced practice, bookmarks, notes, streaks and milestones; on-device only. Android + web |
 | 💡 **Kamai** | Business and income ideas for India: 141 ideas in 15 sectors from ₹0 to ₹50 lakh (alongside a job, full time or online), each with a start-up budget, editable profit calculator, first steps, licences and common mistakes; 34 full playbooks; a business plan maker, calculators and ready messages in English and Hindi; 60 permanent career paths by qualification; a matcher by money, time and skills; compare; and a guide to loans, licences and income scams. Offline, no account. Android + web |
 | 🔗 **Muftpedia** | Encyclopedia of free resources: 141 topics in 17 subjects (learning, communication, software, AI, design, side hustles, business, money, farming, health, career, home, science and more), each with first steps and hand-picked free links marked for cost, sign-in and Hindi; endless live search across Wikipedia, Open Library, Wikiversity, Wikibooks, Stack Exchange and GitHub; saved links, your own links, backup. Every link is opened weekly by CI. No account. Android + web |
+| 🌒 **Penumbra** | Psychology and dark psychology academy: 121 in-depth topics in 15 subjects (behaviour, manipulation, social psychology, influence, body language, brain, relationships and more), each with mechanisms, examples, myths, ethics, graded evidence and references, in quick and deep reading levels; 12 case studies; 12 interactive labs (bias challenges, decision experiments, memory and Stroop tests, conversation simulations, Big Five, quizzes, spaced learning cards); learning paths, search, bookmarks, progress. Optional Spring Boot + PostgreSQL server for accounts, sync and a content studio. [Details](apps/penumbra/README.md). Android + web |
 | 📚 **Engineer's bookshelf** | Chapter-by-chapter study notes for 20 software engineering books: summary, concepts, examples, tested code, flow diagrams, takeaways, interview Q&A and revision points for 350 chapters, with search, bookmarks and progress. React + TypeScript web app, native Kotlin/Compose Android app, optional Spring Boot + PostgreSQL sync. [Details](apps/engineer-bookshelf/README.md). Android + web |
 
 ## 🔧 Open source contributions
@@ -55,6 +56,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/mobile-mastery/
 - https://nitesh123-nits.github.io/AppRepo/kamai/
 - https://nitesh123-nits.github.io/AppRepo/muftpedia/
+- https://nitesh123-nits.github.io/AppRepo/penumbra/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -66,9 +68,10 @@ Without them, CI builds `-test` APKs that can't update in place. Never commit th
 
 ## Repo layout
 ```
-apps/<app>/            web app (HTML/CSS/JS, PWA). Source of truth for every platform (Chromora is a Next.js static export, built in CI)
+apps/<app>/            web app (HTML/CSS/JS, PWA). Source of truth for every platform (Chromora and Penumbra are Next.js static exports, built in CI)
 native/apps.json       which apps get native builds (name, file name, app id, icon colours)
 native/icons/<app>/    icon + splash sources per app
+java/penumbra/        optional Spring Boot backend for Penumbra (accounts, library sync, trending, content studio)
 java/offer-ready/      Spring Boot backend for Offer Ready (sync, content API, AI interviewer)
 open-source/           log of open source contributions, by project and issue
 scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ is the Market Pulse data job, scripts/algo/ the AlgoDesk candle snapshot

@@ -1,0 +1,252 @@
+# the-line-that-was-obvious | The line that was obvious | research | conformity, group-behavior
+sum: In the 1950s, Solomon Asch asked people to match the length of lines. The task was easy until everyone else in the room gave the wrong answer.
+scenario: A student sits second to last in a row of seven. A card shows one line, and another card shows three. Each person says which matches. For two rounds everyone agrees. In the third, the first person gives an answer that's clearly wrong. So does the next. All the others are working for the experimenter. Now it's the student's turn.
+background: Asch wanted to show the limits of social influence. He expected people to stay independent when the truth was in plain sight.
+patterns: About a third of answers on the critical trials followed the group. Roughly three quarters of people went along at least once, and about a quarter never did. With one ally giving the right answer, conformity fell sharply.
+mechanisms: Interviews afterwards revealed different routes. Some doubted their eyes. Others knew the group was wrong and didn't want to stand out. A few thought they had misunderstood the instructions.
+- The need to be right: Several people agreeing is usually good evidence.
+- The need to belong: Disagreement risks ridicule.
+- Unanimity: One dissenter changes what seems possible.
+interpretations: The usual reading is that people are sheep. A fairer one is that most answers, about two in three, resisted unanimous pressure from strangers.
+alternatives: Participants were mostly American male students in the 1950s. Later studies found rates that vary with culture and period. Going along with a trivial task may also be politeness and not surrender.
+lessons:
+- Disagreement needs only one person to become possible
+- Public agreement isn't private belief
+- The number who resisted deserves as much attention as the number who yielded
+applications:
+- Collect opinions in writing before discussion
+- Speak early if you see a problem, since your example helps others
+- Ask a quiet person afterwards what they really thought
+refs: asch-1956, bond-smith-1996
+
+# please-continue | "Please continue" | research | authority-obedience, person-situation
+sum: Stanley Milgram's obedience studies are among the most famous in psychology. The archives show a more complicated and more useful story than the headline.
+scenario: You've answered a newspaper advert. A man in a grey laboratory coat asks you to give electric shocks to another volunteer whenever he makes a mistake. The switches go up to 450 volts. From the next room comes a cry. You turn round. "Please continue," says the experimenter. The shocks aren't real, but you don't know that.
+background: Milgram began in 1961, during the trial of Adolf Eichmann, and wanted to know whether ordinary people would follow harmful orders.
+patterns: In the best-known version, 26 of 40 people went to the highest switch. In other versions the figure varied enormously. When two fellow teachers refused, most participants refused as well. When the learner was in the same room, more people stopped.
+mechanisms: Milgram argued that people enter an "agentic state" and see themselves as instruments. Haslam and Reicher argue instead that many identified with the scientific project.
+- Gradual steps: Fifteen volts more is a small change.
+- Shared responsibility: The experimenter said he was accountable.
+- Setting: Yale University carried weight.
+interpretations: Situations have great power over behaviour. Even so, the clearest direct order, "You have no other choice", was the one people most often refused.
+alternatives: Recordings show that the experimenter sometimes improvised, and that some participants suspected the shocks were fake. Those who believed them were more likely to stop.
+lessons:
+- Harm usually comes in small steps
+- Refusal is easier with company
+- Belief in a good cause can be more dangerous than blind obedience
+applications:
+- Decide in advance what you won't do
+- Give everyone in a team the right to stop a process
+- When you hear "just this once", look at the direction and not the step
+refs: milgram-1963, milgram-1974, burger-2009, haslam-reicher-2012
+
+# the-prison-that-was-directed | The prison that was directed | research | authority-obedience, person-situation, social-hierarchy
+sum: The Stanford prison experiment is taught as proof that roles make people cruel. Archive research suggests it shows something else: what happens when leaders tell people what's expected.
+scenario: In August 1971, 24 young men were divided into guards and prisoners in the basement of a university building. Within days some guards were humiliating prisoners. The study was stopped after six days. For decades students learned that ordinary people simply slid into cruelty.
+background: Philip Zimbardo's team meant to study the psychology of prison life. Zimbardo acted as superintendent as well as lead researcher.
+patterns: Behaviour varied. Some guards were harsh, others followed the rules and a few did favours for prisoners. Recordings show staff encouraging reluctant guards to be tougher.
+mechanisms: The original explanation was that the roles took over. Critics point to instruction, expectation and a wish to help the study.
+- Demand characteristics: Participants guess what's wanted.
+- Leadership: Cruelty was presented as serving a purpose.
+- Lack of limits: Nobody independent was responsible for stopping it.
+interpretations: It can't support the claim that roles alone produce abuse. There was no control group, the sample was tiny and the researchers took part.
+alternatives: A later BBC prison study by Haslam and Reicher, run without such guidance, saw guards fail to unite and prisoners organise. Its results also depend on particular people and conditions.
+lessons:
+- Famous isn't the same as sound
+- Leaders set the moral temperature
+- Someone outside the system must be able to end it
+applications:
+- Check how a study was done before you repeat its message
+- In institutions, train, supervise and allow independent complaints
+- Notice when "that's just the role" is used to excuse a choice
+refs: haney-1973, letexier-2019, haslam-reicher-2012
+
+# thirty-eight-witnesses | Thirty-eight witnesses | research | group-behavior, memory-formation
+sum: The murder of Kitty Genovese launched research on the bystander effect. The story that inspired it was largely wrong, and the research has grown more hopeful since.
+scenario: On 13 March 1964, Kitty Genovese was attacked near her home in New York. Two weeks later a newspaper reported that 38 respectable citizens had watched for more than half an hour and done nothing. The story went round the world.
+background: Bibb Latané and John Darley asked a better question than "what's wrong with these people?" They asked whether the number of witnesses itself changes what each one does.
+patterns: In their laboratory studies, people who thought they were the only witness to an emergency helped more often and faster than those who thought others were present.
+mechanisms:
+- Diffusion of responsibility: Someone else has surely called.
+- Pluralistic ignorance: Everyone looks calm because everyone is checking everyone else.
+- Fear of embarrassment: What if it's nothing?
+interpretations: The effect is real for an individual's chance of helping, especially when the situation is unclear.
+alternatives: Later investigation found that there weren't 38 eyewitnesses to the whole attack. Few could see it, some did shout or call the police, and a neighbour went to her and held her. In CCTV recordings of real street conflicts, someone intervened in about nine out of ten cases.
+lessons:
+- A vivid story can start good science and still be inaccurate
+- More people can mean less responsibility each and more help overall
+- Unclear situations paralyse, and clarity frees people
+applications:
+- If you need help, choose one person and give one instruction
+- If you're unsure whether it's an emergency, ask aloud
+- Learn basic first aid, since confidence increases helping
+refs: manning-2007, latane-darley-1970, fischer-2011, philpot-2020
+
+# the-man-without-new-memories | The man without new memories | research | memory-formation, neuroplasticity
+sum: Henry Molaison lost the ability to form new conscious memories after brain surgery in 1953. What he could still do changed our understanding of memory.
+scenario: A man meets the researcher he's worked with for years and introduces himself politely. He enjoys the crossword. He can hold a conversation. If you leave the room for a few minutes and return, he has no memory of you.
+background: Surgeons removed parts of both medial temporal lobes to treat severe epilepsy. The seizures improved. Brenda Milner, and later many others, studied him for decades. He was known in publications only as H.M. until his death in 2008.
+patterns: Intelligence and old memories were largely preserved. He could repeat a short number. New events disappeared. Yet when he practised drawing while looking only in a mirror, he improved each day, each time believing he had never tried it.
+mechanisms:
+- Separate systems: Facts and events depend on the hippocampus and nearby areas, skills much less.
+- Short-term store: Holding information for seconds was intact.
+- Consolidation: Older memories survived better than recent ones.
+interpretations: Memory isn't one thing. It is several systems that normally work together.
+alternatives: Single cases have limits. His epilepsy, medicines and the exact extent of the damage, which scans later showed was different from the first reports, all complicate the picture.
+lessons:
+- You can learn without knowing that you've learned
+- One person, studied respectfully for years, can change a science
+- Identity includes more than autobiography
+applications:
+- People with memory loss can often learn routines through practice
+- Explain a skill, then let the hands practise it
+- Ask who gave consent, and how, when you read about a famous patient
+refs: squire-2009
+
+# one-marshmallow-now | One marshmallow now | research | motivation, growth-mindset, human-needs
+sum: Children who waited for a second marshmallow were said to be on the way to success. A larger study told a quieter story about circumstances.
+scenario: A four-year-old sits in front of a marshmallow. "You can eat it now," says the adult, "or wait until I come back and have two." The door closes. She smells it, sings to it and turns her chair to the wall.
+background: Walter Mischel's studies at Stanford began in the late 1960s and examined how children manage to wait. Follow-ups reported links between waiting time and later test scores.
+patterns: Children who distracted themselves or thought of the sweet as a cloud waited longer. In 2018, Watts and colleagues studied more than 900 children, with a more varied background. The link with later achievement was about half as large, and shrank by a further two thirds after considering family background and early ability.
+mechanisms:
+- Attention: Looking away helps more than gritting your teeth.
+- Trust: Waiting only makes sense if the adult keeps promises.
+- Reframing: Changing what the sweet means changes the pull.
+interpretations: Self-control strategies can be learned. The test isn't a crystal ball.
+alternatives: Taking the sweet immediately can be a sensible decision for a child whose experience is that promised things don't arrive.
+lessons:
+- A small sample from one university nursery can't speak for everyone
+- What looks like character may be circumstance
+- Strategies matter more than strength
+applications:
+- Keep promises to children, small ones above all
+- Put temptation out of sight
+- Be careful with tests that claim to predict a life
+refs: mischel-1989, watts-2018
+
+# the-missing-emails | The missing emails | fictional | gaslighting, workplace-psychology, manipulative-communication
+sum: A product manager begins to doubt her memory. Is her director gaslighting her, or is something more ordinary going on?
+scenario: Three times this quarter Neha has been told by her director, Alok, that he "never approved" something she remembers him approving in a corridor. In the last meeting he sighed and said, "This keeps happening with you." Neha now writes notes on every conversation and sleeps badly. A colleague tells her Alok did the same to the last person in her role.
+background: Gaslighting involves repeated denial that undermines someone's confidence in their own mind. Memory is fallible in everyone, particularly for quick verbal agreements.
+patterns: The approvals were spoken, never written. Denials came when something had gone wrong. The remark was about Neha's reliability and not about the decision, and it was made in public.
+mechanisms:
+- Self-protection: Denying approval protects Alok from blame.
+- Rank: His version is believed by default.
+- Self-doubt loop: Neha's anxiety makes her hesitate, which appears to confirm the story.
+interpretations: The pattern fits blame-shifting that has the effect of gaslighting, whatever the intention.
+alternatives: Alok may approve things absent-mindedly between meetings and truly not remember. He may be under pressure and defensive. The former colleague might have her own reasons. Or Neha could be hearing "sounds good" as a formal yes.
+lessons:
+- Effect can be serious even when intent is unclear
+- The same remedy, written confirmation, works for several explanations
+- One other person's experience is a clue and not proof
+applications:
+- Send a two-line summary after each approval: "Confirming we agreed X by Friday."
+- Watch what happens. Someone forgetful is grateful, and someone evasive is annoyed
+- Keep dated notes and speak to HR or a trusted senior if it continues
+refs: sweet-2019, loftus-palmer-1974, edmondson-1999
+
+# the-uniform-on-the-screen | The uniform on the screen | fictional | fear-based-influence, authority-bias, commitment-consistency
+sum: A retired teacher spends five hours on a video call with a man who says he's a police officer. She isn't foolish. The call was designed to stop her thinking.
+scenario: Mrs Iyer, 68, answers a call about a parcel. She is transferred to an "officer" on video, with a badge and a flag behind him. Her identity has been used in a crime, he says. She must remain on camera, speak to nobody and move her savings to a "safe account" for checking. He's kind. He tells her to drink some water.
+background: Fear appeals work best when they offer one simple action. Real police don't demand money or secrecy over video.
+patterns: Frightening accusation, borrowed authority, isolation, small early requests, a kind voice and a deadline.
+mechanisms:
+- Threat: Fear narrows attention.
+- Authority: Uniform and vocabulary stand in for proof.
+- Commitment: After two hours, doubting him means doubting herself.
+- Secrecy: The people who'd see through it at once are kept out.
+interpretations: This is a professional script tested on thousands of people. Success depends on the situation more than on the victim's intelligence.
+alternatives: Someone might suggest confusion linked with age. That should never be assumed. Similar scams catch engineers, doctors and students.
+lessons:
+- Pressure and secrecy together are the alarm
+- Kindness can be part of the threat
+- Shame helps the next criminal
+applications:
+- Agree a family rule: anyone can hang up on anyone who mentions money and secrecy
+- Call the organisation back on a number you find yourself
+- If it has happened, call the bank at once and report it. In India the cybercrime helpline is 1930
+refs: tannenbaum-2015, cialdini-2021, levine-2014
+
+# the-chase | The chase | fictional | attachment-styles, communication-patterns, conflict-resolution
+sum: Maya wants to talk. Sam goes quiet. The more she asks, the further he goes. Each is certain that the other started it.
+scenario: Sam comes home late and says little. Maya asks what's wrong. "Nothing." She follows him to the kitchen. "You always do this." He picks up his phone. She raises her voice. He goes for a walk. At eleven she sends six messages. He reads them and doesn't reply. By morning they're both ashamed and neither mentions it.
+background: Researchers call this demand and withdraw. It is among the most common patterns in unhappy couples of every kind.
+patterns: One person's pursuit triggers the other's retreat, which triggers more pursuit. The topic changes from week to week and the sequence doesn't.
+mechanisms:
+- Attachment alarm: Silence feels like abandonment to Maya.
+- Flooding: Intensity feels like attack to Sam, whose heart is racing though his face is blank.
+- Punctuation: She says "I push because you shut down." He says "I shut down because you push."
+interpretations: The problem is the loop, and both are trying to protect themselves.
+alternatives: Sam may be depressed or hiding a problem at work. Maya may be raising something real that he keeps avoiding. If either fears the other, this is not a communication pattern but a safety question.
+lessons:
+- Blankness isn't indifference
+- Persistence isn't an attack, though it may feel like one
+- Someone has to change step first, and it needn't be the one who's "wrong"
+applications:
+- Sam: "I'm overwhelmed. I'll come and find you at nine." Then do it
+- Maya: ask once, softly, and let the promised time arrive
+- Together: name it. "We're doing the chase again."
+refs: christensen-heavey-1990, gottman-levenson-1992, mikulincer-shaver-2016
+
+# the-risk-nobody-mentioned | The risk nobody mentioned | fictional | conformity, workplace-psychology, commitment-consistency
+sum: Nine people attended the launch review. Seven had doubts. The minutes record full agreement.
+scenario: The payment service is due to go live on Friday. The lead, who has promised the date to the board, opens the review with, "I think we're all comfortable?" People nod. Afterwards two engineers discuss a race condition by the lift. A tester mentions it to her partner at dinner. On Friday evening some customers are charged twice.
+background: Janis used the word groupthink for groups that value agreement over realism. Edmondson's research suggests that a more practical explanation is whether people feel safe to speak.
+patterns: A leading question, a public deadline, silence taken as agreement and doubts shared in private.
+mechanisms:
+- Pluralistic ignorance: Each thinks they're the only one worried.
+- Commitment: The date has been announced.
+- Status: The first opinion came from the most senior person.
+interpretations: The system made silence cheap and speech expensive. No single person was a coward or a villain.
+alternatives: The engineers might not have realised how serious the bug was. The lead may have asked before and heard nothing. Groupthink as a complete theory has mixed evidence.
+lessons:
+- "Any concerns?" at the end is a closing ritual and not a question
+- Ask for risks before you ask for approval
+- Private doubts are data the group doesn't have
+applications:
+- Begin with a premortem: "It's Monday and it failed. What happened?"
+- Collect confidence scores from zero to ten anonymously
+- The most senior person speaks last
+refs: janis-1972, edmondson-1999, asch-1956
+
+# the-friend-who-stopped-replying | The friend who stopped replying | fictional | ghosting, judging-others, negativity-bias
+sum: Omar's oldest friend hasn't answered in five weeks. He has built a complete explanation. Almost none of it is evidence.
+scenario: Omar sends Bilal a message about his birthday. Nothing. A second. Nothing. He sees that Bilal has liked somebody's photo. He remembers a joke he made in June and decides that must be it. He writes a long angry message, deletes it and removes Bilal from the guest list.
+background: When information is missing, we fill it. We tend to explain others' behaviour by character or intention and forget circumstances.
+patterns: Repeated checking, a search through memory for guilt, one ambiguous fact treated as proof, and a retaliation prepared for an unconfirmed offence.
+mechanisms:
+- Ambiguity: Not knowing is more uncomfortable than bad news.
+- Attribution: "He's ignoring me", not "something has happened".
+- Rejection alarm: The need to belong turns small signs into threats.
+interpretations: Bilal may indeed be ending the friendship.
+alternatives: He may be ill, ashamed about money, overwhelmed or depressed. People often like photos on days when they can't answer a friend. In this story, Bilal had lost his job and couldn't face the question "How's work?"
+lessons:
+- The first explanation is usually about us
+- Silence can be shame
+- Five weeks without an answer still hurts, whatever the reason
+applications:
+- Write three explanations before you act on one
+- Send something that needs no answer: "No need to reply. Thinking of you."
+- Decide what you can offer, and for how long, without punishing
+refs: gilbert-malone-1995, williams-2007, baumeister-bad-2001
+
+# a-profile-just-for-you | A profile just for you | research | barnum-effect, personality-types, confirmation-bias
+sum: In 1948 a professor gave each of his students a personal analysis. They were impressed. Every page was identical.
+scenario: You completed a questionnaire last week. Today the professor hands you a sealed page with your name. It says you have a great deal of unused capacity, that you're critical of yourself and that you prefer some change and variety. You give it five out of five. Then he asks one student to read hers aloud.
+background: Bertram Forer wanted to show his class why feeling that a test is accurate doesn't prove it is.
+patterns: The average rating was above four out of five. He'd taken most of the statements from a popular astrology book.
+mechanisms:
+- Vagueness: The statements are true of nearly everyone.
+- Flattery: Even the weaknesses are attractive.
+- Personal label: Your name on the page changes how you read it.
+interpretations: Personal validation is a poor test of a method. Horoscopes, cold reading and some workplace tools rely on it.
+alternatives: Students may have been polite or trusting toward their professor. Replications in many settings suggest that this isn't the whole explanation.
+lessons:
+- Ask what a wrong result would look like
+- Accuracy for you must mean inaccuracy for someone else
+- Feeling understood is valuable, and is not evidence
+applications:
+- Swap results with a friend before believing them
+- In workshops, ask how reliable the tool is when people retake it
+- Try our own questionnaire and look for what doesn't fit
+refs: forer-1949, pittenger-2005, lilienfeld-2010

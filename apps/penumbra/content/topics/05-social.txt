@@ -1,0 +1,651 @@
+# first-impressions | First Impressions | social, biases, human | 1 | solid
+sum: We form impressions of strangers in a fraction of a second. They contain some truth about visible traits, are often wrong about character, and shape what we notice afterwards.
+def: A first impression is a rapid overall judgement built from face, voice, clothes, posture and context, before any deliberate reasoning.
+bg: Willis and Todorov found that judgements made after seeing a face for 100 milliseconds correlated strongly with those made without a time limit. More time mainly raised confidence. Ambady and Rosenthal's review showed that brief "thin slices" of behaviour can predict some outcomes better than chance.
+brain: Faces are processed by specialised regions, including the fusiform face area. Evaluation begins almost at once, and later facts are then fitted around the first ones.
+mech:
+- Warmth first: Will this person help or harm me?
+- Competence next: Can they act on it?
+- Primacy: Early information sets the frame.
+- Self-fulfilling treatment: We are friendlier to those we like, and they respond well.
+why: Quick sorting of strangers helped with safety and alliances. Speed was worth more than precision.
+ex:
+- Deciding about a flatmate during the tour of the flat.
+- A candidate who stumbles in the first minute and never recovers in the panel's eyes.
+- Trusting a website because it looks well made.
+daily:
+- Interviews, first days and blind dates
+- Profile photos
+- Meeting a partner's family
+signs:
+- You feel you "just know"
+- Later evidence is explained away
+- Two people met the same person on different days and disagree
+- The reason you give comes after the feeling
+myth:
+- You never get a second chance => Impressions do update, mainly after strong or repeated evidence.
+- 93% of communication is nonverbal => This misreads small studies about conflicting messages on liking.
+- Faces reveal character => People agree about faces and are mostly wrong.
+use:
+- Prepare your first minute: greeting, name, one warm question.
+- In hiring, delay the overall rating until all answers are scored.
+- Meet someone in a second setting before deciding.
+ethics: Snap judgements carry stereotypes about race, gender, age and disability. Where decisions matter, use structure.
+ev:
+- solid: Impressions form within a fraction of a second.
+- mixed: Accuracy, which depends on the trait and the setting.
+- weak: Face reading as a guide to personality.
+rel: halo-effect, judging-others, nonverbal-communication, trusting-strangers
+refs: willis-todorov-2006, ambady-rosenthal-1992, fiske-2007, mehrabian-1967
+
+# social-hierarchy | Social Status and Hierarchy | social, mind-games | 2 | solid
+sum: Groups form rankings quickly, often without anyone deciding to. Hierarchy can help with coordination, and it can also silence the people who know most.
+def: A hierarchy is a ranking of members by status or power. It can be formal, like job titles, or informal, like whose joke everyone laughs at.
+bg: Small-group studies since the 1950s found that differences in participation appear within minutes and predict later influence. Research separates dominance, which depends on fear, from prestige, which depends on respected skill.
+brain: Adults and even infants infer rank from size, posture and who gives way. People track higher-ranked individuals more, which is why junior staff often understand senior staff better than the reverse.
+mech:
+- Participation gap: Early speakers are assumed to be able.
+- Expectation states: Gender, age, class and job alter whose ideas are expected to be good.
+- Deference: Small acts of yielding confirm the order.
+- Self-reinforcement: Status brings chances that create more status.
+why: Clear roles reduce conflict and speed up action, particularly under threat. Costs arise when rank and knowledge separate.
+ex:
+- Seating at a family dinner.
+- A junior nurse who sees the error and says nothing.
+- Informal leaders in a class WhatsApp group.
+daily:
+- Meetings, sports and shared housing
+- Who waits for whom
+- Whose messages get replies
+signs:
+- Eyes turn to one person after a question
+- Ideas are ignored and then praised when repeated by someone else
+- Jokes flow downward
+- Lower-ranked people soften statements with "just" and "maybe"
+myth:
+- Hierarchy is unnatural => Some ranking appears in most groups, though its steepness varies greatly.
+- Flat teams have no hierarchy => They have an unspoken one.
+- Those on top deserve it => Luck, timing and expectation contribute.
+use:
+- Credit the original speaker by name.
+- Collect input from junior people first.
+- Change who leads depending on expertise.
+ethics: Hierarchies are easier to accept when rank is earned, limited, open to challenge and used for the group.
+ev:
+- solid: Status differences emerge quickly and shape influence.
+- mixed: Whether steep hierarchies help or hurt performance; it depends on the task.
+- weak: Applying animal dominance ladders directly to offices.
+rel: status-seeking, social-dominance, power-dynamics, workplace-psychology
+refs: cheng-2013, anderson-2015, keltner-2003
+
+# conformity | Social Conformity | social, behavioral, human | 1 | solid
+sum: Conformity is changing your view or behaviour to match a group. We do it to be right and to be accepted. One visible ally is often enough to break it.
+def: Informational conformity happens when others seem to know better. Normative conformity happens when we want approval. The first can change private belief. The second often changes only what we say.
+bg: In Asch's 1950s line studies, people judged the length of lines after confederates gave an obviously wrong answer. About a third of responses followed the group. Roughly a quarter of people never conformed, a detail that is often left out. Bond and Smith's meta-analysis found higher rates in more collectivist cultures.
+brain: Disagreeing with a group produces something like an error signal and discomfort. Some studies suggest that group opinion may alter perception itself, although public compliance explains a good part.
+mech:
+- Information: Several people are probably right.
+- Approval: Disagreement risks ridicule.
+- Unanimity: A single dissenter sharply reduces conformity.
+- Ambiguity: The harder the task, the more we follow.
+why: Copying the group is usually efficient. Someone who tests every norm personally eats a lot of poisonous berries.
+ex:
+- Laughing at a joke you did not hear.
+- Standing for an ovation that you thought was undeserved.
+- Agreeing with a plan everyone privately doubts.
+daily:
+- Dress codes and lift etiquette
+- Choosing dishes at a group meal
+- Online ratings
+signs:
+- Answers become alike as you go around the room
+- People check faces before speaking
+- "I thought I was the only one", said afterwards
+- Silence is counted as agreement
+myth:
+- Asch showed that most people give in => About two thirds of critical answers resisted.
+- Conformity is weakness => It supports language, traffic and manners.
+- Independent thinkers don't conform => They conform to different groups.
+use:
+- Be the first dissenter; it frees others.
+- Ask for private votes before discussion.
+- Say "What are we missing?" instead of "Does everyone agree?"
+ethics: Conformity carries norms, both good and terrible. The question is what the norm asks you to do.
+ev:
+- solid: Group pressure affects judgements even on clear tasks.
+- solid: One dissenter reduces it.
+- mixed: Changes over time and size of cultural differences.
+rel: peer-pressure, social-proof, authority-obedience, group-behavior
+refs: asch-1956, bond-smith-1996
+
+# peer-pressure | Peer Pressure | social, behavioral | 1 | solid
+sum: Peer pressure is influence from people we see as equals. It is often silent, strongest in adolescence, and just as able to encourage good behaviour as risky behaviour.
+def: It includes direct urging, but more often it is the assumption that "everyone does". People often misjudge what peers really do and approve of.
+bg: In Gardner and Steinberg's 2005 driving game, adolescents took more risks when friends were present, while adults were far less affected. Social norms research finds students regularly overestimate how much their peers drink.
+brain: During adolescence reward systems respond strongly to social experience while control networks are still maturing. That makes peers' presence powerful. It does not make teenagers incapable of judgement.
+mech:
+- Perceived norm: We follow what we think others do.
+- Reward of belonging: Approval is immediate and consequences are distant.
+- Identity: "People like us do this."
+- Gradual steps: Each step is close to the last.
+why: Adolescence is preparation for life outside the family. Paying attention to peers is part of that work.
+ex:
+- Driving faster with friends in the car.
+- A study group that makes everyone revise more.
+- Colleagues who all answer email at ten at night.
+daily:
+- School, college and first jobs
+- Weddings and spending
+- Fitness challenges
+signs:
+- A decision alone differs from one in company
+- "Don't be boring"
+- You exaggerate how much you enjoy something
+- You feel relief when someone else says no first
+myth:
+- It only affects teenagers => Adults face it in spending, parenting and work hours.
+- It is always negative => Peers also protect against risk and raise effort.
+- Bad friends cause it => People also select friends who already resemble them.
+use:
+- Prepare an easy exit line: "I'm driving" or "Early start tomorrow".
+- Correct false norms with real numbers.
+- Parents can offer a no-questions pick-up.
+ethics: Using peers to change behaviour is effective and should be done openly, with accurate figures.
+ev:
+- solid: Peers increase risk-taking, particularly in adolescence.
+- solid: People misjudge peer norms.
+- mixed: Success of campaigns that correct norms.
+rel: conformity, social-proof, imitation, reward-systems
+refs: gardner-steinberg-2005, goldstein-2008
+
+# social-proof | Social Proof | social, persuasion, biases | 1 | solid
+sum: When unsure, we look at what others are doing and treat it as evidence. It is a good shortcut when others chose independently and a trap when they were copying each other or paid.
+def: Robert Cialdini's term for using other people's behaviour as a guide. It covers queues, bestseller lists, ratings, testimonials and applause.
+bg: In a field study by Goldstein, Cialdini and Griskevicius, hotel guests reused towels more when told most guests did, and more still when told it was most guests in that very room. Salganik's music experiment showed that visible download counts made hits bigger and less predictable.
+brain: Social information changes how we value options: learning that others like something can raise activity in valuation regions. Uncertainty and similarity to the crowd increase the effect.
+mech:
+- Information shortcut: The crowd has probably checked.
+- Similarity: People like me count more.
+- Cascade: Early choices, even random ones, attract later ones.
+- Safety in numbers: A shared mistake is less embarrassing.
+why: Learning from others is cheaper than testing everything. It breaks down when nobody in the crowd has independent information.
+ex:
+- Choosing the busy restaurant over the empty one next door.
+- "12 people are looking at this room."
+- A tip jar that starts the day with notes in it.
+daily:
+- App ratings and online reviews
+- Investment fads
+- Whether to stop and help someone
+signs:
+- You looked at the number before the product
+- "Everybody's buying it"
+- Testimonials with no details
+- You can't say why it's good
+myth:
+- Popular means good => In Salganik's study the best songs rarely did badly and the worst rarely did well, and between them luck decided a lot.
+- Any crowd works => People similar to us matter most.
+- Pointing to widespread bad behaviour discourages it => "Many visitors steal wood" can tell people that stealing is normal.
+use:
+- Say what most people do right when promoting good behaviour.
+- Read middling reviews, since they contain the most detail.
+- Form your own view first, then look at the rating.
+limits: It is weak when people have firm preferences or see themselves as different from the crowd. Several hotel-towel replications found smaller effects than the original.
+misuse:
+- Reviews posted in a cluster with similar wording
+- Live counters that cannot be verified
+- Follower numbers with little conversation
+ethics: Showing true numbers informs. Inventing them is fraud and is illegal in many places.
+ev:
+- solid: Others' choices affect ours, especially under uncertainty.
+- mixed: Size of the effect in specific settings such as hotels.
+- weak: Fixed percentages for how much social proof raises sales.
+rel: conformity, authority-bias, persuasive-communication, imitation
+refs: cialdini-2021, goldstein-2008, salganik-2006
+
+# authority-obedience | Authority and Obedience | social, behavioral, human | 2 | mixed
+sum: People often follow instructions from legitimate-seeming authorities, even against their judgement. The famous experiments are more complicated than textbooks suggest, and they also contain clear lessons about resistance.
+def: Obedience is doing what someone with perceived authority directs. It differs from conformity, where the pressure comes from peers and no order is given.
+bg: In Stanley Milgram's best-known 1960s condition, 65% of participants went to the end of a shock generator they believed was real. Across his many variations, rates ranged from almost none to nearly all. Archive research shows some participants doubted the set-up and the experimenter sometimes improvised prompts. Burger's partial 2009 replication, which stopped at 150 volts, found similar rates of continuing.
+brain: There is no obedience centre. Studies suggest that acting under orders can reduce people's sense of being the author of an action.
+mech:
+- Legitimacy: Uniforms, titles and settings signal the right to command.
+- Gradual escalation: Each step is only slightly worse.
+- Responsibility shift: "I was told to."
+- Engaged followership: Some people continue because they believe in the cause, as Haslam and Reicher argue.
+why: Coordinated groups need people to follow instructions. Most obedience, such as evacuating a building, is useful.
+ex:
+- A pharmacist's assistant follows a prescription that looks wrong.
+- Staff hand over data because an email appears to come from the chief executive.
+- Students complete a pointless task without asking why.
+daily:
+- Hospitals, armed forces and schools
+- Phone scams that imitate police or banks
+- "Company policy"
+signs:
+- Nervous laughter while complying
+- "It's not my decision"
+- Questions stop once a title is given
+- Relief when someone else refuses
+myth:
+- Milgram proved that anyone will kill on command => Results varied with the situation, and many people refused.
+- The Stanford prison study showed that roles make people cruel => Guards were coached, and the study is no longer treated as good evidence.
+- Obedient people lack morals => Many were in visible distress about it.
+use:
+- Create a phrase anyone can use to stop: "I'm concerned about safety."
+- Verify unusual instructions through a second channel.
+- Decide your limits before you are under pressure.
+ethics: The original experiments caused serious distress and would not be approved today. They are partly why research ethics boards exist.
+ev:
+- solid: Situational features strongly change obedience rates.
+- mixed: Why people obeyed: passivity, or belief in the project.
+- weak: The Stanford prison experiment as proof of the power of roles.
+rel: authority-bias, conformity, power-dynamics, psychological-intimidation
+refs: milgram-1974, burger-2009, haslam-reicher-2012, letexier-2019
+
+# reciprocity | Reciprocity | social, persuasion, human | 1 | solid
+sum: Humans feel pressure to return what they receive. Reciprocity holds cooperation together, and it is also used to create debts that nobody asked for.
+def: The norm says that we should help those who help us and not harm them. It applies to favours, gifts, information and concessions. It also has a negative side: returning harm.
+bg: Sociologist Alvin Gouldner described it in 1960 as nearly universal. In Regan's 1971 experiment, people given an unrequested soft drink bought more raffle tickets from the giver, even when they did not like him much.
+brain: Mutual cooperation engages reward regions, and unfair treatment produces anger strong enough that people pay to punish it. Obligation is uncomfortable, and repaying removes the discomfort.
+mech:
+- Indebtedness: An unpaid favour feels unfinished.
+- Reputation: Freeloaders are excluded.
+- Concession: If you lower your request, I feel I should move too.
+- Uneven trade: A small gift can produce a much larger return.
+why: Exchange over time allows people to help each other without keeping contracts. Groups with reliable reciprocity could share risk.
+ex:
+- Free samples in a supermarket.
+- Buying the next round.
+- Accepting an invitation because they came to yours.
+daily:
+- Festival gifts and wedding envelopes
+- Work favours
+- Comment-for-comment on social media
+signs:
+- A gift comes with a request nearby
+- You feel uneasy accepting help
+- You buy something to be polite
+- You keep a mental list
+myth:
+- People only help for return => Much help goes to people who can never repay it.
+- Bigger gifts work better => Unexpected and personal gifts often matter more than cost.
+- You must repay every favour => An uninvited favour does not create a contract.
+use:
+- Give first, without attaching a condition.
+- In negotiation, exchange concessions instead of giving them away.
+- Say "That's kind, but I can't accept" when a gift buys influence.
+limits: It weakens when the gift is seen as a trick, when time passes, or in close relationships, where exact repayment can feel cold.
+misuse:
+- Unrequested gifts from salespeople or strangers
+- An extreme first request followed by the real one
+- "After all I've done for you"
+ethics: The test is whether you would still give if no return were possible. Rules on gifts to doctors and officials exist because small gifts do influence people.
+ev:
+- solid: Favours increase compliance.
+- solid: Reciprocal cooperation exists across cultures, with local rules.
+- mixed: The reject-then-retreat technique; small but real on average.
+rel: trust-formation, guilt-tripping, negotiation-psychology, love-bombing
+refs: gouldner-1960, regan-1971, cialdini-2021
+
+# trust-formation | Trust and How It Forms | social, relationships, human | 1 | solid
+sum: Trust is choosing to be vulnerable because you expect good treatment. It grows from many small, kept promises and depends on three judgements: are you able, do you care, and are you honest?
+def: Mayer, Davis and Schoorman defined it as willingness to be vulnerable to another person's actions. It needs risk. If nothing can go wrong, there is nothing to trust.
+bg: Their 1995 model of ability, benevolence and integrity is still widely used at work. Relationship researchers add that trust forms in moments when someone could have put themselves first and didn't.
+brain: We learn trust the way we learn other predictions: outcomes better or worse than expected adjust it. Betrayal by a trusted person is a large prediction error, which is part of why it is so disorienting.
+mech:
+- Predictability: They do what they say.
+- Responsiveness: They notice what matters to you.
+- Risk in steps: Each one shares a little more.
+- Repair: Trust can grow after a problem that is handled well.
+why: Working together without constant checking saves enormous effort.
+ex:
+- A colleague who says "I don't know, I'll find out", and does.
+- Letting a friend choose the film, then the holiday, then the hospital.
+- A plumber who tells you it only needs a washer.
+daily:
+- Lending things and sharing passwords
+- New managers and new flatmates
+- Couples after a lie
+signs:
+- You stop checking
+- You can say something unflattering about yourself
+- Silence isn't alarming
+- Mistakes are reported early
+myth:
+- Trust takes years and breaks in seconds => It often starts high with strangers, and many breaches can be repaired.
+- Trust is all or nothing => You may trust someone with money and not with secrets.
+- Transparency creates trust => Constant monitoring can suggest there is none.
+use:
+- Make fewer promises and keep them.
+- After a breach: admit, explain without excusing, repair, and give it time.
+- State your intention, since people cannot see it.
+ethics: Asking for trust is not a substitute for earning it. "Don't you trust me?" is an unfair answer to a fair question.
+ev:
+- solid: Ability, benevolence and integrity each predict trust.
+- mixed: How completely trust recovers after deception.
+- weak: Trust falls and other quick team exercises.
+rel: trusting-strangers, exploitation-of-trust, emotional-intimacy, reputation
+refs: mayer-1995, berg-1995, gottman-1999
+reflect: Think of someone you trust. List three small moments that built it. Which one could you offer someone else this week?
+
+# friendship | Friendship Dynamics | social, relationships | 1 | solid
+sum: Friendships form through repeated contact, similarity and gradual openness. They usually end by drifting, not by argument, and they matter to health about as much as family ties do.
+def: Friendship is voluntary, mutual and unregulated. No law or ceremony holds it together, which is what makes it valuable and easy to neglect.
+bg: Classic housing studies found that people became friends with those living nearest. Jeffrey Hall estimated in 2019 that it takes about 50 hours together to move from acquaintance to casual friend and more than 200 for a close one. Dunbar proposed a limit of around 150 stable relationships, though the exact number is disputed.
+brain: Laughter, singing and moving together appear to support bonding, possibly through endorphins. Good company also lowers stress responses during difficult tasks.
+mech:
+- Proximity: Repeated unplanned contact.
+- Similarity: Shared attitudes, humour and stage of life.
+- Mutual disclosure: Openness that grows on both sides.
+- Low accounting: Close friends stop counting favours.
+why: Allies outside the family spread risk and knowledge. Friendship is seen in other primates, elephants and dolphins too.
+ex:
+- Colleagues who become friends during a terrible project.
+- Old friends who restart as if no time had passed.
+- A friendship that fades after one person has children.
+daily:
+- Group chats and shared commutes
+- Moving city in your thirties
+- Birthdays you nearly forget
+signs:
+- Easy silence
+- They are pleased by your good news, not only kind about bad news
+- Effort comes from both sides over time
+- You can disagree and meet next week
+myth:
+- Real friends never fight => Repair matters more than absence of conflict.
+- Adults can't make close friends => They can, but need repeated time together, which adult life rarely supplies.
+- You need a big circle => A few close ties provide most of the benefit.
+use:
+- Create a repeating slot, such as the first Sunday of the month.
+- Message when you think of someone. People usually value it more than senders expect.
+- Celebrate their success in detail.
+ethics: Friendships can become one-sided. It is fair to say so and fair to step back.
+ev:
+- solid: Proximity and similarity predict friendship.
+- mixed: Exact hours needed and the size of Dunbar's number.
+- weak: "You are the average of the five people you spend time with."
+rel: emotional-intimacy, trust-formation, social-exclusion, mere-exposure
+refs: hall-2019, dunbar-1992, holt-lunstad-2010
+
+# workplace-psychology | Workplace Psychology | social, mind-games, human | 2 | solid
+sum: How people behave at work depends heavily on whether it is safe to speak, whether effort seems fair, and how much control they have. Personality explains less than most managers assume.
+def: The field studies motivation, leadership, teams, stress and fairness in organisations. Office politics is part of it: informal influence used to get things done or to get ahead.
+bg: Amy Edmondson expected better hospital teams to report fewer errors and found that they reported more, because people felt safe to admit them. That led to her concept of psychological safety. Research on justice shows people accept bad outcomes more readily when the process was fair.
+brain: Chronic high demand with little control is one of the better-established recipes for work stress. Interruptions leave traces of the previous task in mind and lower performance on the next.
+mech:
+- Psychological safety: The belief that candour won't be punished.
+- Procedural fairness: How a decision was made matters as well as the result.
+- Autonomy: Control over method increases motivation.
+- Impression politics: Visible work is rewarded over useful work.
+why: Work provides money, identity and standing. Threats to any of them bring strong reactions.
+ex:
+- An engineer spots a risk and mentions it only at the pub.
+- A bonus that offends because a colleague's was slightly bigger.
+- A manager who asks for honesty and argues with the first person who tries it.
+daily:
+- Stand-ups, appraisals and reorganisations
+- Remote work and who gets noticed
+- Meetings before the meeting
+signs:
+- Bad news arrives late
+- The same three people speak
+- People ask "who wants this?" before "is this a good idea?"
+- High performers leave without complaining
+myth:
+- Psychological safety means being nice => It means being able to disagree and admit error with high standards.
+- Money is the main motivator => Unfair pay demotivates strongly. Beyond fairness, other factors matter more.
+- Personality tests pick good teams => Structured interviews and work samples do much better than type tests.
+use:
+- Answer bad news with "Thank you. What do you need?"
+- Explain the reason for decisions people won't like.
+- Keep a record of your work, and share credit openly.
+ethics: Techniques that increase engagement should not be used to hide low pay or excessive hours.
+ev:
+- solid: Psychological safety is associated with learning behaviour in teams.
+- solid: Low control combined with high demand is linked to strain.
+- weak: Team colour types and most energiser exercises.
+rel: motivation, power-dynamics, reputation, social-hierarchy
+refs: edmondson-1999, ryan-deci-2000, pittenger-2005
+
+# social-exclusion | Social Exclusion | social, human, mind-games | 1 | solid
+sum: Being left out hurts quickly and deeply, even when it's trivial or done by strangers. People then try to reconnect, withdraw or strike back.
+def: Exclusion includes being ignored, rejected or kept out of a group. It may be deliberate, accidental or built into institutions through cost, language or prejudice.
+bg: In Kipling Williams' Cyberball game, two other players simply stop throwing you the ball. A few minutes of this lowers mood and sense of belonging. The effect remained even when people were told that the others were computer-controlled or belonged to a disliked group.
+brain: Distress comes first and interpretation second. That is why knowing it doesn't matter fails to prevent the sting. Recovery depends on how we explain it afterwards.
+mech:
+- Reflexive pain: A fast, undiscriminating alarm.
+- Reflective stage: "Why, and is it about me?"
+- Repair: Trying harder, conforming, being agreeable.
+- Resignation: After long exclusion people stop trying.
+why: In small bands exclusion was close to a death sentence. An oversensitive alarm was a good bargain.
+ex:
+- Seeing photos of a party you weren't invited to.
+- Colleagues switching to a language you don't speak.
+- A child who eats lunch in the library.
+daily:
+- Meetings, group chats and team picks
+- New immigrants and newcomers
+- In-laws and inside jokes
+signs:
+- You hear about plans afterwards
+- Conversation changes when you arrive
+- Someone laughs along a second late
+- A person who used to contribute goes quiet
+myth:
+- Ignoring someone is harmless => Many people rate being ignored as worse than being argued with.
+- Excluded people become violent => Most don't. Aggression is one of several responses.
+- They should toughen up => The first reaction is automatic in nearly everyone.
+use:
+- Bring people in by name: "Zoya worked on this. What did you see?"
+- Explain the reason if someone can't be included.
+- When excluded, contact one person who reliably welcomes you.
+ethics: Groups are entitled to choose their members. They are responsible for how they treat those outside and for barriers based on prejudice.
+ev:
+- solid: Even minimal exclusion lowers mood and need satisfaction.
+- mixed: Whether exclusion mostly causes aggression or numbness.
+- weak: Direct explanations of violent crimes by exclusion alone.
+rel: silent-treatment, fear-of-rejection, fear-of-being-alone, group-behavior
+refs: williams-2007, eisenberger-2003, baumeister-leary-1995
+
+# reputation | Reputation | social, human | 2 | solid
+sum: Reputation is what others say about you when deciding whether to cooperate. It makes people behave better when watched and allows trust between strangers.
+def: It is shared belief about your likely behaviour, passed on through gossip, records and ratings. Each group holds its own version of you.
+bg: Nowak and Sigmund showed how indirect reciprocity works: I help you, and someone who heard about it helps me. In economic games, people give more when their choices are public and when gossip is possible.
+brain: Humans spend much of conversation on other people. We remember who cheated and share it readily. Being observed, or merely believing it, changes behaviour, although famous studies using pictures of eyes have had mixed replications.
+mech:
+- Indirect reciprocity: Good deeds are repaid by third parties.
+- Gossip: Cheap policing of norms.
+- Negativity weighting: One betrayal outweighs many kindnesses.
+- Stickiness: Later evidence is read through the existing label.
+why: Knowing who is reliable without personal experience allowed larger groups to cooperate.
+ex:
+- A contractor who gets work only through word of mouth.
+- Someone known at school as "the lazy one", still treated so at thirty.
+- Sellers who refund instantly to keep a rating.
+daily:
+- References and reviews
+- Small towns and professional circles
+- Screenshots
+signs:
+- People are warned about someone before they meet
+- Behaviour changes when a name is attached
+- Old stories are retold as current facts
+- People check who else is involved
+myth:
+- Gossip is always malicious => Much of it is neutral and it can protect people.
+- Good work speaks for itself => It usually needs someone to mention it.
+- Reputation is character => It is a rumour about character, sometimes accurate.
+use:
+- Be reliable in small matters, since those get talked about.
+- When you hear a reputation, ask for the example behind it.
+- Fix mistakes in front of the people who saw them.
+ethics: Spreading something harmful about a person needs evidence and a purpose. Online it may never disappear.
+ev:
+- solid: Observability and reputation increase cooperation.
+- mixed: Effects of subtle cues such as images of eyes.
+- weak: "It takes 20 years to build and five minutes to ruin" as a rule.
+rel: trust-formation, status-seeking, negativity-bias, commitment-consistency
+refs: nowak-sigmund-2005, berg-1995
+
+# conflict-resolution | Conflict and Resolution | social, relationships, emotional-intelligence | 1 | solid
+sum: Conflict is normal and not a sign that a relationship is failing. What predicts trouble is how people fight: contempt, blame and withdrawal do damage, while soft beginnings and repair keep relationships healthy.
+def: Conflict appears when people see their goals, needs or values as incompatible. Resolution can mean agreement, compromise, a trade or a respectful decision to differ.
+bg: Gottman and Levenson filmed couples arguing and followed them for years. Criticism, contempt, defensiveness and stonewalling were common in those who later separated. Fisher and Ury's Getting to Yes made popular the idea of focusing on interests underneath positions.
+brain: When arousal is high, listening and flexible thinking get worse. Many couple therapists suggest a break of at least twenty minutes, since bodies take time to settle.
+mech:
+- Harsh start: The first minutes often set the tone of the whole discussion.
+- Demand and withdraw: One pursues and the other retreats, and each blames the other's move.
+- Position lock: People defend a demand and forget the need.
+- Repair attempts: Humour, touch or "let me start again".
+why: People differ in needs, information and histories. Relationships without any conflict often have one person who has stopped speaking.
+ex:
+- Two sisters fight over an orange when one wants the juice and one the peel.
+- Flatmates who argue about dishes and mean respect.
+- A team that debates tools when it disagrees about goals.
+daily:
+- Money, chores, in-laws and phones
+- Project deadlines
+- Parking and noise
+signs:
+- The same fight with different content
+- Eye-rolling and mockery
+- Both people summarise the other's view wrongly
+- Relief when the subject is dropped, and nothing decided
+myth:
+- Never go to bed angry => Sleep often improves the conversation. Say when you will return to it.
+- Good couples solve their problems => Gottman reports that most recurring issues are managed and never solved.
+- Compromise is always fairest => Trading what each values more can leave both better off.
+use:
+- Begin with "I feel, about, I need": "I feel swamped about the evenings. I need two of them covered."
+- Repeat their view until they say "yes, that's it", then give yours.
+- Write down what was agreed.
+ethics: Resolution skills assume rough equality and safety. They do not apply to abuse, where joint sessions may increase the danger.
+ev:
+- solid: Contempt and demand-withdraw patterns go with lower satisfaction.
+- mixed: How accurately divorce can be predicted; early figures were optimistic.
+- solid: Focusing on interests helps find joint gains.
+rel: communication-patterns, defensiveness, negotiation-psychology, emotional-regulation
+refs: gottman-levenson-1992, fisher-ury-1981, christensen-heavey-1990
+
+# power-dynamics | Power Dynamics | social, mind-games, human | 2 | solid
+sum: Power is the ability to influence outcomes for others. It comes from several sources, changes what people pay attention to, and is present in every relationship, whether or not anyone mentions it.
+def: French and Raven described five bases in 1959: reward, coercion, legitimate position, expertise and personal appeal. Information was added later. Most influence mixes several.
+bg: Keltner and colleagues proposed that power encourages action and lowers inhibition, while lack of power increases caution and attention to others. Follow-up research supports parts of this, and some striking laboratory findings have not replicated.
+brain: Lack of control over outcomes is stressful. People with less power read the powerful closely and people with more have less need to reciprocate, which can look like arrogance and is often inattention.
+mech:
+- Dependence: Your power over me equals how much I need what you control.
+- Agenda control: Deciding what is discussed.
+- Default setting: Whose convenience counts as normal.
+- Alternatives: The one who can walk away has leverage.
+why: Any group must decide who decides. Power that is openly organised can be held responsible. Hidden power cannot.
+ex:
+- A receptionist who decides who sees the director.
+- A toddler who controls the bedtime of two adults.
+- A supplier with only one customer.
+daily:
+- Rent, salary and care arrangements
+- Who chooses the restaurant
+- Who has to explain themselves
+signs:
+- One person can be late
+- Laughter is louder at some jokes
+- "Optional" events that nobody misses
+- People ask permission for things that need none
+myth:
+- Power always corrupts => It tends to reveal and amplify existing goals.
+- Power means a title => Expertise, relationships and information often matter more.
+- Talking about power is hostile => It lets people negotiate openly.
+use:
+- Before a negotiation, improve your alternative.
+- If you hold power, ask what people are not telling you.
+- If you lack it, build expertise, allies and options.
+ethics: Judge power by whether it can be questioned, limited and removed, and by what happens to people who object.
+ev:
+- solid: Dependence and alternatives shape bargaining power.
+- mixed: Effects of brief laboratory "power" on empathy.
+- weak: Numbered laws of power presented as science.
+rel: power-imbalances, social-dominance, negotiation-psychology, authority-obedience
+refs: french-raven-1959, keltner-2003
+
+# communication-patterns | Communication Patterns | social, relationships, emotional-intelligence | 1 | solid
+sum: Relationships settle into repeating loops of who speaks, who withdraws and how bids for attention are met. Changing the loop helps more than winning a single conversation.
+def: A pattern is a sequence that repeats across topics. Every message has content, "the bin is full", and a relationship signal, "you should have noticed".
+bg: Watzlawick and colleagues proposed that one cannot not communicate and that each side sees its own behaviour as a reaction to the other's. Christensen and Heavey documented demand and withdraw. Gottman's group reported that couples who stayed together responded to small bids for attention far more often.
+brain: Listeners predict the ends of sentences, and they fill gaps with expectation. In long relationships we often hear what we expected. Close partners overestimate how well they are understood.
+mech:
+- Bids and turning toward: "Look at that bird" is a test of interest.
+- Punctuation: Each says "I only do it because you do".
+- Closeness bias: We explain less to those we know well.
+- Mixed message: The words say yes and the tone says no.
+why: Routines save effort. They also carry on after the reason for them has disappeared.
+ex:
+- "Are you wearing that?"
+- A father and son who only talk about cricket, and mean a great deal by it.
+- A manager who asks "Any questions?" while closing the laptop.
+daily:
+- The first five minutes after coming home
+- Text messages without tone
+- Calls with parents
+signs:
+- You can recite both sides of the argument
+- Questions are really statements
+- Long gaps after "fine"
+- Phones out during stories
+myth:
+- Communication solves everything => Some conflicts are clear disagreements about values.
+- More talking is better => Timing, listening and responsiveness matter more than volume.
+- Men and women speak different languages => Average differences are small compared with the overlap.
+use:
+- Describe the loop: "I push, you go quiet, I push harder. Can we try something else?"
+- Ask "Do you want help or do you want me to listen?"
+- Summarise before replying.
+ethics: Listening techniques used to appear caring while steering someone are manipulation with good manners.
+ev:
+- solid: Demand-withdraw predicts dissatisfaction.
+- mixed: Exact figures for bids and turning toward.
+- weak: Claims that men and women communicate as if from different planets.
+rel: conflict-resolution, emotional-intimacy, nonverbal-communication, manipulative-communication
+refs: watzlawick-1967, christensen-heavey-1990, gottman-1999
+
+# boundaries | Interpersonal Boundaries | social, relationships, self | 1 | mixed
+sum: A boundary is a clear statement of what you will do, accept or decline. It protects a relationship by making closeness a choice instead of an obligation.
+def: Boundaries can concern the body, time, money, privacy, emotions and work. They describe your own behaviour: "I don't lend money to friends", and not "You must stop asking".
+bg: The idea comes from family systems therapy and clinical ethics, and there are few experiments on boundaries as such. Nearby evidence is strong: self-determination research links autonomy with wellbeing, and assertiveness training has long shown benefits.
+brain: Saying no to someone we like causes social discomfort, and we overestimate how badly they will react. The unease usually fades once the reply is given.
+mech:
+- Autonomy: Freely chosen help feels good. Forced help breeds resentment.
+- Predictability: Clear limits reduce guessing.
+- Reinforcement: A limit enforced sometimes teaches people to push harder.
+- Guilt: Discomfort is mistaken for having done wrong.
+why: People differ in how much closeness, noise and obligation they can manage. Without words others must guess.
+ex:
+- "I'm free until eight."
+- "I'd rather not discuss my weight."
+- A freelancer whose contract includes two rounds of changes.
+daily:
+- Relatives who arrive without calling
+- Colleagues who say "quick question"
+- Friends who need long calls every night
+signs:
+- Resentment, often the first sign that a limit is missing
+- You say yes and hope it gets cancelled
+- You hide from messages
+- You explain your no for ten minutes
+myth:
+- Boundaries push people away => Clear ones make it easier to stay.
+- If they respected me I wouldn't have to say it => Most people need telling.
+- A boundary is an ultimatum => It is information about you, best given early and calmly.
+use:
+- Use three parts: warmth, limit, alternative. "I'd love to help. I can't do Saturday. Tuesday works."
+- Start with a small one and someone safe.
+- Respect other people's without asking for reasons.
+ethics: Cultures weigh duty and independence differently. A boundary in a close family may be softer in wording and just as real.
+ev:
+- solid: Autonomy and assertiveness support wellbeing.
+- mixed: Specific scripts and programmes.
+- weak: The idea that boundaries should be rigid or the same everywhere.
+rel: boundary-violations, guilt-tripping, self-awareness, emotional-maturity
+refs: ryan-deci-2000, gottman-1999
+reflect: Where do you feel recurring resentment? Finish this sentence: "I am willing to..., and I am not willing to..." Say it aloud once before you say it to anyone.
