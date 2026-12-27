@@ -19,6 +19,7 @@ test("classify gives probabilities and the person gate uses them", () => {
 });
 test("fuse adds the weighted text score", () => near(C.fuse([0.5], [0.2], 2)[0], 0.9, 1e-6));
 const items = [{ n: "Taj Mahal", s: "India", d: "marble mausoleum in Agra" }, { n: "Mahal", s: "India", d: "" }, { n: "Rosé wine glass", s: "", d: "" }, { n: "Rose", s: "Rosa", d: "" }];
+test("best takes the closest photo of each entry", () => assert.deepEqual([...C.best([1, 5], [3, 2, 9], [0, 1, 0])], [9, 5]));
 test("name search: all words needed, names first, accents ignored", () => {
   assert.equal(C.lexical("taj mahal", items)[0].i, 0); assert.equal(C.lexical("mahal", items)[0].i, 1); assert.equal(C.lexical("agra", items)[0].i, 0);
   assert.deepEqual(C.lexical("rose", items).map(h => h.i), [3, 2]); assert.deepEqual(C.lexical("taj rose", items), []); assert.deepEqual(C.lexical("  ", items), []);
@@ -31,7 +32,7 @@ test("crop box stays inside the picture and above the minimum", () => {
 });
 test("the shipped index is complete and has no people", { skip: !require("node:fs").existsSync(`${__dirname}/../index/catalog.json`) }, () => {
   const fs = require("node:fs"), c = JSON.parse(fs.readFileSync(`${__dirname}/../index/catalog.json`)), bin = fs.statSync(`${__dirname}/../index/vectors.bin`);
-  assert.equal(c.model, C.MODEL); assert.equal(c.dtype, C.DTYPE); assert.equal(bin.size, 2 * c.items.length * C.DIM);
+  assert.equal(c.model, C.MODEL); assert.equal(c.dtype, C.DTYPE); const owner = c.owner || []; assert.equal(bin.size, (2 * c.items.length + owner.length) * C.DIM); assert.ok(owner.every(o => c.items[o]));
   assert.ok(C.KINDS.every(k => c.items.filter(x => x.k === k).length > 150)); assert.ok(c.anchors.some(a => a.kind === "person"));
   for (const x of c.items) { assert.ok(x.n && x.w && C.KINDS.includes(x.k) && /^https:\/\//.test(x.i) && /^https:\/\//.test(x.u), JSON.stringify(x)); }
 });

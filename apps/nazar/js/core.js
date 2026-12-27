@@ -29,6 +29,8 @@
   // Picture-to-picture cosines spread far wider than picture-to-text ones, so the text side is weighted up.
   const TEXT_WEIGHT = 1.5;
   function fuse(img, txt, w = TEXT_WEIGHT) { const out = new Float32Array(img.length); for (let i = 0; i < out.length; i++) out[i] = img[i] + w * txt[i]; return out; }
+  // Best similarity per entry over its main photo and any extra ones. owner[r] is the entry that extra row r belongs to.
+  function best(main, extra, owner) { const out = Float32Array.from(main); for (let r = 0; r < owner.length; r++) if (extra[r] > out[owner[r]]) out[owner[r]] = extra[r]; return out; }
   function topK(scores, k, keep) { const h = []; for (let i = 0; i < scores.length; i++) { if (keep && !keep(i)) continue; const s = scores[i]; if (h.length < k || s > h[h.length - 1].s) { let j = h.length; while (j && h[j - 1].s < s) j--; h.splice(j, 0, { i, s }); if (h.length > k) h.pop(); } } return h; }
   // Name search over the catalogue: every word must start a word of the entry; names count more than descriptions.
   const words = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
@@ -55,5 +57,5 @@
     if (handle.includes("n")) t = Math.max(0, Math.min(d - min, t + dy)); if (handle.includes("s")) d = Math.min(1, Math.max(t + min, d + dy));
     return { x: l, y: t, w: r - l, h: d - t };
   }
-  return { lexical, rrf, verdict, clampBox, dragBox, MODEL, DTYPE, DIM, ANCHORS, KINDS, TEXT_WEIGHT, normalize, quantize, norms, scan, dot, classify, isPerson, fuse, topK };
+  return { lexical, rrf, verdict, clampBox, dragBox, MODEL, DTYPE, DIM, ANCHORS, KINDS, TEXT_WEIGHT, normalize, quantize, norms, scan, dot, classify, isPerson, fuse, best, topK };
 });

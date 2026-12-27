@@ -19,7 +19,7 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 300
     env: { NAZAR_CACHE: '${{ github.workspace }}/.nazar-cache' }
     steps:
       - uses: actions/checkout@v5
@@ -30,7 +30,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: apps/nazar/tools
       - id: build
-        run: timeout 145m node apps/nazar/tools/build-index.mjs apps/nazar/index
+        run: timeout 200m node apps/nazar/tools/build-index.mjs apps/nazar/index
       - name: Keep downloaded pictures for the next run
         if: always()
         uses: actions/cache/save@v4
@@ -43,3 +43,6 @@ jobs:
           git add -A && git commit -qm "Nazar index"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" nazar-index
       - run: node apps/nazar/tools/evaluate.mjs apps/nazar/index
+      - if: always()
+        uses: actions/cache/save@v4
+        with: { path: .nazar-cache, key: 'nazar-pictures-${{ github.run_id }}-tested' }
