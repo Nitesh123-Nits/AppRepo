@@ -64,7 +64,7 @@ const Core = (() => {
   function filterIdeas(ideas, f = {}) {
     return ideas.filter(i => (!f.mode || i.modes.includes(f.mode)) && (!f.sector || i.sector === f.sector) && (!f.place || i.place.includes(f.place))
       && (!f.who || i.who.includes(f.who)) && (!f.risk || i.risk <= +f.risk) && (f.max === undefined || f.max === "" || i.cost[0] <= +f.max)
-      && (!f.book || i.book) && (!f.hours || i.hours[0] <= +f.hours) && (!f.q || hit(ideaText(i), f.q)));
+      && (!f.book || i.book) && (!f.help || helped(i, f.help)) && (!f.hours || i.hours[0] <= +f.hours) && (!f.q || hit(ideaText(i), f.q)));
   }
   const SORTS = {
     fit: null,
@@ -101,6 +101,9 @@ const Core = (() => {
   const similar = (ideas, idea, n = 3) => ideas.filter(i => i.id !== idea.id).map(i => ({ i, s: (i.sector === idea.sector ? 3 : 0) + i.skills.filter(s => idea.skills.includes(s)).length + i.modes.filter(m => idea.modes.includes(m)).length * .5 - Math.abs(Math.log10(total(i)) - Math.log10(total(idea))) }))
     .sort((a, b) => b.s - a.s).slice(0, n).map(x => x.i);
 
+  // "subsidy" means a scheme that pays part of the cost; any other value is a scheme id.
+  const SUBSIDY = ["pmegp", "nlm"];
+  const helped = (i, want) => { const s = schemesFor(i); return want === "subsidy" ? s.some(x => SUBSIDY.includes(x)) : s.includes(want); };
   const ARTISAN = new Set(["tailoring", "carpentry"]);
   function schemesFor(i) {
     const t = total(i), out = [];
@@ -110,7 +113,7 @@ const Core = (() => {
     if (i.cost[1] > 1000000) out.push("standup");
     if (["goat", "poultry", "cattlefeed"].includes(i.id)) out.push("nlm");
     if (["farmprocessing", "agriservice"].includes(i.id)) out.push("aif");
-    if (["make", "craft", "repair", "beauty"].includes(i.sector) && t >= 100000) out.push("pmegp");
+    if (["make", "craft", "repair", "beauty", "food"].includes(i.sector) && t >= 50000) out.push("pmegp");
     return out;
   }
 

@@ -1,0 +1,159 @@
+# sareedrape | Saree draping and pre-pleating | beauty
+m side,full | p home,field | h 6-25 | s 3 | r 1 | k creative,people | w homemaker,student
+c 3000-20000 | i 6000-45000
+d Drape sarees for brides and guests, and pre-pleat and box-fold sarees the day before an event.
+y Many women own sarees but find draping hard. Pre-pleating is quick, needs only an iron and pins, and repeats every wedding season.
+b Steam iron and table=4000; Pins, clips, boxes and practice sarees=2500; Cards and photos=500
+u saree | 350 | 45 | 50 | 1500
+1 Learn ten drapes, including Bengali, Gujarati, Maharashtrian and lehenga style. Time each one.
+1 Practise on 15 friends and record short videos, showing hands and saree only if you prefer.
+1 Sell pre-pleating with pick-up a day before the event.
+1 Tie up with make-up artists, who often need a draper.
+f Make-up artists, boutique owners and housing society women before Navratri and weddings.
+l tax
+x Burn marks on silk; test the iron first ; No written count of sarees received ; Taking three weddings at one time
+g A bridal team, classes and ready-to-wear saree stitching.
+
+# trousseau | Gift hampers and trousseau packing | craft
+m side,full | p home | h 8-35 | s 3 | r 2 | k creative,selling | w homemaker,student
+c 12000-100000 | i 8000-60000
+d Pack wedding trousseaus, baby shower gifts, festival hampers and return gifts with ribbons, trays and boxes.
+y Families want gifts to look special and have no time. You are paid for taste and neat hands, and the customer often gives the items.
+b Trays, boxes, ribbon and net=9000; Glue gun, cutter and tools=2000; Sample hampers for photos=4000
+u hamper | 480 | 235 | 75 | 3000
+1 Make six samples at three prices and photograph them on a plain cloth.
+1 Offer return gifts in lots of 25, 50 and 100.
+1 Take half the money and a fixed count before you buy material.
+1 Contact offices for Diwali by August.
+f Bakers, mehndi artists, wedding planners and new mothers' groups.
+l contract,udyam
+x Buying too much material in one colour ; Food items packed near expiry ; Fragile packing for outstation gifts
+g Corporate festival orders and an online store.
+
+# newmother | New mother and baby care service | care
+m full,side | p field | h 24-55 | s 6 | r 2 | k care,people | w homemaker
+c 12000-120000 | i 15000-70000
+d Help a mother in the first 40 days after birth with baby bathing, simple meals, night support and rest.
+y Families live apart from elders and look for trained, trusted women. Demand comes through hospitals and friends.
+b Care and first-aid training=9000; Uniform, ID and police verification=2500; Hygiene kit and agreement forms=3000
+u day of care | 950 | 180 | 30 | 3000
+1 Take newborn care and basic life support training from a hospital or recognised institute.
+1 Write what you do and what you do not do. You are not a nurse.
+1 Start with day shifts at two known families.
+1 Learn danger signs, such as fever, poor feeding or yellow skin, and send the family to a doctor at once.
+f Maternity hospitals, lactation counsellors and apartment mothers' groups.
+l contract,police
+x Giving medicine or home remedies ; Unclear night duty terms ; Working when you are unwell
+g A trained team with replacement cover.
+
+# phonics | Phonics and early learning class | teach
+m side,full,online | p home,online | h 8-25 | s 4 | r 1 | k teaching,creative | w homemaker,student
+c 4000-40000 | i 7000-45000
+d Teach children aged 3 to 8 sounds, reading, handwriting and stories in small batches.
+y Parents worry about reading and screen time. Afternoon batches fit well with your own child's school hours.
+b Phonics training=4000; Cards, books and whiteboard=3500; Mats and stationery=1500
+u child per month | 1000 | 90 | 18 | 2000
+1 Complete a phonics teacher course and practise with two children.
+1 Run a free story hour on Sunday to meet parents.
+1 Keep batches of six and lessons of 40 minutes.
+1 Send parents a one-minute reading video each month, only with their permission.
+f Playschool gates, society groups and paediatric clinics.
+l tax,police
+x Mixing ages 3 and 8 ; Leaving gates or sockets unsafe ; Posting children's photos without consent
+g Handwriting, holiday camps and teacher training.
+
+# fallpico | Saree fall, pico and embroidery | craft
+m side,full | p home,shop | h 15-45 | s 3 | r 1 | k hands | w homemaker,village
+c 12000-90000 | i 8000-35000
+d Do fall, beading, pico, hemming and simple machine embroidery for saree shops and neighbours.
+y Every new saree needs fall and pico before it is worn, so work comes daily and needs no selling skill.
+b Pico and zigzag machine=13000; Table, light and iron=4000; Fall, thread and stock=2500
+u saree | 95 | 28 | 230 | 1500
+1 Learn on one machine in two to three weeks.
+1 Visit ten saree shops and offer 24-hour delivery at a trade rate.
+1 Pin a slip with name, date and thread colour on every saree.
+1 Add tassels and blouse hooks, which pay better per hour.
+f Saree and boutique shops, then neighbours.
+l udyam
+x Mixing up customers' sarees ; Weak fall that bleeds colour ; No monthly settlement with shops
+g Computer embroidery and a two-woman unit.
+
+# chocolate | Homemade chocolates and sweets | food
+m side,full | p home | h 8-30 | s 3 | r 2 | k cooking,creative | w homemaker,student
+c 7000-60000 | i 6000-45000
+d Make filled chocolates, dry-fruit laddoos and sugar-free sweets for gifting.
+y Small batches are easy to start, look premium in a box and sell at Rakhi, Diwali, Christmas and weddings.
+b Moulds, melter and thermometer=3500; Chocolate, nuts and boxes=5000; FSSAI registration and short course=2500
+u box of 12 | 320 | 165 | 75 | 2000
+1 Learn to melt and set chocolate correctly so it shines and does not turn white.
+1 Offer four flavours and one gift box.
+1 Print ingredients, allergens such as nuts, make date and best-before.
+1 Take orders only with an advance in festival weeks.
+f Office teams, teachers and relatives who send gifts.
+l fssai,label
+x Delivering in summer without ice packs ; Hiding compound chocolate as real cocoa ; No allergy label
+g Corporate gifting and weekend workshops.
+
+# cookclass | Cooking classes and recipe workshops | teach
+m side,online | p home,online | h 5-18 | s 2 | r 1 | k cooking,teaching | w homemaker,retired
+c 2000-25000 | i 5000-45000
+d Teach regional cooking, tiffin ideas, baking or eggless desserts in small groups or live online.
+y New brides, students going abroad, bachelors and Indians overseas all want to learn from a real home cook.
+b Tripod, light and mic=3500; Ingredients for trial classes=1500; Recipe sheets=500
+u seat | 450 | 130 | 48 | 1500
+1 Choose one promise: "five Bengali dishes in two days".
+1 Test it free with four friends and fix the timing.
+1 Sell eight seats, with a recipe sheet and a group for doubts.
+1 Record the class so that people who miss it can watch.
+f Society women, hostel students and relatives abroad.
+l tax,fssai
+x Too many dishes in one class ; No fire and knife safety ; Free groups that never become paid
+g Recipe ebook, spice kits and online batches.
+
+# scootyteach | Scooter and car lessons for women | transport
+m side,full | p field | h 12-40 | s 6 | r 2 | k driving,teaching,people | w homemaker
+c 6000-150000 | i 9000-50000
+d Teach women to ride a scooter or drive a car with a patient woman trainer.
+y Many women avoid ordinary driving schools. A calm woman trainer fills up by word of mouth, and the skill opens jobs for learners.
+b Helmets, pads and cones=4500; Scooter service and insurance check=4000; Posters and cards=1000
+u learner | 2600 | 750 | 9 | 2500
+1 Ride and drive confidently yourself and hold a full valid licence.
+1 Ask your RTO about the licence needed for a driving school or for training others for a fee.
+1 Begin on an empty ground: balance, brakes, turns, then quiet roads.
+1 Check the learner's licence and gear before every class.
+f Society groups, offices and working women's hostels.
+l vehicle,contract
+x Teaching without learner's licence or permission ; No insurance ; Rushing onto busy roads
+g A registered women's driving school or join a women's cab fleet.
+
+# nailart | Nail art and lash extensions | beauty
+m side,full | p home,field | h 10-35 | s 5 | r 2 | k creative,people | w student,homemaker
+c 15000-100000 | i 10000-60000
+d Do gel polish, nail extensions, art and lashes at home, in salons or at the client's place.
+y Clients return every three to four weeks, and a trained hand is still rare in smaller cities.
+b Course=12000; UV lamp, drill and gels=9000; Chair, light and steriliser=5000
+u client | 850 | 190 | 32 | 3000
+1 Train with a professional and practise 30 full sets.
+1 Learn hygiene, skin tests and safe removal first.
+1 Start inside a friend's salon on a sharing basis.
+1 Remind each client after 21 days.
+f College students, brides and salon owners without a nail artist.
+l shop
+x Cheap glue that harms nails or eyes ; Skipping a patch test ; Unventilated room
+g Your own studio and courses.
+
+# festive | Rakhi, toran and festival decor making | craft
+m side | p home | h 8-25 | s 3 | r 2 | k hands,creative | w homemaker,student,village
+c 5000-60000 | i 5000-35000
+d Make rakhis, torans, diyas, rangoli mats, pooja thalis and Navratri jewellery with family or a small group.
+y Festivals come one after another. A group of women can make hundreds of pieces from cheap material at home.
+b Beads, threads and base material=5000; Tools and glue=1000; Boxes and samples=1500
+u piece | 75 | 32 | 230 | 1500
+1 Make samples three months before each festival.
+1 Show them to gift shops, schools and offices, and take written orders.
+1 Divide work: one cuts, one pastes, one packs. Pay per piece on time.
+1 Clear leftovers in the festival week. Do not store them for a year.
+f Gift shops, school fairs, office stalls and relatives in other cities.
+l udyam
+x Starting too late ; Copying cartoon rakhis ; Making 1,000 pieces with no order
+g Self-help group unit and online sales across India.

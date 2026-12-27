@@ -348,7 +348,7 @@ d Build and repair homes, offices and hotels with a skilled trade.
 y Skilled workers often earn more than office freshers, and AI cannot replace them.
 1 Learn under an experienced person or a short certified course.
 1 Get your skill certified under Recognition of Prior Learning.
-1 Register on e-Shram, and on PM Vishwakarma if your trade is covered.
+1 Register on e-Shram, the free national database of workers.
 a skillindiadigital.gov.in, contractors, home-service apps
 x Take accident insurance ; Agree the rate before work starts
 g Contractor with your own team.

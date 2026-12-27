@@ -320,7 +320,7 @@ s Hello! I stitch blouses and suits in [area]. A simple blouse is ₹350, ready 
 b Thread, lining and hooks from a tailoring material wholesaler. Get the machine serviced every three months.
 q The blouse does not fit. | Correct it once free. Keep extra margin in the seams for this.
 q How do I avoid the festival rush? | Stop simple orders 15 days before Diwali and add an urgent charge.
-q Can I get government help? | Tailors are covered under PM Vishwakarma. It offers training, a toolkit and low-interest loans.
+q Can I get government help? | Tailoring is one of the PM Vishwakarma trades, but its registration target has been met, so ask a Common Service Centre first. Mudra loans and free RSETI training are other options.
 
 # candle
 1 Week 1-2 | Test three waxes, wicks and jar sizes. Burn each for its full life and note soot and heat.

@@ -1,16 +1,18 @@
 # Kamai
 
-Business and income ideas for India: 141 ideas (alongside a job, full time, online), 34 of them with a full playbook, and 60 permanent career paths.
+Business and income ideas for India: 151 ideas (alongside a job, full time, online), 34 of them with a full playbook, and 60 permanent career paths.
 
 - **Home:** set the money you have and see what you can begin.
 - **Idea page:** start-up budget, editable month calculator (profit, break-even, payback), steps, first customers, licences, mistakes, growth, matching schemes.
 - **Playbooks:** stage-by-stage plan, price list, message script, buying sources and FAQ. Every idea also shows slow/normal/good months and a first-year cash chart.
+- **Women and girls:** six life stages, a quick picker, group business (SHG) steps, safety advice, jobs and schemes (`tools/women.mjs`).
+- **Government help:** central schemes by need (subsidy, loan, training, selling, stipend) and by person, 15 schemes in nine states, and ideas where a subsidy may apply.
 - **Toolkit:** business plan maker, price, EMI, GST and leave-my-job calculators, 12 ready messages in English and Hindi.
 - **Collections and months:** ten curated lists, and what sells in each month.
 - **Match, Jobs, Saved:** seven-question matcher, careers by qualification, side-by-side comparison.
 - **Guide:** starting right, side income while employed, loans and schemes, licences, free learning, scams.
 
-Costs, profits and pay are planning estimates written for this app, not survey data. Schemes and licence rules were checked on 26 Dec 2026; update `tools/guide.mjs` (and `checked`) when they change.
+Costs, profits and pay are planning estimates written for this app, not survey data. Schemes and licence rules were checked on 27 Dec 2026; update `tools/guide.mjs` (and `checked`) when they change.
 
 ## Files
 ```
