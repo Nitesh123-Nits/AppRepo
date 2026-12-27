@@ -1,6 +1,6 @@
 // Nazar search core: pure functions, no DOM. Shared by the app, the index builder and the tests.
 (function (root, make) { if (typeof module === "object" && module.exports) module.exports = make(); else root.NazarCore = make(); })(typeof self !== "undefined" ? self : this, function () {
-  const MODEL = "Xenova/clip-vit-base-patch32", DTYPE = "q8", DIM = 512;
+  const MODEL = "Xenova/clip-vit-base-patch16", DTYPE = "q8", DIM = 512;
   // Descriptions of the general kinds of picture. "person" is the gate that keeps Nazar from being used on people.
   const ANCHORS = {
     person: ["a photo of a person", "a selfie", "a portrait photo of a man", "a portrait photo of a woman", "a close-up photo of a face", "a photo of a group of people", "a photo of a child"],
@@ -26,9 +26,10 @@
     for (const k in sum) sum[k] /= z; return sum;
   }
   const isPerson = p => p.person >= 0.5;
-  // Picture-to-picture cosines spread far wider than picture-to-text ones, so the text side is weighted up.
-  const TEXT_WEIGHT = 1.5;
-  function fuse(img, txt, w = TEXT_WEIGHT) { const out = new Float32Array(img.length); for (let i = 0; i < out.length; i++) out[i] = img[i] + w * txt[i]; return out; }
+  // Score = closest photo + weight x (name similarity - typical name similarity). Names say little about lookalike species,
+  // so plants lean on photos. Subtracting the typical value keeps kinds with different weights comparable.
+  const WEIGHTS = { plant: 0.5, place: 2, artwork: 2, product: 2 }, TYPICAL = 0.25;
+  function fuse(img, txt, kinds, W = WEIGHTS, mid = TYPICAL) { const out = new Float32Array(img.length); for (let i = 0; i < out.length; i++) out[i] = img[i] + W[kinds[i]] * (txt[i] - mid); return out; }
   // Best similarity per entry over its main photo and any extra ones. owner[r] is the entry that extra row r belongs to.
   function best(main, extra, owner) { const out = Float32Array.from(main); for (let r = 0; r < owner.length; r++) if (extra[r] > out[owner[r]]) out[owner[r]] = extra[r]; return out; }
   function topK(scores, k, keep) { const h = []; for (let i = 0; i < scores.length; i++) { if (keep && !keep(i)) continue; const s = scores[i]; if (h.length < k || s > h[h.length - 1].s) { let j = h.length; while (j && h[j - 1].s < s) j--; h.splice(j, 0, { i, s }); if (h.length > k) h.pop(); } } return h; }
@@ -57,5 +58,5 @@
     if (handle.includes("n")) t = Math.max(0, Math.min(d - min, t + dy)); if (handle.includes("s")) d = Math.min(1, Math.max(t + min, d + dy));
     return { x: l, y: t, w: r - l, h: d - t };
   }
-  return { lexical, rrf, verdict, clampBox, dragBox, MODEL, DTYPE, DIM, ANCHORS, KINDS, TEXT_WEIGHT, normalize, quantize, norms, scan, dot, classify, isPerson, fuse, best, topK };
+  return { lexical, rrf, verdict, clampBox, dragBox, MODEL, DTYPE, DIM, ANCHORS, KINDS, WEIGHTS, TYPICAL, normalize, quantize, norms, scan, dot, classify, isPerson, fuse, best, topK };
 });

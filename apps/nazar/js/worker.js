@@ -28,7 +28,7 @@ const ops = {
     await Promise.all([loadIndex(), loadVision()]);
     const t = performance.now(), vec = await embed(blob), about = C.classify(vec, index.anchors), ms = performance.now() - t;
     if (C.isPerson(about)) return { person: true }; // no vector and no matches for pictures of people
-    return { vec, about, ms, hits: perKind(C.fuse(photos(vec), C.scan(vec, index.txt, index.txtN))) };
+    return { vec, about, ms, hits: perKind(C.fuse(photos(vec), C.scan(vec, index.txt, index.txtN), index.kinds)) };
   },
   async similar({ i }) { await loadIndex(); const q = C.normalize(Float32Array.from(index.img.subarray(i * C.DIM, (i + 1) * C.DIM))); return { hits: C.topK(photos(q), 12, j => j !== i) }; },
   async describe({ q }) {

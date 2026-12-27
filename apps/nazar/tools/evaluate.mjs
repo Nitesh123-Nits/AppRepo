@@ -30,27 +30,28 @@ return cases; });
 const loaded = await pool(cases, 4, async c => ({ ...c, q: await image(c.url) })), rows = [];
 for (const c of loaded) if (c) try { rows.push({ i: c.i, v: await embed(c.q) }); } catch { /* unreadable picture */ }
 for (const r of rows) { r.one = Core.scan(r.v, I, In); r.a = Core.best(r.one, Core.scan(r.v, X, Xn), owner); r.b = Core.scan(r.v, T, Tn); }
-const report = {};
-for (const [ref, w] of [['one', 0], ['one', 1.5], ['one', 3], ['all', 0], ['all', 0.5], ['all', 1], ['all', 1.5], ['all', 2], ['all', 3], ['all', 4]]) {
-  const line = {};
+const kinds = cat.items.map(x => x.k), flat = w => ({ place: w, plant: w, artwork: w, product: w });
+const setups = { 'one photo, names x1.5': [flat(1.5), 0.25, 'one'], 'photos only': [flat(0), 0.25], 'names x1': [flat(1), 0.25], 'names x2': [flat(2), 0.25] };
+for (const p of [0, 0.5, 1]) for (const o of [1.5, 2.5]) for (const mid of [0.23, 0.26, 0.29]) setups[`plants x${p}, rest x${o}, typical ${mid}`] = [{ ...flat(o), plant: p }, mid];
+setups['app settings'] = [Core.WEIGHTS, Core.TYPICAL];
+const report = {}, score = (r, [w, mid, ref]) => Core.fuse(ref ? r.one : r.a, r.b, kinds, w, mid);
+for (const [name, s] of Object.entries(setups)) {
+  const line = report[name] = {};
   for (const kind of ['all', ...Core.KINDS]) {
-    const set = rows.filter(r => kind === 'all' || cat.items[r.i].k === kind); let a = 0, b = 0;
-    for (const r of set) { const top = Core.topK(Core.fuse(ref === 'one' ? r.one : r.a, r.b, w), 5).map(t => t.i); if (top[0] === r.i) a++; if (top.includes(r.i)) b++; }
-    line[kind] = `${(100 * a / set.length).toFixed(0)}/${(100 * b / set.length).toFixed(0)} n=${set.length}`;
+    const set = rows.filter(r => kind === 'all' || kinds[r.i] === kind); let a = 0, b = 0;
+    for (const r of set) { const top = Core.topK(score(r, s), 5).map(t => t.i); if (top[0] === r.i) a++; if (top.includes(r.i)) b++; }
+    line[kind] = `${(100 * a / set.length).toFixed(0)}/${(100 * b / set.length).toFixed(0)}`;
   }
-  report[`${ref === 'one' ? 'one photo' : 'all photos'}, text x${w}`] = line;
 }
-console.log('recall@1/recall@5 in % by text weight'); console.table(report);
-// How well the best score separates right from wrong, for the "strong" / "possible" wording in the app.
-for (const w of [1.5, 2, 3]) {
-const best = rows.map(r => { const t = Core.topK(Core.fuse(r.a, r.b, w), 2); return { ok: t[0].i === r.i, s: t[0].s, gap: t[0].s - t[1].s }; });
-const say = (name, s) => `${name} ${s.length}: ${(100 * s.filter(b => b.ok).length / (s.length || 1)).toFixed(0)}%`;
-console.log(`text x${w}, right by score:`, Array.from({ length: 16 }, (_, i) => 0.9 + i * 0.05).map(c => say(`>=${c.toFixed(2)}`, best.filter(b => b.s >= c))).join(' | '));
-console.log(`text x${w}, right by lead over second:`, [0, 0.01, 0.02, 0.03, 0.04, 0.06, 0.08, 0.1, 0.15].map(c => say(`>=${c}`, best.filter(b => b.gap >= c))).join(' | '));
+console.log('right first / right in top five, %, on', rows.length, 'pictures'); console.table(report);
+// The lead of the best match over the second separates right from wrong far better than the score itself.
+for (const name of ['app settings', 'names x2', 'plants x0.5, rest x2.5, typical 0.26']) {
+  const best = rows.map(r => { const t = Core.topK(score(r, setups[name]), 2); return { ok: t[0].i === r.i, gap: t[0].s - t[1].s }; });
+  console.log(`${name}, right by lead:`, [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1, 0.15].map(c => { const s = best.filter(b => b.gap >= c); return `>=${c} ${s.length}: ${(100 * s.filter(b => b.ok).length / (s.length || 1)).toFixed(0)}%`; }).join(' | '));
 }
 // Person gate: ordinary pictures it wrongly stops, and pictures of people it catches.
 const stopped = rows.filter(r => Core.isPerson(Core.classify(r.v, anchors)));
 console.log(`Person gate wrongly stops ${stopped.length}/${rows.length}:`, stopped.slice(0, 15).map(r => cat.items[r.i].n).join(', '));
-const found = (await Promise.all(['selfie', 'portrait photograph man', 'portrait photograph woman', 'group photo people', 'headshot'].map(q => commonsSearch(q, 14)))).flat();
-const ps = []; for (const b of await pool([...(await commons(found)).values()], 4, v => image(v.img))) if (b) try { ps.push(Core.classify(await embed(b), anchors)); } catch { /* unreadable */ }
+const found = await kept('people', async () => (await Promise.all(['selfie', 'portrait photograph man', 'portrait photograph woman', 'group photo people', 'headshot'].map(q => commonsSearch(q, 14)))).flat());
+const ps = []; const pm = [...(await commons(found)).values()]; for (const [n, b] of (await pool(pm, 4, v => image(v.img))).entries()) if (b) try { const p = Core.classify(await embed(b), anchors); ps.push(p); if (!Core.isPerson(p)) console.log('  not stopped:', decodeURIComponent(pm[n].src.split('File:')[1]).slice(0, 70), Object.entries(p).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ')); } catch { /* unreadable */ }
 for (const t of [0.3, 0.4, 0.5, 0.6]) console.log(`person >= ${t}: catches ${ps.filter(p => p.person >= t).length}/${ps.length} pictures found by searching for people, stops ${rows.filter(r => Core.classify(r.v, anchors).person >= t).length}/${rows.length} others`);

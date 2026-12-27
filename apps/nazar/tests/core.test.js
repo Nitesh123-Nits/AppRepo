@@ -17,7 +17,7 @@ test("classify gives probabilities and the person gate uses them", () => {
   const e = i => { const v = new Float32Array(4); v[i] = 1; return v; }, a = [{ kind: "person", v: e(0) }, { kind: "place", v: e(1) }, { kind: "person", v: e(2) }];
   const p = C.classify(e(0), a); near(p.person + p.place, 1, 1e-6); assert.ok(C.isPerson(p)); assert.ok(!C.isPerson(C.classify(e(1), a)));
 });
-test("fuse adds the weighted text score", () => near(C.fuse([0.5], [0.2], 2)[0], 0.9, 1e-6));
+test("fuse weighs names by kind", () => { const f = C.fuse([0.5, 0.5], [0.3, 0.3], ["place", "plant"], { place: 2, plant: 0.5 }, 0.2); near(f[0], 0.7, 1e-6); near(f[1], 0.55, 1e-6); });
 const items = [{ n: "Taj Mahal", s: "India", d: "marble mausoleum in Agra" }, { n: "Mahal", s: "India", d: "" }, { n: "Rosé wine glass", s: "", d: "" }, { n: "Rose", s: "Rosa", d: "" }];
 test("best takes the closest photo of each entry", () => assert.deepEqual([...C.best([1, 5], [3, 2, 9], [0, 1, 0])], [9, 5]));
 test("name search: all words needed, names first, accents ignored", () => {
