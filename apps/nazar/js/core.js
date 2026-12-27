@@ -30,5 +30,30 @@
   const TEXT_WEIGHT = 1.5;
   function fuse(img, txt, w = TEXT_WEIGHT) { const out = new Float32Array(img.length); for (let i = 0; i < out.length; i++) out[i] = img[i] + w * txt[i]; return out; }
   function topK(scores, k, keep) { const h = []; for (let i = 0; i < scores.length; i++) { if (keep && !keep(i)) continue; const s = scores[i]; if (h.length < k || s > h[h.length - 1].s) { let j = h.length; while (j && h[j - 1].s < s) j--; h.splice(j, 0, { i, s }); if (h.length > k) h.pop(); } } return h; }
-  return { MODEL, DTYPE, DIM, ANCHORS, KINDS, TEXT_WEIGHT, normalize, quantize, norms, scan, dot, classify, isPerson, fuse, topK };
+  // Name search over the catalogue: every word must start a word of the entry; names count more than descriptions.
+  const words = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+  function lexical(q, items, k = 60) {
+    const qs = words(q); if (!qs.length) return [];
+    const out = [];
+    items.forEach((x, i) => {
+      const n = words(x.n), rest = words(`${x.s} ${x.d}`); let s = 0;
+      for (const w of qs) { if (n.includes(w)) s += 4; else if (n.some(t => t.startsWith(w))) s += 3; else if (rest.includes(w)) s += 1.5; else if (rest.some(t => t.startsWith(w))) s += 1; else return; }
+      out.push({ i, s: s / qs.length + (n.length === qs.length ? 0.5 : 0) });
+    });
+    return out.sort((a, b) => b.s - a.s || a.i - b.i).slice(0, k);
+  }
+  // Reciprocal rank fusion: merges rankings whose scores aren't comparable (word match and CLIP similarity).
+  function rrf(lists, k = 60) { const m = new Map(); for (const l of lists) l.forEach((h, r) => m.set(h.i, (m.get(h.i) || 0) + 1 / (k + r + 1))); return [...m].map(([i, s]) => ({ i, s })).sort((a, b) => b.s - a.s); }
+  const verdict = s => s >= STRONG ? "strong" : s >= POSSIBLE ? "possible" : "weak";
+  const STRONG = 1.3, POSSIBLE = 1.15;
+  // Crop box in fractions of the picture, kept inside it and never smaller than `min`.
+  function clampBox(b, min = 0.12) { const w = Math.min(1, Math.max(min, b.w)), h = Math.min(1, Math.max(min, b.h)); return { x: Math.min(1 - w, Math.max(0, b.x)), y: Math.min(1 - h, Math.max(0, b.y)), w, h }; }
+  function dragBox(b, handle, dx, dy, min = 0.12) {
+    if (handle === "move") return clampBox({ ...b, x: b.x + dx, y: b.y + dy }, min);
+    let l = b.x, t = b.y, r = b.x + b.w, d = b.y + b.h;
+    if (handle.includes("w")) l = Math.max(0, Math.min(r - min, l + dx)); if (handle.includes("e")) r = Math.min(1, Math.max(l + min, r + dx));
+    if (handle.includes("n")) t = Math.max(0, Math.min(d - min, t + dy)); if (handle.includes("s")) d = Math.min(1, Math.max(t + min, d + dy));
+    return { x: l, y: t, w: r - l, h: d - t };
+  }
+  return { lexical, rrf, verdict, clampBox, dragBox, MODEL, DTYPE, DIM, ANCHORS, KINDS, TEXT_WEIGHT, normalize, quantize, norms, scan, dot, classify, isPerson, fuse, topK };
 });

@@ -9,6 +9,18 @@ const fileOf = u => decodeURIComponent(u.split('/Special:FilePath/')[1]).replace
 const PLACES = { Q570116: 28, Q23413: 25, Q12518: 28, Q1440300: 22, Q12280: 28, Q537127: 28, Q158555: 25, Q12570: 25, Q11303: 40, Q16560: 25, Q44539: 22, Q842402: 12, Q32815: 28, Q16970: 40, Q2977: 35, Q56242215: 35, Q1785071: 10, Q57831: 25, Q92026: 12, Q4989906: 28, Q179700: 28, Q839954: 35, Q33506: 40, Q207694: 40, Q8502: 60, Q23397: 60, Q34038: 25, Q46169: 40, Q8072: 50, Q162875: 20, Q12516: 28, Q180987: 14, Q120560: 40, Q483110: 45, Q174782: 28, Q39715: 28, Q44613: 35, Q22698: 35, Q697295: 25, Q317557: 40, Q160742: 40 };
 const ART = { Q3305213: 12, Q860861: 12, Q11060274: 8, Q93184: 12, Q22669139: 15, Q134194: 12, Q134307: 15 };
 
+// English Wikipedia titles -> their pages, following redirects.
+async function wikipedia(titles) {
+  const out = new Map();
+  for (const b of chunk(titles, 50)) {
+    const q = (await json('https://en.wikipedia.org/w/api.php', { method: 'POST', body: new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', redirects: '1', prop: 'pageimages|description|pageprops', piprop: 'name', pilimit: '50', ppprop: 'wikibase_item', titles: b.join('|') }) })).query;
+    const hop = new Map([...(q.normalized || []), ...(q.redirects || [])].map(r => [r.from, r.to])), pages = new Map(q.pages.map(p => [p.title, p]));
+    for (const x of b) { let t = x; for (let i = 0; i < 4 && hop.has(t); i++) t = hop.get(t); const p = pages.get(t); if (p && !p.missing) out.set(x, p); else console.log(`  page missing: ${x}`); }
+  }
+  return out;
+}
+const lines = f => readFileSync(new URL(f, import.meta.url), 'utf8').split('\n').filter(l => l && l[0] !== '#');
+
 async function wikidata(classes, kind) {
   const found = new Map();
   await pool(Object.entries(classes), 2, async ([c, min]) => {
@@ -17,6 +29,7 @@ async function wikidata(classes, kind) {
     for (const r of [...rows, ...india]) { const id = r.i.value.split('/').pop(); if (!found.has(id)) found.set(id, { id, s: +r.s.value, file: fileOf(r.p.value) }); }
     console.log(`  ${kind} ${c}: ${rows.length} + ${india.length}`);
   });
+  if (kind === 'place') for (const p of (await wikipedia(lines('./places.txt'))).values()) { const id = p.pageprops?.wikibase_item; if (id && p.pageimage && !found.has(id)) found.set(id, { id, s: 0, file: p.pageimage.replace(/_/g, ' ') }); }
   const all = [...found.values()], people = new Set(), info = new Map(), refs = new Map();
   const ents = async (ids, props) => (await pool(chunk(ids, 50), 2, b => json(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&languages=en&props=${encodeURIComponent(props)}&sitefilter=enwiki&ids=${b.join('%7C')}`))).filter(Boolean).flatMap(r => Object.values(r.entities));
   const claim = (e, p) => e.claims?.[p]?.find(c => c.mainsnak.datavalue)?.mainsnak.datavalue.value.id;
@@ -39,17 +52,11 @@ async function plants() {
 }
 
 async function products() {
-  const list = readFileSync(new URL('./products.txt', import.meta.url), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => { const [t, n, w] = l.split('|').map(s => s.trim()); return { t, n: n || t, w: w || n || t }; });
-  const page = new Map();
-  for (const b of chunk(list, 50)) {
-    const q = (await json('https://en.wikipedia.org/w/api.php', { method: 'POST', body: new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', redirects: '1', prop: 'pageimages|description', piprop: 'name', pilimit: '50', titles: b.map(x => x.t).join('|') }) })).query;
-    const hop = new Map([...(q.normalized || []), ...(q.redirects || [])].map(r => [r.from, r.to])), pages = new Map(q.pages.map(p => [p.title, p]));
-    for (const x of b) { let t = x.t; for (let i = 0; i < 4 && hop.has(t); i++) t = hop.get(t); page.set(x.t, pages.get(t)); }
-  }
+  const list = lines('./products.txt').map(l => { const [t, n, w] = l.split('|').map(s => s.trim()); return { t, n: n || t, w: w || n || t }; });
+  const page = await wikipedia(list.map(x => x.t));
   return list.map(x => {
-    const p = page.get(x.t), ok = p && !p.missing;
-    if (!ok) console.log(`  product page missing: ${x.t}`);
-    return { kind: 'product', name: x.n, words: x.w, sub: '', desc: p?.description || '', wiki: ok ? p.title : x.n, file: p?.pageimage?.replace(/_/g, ' '), s: 0 };
+    const p = page.get(x.t);
+    return { kind: 'product', name: x.n, words: x.w, sub: '', desc: p?.description || '', wiki: p?.title || x.n, file: p?.pageimage?.replace(/_/g, ' '), s: 0 };
   });
 }
 

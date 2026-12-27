@@ -1,0 +1,340 @@
+# Famous places that must be in the index, by English Wikipedia title. Wikidata files many of them under narrow classes.
+Gateway of India
+Qutb Minar
+India Gate
+Red Fort
+Charminar
+Golden Temple
+Lotus Temple
+Victoria Memorial, Kolkata
+Mysore Palace
+Amber Fort
+Hawa Mahal
+Humayun's Tomb
+Howrah Bridge
+Bandra–Worli Sea Link
+Chhatrapati Shivaji Terminus
+Sanchi Stupa
+Konark Sun Temple
+Meenakshi Temple
+Statue of Unity
+Ajanta Caves
+Ellora Caves
+Elephanta Caves
+Jantar Mantar, Jaipur
+Akshardham (Delhi)
+Vivekananda Rock Memorial
+Thiruvalluvar Statue
+Gol Gumbaz
+Fatehpur Sikri
+Agra Fort
+Jama Masjid, Delhi
+Brihadisvara Temple, Thanjavur
+Virupaksha Temple, Hampi
+Mahabodhi Temple
+Jagannath Temple, Puri
+Kedarnath Temple
+Somnath temple
+Lingaraja Temple
+Mehrangarh
+Chittor Fort
+Gwalior Fort
+Daulatabad Fort
+Raigad Fort
+Bara Imambara
+Rashtrapati Bhavan
+Parliament House, New Delhi
+Haji Ali Dargah
+Umaid Bhawan Palace
+Lake Palace
+Basilica of Bom Jesus
+Cellular Jail
+Pamban Bridge
+Living root bridge
+Dal Lake
+Taj Mahal Palace Hotel
+Rani ki Vav
+Bibi Ka Maqbara
+Shore Temple
+Ramoji Film City
+Chand Baori
+Kailasa Temple, Ellora
+Siddhivinayak Temple, Mumbai
+Global Vipassana Pagoda
+Eiffel Tower
+Statue of Liberty
+Colosseum
+Big Ben
+Burj Khalifa
+Great Wall of China
+Machu Picchu
+Christ the Redeemer (statue)
+Sydney Opera House
+Leaning Tower of Pisa
+Stonehenge
+Angkor Wat
+Petra
+Great Pyramid of Giza
+Great Sphinx of Giza
+Golden Gate Bridge
+Tower Bridge
+Sagrada Família
+Neuschwanstein Castle
+Mount Fuji
+Mount Everest
+Mount Rushmore
+Saint Basil's Cathedral
+Hagia Sophia
+Acropolis of Athens
+Parthenon
+Louvre
+Notre-Dame de Paris
+Arc de Triomphe
+Brandenburg Gate
+Buckingham Palace
+London Eye
+Empire State Building
+Chrysler Building
+Times Square
+White House
+United States Capitol
+Hollywood Sign
+Space Needle
+CN Tower
+Niagara Falls
+Grand Canyon
+Taipei 101
+Petronas Towers
+Marina Bay Sands
+Merlion
+Gardens by the Bay
+Tokyo Tower
+Tokyo Skytree
+Kinkaku-ji
+Fushimi Inari-taisha
+Itsukushima Shrine
+Forbidden City
+Temple of Heaven
+Oriental Pearl Tower
+Burj Al Arab
+Sheikh Zayed Grand Mosque Center
+Great Mosque of Mecca
+Borobudur
+Prambanan
+Wat Arun
+Wat Phra Kaew
+Shwedagon Pagoda
+Potala Palace
+Swayambhunath
+Boudhanath
+Pashupatinath Temple
+Sigiriya
+Alhambra
+Trevi Fountain
+St. Peter's Basilica
+Florence Cathedral
+Milan Cathedral
+Atomium
+Edinburgh Castle
+Uluru
+Table Mountain
+Mount Kilimanjaro
+Chichen Itza
+Moai
+Matterhorn
+Victoria Falls
+Al-Aqsa Mosque
+Dome of the Rock
+Blue Mosque, Istanbul
+Minar-e-Pakistan
+Badshahi Mosque
+Marine Drive, Mumbai
+Juhu
+Sabarmati Ashram
+Vidhana Soudha
+Bangalore Palace
+Lalbagh Botanical Garden
+Cubbon Park
+Belur Math
+Dakshineswar Kali Temple
+Kalighat Kali Temple
+Kamakhya Temple
+Vaishno Devi Temple
+Amarnath Temple
+Badrinath Temple
+Venkateswara Temple, Tirumala
+Sabarimala Temple
+Padmanabhaswamy Temple
+Ramanathaswamy Temple
+Kashi Vishwanath Temple
+Dashashwamedh Ghat
+Dhamek Stupa
+Nalanda mahavihara
+Golghar
+Sun Temple, Modhera
+Dwarkadhish Temple
+Laxmi Vilas Palace, Vadodara
+Shaniwar Wada
+Sinhagad
+Pratapgad
+Shivneri Fort
+Kaas Plateau Reserved Forest
+Lonar Lake
+Khajuraho Group of Monuments
+Bhimbetka rock shelters
+Orchha Fort complex
+Jaisalmer Fort
+Junagarh Fort
+Kumbhalgarh
+City Palace, Udaipur
+City Palace, Jaipur
+Jal Mahal
+Nahargarh Fort
+Jaigarh Fort
+Albert Hall Museum
+Dilwara Temples
+Brahma Temple, Pushkar
+Ranthambore Fort
+Golconda
+Chowmahalla Palace
+Birla Mandir, Hyderabad
+Mecca Masjid, Hyderabad
+Warangal Fort
+Thousand Pillar Temple
+Kailasagiri
+Araku Valley
+Badami cave temples
+Pattadakal
+Halebidu
+Chennakeshava Temple, Belur
+Gommateshwara statue
+Jog Falls
+Murdeshwar
+Marina Beach
+Kapaleeshwarar Temple
+San Thome Church
+Ripon Building
+Mahabalipuram
+Krishna's Butterball
+Matrimandir
+Chinese fishing nets
+Munnar
+Athirappilly Falls
+Dudhsagar Falls
+Fort Aguada
+Sé Cathedral
+Basilica of Our Lady of the Mount, Bandra
+Mount Mary Church
+Rajabai Clock Tower
+Antilia (building)
+Worli Fort
+Sanjay Gandhi National Park
+Kanheri Caves
+Statue of Equality (Ramanuja)
+Rumtek Monastery
+Tawang Monastery
+Hemis Monastery
+Thikse Monastery
+Pangong Tso
+Nubra
+Tso Moriri
+Rohtang Pass
+Atal Tunnel
+Kanchenjunga
+Nanda Devi
+Darjeeling Himalayan Railway
+Majuli
+Kaziranga National Park
+Loktak Lake
+Udayagiri and Khandagiri Caves
+Chilika Lake
+Ram Setu
+Atal Setu
+Chenab Rail Bridge
+Bidar Fort
+Safdarjung Tomb
+Agrasen ki Baoli
+Purana Qila
+Raj Ghat and associated memorials
+Tughlaqabad Fort
+ISKCON Temple Delhi
+Rock Garden of Chandigarh
+Jallianwala Bagh
+Wagah
+Tower of London
+Westminster Abbey
+Palace of Westminster
+St Paul's Cathedral
+Hadrian's Wall
+Giant's Causeway
+Mont-Saint-Michel
+Palace of Versailles
+Centre Pompidou
+Sacré-Cœur, Paris
+Pantheon, Rome
+Roman Forum
+St Mark's Basilica
+Rialto Bridge
+Cologne Cathedral
+Charles Bridge
+Prague Castle
+Schönbrunn Palace
+Hungarian Parliament Building
+Moscow Kremlin
+Winter Palace
+Park Güell
+Casa Batlló
+Belém Tower
+Meteora
+Santorini
+Topkapı Palace
+Cappadocia
+Pamukkale
+Abu Simbel
+Karnak
+Al-Khazneh
+Western Wall
+Masada
+Palm Jumeirah
+Museum of the Future
+Kaaba
+Persepolis
+Registan
+Terracotta Army
+Zhangjiajie National Forest Park
+Mount Huangshan
+Gyeongbokgung
+N Seoul Tower
+Himeji Castle
+Kiyomizu-dera
+Senso-ji
+Osaka Castle
+Shibuya Crossing
+Ha Long Bay
+Batu Caves
+Tanah Lot
+Mount Rinjani
+Sydney Harbour Bridge
+Great Barrier Reef
+Milford Sound
+Brooklyn Bridge
+One World Trade Center
+Guggenheim Museum Bilbao
+Solomon R. Guggenheim Museum
+Lincoln Memorial
+Washington Monument
+Gateway Arch
+Hoover Dam
+Horseshoe Bend (Arizona)
+Antelope Canyon
+Old Faithful
+Yosemite National Park
+Willis Tower
+Cloud Gate
+Teotihuacan
+Tikal
+Iguazu Falls
+Sugarloaf Mountain
+Salar de Uyuni
+Obelisco de Buenos Aires
+Serengeti National Park

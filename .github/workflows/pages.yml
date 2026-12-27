@@ -38,10 +38,12 @@ jobs:
       - name: Build Engineer's bookshelf (React + TypeScript)
         working-directory: apps/engineer-bookshelf
         run: npm ci --no-audit --no-fund && npm run build
+      - name: Fetch Nazar's model runtime (pinned npm package)
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix apps/nazar/tools && node apps/nazar/tools/vendor.mjs
       - name: Assemble site
         run: |
-          mkdir site && cp -r apps/storefront apps/kirana-khata apps/chuckle-chisel apps/gyan-kosh apps/ai-engineering apps/glow-grow apps/backend-forge apps/design-codex apps/algo-desk apps/save-desk apps/devstop apps/aahar apps/corner-office apps/production-mastery apps/life-vault apps/stoa apps/offer-ready apps/mobile-mastery apps/kamai apps/muftpedia site/
-          rm -rf site/gyan-kosh/tools site/gyan-kosh/content site/ai-engineering/tools site/glow-grow/tools site/backend-forge/tools site/design-codex/tools site/algo-desk/tests site/save-desk/tests site/aahar/tests site/aahar/tools site/corner-office/tests site/production-mastery/tools site/life-vault/tests site/stoa/tests site/offer-ready/tools site/offer-ready/tests site/mobile-mastery/tools site/mobile-mastery/tests site/kamai/tools site/kamai/tests site/muftpedia/tools site/muftpedia/tests
+          mkdir site && cp -r apps/storefront apps/kirana-khata apps/chuckle-chisel apps/gyan-kosh apps/ai-engineering apps/glow-grow apps/backend-forge apps/design-codex apps/algo-desk apps/save-desk apps/devstop apps/aahar apps/corner-office apps/production-mastery apps/life-vault apps/stoa apps/offer-ready apps/mobile-mastery apps/kamai apps/muftpedia apps/nazar site/
+          rm -rf site/gyan-kosh/tools site/gyan-kosh/content site/ai-engineering/tools site/glow-grow/tools site/backend-forge/tools site/design-codex/tools site/algo-desk/tests site/save-desk/tests site/aahar/tests site/aahar/tools site/corner-office/tests site/production-mastery/tools site/life-vault/tests site/stoa/tests site/offer-ready/tools site/offer-ready/tests site/mobile-mastery/tools site/mobile-mastery/tests site/kamai/tools site/kamai/tests site/muftpedia/tools site/muftpedia/tests site/nazar/tools site/nazar/tests
           cp -r apps/chromora/out site/chromora
           cp -r apps/penumbra/out site/penumbra
           cp -r apps/engineer-bookshelf/dist site/engineer-bookshelf

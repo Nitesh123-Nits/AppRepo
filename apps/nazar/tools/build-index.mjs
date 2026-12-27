@@ -25,7 +25,7 @@ const prompts = i => ({
   product: [`a photo of ${i.words}`, `a product photo of ${i.words}`],
 }[i.kind]);
 
-console.log('Collecting'); const items = await kept('entries-v2', collect); // change the name after editing collect.mjs or products.txt
+console.log('Collecting'); const items = await kept('entries-v3', collect); // change the name after editing collect.mjs or products.txt
 const count = {}; for (const i of items) count[i.kind] = (count[i.kind] || 0) + 1; console.log('Collected', count);
 console.log('Downloading pictures');
 let n = 0; const bufs = new Map(), fetchAll = (list, size) => pool(list, size, async i => { bufs.set(i, await image(i.img)); if (++n % 500 === 0) console.log(`  ${n}`); });

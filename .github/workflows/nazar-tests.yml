@@ -1,0 +1,32 @@
+name: Nazar tests
+
+# Unit tests, plus a browser test that runs the real model against the shipped index on pictures from Wikimedia Commons.
+on:
+  push:
+    paths: ['apps/nazar/**', '!apps/nazar/tools/**', '.github/workflows/nazar-tests.yml']
+  pull_request:
+    paths: ['apps/nazar/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/nazar/tests/*.test.js
+      - name: Scripts parse
+        run: for f in apps/nazar/js/*.js apps/nazar/sw.js; do node --check "$f"; done
+      - name: Browser test
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix apps/nazar/tools && node apps/nazar/tools/vendor.mjs
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          node apps/nazar/tests/e2e.mjs shots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: nazar-shots, path: shots, retention-days: 7, if-no-files-found: ignore }

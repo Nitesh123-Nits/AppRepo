@@ -1,6 +1,6 @@
 name: Build native apps
 
-# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge, Paisa, Design Codex, AlgoDesk, SaveDesk, Devstop, Aahar, Corner Office, Production Mastery, Life Vault, Stoa, Chromora, Offer Ready, Mobile Mastery, Kamai, Muftpedia and Penumbra
+# Builds the Android apps for Market Pulse, Kirana Khata, Chuckle & Chisel, Gyan Kosh, AI Engineering, Glow & Grow, Backend Forge, Paisa, Design Codex, AlgoDesk, SaveDesk, Devstop, Aahar, Corner Office, Production Mastery, Life Vault, Stoa, Chromora, Offer Ready, Mobile Mastery, Kamai, Muftpedia, Penumbra and Nazar
 # (list in native/apps.json) and publishes them as a GitHub Release: repo page → Releases → Latest.
 on:
   push:
@@ -66,8 +66,8 @@ jobs:
       - name: Release notes
         run: |
           {
-          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Penumbra: $VERSION"
-          echo "Twenty-four Android apps. Pick the APK:"
+          echo "## Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Penumbra · Nazar: $VERSION"
+          echo "Twenty-five Android apps. Pick the APK:"
           echo
           echo "| App | 📱 Android |"
           echo "|---|---|"
@@ -94,6 +94,7 @@ jobs:
           echo "| **Kamai** | \`Kamai-Android-$VERSION.apk\` |"
           echo "| **Muftpedia** | \`Muftpedia-Android-$VERSION.apk\` |"
           echo "| **Penumbra** | \`Penumbra-Android-$VERSION.apk\` |"
+          echo "| **Nazar** | \`Nazar-Android-$VERSION.apk\` |"
           echo "| **Engineer's bookshelf** | \`Engineer-Bookshelf-Android-$VERSION.apk\` |"
           echo
           echo "**Install**"
@@ -105,7 +106,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apps-v${{ env.VERSION }}
-          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Engineer's bookshelf ${{ env.VERSION }}
+          name: Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · SaveDesk · Devstop · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Nazar · Engineer's bookshelf ${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: dist/*

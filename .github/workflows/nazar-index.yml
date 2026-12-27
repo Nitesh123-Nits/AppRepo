@@ -27,7 +27,7 @@ jobs:
         with: { node-version: '24' }
       - uses: actions/cache/restore@v4
         with: { path: .nazar-cache, key: 'nazar-pictures-${{ github.run_id }}', restore-keys: nazar-pictures- }
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
         working-directory: apps/nazar/tools
       - id: build
         run: timeout 145m node apps/nazar/tools/build-index.mjs apps/nazar/index
