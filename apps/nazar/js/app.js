@@ -51,7 +51,7 @@
     const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height)), cv = document.createElement("canvas");
     cv.width = Math.max(1, Math.round(bmp.width * k)); cv.height = Math.max(1, Math.round(bmp.height * k));
     const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(bmp, 0, 0, cv.width, cv.height); bmp.close();
-    look = { cv, url: cv.toDataURL("image/jpeg", 0.88), box: { x: 0, y: 0, w: 1, h: 1 }, kind: "all" };
+    look = { cv, url: cv.toDataURL("image/jpeg", 0.88), box: { x: 0, y: 0, w: 1, h: 1 }, kind: "all", busy: true };
     if (location.hash === "#look") render(); else location.hash = "#look";
     run();
   }
