@@ -1,4 +1,4 @@
-// Kamai UI. Routes: #/ · #/ideas?mode=&max= · #/idea/<id> · #/match · #/jobs · #/job/<id> · #/guide/<tab> · #/set/<id> · #/tools/<id> · #/saved
+// Kamai UI. Routes: #/ · #/ideas?mode=&max= · #/idea/<id> · #/match · #/jobs · #/job/<id> · #/guide/<tab> · #/set/<id> · #/tools/<id> · #/women/<group> · #/help?kind=&for=&state= · #/saved
 (() => {
   const C = Core, D = DATA, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -71,7 +71,9 @@
         <div class="seg" role="group" aria-label="Type of income">${Object.entries(D.MODES).map(([k, l]) => `<button data-mode="${k}">${l}</button>`).join("")}</div>${Icons.bazaar}
       </section>
       <section><div class="sh"><h2 id="fitH" aria-live="polite"></h2><a id="fitAll" href="#/ideas">See all</a></div><div id="fit"></div></section>
-      <a class="banner" href="#/match"><span><b>Not sure what suits you?</b><span>Answer seven short questions about your time, skills and risk.</span></span>${Icons("next")}</a>
+      <a class="banner wb" href="#/women"><span><b>For women and girls</b><span>Earn from home or build a business: students, working women, homemakers, mothers, and those starting again.</span></span>${Icons("next")}</a>
+      <a class="banner alt" href="#/help"><span><b>Government help and subsidies</b><span>Find loans, subsidies and free training that may fit you.</span></span>${Icons("next")}</a>
+      <a class="banner alt" href="#/match"><span><b>Not sure what suits you?</b><span>Answer seven short questions about your time, skills and risk.</span></span>${Icons("next")}</a>
       <section><h2>What sells in ${monthName}</h2><p class="mon">${esc(M.now)}</p><p class="mon"><b>Get ready:</b> ${esc(M.prep)}</p>${list(M.ids.map(x => ideaRow(ideaBy.get(x))))}</section>
       <section><h2>Collections</h2><div class="sets">${D.COLLECTIONS.map(c => `<a href="#/set/${c.id}"><b>${c.name}</b><span>${c.note}</span></a>`).join("")}</div></section>
       <section><div class="sh"><h2>Toolkit</h2><a href="#/tools">See all</a></div><div class="tk">${TOOLS.slice(0, 4).map(toolLink).join("")}</div></section>
@@ -119,7 +121,7 @@
   function ideas() {
     shell("ideas");
     listPage({ route: "ideas", title: "Business and income ideas", intro: `${D.ideas.length} ideas from ₹0 to ₹50 lakh, each with a budget, sample month and first steps.`, noun: "idea", row: i => ideaRow(i),
-      fields: [["mode", "Type", pairs(D.MODES)], ["max", "Money I have", LADDER.map(n => [n, n ? "Up to " + C.money(n) : "No money"])], ["sector", "Sector", pairs(D.SECTORS)], ["place", "Where", pairs(D.PLACES)], ["hours", "Time a week", [[10, "Up to 10 hours"], [20, "Up to 20 hours"], [40, "Up to 40 hours"]]], ["book", "Detail", [[1, "With full playbook"]]], ["risk", "Risk", [[1, "Low only"], [2, "Low or medium"]]], ["who", "Good for", pairs(D.WHO)], ["sort", "Sort by", [["cost", "Lowest cost"], ["income", "Highest sample income"], ["fast", "Fastest to start"], ["name", "A to Z"]]]],
+      fields: [["mode", "Type", pairs(D.MODES)], ["max", "Money I have", LADDER.map(n => [n, n ? "Up to " + C.money(n) : "No money"])], ["sector", "Sector", pairs(D.SECTORS)], ["place", "Where", pairs(D.PLACES)], ["hours", "Time a week", [[10, "Up to 10 hours"], [20, "Up to 20 hours"], [40, "Up to 40 hours"]]], ["help", "Government help", [["subsidy", "Subsidy may apply"], ["mudra", "Mudra loan"], ["pmegp", "PMEGP"], ["svanidhi", "PM SVANidhi"], ["standup", "Stand-Up India"]]], ["book", "Detail", [[1, "With full playbook"]]], ["risk", "Risk", [[1, "Low only"], [2, "Low or medium"]]], ["who", "Good for", pairs(D.WHO)], ["sort", "Sort by", [["cost", "Lowest cost"], ["income", "Highest sample income"], ["fast", "Fastest to start"], ["name", "A to Z"]]]],
       run: f => C.sortIdeas(C.filterIdeas(D.ideas, f), f.sort) });
   }
   function jobs() {
@@ -148,7 +150,7 @@
     main.innerHTML = `<article><header class="head"><span class="wm">${Icons(i.sector)}</span><h1>${esc(i.name)}</h1><p>${esc(i.what)}</p><p class="tags">${[D.SECTORS[i.sector], ...i.modes.map(m => D.MODES[m]), ...i.place.map(p => D.PLACES[p])].map(x => `<span>${x}</span>`).join("")}</p></header>
       <dl class="board"><div><dt>Money to start</dt><dd>${C.range(i.cost)}</dd></div><div><dt>Monthly profit once settled</dt><dd class="g">${C.range(i.income)}</dd></div><div><dt>Time</dt><dd>${i.hours[0]}–${i.hours[1]} hrs/week</dd></div><div><dt>Ready in about</dt><dd>${i.setup < 9 ? `${i.setup} week${i.setup > 1 ? "s" : ""}` : `${Math.round(i.setup / 4.3)} months`}</dd></div><div><dt>Risk</dt><dd>${RISK[i.risk]}</dd></div><div><dt>Skills used</dt><dd class="sm">${i.skills.map(s => D.SKILLS[s]).join(", ")}</dd></div></dl>
       <div class="jump" role="group" aria-label="Go to a section">${[["money", "Money"], ["start", "Start"], ...(B ? [["sell", "Prices and script"]] : []), ["rules", "Licences"], ["grow", "Grow"]].map(([k, l]) => `<button data-jump="${k}">${l}</button>`).join("")}</div>
-      <section><h2>Why it can work</h2><p>${esc(i.why)}</p>${i.who.length ? `<p class="mut">Often suits: ${i.who.map(w => D.WHO[w].toLowerCase()).join(", ")}.</p>` : ""}</section>
+      <section><h2>Why it can work</h2><p>${esc(i.why)}</p>${i.who.some(w => w !== "women") ? `<p class="mut">Often suits: ${i.who.filter(w => w !== "women").map(w => D.WHO[w].toLowerCase()).join(", ")}.</p>` : ""}</section>
       <section id="s-money"><h2>Where the starting money goes</h2><table class="tb"><tbody>${i.budget.map(([n, v]) => `<tr><td>${esc(n)}</td><td>${C.full(v)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Sample budget</td><td>${C.full(t)}</td></tr></tfoot></table></section>
       <section><h2>What one month could look like</h2><p class="mut">Change the numbers to match your area. Everything below updates.</p>
         <div class="calc">${[["price", `Price of one ${u.name}`, "₹"], ["vc", `Direct cost of one ${u.name}`, "₹"], ["qty", "Sold in a month", ""], ["fixed", "Rent, wages and other monthly costs", "₹"]].map(([k, l, p]) => `<label><span>${esc(l)}</span><span class="num">${p}<input type="number" inputmode="decimal" min="0" step="any" name="${k}" value="${u[k]}"></span></label>`).join("")}</div>
@@ -250,7 +252,7 @@
     ["skills", "What are you good at, or happy to learn? Choose up to four.", pairs(D.SKILLS)],
     ["place", "Where would you like to work?", [...pairs(D.PLACES), ["", "Anywhere"]]],
     ["risk", "How do you feel about risk?", [[1, "Keep it safe"], [2, "Some risk is fine"], [3, "I can take a big risk"]]],
-    ["who", "Does one of these describe you?", [["homemaker", "Homemaker"], ["student", "Student"], ["retired", "Retired"], ["village", "Village or small town"], ["", "None of these"]]],
+    ["who", "Does one of these describe you?", [["women", "Woman"], ["homemaker", "Homemaker"], ["student", "Student"], ["retired", "Retired"], ["village", "Village or small town"], ["", "None of these"]]],
   ];
   function matchPage() {
     shell("ideas", "Find what suits you");
@@ -274,20 +276,79 @@
   }
 
   // ---------- Guide ----------
-  const schemeCard = s => `<div class="sch"><h3>${s.name}</h3><p class="get">${s.get}</p><p>${s.who}</p>${bullets(s.detail)}<p class="st"><b>Status:</b> ${s.status}.</p>${ext(s.link, host(s.link))}</div>`;
+  const schemeCard = s => `<div class="sch"><h3>${s.name}</h3><p class="get">${s.get}</p>${s.w ? `<p class="wl">${s.w}</p>` : ""}<p>${s.who}</p>${bullets(s.detail)}<p class="st"><b>Status:</b> ${s.status}.</p>${ext(s.link, host(s.link))}</div>`;
   const block = x => `<li><h3>${x.t}</h3>${bullets(x.p)}</li>`;
   const TABS = {
     start: ["Start right", () => `<h1 class="ph">Eight steps before you spend big</h1><ol class="blocks">${D.STEPS.map(block).join("")}</ol><h2>Words you will hear</h2><dl class="gl">${D.GLOSSARY.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`],
     job: ["With a job", () => `<h1 class="ph">Earning on the side while employed</h1><ol class="blocks">${D.SIDE.map(block).join("")}</ol>`],
-    money: ["Loans and schemes", () => `<h1 class="ph">Government loans and subsidies</h1><p class="lead">Applying is free. Nobody can "guarantee approval" for a fee. Last checked on ${D.checked}; confirm on the official site.</p>${D.SCHEMES.map(schemeCard).join("")}<p>To see central and state schemes for your own situation, use ${ext("https://www.myscheme.gov.in", "myscheme.gov.in")}</p>`],
     licences: ["Licences", () => `<h1 class="ph">Licences in plain words</h1><p class="lead">Last checked on ${D.checked}. State and city rules differ.</p><ul class="lic">${Object.values(D.LICENCES).map(l => `<li><b>${l.name}</b><span>${l.note}</span>${l.link ? ext(l.link, host(l.link)) : ""}</li>`).join("")}</ul>`],
     learn: ["Learn free", () => `<h1 class="ph">Free training and useful sites</h1><p class="lead">Official or well-known sources. None of them pays this app.</p>${D.RESOURCES.map(g => `<h2>${g.t}</h2><ul class="lic">${g.items.map(r => `<li><b>${r.name}</b><span>${r.what}</span>${ext(r.link, host(r.link))}</li>`).join("")}</ul>`).join("")}`],
     scams: ["Scams", () => `<h1 class="ph">Frauds that target people looking for income</h1><div class="sos"><b>Lost money online? Call 1930 at once</b><p>Then report on ${ext("https://cybercrime.gov.in", "cybercrime.gov.in")} and tell your bank. The first few hours matter most.</p></div><ol class="blocks">${D.SCAMS.map(s => `<li><h3>${s.t}</h3><p>${s.p}</p></li>`).join("")}</ol>`],
   };
   function guide(tab) {
+    if (tab === "money") { trail.pop(); return location.replace("#/help"); }
     if (!(tab in TABS)) tab = "start"; shell("guide");
-    main.innerHTML = `<nav class="tabs" aria-label="Guide sections">${pairs(TABS).map(([k, [l]]) => `<a href="#/guide/${k}"${k === tab ? ' class="on" aria-current="page"' : ""}>${l}</a>`).join("")}</nav><article class="guide">${TABS[tab][1]()}<p class="fine">General information, not legal, tax or financial advice.</p></article>`;
+    main.innerHTML = `<nav class="tabs" aria-label="Guide sections">${pairs(TABS).flatMap(([k, [l]]) => k === "licences" ? [["help", "Government help"], [k, l]] : [[k, l]]).map(([k, l]) => `<a href="${k === "help" ? "#/help" : "#/guide/" + k}"${k === tab ? ' class="on" aria-current="page"' : ""}>${l}</a>`).join("")}</nav><article class="guide">${TABS[tab][1]()}<p class="fine">General information, not legal, tax or financial advice.</p></article>`;
     const on = $(".tabs .on"); on.parentNode.scrollLeft = on.offsetLeft - 20;
+  }
+
+  // ---------- Government help ----------
+  function help() {
+    shell("guide", "Government help");
+    const q = Object.fromEntries(new URLSearchParams(location.hash.split("?")[1] || "")), names = [...new Set(D.STATES.map(s => s.state))], f = { kind: q.kind in D.KINDS ? q.kind : "", for: q.for === "women" ? "women" : "", state: names.includes(q.state) ? q.state : "" };
+    main.innerHTML = `<h1 class="ph">Government help and subsidies</h1><p class="lead">Applying is free. Nobody can sell you an approval. Last checked on ${D.checked}; confirm on the official site before you spend.</p>
+      <fieldset class="q" data-k="for"><legend>Who is it for?</legend><div class="opts"><button type="button" data-v="">Everyone</button><button type="button" data-v="women">Women</button></div></fieldset>
+      <fieldset class="q" data-k="kind"><legend>What do you need?</legend><div class="opts"><button type="button" data-v="">Anything</button>${pairs(D.KINDS).map(([k, l]) => `<button type="button" data-v="${k}">${l}</button>`).join("")}</div></fieldset>
+      <section><h2 id="hn" aria-live="polite"></h2><div id="hs"></div></section>
+      <section><h2>Your state</h2><div class="sels">${sel("state", "All nine states listed", names.map(n => [n, n]), f.state)}</div><div id="st"></div><p class="mut">Not listed? Most states have their own schemes. Check ${ext("https://www.myscheme.gov.in", "myscheme.gov.in")} with your state, age and income.</p></section>
+      <section><h2>Ideas where help may apply</h2><div class="sets"><a href="#/ideas?help=subsidy"><b>Part of the cost may be paid</b><span>${C.filterIdeas(D.ideas, { help: "subsidy" }).length} ideas that may suit PMEGP or livestock subsidies</span></a><a href="#/ideas?help=mudra"><b>Loan without collateral</b><span>${C.filterIdeas(D.ideas, { help: "mudra" }).length} ideas that may suit a Mudra loan</span></a><a href="#/ideas?help=subsidy&who=women"><b>For women, with subsidy</b><span>${C.filterIdeas(D.ideas, { help: "subsidy", who: "women" }).length} ideas</span></a></div></section>
+      <section><h2>Papers to keep ready</h2>${bullets(["Aadhaar, PAN, two photos and a bank account in your own name", "Address proof, and a rent agreement if the place is rented", "Udyam registration, which is free", "A business plan with quotations. The Toolkit writes one for you", "Education, skill, category or income certificate if the scheme asks for it"])}<a class="btn" href="#/tools/plan">Make a business plan</a></section>
+      <section><h2>If the bank says no</h2>${bullets(["Ask for the reason in writing and fix that one thing.", "Try the branch where you have saved for the longest time, and one more bank.", "Banks may not ask micro and small enterprises for collateral on loans up to ₹20 lakh sanctioned since 1 April 2026.", "Ask the District Industries Centre for help. It costs nothing."])}</section>`;
+    const paint = () => {
+      $$(".q").forEach(x => $$("button", x).forEach(b => { const o = f[x.dataset.k] === b.dataset.v; b.classList.toggle("on", o); b.setAttribute("aria-pressed", o); }));
+      const xs = D.SCHEMES.filter(s => (!f.kind || s.kind.includes(f.kind)) && (!f.for || s.w)), all = f.for ? D.SCHEMES.filter(s => !s.w && (!f.kind || s.kind.includes(f.kind))) : [];
+      $("#hn").textContent = xs.length ? `${xs.length} central scheme${xs.length > 1 ? "s" : ""}${f.for ? " with special terms for women" : ""}` : "No special central scheme for this choice";
+      $("#hs").innerHTML = xs.map(schemeCard).join("") + (all.length ? `<h2 class="mt">Also open to women, on the same terms as men</h2>${all.map(schemeCard).join("")}` : "");
+      $("#st").innerHTML = stateList(f.state); $(".sel").classList.toggle("on", !!f.state);
+      const u = new URLSearchParams(Object.entries(f).filter(x => x[1])).toString(), h = "#/help" + (u ? "?" + u : ""); history.replaceState(null, "", h); trail[trail.length - 1] = h;
+    };
+    main.onclick = e => { const b = e.target.closest(".opts button"); if (b) { f[b.closest(".q").dataset.k] = b.dataset.v; paint(); } };
+    $("[name=state]").onchange = e => { f.state = e.target.value; paint(); }; paint();
+  }
+  const stateList = st => `<ul class="lic">${D.STATES.filter(s => !st || s.state === st).map(s => `<li><b>${s.name}${st ? "" : `, ${s.state}`}</b><span class="get2">${s.get}</span><span>${s.who} ${s.status}.</span>${ext(s.link, host(s.link))}</li>`).join("")}</ul>`;
+
+  // ---------- Women ----------
+  const wpick = { money: 10000, hours: 15, home: true, ...LS.get("women", {}) };
+  const groupLinks = skip => `<div class="tk">${D.WGROUPS.filter(g => g.id !== skip).map(g => `<a href="#/women/${g.id}">${Icons(g.icon)}<span><b>${g.name}</b><span>${g.note}</span></span></a>`).join("")}</div>`;
+  function women(id) {
+    if (id) {
+      const g = D.WGROUPS.find(x => x.id === id); if (!g) return missing("women"); shell("", g.name);
+      main.innerHTML = `<h1 class="ph">${g.name}</h1><p class="lead">${g.note} Plan for ${g.hours}.</p><section><h2>${g.ids.length} ideas to look at first</h2>${list(g.ids.map(x => ideaRow(ideaBy.get(x), esc(ideaBy.get(x).what))))}</section><section><h2>Advice for this stage</h2>${bullets(g.tips)}</section>
+        <a class="banner" href="#/help?for=women"><span><b>Loans, subsidies and training for women</b><span>Central schemes and nine states.</span></span>${Icons("next")}</a><section><h2>Other stages</h2>${groupLinks(id)}</section>`; return;
+    }
+    shell("", "For women and girls");
+    const pool = D.ideas.filter(i => i.who.includes("women"));
+    main.innerHTML = `<section class="hero wh"><h1>Earning ideas for women and girls</h1><p>From home, beside studies or a job, or as your own business. ${pool.length} ideas chosen for you.</p>${Icons.women}</section>
+      <section><h2>Which is closest to you?</h2>${groupLinks()}</section>
+      <section><h2>What can I start now?</h2>
+        <fieldset class="q" data-k="money"><legend>Money I can use</legend><div class="opts">${[0, 5000, 10000, 25000, 100000, 1000000].map(n => `<button type="button" data-v="${n}">${n ? C.money(n) : "Nothing"}</button>`).join("")}</div></fieldset>
+        <fieldset class="q" data-k="hours"><legend>Hours a week</legend><div class="opts">${[[8, "Up to 8"], [15, "Up to 15"], [30, "Up to 30"], [70, "Full time"]].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div></fieldset>
+        <fieldset class="q" data-k="home"><legend>Where</legend><div class="opts"><button type="button" data-v="true">From home only</button><button type="button" data-v="false">Anywhere</button></div></fieldset>
+        <h3 class="gh" id="wn" aria-live="polite"></h3><div id="wo"></div></section>
+      <section><h2>Ready to build something bigger</h2><p class="mut">With a shop, a team or a loan. A subsidy may cover part of the cost of some of these.</p>${list(D.WTEAM.map(x => ideaRow(ideaBy.get(x))))}</section>
+      <section><div class="sh"><h2>Government help for women</h2><a href="#/help?for=women">See all</a></div>${["shg", "pmegp", "standup", "bimasakhi"].map(x => schemeCard(D.SCHEMES.find(s => s.id === x))).join("")}<h3 class="gh">In your state</h3><div class="sels">${sel("wstate", "Choose your state", [...new Set(D.STATES.map(s => s.state))].map(n => [n, n]), LS.get("state", ""))}</div><div id="ws"></div></section>
+      <section><h2>Start as a group (SHG)</h2><ol class="steps">${D.WSHG.map(x => `<li>${x}</li>`).join("")}</ol></section>
+      <section><h2>Safe and in control</h2><ol class="blocks">${D.WSAFE.map(block).join("")}</ol></section>
+      <div class="sos"><b>Need help now?</b><p>Women helpline <a href="tel:181">181</a>. Emergency <a href="tel:112">112</a>. Online fraud or blackmail <a href="tel:1930">1930</a>.</p></div>
+      <section><h2>Prefer a steady job?</h2>${list(D.WJOBS.map(x => jobRow(jobBy.get(x))))}</section>
+      <p class="fine">Any idea in Kamai can be run by a woman. These are only starting points. Costs and incomes are planning estimates.</p>`;
+    const paint = () => {
+      $$(".q").forEach(x => $$("button", x).forEach(b => { const o = String(wpick[x.dataset.k]) === b.dataset.v; b.classList.toggle("on", o); b.setAttribute("aria-pressed", o); }));
+      const res = C.match(wpick.home ? pool.filter(i => i.place.includes("home") || i.place.includes("online")) : pool, { money: wpick.money, hours: wpick.hours, risk: 2 });
+      $("#wn").textContent = res.length ? `${res.length} idea${res.length > 1 ? "s" : ""} fit` : "Nothing fits yet. Add a few hours or choose Anywhere."; $("#wo").innerHTML = res.length ? list(res.slice(0, 6).map(m => ideaRow(m.idea))) : "";
+    };
+    main.onclick = e => { const b = e.target.closest(".opts button"); if (!b) return; const k = b.closest(".q").dataset.k; wpick[k] = k === "home" ? b.dataset.v === "true" : +b.dataset.v; LS.set("women", wpick); paint(); };
+    const st = $("[name=wstate]"), ps = () => { $("#ws").innerHTML = st.value ? stateList(st.value) : ""; st.parentNode.classList.toggle("on", !!st.value); }; st.onchange = () => { LS.set("state", st.value); ps(); }; ps(); paint();
   }
 
   // ---------- Saved and compare ----------
@@ -303,7 +364,7 @@
   // ---------- Router ----------
   const trail = [], ys = new Map(); let lastY = 0;
   addEventListener("scroll", () => { lastY = scrollY; }, { passive: true });
-  const ROUTES = { "": home, ideas, idea, match: matchPage, jobs, job, set: setPage, tools, guide, saved: savedPage };
+  const ROUTES = { "": home, ideas, idea, match: matchPage, jobs, job, set: setPage, women, help, tools, guide, saved: savedPage };
   function render() { main.onclick = null; const [r, id] = location.hash.replace(/^#\/?/, "").split("?")[0].split("/"); (ROUTES[r] || (() => missing("")))(decodeURIComponent(id || "")); }
   function go() {
     const h = location.hash || "#/"; if (trail.length) ys.set(trail.at(-1), lastY);

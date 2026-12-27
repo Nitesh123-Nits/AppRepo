@@ -45,7 +45,7 @@ test("content: numbers agree and links resolve", () => {
   for (const k of Object.keys(D.SECTORS)) assert.ok(D.ideas.some(i => i.sector === k), k); for (const k of Object.keys(D.JOBSECTORS)) assert.ok(D.jobs.some(j => j.sector === k), k);
   for (const j of D.jobs) assert.ok(j.later[1] >= j.pay[1], j.id);
 });
-test("schemes fit the idea", () => { assert.ok(C.schemesFor(by("chaat")).includes("svanidhi")); assert.ok(C.schemesFor(by("tailoring")).includes("vishwakarma")); assert.ok(!C.schemesFor(by("blog")).includes("mudra")); });
+test("schemes fit the idea", () => { assert.ok(C.schemesFor(by("chaat")).includes("svanidhi")); assert.ok(C.schemesFor(by("tailoring")).includes("vishwakarma")); assert.ok(C.filterIdeas(D.ideas, { help: "subsidy" }).every(i => C.schemesFor(i).some(s => s === "pmegp" || s === "nlm"))); assert.ok(!C.schemesFor(by("blog")).includes("mudra")); });
 test("saved list drops unknown and repeated ids", () => { assert.deepEqual(C.cleanSaved({ ideas: ["tiffin", "nope", "tiffin"], jobs: "x" }, D.ideas, D.jobs), { ideas: ["tiffin"], jobs: [] }); assert.deepEqual(C.cleanSaved(null, D.ideas, D.jobs), { ideas: [], jobs: [] }); });
 test("scenarios and first year", () => {
   const u = { name: "x", price: 100, vc: 50, qty: 400, fixed: 5000 }; assert.deepEqual(C.scenarios(u).map(s => s.profit), [7000, 15000, 21000]);
@@ -67,4 +67,11 @@ test("playbooks, collections and months are complete", () => {
   for (const c of D.COLLECTIONS) assert.equal(new Set(c.ids).size, c.ids.length, c.id);
   for (const t of D.TEMPLATES) { assert.ok(/[\u0900-\u097f]/.test(t.hi), t.id); assert.equal((t.en.match(/\[/g) || []).length > 0, true); }
   for (const g of D.RESOURCES) for (const r of g.items) assert.ok(r.link.startsWith("https://"), r.name);
+});
+test("women section: groups, schemes and states are complete", () => {
+  const w = D.ideas.filter(i => i.who.includes("women")); assert.ok(w.length >= 50); for (const g of D.WGROUPS) { assert.ok(g.ids.length >= 8 && g.tips.length >= 3, g.id); assert.equal(new Set(g.ids).size, g.ids.length, g.id); }
+  for (const s of [...D.SCHEMES, ...D.STATES]) assert.ok(s.link.startsWith("https://") && s.status, s.name); assert.ok(D.SCHEMES.filter(s => s.w).length >= 7);
+  for (const money of [0, 10000, 100000]) for (const hours of [15, 30]) assert.ok(C.match(w.filter(i => i.place.includes("home") || i.place.includes("online")), { money, hours, risk: 2 }).length >= 3, `${money} ${hours}`);
+  // The page for young women must state the age rule.
+  assert.ok(D.WGROUPS[0].tips.some(x => x.includes("18")));
 });

@@ -9,6 +9,7 @@ const Icons = (() => {
     home: "M3 11l9-8 9 8M5 10v11h14V10", ideas: "M9 18h6M10 21h4M8 15a7 7 0 118 0v1H8z", jobs: "M3 8h18v12H3zM8 8V4h8v4M3 13h18", guide: "M4 4h7a1 1 0 011 1v16a3 3 0 00-3-2H4zM20 4h-7a1 1 0 00-1 1v16a3 3 0 013-2h5z", saved: "M6 3h12v18l-6-5-6 5z",
     back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", search: "M4 11a7 7 0 1014 0 7 7 0 00-14 0zM20 20l-4-4", share: "M12 15V3M8 7l4-4 4 4M5 12v9h14v-9", theme: "M12 3a9 9 0 100 18zM12 3a9 9 0 010 18", warn: "M12 3l10 18H2zM12 10v5M12 18v.500", out: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
     tools: "M5 2h14v20H5zM8 5h8v4H8zM8.500 13v.500M12 13v.500M15.500 13v.500M8.500 17.500v.500M12 17.500v.500M15.500 17v1", copy: "M8 8h12v13H8zM16 8V3H4v13h4", plan: "M6 2h9l4 4v16H6zM9 11h7M9 15h7M9 7h3", percent: "M5 19L19 5M6 7a2 2 0 104 0 2 2 0 00-4 0zM14 17a2 2 0 104 0 2 2 0 00-4 0z", exit: "M10 4H4v16h6M9 12h11M16 8l4 4-4 4", tag: "M3 3h9l9 9-9 9-9-9zM8 8v.500", chat: "M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6", book: "M4 4h7a1 1 0 011 1v16a3 3 0 00-3-2H4zM20 4h-7a1 1 0 00-1 1v16a3 3 0 013-2h5z",
+    women: "M12 13a5 5 0 100-10 5 5 0 000 10zM4 21c0-5 3-8 8-8s8 3 8 8zM9 14c4 1 7 4 8 7", rupee: "M7 4h10M7 9h10M8 4h3c6 0 6 9 0 9H8l7 7",
     gov: "M3 21h18M4 10h16L12 4zM6 10v8M10 10v8M14 10v8M18 10v8", bank: "M3 6h18v12H3zM9 12a3 3 0 106 0 3 3 0 00-6 0zM6 9v.500M18 15v.500", defence: "M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z", it: "M4 5h16v11H4zM9 20h6M12 16v4", finance: "M5 20V11M12 20V4M19 20v-6", office: "M5 21V3h9v18M14 9h5v12M8 7h3M8 11h3M8 15h3M3 21h18", engg: "M9 12a3 3 0 106 0 3 3 0 00-6 0zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3", hosp: "M3 18a9 9 0 0118 0zM2 21h20M12 9V6M10 6h4", creative: "M4 20l4-1L20 7l-3-3L5 16z",
   };
   P.edu = P.teach; P.health = P.care; P.trade = P.repair; P.agri = P.farm;
@@ -26,5 +27,12 @@ const Icons = (() => {
     <g><path d="M556 101V52l46-30 46 30v49" fill="#fff"/><path d="M546 58l56-37 56 37"/><path d="M610 24l34 22-6 9-34-22z" fill="#16140d"/><path d="M621 31l-6 9M632 38l-6 9" stroke="#fff" stroke-width="1.500"/><path d="M590 101V72h24v29M566 66h14v14h-14zM624 66h14v14h-14z"/></g>
     <g><path d="M694 82V56h30l6-24h32v26h30v24z" fill="#fff"/><path d="M738 40h16v18h-20zM782 58V40"/><path d="M730 32h38"/>${wheel(716, 82, 19)}${wheel(784, 90, 11)}</g>
     <g><path d="M836 101V34h118v67" fill="#fff"/>${awn(836, 34, 118, 8)}<path d="M846 14h98v18h-98z" fill="#16140d"/><path d="M850 101V66h26v35M888 68h56v22h-56z"/><path d="M898 90V76l6-4 6 4v14M922 90V74h12v16"/></g></svg>`;
+  // Three women at work: tailoring, laptop, home bakery.
+  const woman = (x, dark) => `<g transform="translate(${x} 0)"><circle cx="17" cy="15" r="7" fill="#16140d"/><path d="M12 82c0-26 6-38 24-38s24 12 24 38z" fill="${dark ? "#16140d" : "#fff"}"/><path d="M27 46c14 6 24 18 27 36" stroke="${dark ? "#fff" : "#16140d"}" stroke-width="5"/><path d="M31 36h10v10h-10z" fill="#fff"/><circle cx="36" cy="25" r="13.500" fill="#fff"/><path d="M22 29c-2-14 5-19 14-19s16 5 14 19c-2-7-6-10-14-11-7 1-12 4-14 11z" fill="#16140d"/><circle cx="36" cy="20.500" r="1.200" fill="#16140d"/><path d="M31 27v.500M41 27v.500M32.500 32c2 2 5 2 7 0"/></g>`;
+  icon.women = `<svg class="wart" viewBox="0 0 390 124" fill="none" stroke="#16140d" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M-3000 121H4000"/>${woman(34, false)}${woman(160, true)}${woman(286, false)}
+    <g fill="#fff"><path d="M12 84h116v10H12zM138 84h116v10H138zM264 84h116v10H264z"/></g><path d="M20 94v27M120 94v27M146 94v27M246 94v27M272 94v27M372 94v27"/>
+    <path d="M84 84V62h34v10h-22v12z" fill="#16140d"/><circle cx="118" cy="66" r="5" fill="#fff"/><path d="M100 72v12M22 84c4-8 14-10 22-6 6 2 8 4 10 6z" fill="#fff"/>
+    <path d="M206 84l5-24h34l-5 24z" fill="#fff"/><path d="M200 84h44M222 70l3 3-3 3"/>
+    <path d="M338 84V68h34v16zM344 68V58h22v10z" fill="#fff"/><path d="M338 74c4 4 7-3 11 0s7 3 11 0 8 3 12 0M355 58v-7"/><circle cx="355" cy="48" r="1.500" fill="#16140d"/><path d="M272 84h18l-3-10h-12z" fill="#16140d"/></svg>`;
   return icon;
 })();
