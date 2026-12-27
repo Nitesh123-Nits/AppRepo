@@ -1,12 +1,12 @@
 // Measures the index on pictures it has never seen: other photos of the same things.   node tools/evaluate.mjs <indexDir>
-// Plants use iNaturalist research-grade observations (clean labels). The rest use Commons search, whose labels are noisy,
-// so those numbers understate accuracy. Prints recall@1/@5 for several text weights, score cut-offs and the person gate.
+// Plants use iNaturalist research-grade observations (clean labels). Products and famous places use Commons search results
+// held back by the builder, artworks a small fresh search; some of those show something else, so they understate accuracy. Prints recall@1/@5 for several text weights, score cut-offs and the person gate.
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { AutoProcessor, CLIPVisionModelWithProjection, RawImage } from '@huggingface/transformers';
 import { image, json, kept, pool, commons, commonsSearch } from './net.mjs';
 const Core = createRequire(import.meta.url)('../js/core.js');
-const dir = process.argv[2] || 'index', PER = +process.env.PER || 60;
+const dir = process.argv[2] || 'index';
 const cat = JSON.parse(readFileSync(`${dir}/catalog.json`)), buf = readFileSync(`${dir}/vectors.bin`), bin = new Int8Array(buf.buffer, buf.byteOffset, buf.length);
 const N = cat.items.length, I = bin.subarray(0, N * Core.DIM), T = bin.subarray(N * Core.DIM, 2 * N * Core.DIM), X = bin.subarray(2 * N * Core.DIM), Xn = Core.norms(X, Core.DIM), owner = cat.owner || [], In = Core.norms(I, Core.DIM), Tn = Core.norms(T, Core.DIM);
 const processor = await AutoProcessor.from_pretrained(Core.MODEL), vision = await CLIPVisionModelWithProjection.from_pretrained(Core.MODEL, { dtype: Core.DTYPE });
@@ -14,8 +14,9 @@ const embed = async b => { const { image_embeds } = await vision(await processor
 const anchors = cat.anchors.map(a => ({ kind: a.kind, v: Core.normalize(Float32Array.from(a.v)) }));
 
 const used = new Set(existsSync(`${process.env.NAZAR_CACHE}/refs.json`) ? JSON.parse(readFileSync(`${process.env.NAZAR_CACHE}/refs.json`)) : []); // reference photos are never test photos
-const cases = await kept(`test-${cat.items.length}-${owner.length}-${PER}`, async () => { const cases = [];
-for (const kind of Core.KINDS) {
+const cases = await kept(`test-${cat.items.length}-${owner.length}`, async () => { const cases = [];
+for (const h of JSON.parse(readFileSync(`${process.env.NAZAR_CACHE}/held.json`))) { const i = cat.items.findIndex(x => x.k === h.kind && x.w === h.wiki); if (i >= 0) cases.push({ i, url: h.url }); }
+for (const [kind, PER] of [['plant', 150], ['artwork', 25]]) {
   const idx = cat.items.map((x, i) => i).filter(i => cat.items[i].k === kind), step = Math.max(1, Math.floor(idx.length / PER));
   const got = await pool(idx.filter((_, j) => j % step === 0).slice(0, PER), 2, async i => {
     const x = cat.items[i];

@@ -27,6 +27,10 @@ const prompts = i => ({
 
 console.log('Collecting'); const items = await kept('entries-v4', collect); // change the name after editing collect.mjs or products.txt
 const count = {}; for (const i of items) count[i.kind] = (count[i.kind] || 0) + 1; console.log('Collected', count);
+// Hold back one photo of every third product and famous place for the test. Held-back photos are never used as references.
+const held = []; let h = 0;
+for (const i of items) if (i.kind !== 'plant' && i.more?.length > 1 && h++ % 3 === 0) held.push({ kind: i.kind, wiki: i.wiki, url: i.more.pop() });
+writeFileSync(`${process.env.NAZAR_CACHE || '.nazar-cache'}/held.json`, JSON.stringify(held));
 console.log('Downloading pictures');
 let n = 0; const bufs = new Map(), fetchAll = (list, size) => pool(list, size, async i => { bufs.set(i, await image(i.img)); i.extra = []; for (const u of i.more || []) { const x = await image(u).catch(() => null); if (x) i.extra.push(x); } if (++n % 500 === 0) console.log(`  ${n}`); });
 await Promise.all([fetchAll(items.filter(i => i.kind === 'plant'), 4), fetchAll(items.filter(i => i.kind !== 'plant'), 3)]); // two hosts, two lanes
