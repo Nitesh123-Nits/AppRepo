@@ -31,7 +31,7 @@ open-source/
 
 Finished fixes whose pull request is not open yet. Each has its own folder, named `<project>/pending-<name>/`.
 
-None right now.
+- [Failsafe-go](https://github.com/failsafe-go/failsafe-go): [hedged retries raced on the retry count](failsafe-go/pending-retry-state-race/README.md). Not on a fork yet: [fork the project](https://github.com/failsafe-go/failsafe-go/fork), then follow the steps in the entry.
 
 ## Adding an entry
 

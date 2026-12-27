@@ -1,0 +1,159 @@
+From d85dbe7a1619c62486ed09789be10e3740911ac5 Mon Sep 17 00:00:00 2001
+From: Nitesh Kumar Sah <sahnitesh54@gmail.com>
+Date: Mon, 28 Dec 2026 01:56:20 +0530
+Subject: [PATCH] Fix data race in RetryPolicy when used inside a HedgePolicy
+
+A HedgePolicy runs its inner policies concurrently, but all hedges share a
+single retry executor, whose failed attempts, retries exceeded, and last
+delay fields were not synchronized. Concurrent failures could lose updates,
+and allow more retries than configured.
+---
+ retrypolicy/retryexecutor.go    | 37 ++++++++++++++++++++++++++-------
+ test/policy_composition_test.go | 34 ++++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+), 8 deletions(-)
+
+diff --git a/retrypolicy/retryexecutor.go b/retrypolicy/retryexecutor.go
+index ed2b9fd..52ab596 100644
+--- a/retrypolicy/retryexecutor.go
++++ b/retrypolicy/retryexecutor.go
+@@ -2,6 +2,7 @@ package retrypolicy
+ 
+ import (
+ 	"math/rand/v2"
++	"sync"
+ 	"time"
+ 
+ 	"github.com/failsafe-go/failsafe-go"
+@@ -17,7 +18,10 @@ type executor[R any] struct {
+ 	policy.BaseExecutor[R]
+ 	*retryPolicy[R]
+ 
+-	// Mutable state
++	mu sync.Mutex
++
++	// Mutable state, which is shared by concurrent attempts when the policy is inside a HedgePolicy
++	// Guarded by mu
+ 	failedAttempts  int
+ 	retriesExceeded bool
+ 	lastDelay       time.Duration // The last backoff delay time
+@@ -55,7 +59,7 @@ func (e *executor[R]) Apply(innerFn func(failsafe.Execution[R]) *common.PolicyRe
+ 				internal.Discard(result)
+ 				return cancelResult
+ 			}
+-			if e.retriesExceeded {
++			if e.isRetriesExceeded() {
+ 				return result
+ 			}
+ 
+@@ -113,19 +117,16 @@ func (e *executor[R]) Apply(innerFn func(failsafe.Execution[R]) *common.PolicyRe
+ func (e *executor[R]) OnFailure(exec policy.ExecutionInternal[R], result *common.PolicyResult[R]) *common.PolicyResult[R] {
+ 	e.BaseExecutor.OnFailure(exec, result)
+ 
+-	e.failedAttempts++
+-	maxRetriesExceeded := e.maxRetries != -1 && e.failedAttempts > e.maxRetries
+-	maxDurationExceeded := e.maxDuration != 0 && exec.ElapsedTime() > e.maxDuration
+-	e.retriesExceeded = maxRetriesExceeded || maxDurationExceeded
++	retriesExceeded := e.recordFailedAttempt(exec.ElapsedTime())
+ 	isAbortable := e.IsAbortable(result.Result, result.Error)
+-	shouldRetry := !isAbortable && !e.retriesExceeded && e.allowsRetries()
++	shouldRetry := !isAbortable && !retriesExceeded && e.allowsRetries()
+ 	done := isAbortable || !shouldRetry
+ 
+ 	// Call listeners
+ 	if isAbortable && e.onAbort != nil {
+ 		e.onAbort(failsafe.ExecutionEvent[R]{ExecutionAttempt: exec.CopyWithResult(result)})
+ 	}
+-	if e.retriesExceeded {
++	if retriesExceeded {
+ 		if !isAbortable && e.onRetriesExceeded != nil {
+ 			e.onRetriesExceeded(failsafe.ExecutionEvent[R]{ExecutionAttempt: exec.CopyWithResult(result)})
+ 		}
+@@ -141,6 +142,23 @@ func (e *executor[R]) OnFailure(exec policy.ExecutionInternal[R], result *common
+ 	return result.WithDone(done, false)
+ }
+ 
++// recordFailedAttempt updates failedAttempts and retriesExceeded, and returns whether retries are exceeded.
++func (e *executor[R]) recordFailedAttempt(elapsed time.Duration) bool {
++	e.mu.Lock()
++	defer e.mu.Unlock()
++	e.failedAttempts++
++	maxRetriesExceeded := e.maxRetries != -1 && e.failedAttempts > e.maxRetries
++	maxDurationExceeded := e.maxDuration != 0 && elapsed > e.maxDuration
++	e.retriesExceeded = maxRetriesExceeded || maxDurationExceeded
++	return e.retriesExceeded
++}
++
++func (e *executor[R]) isRetriesExceeded() bool {
++	e.mu.Lock()
++	defer e.mu.Unlock()
++	return e.retriesExceeded
++}
++
+ // getDelay updates lastDelay and returns the new delay
+ func (e *executor[R]) getDelay(exec failsafe.ExecutionAttempt[R]) time.Duration {
+ 	var delay time.Duration
+@@ -158,6 +176,9 @@ func (e *executor[R]) getDelay(exec failsafe.ExecutionAttempt[R]) time.Duration
+ 
+ func (e *executor[R]) getFixedOrRandomDelay(exec failsafe.ExecutionAttempt[R]) time.Duration {
+ 	if e.Delay != 0 {
++		e.mu.Lock()
++		defer e.mu.Unlock()
++
+ 		// Adjust for backoffs
+ 		if e.lastDelay != 0 && exec.Retries() >= 1 && e.maxDelay != 0 {
+ 			backoffDelay := time.Duration(float64(e.lastDelay) * e.delayFactor)
+diff --git a/test/policy_composition_test.go b/test/policy_composition_test.go
+index dd74a02..30b4ec7 100644
+--- a/test/policy_composition_test.go
++++ b/test/policy_composition_test.go
+@@ -2,6 +2,7 @@ package test
+ 
+ import (
+ 	"errors"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+@@ -321,6 +322,39 @@ func TestFallback_Composition(t *testing.T) {
+ }
+ 
+ func TestHedgePolicy_Composition(t *testing.T) {
++	// Tests that hedges which fail and retry concurrently share the retry policy's max retries. This relies on the race
++	// detector to catch unsynchronized access to the shared state.
++	t.Run("with RetryPolicy", func(t *testing.T) {
++		// Given
++		maxRetries := 100
++		hp := hedgepolicy.NewBuilderWithDelay[any](0).
++			CancelIf(func(_ any, _ error) bool {
++				return false
++			}).
++			Build()
++		rp := retrypolicy.NewBuilder[any]().
++			WithBackoff(time.Microsecond, 10*time.Microsecond).
++			WithMaxRetries(maxRetries).
++			Build()
++		var executions atomic.Int32
++		hedgeStarted := make(chan struct{})
++
++		// When
++		_, err := failsafe.With(hp, rp).Get(func() (any, error) {
++			// Wait for both hedges to be inflight, so they fail and retry concurrently
++			if executions.Add(1) == 2 {
++				close(hedgeStarted)
++			}
++			<-hedgeStarted
++			return nil, testutil.ErrConnecting
++		})
++
++		// Then
++		assert.ErrorIs(t, err, testutil.ErrConnecting)
++		// One hedge may still be inflight when the other exceeds the max retries
++		assert.LessOrEqual(t, int(executions.Load()), maxRetries+2)
++	})
++
+ 	// Hedge should be triggered twice since the timeouts are longer than the hedge delay.
+ 	// Timeout should be triggered 3 times since the results from the hedges are not cancellable.
+ 	testutil.SyncRun(t, "with Timeout", func(t *testing.T) {
+-- 
+2.43.0
+
