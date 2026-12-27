@@ -67,7 +67,7 @@
   function remember(l) {
     const t = document.createElement("canvas"), s = Math.min(l.cv.width, l.cv.height) || 1; t.width = t.height = 120;
     t.getContext("2d").drawImage(l.cv, (l.cv.width - s) / 2, (l.cv.height - s) / 2, s, s, 0, 0, 120, 120);
-    const top = items[l.res.hits.all[0].i], entry = { id: l.id || (l.id = Date.now()), t: t.toDataURL("image/jpeg", 0.7), k: keyOf(top), n: top.n, v: C.verdict(l.res.hits.all[0].s) };
+    const top = items[l.res.hits.all[0].i], entry = { id: l.id || (l.id = Date.now()), t: t.toDataURL("image/jpeg", 0.7), k: keyOf(top), n: top.n, v: C.verdict(l.res.hits.all) };
     past = [entry, ...past.filter(p => p.id !== entry.id)].slice(0, 12); put("past", past);
   }
 
@@ -85,7 +85,7 @@
       <div class="pitch"><h1>What are you looking at?</h1><p>Show Nazar a place, plant, artwork or everyday product and it finds the closest matches. Pictures stay on your device.</p>
       <div class="row"><button class="go" data-open="cam">${svg("cam")}Take a photo</button><button data-open="file">${svg("pic")}Choose a picture</button></div>
       ${get("ready") ? "" : '<p class="fine">The first search downloads an 89 MB model. Later ones work without a connection.</p>'}</div></section>
-      ${past.length ? `<section><h2>Your last looks</h2><div class="past">${past.map(p => `<a href="#item/${enc(p.k)}"><img src="${p.t}" alt=""><span>${p.v === "strong" ? "" : "Maybe "}${esc(p.n)}</span></a>`).join("")}</div></section>` : ""}
+      ${past.length ? `<section><h2>Your last looks</h2><div class="past">${past.map(p => `<a href="#item/${enc(p.k)}"><img src="${p.t}" alt=""><span>${p.v === "strong" ? esc(p.n) : `Maybe ${esc(p.n)}`}</span></a>`).join("")}</div></section>` : ""}
       <section><h2>Browse ${items.length.toLocaleString("en-IN")} things it knows</h2>${chips(browseKind)}<div class="grid" id="browse">${order.slice(0, browseCount).map(tile).join("")}</div><button class="more" id="more">Show more</button></section>`;
   }
   function lookScreen() {
@@ -102,10 +102,10 @@
     el.classList.toggle("stale", !!look.busy); if (look.busy) return;
     const r = look.res;
     if (r.person) { el.innerHTML = `<h1>This looks like a person</h1><p>Nazar doesn't identify people or search for them. To look up something else in the picture, such as a bag or a building behind them, drag the box around it.</p>`; return; }
-    const hits = r.hits[look.kind], top = hits[0], x = items[top.i], v = C.verdict(top.s);
-    const head = v === "strong" ? `<p class="lead">This looks like</p>` : v === "possible" ? `<p class="lead">This could be</p>` : `<p class="lead">No confident match. The closest is</p>`;
+    const hits = r.hits[look.kind], top = hits[0], x = items[top.i], v = C.verdict(hits);
+    if (v === "weak") { el.innerHTML = `<h1>Closest matches</h1><p>None stands out, so treat these as leads. Dragging the box tightly around one object often helps.</p>${chips(look.kind)}<div class="grid">${hits.slice(0, 24).map(h => tile(h.i)).join("")}</div>`; return; }
+    const head = `<p class="lead">${v === "strong" ? "This looks like" : "This could be"}</p>`;
     el.innerHTML = `<a class="best" href="${link(top.i)}"><span class="ph">${pic(x)}</span><span class="who">${head}<h1>${esc(x.n)}</h1><p>${esc(x.d || x.s)}</p></span></a>
-      ${v === "weak" ? "<p>It may not be in the index yet. Try dragging the box tightly around one object.</p>" : ""}
       <h2>Other close matches</h2>${chips(look.kind)}<div class="grid">${hits.slice(1, 25).map(h => tile(h.i)).join("")}</div>`;
   }
 
@@ -136,7 +136,7 @@
       wall.innerHTML = list.map(f => `<a href="${esc(f.descriptionurl)}" target="_blank" rel="noopener" title="${esc(`${f.f}. ${plain(f.extmetadata?.Artist?.value)} ${f.extmetadata?.LicenseShortName?.value || ""}`)}"><img src="${esc(f.thumburl)}" alt="${esc(f.f)}" loading="lazy" width="${f.thumbwidth}" height="${f.thumbheight}"></a>`).join("");
       const vec = look?.res?.vec; if (!vec) return;
       const cells = [...wall.children]; // second stage: re-rank the live pictures against the person's own
-      await Promise.all(list.map((f, n) => call("rank", { url: f.thumburl, vec }).then(r => { cells[n].dataset.s = r.s; }).catch(() => {})));
+      await Promise.all(list.slice(0, 14).map((f, n) => call("rank", { url: f.thumburl, vec }).then(r => { cells[n].dataset.s = r.s; }).catch(() => {})));
       if (here()) cells.sort((a, b) => (b.dataset.s || 0) - (a.dataset.s || 0)).forEach(c => wall.append(c));
     } catch { if (here()) $("#wall").innerHTML = '<p class="fine">Couldn\'t reach Wikimedia Commons. Check your connection.</p>'; }
   }
@@ -157,7 +157,7 @@
   function savedScreen() {
     const list = saved.map(k => byWiki.get(k)).filter(i => i !== undefined);
     main.innerHTML = `<section><h1>Saved</h1>${list.length ? `<div class="grid">${list.map(tile).join("")}</div>` : "<p>Nothing saved yet. Open any match and press Save.</p>"}</section>
-      <section class="about"><h2>About Nazar</h2><p>Your picture is turned into a list of numbers on this device and compared with ${items.length.toLocaleString("en-IN")} entries. It is never uploaded. Opening an entry loads its text and more pictures from Wikipedia and Wikimedia Commons.</p><p>It recognises kinds of products, not exact brands or models, and it can be wrong. It doesn't identify people.</p><p>Pictures and facts: Wikimedia Commons, Wikidata, Wikipedia and iNaturalist, under the licences shown on each entry. Model: CLIP ViT-B/32 by OpenAI.</p>
+      <section class="about"><h2>About Nazar</h2><p>Your picture is turned into a list of numbers on this device and compared with ${items.length.toLocaleString("en-IN")} entries. It is never uploaded. Opening an entry loads its text and more pictures from Wikipedia and Wikimedia Commons.</p><p>It is often wrong: in tests on unseen photos the right answer came first about a third of the time and in the first five about half the time. It recognises kinds of products, not exact brands or models. It doesn't identify people.</p><p>Pictures and facts: Wikimedia Commons, Wikidata, Wikipedia and iNaturalist, under the licences shown on each entry. Model: CLIP ViT-B/16 by OpenAI.</p>
       ${past.length ? '<button id="forget">Clear your last looks</button>' : ""}</section>`;
   }
 

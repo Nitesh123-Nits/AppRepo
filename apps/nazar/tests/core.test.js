@@ -20,6 +20,7 @@ test("classify gives probabilities and the person gate uses them", () => {
 test("fuse weighs names by kind", () => { const f = C.fuse([0.5, 0.5], [0.3, 0.3], ["place", "plant"], { place: 2, plant: 0.5 }, 0.2); near(f[0], 0.7, 1e-6); near(f[1], 0.55, 1e-6); });
 const items = [{ n: "Taj Mahal", s: "India", d: "marble mausoleum in Agra" }, { n: "Mahal", s: "India", d: "" }, { n: "Rosé wine glass", s: "", d: "" }, { n: "Rose", s: "Rosa", d: "" }];
 test("best takes the closest photo of each entry", () => assert.deepEqual([...C.best([1, 5], [3, 2, 9], [0, 1, 0])], [9, 5]));
+test("verdict follows the lead, not the score", () => { const v = (...s) => C.verdict(s.map((x, i) => ({ i, s: x }))); assert.equal(v(0.9, 0.8), "strong"); assert.equal(v(0.9, 0.86), "possible"); assert.equal(v(1.5, 1.49), "weak"); assert.equal(v(1), "weak"); });
 test("name search: all words needed, names first, accents ignored", () => {
   assert.equal(C.lexical("taj mahal", items)[0].i, 0); assert.equal(C.lexical("mahal", items)[0].i, 1); assert.equal(C.lexical("agra", items)[0].i, 0);
   assert.deepEqual(C.lexical("rose", items).map(h => h.i), [3, 2]); assert.deepEqual(C.lexical("taj rose", items), []); assert.deepEqual(C.lexical("  ", items), []);

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test:
@@ -30,3 +30,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: nazar-shots, path: shots, retention-days: 7, if-no-files-found: ignore }
+      - if: always()
+        run: |
+          A=$(git log -1 --format=%an); M=$(git log -1 --format=%ae); cd shots; git init -q -b nazar-shots; git config user.name "$A"; git config user.email "$M"; git add -A; git commit -qm shots
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" nazar-shots

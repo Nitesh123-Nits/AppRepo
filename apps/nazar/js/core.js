@@ -28,7 +28,7 @@
   const isPerson = p => p.person >= 0.5;
   // Score = closest photo + weight x (name similarity - typical name similarity). Names say little about lookalike species,
   // so plants lean on photos. Subtracting the typical value keeps kinds with different weights comparable.
-  const WEIGHTS = { plant: 0.5, place: 2, artwork: 2, product: 2 }, TYPICAL = 0.25;
+  const WEIGHTS = { plant: 0.5, place: 1.5, artwork: 1.5, product: 1.5 }, TYPICAL = 0.26;
   function fuse(img, txt, kinds, W = WEIGHTS, mid = TYPICAL) { const out = new Float32Array(img.length); for (let i = 0; i < out.length; i++) out[i] = img[i] + W[kinds[i]] * (txt[i] - mid); return out; }
   // Best similarity per entry over its main photo and any extra ones. owner[r] is the entry that extra row r belongs to.
   function best(main, extra, owner) { const out = Float32Array.from(main); for (let r = 0; r < owner.length; r++) if (extra[r] > out[owner[r]]) out[owner[r]] = extra[r]; return out; }
@@ -47,8 +47,9 @@
   }
   // Reciprocal rank fusion: merges rankings whose scores aren't comparable (word match and CLIP similarity).
   function rrf(lists, k = 60) { const m = new Map(); for (const l of lists) l.forEach((h, r) => m.set(h.i, (m.get(h.i) || 0) + 1 / (k + r + 1))); return [...m].map(([i, s]) => ({ i, s })).sort((a, b) => b.s - a.s); }
-  const verdict = s => s >= STRONG ? "strong" : s >= POSSIBLE ? "possible" : "weak";
-  const STRONG = 1.3, POSSIBLE = 1.15;
+  // How sure to sound. On unseen photos the lead over the runner-up predicts a right answer (0.08: about 80%, 0.03: a bit
+  // over half); the score itself hardly does. See tools/evaluate.mjs.
+  const verdict = hits => { const lead = hits.length > 1 ? hits[0].s - hits[1].s : 0; return lead >= 0.08 ? "strong" : lead >= 0.03 ? "possible" : "weak"; };
   // Crop box in fractions of the picture, kept inside it and never smaller than `min`.
   function clampBox(b, min = 0.12) { const w = Math.min(1, Math.max(min, b.w)), h = Math.min(1, Math.max(min, b.h)); return { x: Math.min(1 - w, Math.max(0, b.x)), y: Math.min(1 - h, Math.max(0, b.y)), w, h }; }
   function dragBox(b, handle, dx, dy, min = 0.12) {
