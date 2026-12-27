@@ -1,0 +1,409 @@
+# nonverbal-communication | Nonverbal Communication | body-language, social | 1 | solid
+sum: Nonverbal communication is everything we convey without words: face, gaze, gesture, posture, distance, touch, timing and voice. It gives emotion and context to speech. It is not a code that reveals secrets.
+def: There is no dictionary in which one gesture has one meaning. The same crossed arms can be cold, comfort, thinking or annoyance. Meaning comes from the person, the situation and the change.
+bg: The field combines psychology, anthropology and linguistics. The well-known "7-38-55 rule" comes from Mehrabian's small 1967 studies of single words spoken in conflicting tones about liking. He has said himself that it does not apply to communication in general.
+brain: Faces, voices and body movement are processed in partly separate networks and combined quickly. We often sense the overall impression without knowing which cue caused it.
+mech:
+- Regulation: Nods and glances organise turns.
+- Emphasis: Hands and brows mark important words.
+- Relationship: Distance and orientation show closeness and status.
+- Leakage and noise: Some cues reflect feeling, and many reflect an itchy nose.
+why: Our ancestors coordinated by face, body and voice long before language.
+ex:
+- Two friends at a café walk in step.
+- "Lovely" said in a flat voice.
+- A doctor who faces the screen while asking about pain.
+daily:
+- Video calls, where cues are missing
+- Interviews
+- Reading a room on arrival
+signs:
+- Look for clusters of cues, not single ones
+- Compare with how this person normally behaves
+- Notice changes and what happened just before
+- Consider culture, health, temperature and furniture
+myth:
+- 93% of communication is nonverbal => Misuse of a narrow study.
+- Body language reveals lies => Reviews find that cues are faint and unreliable.
+- Everyone's signals mean the same => Culture, neurotype and personality differ.
+use:
+- Say what you see and ask: "You went quiet. What's on your mind?"
+- Match your posture to your message.
+- Turn your body towards the person and put the phone away.
+ethics: Treating body language as proof harms people who are anxious, autistic, disabled or from another culture. Use it to ask better questions.
+ev:
+- solid: Nonverbal cues affect impressions and coordination.
+- mixed: Accuracy at reading strangers' emotion.
+- weak: Any fixed meaning for a single gesture.
+rel: facial-expressions, vocal-tone, conversation-shifts, first-impressions
+refs: burgoon-2016, mehrabian-1967, vrij-2019
+observe: Watch two people talking in a public place for two minutes without hearing them. Write three things you saw, then three different explanations for each.
+
+# facial-expressions | Facial Expressions | body-language, emotional-intelligence | 1 | contested
+sum: Faces are powerful social signals, but a smile does not always mean happiness and a frown does not always mean anger. How universal expressions are is one of psychology's liveliest debates.
+def: Facial movements can show emotion, effort, pain, politeness or attention. Researchers code them as muscle actions so that description is kept apart from interpretation.
+bg: Ekman and Friesen's work in the 1960s and 70s, including with the Fore people of Papua New Guinea, supported a small set of widely recognised expressions. A 2019 review by Barrett and colleagues concluded that people scowl when angry only some of the time, and use the same face for other states.
+brain: Damage to the fusiform region can cause prosopagnosia, difficulty in recognising faces, while recognition of emotion can remain. The systems are linked and separate.
+mech:
+- Social signal: Expressions become stronger with an audience.
+- Display rules: Cultures teach when to show or mask.
+- Context effect: The same face looks afraid or angry in different scenes.
+- Feedback: Moving the face may slightly alter feeling; the effect is small and debated.
+why: Quick signals of fear, disgust or friendliness help groups react together.
+ex:
+- An athlete whose winning face looks like agony when cropped.
+- A polite smile at an unwanted gift.
+- Someone concentrating who seems furious.
+daily:
+- Photographs
+- Customer service
+- Talking to babies
+signs:
+- Smiles involving the eyes are more often genuine, but people can produce them deliberately
+- Asymmetry has many causes, including anatomy
+- Timing and fit with the words tell you more than shape
+- Resting faces reflect bone and muscle, not mood
+myth:
+- There are six universal expressions, full stop => There is some cross-cultural agreement, with much variation.
+- A real smile can't be faked => Many people can do it.
+- Software can read emotion => It detects movements. The inference to feelings is weak.
+use:
+- Check your reading: "You look worried. Is that right?"
+- Tell colleagues if your concentrating face looks cross.
+- Judge from the situation first, then the face.
+ethics: Emotion-recognition technology in hiring, schools or policing rests on shaky assumptions and can harm people.
+ev:
+- solid: People recognise posed expressions above chance across cultures.
+- mixed: How well real expressions match felt emotions.
+- weak: Reading hidden emotion from one photograph.
+rel: microexpressions, emotional-leakage, nonverbal-communication, empathy
+refs: ekman-friesen-1971, barrett-2019
+observe: Cover the background of five news photographs and guess the emotion. Then reveal the scene. How many of your guesses change?
+
+# eye-contact | Eye Contact | body-language, social | 1 | solid
+sum: Eye contact signals attention and can create closeness, challenge or discomfort. How much is right depends on culture, relationship and neurotype. It tells you very little about honesty.
+def: Gaze organises conversation. Listeners usually look more than speakers, and speakers look away while planning and look back when finishing.
+bg: Studies of conversation have found mutual gaze typically lasts only a few seconds. In one large museum study, people preferred about three seconds of direct gaze. Research on deception finds that gaze aversion has almost no connection with lying.
+brain: Direct gaze increases arousal and draws on resources. People often look away to think, and children who look away from questions tend to answer better.
+mech:
+- Attention cue: "I'm with you."
+- Turn management: A look hands over the floor.
+- Arousal: Long gaze feels intimate or threatening.
+- Load management: Looking away frees thinking.
+why: Humans have unusually visible eye whites, possibly because following gaze helped cooperation.
+ex:
+- A shy candidate marked down as evasive.
+- A couple who understand each other across a party.
+- Drivers and pedestrians making eye contact at a crossing.
+daily:
+- Interviews and presentations
+- Lifts, trains and queues
+- Video calls, where looking at the camera means not seeing the person
+signs:
+- Look for change from the person's usual pattern
+- Frequent checking of the door or clock often means time pressure
+- Reduced gaze can mean respect, shame, thought, autism or bright sunlight
+- Staring combined with closing distance deserves caution
+myth:
+- Liars can't look you in the eye => Many look more, to appear sincere.
+- Eyes up and right mean lying => This claim from neuro-linguistic programming failed controlled tests.
+- Good eye contact is universal => In many settings lowered eyes show respect.
+use:
+- Aim for natural breaks. Look at the whole face.
+- When talking to a group, give each person a complete thought.
+- If eye contact is hard for you, say so, or sit side by side.
+ethics: Demanding eye contact from children or autistic people as proof of respect is unfair and can be distressing.
+ev:
+- solid: Gaze regulates conversation and arousal.
+- solid: Gaze aversion does not indicate lying.
+- weak: The eye-direction lie code.
+rel: nonverbal-communication, microexpressions, personal-space, conversation-shifts
+refs: depaulo-2003, burgoon-2016
+observe: In your next conversation, notice when you look away. Is it when you listen or when you are thinking of what to say?
+
+# gestures | Gestures | body-language, cognitive | 1 | solid
+sum: Gestures help listeners understand and help speakers think. Their meaning depends on speech and culture, and the same hand sign can be friendly in one country and insulting in another.
+def: Types include illustrators that go with speech, emblems with a set meaning such as thumbs up, beats that mark rhythm, and self-touch such as rubbing the neck.
+bg: Susan Goldin-Meadow's research shows that children learning maths sometimes express the right idea with their hands before they can say it, and that gesturing while explaining can improve learning. People who were born blind gesture as well, even to blind listeners.
+brain: Speech and gesture are closely linked in timing and planning. Preventing people from gesturing can make their speech less fluent.
+mech:
+- Offloading: Hands carry spatial ideas.
+- Emphasis: Beats line up with stressed words.
+- Shared attention: Pointing directs the listener.
+- Self-soothing: Touching the face or hair often increases with tension, and also with habit.
+why: Pointing appears near a baby's first birthday, just before words. Gesture may have been part of how language began.
+ex:
+- Giving directions on the phone with your hands.
+- A circled finger and thumb: fine in one place, rude in another.
+- A lecturer whose hands draw the graph.
+daily:
+- Presentations
+- Talking across a language barrier
+- Cooking lessons
+signs:
+- Gestures that match words suggest fluent, engaged speech
+- Fewer hand movements can indicate high concentration
+- Fidgeting shows energy or discomfort and nothing more specific
+- Mismatch can show an idea that is still forming
+myth:
+- Touching your nose means lying => No reliable evidence.
+- Steepled fingers show power => Sometimes they show cold fingers.
+- Gesturing is unprofessional => It generally helps understanding.
+use:
+- Let your hands show size, sequence and contrast.
+- Watch learners' hands for ideas they can't yet say.
+- Learn local emblems before travelling.
+ethics: Do not treat self-soothing or repetitive movements as evidence against someone.
+ev:
+- solid: Gesture supports speaking and learning.
+- mixed: How much listeners rely on it.
+- weak: One-to-one meanings for self-touch.
+rel: nonverbal-communication, posture, microexpressions, conversation-shifts
+refs: goldin-meadow-2003, burgoon-2016
+observe: Explain how to tie a shoelace while sitting on your hands. What happened to your speech?
+
+# posture | Posture | body-language | 1 | contested
+sum: Posture influences how others see your mood and confidence. The popular claim that standing like a superhero changes your hormones did not survive replication.
+def: It is how we hold and orient the body: upright or slumped, open or closed, leaning in or away. Posture is shaped by furniture, health, clothing and culture as well as emotion.
+bg: Carney, Cuddy and Yap reported in 2010 that two minutes of expansive posing changed testosterone, cortisol and risk-taking. A larger study by Ranehill and colleagues in 2015 did not find the hormonal or behavioural effects. Carney later said she no longer believed them. People do often report feeling a little more powerful.
+brain: Bodily state gives information about how we are, which may influence mood slightly. That is different from resetting your chemistry.
+mech:
+- Impression cue: Upright people are rated as more confident.
+- Orientation: Feet, torso and head show where attention is, roughly.
+- Convergence: People in rapport often adopt similar positions.
+- Contraction: Fear, cold and shame can all make the body smaller.
+why: Size and readiness are visible at a distance. Many animals expand to impress and shrink to appease.
+ex:
+- An actor who becomes old by changing her spine.
+- A team slumped after a goal.
+- Someone with back pain thought to be bored.
+daily:
+- Standing in meetings
+- Sitting at a laptop all day
+- Photographs
+signs:
+- A sudden lean back after a proposal may be worth asking about
+- Closed posture can mean cold, thought or comfort
+- Leaning in usually shows interest, or poor hearing
+- Compare the person with themselves
+myth:
+- Power poses raise testosterone => Not supported.
+- Crossed arms mean defensive => One possibility among many.
+- There is one correct posture => Variety and movement matter more for comfort.
+use:
+- Before a talk, stand comfortably, feet steady, and breathe out slowly.
+- Sit at an angle instead of opposite for hard conversations.
+- Choose furniture that doesn't place one person lower.
+ethics: Judging professionalism by posture penalises disabled people and those in pain.
+ev:
+- solid: Posture affects how others rate confidence.
+- mixed: Small effects on self-reported feelings.
+- weak: Hormone changes from power posing.
+rel: attraction-to-confidence, gestures, nonverbal-communication, first-impressions
+refs: carney-2010, ranehill-2015
+observe: Sit near an entrance. Can you guess from posture alone who is waiting for someone? Notice how often you find out you were wrong.
+
+# vocal-tone | Vocal Tone | body-language, emotional-intelligence | 1 | solid
+sum: How something is said carries emotion, certainty and attitude. People read strong emotions in voices fairly well, though they read calm lies badly.
+def: Paralanguage includes pitch, loudness, speed, rhythm, pauses and quality. It can support the words or reverse them, as in sarcasm.
+bg: Klaus Scherer's research shows that listeners recognise vocal emotion well above chance, including across languages, with better results for their own culture. Anger and sadness are typically easier than disgust.
+brain: Voice-sensitive areas in the temporal lobe respond to tone within a fraction of a second. The right hemisphere is often important for prosody, though both sides contribute.
+mech:
+- Arousal: Excitement and fear raise pitch and speed.
+- Muscle tension: Stress can tighten the voice.
+- Pausing: Silence marks importance, uncertainty or a poor connection.
+- Convergence: Speakers who get on often match pace.
+why: Vocal signals carry in the dark and around corners. Infants respond to tone long before they understand words.
+ex:
+- "Fine."
+- A pilot's steady announcement in turbulence.
+- Recognising from one "hello" that your mother has bad news.
+daily:
+- Phone calls and voice notes
+- Speaking to pets and children
+- Customer support
+signs:
+- A change in pace on one subject may deserve a gentle question
+- A flat tone may mean tired, sad, focused or a different culture's norm
+- Rising pitch at the end can be a question or simply an accent
+- Loudness often reflects hearing or the room
+myth:
+- A deep voice means a good leader => Listeners prefer it. It says little about ability.
+- A shaky voice means lying => It means arousal, and honest people get nervous.
+- Tone matters more than words => They work together, and words carry the facts.
+use:
+- Slow down for the one sentence that matters.
+- Lower your volume when an argument rises.
+- Record yourself once and listen for speed.
+ethics: Accent and pitch prompt prejudice. Ask whether you are judging the voice or the content.
+ev:
+- solid: Vocal emotion is recognised above chance across cultures.
+- mixed: Voice pitch and leadership in real life.
+- weak: Voice stress analysis for detecting lies.
+rel: nonverbal-communication, emotional-leakage, communication-patterns, persuasive-communication
+refs: scherer-2003, burgoon-2016
+observe: Say "I didn't say you were late" six times, stressing a different word each time. How many meanings did you create?
+
+# personal-space | Personal Space | body-language, social | 1 | solid
+sum: Personal space is the flexible area around us that we like to control. It varies with culture, relationship, gender, age and situation, and stepping into it uninvited feels like a threat.
+def: Anthropologist Edward Hall named the study of distance proxemics. He described intimate, personal, social and public zones, based mainly on middle-class Americans.
+bg: Sorokowska and colleagues measured preferred distances from nearly 9,000 people in 42 countries in 2017. They found wide variation: people in Argentina were comfortable with strangers standing closest, and people in Romania wanted the most distance. Warmer climates and younger age were among the factors linked with closer distance.
+brain: The brain tracks the space near the body in special detail, which helps with both reaching and protection. A patient with damage to both amygdalae showed almost no discomfort at close range.
+mech:
+- Protection: Distance gives time to react.
+- Intimacy signal: Being allowed close shows trust.
+- Compensation: In a lift we avoid eyes to make up for closeness.
+- Territory: Bags, coats and seats mark ownership.
+why: A buffer against harm was useful, and so was a way to show affection.
+ex:
+- Two people doing a slow dance across a room, one stepping forward and the other back.
+- Choosing a seat in an almost empty cinema.
+- A towel on a sunbed.
+daily:
+- Queues and public transport
+- Office hot-desking
+- Greetings: handshake, hug, namaste or nod
+signs:
+- Leaning or stepping back
+- Turning sideways or placing an object between you
+- Shorter answers
+- Relief once distance is restored
+myth:
+- Everyone needs an arm's length => Distances vary a lot between and within cultures.
+- Standing close shows confidence => It often shows inattention to the other person.
+- Crowding always stresses people => Choice and control matter most.
+use:
+- Let the other person set the distance, and step back once to see whether they relax.
+- Ask before hugging.
+- Offer seats at an angle with some space.
+ethics: Someone stepping back is giving you an answer. Repeatedly closing the gap is intimidation.
+ev:
+- solid: Preferred distance varies by culture and relationship.
+- mixed: Explanations by climate.
+- weak: Exact universal zone measurements.
+rel: boundary-violations, eye-contact, nonverbal-communication, boundaries
+refs: hall-1966, sorokowska-2017
+observe: Note where strangers choose to sit in an empty bus or waiting room. What unspoken rule are they following?
+
+# microexpressions | Microexpressions | body-language, manipulation | 2 | contested
+sum: Microexpressions are very brief facial movements, often said to reveal hidden emotion. They exist, but are rare, partial and also shown by honest people, so they are not a lie detector.
+def: The term usually means an expression lasting less than about half a second. It was noticed when therapists replayed films of patients in slow motion.
+bg: Paul Ekman popularised the idea. Porter and ten Brinke analysed nearly 700 expressions in 2008 and found that full microexpressions were very rare, never appeared across the whole face, and occurred in genuine as well as false expressions. Training programmes have shown little benefit for detecting deception.
+brain: Voluntary and spontaneous facial movements use partly different pathways, so a felt expression may slip through before it is controlled. Seeing one still doesn't tell you why it is there.
+mech:
+- Suppression: Control arrives slightly late.
+- Mixed emotion: Two feelings appear at once.
+- Noise: Speech, itching and swallowing move the face too.
+- Observer expectation: We see what we are looking for.
+why: Social life sometimes requires hiding feelings, and control is imperfect.
+ex:
+- A flicker of disappointment before "Congratulations!"
+- A half-second frown that turns out to be a cramp.
+- A detective series that solves the case with one twitch.
+daily:
+- Opening presents
+- Hearing a rival's good news
+- Poker
+signs:
+- You will probably miss most of them, and that's normal
+- If you notice one, treat it as a reason to ask
+- It may show a feeling, never its cause
+- Video in slow motion creates meaning out of ordinary movement
+myth:
+- Experts can read anyone => Trained groups have not shown dependable real-world accuracy.
+- A flash of fear means guilt => It may mean fear of not being believed.
+- Everyone shows them => Many people show none in high-stakes lies.
+use:
+- Use checkable facts and open questions to assess honesty.
+- When someone says "I'm fine" and you're unsure, offer time.
+- Enjoy the television version as fiction.
+ethics: Airport screening based on facial cues has been criticised for lacking scientific support. False suspicion harms real people.
+ev:
+- mixed: Microexpressions occur, rarely and partially.
+- weak: They reveal lies.
+- weak: Short training turns people into lie detectors.
+rel: emotional-leakage, facial-expressions, why-people-lie, nonverbal-communication
+refs: porter-tenbrinke-2008, vrij-2019, bond-depaulo-2006
+observe: Film yourself telling one true and one false story about your week. Ask three friends to choose. Compare their confidence with their accuracy.
+
+# emotional-leakage | Emotional Leakage | body-language, emotional-intelligence | 2 | mixed
+sum: Emotional leakage means feelings showing through despite attempts to hide them. It can tell you that something is being felt. It rarely tells you what or why.
+def: Ekman and Friesen proposed in 1969 that people control the face more than the hands and feet, so hidden feelings may appear in less monitored channels.
+bg: Evidence is mixed. DePaulo's review of over 150 cues to deception found that most had little or no link with lying. Liars seemed slightly more tense and gave fewer details, and the differences were small.
+brain: Trying to suppress an emotion often leaves bodily arousal in place, which can show in voice, breathing or movement. Honest people who fear being doubted experience the same.
+mech:
+- Uneven control: We watch our face and forget our foot.
+- Arousal: Sweating, swallowing and faster speech.
+- Rebound: Suppressed feelings return when attention drops.
+- Load: Managing a story uses attention needed for the body.
+why: Complete control would need unlimited attention.
+ex:
+- A manager praises the merger while tearing a napkin into strips.
+- A calm voice and shaking hands.
+- Laughing at a funeral.
+daily:
+- Family dinners after an argument
+- Interviews
+- Saying goodbye at stations
+signs:
+- Words and body suggest different things
+- A change happens at a specific topic
+- The change repeats when the topic returns
+- Other explanations have been considered
+myth:
+- The feet never lie => They have no special truthfulness.
+- Nervous means guilty => Being questioned makes most people nervous.
+- Leakage reveals the truth => It reveals arousal, at most.
+use:
+- Give the person room: "We can come back to this."
+- Notice your own leaks as information about what you feel.
+- When a team says yes in a low voice, ask for concerns in writing.
+ethics: People may conceal pain for their own safety. Pointing out leakage in public can expose them.
+ev:
+- mixed: Small links between some cues and hidden emotion.
+- weak: Feet or hands as reliable channels.
+- solid: Most stereotyped deception cues are poor.
+rel: hiding-emotions, microexpressions, vocal-tone, conversation-shifts
+refs: depaulo-2003, vrij-2019, gross-1998
+observe: Next time you say "it's fine" and don't mean it, scan your jaw, hands and breath. Where does it show?
+
+# conversation-shifts | Behaviour Changes in Conversation | body-language, social | 2 | mixed
+sum: The most useful thing to observe in a conversation is change: a shift from someone's usual pattern at a particular moment. Even then it is a cue to ask, not a conclusion.
+def: Shifts include faster or slower speech, sudden stillness, changes in distance, shorter answers, or a joke at an odd point.
+bg: The baseline idea is common in interview training. Research supports comparing a person with themselves over comparing with a stereotype, but small talk makes a poor baseline for a serious subject. Methods that improve questions, such as asking for unexpected details, have better support than watching behaviour.
+brain: Topics that matter raise arousal and take up working memory. That alters fluency and movement whether the topic is guilt, grief, love or an urgent need for the toilet.
+mech:
+- Significance: Something about the topic matters to them.
+- Load: Thinking hard slows speech and gesture.
+- Self-presentation: They realise how they may appear.
+- External cause: A message, noise or a person entering.
+why: Conversation is joint work. Small signals tell each side when to go on, slow down or stop.
+ex:
+- A chatty friend who answers "good" when asked about home.
+- A client who leans back when the timeline appears.
+- A child who becomes very interested in his shoe.
+daily:
+- Sales calls and check-ins
+- Talking with teenagers
+- First dates
+signs:
+- What was the topic just before the change?
+- Does it happen again when the topic returns?
+- Did anything in the room change?
+- What are three innocent explanations?
+myth:
+- A change means deception => It means something shifted.
+- You need training to notice => You need attention, and willingness to be wrong.
+- Good observers point it out => Often they simply make space.
+use:
+- Follow with an open question: "What's that part like for you?"
+- Slow down and leave a silence of three seconds.
+- Return later in private.
+ethics: Observation should serve the other person as well as you. Collecting people's reactions to use against them is manipulation.
+ev:
+- mixed: Within-person comparison helps a little.
+- solid: Better questioning beats watching for cues.
+- weak: Baseline reading as a dependable lie test.
+rel: nonverbal-communication, emotional-leakage, communication-patterns, empathy
+refs: vrij-2019, levine-2014
+observe: In one conversation today, notice a single shift, write down three explanations, then ask a gentle question. Which explanation was right?

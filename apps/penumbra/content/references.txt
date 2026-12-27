@@ -1,0 +1,204 @@
+# id | type | authors | year | title | outlet
+kahneman-tversky-1979 | paper | Kahneman, D. & Tversky, A. | 1979 | Prospect theory: An analysis of decision under risk | Econometrica, 47
+tversky-kahneman-1974 | paper | Tversky, A. & Kahneman, D. | 1974 | Judgment under uncertainty: Heuristics and biases | Science, 185
+tversky-kahneman-1981 | paper | Tversky, A. & Kahneman, D. | 1981 | The framing of decisions and the psychology of choice | Science, 211
+kahneman-2011 | book | Kahneman, D. | 2011 | Thinking, Fast and Slow | Farrar, Straus and Giroux
+gigerenzer-2011 | review | Gigerenzer, G. & Gaissmaier, W. | 2011 | Heuristic decision making | Annual Review of Psychology, 62
+cialdini-2021 | book | Cialdini, R. B. | 2021 | Influence, New and Expanded: The Psychology of Persuasion | Harper Business
+asch-1956 | paper | Asch, S. E. | 1956 | Studies of independence and conformity: A minority of one against a unanimous majority | Psychological Monographs, 70
+bond-smith-1996 | review | Bond, R. & Smith, P. B. | 1996 | Culture and conformity: A meta-analysis of studies using Asch's line judgment task | Psychological Bulletin, 119
+milgram-1963 | paper | Milgram, S. | 1963 | Behavioral study of obedience | Journal of Abnormal and Social Psychology, 67
+milgram-1974 | book | Milgram, S. | 1974 | Obedience to Authority: An Experimental View | Harper & Row
+burger-2009 | paper | Burger, J. M. | 2009 | Replicating Milgram: Would people still obey today? | American Psychologist, 64
+haslam-reicher-2012 | paper | Haslam, S. A. & Reicher, S. D. | 2012 | Contesting the "nature" of conformity: What Milgram and Zimbardo's studies really show | PLoS Biology, 10
+letexier-2019 | paper | Le Texier, T. | 2019 | Debunking the Stanford Prison Experiment | American Psychologist, 74
+haney-1973 | paper | Haney, C., Banks, C. & Zimbardo, P. | 1973 | Interpersonal dynamics in a simulated prison | International Journal of Criminology and Penology, 1
+bowlby-1969 | book | Bowlby, J. | 1969 | Attachment and Loss, Vol. 1: Attachment | Basic Books
+ainsworth-1978 | book | Ainsworth, M. D. S., Blehar, M. C., Waters, E. & Wall, S. | 1978 | Patterns of Attachment | Erlbaum
+hazan-shaver-1987 | paper | Hazan, C. & Shaver, P. | 1987 | Romantic love conceptualized as an attachment process | Journal of Personality and Social Psychology, 52
+fraley-2002 | review | Fraley, R. C. | 2002 | Attachment stability from infancy to adulthood: Meta-analysis and dynamic modeling | Personality and Social Psychology Review, 6
+mikulincer-shaver-2016 | book | Mikulincer, M. & Shaver, P. R. | 2016 | Attachment in Adulthood: Structure, Dynamics, and Change (2nd ed.) | Guilford Press
+paulhus-williams-2002 | paper | Paulhus, D. L. & Williams, K. M. | 2002 | The Dark Triad of personality: Narcissism, Machiavellianism, and psychopathy | Journal of Research in Personality, 36
+furnham-2013 | review | Furnham, A., Richards, S. C. & Paulhus, D. L. | 2013 | The Dark Triad of personality: A 10 year review | Social and Personality Psychology Compass, 7
+christie-geis-1970 | book | Christie, R. & Geis, F. L. | 1970 | Studies in Machiavellianism | Academic Press
+hare-1993 | book | Hare, R. D. | 1993 | Without Conscience: The Disturbing World of the Psychopaths Among Us | Guilford Press
+skeem-2011 | review | Skeem, J. L., Polaschek, D. L. L., Patrick, C. J. & Lilienfeld, S. O. | 2011 | Psychopathic personality: Bridging the gap between scientific evidence and public policy | Psychological Science in the Public Interest, 12
+dsm-5-tr | book | American Psychiatric Association | 2022 | Diagnostic and Statistical Manual of Mental Disorders (5th ed., text revision) | APA Publishing
+pincus-lukowitsky-2010 | review | Pincus, A. L. & Lukowitsky, M. R. | 2010 | Pathological narcissism and narcissistic personality disorder | Annual Review of Clinical Psychology, 6
+stark-2007 | book | Stark, E. | 2007 | Coercive Control: How Men Entrap Women in Personal Life | Oxford University Press
+sweet-2019 | paper | Sweet, P. L. | 2019 | The sociology of gaslighting | American Sociological Review, 84
+stern-2007 | book | Stern, R. | 2007 | The Gaslight Effect | Morgan Road Books
+strutzenberg-2017 | paper | Strutzenberg, C. C., Wiersma-Mosley, J. D., Jozkowski, K. N. & Becnel, J. N. | 2017 | Love-bombing: A narcissistic approach to relationship formation | Discovery, 18
+baumeister-1994 | review | Baumeister, R. F., Stillwell, A. M. & Heatherton, T. F. | 1994 | Guilt: An interpersonal approach | Psychological Bulletin, 115
+tangney-2007 | review | Tangney, J. P., Stuewig, J. & Mashek, D. J. | 2007 | Moral emotions and moral behavior | Annual Review of Psychology, 58
+tannenbaum-2015 | review | Tannenbaum, M. B. et al. | 2015 | Appealing to fear: A meta-analysis of fear appeal effectiveness and theories | Psychological Bulletin, 141
+williams-2007 | review | Williams, K. D. | 2007 | Ostracism | Annual Review of Psychology, 58
+eisenberger-2003 | paper | Eisenberger, N. I., Lieberman, M. D. & Williams, K. D. | 2003 | Does rejection hurt? An fMRI study of social exclusion | Science, 302
+baumeister-leary-1995 | review | Baumeister, R. F. & Leary, M. R. | 1995 | The need to belong: Desire for interpersonal attachments as a fundamental human motivation | Psychological Bulletin, 117
+bowen-1978 | book | Bowen, M. | 1978 | Family Therapy in Clinical Practice | Jason Aronson
+ferster-skinner-1957 | book | Ferster, C. B. & Skinner, B. F. | 1957 | Schedules of Reinforcement | Appleton-Century-Crofts
+dutton-painter-1993 | paper | Dutton, D. G. & Painter, S. | 1993 | Emotional attachments in abusive relationships: A test of traumatic bonding theory | Violence and Victims, 8
+freyd-1996 | book | Freyd, J. J. | 1996 | Betrayal Trauma: The Logic of Forgetting Childhood Abuse | Harvard University Press
+cheng-2013 | paper | Cheng, J. T., Tracy, J. L., Foulsham, T., Kingstone, A. & Henrich, J. | 2013 | Two ways to the top: Evidence that dominance and prestige are distinct yet viable avenues to social rank and influence | Journal of Personality and Social Psychology, 104
+sidanius-pratto-1999 | book | Sidanius, J. & Pratto, F. | 1999 | Social Dominance: An Intergroup Theory of Social Hierarchy and Oppression | Cambridge University Press
+keltner-2003 | review | Keltner, D., Gruenfeld, D. H. & Anderson, C. | 2003 | Power, approach, and inhibition | Psychological Review, 110
+french-raven-1959 | paper | French, J. R. P. & Raven, B. | 1959 | The bases of social power | In Studies in Social Power, University of Michigan
+levine-2014 | review | Levine, T. R. | 2014 | Truth-Default Theory (TDT): A theory of human deception and deception detection | Journal of Language and Social Psychology, 33
+bond-depaulo-2006 | review | Bond, C. F. & DePaulo, B. M. | 2006 | Accuracy of deception judgments | Personality and Social Psychology Review, 10
+depaulo-1996 | paper | DePaulo, B. M., Kashy, D. A., Kirkendol, S. E., Wyer, M. M. & Epstein, J. A. | 1996 | Lying in everyday life | Journal of Personality and Social Psychology, 70
+depaulo-2003 | review | DePaulo, B. M. et al. | 2003 | Cues to deception | Psychological Bulletin, 129
+vrij-2019 | review | Vrij, A., Hartwig, M. & Granhag, P. A. | 2019 | Reading lies: Nonverbal communication and deception | Annual Review of Psychology, 70
+ariely-lies-2012 | book | Ariely, D. | 2012 | The (Honest) Truth About Dishonesty | HarperCollins
+leary-baumeister-2000 | review | Leary, M. R. & Baumeister, R. F. | 2000 | The nature and function of self-esteem: Sociometer theory | Advances in Experimental Social Psychology, 32
+crocker-wolfe-2001 | review | Crocker, J. & Wolfe, C. T. | 2001 | Contingencies of self-worth | Psychological Review, 108
+downey-feldman-1996 | paper | Downey, G. & Feldman, S. I. | 1996 | Implications of rejection sensitivity for intimate relationships | Journal of Personality and Social Psychology, 70
+buss-1992 | paper | Buss, D. M., Larsen, R. J., Westen, D. & Semmelroth, J. | 1992 | Sex differences in jealousy: Evolution, physiology, and psychology | Psychological Science, 3
+harris-2003 | review | Harris, C. R. | 2003 | A review of sex differences in sexual jealousy | Personality and Social Psychology Review, 7
+goffman-1959 | book | Goffman, E. | 1959 | The Presentation of Self in Everyday Life | Anchor Books
+snyder-1974 | paper | Snyder, M. | 1974 | Self-monitoring of expressive behavior | Journal of Personality and Social Psychology, 30
+gross-1998 | review | Gross, J. J. | 1998 | The emerging field of emotion regulation: An integrative review | Review of General Psychology, 2
+gross-john-2003 | paper | Gross, J. J. & John, O. P. | 2003 | Individual differences in two emotion regulation processes | Journal of Personality and Social Psychology, 85
+ross-1977 | review | Ross, L. | 1977 | The intuitive psychologist and his shortcomings | Advances in Experimental Social Psychology, 10
+gilbert-malone-1995 | review | Gilbert, D. T. & Malone, P. S. | 1995 | The correspondence bias | Psychological Bulletin, 117
+chartrand-bargh-1999 | paper | Chartrand, T. L. & Bargh, J. A. | 1999 | The chameleon effect: The perception-behavior link and social interaction | Journal of Personality and Social Psychology, 76
+bandura-1977 | book | Bandura, A. | 1977 | Social Learning Theory | Prentice Hall
+anderson-2015 | review | Anderson, C., Hildreth, J. A. D. & Howland, L. | 2015 | Is the desire for status a fundamental human motive? | Psychological Bulletin, 141
+tavris-aronson-2007 | book | Tavris, C. & Aronson, E. | 2007 | Mistakes Were Made (But Not by Me) | Harcourt
+festinger-1957 | book | Festinger, L. | 1957 | A Theory of Cognitive Dissonance | Stanford University Press
+sherman-cohen-2006 | review | Sherman, D. K. & Cohen, G. L. | 2006 | The psychology of self-defense: Self-affirmation theory | Advances in Experimental Social Psychology, 38
+berg-1995 | paper | Berg, J., Dickhaut, J. & McCabe, K. | 1995 | Trust, reciprocity, and social history | Games and Economic Behavior, 10
+mayer-1995 | review | Mayer, R. C., Davis, J. H. & Schoorman, F. D. | 1995 | An integrative model of organizational trust | Academy of Management Review, 20
+lefebvre-2019 | paper | LeFebvre, L. E., Allen, M., Rasner, R. D., Garstad, S., Wilms, A. & Parrish, C. | 2019 | Ghosting in emerging adults' romantic relationships | Imagination, Cognition and Personality, 39
+postmes-spears-1998 | review | Postmes, T. & Spears, R. | 1998 | Deindividuation and antinormative behavior: A meta-analysis | Psychological Bulletin, 123
+tajfel-turner-1979 | paper | Tajfel, H. & Turner, J. | 1979 | An integrative theory of intergroup conflict | In The Social Psychology of Intergroup Relations, Brooks/Cole
+latane-darley-1970 | book | Latané, B. & Darley, J. M. | 1970 | The Unresponsive Bystander: Why Doesn't He Help? | Appleton-Century-Crofts
+fischer-2011 | review | Fischer, P. et al. | 2011 | The bystander-effect: A meta-analytic review | Psychological Bulletin, 137
+philpot-2020 | paper | Philpot, R., Liebst, L. S., Levine, M., Bernasco, W. & Lindegaard, M. R. | 2020 | Would I be helped? Cross-national CCTV footage shows that intervention is the norm in public conflicts | American Psychologist, 75
+manning-2007 | paper | Manning, R., Levine, M. & Collins, A. | 2007 | The Kitty Genovese murder and the social psychology of helping: The parable of the 38 witnesses | American Psychologist, 62
+janis-1972 | book | Janis, I. L. | 1972 | Victims of Groupthink | Houghton Mifflin
+baumeister-bad-2001 | review | Baumeister, R. F., Bratslavsky, E., Finkenauer, C. & Vohs, K. D. | 2001 | Bad is stronger than good | Review of General Psychology, 5
+anderson-confidence-2012 | paper | Anderson, C., Brion, S., Moore, D. A. & Kennedy, J. A. | 2012 | A status-enhancement account of overconfidence | Journal of Personality and Social Psychology, 103
+cacioppo-patrick-2008 | book | Cacioppo, J. T. & Patrick, W. | 2008 | Loneliness: Human Nature and the Need for Social Connection | W. W. Norton
+holt-lunstad-2010 | review | Holt-Lunstad, J., Smith, T. B. & Layton, J. B. | 2010 | Social relationships and mortality risk: A meta-analytic review | PLoS Medicine, 7
+spielmann-2013 | paper | Spielmann, S. S. et al. | 2013 | Settling for less out of fear of being single | Journal of Personality and Social Psychology, 105
+finkel-2014 | review | Finkel, E. J. | 2014 | The I3 model: Metatheory, theory, and evidence | Advances in Experimental Social Psychology, 49
+ambady-rosenthal-1992 | review | Ambady, N. & Rosenthal, R. | 1992 | Thin slices of expressive behavior as predictors of interpersonal consequences | Psychological Bulletin, 111
+willis-todorov-2006 | paper | Willis, J. & Todorov, A. | 2006 | First impressions: Making up your mind after a 100-ms exposure to a face | Psychological Science, 17
+fiske-2007 | review | Fiske, S. T., Cuddy, A. J. C. & Glick, P. | 2007 | Universal dimensions of social cognition: Warmth and competence | Trends in Cognitive Sciences, 11
+gardner-steinberg-2005 | paper | Gardner, M. & Steinberg, L. | 2005 | Peer influence on risk taking, risk preference, and risky decision making in adolescence and adulthood | Developmental Psychology, 41
+salganik-2006 | paper | Salganik, M. J., Dodds, P. S. & Watts, D. J. | 2006 | Experimental study of inequality and unpredictability in an artificial cultural market | Science, 311
+goldstein-2008 | paper | Goldstein, N. J., Cialdini, R. B. & Griskevicius, V. | 2008 | A room with a viewpoint: Using social norms to motivate environmental conservation in hotels | Journal of Consumer Research, 35
+gouldner-1960 | paper | Gouldner, A. W. | 1960 | The norm of reciprocity: A preliminary statement | American Sociological Review, 25
+regan-1971 | paper | Regan, D. T. | 1971 | Effects of a favor and liking on compliance | Journal of Experimental Social Psychology, 7
+hall-2019 | paper | Hall, J. A. | 2019 | How many hours does it take to make a friend? | Journal of Social and Personal Relationships, 36
+dunbar-1992 | paper | Dunbar, R. I. M. | 1992 | Neocortex size as a constraint on group size in primates | Journal of Human Evolution, 22
+edmondson-1999 | paper | Edmondson, A. | 1999 | Psychological safety and learning behavior in work teams | Administrative Science Quarterly, 44
+nowak-sigmund-2005 | review | Nowak, M. A. & Sigmund, K. | 2005 | Evolution of indirect reciprocity | Nature, 437
+fisher-ury-1981 | book | Fisher, R. & Ury, W. | 1981 | Getting to Yes: Negotiating Agreement Without Giving In | Houghton Mifflin
+gottman-1999 | book | Gottman, J. M. & Silver, N. | 1999 | The Seven Principles for Making Marriage Work | Crown
+gottman-levenson-1992 | paper | Gottman, J. M. & Levenson, R. W. | 1992 | Marital processes predictive of later dissolution: Behavior, physiology, and health | Journal of Personality and Social Psychology, 63
+christensen-heavey-1990 | paper | Christensen, A. & Heavey, C. L. | 1990 | Gender and social structure in the demand/withdraw pattern of marital conflict | Journal of Personality and Social Psychology, 59
+watzlawick-1967 | book | Watzlawick, P., Beavin, J. H. & Jackson, D. D. | 1967 | Pragmatics of Human Communication | W. W. Norton
+thaler-sunstein-2021 | book | Thaler, R. H. & Sunstein, C. R. | 2021 | Nudge: The Final Edition | Penguin
+klein-2014 | paper | Klein, R. A. et al. | 2014 | Investigating variation in replicability: A "Many Labs" replication project | Social Psychology, 45
+osc-2015 | paper | Open Science Collaboration | 2015 | Estimating the reproducibility of psychological science | Science, 349
+bargh-1996 | paper | Bargh, J. A., Chen, M. & Burrows, L. | 1996 | Automaticity of social behavior | Journal of Personality and Social Psychology, 71
+doyen-2012 | paper | Doyen, S., Klein, O., Pichon, C.-L. & Cleeremans, A. | 2012 | Behavioral priming: It's all in the mind, but whose mind? | PLoS ONE, 7
+meyer-schvaneveldt-1971 | paper | Meyer, D. E. & Schvaneveldt, R. W. | 1971 | Facilitation in recognizing pairs of words | Journal of Experimental Psychology, 90
+worchel-1975 | paper | Worchel, S., Lee, J. & Adewole, A. | 1975 | Effects of supply and demand on ratings of object value | Journal of Personality and Social Psychology, 32
+brehm-1966 | book | Brehm, J. W. | 1966 | A Theory of Psychological Reactance | Academic Press
+nickerson-1998 | review | Nickerson, R. S. | 1998 | Confirmation bias: A ubiquitous phenomenon in many guises | Review of General Psychology, 2
+wason-1960 | paper | Wason, P. C. | 1960 | On the failure to eliminate hypotheses in a conceptual task | Quarterly Journal of Experimental Psychology, 12
+gal-rucker-2018 | paper | Gal, D. & Rucker, D. D. | 2018 | The loss of loss aversion: Will it loom larger than its gain? | Journal of Consumer Psychology, 28
+ruggeri-2020 | paper | Ruggeri, K. et al. | 2020 | Replicating patterns of prospect theory for decision under risk | Nature Human Behaviour, 4
+thorndike-1920 | paper | Thorndike, E. L. | 1920 | A constant error in psychological ratings | Journal of Applied Psychology, 4
+nisbett-wilson-1977 | paper | Nisbett, R. E. & Wilson, T. D. | 1977 | The halo effect: Evidence for unconscious alteration of judgments | Journal of Personality and Social Psychology, 35
+zajonc-1968 | paper | Zajonc, R. B. | 1968 | Attitudinal effects of mere exposure | Journal of Personality and Social Psychology, 9
+bornstein-1989 | review | Bornstein, R. F. | 1989 | Exposure and affect: Overview and meta-analysis of research, 1968-1987 | Psychological Bulletin, 106
+freedman-fraser-1966 | paper | Freedman, J. L. & Fraser, S. C. | 1966 | Compliance without pressure: The foot-in-the-door technique | Journal of Personality and Social Psychology, 4
+arkes-blumer-1985 | paper | Arkes, H. R. & Blumer, C. | 1985 | The psychology of sunk cost | Organizational Behavior and Human Decision Processes, 35
+small-2007 | paper | Small, D. A., Loewenstein, G. & Slovic, P. | 2007 | Sympathy and callousness: The impact of deliberative thought on donations to identifiable and statistical victims | Organizational Behavior and Human Decision Processes, 102
+galinsky-mussweiler-2001 | paper | Galinsky, A. D. & Mussweiler, T. | 2001 | First offers as anchors: The role of perspective-taking and negotiator focus | Journal of Personality and Social Psychology, 81
+petty-cacioppo-1986 | review | Petty, R. E. & Cacioppo, J. T. | 1986 | The elaboration likelihood model of persuasion | Advances in Experimental Social Psychology, 19
+mcguire-1964 | review | McGuire, W. J. | 1964 | Inducing resistance to persuasion | Advances in Experimental Social Psychology, 1
+barrett-2019 | review | Barrett, L. F., Adolphs, R., Marsella, S., Martinez, A. M. & Pollak, S. D. | 2019 | Emotional expressions reconsidered | Psychological Science in the Public Interest, 20
+ekman-friesen-1971 | paper | Ekman, P. & Friesen, W. V. | 1971 | Constants across cultures in the face and emotion | Journal of Personality and Social Psychology, 17
+porter-tenbrinke-2008 | paper | Porter, S. & ten Brinke, L. | 2008 | Reading between the lies: Identifying concealed and falsified emotions in universal facial expressions | Psychological Science, 19
+burgoon-2016 | book | Burgoon, J. K., Guerrero, L. K. & Floyd, K. | 2016 | Nonverbal Communication | Routledge
+mehrabian-1967 | paper | Mehrabian, A. & Ferris, S. R. | 1967 | Inference of attitudes from nonverbal communication in two channels | Journal of Consulting Psychology, 31
+hall-1966 | book | Hall, E. T. | 1966 | The Hidden Dimension | Doubleday
+sorokowska-2017 | paper | Sorokowska, A. et al. | 2017 | Preferred interpersonal distances: A global comparison | Journal of Cross-Cultural Psychology, 48
+goldin-meadow-2003 | book | Goldin-Meadow, S. | 2003 | Hearing Gesture: How Our Hands Help Us Think | Harvard University Press
+carney-2010 | paper | Carney, D. R., Cuddy, A. J. C. & Yap, A. J. | 2010 | Power posing: Brief nonverbal displays affect neuroendocrine levels and risk tolerance | Psychological Science, 21
+ranehill-2015 | paper | Ranehill, E. et al. | 2015 | Assessing the robustness of power posing: No effect on hormones and risk tolerance in a large sample of men and women | Psychological Science, 26
+scherer-2003 | review | Scherer, K. R. | 2003 | Vocal communication of emotion: A review of research paradigms | Speech Communication, 40
+simons-chabris-1999 | paper | Simons, D. J. & Chabris, C. F. | 1999 | Gorillas in our midst: Sustained inattentional blindness for dynamic events | Perception, 28
+loftus-palmer-1974 | paper | Loftus, E. F. & Palmer, J. C. | 1974 | Reconstruction of automobile destruction | Journal of Verbal Learning and Verbal Behavior, 13
+roediger-karpicke-2006 | paper | Roediger, H. L. & Karpicke, J. D. | 2006 | Test-enhanced learning: Taking memory tests improves long-term retention | Psychological Science, 17
+squire-2009 | review | Squire, L. R. | 2009 | The legacy of patient H.M. for neuroscience | Neuron, 61
+stroop-1935 | paper | Stroop, J. R. | 1935 | Studies of interference in serial verbal reactions | Journal of Experimental Psychology, 18
+baddeley-2003 | review | Baddeley, A. | 2003 | Working memory: Looking back and looking forward | Nature Reviews Neuroscience, 4
+cowan-2001 | review | Cowan, N. | 2001 | The magical number 4 in short-term memory | Behavioral and Brain Sciences, 24
+sweller-1988 | paper | Sweller, J. | 1988 | Cognitive load during problem solving: Effects on learning | Cognitive Science, 12
+damasio-1994 | book | Damasio, A. | 1994 | Descartes' Error | Putnam
+ochsner-gross-2005 | review | Ochsner, K. N. & Gross, J. J. | 2005 | The cognitive control of emotion | Trends in Cognitive Sciences, 9
+lally-2010 | paper | Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W. & Wardle, J. | 2010 | How are habits formed: Modelling habit formation in the real world | European Journal of Social Psychology, 40
+wood-2019 | book | Wood, W. | 2019 | Good Habits, Bad Habits | Farrar, Straus and Giroux
+gollwitzer-1999 | review | Gollwitzer, P. M. | 1999 | Implementation intentions: Strong effects of simple plans | American Psychologist, 54
+ryan-deci-2000 | review | Ryan, R. M. & Deci, E. L. | 2000 | Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being | American Psychologist, 55
+deci-1999 | review | Deci, E. L., Koestner, R. & Ryan, R. M. | 1999 | A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation | Psychological Bulletin, 125
+sapolsky-2004 | book | Sapolsky, R. M. | 2004 | Why Zebras Don't Get Ulcers (3rd ed.) | Holt
+mcewen-1998 | review | McEwen, B. S. | 1998 | Protective and damaging effects of stress mediators | New England Journal of Medicine, 338
+schultz-1997 | paper | Schultz, W., Dayan, P. & Montague, P. R. | 1997 | A neural substrate of prediction and reward | Science, 275
+berridge-2009 | review | Berridge, K. C., Robinson, T. E. & Aldridge, J. W. | 2009 | Dissecting components of reward: 'Liking', 'wanting', and learning | Current Opinion in Pharmacology, 9
+ledoux-pine-2016 | review | LeDoux, J. E. & Pine, D. S. | 2016 | Using neuroscience to help understand fear and anxiety: A two-system framework | American Journal of Psychiatry, 173
+maguire-2000 | paper | Maguire, E. A. et al. | 2000 | Navigation-related structural change in the hippocampi of taxi drivers | Proceedings of the National Academy of Sciences, 97
+van-dongen-2003 | paper | Van Dongen, H. P. A., Maislin, G., Mullington, J. M. & Dinges, D. F. | 2003 | The cumulative cost of additional wakefulness | Sleep, 26
+diekelmann-born-2010 | review | Diekelmann, S. & Born, J. | 2010 | The memory function of sleep | Nature Reviews Neuroscience, 11
+gregory-1997 | paper | Gregory, R. L. | 1997 | Knowledge in perception and illusion | Philosophical Transactions of the Royal Society B, 352
+clark-2013 | review | Clark, A. | 2013 | Whatever next? Predictive brains, situated agents, and the future of cognitive science | Behavioral and Brain Sciences, 36
+volkow-2016 | review | Volkow, N. D., Koob, G. F. & McLellan, A. T. | 2016 | Neurobiologic advances from the brain disease model of addiction | New England Journal of Medicine, 374
+heyman-2009 | book | Heyman, G. M. | 2009 | Addiction: A Disorder of Choice | Harvard University Press
+reis-shaver-1988 | paper | Reis, H. T. & Shaver, P. | 1988 | Intimacy as an interpersonal process | In Handbook of Personal Relationships, Wiley
+aron-1997 | paper | Aron, A., Melinat, E., Aron, E. N., Vallone, R. D. & Bator, R. J. | 1997 | The experimental generation of interpersonal closeness | Personality and Social Psychology Bulletin, 23
+sternberg-1986 | review | Sternberg, R. J. | 1986 | A triangular theory of love | Psychological Review, 93
+fisher-2010 | paper | Fisher, H. E., Brown, L. L., Aron, A., Strong, G. & Mashek, D. | 2010 | Reward, addiction, and emotion regulation systems associated with rejection in love | Journal of Neurophysiology, 104
+eastwick-finkel-2008 | paper | Eastwick, P. W. & Finkel, E. J. | 2008 | Sex differences in mate preferences revisited: Do people know what they initially desire in a romantic partner? | Journal of Personality and Social Psychology, 94
+montoya-2008 | review | Montoya, R. M., Horton, R. S. & Kirchner, J. | 2008 | Is actual similarity necessary for attraction? A meta-analysis of actual and perceived similarity | Journal of Social and Personal Relationships, 25
+sbarra-2015 | review | Sbarra, D. A., Hasselmo, K. & Bourassa, K. J. | 2015 | Divorce and health: Beyond individual differences | Current Directions in Psychological Science, 24
+young-2003 | book | Young, J. E., Klosko, J. S. & Weishaar, M. E. | 2003 | Schema Therapy: A Practitioner's Guide | Guilford Press
+rusbult-1998 | paper | Rusbult, C. E., Martz, J. M. & Agnew, C. R. | 1998 | The Investment Model Scale | Personal Relationships, 5
+mccrae-costa-1987 | paper | McCrae, R. R. & Costa, P. T. | 1987 | Validation of the five-factor model of personality across instruments and observers | Journal of Personality and Social Psychology, 52
+donnellan-2006 | paper | Donnellan, M. B., Oswald, F. L., Baird, B. M. & Lucas, R. E. | 2006 | The Mini-IPIP scales: Tiny-yet-effective measures of the Big Five factors of personality | Psychological Assessment, 18
+roberts-2006 | review | Roberts, B. W., Walton, K. E. & Viechtbauer, W. | 2006 | Patterns of mean-level change in personality traits across the life course | Psychological Bulletin, 132
+soto-2019 | paper | Soto, C. J. | 2019 | How replicable are links between personality traits and consequential life outcomes? | Psychological Science, 30
+pittenger-2005 | review | Pittenger, D. J. | 2005 | Cautionary comments regarding the Myers-Briggs Type Indicator | Consulting Psychology Journal, 57
+mischel-1968 | book | Mischel, W. | 1968 | Personality and Assessment | Wiley
+fleeson-2001 | paper | Fleeson, W. | 2001 | Toward a structure- and process-integrated view of personality: Traits as density distributions of states | Journal of Personality and Social Psychology, 80
+salovey-mayer-1990 | paper | Salovey, P. & Mayer, J. D. | 1990 | Emotional intelligence | Imagination, Cognition and Personality, 9
+joseph-newman-2010 | review | Joseph, D. L. & Newman, D. A. | 2010 | Emotional intelligence: An integrative meta-analysis and cascading model | Journal of Applied Psychology, 95
+decety-jackson-2004 | review | Decety, J. & Jackson, P. L. | 2004 | The functional architecture of human empathy | Behavioral and Cognitive Neuroscience Reviews, 3
+bloom-2016 | book | Bloom, P. | 2016 | Against Empathy: The Case for Rational Compassion | Ecco
+rescorla-1988 | review | Rescorla, R. A. | 1988 | Pavlovian conditioning: It's not what you think it is | American Psychologist, 43
+skinner-1953 | book | Skinner, B. F. | 1953 | Science and Human Behavior | Macmillan
+eurich-2017 | book | Eurich, T. | 2017 | Insight | Crown Business
+vazire-2010 | paper | Vazire, S. | 2010 | Who knows what about a person? The self-other knowledge asymmetry (SOKA) model | Journal of Personality and Social Psychology, 98
+wilson-dunn-2004 | review | Wilson, T. D. & Dunn, E. W. | 2004 | Self-knowledge: Its limits, value, and potential for improvement | Annual Review of Psychology, 55
+dweck-2006 | book | Dweck, C. S. | 2006 | Mindset: The New Psychology of Success | Random House
+yeager-2019 | paper | Yeager, D. S. et al. | 2019 | A national experiment reveals where a growth mindset improves achievement | Nature, 573
+sisk-2018 | review | Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L. & Macnamara, B. N. | 2018 | To what extent and under which circumstances are growth mind-sets important to academic achievement? | Psychological Science, 29
+neff-2003 | paper | Neff, K. D. | 2003 | Self-compassion: An alternative conceptualization of a healthy attitude toward oneself | Self and Identity, 2
+maslow-1943 | paper | Maslow, A. H. | 1943 | A theory of human motivation | Psychological Review, 50
+tay-diener-2011 | paper | Tay, L. & Diener, E. | 2011 | Needs and subjective well-being around the world | Journal of Personality and Social Psychology, 101
+polderman-2015 | review | Polderman, T. J. C. et al. | 2015 | Meta-analysis of the heritability of human traits based on fifty years of twin studies | Nature Genetics, 47
+henrich-2010 | review | Henrich, J., Heine, S. J. & Norenzayan, A. | 2010 | The weirdest people in the world? | Behavioral and Brain Sciences, 33
+forer-1949 | paper | Forer, B. R. | 1949 | The fallacy of personal validation: A classroom demonstration of gullibility | Journal of Abnormal and Social Psychology, 44
+mischel-1989 | paper | Mischel, W., Shoda, Y. & Rodriguez, M. L. | 1989 | Delay of gratification in children | Science, 244
+watts-2018 | paper | Watts, T. W., Duncan, G. J. & Quan, H. | 2018 | Revisiting the marshmallow test: A conceptual replication | Psychological Science, 29
+lilienfeld-2010 | book | Lilienfeld, S. O., Lynn, S. J., Ruscio, J. & Beyerstein, B. L. | 2010 | 50 Great Myths of Popular Psychology | Wiley-Blackwell
+sapolsky-2017 | book | Sapolsky, R. M. | 2017 | Behave: The Biology of Humans at Our Best and Worst | Penguin Press
+hopwood-wright-2012 | review | Hopwood, C. J. & Wright, A. G. C. | 2012 | A comparison of passive-aggressive and negativistic personality disorders | Journal of Personality Assessment, 94
+guth-1982 | paper | Güth, W., Schmittberger, R. & Schwarze, B. | 1982 | An experimental analysis of ultimatum bargaining | Journal of Economic Behavior & Organization, 3
+axelrod-1984 | book | Axelrod, R. | 1984 | The Evolution of Cooperation | Basic Books
+glanzer-cunitz-1966 | paper | Glanzer, M. & Cunitz, A. R. | 1966 | Two storage mechanisms in free recall | Journal of Verbal Learning and Verbal Behavior, 5
+vaidis-2024 | paper | Vaidis, D. C. et al. | 2024 | A multilab replication of the induced-compliance paradigm of cognitive dissonance | Advances in Methods and Practices in Psychological Science, 7

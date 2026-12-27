@@ -7,7 +7,7 @@ const app = JSON.parse(readFileSync('native/apps.json', 'utf8')).find(a => a.id 
 if (!app) throw new Error(`Unknown app "${id}". See native/apps.json`);
 rmSync('www', { recursive: true, force: true });
 if (existsSync(`apps/${id}/next.config.mjs`)) {
-  // Next.js static-export apps (Chromora) are built first; the exported site is what gets bundled (served from the app root, no base path).
+  // Next.js static-export apps (Chromora, Penumbra) are built first; the exported site is what gets bundled (served from the app root, no base path).
   const env = { ...process.env, NEXT_PUBLIC_BASE_PATH: '' };
   execSync('npm ci --no-audit --no-fund && npm run build', { cwd: `apps/${id}`, stdio: 'inherit', env });
   cpSync(`apps/${id}/out`, 'www', { recursive: true });
