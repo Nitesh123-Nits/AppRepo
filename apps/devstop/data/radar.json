@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-24T06:31:16.060Z",
- "newThisRun": 31,
+ "generatedAt": "2026-12-28T07:16:29.722Z",
+ "newThisRun": 20,
  "sources": {
   "netflix": {
    "name": "Netflix",
@@ -28,7 +28,7 @@
    "feed": "https://shopify.engineering/blog.atom",
    "ok": true,
    "fetched": 447,
-   "newStories": 1
+   "newStories": 0
   },
   "stripe": {
    "name": "Stripe",
@@ -42,21 +42,21 @@
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 7
+   "newStories": 2
   },
   "meta": {
    "name": "Meta",
    "feed": "https://engineering.fb.com/feed/",
    "ok": true,
    "fetched": 9,
-   "newStories": 2
+   "newStories": 1
   },
   "linkedin": {
    "name": "LinkedIn",
    "feed": "https://www.linkedin.com/blog/engineering (listing page)",
    "ok": true,
    "fetched": 12,
-   "newStories": 1
+   "newStories": 0
   },
   "slack": {
    "name": "Slack",
@@ -98,7 +98,7 @@
    "feed": "https://www.allthingsdistributed.com/atom.xml + https://aws.amazon.com/blogs/architecture/feed/",
    "ok": true,
    "fetched": 30,
-   "newStories": 1
+   "newStories": 0
   },
   "figma": {
    "name": "Figma",
@@ -133,14 +133,14 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 1
+   "newStories": 0
   },
   "grab": {
    "name": "Grab",
    "feed": "https://engineering.grab.com/feed.xml",
    "ok": true,
    "fetched": 10,
-   "newStories": 5
+   "newStories": 4
   },
   "zalando": {
    "name": "Zalando",
@@ -252,7 +252,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "uLXN0dW4tdHVybi8",
@@ -291,6 +291,22 @@
    "addedAt": "2026-12-24"
   },
   {
+   "id": "ODk2OTc3MWNlNmE4",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Lyft’s ML infrastructure journey (aired Jan 18, 2024)",
+   "url": "https://eng.lyft.com/from-bandits-to-production-lessons-from-lyfts-ml-infrastructure-journey-8969771ce6a8",
+   "date": "2026-12-22",
+   "excerpt": "Software engineers Konstantin Gizdarski and Jonas Timmermann explain how Lyft takes reinforcement learning from idea to production. Advanced techniques like reinforcement learning and contextual bandits sound great in a paper. Making them work in a live business is a different problem. Konstantin and Jonas talked through how Lyft does it with hosts Ben Wilson and Michael Berk. 🎧 Listen to the episode on Adventures…",
+   "categories": [
+    "Infrastructure",
+    "AI / ML"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-28"
+  },
+  {
    "id": "9ub21vdXMtd2FmLw",
    "company": "Cloudflare",
    "companyId": "cloudflare",
@@ -321,7 +337,23 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "wZDBkZmUyMzA0MjI",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "How Lyft ships its ETA models (aired May 9, 2024)",
+   "url": "https://eng.lyft.com/what-it-takes-to-ship-eta-models-that-30-lyft-services-depend-on-0d0dfe230422",
+   "date": "2026-12-22",
+   "excerpt": "Deeksha Goyal and Michael Sun explain what it takes to change the arrival-time predictions that pricing, matching and riders all rely on. Every Lyft ride starts with an ETA. Pricing, driver matching and the arrival time riders see all depend on it, so a model change has to be accurate and reliable before it ships. Deeksha and Michael talked through how the team gets there with hosts Michael Berk and Ben Wilson. 🎧…",
+   "categories": [
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-28"
   },
   {
    "id": "RlLWxpbWl0aW5nLw",
@@ -374,22 +406,6 @@
    "addedAt": "2026-12-24"
   },
   {
-   "id": "UyMTkyMmFiN2M1Nw",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Every minute counts: inside Lyft’s real-time ML feature pipeline",
-   "url": "https://eng.lyft.com/how-lyft-builds-ml-features-in-real-time-rakesh-kumar-on-mlops-community-521922ab7c57",
-   "date": "2026-12-21",
-   "excerpt": "Senior Staff Software Engineer Rakesh Kumar walks through how Lyft keeps marketplace data fresh to the minute for its ML models. Pricing, ETAs and matching all depend on what is happening in the marketplace right now. Data that is even a few minutes old can lead to worse decisions. Rakesh walked through how Lyft keeps up with host Demetrios Brinkmann. 🎧 Listen to the episode on MLOps Community (aired Jul 25, 2025)…",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-21"
-  },
-  {
    "id": "0aG9yaXphdGlvbi8",
    "company": "Uber",
    "companyId": "uber",
@@ -436,7 +452,23 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "UyMTkyMmFiN2M1Nw",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Every minute counts: inside Lyft’s real-time ML feature pipeline",
+   "url": "https://eng.lyft.com/how-lyft-builds-ml-features-in-real-time-rakesh-kumar-on-mlops-community-521922ab7c57",
+   "date": "2026-12-21",
+   "excerpt": "Senior Staff Software Engineer Rakesh Kumar walks through how Lyft keeps marketplace data fresh to the minute for its ML models. Pricing, ETAs and matching all depend on what is happening in the marketplace right now. Data that is even a few minutes old can lead to worse decisions. Rakesh walked through how Lyft keeps up with host Demetrios Brinkmann. 🎧 Listen to the episode on MLOps Community (aired Jul 25, 2025)…",
+   "categories": [
+    "Scaling",
+    "AI / ML"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-21"
   },
   {
    "id": "3OWZmYTUyMzk3MDk",
@@ -483,7 +515,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "cnBraS1vdXRhZ2Uv",
@@ -682,22 +714,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-24"
-  },
-  {
-   "id": "YWM2YTFhYTIyMWI3",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "The Long Way Back to Industry",
-   "url": "https://eng.lyft.com/the-long-way-back-to-industry-ac6a1aa221b7",
-   "date": "2026-12-16",
-   "excerpt": "Most career stories move in one direction. Someone finishes school, enters the workforce, and discovers what the “real world” is like. Mine took a longer route, following Joseph Campbell’s hero’s journey : leaving the ordinary world, crossing into the unknown, enduring six years of trials disguised as graduate education, and eventually returning to where I began, older and wiser. My ordinary world was industry. I…",
-   "categories": [
-    "Scaling"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "A5YTgzNWQ2MzM1YQ",
@@ -733,7 +750,7 @@
    ],
    "score": 6,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "bWEtcGxhdGZvcm0v",
@@ -787,23 +804,6 @@
    "addedAt": "2026-12-14"
   },
   {
-   "id": "3NWZmOWYxMzYwMjQ",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Meet the Builder: Introducing the Applied Scientist Role at Lyft Data Science",
-   "url": "https://eng.lyft.com/meet-the-builder-introducing-the-applied-scientist-role-at-lyft-data-science-75ff9f136024",
-   "date": "2026-12-14",
-   "excerpt": "Written by Maria Rice and Hao Yi Ong If you’ve read our earlier post on interviewing with Lyft Data Science , you know scientists at Lyft have traditionally fallen into two archetypes: Decisions and Algorithms. Today we’re excited to introduce a third member of the family: the Applied Scientist ! This post covers what the role is, how it differs from our other tracks, and what to expect if you decide to interview…",
-   "categories": [
-    "New System",
-    "Architecture",
-    "AI / ML"
-   ],
-   "score": 5,
-   "summary": null,
-   "addedAt": "2026-12-24"
-  },
-  {
    "id": "5LWRpc2NvdmVyeS8",
    "company": "Meta",
    "companyId": "meta",
@@ -817,7 +817,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "2aWJlLWNvZGluZy8",
@@ -985,7 +985,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "seXRpY3MtYWdlbnQ",
@@ -1002,7 +1002,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "UtcnVtLXphcmF6Lw",
@@ -1035,7 +1035,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "uZWVyaW5nL3J1c3Q",
@@ -1103,7 +1103,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "MWQ1ODhiNzcyZjFl",
@@ -1120,7 +1120,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "cmQtdGhlLWNvc3Qv",
@@ -1153,7 +1153,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "bW9yeS1zZWFyY2gv",
@@ -1201,7 +1201,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "VhbnR1bS1sZWFwLw",
@@ -1364,7 +1364,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "VyaW5nL3dlYm1jcA",
@@ -1480,7 +1480,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -1528,7 +1528,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
   },
   {
    "id": "pb24tYmxvZ3Bvc3Q",
@@ -1677,22 +1677,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "YjZhNDYxZTE2ZjJh",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Smooth Cruiser at Lyft: Built for Safety and Transparency",
-   "url": "https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a",
-   "date": "2026-11-17",
-   "excerpt": "At Lyft, we want to ensure everyone on the Lyft platform is supported by smart, fair tools to improve their experience. This is the guiding principle behind Smooth Cruiser, our feature that provides Drivers with insights into their driving behavior. For a tool like this to truly help Drivers make informed decisions for themselves, it must excel in two areas: real-world scoring and increased transparency into how…",
-   "categories": [
-    "New System",
-    "Architecture"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "vc3MtZGV2aWNlcy8",
    "company": "GitHub",
    "companyId": "github",
@@ -1722,7 +1706,22 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-24"
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "YjZhNDYxZTE2ZjJh",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Smooth Cruiser at Lyft: Built for Safety and Transparency",
+   "url": "https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a",
+   "date": "2026-11-17",
+   "excerpt": "At Lyft, we want to ensure everyone on the Lyft platform is supported by smart, fair tools to improve their experience. This is the guiding principle behind Smooth Cruiser, our feature that provides Drivers with insights into their driving behavior. For a tool like this to truly help Drivers make informed decisions for themselves, it must excel in two areas: real-world scoring and increased transparency into how…",
+   "categories": [
+    "Architecture"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-02"
   },
   {
    "id": "haS10cmFpbmluZy8",
@@ -1832,10 +1831,9 @@
    "date": "2026-11-12",
    "excerpt": "Skyler Zheng | Software Engineer II; Chris Moradi | Staff Data Scientist; Lu Liu | Staff Software Engineer; Aman Gairola | Manager II; Michael Chau | Manager II The Compliance Problem Compliance means following the right steps at the right time Pinterest’s Analytics Agent helps teams answer questions such as “How did query latency for the ads reporting pipeline change last week?” It searches the company’s data…",
    "categories": [
-    "Scaling",
-    "Architecture"
+    "Scaling"
    ],
-   "score": 3,
+   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1874,21 +1872,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "dmUtZGlzY292ZXJ5",
-   "company": "Shopify",
-   "companyId": "shopify",
-   "title": "Shopify’s generative discovery model",
-   "url": "https://shopify.engineering/generative-discovery",
-   "date": "2026-11-11",
-   "excerpt": "How we train and serve a shared generative model for personalized search and recommendation at Shopify",
-   "categories": [
-    "Scaling"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-24"
-  },
-  {
    "id": "aW5nLXF1ZXBheGEv",
    "company": "Cloudflare",
    "companyId": "cloudflare",
@@ -1901,24 +1884,6 @@
     "Architecture"
    ],
    "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "YzY5ZGRkYWRiMTE1",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
-   "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115",
-   "date": "2026-11-10",
-   "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated feature development, but it raises the stakes for the one phase that cannot be rushed: ensuring the highest standards of reliability and correctness in critical payment systems.…",
-   "categories": [
-    "New System",
-    "Scaling",
-    "Streaming",
-    "Infrastructure"
-   ],
-   "score": 9,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1940,24 +1905,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "3OGRkMzU0ZjQ3MmI",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
-   "url": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
-   "date": "2026-11-10",
-   "excerpt": "Durable workflows, running inside your service with no separate orchestration cluster. By : Ricardo Gamba , Andriy Sergiyenko Skipper , an embedded workflow engine used in production by teams all across Airbnb, is now available to the open source community. Skipper lets you express multi-step business processes as Java or Kotlin classes, persist their progress, and recover from crashes and transient failures. It…",
-   "categories": [
-    "New System",
-    "Database",
-    "Infrastructure",
-    "Architecture"
-   ],
-   "score": 7,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "tYXBwLXJlYnVpbGQ",
    "company": "Shopify",
    "companyId": "shopify",
@@ -1970,6 +1917,39 @@
     "Architecture"
    ],
    "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "YzY5ZGRkYWRiMTE1",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
+   "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115",
+   "date": "2026-11-10",
+   "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated feature development, but it raises the stakes for the one phase that cannot be rushed: ensuring the highest standards of reliability and correctness in critical payment systems.…",
+   "categories": [
+    "Scaling",
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "3OGRkMzU0ZjQ3MmI",
+   "company": "Airbnb",
+   "companyId": "airbnb",
+   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
+   "url": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
+   "date": "2026-11-10",
+   "excerpt": "Durable workflows, running inside your service with no separate orchestration cluster. By : Ricardo Gamba , Andriy Sergiyenko Skipper , an embedded workflow engine used in production by teams all across Airbnb, is now available to the open source community. Skipper lets you express multi-step business processes as Java or Kotlin classes, persist their progress, and recover from crashes and transient failures. It…",
+   "categories": [
+    "New System",
+    "Infrastructure"
+   ],
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
