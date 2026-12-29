@@ -15,9 +15,17 @@ header{background:var(--yellow);color:var(--dark);display:flex;justify-content:s
 header a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .brand{font-size:23px}
 /* Each book has its own colour: --b background, --o text. */
-.law{--b:var(--yellow);--o:var(--dark)}.war{--b:var(--red);--o:#fff}.charm{--b:#f6a9c0;--o:var(--dark)}.friends{--b:var(--blue);--o:#fff}.calm{--b:#bfe3f2;--o:var(--dark)}
+.law{--b:var(--yellow);--o:var(--dark)}.war{--b:var(--red);--o:#fff}.charm{--b:#f6a9c0;--o:var(--dark)}.friends{--b:var(--blue);--o:#fff}.calm{--b:#bfe3f2;--o:var(--dark)}.niti{--b:#f58a2c;--o:var(--dark)}.prince{--b:#56267f;--o:#fff}
 .intro{background:var(--yellow);color:var(--dark);padding:12px max(16px,calc((100vw - 1100px)/2)) 30px}
 .intro h1{font-size:clamp(29px,5vw,46px);max-width:20ch}
+.intro.dark{background:var(--dark);color:#fff;padding-top:22px}.intro p{margin:0 0 6px}.intro p a{color:inherit;display:inline-block;padding:6px 0}
+.facing{background:var(--dark);color:#fff;text-decoration:none;display:block;padding:18px max(16px,calc((100vw - 1100px)/2))}
+.facing b{display:block;font:400 25px/1.2 Glyphic,Georgia,serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;margin-bottom:4px}
+.list.plain a{grid-template-columns:1fr}
+.picks{display:grid;gap:12px;margin-top:12px}
+.picks a{background:var(--b);color:var(--o);text-decoration:none;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:12px}
+.picks svg{width:72px;background:#fff;color:var(--dark)}.picks b{display:block;font-size:20px;line-height:1.25}.picks small{display:block;font-size:15px}
+article .help{border:3px solid var(--red);padding:12px 14px;margin-top:18px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,34%)),1fr));gap:16px;margin-top:20px}
 .book{background:var(--b);color:var(--o);text-decoration:none;padding:16px 18px 18px;display:flex;flex-direction:column}
 .book.law{grid-column:1/-1}
@@ -33,7 +41,8 @@ header a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-i
 .board{display:grid;grid-template-columns:repeat(var(--cols),1fr);border:3px solid var(--dark);align-self:center}
 .board a{aspect-ratio:1;display:block;color:var(--dark);background:#fff}
 .board .dk{background:#eceae2}
-.board.law{--cols:8}.board.war{--cols:4}.board.charm{--cols:6}.board.friends{--cols:6}.board.calm{--cols:7}
+.board.law{--cols:8}.board.war{--cols:4}.board.charm{--cols:6}.board.friends{--cols:6}.board.calm{--cols:7}.board.niti{--cols:5}.board.prince{--cols:8}
+.board.niti a:first-child,.board.prince a:first-child{grid-area:span 2/span 2}.board.prince a:last-child{grid-area:3/7/5/9}
 .board.war a:first-child{grid-area:span 2/span 2}
 .board.war{max-width:440px;width:100%;justify-self:center}
 .board svg{display:block;width:100%;height:100%}
