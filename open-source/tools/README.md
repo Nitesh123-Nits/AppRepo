@@ -23,4 +23,5 @@ Check that the test class passes on the untouched code first, apart from the new
 
 - New issues in popular Java projects are often claimed within a day. Comparing code with its docs, or with a sibling implementation, finds bugs nobody has reported.
 - GitHub's `-linked:pr` search filter misses many linked PRs. Search the issue number and the class name in all issues and PRs, open and closed, before writing code.
-- Already covered upstream, do not submit: Resilience4j `drainPermissions` (#2553), Hedge checked failures (#2571), TimeLimiter timeout task (#2614), Dubbo `LRU2Cache.put` (#16500), OpenTelemetry Java view attribute advice (#7134).
+- Already covered upstream, do not submit: Resilience4j `drainPermissions` (#2553), Hedge checked failures (#2571), TimeLimiter timeout task (#2614), `HedgeConfig.ofDefaults` (#2487), `HedgeConfig.from` propagators (#2539), `SemaphoreBasedRateLimiter` refresh (#2489, #2504), Dubbo `LRU2Cache.put` (#16500), OpenTelemetry Java view attribute advice (#7134).
+- Resilience4j had about 100 open pull requests on 2026-12-30, covering most known bugs. Read the titles of the open ones first.

@@ -1,0 +1,70 @@
+From 2479e4753e88ff76cc776a40c9225a24cdb05af8 Mon Sep 17 00:00:00 2001
+From: Nitesh Kumar Sah <sahnitesh54@gmail.com>
+Date: Wed, 30 Dec 2026 01:52:52 +0530
+Subject: [PATCH] Issue #2189: Fixed ConcurrentModificationException when
+ streaming buffered events
+
+ConcurrentCircularFifoBuffer.toStream() streamed over the fail-fast iterator
+of its queue, so adding an element while the stream was consumed threw a
+ConcurrentModificationException. CircularEventConsumer.getBufferedEventsStream()
+exposes this to users. Stream over a snapshot instead, as toList() does.
+---
+ .../circularbuffer/CircularFifoBuffer.java        |  3 ++-
+ .../ConcurrentCircularFifoBuffer.java             |  2 +-
+ .../circularbuffer/CircularFifoBufferTest.java    | 15 +++++++++++++++
+ 3 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/resilience4j-circularbuffer/src/main/java/io/github/resilience4j/circularbuffer/CircularFifoBuffer.java b/resilience4j-circularbuffer/src/main/java/io/github/resilience4j/circularbuffer/CircularFifoBuffer.java
+index 353c800..659b2f2 100644
+--- a/resilience4j-circularbuffer/src/main/java/io/github/resilience4j/circularbuffer/CircularFifoBuffer.java
++++ b/resilience4j-circularbuffer/src/main/java/io/github/resilience4j/circularbuffer/CircularFifoBuffer.java
+@@ -58,7 +58,8 @@ public interface CircularFifoBuffer<T> {
+     List<T> toList();
+ 
+     /**
+-     * Returns a stream of the elements in this {@link CircularFifoBuffer}.
++     * Returns a stream of the elements in this {@link CircularFifoBuffer}. The stream is backed by
++     * a snapshot, so later changes to the buffer do not affect it.
+      *
+      * @return a stream of the elements in this {@link CircularFifoBuffer}
+      */
+diff --git a/resilience4j-circularbuffer/src/main/java/io/github/resilience4j/circularbuffer/ConcurrentCircularFifoBuffer.java b/resilience4j-circularbuffer/src/main/java/io/github/resilience4j/circularbuffer/ConcurrentCircularFifoBuffer.java
+index 36cad30..718fd82 100644
+--- a/resilience4j-circularbuffer/src/main/java/io/github/resilience4j/circularbuffer/ConcurrentCircularFifoBuffer.java
++++ b/resilience4j-circularbuffer/src/main/java/io/github/resilience4j/circularbuffer/ConcurrentCircularFifoBuffer.java
+@@ -79,7 +79,7 @@ public class ConcurrentCircularFifoBuffer<T> implements CircularFifoBuffer<T> {
+      */
+     @Override
+     public Stream<T> toStream() {
+-        return queue.stream();
++        return toList().stream();
+     }
+ 
+     /**
+diff --git a/resilience4j-circularbuffer/src/test/java/io/github/resilience4j/circularbuffer/CircularFifoBufferTest.java b/resilience4j-circularbuffer/src/test/java/io/github/resilience4j/circularbuffer/CircularFifoBufferTest.java
+index 37e647c..6eafc05 100644
+--- a/resilience4j-circularbuffer/src/test/java/io/github/resilience4j/circularbuffer/CircularFifoBufferTest.java
++++ b/resilience4j-circularbuffer/src/test/java/io/github/resilience4j/circularbuffer/CircularFifoBufferTest.java
+@@ -76,4 +76,19 @@ class CircularFifoBufferTest {
+         assertThat(exceptionBuffer.take().get()).isInstanceOf(IOException.class);
+         assertThat(exceptionBuffer.take()).isEmpty();
+     }
++
++    @Test
++    void shouldStreamSnapshotWhenElementsAreAddedWhileStreaming() {
++        CircularFifoBuffer<Integer> buffer = new ConcurrentCircularFifoBuffer<>(3);
++        buffer.add(1);
++        buffer.add(2);
++        buffer.add(3);
++
++        List<Integer> streamed = buffer.toStream()
++            .peek(element -> buffer.add(element + 3))
++            .toList();
++
++        assertThat(streamed).containsExactly(1, 2, 3);
++        assertThat(buffer.toList()).containsExactly(4, 5, 6);
++    }
+ }
+-- 
+2.43.0
+
