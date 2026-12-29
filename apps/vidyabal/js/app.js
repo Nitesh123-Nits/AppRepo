@@ -28,7 +28,8 @@
   function home() {
     const last = find(get("vidyabal.last") || "");
     main.innerHTML = `<section class="intro"><h1>Great books on power and people, one short chapter at a time</h1>
-      ${last ? `<a class="btn" href="${url(last)}">Continue: ${esc(last.t)}</a>` : ""}</section>${searchHTML}`;
+      ${last ? `<a class="btn" href="${url(last)}">Continue: ${esc(last.t)}</a>` : ""}</section>
+      <a class="facing" href="#facing"><b>What are you facing?</b><span>Pick a situation and get the chapters that help.</span></a>${searchHTML}`;
     searchable(books.flatMap(b => b.chapters), "Search all books", `<div class="shelf">${books.map(b => `<a class="book ${b.key}" href="#${b.key}">
       <span class="strip">${b.chapters.slice(0, 5).map(c => C.fig(C.figOf(c))).join("")}</span>
       <h2>${esc(b.title)}</h2><p>${esc(b.author)}</p><p class="n">${count(b)}</p></a>`).join("")}</div>`, true);
@@ -51,13 +52,27 @@
     const link = (x, s) => x ? `<a href="${url(x)}"><small>${s}</small>${esc(x.t)}</a>` : "";
     main.innerHTML = `<div class="top ${c.v}"><div><div><p><a href="#${b.key}">${esc(b.title)}</a><br>Chapter ${c.n} of ${total}${c.o ? `: ${esc(c.o)}` : ""}</p><h1>${esc(c.t)}</h1><p class="tag">${C.verdicts[c.v]}</p></div>${C.fig(C.figOf(c), c.cap)}</div></div>
       <article><p class="lead">${esc(c.idea)}</p>
-      ${c.qt ? `<blockquote>\u201c${esc(c.qt)}\u201d</blockquote>` : ""}
+      ${c.qt ? `<blockquote>\u201c${/^[a-z]/.test(c.qt) ? "\u2026" : ""}${esc(c.qt)}\u201d</blockquote>` : ""}
       ${c.why ? `<p class="why">${esc(c.why)}</p>` : ""}
       <h2>${esc(c.ex[0])}</h2><p>${esc(c.ex[1])}</p>
       <h2>How to use it</h2><ul>${c.use.map(u => `<li>${esc(u)}</li>`).join("")}</ul>
       ${c.back ? `<h2>When it backfires</h2><p>${esc(c.back)}</p><h2>Protect yourself</h2>` : "<h2>Take care</h2>"}<p>${esc(c.guard)}</p>
       <nav aria-label="Chapters">${link(b.chapters[c.n - 2], "Previous")}${link(b.chapters[c.n], "Next") || `<a href="#${b.key}"><small>Finished</small>Back to the book</a>`}</nav></article>`;
     document.title = `${c.t} | Vidyabal`;
+  }
+
+  function facing() {
+    main.innerHTML = `<section class="intro dark"><h1>What are you facing?</h1></section><div class="wrap"><ul class="list plain">${VB.situations.map((s, i) => `<li><a href="#facing-${i + 1}"><b>${esc(s.t)}</b></a></li>`).join("")}</ul></div>`;
+    document.title = "What are you facing? | Vidyabal";
+  }
+
+  function situation(s) {
+    main.innerHTML = `<section class="intro dark"><p><a href="#facing">All situations</a></p><h1>${esc(s.t)}</h1></section><article><p class="lead">${esc(s.tip)}</p>
+      ${s.help ? `<p class="help">${esc(s.help)}</p>` : ""}<h2>Read these</h2><div class="picks">${s.picks.map(([id, why]) => {
+        const c = find(id);
+        return `<a class="${c.book.key}" href="${url(c)}">${C.fig(C.figOf(c))}<span><b>${esc(why)}</b>${esc(c.t)}<small>${esc(c.book.title)}, chapter ${c.n}</small></span></a>`;
+      }).join("")}</div></article>`;
+    document.title = `${s.t} | Vidyabal`;
   }
 
   function about() {
@@ -76,8 +91,8 @@
     return b && b.chapters[m[2] - 1];
   }
   function route(first) {
-    const h = location.hash.slice(1), c = find(h), b = books.find(x => x.key === h);
-    if (c) chapter(c); else if (b) bookPage(b); else if (h === "about") about(); else home();
+    const h = location.hash.slice(1), c = find(h), b = books.find(x => x.key === h), f = /^facing-(\d+)$/.exec(h), s = f && VB.situations[f[1] - 1];
+    if (c) chapter(c); else if (b) bookPage(b); else if (s) situation(s); else if (h.startsWith("facing")) facing(); else if (h === "about") about(); else home();
     if (first !== true) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
   }
   addEventListener("hashchange", route);
