@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <title>Nikhar: photo enhancer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Make small, blurry or noisy photos sharp and larger. Nikhar runs on your device, so your photos are never uploaded.">
+  <meta name="theme-color" content="#767676">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="home">
+  <section class="stage" id="stage" aria-label="Before and after">
+    <canvas id="view"></canvas>
+    <span class="tag before" id="tagBefore">Before</span><span class="tag after" id="tagAfter">After</span>
+    <div class="split" id="split"><input type="range" id="splitRange" min="0" max="100" step="0.5" value="50" aria-label="Compare before and after"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></i></div>
+    <div class="zoom" id="zoom"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomFit">Fit</button><button id="zoomIn" aria-label="Zoom in">+</button></div>
+    <p class="drop" aria-hidden="true">Drop the photo to enhance it</p>
+  </section>
+
+  <main class="panel" id="panel" tabindex="-1">
+    <div class="home">
+      <p class="brand">Nikhar</p>
+      <h1><span>Small, blurry photo in.</span> <span>Large, clear photo out.</span></h1>
+      <div class="row"><button class="go pick">Choose a photo</button><button class="alt" id="snap">Take a photo</button></div>
+      <button class="link" id="resume" hidden>Go back to your photo</button>
+      <p class="note">Everything happens on your device. Your photos are never uploaded. <span class="desk">You can also paste a photo or drop it anywhere.</span></p>
+    </div>
+
+    <div class="work">
+      <div class="status" id="status">
+        <p id="headline" role="status"></p><p id="sub"></p>
+        <div class="bar" id="bar" role="progressbar" aria-label="Enhancing" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      </div>
+      <div class="row busy"><button class="alt" id="cancel">Cancel</button></div>
+      <div class="row done"><button class="go" id="save">Save photo</button><button class="alt" id="share" hidden>Share</button><button class="alt pick">New photo</button></div>
+      <div class="row redo"><button class="go" id="redo">Enhance again</button><button class="alt" id="undo">Keep this result</button></div>
+
+      <fieldset class="done tune"><legend>Finishing touches</legend>
+        <label class="check"><input type="checkbox" id="light"><span>Auto light</span></label>
+        <label class="slide"><span>Sharpness</span><input type="range" id="sharp" min="0" max="100" value="0"><output>0</output></label>
+        <label class="slide"><span>Colour</span><input type="range" id="colour" min="-100" max="100" value="0"><output>0</output></label>
+      </fieldset>
+
+      <fieldset class="opts"><legend>Size</legend><div class="seg" id="scale"></div></fieldset>
+      <fieldset class="opts"><legend>Clean-up</legend><div class="seg" id="look">
+        <label><input type="radio" name="look" value="natural"><span>Natural<small>keeps texture</small></span></label>
+        <label><input type="radio" name="look" value="strong"><span>Strong<small>for noisy photos</small></span></label></div></fieldset>
+      <fieldset class="opts" id="speedSet"><legend>Speed</legend><div class="seg" id="speed">
+        <label><input type="radio" name="speed" value="best"><span>Best detail<small>slower</small></span></label>
+        <label><input type="radio" name="speed" value="fast"><span>Faster<small>good for soft photos</small></span></label></div></fieldset>
+      <fieldset class="done"><legend>Save as</legend><div class="seg" id="format">
+        <label><input type="radio" name="format" value="jpg"><span>JPEG<small>smaller file</small></span></label>
+        <label><input type="radio" name="format" value="png"><span>PNG<small>no quality loss</small></span></label></div></fieldset>
+      <p class="note">Fine detail is the model's best guess, not recovered fact. Don't rely on it to read a number plate or identify a face.</p>
+    </div>
+  </main>
+
+  <input type="file" id="file" accept="image/*" hidden>
+  <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+  <div id="toast" role="status"></div>
+  <noscript><p>Nikhar needs JavaScript.</p></noscript>
+  <script src="js/core.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+name: Nikhar tests
+
+# Unit tests, a browser test with the real model, and the Android app enhancing and saving a photo on an emulator.
+on:
+  push:
+    paths: ['apps/nikhar/**', 'native/android/nikhar/**', '.github/workflows/nikhar-tests.yml']
+  pull_request:
+    paths: ['apps/nikhar/**', 'native/android/nikhar/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/nikhar/tests/*.test.js
+      - name: Browser test
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix apps/nikhar/tools && node apps/nikhar/tools/vendor.mjs
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          GPU=1 node apps/nikhar/tests/e2e.mjs shots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: nikhar-web, path: shots, retention-days: 7, if-no-files-found: ignore }
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { NIKHAR_X86: '1' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24', cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: bash scripts/build-mobile.sh android nikhar
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: node apps/nikhar/tests/android.mjs shots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: nikhar-android, path: shots, retention-days: 7, if-no-files-found: ignore }

@@ -1,0 +1,12 @@
+// ONNX Runtime (MIT) runs the model on several cores, several times faster than WebAssembly in the WebView.
+android {
+    defaultConfig {
+        // 64-bit ARM only, to keep the APK small: on older 32-bit phones the page falls back to WebAssembly.
+        // NIKHAR_X86 adds the emulator's processor type for the CI test
+        ndk { abiFilters(*(['arm64-v8a'] + (System.getenv('NIKHAR_X86') ? ['x86_64'] : []))) }
+    }
+}
+
+dependencies {
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.23.0'
+}

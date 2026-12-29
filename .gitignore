@@ -10,3 +10,4 @@ capacitor.config.json
 .env
 java/offer-ready/target/
 apps/nazar/js/vendor/
+apps/nikhar/js/vendor/
