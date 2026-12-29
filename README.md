@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Nazar · Nikhar · Engineer's bookshelf
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Nazar · Nikhar · Vidyabal · Engineer's bookshelf
 
-Twenty-five apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Twenty-six apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -32,6 +32,7 @@ A new release is published automatically on every push that changes an app.
 | 🌒 **Penumbra** | Psychology and dark psychology academy: 121 in-depth topics in 15 subjects (behaviour, manipulation, social psychology, influence, body language, brain, relationships and more), each with mechanisms, examples, myths, ethics, graded evidence and references, in quick and deep reading levels; 12 case studies; 12 interactive labs (bias challenges, decision experiments, memory and Stroop tests, conversation simulations, Big Five, quizzes, spaced learning cards); learning paths, search, bookmarks, progress. Optional Spring Boot + PostgreSQL server for accounts, sync and a content studio. [Details](apps/penumbra/README.md). Android + web |
 | 🧿 **Nazar** | Search by picture: photograph a place, plant, artwork or everyday product and get the closest matches from a prebuilt visual index, with a crop box, similar items, live Wikimedia pictures re-ranked against yours, and search by description. A CLIP model runs on the device, so pictures are never uploaded; pictures of people are refused. Works offline after the first search. [Details](apps/nazar/README.md). Android + web |
 | ✨ **Nikhar** | Photo enhancer: makes small, blurry, noisy or over-compressed photos cleaner and up to 4× larger with a Real-ESRGAN model that runs on the device, so photos are never uploaded. Before/after slider with zoom, Natural or Strong clean-up, auto light, sharpness, colour, JPEG/PNG. Works offline after the first use. [Details](apps/nikhar/README.md). Android + web |
+| 👑 **Vidyabal** | Famous books on power, explained chapter by chapter. First book: *The 48 Laws of Power* in 48 short original chapters, each with a drawing, an example, how to use it and how to protect yourself. Offline, no account. Android + web |
 | 📚 **Engineer's bookshelf** | Chapter-by-chapter study notes for 20 software engineering books: summary, concepts, examples, tested code, flow diagrams, takeaways, interview Q&A and revision points for 350 chapters, with search, bookmarks and progress. React + TypeScript web app, native Kotlin/Compose Android app, optional Spring Boot + PostgreSQL sync. [Details](apps/engineer-bookshelf/README.md). Android + web |
 
 ## 🔧 Open source contributions
@@ -61,6 +62,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/penumbra/
 - https://nitesh123-nits.github.io/AppRepo/nazar/
 - https://nitesh123-nits.github.io/AppRepo/nikhar/
+- https://nitesh123-nits.github.io/AppRepo/vidyabal/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).

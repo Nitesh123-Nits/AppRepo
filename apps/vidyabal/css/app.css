@@ -1,0 +1,53 @@
+/* Colours come from court playing cards: yellow, red, blue and black on white. */
+@font-face{font-family:Glyphic;src:url(../fonts/faculty-glyphic-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Alegreya Sans;src:url(../fonts/alegreya-sans-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Alegreya Sans;font-weight:700;src:url(../fonts/alegreya-sans-latin-700-normal.woff2);font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14162b);--ink:light-dark(#17182c,#f3f1ea);--soft:light-dark(#55566a,#b9b9c9);--line:light-dark(#d9d9e2,#363a5c);
+--yellow:#f7bd14;--red:#d3222f;--blue:#2347b5;--dark:#17182c;--link:light-dark(#2347b5,#a9bcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.brand{font-family:Glyphic,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+main:focus{outline:0}
+header{background:var(--yellow);color:var(--dark);display:flex;justify-content:space-between;align-items:center;padding:8px max(16px,calc((100vw - 1100px)/2));padding-top:max(8px,env(safe-area-inset-top))}
+header a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.brand{font-size:23px}
+.hero{background:var(--yellow);color:var(--dark);padding:16px max(16px,calc((100vw - 1100px)/2)) 36px;display:grid;gap:24px}
+.hero h1{font-size:clamp(34px,6vw,54px)}
+.hero p{margin:12px 0 0;max-width:46ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:0 22px;background:var(--dark);color:#fff;text-decoration:none;font-weight:700}
+.board{display:grid;grid-template-columns:repeat(8,1fr);border:3px solid var(--dark);align-self:center}
+.board a{aspect-ratio:1;display:block;color:var(--dark);background:#fff}
+.board .dk{background:#eceae2}
+.board svg{display:block;width:100%;height:100%}
+.board a:hover{background:var(--dark);color:#fff}
+.board .read{background:var(--red);color:#fff}
+@media(min-width:800px){.hero{grid-template-columns:1fr 1.15fr;gap:48px;padding-bottom:52px;align-items:center}}
+.wrap{max-width:1100px;margin:auto;padding:28px 16px 56px}
+input{width:100%;font:inherit;padding:11px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+.group{margin:32px 0 6px;font-size:25px}
+ul.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
+.list a{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.list a:hover b{text-decoration:underline}
+.list span{color:var(--soft)}
+.list i{font-style:normal;font-size:15px;color:var(--soft)}
+.top{background:var(--c);color:var(--on)}
+.top>div{max-width:760px;margin:auto;padding:22px 16px 26px;display:grid;grid-template-columns:1fr 128px;gap:18px;align-items:center}
+.top h1{font-size:clamp(29px,6vw,44px)}
+.top p{margin:0 0 8px}
+.top svg{width:100%;background:#fff;color:var(--dark)}
+.top .tag{margin:12px 0 0;font-weight:700}
+.fair{--c:var(--blue);--on:#fff}.care{--c:var(--yellow);--on:var(--dark)}.trap{--c:var(--red);--on:#fff}
+article{max-width:760px;margin:auto;padding:24px 16px 56px}
+article h2{font-size:23px;margin:30px 0 6px}
+article p{margin:0;max-width:66ch}
+.lead{font-size:22px;line-height:1.42}
+article .why{margin-top:14px}
+article li{margin:6px 0}article ul{margin:0;padding-left:22px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+nav a{border:2px solid var(--ink);color:inherit;text-decoration:none;padding:12px;line-height:1.25;min-height:64px}
+nav a:last-child{text-align:right;grid-column:2}
+nav small{display:block;font-size:15px;color:var(--soft)}
+@media(max-width:480px){.top>div{grid-template-columns:1fr 92px}}
