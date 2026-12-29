@@ -1,0 +1,19 @@
+name: Vidyabal tests
+
+# Content completeness, search and saved-progress tests for Vidyabal.
+on:
+  push:
+    paths: ['apps/vidyabal/**', '.github/workflows/vidyabal-tests.yml']
+  pull_request:
+    paths: ['apps/vidyabal/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/vidyabal/tests/*.test.js
+      - name: Scripts parse
+        run: for f in apps/vidyabal/js/*.js apps/vidyabal/js/books/*.js apps/vidyabal/sw.js; do node --check "$f"; done
