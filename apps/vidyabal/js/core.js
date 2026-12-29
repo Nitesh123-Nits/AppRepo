@@ -2,6 +2,8 @@
 globalThis.VBCore = {
   verdicts: { fair: "Use it freely", care: "Handle with care", trap: "Learn it to spot it" },
   esc: s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]),
+  /** Resolves a drawing: raw notation, "p13" for law 13's drawing, or a name in figs.js. */
+  figOf: c => /^p\d+$/.test(c.fig) ? VB.laws[c.fig.slice(1) - 1].fig : VB.figs[c.fig] || c.fig,
   /** "D 24 24 5;L M0 0H9" -> SVG markup. */
   fig(src, label) {
     const body = src.split(";").map(s => {
@@ -17,7 +19,7 @@ globalThis.VBCore = {
   search(chapters, q) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return chapters.filter(c => {
-      const text = [c.n, c.t, c.idea, ...c.ex, ...c.use].join(" ").toLowerCase();
+      const text = [c.n, c.t, c.o || "", c.idea, ...c.ex, ...c.use].join(" ").toLowerCase();
       return words.every(w => text.includes(w));
     });
   },

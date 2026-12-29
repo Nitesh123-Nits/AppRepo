@@ -1,6 +1,6 @@
 // Network first so updates arrive; cache as the offline fallback.
-const CACHE = "vidyabal-v1";
-const FILES = ["./", "index.html", "css/app.css", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "js/books/power-1.js", "js/books/power-2.js", "js/core.js", "js/app.js",
+const CACHE = "vidyabal-v2";
+const FILES = ["./", "index.html", "css/app.css", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "js/books/power-1.js", "js/books/power-2.js", "js/figs.js", "js/books/war.js", "js/books/charm.js", "js/books/friends.js", "js/books/calm.js", "js/core.js", "js/app.js",
   "fonts/faculty-glyphic-latin-400-normal.woff2", "fonts/alegreya-sans-latin-400-normal.woff2", "fonts/alegreya-sans-latin-700-normal.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("vidyabal-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

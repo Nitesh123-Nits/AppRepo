@@ -1,6 +1,6 @@
 const test = require("node:test"), assert = require("node:assert"), fs = require("node:fs"), path = require("node:path");
 const root = path.join(__dirname, "..");
-for (const f of ["books/power-1", "books/power-2", "core"]) require(path.join(root, "js", f + ".js"));
+for (const f of ["books/power-1", "books/power-2", "figs", "books/war", "books/charm", "books/friends", "books/calm", "core"]) require(path.join(root, "js", f + ".js"));
 const book = VB.books[0], C = VBCore;
 
 test("48 complete chapters in order", () => {
@@ -14,6 +14,17 @@ test("48 complete chapters in order", () => {
     for (const k of ["t", "cap", "idea", "why", "back", "guard"]) assert.ok(c[k], `chapter ${c.n} ${k}`);
     for (const s of c.fig.split(";")) assert.match(s, /^([DO] [\d.]+ [\d.]+ [\d.]+|[LHF] M.+)$/, `chapter ${c.n} drawing`);
   });
+});
+test("every book is complete", () => {
+  assert.deepEqual(VB.books.map(b => [b.key, b.chapters.length]), [["law", 48], ["war", 13], ["charm", 24], ["friends", 30], ["calm", 28]]);
+  for (const b of VB.books) {
+    assert.equal(new Set(b.chapters.map(c => c.t)).size, b.chapters.length, b.key + " titles");
+    b.chapters.forEach((c, i) => {
+      const at = `${b.key} ${i + 1}`;
+      assert.ok(C.verdicts[c.v] && b.groups[c.g] && c.idea && c.guard && c.ex.length === 2 && c.use.length === 3, at);
+      for (const s of C.figOf(c).split(";")) assert.match(s, /^([DO] [\d.]+ [\d.]+ [\d.]+|[LHF] M.+)$/, at + " drawing");
+    });
+  }
 });
 test("search needs every word", () => {
   assert.ok(C.search(book.chapters, "shivaji").some(c => c.n === 22));

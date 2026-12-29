@@ -194,8 +194,9 @@ VB.laws.push(
   guard: "Do not copy these laws as a script. Use them to read situations, then act as the person you want to be." }
 );
 VB.books.push({
-  id: "48-laws", title: "The 48 Laws of Power", author: "Robert Greene", year: 1998,
-  blurb: "A famous and controversial guide to how power is won, used and lost. Here is one short chapter for each law, with an example, how to use it fairly, and how to protect yourself when it is used on you.",
+  id: "48-laws", key: "law", title: "The 48 Laws of Power", author: "Robert Greene", year: 1998,
+  blurb: "How power is won, used and lost: one short chapter for each law, with an example from history and how to protect yourself.",
+  source: "Chapter numbers follow the 48 laws of the book.",
   groups: { people: "People and allies", speech: "Words and silence", reputation: "Reputation", strategy: "Strategy and timing", traps: "Traps and self-defence" },
   chapters: VB.laws
 });
