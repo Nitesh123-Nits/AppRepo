@@ -16,4 +16,4 @@ jobs:
         with: { node-version: '24' }
       - run: node --test apps/vidyabal/tests/*.test.js
       - name: Scripts parse
-        run: for f in apps/vidyabal/js/*.js apps/vidyabal/js/books/*.js apps/vidyabal/sw.js; do node --check "$f"; done
+        run: for f in apps/vidyabal/js/*.js apps/vidyabal/js/books/*.js apps/vidyabal/js/hi/*.js apps/vidyabal/sw.js; do node --check "$f"; done
