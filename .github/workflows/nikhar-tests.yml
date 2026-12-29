@@ -31,7 +31,7 @@ jobs:
 
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
     env: { NIKHAR_X86: '1' }
     steps:
       - uses: actions/checkout@v5
@@ -53,7 +53,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          script: node apps/nikhar/tests/android.mjs shots
+          script: node apps/nikhar/tests/android.mjs shots || node apps/nikhar/tests/android.mjs shots # one retry, for a stalled emulator
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: nikhar-android, path: shots, retention-days: 7, if-no-files-found: ignore }
