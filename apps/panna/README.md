@@ -53,4 +53,4 @@ npx serve apps/panna
 `node --test apps/panna/tests/*.test.js` for the logic. `tests/e2e.mjs` runs every job in a browser and reads the results back; `tests/android.mjs` does save, open-with and convert on an emulator (CI: `panna-tests.yml`).
 
 ## Credits
-pdf.js, tesseract.js, docx-preview, qpdf (Apache-2.0) · pdf-lib (`@cantoo/pdf-lib`), docx, markdown-it, Mermaid, JSZip, fontkit (MIT) · DOMPurify (Apache-2.0/MPL-2.0) · highlight.js (BSD-3-Clause) · mammoth (BSD-2-Clause). Fonts: OFL, see `fonts/OFL.txt`.
+pdf.js, tesseract.js, docx-preview, qpdf (Apache-2.0) · pdf-lib (`@cantoo/pdf-lib`), docx, markdown-it, Mermaid, JSZip, fontkit, core-js (MIT) · DOMPurify (Apache-2.0/MPL-2.0) · highlight.js (BSD-3-Clause) · mammoth (BSD-2-Clause). Fonts: OFL, see `fonts/OFL.txt`.

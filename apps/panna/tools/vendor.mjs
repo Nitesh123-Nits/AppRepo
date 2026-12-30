@@ -19,7 +19,10 @@ const bundles = {
 for (const [name, contents] of Object.entries(bundles))
   await build({ stdin: { contents, resolveDir: here }, bundle: true, minify: true, format: 'esm', target: ['chrome89', 'safari15'], define: { global: 'globalThis' }, outfile: `${out}${name}.js`, logLevel: 'error', legalComments: 'linked' });
 copyFileSync(nm + 'mermaid/dist/mermaid.min.js', out + 'mermaid.js');
-for (const f of ['pdf.min.mjs', 'pdf.worker.min.mjs']) copyFileSync(`${nm}pdfjs-dist/legacy/build/${f}`, `${out}pdfjs/${f.replace('.mjs', '.js')}`);
+// pdf.js needs newer JavaScript than some Android phones have (its "legacy" build too), so core-js fills the gaps in the page and in the worker.
+const abortAny = `AbortSignal.any||(AbortSignal.any=l=>{const c=new AbortController();for(const s of l){if(s.aborted){c.abort(s.reason);break}s.addEventListener("abort",()=>c.abort(s.reason),{once:true,signal:c.signal})}return c.signal});`;
+writeFileSync(out + 'pdfjs/compat.js', readFileSync(nm + 'core-js-bundle/minified.js', 'utf8').replace(/\n?\/\/# sourceMappingURL.*/, '') + '\n' + abortAny + `Blob.prototype.bytes||(Blob.prototype.bytes=async function(){return new Uint8Array(await this.arrayBuffer())});Response.prototype.bytes||(Response.prototype.bytes=async function(){return new Uint8Array(await this.arrayBuffer())});`);
+for (const f of ['pdf.min.mjs', 'pdf.worker.min.mjs']) writeFileSync(`${out}pdfjs/${f.replace('.mjs', '.js')}`, `import "./compat.js";\n` + readFileSync(`${nm}pdfjs-dist/legacy/build/${f}`, 'utf8'));
 for (const d of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) cpSync(`${nm}pdfjs-dist/${d}`, `${out}pdfjs/${d}`, { recursive: true });
 for (const f of ['qpdf.js', 'qpdf.wasm']) copyFileSync(`${nm}@neslinesli93/qpdf-wasm/dist/${f}`, out + f);
 copyFileSync(nm + 'tesseract.js/dist/worker.min.js', out + 'ocr/worker.js'); copyFileSync(nm + 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js', out + 'ocr/core.js');
