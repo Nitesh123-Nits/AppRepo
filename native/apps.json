@@ -24,5 +24,6 @@
   {"id": "penumbra", "name": "Penumbra", "file": "Penumbra", "appId": "io.github.nitesh123nits.penumbra", "glyph": "P", "c1": "#dcb66c", "c2": "#080a13", "platforms": ["android"]},
   {"id": "nazar", "name": "Nazar", "file": "Nazar", "appId": "io.github.nitesh123nits.nazar", "glyph": "N", "c1": "#0b35c4", "c2": "#7cc4f2", "platforms": ["android"]},
   {"id": "nikhar", "name": "Nikhar", "file": "Nikhar", "appId": "io.github.nitesh123nits.nikhar", "glyph": "N", "c1": "#c4006a", "c2": "#efefef", "platforms": ["android"]},
-  {"id": "vidyabal", "name": "Vidyabal", "file": "Vidyabal", "appId": "io.github.nitesh123nits.vidyabal", "glyph": "V", "c1": "#f7bd14", "c2": "#17182c", "platforms": ["android"]}
+  {"id": "vidyabal", "name": "Vidyabal", "file": "Vidyabal", "appId": "io.github.nitesh123nits.vidyabal", "glyph": "V", "c1": "#f7bd14", "c2": "#17182c", "platforms": ["android"]},
+  {"id": "panna", "name": "Panna", "file": "Panna", "appId": "io.github.nitesh123nits.panna", "glyph": "P", "c1": "#f7bf3a", "c2": "#00513f", "platforms": ["android"]}
 ]
