@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-28T07:16:29.722Z",
- "newThisRun": 20,
+ "generatedAt": "2026-12-31T06:59:26.738Z",
+ "newThisRun": 24,
  "sources": {
   "netflix": {
    "name": "Netflix",
    "feed": "https://netflixtechblog.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 4
+   "newStories": 5
   },
   "uber": {
    "name": "Uber",
@@ -49,7 +49,7 @@
    "feed": "https://engineering.fb.com/feed/",
    "ok": true,
    "fetched": 9,
-   "newStories": 1
+   "newStories": 2
   },
   "linkedin": {
    "name": "LinkedIn",
@@ -119,7 +119,7 @@
    "feed": "https://eng.lyft.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 3
+   "newStories": 2
   },
   "doordash": {
    "name": "DoorDash",
@@ -133,7 +133,7 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 0
+   "newStories": 3
   },
   "grab": {
    "name": "Grab",
@@ -172,6 +172,90 @@
   }
  },
  "items": [
+  {
+   "id": "zdHMtb2YtMjAyNi8",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+   "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+   "date": "2026-12-30",
+   "excerpt": "Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared first on The GitHub Blog",
+   "categories": [
+    "New System",
+    "AI / ML"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-31"
+  },
+  {
+   "id": "ncy1nby13cm9uZy8",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+   "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+   "date": "2026-12-29",
+   "excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared first on The GitHub Blog",
+   "categories": [
+    "AI / ML",
+    "Security"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-31"
+  },
+  {
+   "id": "xpZW50LXN0YWNrLw",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+   "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+   "date": "2026-12-28",
+   "excerpt": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on The GitHub Blog",
+   "categories": [
+    "Incident",
+    "New System",
+    "Scaling",
+    "Infrastructure"
+   ],
+   "score": 10,
+   "summary": null,
+   "addedAt": "2026-12-31"
+  },
+  {
+   "id": "M2M2OTdlZWVkNGU0",
+   "company": "Netflix",
+   "companyId": "netflix",
+   "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+   "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4",
+   "date": "2026-12-28",
+   "excerpt": "How we rebuilt the platform that runs machine learning over every title Netflix receives — creating assets like artwork, clips and synopses, and extracting insights like tags and maturity ratings — and found that most of our pipeline was waiting. Dewang Sultania , Harry Singh , Victor Chiapaikeo , Obi-Ike Nwoke , Benjamin Klein Every title on Netflix needs promotional and descriptive material around launch: artwork,…",
+   "categories": [
+    "New System",
+    "Infrastructure",
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-31"
+  },
+  {
+   "id": "lLWNvbW11bml0eS8",
+   "company": "Meta",
+   "companyId": "meta",
+   "title": "Astryx: Building a Design System With the Community",
+   "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+   "date": "2026-12-28",
+   "excerpt": "In June 2026, we open-sourced Astryx, a design system built from eight years of lessons learned from our own internal usage at Meta. Astryx rebuilds that foundation for customization, open contribution, and interfaces created by both people and AI agents. In the months since Astryx went public, the project has grown with new features, community [...] Read More... The post Astryx: Building a Design System With the…",
+   "categories": [
+    "New System",
+    "AI / ML"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-31"
+  },
   {
    "id": "tY29tcHJlc3Npb24",
    "company": "LinkedIn",
@@ -252,7 +336,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "uLXN0dW4tdHVybi8",
@@ -337,7 +421,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "wZDBkZmUyMzA0MjI",
@@ -353,7 +437,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "RlLWxpbWl0aW5nLw",
@@ -452,7 +536,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "UyMTkyMmFiN2M1Nw",
@@ -515,7 +599,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "cnBraS1vdXRhZ2Uv",
@@ -714,7 +798,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "A5YTgzNWQ2MzM1YQ",
@@ -750,7 +834,7 @@
    ],
    "score": 6,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "bWEtcGxhdGZvcm0v",
@@ -817,7 +901,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "2aWJlLWNvZGluZy8",
@@ -985,7 +1069,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "seXRpY3MtYWdlbnQ",
@@ -1002,7 +1086,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "UtcnVtLXphcmF6Lw",
@@ -1035,7 +1119,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "uZWVyaW5nL3J1c3Q",
@@ -1103,7 +1187,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "MWQ1ODhiNzcyZjFl",
@@ -1120,7 +1204,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "cmQtdGhlLWNvc3Qv",
@@ -1153,7 +1237,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "bW9yeS1zZWFyY2gv",
@@ -1201,7 +1285,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "VhbnR1bS1sZWFwLw",
@@ -1364,7 +1448,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "VyaW5nL3dlYm1jcA",
@@ -1480,7 +1564,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -1528,7 +1612,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "pb24tYmxvZ3Bvc3Q",
@@ -1706,7 +1790,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-28"
+   "addedAt": "2026-12-31"
   },
   {
    "id": "YjZhNDYxZTE2ZjJh",
