@@ -120,7 +120,7 @@
   ];
   function navHtml(active) {
     const a = l => `<a href="${l.href}" class="${l.key === active ? "on" : ""}">${ico(l.icon)}<span>${l.label}</span>${l.mod ? `<span class="pct">${byModule(l.mod).length}</span>` : ""}</a>`;
-    return `<div class="brand"><span class="logo">OR</span>Offer Ready</div>
+    return `<div class="brand"><img class="logo" src="icons/icon.svg" alt="">Offer Ready</div>
       <button class="search-btn" data-act="search">${ico("search")}Search everything<kbd>/</kbd></button>
       <nav class="nav">${a(NAV[0])}<div class="nav-sec">Learn</div>${NAV.slice(1).map(a).join("")}<div class="nav-sec">Prepare</div>${NAV2.map(a).join("")}</nav>
       <div class="side-foot"><a class="btn sm ghost" href="#/settings">${ico("gear")}Settings</a><button class="btn sm ghost icon" data-act="theme" aria-label="Toggle theme">${ico(S.theme === "light" ? "moon" : "sun")}</button><button class="btn sm ghost" data-act="help" aria-label="Keyboard shortcuts"><kbd>?</kbd></button></div>`;
@@ -148,7 +148,7 @@
     closeDrawer();
   }
   const closeDrawer = () => { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); };
-  function applyTheme() { document.documentElement.dataset.theme = S.theme; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = S.theme === "light" ? "#fbfbfc" : "#0c0d10"; }
+  function applyTheme() { document.documentElement.dataset.theme = S.theme; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = S.theme === "light" ? "#fbfafb" : "#161216"; }
   applyTheme();
 
   let toastT;
@@ -164,7 +164,12 @@
   }
   const qList = (ids, opts) => ids.length ? `<div class="qlist">${ids.map(id => qRow(id, opts)).join("")}</div>` : `<div class="card empty">${opts && opts.empty || "Nothing here yet."}</div>`;
 
-  const sheetCards = () => `<div class="grid2">${SH.sheets.map(s => { const all = sheetItems(s); return `<a class="card mod-tile" href="#/s/${s.id}"><span class="row">${ico("dsa")}<b>${esc(s.title)}</b><span class="grow"></span><span class="mono tiny faint">${all.length}</span></span><span class="tiny faint">${esc(s.blurb)}</span></a>`; }).join("")}</div>`;
+  // Cover pigment by kind: claret = coding, navy = design and data, green = services and operations, umber = the rest.
+  const PIGMENT = { dsa: "claret", java: "claret", sheets: "claret", lld: "navy", hld: "navy", database: "navy", spring: "green", backend: "green", cloud: "green", production: "green", ai: "umber", behavioral: "umber" };
+  const volume = (href, key, title, count, icon) => `<a class="vol cover ${PIGMENT[key] || "umber"}" href="${href}"><b>${esc(title)}</b><span class="foot"><span>${count}<span class="sr"> questions</span></span>${ico(icon)}</span></a>`;
+  const sheetTotal = SH.sheets.reduce((n, s) => n + sheetItems(s).length, 0);
+
+  const sheetCards = () => `<div class="grid2">${SH.sheets.map(s => { const all = sheetItems(s); return `<a class="card mod-tile" href="#/s/${s.id}"><span class="row">${ico("dsa")}<b>${esc(s.title)}</b><span class="grow"></span><span class="num">${all.length}</span></span><span class="small muted">${esc(s.blurb)}</span></a>`; }).join("")}</div>`;
 
   // ---------- views ----------
   function viewHome() {
@@ -173,15 +178,16 @@
     const starts = ["dsa-fundamentals", "lld-concepts", "hld-fundamentals", "system-design-building-blocks", "java-fundamentals", "spring-core"].filter(id => CH.has(id));
     const frameworks = ["lld-framework", "hld-framework", "production-framework"].filter(id => Q.has(id));
     page.innerHTML = `
-      <div class="hello"><div class="grow"><h1>Offer Ready</h1><p class="muted">${C.questions.length} questions and designs for senior Java backend interviews: DSA, LLD, HLD, Java, Spring Boot, microservices, databases, cloud, AI and production engineering. Every answer is written to be understood from scratch and said out loud in an interview.</p></div>
-        <button class="btn pri" data-act="search">${ico("search")}Search</button></div>
-      ${frameworks.length ? `<div class="sec-h"><h2>Answer frameworks</h2><span class="faint small">read these first</span></div>${qList(frameworks)}` : ""}
-      <div class="sec-h"><h2>Modules</h2></div>
-      <div class="mods">${C.modules.map(m => `<a class="card mod-tile" href="#/m/${m.id}"><span class="row">${ico(m.icon)}<b>${esc(m.title)}</b><span class="grow"></span><span class="mono tiny faint">${byModule(m.id).length}</span></span><span class="tiny faint">${esc(m.blurb)}</span></a>`).join("")}</div>
+      <section class="hero cover"><h1>Offer Ready</h1>
+        <p>${C.questions.length} questions and designs for senior Java backend interviews. Each answer starts from scratch and ends with something you can say out loud.</p>
+        <button class="find" data-act="search">${ico("search")}Search questions and topics<kbd>/</kbd></button></section>
+      <div class="sec-h" style="margin-top:28px"><h2>Modules</h2></div>
+      <div class="mods">${C.modules.map(m => volume(`#/m/${m.id}`, m.id, m.title, byModule(m.id).length, m.icon)).join("")}${volume("#/sheets", "sheets", "DSA Sheets", sheetTotal, "list")}</div>
+      ${frameworks.length ? `<div class="sec-h"><h2>Read these first</h2></div>${qList(frameworks)}` : ""}
       <div class="sec-h"><h2>DSA sheets</h2><a class="more" href="#/sheets">All sheets</a></div>
       ${sheetCards()}
       <div class="sec-h"><h2>DSA lists</h2></div>
-      <div class="grid3">${C.lists.map(l => `<a class="card mod-tile" href="#/browse?list=${l.id}&type=problem"><span class="row">${ico("list")}<b>${esc(l.title)}</b></span><span class="tiny faint">${l.ids.length} problems, each linked to LeetCode</span></a>`).join("")}</div>
+      <div class="grid3">${C.lists.map(l => `<a class="card mod-tile" href="#/browse?list=${l.id}&type=problem"><span class="row">${ico("list")}<b>${esc(l.title)}</b></span><span class="small muted">${l.ids.length} problems, each linked to LeetCode</span></a>`).join("")}</div>
       ${starts.length ? `<div class="sec-h"><h2>Start with the fundamentals</h2></div>${chapterRows(starts, false)}` : ""}
       <div class="sec-h"><h2>Company preparation</h2><a class="more" href="#/companies">All companies</a></div>
       <div class="filters" style="margin-top:0">${C.companies.map(c => `<a class="chip" href="#/co/${c.id}">${esc(c.name)}</a>`).join("")}</div>`;
@@ -211,11 +217,11 @@
       const problems = ids.filter(id => Q.get(id).type === "problem");
       extra = `<div class="sec-h"><h2>DSA sheets</h2></div>${sheetCards()}
         <div class="sec-h"><h2>Preparation lists</h2></div>
-        <div class="grid3">${C.lists.map(l => `<a class="card mod-tile" href="#/browse?list=${l.id}&type=problem"><span class="row">${ico("list")}${esc(l.title)}</span><span class="tiny faint">${l.ids.length} problems</span></a>`).join("")}
-        <a class="card mod-tile" href="#/browse?module=dsa&type=problem"><span class="row">${ico("dsa")}Every problem, pattern by pattern</span><span class="tiny faint">${problems.length} problems</span></a></div>
+        <div class="grid3">${C.lists.map(l => `<a class="card mod-tile" href="#/browse?list=${l.id}&type=problem"><span class="row">${ico("list")}${esc(l.title)}</span><span class="small muted">${l.ids.length} problems</span></a>`).join("")}
+        <a class="card mod-tile" href="#/browse?module=dsa&type=problem"><span class="row">${ico("dsa")}Every problem, pattern by pattern</span><span class="small muted">${problems.length} problems</span></a></div>
         <p class="tiny faint" style="margin-top:8px">Every problem links to its LeetCode page so you can submit your solution there.</p>`;
     }
-    page.innerHTML = `<div class="q-head"><div class="row">${ico(m.icon)}<span class="faint small">${ids.length} questions · ${m.chapters.length} chapters</span></div><h1>${esc(m.long)}</h1><p class="muted" style="margin:0 0 12px">${esc(m.blurb)}</p>
+    page.innerHTML = `<div class="q-head cover ${PIGMENT[mid] || "umber"}"><span class="faint small">${ids.length} questions in ${m.chapters.length} chapters</span><h1>${esc(m.long)}</h1><p class="muted" style="margin:0 0 12px">${esc(m.blurb)}</p>
       <div class="q-actions"><a class="btn sm" href="#/browse?module=${mid}">${ico("list")}All ${esc(m.title)} questions</a></div></div>
       ${extra}
       ${groups.map(G => `${G.g ? `<div class="group-h">${esc(G.g)}</div>` : `<div style="height:14px"></div>`}${chapterRows(G.c)}`).join("")}`;
@@ -245,7 +251,7 @@
     const i = seq.indexOf(id), prev = i > 0 ? seq[i - 1] : null, next = i >= 0 && i < seq.length - 1 ? seq[i + 1] : null;
     const pattern = q.pattern && q.pattern !== q.chapter ? CH.get(q.pattern) : null;
     const lc = leetUrl(q);
-    const toc = q.sections.length > 4 ? `<nav class="toc" aria-label="On this page">${q.sections.map((s, n) => `<a href="#" data-jump="s${n}">${esc(s.t)}</a>`).join("")}</nav>` : "";
+    const toc = q.sections.length > 4 ? `<nav class="toc" aria-label="On this page">${q.sections.map((s, n) => `<a href="#" data-jump="s${n}">${esc(s.k === "quick" ? "In short" : s.t)}</a>`).join("")}</nav>` : "";
     page.innerHTML = `<div class="q-head">
         <div class="q-meta"><span class="lvl ${q.level}">${q.level}</span><span>${TYPE_LABEL[q.type]}</span><span>~${q.time} min read</span>
           ${pattern ? `<a href="#/c/${pattern.id}">Pattern: ${esc(pattern.title)}</a>` : q.module === "dsa" && q.type === "problem" ? `<a href="#/c/${c.id}">Pattern: ${esc(c.title)}</a>` : ""}
@@ -277,7 +283,7 @@
     const listTitle = f.list && (C.lists.find(l => l.id === f.list) || {}).title;
     page.innerHTML = `<h1>${esc(listTitle || (f.module ? M.get(f.module).long + " questions" : "All questions"))}</h1>
       <div class="filters">
-        <input class="inp" data-f="text" placeholder="Filter by text…" value="${esc(f.text)}" style="width:180px;height:30px;font-size:13px">
+        <input class="inp" data-f="text" placeholder="Filter by text…" value="${esc(f.text)}" style="width:180px;height:34px;font-size:14px">
         ${sel("module", C.modules.map(m => [m.id, m.title]), f.module, "All modules")}
         ${sel("chapter", chs.map(c => [c, CH.get(c).title]), f.chapter, "All chapters")}
         ${sel("level", [["Easy", "Easy"], ["Medium", "Medium"], ["Hard", "Hard"]], f.level, "Any difficulty")}
@@ -319,13 +325,13 @@
     page.className = "page";
     const all = sheetItems(s), onLc = all.filter(it => it.lc && !it.v).length, near = all.filter(it => it.v).length;
     const f = { q: query.get("q") || "", level: query.get("level") || "", star: query.get("star") || "" };
-    page.innerHTML = `<div class="q-head"><span class="faint small">${all.length} problems · ${onLc} on LeetCode${near ? ` · ${near} with a similar LeetCode problem` : ""}</span>
+    page.innerHTML = `<div class="q-head cover claret"><span class="faint small">${all.length} problems · ${onLc} on LeetCode${near ? ` · ${near} with a similar LeetCode problem` : ""}</span>
         <h1>${esc(s.title)}</h1><p class="muted" style="margin:0 0 10px">${esc(s.blurb)}</p>
         ${s.url ? `<div class="q-actions"><a class="btn sm" href="${s.url}" target="_blank" rel="noopener">${ico("ext")}Original sheet by ${esc(s.by)}</a></div>` : ""}
         ${near ? `<p class="tiny faint" style="margin:0">≈ marks a close LeetCode variant, not the identical task.</p>` : ""}</div>
-      <div class="filters"><input class="inp" id="shq" value="${esc(f.q)}" placeholder="Filter problems…" aria-label="Filter problems" style="width:180px;height:30px;font-size:13px">
+      <div class="filters"><input class="inp" id="shq" value="${esc(f.q)}" placeholder="Filter problems…" aria-label="Filter problems" style="width:180px;height:34px;font-size:14px">
         <select class="inp" id="shl" aria-label="Difficulty"><option value="">Any difficulty</option>${["Easy", "Medium", "Hard"].map(l => `<option ${l === f.level ? "selected" : ""}>${l}</option>`).join("")}</select>
-        ${s.star ? `<button class="chip ${f.star ? "on" : ""}" id="shs" aria-pressed="${!!f.star}" style="height:30px">${esc(s.star)} only</button>` : ""}<span class="faint small" id="shc"></span></div>
+        ${s.star ? `<button class="chip ${f.star ? "on" : ""}" id="shs" aria-pressed="${!!f.star}" style="height:34px">${esc(s.star)} only</button>` : ""}<span class="faint small" id="shc"></span></div>
       <div id="shbody"></div>`;
     const draw = () => {
       const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -441,11 +447,11 @@
     mermaidP = mermaidP || new Promise((res, rej) => { const s = document.createElement("script"); s.src = "js/vendor/mermaid.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     mermaidP.then(async () => {
       const dark = S.theme !== "light";
-      window.mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral", securityLevel: "strict", fontFamily: "Inter, sans-serif", themeVariables: dark ? { background: "#111216", primaryColor: "#1b1d23", primaryBorderColor: "#3a3d46", lineColor: "#6f747e", primaryTextColor: "#e7e8eb" } : {} });
+      window.mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral", securityLevel: "strict", fontFamily: "Hanken Grotesk, sans-serif", themeVariables: dark ? { background: "#1b161a", primaryColor: "#282127", mainBkg: "#282127", nodeBorder: "#8a7a83", primaryBorderColor: "#8a7a83", lineColor: "#978a92", primaryTextColor: "#f1ecef" } : { primaryColor: "#ffffff", primaryBorderColor: "#b9abb3", lineColor: "#776a71", primaryTextColor: "#221a1f" } });
       for (const el of mm) {
         if (!document.body.contains(el)) continue;
         el.dataset.done = "1";
-        try { const { svg } = await window.mermaid.render("mmd" + Math.random().toString(36).slice(2), el.dataset.src); el.innerHTML = svg; }
+        try { const { svg } = await window.mermaid.render("mmd" + Math.random().toString(36).slice(2), el.dataset.src); el.innerHTML = svg; const d = el.querySelector("svg"); if (d && d.viewBox.baseVal) d.style.minWidth = Math.min(d.viewBox.baseVal.width, 680) + "px"; } // readable on phones: scroll instead of shrinking
         catch { el.dataset.done = "err"; }
       }
     }).catch(() => {});

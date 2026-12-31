@@ -1,8 +1,8 @@
 // Offer Ready service worker: the whole app works offline after the first visit.
 // Bump VERSION when shipping changes so installed copies pick up new content.
-const VERSION = "or-v6";
+const VERSION = "or-v7";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./css/app.css", "./js/content.js", "./js/sheets.js", "./js/store.js", "./js/app.js",
-  "./fonts/inter-latin-wght-normal.woff2", "./fonts/jetbrains-mono-latin-wght-normal.woff2", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png"];
+  "./fonts/hanken-grotesk-latin-wght-normal.woff2", "./fonts/literata-latin-wght-normal.woff2", "./icons/grain.png", "./fonts/jetbrains-mono-latin-wght-normal.woff2", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
