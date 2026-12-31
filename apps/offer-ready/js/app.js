@@ -3,7 +3,7 @@
 // the only stored preference is the theme (js/store.js).
 (function () {
   "use strict";
-  const C = window.OR_CONTENT, S = window.ORStore;
+  const C = window.OR_CONTENT, S = window.ORStore, SH = window.OR_SHEETS;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -19,6 +19,13 @@
   const byModule = id => C.questions.filter(q => q.module === id);
   const TYPE_LABEL = { concept: "Concept", coding: "Coding", problem: "Problem", design: "Design", scenario: "Scenario", behavioral: "Behavioral" };
   const leetUrl = q => q.leetcode ? `https://leetcode.com/problems/${q.leetcode}/` : q.lc ? `https://leetcode.com/problemset/?search=${encodeURIComponent(q.title)}` : "";
+
+  // ---------- DSA sheets (js/sheets.js) ----------
+  const SHEET = new Map(SH.sheets.map(s => [s.id, s]));
+  const SOLVED = new Map(C.questions.filter(q => q.leetcode).map(q => [q.leetcode, q.id])); // problems with a full solution in this app
+  const sheetItems = s => s.groups.flatMap(g => g.items);
+  const itemTitle = it => it.t || SH.lc[it.lc][1];
+  const linkName = u => /takeuforward\.org/.test(u) ? "TUF" : /geeksforgeeks\.org/.test(u) ? "GFG" : /youtube\.com|youtu\.be/.test(u) ? "Video" : /spoj\.com/.test(u) ? "SPOJ" : /hackerearth\.com/.test(u) ? "HackerEarth" : /hackerrank\.com/.test(u) ? "HackerRank" : "Read";
 
   // ---------- icons ----------
   const ICONS = {
@@ -54,7 +61,20 @@
     ...C.chapters.map(c => ({ kind: "Chapter", href: `#/c/${c.id}`, title: c.title, sub: `${M.get(c.module).long} · ${c.questions.length} questions`,
       t: c.title.toLowerCase(), tags: c.id.replace(/-/g, " "), ch: (M.get(c.module).title + " " + M.get(c.module).id).toLowerCase(), quick: c.blurb.toLowerCase(), body: plain(c.intro).toLowerCase().slice(0, 2000) })),
     ...C.companies.map(c => ({ kind: "Company", href: `#/co/${c.id}`, title: c.name, sub: "Company preparation path", t: c.name.toLowerCase(), tags: "company interview", ch: "", quick: "", body: "" })),
+    ...SH.sheets.map(s => ({ kind: "Sheet", href: `#/s/${s.id}`, title: s.title, sub: `DSA sheet · ${sheetItems(s).length} problems`, t: s.title.toLowerCase(), tags: "dsa sheet problems leetcode", ch: "", quick: "", body: "" })),
+    ...sheetIndex(),
   ];
+  // Sheet problems without a solution in the app, one entry per title, so search still finds them.
+  function sheetIndex() {
+    const seen = new Set(C.questions.map(q => q.title.toLowerCase())), out = [];
+    for (const s of SH.sheets) for (const g of s.groups) for (const it of g.items) {
+      const title = itemTitle(it), t = title.toLowerCase();
+      if (SOLVED.has(it.lc) && !it.v || seen.has(t)) continue;
+      seen.add(t);
+      out.push({ kind: "Sheet", href: `#/s/${s.id}?q=${encodeURIComponent(title)}`, title, sub: `${s.title} · ${g.t}`, t, tags: "", ch: "", quick: "", body: "", low: true });
+    }
+    return out;
+  }
   const STOP = new Set(["the", "a", "an", "of", "in", "to", "and", "how", "what", "is", "for", "does", "do", "vs", "issue", "problem", "question"]);
   function search(qs, limit = 40) {
     const terms = qs.toLowerCase().split(/[^a-z0-9+#]+/).filter(t => t && !STOP.has(t));
@@ -76,6 +96,7 @@
       if (!ok) continue;
       if (d.t === qs.toLowerCase().trim()) score += 20;
       if (d.kind === "Chapter") score += 2;
+      if (d.low) score -= 4; // full answers first, sheet links after
       out.push({ d, score });
     }
     return out.sort((a, b) => b.score - a.score).slice(0, limit).map(x => x.d);
@@ -92,6 +113,7 @@
     ...C.modules.filter(m => m.id !== "behavioral").map(m => ({ href: `#/m/${m.id}`, label: m.title, icon: m.icon, key: m.id, mod: m.id })),
   ];
   const NAV2 = [
+    { href: "#/sheets", label: "DSA Sheets", icon: "dsa", key: "sheets" },
     { href: "#/companies", label: "Company Prep", icon: "company", key: "companies" },
     { href: "#/m/behavioral", label: "Behavioral", icon: "talk", key: "behavioral", mod: "behavioral" },
     { href: "#/browse", label: "All questions", icon: "list", key: "browse" },
@@ -121,7 +143,7 @@
     $("#themeBtn").innerHTML = ico(S.theme === "light" ? "moon" : "sun");
     $("#crumbs").innerHTML = crumbs.map((c, i) => i === crumbs.length - 1 ? `<b>${esc(c[0])}</b>` : `<a href="${c[1]}">${esc(c[0])}</a><span class="sep">/</span>`).join("");
     const b = [["#/", "Home", "home", "home"], ["#/m/dsa", "DSA", "dsa", "dsa"], ["#/m/lld", "LLD", "lld", "lld"], ["#/m/hld", "HLD", "hld", "hld"], ["#/learn", "More", "list", "learn"]];
-    const more = new Set(["learn", "browse", "companies", "settings", ...C.modules.map(m => m.id).filter(x => !["dsa", "lld", "hld"].includes(x))]);
+    const more = new Set(["learn", "sheets", "browse", "companies", "settings", ...C.modules.map(m => m.id).filter(x => !["dsa", "lld", "hld"].includes(x))]);
     $("#bnav").innerHTML = b.map(([h, l, i, k]) => `<a href="${h}" class="${k === active || (k === "learn" && more.has(active)) ? "on" : ""}">${ico(i)}${l}</a>`).join("");
     closeDrawer();
   }
@@ -142,6 +164,8 @@
   }
   const qList = (ids, opts) => ids.length ? `<div class="qlist">${ids.map(id => qRow(id, opts)).join("")}</div>` : `<div class="card empty">${opts && opts.empty || "Nothing here yet."}</div>`;
 
+  const sheetCards = () => `<div class="grid2">${SH.sheets.map(s => { const all = sheetItems(s); return `<a class="card mod-tile" href="#/s/${s.id}"><span class="row">${ico("dsa")}<b>${esc(s.title)}</b><span class="grow"></span><span class="mono tiny faint">${all.length}</span></span><span class="tiny faint">${esc(s.blurb)}</span></a>`; }).join("")}</div>`;
+
   // ---------- views ----------
   function viewHome() {
     setChrome("home", [["Home"]]);
@@ -154,6 +178,8 @@
       ${frameworks.length ? `<div class="sec-h"><h2>Answer frameworks</h2><span class="faint small">read these first</span></div>${qList(frameworks)}` : ""}
       <div class="sec-h"><h2>Modules</h2></div>
       <div class="mods">${C.modules.map(m => `<a class="card mod-tile" href="#/m/${m.id}"><span class="row">${ico(m.icon)}<b>${esc(m.title)}</b><span class="grow"></span><span class="mono tiny faint">${byModule(m.id).length}</span></span><span class="tiny faint">${esc(m.blurb)}</span></a>`).join("")}</div>
+      <div class="sec-h"><h2>DSA sheets</h2><a class="more" href="#/sheets">All sheets</a></div>
+      ${sheetCards()}
       <div class="sec-h"><h2>DSA lists</h2></div>
       <div class="grid3">${C.lists.map(l => `<a class="card mod-tile" href="#/browse?list=${l.id}&type=problem"><span class="row">${ico("list")}<b>${esc(l.title)}</b></span><span class="tiny faint">${l.ids.length} problems, each linked to LeetCode</span></a>`).join("")}</div>
       ${starts.length ? `<div class="sec-h"><h2>Start with the fundamentals</h2></div>${chapterRows(starts, false)}` : ""}
@@ -183,7 +209,8 @@
     let extra = "";
     if (mid === "dsa") {
       const problems = ids.filter(id => Q.get(id).type === "problem");
-      extra = `<div class="sec-h"><h2>Preparation lists</h2></div>
+      extra = `<div class="sec-h"><h2>DSA sheets</h2></div>${sheetCards()}
+        <div class="sec-h"><h2>Preparation lists</h2></div>
         <div class="grid3">${C.lists.map(l => `<a class="card mod-tile" href="#/browse?list=${l.id}&type=problem"><span class="row">${ico("list")}${esc(l.title)}</span><span class="tiny faint">${l.ids.length} problems</span></a>`).join("")}
         <a class="card mod-tile" href="#/browse?module=dsa&type=problem"><span class="row">${ico("dsa")}Every problem, pattern by pattern</span><span class="tiny faint">${problems.length} problems</span></a></div>
         <p class="tiny faint" style="margin-top:8px">Every problem links to its LeetCode page so you can submit your solution there.</p>`;
@@ -265,6 +292,67 @@
       if (el.dataset.f === "module") p.delete("chapter");
       go("#/browse?" + p.toString(), true);
     }));
+  }
+
+  function viewSheets() {
+    setChrome("sheets", [["DSA Sheets"]]);
+    page.className = "page";
+    page.innerHTML = `<h1>DSA Sheets</h1>
+      <p class="muted">Pick one and finish it; they overlap heavily. If you're unsure, start with the core problems in Offer Ready Special.</p>
+      ${sheetCards()}
+      <p class="tiny faint" style="margin-top:14px">The Love Babbar, Striver and NeetCode sheets are the work of their creators. Offer Ready is not affiliated with them; each page links to the original.</p>`;
+  }
+
+  function sheetRow(it, n) {
+    const m = it.lc ? SH.lc[it.lc] : null, sol = it.lc && !it.v ? SOLVED.get(it.lc) : null;
+    const notes = [it.n ? esc(it.n) : "", it.v ? `Similar on LeetCode: ${esc(m[1])}` : ""].filter(Boolean).join(" · ");
+    const ext = (href, label, cls = "") => `<a class="btn sm ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
+    return `<div class="srow"><span class="n mono">${n}</span><div class="t"><b>${esc(itemTitle(it))}</b>${notes ? `<span class="sub">${notes}</span>` : ""}
+      <div class="links">${m ? ext(`https://leetcode.com/problems/${it.lc}/`, `LeetCode ${it.v ? "≈ " : ""}#${m[0]}`, "on") : ""}${it.u ? ext(it.u, linkName(it.u)) : ""}${sol ? `<a class="btn sm" href="#/q/${sol}">Solution</a>` : ""}${m && m[3] ? `<span class="tiny faint">Premium</span>` : ""}</div></div>
+      <span class="meta">${it.s ? `<span class="chip on">${esc(it.star)}</span>` : ""}${m && !it.v ? `<span class="lvl ${m[2]}">${m[2]}</span>` : ""}</span></div>`;
+  }
+
+  let sheetPos = null; // where the reader left a sheet to open a solution, so Back returns to the same row
+  function viewSheet(id, query) {
+    const s = SHEET.get(id); if (!s) return notFound();
+    setChrome("sheets", [["DSA Sheets", "#/sheets"], [s.title]]);
+    page.className = "page";
+    const all = sheetItems(s), onLc = all.filter(it => it.lc && !it.v).length, near = all.filter(it => it.v).length;
+    const f = { q: query.get("q") || "", level: query.get("level") || "", star: query.get("star") || "" };
+    page.innerHTML = `<div class="q-head"><span class="faint small">${all.length} problems · ${onLc} on LeetCode${near ? ` · ${near} with a similar LeetCode problem` : ""}</span>
+        <h1>${esc(s.title)}</h1><p class="muted" style="margin:0 0 10px">${esc(s.blurb)}</p>
+        ${s.url ? `<div class="q-actions"><a class="btn sm" href="${s.url}" target="_blank" rel="noopener">${ico("ext")}Original sheet by ${esc(s.by)}</a></div>` : ""}
+        ${near ? `<p class="tiny faint" style="margin:0">≈ marks a close LeetCode variant, not the identical task.</p>` : ""}</div>
+      <div class="filters"><input class="inp" id="shq" value="${esc(f.q)}" placeholder="Filter problems…" aria-label="Filter problems" style="width:180px;height:30px;font-size:13px">
+        <select class="inp" id="shl" aria-label="Difficulty"><option value="">Any difficulty</option>${["Easy", "Medium", "Hard"].map(l => `<option ${l === f.level ? "selected" : ""}>${l}</option>`).join("")}</select>
+        ${s.star ? `<button class="chip ${f.star ? "on" : ""}" id="shs" aria-pressed="${!!f.star}" style="height:30px">${esc(s.star)} only</button>` : ""}<span class="faint small" id="shc"></span></div>
+      <div id="shbody"></div>`;
+    const draw = () => {
+      const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0, shown = 0;
+      const groups = s.groups.map((g, gi) => {
+        const rows = g.items.map(it => {
+          n++;
+          const m = it.lc && !it.v ? SH.lc[it.lc] : null;
+          const text = `${itemTitle(it)} ${g.t} ${it.lc ? SH.lc[it.lc][1] + " " + SH.lc[it.lc][0] : ""}`.toLowerCase();
+          if ((f.level && (!m || m[2] !== f.level)) || (f.star && !it.s) || !words.every(w => text.includes(w))) return "";
+          shown++;
+          return sheetRow(it.s ? { ...it, star: s.star } : it, n);
+        }).filter(Boolean);
+        return { t: g.t, gi, rows };
+      }).filter(g => g.rows.length);
+      $("#shc").textContent = shown === all.length ? "" : `${shown} of ${all.length}`;
+      $("#shbody").innerHTML = shown ? `<nav class="toc" aria-label="Topics">${groups.map(g => `<a href="#" data-jump="g${g.gi}">${esc(g.t)} ${g.rows.length}</a>`).join("")}</nav>
+        ${groups.map(g => `<section class="sgroup" id="g${g.gi}"><h2 class="group-h">${esc(g.t)}</h2><div class="qlist">${g.rows.join("")}</div></section>`).join("")}` : `<div class="card empty">No problems match these filters.</div>`;
+      // keep the filters in the address, so Back returns to the same view
+      const p = new URLSearchParams(); for (const k of Object.keys(f)) if (f[k]) p.set(k, f[k]);
+      history.replaceState(null, "", `#/s/${id}${p.toString() ? "?" + p : ""}`);
+    };
+    $("#shbody").addEventListener("click", e => { if (e.target.closest('a[href^="#/q/"]')) sheetPos = { hash: location.hash, y: window.scrollY }; });
+    $("#shq").addEventListener("input", e => { f.q = e.target.value; draw(); });
+    $("#shl").addEventListener("change", e => { f.level = e.target.value; draw(); });
+    if (s.star) $("#shs").addEventListener("click", e => { f.star = f.star ? "" : "1"; e.currentTarget.classList.toggle("on", !!f.star); e.currentTarget.setAttribute("aria-pressed", String(!!f.star)); draw(); });
+    draw();
   }
 
   function viewSearch(query) {
@@ -431,12 +519,16 @@
     else if (a === "q") viewQuestion(b, query);
     else if (a === "browse") viewBrowse(query);
     else if (a === "search") viewSearch(query);
+    else if (a === "sheets") viewSheets();
+    else if (a === "s") viewSheet(b, query);
     else if (a === "companies") viewCompanies();
     else if (a === "co") viewCompany(b);
     else if (a === "settings") viewSettings();
     else if (["daily", "revision", "mock"].includes(a)) return go("#/", true); // old tracking pages
     else notFound();
-    window.scrollTo(0, keepScroll === true ? y : 0);
+    const back = sheetPos && a === "s" && sheetPos.hash === location.hash ? sheetPos.y : 0;
+    if (a !== "q") sheetPos = null;
+    window.scrollTo(0, keepScroll === true ? y : back);
     document.title = (($("#crumbs b") || {}).textContent || "Offer Ready") + " · Offer Ready";
   }
   window.addEventListener("hashchange", () => route());

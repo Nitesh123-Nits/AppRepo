@@ -1,0 +1,147 @@
+# Offer Ready Special: hand-picked for this app. One line per problem:
+#   [*]leetcode-slug | the idea that unlocks it        (* = core set, do these first)
+## Arrays & Hashing
+*two-sum | Store value → index while scanning; look for the complement before you insert.
+*group-anagrams | Give every word a canonical key (sorted letters or a 26-count) and bucket by it.
+*product-of-array-except-self | Prefix product from the left, suffix product from the right, no division.
+*longest-consecutive-sequence | Put all in a set and only start counting where x − 1 is missing. That makes it O(n).
+*subarray-sum-equals-k | Count earlier prefix sums equal to current − k. Works with negatives, where a window fails.
+*maximum-subarray | At each index, extend the running sum or restart from here.
+majority-element | Boyer–Moore voting: opposite elements cancel, the majority survives.
+next-permutation | Find the first drop from the right, swap with the next larger element, reverse the tail.
+first-missing-positive | Use the array itself as the hash table: put value v at index v − 1.
+rotate-image | Transpose, then reverse each row.
+set-matrix-zeroes | Use the first row and first column as the markers, and handle those two last.
+spiral-matrix | Shrink four boundaries and re-check them before the bottom and left passes.
+## Two Pointers
+*valid-palindrome | Move both ends inwards and skip anything that is not alphanumeric.
+*3sum | Sort, fix one number, run two pointers on the rest and skip duplicates on both levels.
+*container-with-most-water | Move the shorter wall; moving the taller one can never improve the area.
+*trapping-rain-water | Water at a side is decided by the smaller of the two running maximums.
+sort-colors | Dutch flag: three regions, and do not advance mid after swapping with high.
+move-zeroes | A slow pointer marks where the next non-zero goes.
+find-the-duplicate-number | Read the array as a linked list: the duplicate is the start of the cycle.
+## Sliding Window
+*best-time-to-buy-and-sell-stock | Track the lowest price so far and the best profit if you sold today.
+*longest-substring-without-repeating-characters | Jump the left edge past the last position of the repeated character.
+*minimum-window-substring | Expand until every need is met, then shrink while it stays valid.
+*longest-repeating-character-replacement | The window is valid while length − highest frequency ≤ k.
+permutation-in-string | Fixed-size window with two frequency arrays and a match count.
+*sliding-window-maximum | A decreasing deque of indices; the front is always the answer.
+subarrays-with-k-different-integers | Exactly k = atMost(k) − atMost(k − 1).
+minimum-size-subarray-sum | All values are positive, so growing and shrinking the window is safe.
+## Stack
+*valid-parentheses | Push the closing bracket you expect, then compare on every close.
+*min-stack | Store the minimum so far next to each value.
+*daily-temperatures | Keep a stack of days still waiting for a warmer one.
+*largest-rectangle-in-histogram | When a bar is popped, the new top and the current index are its limits.
+evaluate-reverse-polish-notation | Operands on a stack; mind the order for minus and divide.
+decode-string | Push the count and the text built so far on '[', join on ']'.
+remove-k-digits | Keep digits increasing: pop a larger digit while you still have removals.
+basic-calculator-ii | Apply × and ÷ immediately, leave + and − on the stack.
+asteroid-collision | Only a right-mover on the stack and a left-mover arriving can collide.
+## Binary Search
+*binary-search | Fix one invariant (closed or half-open) and never mix the two.
+*search-in-rotated-sorted-array | One half is always sorted; check whether the target lies inside it.
+*find-minimum-in-rotated-sorted-array | Compare mid with the right end, not the left.
+*koko-eating-bananas | Binary search on the answer: feasible(speed) flips from false to true once.
+find-first-and-last-position-of-element-in-sorted-array | Two lower-bound searches: target and target + 1.
+split-array-largest-sum | Guess the largest sum and count how many parts it needs. Same idea as book allocation.
+time-based-key-value-store | One sorted list per key plus a floor search. In Java, TreeMap.floorEntry.
+median-of-two-sorted-arrays | Binary search the cut in the shorter array until both left sides are ≤ both right sides.
+## Linked List
+*reverse-linked-list | Three references: previous, current, next. Everything else here builds on it.
+*merge-two-sorted-lists | A dummy head removes every special case.
+*linked-list-cycle | Slow and fast pointers must meet inside a cycle.
+*reorder-list | Find the middle, reverse the second half, weave the two together.
+remove-nth-node-from-end-of-list | Keep a gap of n between two pointers, starting from a dummy node.
+copy-list-with-random-pointer | Map old node → new node, or weave copies in for O(1) space.
+*merge-k-sorted-lists | A min-heap of k heads gives O(N log k).
+reverse-nodes-in-k-group | Check that k nodes exist first, then reverse and reconnect both ends.
+*lru-cache | Hash map for lookup, doubly linked list for order. Be ready to discuss thread safety.
+lfu-cache | One LRU list per frequency plus a minimum-frequency counter.
+## Trees
+*maximum-depth-of-binary-tree | One plus the deeper child. The template for most tree recursion.
+*invert-binary-tree | Swap the children at every node.
+*diameter-of-binary-tree | Return the height, update the answer with left + right.
+*binary-tree-level-order-traversal | Take the queue size before the loop: that is one level.
+binary-tree-right-side-view | The last node of each level.
+*validate-binary-search-tree | Pass down a (low, high) range as long, not just a parent comparison.
+kth-smallest-element-in-a-bst | An inorder walk visits in sorted order; stop at k.
+*lowest-common-ancestor-of-a-binary-tree | If both sides return something, this node is the answer.
+*binary-tree-maximum-path-sum | Return one arm to the parent, but record both arms at the node.
+construct-binary-tree-from-preorder-and-inorder-traversal | Preorder gives the root, inorder gives the split. Index the inorder values.
+*serialize-and-deserialize-binary-tree | Preorder with null markers is enough to rebuild it.
+all-nodes-distance-k-in-binary-tree | Add parent links and treat the tree as a graph.
+## Trie
+*implement-trie-prefix-tree | Children plus an end-of-word flag.
+design-add-and-search-words-data-structure | On '.', branch into every child.
+word-search-ii | Walk the grid with a trie of all words and prune finished branches.
+search-suggestions-system | Sort plus prefix search, or a trie that keeps the top three per node.
+## Heap & Intervals
+*kth-largest-element-in-an-array | A min-heap of size k, then mention quickselect.
+*top-k-frequent-elements | Count, then a heap, or bucket by frequency for O(n).
+*find-median-from-data-stream | Two heaps that differ in size by at most one.
+task-scheduler | The most frequent task fixes the frame; idle slots come from it.
+*merge-intervals | Sort by start and compare with the last merged interval.
+insert-interval | Three phases: before, overlapping, after.
+non-overlapping-intervals | Sort by end and keep the one that finishes first.
+*meeting-rooms-ii | A min-heap of end times; its size is the rooms in use.
+reorganize-string | Always place the most frequent remaining character that is not the last one.
+## Graphs
+*number-of-islands | Flood fill and mark visited cells on entry.
+*clone-graph | Map original → copy before you recurse, or a cycle never ends.
+*rotting-oranges | Multi-source BFS: start from every rotten orange at once.
+*course-schedule | Topological sort with in-degrees; leftover nodes mean a cycle.
+course-schedule-ii | The same algorithm, returning the order.
+pacific-atlantic-water-flow | Search inwards from both oceans and intersect.
+word-ladder | BFS over one-letter changes; wildcard patterns give the neighbours.
+*accounts-merge | Union-find over emails. A close cousin of customer de-duplication.
+redundant-connection | The first edge whose ends are already connected.
+*network-delay-time | Dijkstra; skip stale heap entries.
+cheapest-flights-within-k-stops | Bellman–Ford limited to k + 1 rounds on a copy of the distances.
+min-cost-to-connect-all-points | Prim's algorithm suits a dense graph.
+critical-connections-in-a-network | Tarjan's low-link: an edge is a bridge if low[child] > time[node].
+alien-dictionary | Build edges from the first differing letter, then topological sort. Watch the prefix case.
+evaluate-division | Weighted graph: the answer is the product along the path. Exactly currency conversion.
+## Backtracking
+*subsets | Take it or skip it; the base of every problem in this group.
+*combination-sum | Reuse is allowed, so recurse with the same index.
+*permutations | Choose, recurse, un-choose with a used array.
+word-search | Mark the cell, explore, restore it.
+palindrome-partitioning | Cut only where the prefix is a palindrome.
+letter-combinations-of-a-phone-number | One level of recursion per digit.
+n-queens | Track columns and both diagonals for an O(1) safety check.
+generate-parentheses | Add ')' only while there are more opens than closes.
+## Greedy
+*jump-game | Track the farthest index you can reach.
+jump-game-ii | Count a jump when you leave the current range.
+*gas-station | If the total is enough, restart after the point where the tank goes negative.
+candy | One pass from each side, take the maximum.
+maximum-profit-in-job-scheduling | Sort by end; take the job plus the best before its start (binary search).
+## Dynamic Programming
+*climbing-stairs | f(n) = f(n − 1) + f(n − 2). Say the state and the transition out loud.
+*house-robber | Best with this house or best without it.
+*coin-change | Fewest coins per amount; unreachable must stay "infinity".
+coin-change-ii | Coins in the outer loop, or you count orders instead of combinations.
+*word-break | dp[i] is true if some earlier true position plus a word reaches i.
+decode-ways | One digit or two; zero is the whole difficulty.
+*longest-increasing-subsequence | Patience piles: replace the first tail ≥ x.
+*partition-equal-subset-sum | 0/1 knapsack to half the total; loop the sum downwards.
+target-sum | Rewrite as a subset sum of (total + target) / 2.
+*unique-paths | Each cell is top plus left; one row is enough.
+*longest-common-subsequence | Match goes diagonal, otherwise the better of the two neighbours.
+*edit-distance | Insert, delete or replace are the three neighbours.
+maximum-product-subarray | Keep both maximum and minimum, since a negative swaps them.
+longest-palindromic-substring | Expand around 2n − 1 centres.
+best-time-to-buy-and-sell-stock-with-cooldown | Three states: holding, just sold, resting.
+burst-balloons | Choose the balloon that bursts last in each range.
+## Bit Manipulation
+*single-number | XOR everything; pairs disappear.
+counting-bits | bits(i) = bits(i / 2) + (i & 1).
+missing-number | XOR indices with values, or use the sum formula.
+## Design
+*insert-delete-getrandom-o1 | Array list plus index map; delete by swapping with the last element.
+design-hit-counter | A ring of 300 buckets. Leads naturally into rate limiting.
+snapshot-array | Keep a version history per index and binary search it.
+design-hashmap | Buckets, collisions, resizing: the HashMap internals question in code.

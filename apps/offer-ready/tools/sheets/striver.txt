@@ -1,0 +1,423 @@
+# Striver's A2Z DSA sheet (takeuforward.org), in his order.
+# Title | [~]lc:<slug> <other link>     (~ = LeetCode has a close variant, not the identical task)
+## Beginner Problems
+Pattern 1 | https://takeuforward.org/practice/dsa/pattern-1
+Pattern 2 | https://takeuforward.org/practice/dsa/pattern-2
+Pattern 3 | https://takeuforward.org/practice/dsa/pattern-3
+Pattern 4 | https://takeuforward.org/practice/dsa/pattern-4
+Pattern 5 | https://takeuforward.org/practice/dsa/pattern-5
+Pattern 6 | https://takeuforward.org/practice/dsa/pattern-6
+Pattern 7 | https://takeuforward.org/practice/dsa/pattern-7
+Pattern 8 | https://takeuforward.org/practice/dsa/pattern-8
+Pattern 9 | https://takeuforward.org/practice/dsa/pattern-9
+Pattern 10 | https://takeuforward.org/practice/dsa/pattern-10
+Pattern 11 | https://takeuforward.org/practice/dsa/pattern-11
+Pattern 12 | https://takeuforward.org/practice/dsa/pattern-12
+Pattern 13 | https://takeuforward.org/practice/dsa/pattern-13
+Pattern 14 | https://takeuforward.org/practice/dsa/pattern-14
+Pattern 15 | https://takeuforward.org/practice/dsa/pattern-15
+Pattern 16 | https://takeuforward.org/practice/dsa/pattern-16
+Pattern 17 | https://takeuforward.org/practice/dsa/pattern-17
+Pattern 18 | https://takeuforward.org/practice/dsa/pattern-18
+Pattern 19 | https://takeuforward.org/practice/dsa/pattern-19
+Pattern 20 | https://takeuforward.org/practice/dsa/pattern-20
+Pattern 21 | https://takeuforward.org/practice/dsa/pattern-21
+Pattern 22 | https://takeuforward.org/practice/dsa/pattern-22
+Count all Digits of a Number | https://www.geeksforgeeks.org/problems/count-total-digits-in-a-number/1
+Count number of odd digits in a number | https://takeuforward.org/practice/dsa/count-number-of-odd-digits-in-a-number
+Reverse a number | lc:reverse-integer https://takeuforward.org/practice/dsa/reverse-a-number
+Palindrome Number | lc:palindrome-number https://takeuforward.org/practice/dsa/palindrome-number
+Return the Largest Digit in a Number | https://takeuforward.org/practice/dsa/return-the-largest-digit-in-a-number
+Factorial of a given number | https://takeuforward.org/practice/dsa/factorial-of-a-given-number-i
+Check if the Number is Armstrong | lc:armstrong-number https://takeuforward.org/practice/dsa/check-if-the-number-if-armstrong
+Check for Perfect Number | https://www.geeksforgeeks.org/problems/perfect-numbers3207/1
+Check for Prime Number | https://www.geeksforgeeks.org/problems/prime-number2314/1
+Count of Prime Numbers till N | ~lc:count-primes https://takeuforward.org/practice/dsa/count-of-prime-numbers-till-n
+GCD of Two Numbers | https://www.geeksforgeeks.org/problems/gcd-of-two-numbers3459/1
+LCM of two numbers | https://www.geeksforgeeks.org/problems/lcm-of-two-numbers/1
+Divisors of a Number | https://www.geeksforgeeks.org/problems/all-divisors-of-a-number/1
+Sum of Array Elements | https://www.geeksforgeeks.org/problems/sum-all-array-elements/1
+Count of odd numbers in Array | https://takeuforward.org/practice/dsa/count-of-odd-numbers-in-array
+Check if the Array is Sorted I | https://www.geeksforgeeks.org/problems/check-if-an-array-is-sorted0701/1
+Reverse an array | https://www.geeksforgeeks.org/problems/reverse-an-array/1
+Highest Occurring Element in an Array | https://takeuforward.org/practice/dsa/highest-occurring-element-in-an-array
+Second Highest Occurring Element | https://takeuforward.org/practice/dsa/second-highest-occurring-element
+Sum of Highest and Lowest Frequency | https://takeuforward.org/practice/dsa/sum-of-highest-and-lowest-frequency
+Reverse a String II | lc:reverse-string https://www.geeksforgeeks.org/problems/reverse-a-string/1
+Palindrome Check | https://www.geeksforgeeks.org/problems/check-palindrome--141628/1
+Largest Odd Number in a String | lc:largest-odd-number-in-string https://takeuforward.org/practice/dsa/largest-odd-number-in-a-string
+Longest Common Prefix | lc:longest-common-prefix https://takeuforward.org/practice/dsa/longest-common-prefix
+Isomorphic Strings | lc:isomorphic-strings https://takeuforward.org/practice/dsa/isomorphic-string
+Rotate String | lc:rotate-string https://takeuforward.org/practice/dsa/rotate-string
+Valid Anagram | lc:valid-anagram https://takeuforward.org/practice/dsa/valid-anagram
+Sort Characters by Frequency | lc:sort-characters-by-frequency https://takeuforward.org/practice/dsa/sort-characters-by-frequency
+Sum of First N Numbers | https://www.geeksforgeeks.org/problems/recursively-sum-n-numbers/1
+Factorial of a Given Number | https://takeuforward.org/practice/dsa/factorial-of-a-given-number-ii
+Sum of Array Elements II | https://takeuforward.org/practice/dsa/sum-of-array-elements-ii
+Reverse a String I | https://takeuforward.org/practice/dsa/reverse-a-string-i
+Check if String is Palindrome or Not | ~lc:valid-palindrome https://takeuforward.org/practice/dsa/check-if-string-is-palindrome-or-not-
+Check if a Number is Prime or Not | https://takeuforward.org/practice/dsa/check-if-a-number-is-prime-or-not
+Reverse an array 2 | https://takeuforward.org/practice/dsa/reverse-an-array-ii
+Check if the Array is Sorted II | ~lc:check-if-array-is-sorted-and-rotated https://takeuforward.org/practice/dsa/check-if-the-array-is-sorted-ii
+Sum of Digits in a Given Number | https://www.geeksforgeeks.org/problems/sum-of-digits1742/1
+Fibonacci Number | lc:fibonacci-number https://takeuforward.org/practice/dsa/fibonacci-number
+## Sorting
+Selection Sort | https://www.geeksforgeeks.org/problems/selection-sort/1
+Bubble Sort | https://www.geeksforgeeks.org/problems/bubble-sort/1
+Insertion Sorting | https://www.geeksforgeeks.org/problems/insertion-sort/1
+Merge Sorting | ~lc:sort-an-array https://www.geeksforgeeks.org/problems/merge-sort/1
+Quick Sorting | ~lc:sort-an-array https://www.geeksforgeeks.org/problems/quick-sort/1
+## Arrays
+Linear Search | https://www.geeksforgeeks.org/problems/who-will-win-1587115621/1
+Largest Element | https://takeuforward.org/practice/dsa/largest-element
+Second Largest Element | https://www.geeksforgeeks.org/problems/second-largest3735/1
+Maximum Consecutive Ones | lc:max-consecutive-ones https://takeuforward.org/practice/dsa/maximum-consecutive-ones
+Left Rotate Array by One | ~lc:rotate-array https://takeuforward.org/practice/dsa/left-rotate-array-by-one
+Left Rotate Array by K Places | lc:rotate-array https://takeuforward.org/practice/dsa/left-rotate-array
+Move Zeros to End | lc:move-zeroes https://takeuforward.org/practice/dsa/move-zeros-to-end
+Remove duplicates from sorted array | lc:remove-duplicates-from-sorted-array https://takeuforward.org/practice/dsa/remove-duplicates-from-sorted-array
+Find missing number | lc:missing-number https://takeuforward.org/practice/dsa/find-missing-number
+Union of two sorted arrays | https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1
+Intersection of two sorted arrays | https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-array-1587115620/1
+Majority Element-I | lc:majority-element https://takeuforward.org/practice/dsa/majority-element-i
+Leaders in an Array | https://www.geeksforgeeks.org/problems/leaders-in-an-array-1587115620/1
+Rearrange array elements by sign | lc:rearrange-array-elements-by-sign https://takeuforward.org/practice/dsa/rearrange-array-elements-by-sign
+Print the matrix in spiral manner | lc:spiral-matrix https://takeuforward.org/practice/dsa/print-the-matrix-in-spiral-manner
+Pascal's Triangle I | lc:pascals-triangle https://takeuforward.org/practice/dsa/pascals-triangle-i
+Pascal's Triangle II | ~lc:pascals-triangle-ii https://www.geeksforgeeks.org/problems/pascal-triangle0652/1
+Pascal's Triangle III | lc:pascals-triangle https://takeuforward.org/practice/dsa/pascals-triangle-iii
+Rotate matrix by 90 degrees | lc:rotate-image https://takeuforward.org/practice/dsa/rotate-matrix-by-90-degrees
+Set Matrix Zeroes | lc:set-matrix-zeroes https://takeuforward.org/practice/dsa/set-matrix-zeroes
+Two Sum | lc:two-sum https://takeuforward.org/practice/dsa/two-sum
+3 Sum | lc:3sum https://takeuforward.org/practice/dsa/3-sum
+4 Sum | lc:4sum https://takeuforward.org/practice/dsa/4-sum
+Sort an array of 0's 1's and 2's | lc:sort-colors https://takeuforward.org/practice/dsa/sort-an-array-of-0's-1's-and-2's
+Kadane's Algorithm | lc:maximum-subarray https://www.geeksforgeeks.org/problems/kadanes-algorithm-1587115620/1
+Next Permutation | lc:next-permutation https://takeuforward.org/practice/dsa/next-permutation
+Majority Element-II | lc:majority-element-ii https://takeuforward.org/practice/dsa/majority-element-ii
+Find the repeating and missing number | ~lc:set-mismatch https://www.geeksforgeeks.org/problems/find-missing-and-repeating2512/1
+Count Inversions | ~lc:count-of-smaller-numbers-after-self https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1
+Reverse Pairs | lc:reverse-pairs https://takeuforward.org/practice/dsa/reverse-pairs
+Maximum Product Subarray in an Array | lc:maximum-product-subarray https://takeuforward.org/practice/dsa/maximum-product-subarray-in-an-array
+Merge two sorted arrays without extra space | lc:merge-sorted-array https://takeuforward.org/practice/dsa/merge-two-sorted-arrays-without-extra-space
+## Hashing
+Longest Consecutive Sequence in an Array | lc:longest-consecutive-sequence https://takeuforward.org/practice/dsa/longest-consecutive-sequence-in-an-array
+Longest subarray with sum K | https://www.geeksforgeeks.org/problems/longest-sub-array-with-sum-k0809/1
+Largest Subarray with Sum 0 | https://www.geeksforgeeks.org/problems/largest-subarray-with-0-sum/1
+Count subarrays with given sum | lc:subarray-sum-equals-k https://takeuforward.org/practice/dsa/count-subarrays-with-given-sum
+Count subarrays with given xor K | https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1
+## Binary Search
+Search X in sorted array | lc:binary-search https://takeuforward.org/practice/dsa/search-x-in-sorted-array
+Lower Bound | https://www.geeksforgeeks.org/problems/implement-lower-bound/1
+Upper Bound | https://www.geeksforgeeks.org/problems/implement-upper-bound/1
+Search insert position | lc:search-insert-position https://takeuforward.org/practice/dsa/search-insert-position
+Floor and Ceil in Sorted Array | https://takeuforward.org/practice/dsa/floor-and-ceil-in-sorted-array
+First and last occurrence | lc:find-first-and-last-position-of-element-in-sorted-array https://takeuforward.org/practice/dsa/first-and-last-occurrence
+Search in rotated sorted array-I | lc:search-in-rotated-sorted-array https://takeuforward.org/practice/dsa/search-in-rotated-sorted-array-i
+Search in rotated sorted array-II | lc:search-in-rotated-sorted-array-ii https://takeuforward.org/practice/dsa/search-in-rotated-sorted-array-2
+Find minimum in Rotated Sorted Array | lc:find-minimum-in-rotated-sorted-array https://takeuforward.org/practice/dsa/find-minimum-in-rotated-sorted-array
+Find out how many times the array is rotated | https://takeuforward.org/practice/dsa/find-out-how-many-times-the-array-is-rotated
+Single element in sorted array | lc:single-element-in-a-sorted-array https://takeuforward.org/practice/dsa/single-element-in-sorted-array
+Find square root of a number | lc:sqrtx https://www.geeksforgeeks.org/problems/square-root/1
+Find Nth root of a number | https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1
+Find the smallest divisor | lc:find-the-smallest-divisor-given-a-threshold https://takeuforward.org/practice/dsa/find-the-smallest-divisor
+Koko eating bananas | lc:koko-eating-bananas https://takeuforward.org/practice/dsa/koko-eating-bananas
+Minimum days to make M bouquets | lc:minimum-number-of-days-to-make-m-bouquets https://takeuforward.org/practice/dsa/minimum-days-to-make-m-bouquets
+Capacity to Ship Packages Within D Days | lc:capacity-to-ship-packages-within-d-days https://takeuforward.org/practice/dsa/capacity-to-ship-packages-within-d-days
+Kth Missing Positive Number | lc:kth-missing-positive-number https://takeuforward.org/practice/dsa/kth-missing-positive-number
+Painter's Partition | lc:split-array-largest-sum https://www.geeksforgeeks.org/problems/the-painters-partition-problem1535/1
+Aggressive Cows | lc:magnetic-force-between-two-balls https://www.geeksforgeeks.org/problems/aggressive-cows/1
+Book Allocation Problem | lc:split-array-largest-sum https://takeuforward.org/practice/dsa/book-allocation-problem
+Find peak element | lc:find-peak-element https://takeuforward.org/practice/dsa/find-peak-element
+Median of 2 sorted arrays | lc:median-of-two-sorted-arrays https://takeuforward.org/practice/dsa/median-of-2-sorted-arrays
+Kth element of 2 sorted arrays | ~lc:median-of-two-sorted-arrays https://takeuforward.org/practice/dsa/kth-element-of-2-sorted-arrays
+Minimize Max Distance to Gas Station | lc:minimize-max-distance-to-gas-station https://takeuforward.org/practice/dsa/minimise-max-distance-to-gas-stations
+Split array - largest sum | lc:split-array-largest-sum https://takeuforward.org/practice/dsa/split-array---largest-sum
+Find row with maximum 1's | https://takeuforward.org/practice/dsa/find-row-with-maximum-1's
+Search in a 2D Matrix | lc:search-a-2d-matrix https://takeuforward.org/practice/dsa/search-in-a-2d-matrix
+Search in 2D matrix - II | lc:search-a-2d-matrix-ii https://takeuforward.org/practice/dsa/search-in-2d-matrix-ii
+Find Peak Element - II | lc:find-a-peak-element-ii https://takeuforward.org/practice/dsa/find-peak-element-ii
+Matrix Median | https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1
+## Recursion
+Pow(x,n) | lc:powx-n https://takeuforward.org/practice/dsa/pow(x,n)
+Generate Parentheses | lc:generate-parentheses https://takeuforward.org/practice/dsa/generate-parentheses
+Power Set | lc:subsets https://takeuforward.org/practice/dsa/power-set
+Check if there exists a subsequence with sum K | https://takeuforward.org/practice/dsa/check-if-there-exists-a-subsequence-with-sum-k
+Count all subsequences with sum K | https://takeuforward.org/practice/dsa/count-all-subsequences-with-sum-k
+Combination Sum | lc:combination-sum https://takeuforward.org/practice/dsa/combination-sum
+Combination Sum II | lc:combination-sum-ii https://takeuforward.org/practice/dsa/combination-sum-ii
+Subsets I | https://www.geeksforgeeks.org/problems/subset-sums2234/1
+Subsets II | lc:subsets-ii https://takeuforward.org/practice/dsa/subsets-ii
+Combination Sum III | lc:combination-sum-iii https://takeuforward.org/practice/dsa/combination-sum-iii
+Letter Combinations of a Phone Number | lc:letter-combinations-of-a-phone-number https://takeuforward.org/practice/dsa/letter-combinations-of-a-phone-number
+Palindrome partitioning | lc:palindrome-partitioning https://takeuforward.org/practice/dsa/palindrome-partitioning
+Word Search | lc:word-search https://takeuforward.org/practice/dsa/word-search
+N Queen | lc:n-queens https://takeuforward.org/practice/dsa/n-queen
+Rat in a Maze | https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1
+M Coloring Problem | https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1
+Sudoku Solver | lc:sudoku-solver https://takeuforward.org/practice/dsa/sudoko-solver
+## Linked-List
+Traversal in Linked List | https://www.geeksforgeeks.org/problems/linkedlist-traversal/1
+Deletion of the head of LL | ~lc:delete-node-in-a-linked-list https://takeuforward.org/practice/dsa/deletion-of-the-head-of-ll
+Deletion of the tail of Linked List | https://www.geeksforgeeks.org/problems/deletion-at-the-end-of-a-linked-list/1
+Deletion of the Kth element of Linked List | https://takeuforward.org/practice/dsa/deletion-of-the-kth-element-of-ll
+Delete the element with value X | lc:remove-linked-list-elements https://takeuforward.org/practice/dsa/delete-the-element-with-value-x
+Insertion at the head of Linked List | https://takeuforward.org/practice/dsa/insertion-at-the-head-of-ll
+Insertion at the tail of Linked List | https://www.geeksforgeeks.org/problems/linked-list-insertion-1587115620/1
+Insertion at the Kth position of Linked List | https://takeuforward.org/practice/dsa/insertion-at-the-kth-position-of-ll
+Insertion before the value X in Linked List | https://takeuforward.org/practice/dsa/insertion-before-the-value-x-in-ll
+Convert Array to Doubly Linked List | https://www.geeksforgeeks.org/problems/create-a-doubly-linked-list-from-a-given-array/1
+Delete Tail of Doubly Linked List | https://takeuforward.org/practice/dsa/delete-tail-of-dll
+Delete Kth Element of Doubly Linked List | https://takeuforward.org/practice/dsa/delete-kth-element-of-dll
+Removing given node in Doubly Linked List | https://takeuforward.org/practice/dsa/removing-given-node-in-dll
+Insert node before head in Doubly Linked List | https://takeuforward.org/practice/dsa/insert-node-before-head-in-dll
+Insert node before tail in Doubly Linked List | https://takeuforward.org/practice/dsa/insert-node-before-tail-in-dll
+Insert node before (kth node) in Doubly Linked List | https://takeuforward.org/practice/dsa/insert-node-before-kth-node-in-dll
+Insert before given node in Doubly Linked List | https://takeuforward.org/practice/dsa/insert-before-given-node-in-dll
+Add two numbers in Linked List | lc:add-two-numbers https://takeuforward.org/practice/dsa/add-two-numbers-in-ll
+Segregate odd and even nodes in Linked List | lc:odd-even-linked-list https://takeuforward.org/practice/dsa/segregate-odd-and-even-nodes-in-ll
+Sort a Linked List of 0's 1's and 2's | https://www.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1
+Remove Nth node from the back of the LL | lc:remove-nth-node-from-end-of-list https://takeuforward.org/practice/dsa/remove-nth-node-from-the-back-of-the-ll
+Reverse a LL | lc:reverse-linked-list https://takeuforward.org/practice/dsa/reverse-a-ll
+Add one to a number represented by LL | lc:plus-one-linked-list https://takeuforward.org/practice/dsa/add-one-to-a-number-represented-by-ll
+Find Middle of Linked List | lc:middle-of-the-linked-list https://takeuforward.org/practice/dsa/find-middle-of-linked-list
+Delete the middle node in LL | lc:delete-the-middle-node-of-a-linked-list https://takeuforward.org/practice/dsa/delete-the-middle-node-in-ll
+Check if LL is palindrome or not | lc:palindrome-linked-list https://takeuforward.org/practice/dsa/check-if-ll-is-palindrome-or-not
+Find the intersection point of Y LL | lc:intersection-of-two-linked-lists https://takeuforward.org/practice/dsa/find-the-intersection-point-of-y-ll
+Detect a loop in LL | lc:linked-list-cycle https://takeuforward.org/practice/dsa/detect-a-loop-in-ll
+Find the starting point in LL | lc:linked-list-cycle-ii https://takeuforward.org/practice/dsa/find-the-starting-point-in-ll
+Length of loop in LL | https://takeuforward.org/practice/dsa/length-of-loop-in-ll
+Reverse LL in group of given size K | lc:reverse-nodes-in-k-group https://takeuforward.org/practice/dsa/reverse-ll-in-group-of-given-size-k
+Rotate a LL | lc:rotate-list https://takeuforward.org/practice/dsa/rotate-a-ll
+Merge two Sorted Lists | lc:merge-two-sorted-lists https://takeuforward.org/practice/dsa/merge-sorted-lists-
+Flattening of LL | https://www.geeksforgeeks.org/problems/flattening-a-linked-list/1
+Sort LL | lc:sort-list https://takeuforward.org/practice/dsa/sort-ll
+Clone a LL with random and next pointer | lc:copy-list-with-random-pointer https://takeuforward.org/practice/dsa/clone-a-ll-with-random-and-next-pointer
+Delete all occurrences of a key in DLL | https://www.geeksforgeeks.org/problems/delete-all-occurrences-of-a-given-key-in-a-doubly-linked-list/1
+Remove duplicates from sorted DLL | https://www.geeksforgeeks.org/problems/remove-duplicates-from-a-sorted-doubly-linked-list/1
+Find Pairs with Given Sum in Doubly Linked List | https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1
+## Bit Manipulation
+Minimum Bit Flips to Convert Number | lc:minimum-bit-flips-to-convert-number https://takeuforward.org/practice/dsa/minimum-bit-flips-to-convert-number
+Single Number - I | lc:single-number https://takeuforward.org/practice/dsa/single-number---i
+Single Number - II | lc:single-number-ii https://takeuforward.org/practice/dsa/single-number---ii
+Single Number - III | lc:single-number-iii https://takeuforward.org/practice/dsa/single-number---iii
+Divide two numbers without multiplication and division | lc:divide-two-integers https://takeuforward.org/practice/dsa/divide-two-numbers-without-multiplication-and-division
+Power Set Bit Manipulation | lc:subsets https://takeuforward.org/practice/dsa/power-set-bit-manipulation
+XOR of numbers in a given range | https://www.geeksforgeeks.org/problems/find-xor-of-numbers-from-l-to-r/1
+## Greedy Algorithms
+Assign Cookies | lc:assign-cookies https://takeuforward.org/practice/dsa/assign-cookies
+Lemonade Change | lc:lemonade-change https://takeuforward.org/practice/dsa/lemonade-change
+Fractional Knapsack | https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1
+Jump Game - I | lc:jump-game https://takeuforward.org/practice/dsa/jump-game---i
+Shortest Job First | ~lc:single-threaded-cpu https://www.geeksforgeeks.org/problems/shortest-job-first/1
+Job sequencing Problem | https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1
+N meetings in one room | ~lc:non-overlapping-intervals https://www.geeksforgeeks.org/problems/maximum-meetings-in-one-room/1
+Non-overlapping Intervals | lc:non-overlapping-intervals https://takeuforward.org/practice/dsa/non-overlapping-intervals
+Insert Interval | lc:insert-interval https://takeuforward.org/practice/dsa/insert-interval
+Merge Intervals | lc:merge-intervals https://takeuforward.org/practice/dsa/merge-intervals
+Minimum number of platforms required for a railway | ~lc:meeting-rooms-ii https://takeuforward.org/practice/dsa/minimum-number-of-platforms-required-for-a-railway
+Valid Parenthesis Checker | lc:valid-parenthesis-string https://takeuforward.org/practice/dsa/valid-paranthesis-checker
+Candy | lc:candy https://takeuforward.org/practice/dsa/candy
+Jump Game II | lc:jump-game-ii https://takeuforward.org/practice/dsa/jump-game-ii
+## Sliding Window / 2 Pointer
+Maximum Points You Can Obtain from Cards | lc:maximum-points-you-can-obtain-from-cards https://takeuforward.org/practice/dsa/maximum-points-you-can-obtain-from-cards-
+Longest Substring Without Repeating Characters | lc:longest-substring-without-repeating-characters https://takeuforward.org/practice/dsa/longest-substring-without-repeating-characters
+Max Consecutive Ones III | lc:max-consecutive-ones-iii https://takeuforward.org/practice/dsa/max-consecutive-ones-iii
+Fruit Into Baskets | lc:fruit-into-baskets https://takeuforward.org/practice/dsa/fruit-into-baskets
+Longest Substring With At Most K Distinct Characters | lc:longest-substring-with-at-most-k-distinct-characters https://takeuforward.org/practice/dsa/longest-substring-with-at-most-k-distinct-characters
+Longest Repeating Character Replacement | lc:longest-repeating-character-replacement https://takeuforward.org/practice/dsa/longest-repeating-character-replacement
+Minimum Window Substring | lc:minimum-window-substring https://takeuforward.org/practice/dsa/minimum-window-substring-
+Number of Substrings Containing All Three Characters | lc:number-of-substrings-containing-all-three-characters https://takeuforward.org/practice/dsa/number-of-substrings-containing-all-three-characters
+Binary Subarrays With Sum | lc:binary-subarrays-with-sum https://takeuforward.org/practice/dsa/binary-subarrays-with-sum
+Count number of Nice subarrays | lc:count-number-of-nice-subarrays https://takeuforward.org/practice/dsa/count-number-of-nice-subarrays
+Subarrays with K Different Integers | lc:subarrays-with-k-different-integers https://takeuforward.org/practice/dsa/subarrays-with-k-different-integers
+## Stack / Queues
+Implement Stack using Arrays | https://www.geeksforgeeks.org/problems/implement-stack-using-array/1
+Implement Queue using Arrays | https://www.geeksforgeeks.org/problems/implement-queue-using-array/1
+Implement Stack using Queue | lc:implement-stack-using-queues https://takeuforward.org/practice/dsa/implement-stack-using-queue
+Implement Queue using Stack | lc:implement-queue-using-stacks https://takeuforward.org/practice/dsa/implement-queue-using-stack
+Implement stack using Linkedlist | https://takeuforward.org/practice/dsa/implement-stack-using-linkedlist
+Implement queue using Linkedlist | https://takeuforward.org/practice/dsa/implement-queue-using-linkedlist
+Balanced Parenthesis | lc:valid-parentheses https://takeuforward.org/practice/dsa/balanced-paranthesis
+Next Greater Element | ~lc:next-greater-element-i https://takeuforward.org/practice/dsa/next-greater-element
+Next Greater Element - 2 | lc:next-greater-element-ii https://takeuforward.org/practice/dsa/next-greater-element---2
+Asteroid Collision | lc:asteroid-collision https://takeuforward.org/practice/dsa/asteroid-collision
+Sum of Subarray Minimums | lc:sum-of-subarray-minimums https://takeuforward.org/practice/dsa/sum-of-subarray-minimums
+Sum of Subarray Ranges | lc:sum-of-subarray-ranges https://takeuforward.org/practice/dsa/sum-of-subarray-ranges
+Remove K Digits | lc:remove-k-digits https://takeuforward.org/practice/dsa/remove-k-digits
+Implement Min Stack | lc:min-stack https://takeuforward.org/practice/dsa/implement-min-stack
+Sliding Window Maximum | lc:sliding-window-maximum https://takeuforward.org/practice/dsa/sliding-window-maximum
+Trapping Rainwater | lc:trapping-rain-water https://takeuforward.org/practice/dsa/trapping-rainwater
+Largest rectangle in a histogram | lc:largest-rectangle-in-histogram https://takeuforward.org/practice/dsa/largest-rectangle-in-a-histogram
+Maximum Rectangles | lc:maximal-rectangle https://takeuforward.org/practice/dsa/maximum-rectangles
+Stock span problem | lc:online-stock-span https://takeuforward.org/practice/dsa/stock-span-problem
+Celebrity Problem | lc:find-the-celebrity https://takeuforward.org/practice/dsa/celebrity-problem
+LRU Cache | lc:lru-cache https://takeuforward.org/practice/dsa/lru-cache
+LFU Cache | lc:lfu-cache https://takeuforward.org/practice/dsa/lfu-cache
+## Binary Trees
+Inorder Traversal | lc:binary-tree-inorder-traversal https://takeuforward.org/practice/dsa/inorder-traversal
+Preorder Traversal | lc:binary-tree-preorder-traversal https://takeuforward.org/practice/dsa/preorder-traversal
+Postorder Traversal | lc:binary-tree-postorder-traversal https://takeuforward.org/practice/dsa/postorder-traversal
+Level Order Traversal | lc:binary-tree-level-order-traversal https://takeuforward.org/practice/dsa/level-order-traversal
+Pre, Post, Inorder in one traversal | https://takeuforward.org/practice/dsa/pre,-post,-inorder-in-one-traversal
+Maximum Depth in BT | lc:maximum-depth-of-binary-tree https://takeuforward.org/practice/dsa/maximum-depth-in-bt
+Check if two trees are identical or not | lc:same-tree https://takeuforward.org/practice/dsa/check-if-two-trees-are-identical-or-not
+Check for balanced binary tree | lc:balanced-binary-tree https://takeuforward.org/practice/dsa/check-for-balanced-binary-tree
+Diameter of Binary Tree | lc:diameter-of-binary-tree https://takeuforward.org/practice/dsa/diameter-of-binary-tree
+Maximum path sum | lc:binary-tree-maximum-path-sum https://takeuforward.org/practice/dsa/maximum-path-sum-
+Check for symmetrical BTs | lc:symmetric-tree https://takeuforward.org/practice/dsa/check-for-symmetrical-bts
+Children Sum Property in Binary Tree | https://www.geeksforgeeks.org/problems/children-sum-parent/1
+Zig Zag or Spiral Traversal | lc:binary-tree-zigzag-level-order-traversal https://takeuforward.org/practice/dsa/zig-zag-or-spiral-traversal
+Boundary Traversal | lc:boundary-of-binary-tree https://takeuforward.org/practice/dsa/boundary-traversal
+Vertical Order Traversal | lc:vertical-order-traversal-of-a-binary-tree https://takeuforward.org/practice/dsa/vertical-order-traversal
+Top View of BT | https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1
+Bottom view of BT | https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1
+Right/Left View of BT | lc:binary-tree-right-side-view https://takeuforward.org/practice/dsa/right-left-view-of-bt
+Print root to leaf path in BT | lc:binary-tree-paths https://www.geeksforgeeks.org/problems/root-to-leaf-paths/1
+LCA in BT | lc:lowest-common-ancestor-of-a-binary-tree https://takeuforward.org/practice/dsa/lca-in-bt
+Maximum Width of BT | lc:maximum-width-of-binary-tree https://takeuforward.org/practice/dsa/maximum-width-of-bt
+Print all nodes at a distance of K in BT | lc:all-nodes-distance-k-in-binary-tree https://takeuforward.org/practice/dsa/print-all-nodes-at-a-distance-of-k-in-bt
+Minimum time taken to burn the BT from a given Node | lc:amount-of-time-for-binary-tree-to-be-infected https://takeuforward.org/practice/dsa/minimum-time-taken-to-burn-the-bt-from-a-given-node
+Count total nodes in a complete BT | lc:count-complete-tree-nodes https://takeuforward.org/practice/dsa/count-total-nodes-in-a-complete-bt
+Flatten Binary Tree to Linked List | lc:flatten-binary-tree-to-linked-list https://takeuforward.org/practice/dsa/flatten-binary-tree-to-linked-list
+Requirements needed to construct a unique BT | https://takeuforward.org/practice/dsa/requirements-needed-to-construct-a-unique-bt
+Construct a BT from Preorder and Inorder | lc:construct-binary-tree-from-preorder-and-inorder-traversal https://takeuforward.org/practice/dsa/construct-a-bt-from-preorder-and-inorder
+Construct a BT from Postorder and Inorder | lc:construct-binary-tree-from-inorder-and-postorder-traversal https://takeuforward.org/practice/dsa/construct-a-bt-from-postorder-and-inorder
+Serialize and De-serialize BT | lc:serialize-and-deserialize-binary-tree https://takeuforward.org/practice/dsa/serialize-and-de-serialize-bt
+Morris Inorder Traversal | lc:binary-tree-inorder-traversal https://takeuforward.org/practice/dsa/morris-inorder-traversal-
+Morris Preorder Traversal | lc:binary-tree-preorder-traversal https://takeuforward.org/practice/dsa/morris-preorder-traversal-
+## Binary Search Trees
+Search in BST | lc:search-in-a-binary-search-tree https://takeuforward.org/practice/dsa/search-in-bst
+Floor and Ceil in a BST | https://takeuforward.org/practice/dsa/floor-and-ceil-in-a-bst
+Insert a given node in BST | lc:insert-into-a-binary-search-tree https://takeuforward.org/practice/dsa/insert-a-given-node-in-bst
+Delete a node in BST | lc:delete-node-in-a-bst https://takeuforward.org/practice/dsa/delete-a-node-in-bst
+Kth Smallest and Largest element in BST | lc:kth-smallest-element-in-a-bst https://takeuforward.org/practice/dsa/kth-smallest-and-largest-element-in-bst
+Check if a tree is a BST or not | lc:validate-binary-search-tree https://takeuforward.org/practice/dsa/check-if-a-tree-is-a-bst-or-not
+LCA in BST | lc:lowest-common-ancestor-of-a-binary-search-tree https://takeuforward.org/practice/dsa/lca-in-bst
+Construct a BST from a preorder traversal | lc:construct-binary-search-tree-from-preorder-traversal https://takeuforward.org/practice/dsa/construct-a-bst-from-a-preorder-traversal
+Inorder successor and predecessor in BST | lc:inorder-successor-in-bst https://takeuforward.org/practice/dsa/inorder-successor-and-predecessor-in-bst
+BST iterator | lc:binary-search-tree-iterator https://takeuforward.org/practice/dsa/bst-iterator
+Two sum in BST | lc:two-sum-iv-input-is-a-bst https://takeuforward.org/practice/dsa/two-sum-in-bst
+Correct BST with two nodes swapped | lc:recover-binary-search-tree https://takeuforward.org/practice/dsa/correct-bst-with-two-nodes-swapped
+Largest BST in Binary Tree | ~lc:maximum-sum-bst-in-binary-tree https://takeuforward.org/practice/dsa/largest-bst-in-binary-tree
+## Heaps
+Heapify Algorithm | https://takeuforward.org/practice/dsa/heapify-algorithm
+Build heap from a given Array | https://www.geeksforgeeks.org/problems/heapify-the-vector--102013/1
+Implement Min Heap | https://www.geeksforgeeks.org/problems/min-heap-implementation/1
+Implement Max Heap | https://www.geeksforgeeks.org/problems/max-heap-implementation/1
+Check if an array represents a min heap | https://takeuforward.org/practice/dsa/check-if-an-array-represents-a-min-heap-
+Convert Min Heap to Max Heap | https://takeuforward.org/practice/dsa/convert-min-heap-to-max-heap
+Heap Sort | ~lc:sort-an-array https://www.geeksforgeeks.org/problems/heap-sort/1
+K-th Largest element in an array | lc:kth-largest-element-in-an-array https://takeuforward.org/practice/dsa/k-th-largest-element-in-an-array
+Kth largest element in a stream of running integers | lc:kth-largest-element-in-a-stream https://takeuforward.org/practice/dsa/kth-largest-element-in-a-stream-of-running-integers
+## Graphs
+Traversal Techniques | https://takeuforward.org/practice/dsa/traversal-techniques
+Connected Components | lc:number-of-provinces https://www.geeksforgeeks.org/problems/number-of-provinces/1
+Number of provinces | lc:number-of-provinces https://takeuforward.org/practice/dsa/number-of-provinces
+Number of islands | lc:number-of-islands https://takeuforward.org/practice/dsa/number-of-islands
+Flood fill algorithm | lc:flood-fill https://takeuforward.org/practice/dsa/flood-fill-algorithm
+Number of enclaves | lc:number-of-enclaves https://takeuforward.org/practice/dsa/number-of-enclaves
+Rotten Oranges | lc:rotting-oranges https://takeuforward.org/practice/dsa/rotten-oranges
+Distance of nearest cell having one | lc:01-matrix https://takeuforward.org/practice/dsa/distance-of-nearest-cell-having-one
+Surrounded Regions | lc:surrounded-regions https://takeuforward.org/practice/dsa/surrounded-regions
+Number of distinct islands | ~lc:number-of-distinct-islands https://www.geeksforgeeks.org/problems/number-of-distinct-islands/1
+Detect a cycle in an undirected graph | https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1
+Bipartite graph | lc:is-graph-bipartite https://takeuforward.org/practice/dsa/bipartite-graph
+Topological sort or Kahn's algorithm | ~lc:course-schedule-ii https://www.geeksforgeeks.org/problems/topological-sort/1
+Detect a cycle in a directed graph | lc:course-schedule https://takeuforward.org/practice/dsa/detect-a-cycle-in-a-directed-graph
+Find eventual safe states | lc:find-eventual-safe-states https://takeuforward.org/practice/dsa/find-eventual-safe-states
+Course Schedule I | lc:course-schedule https://takeuforward.org/practice/dsa/course-schedule-i
+Course Schedule II | lc:course-schedule-ii https://takeuforward.org/practice/dsa/course-schedule-ii
+Alien Dictionary | lc:alien-dictionary https://takeuforward.org/practice/dsa/alient-dictionary
+Shortest path in DAG | https://www.geeksforgeeks.org/problems/shortest-path-in-directed-acyclic-graph/1
+Shortest path in undirected graph with unit weights | https://takeuforward.org/practice/dsa/shortest-path-in-undirected-graph-with-unit-weights
+Word ladder I | lc:word-ladder https://takeuforward.org/practice/dsa/word-ladder-i
+Word ladder II | lc:word-ladder-ii https://takeuforward.org/practice/dsa/word-ladder-ii
+Dijkstra's algorithm | ~lc:network-delay-time https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1
+Print Shortest Path | https://www.geeksforgeeks.org/problems/shortest-path-in-undirected-graph-having-unit-distance/1
+Shortest Distance in a Binary Maze | lc:shortest-path-in-binary-matrix https://takeuforward.org/practice/dsa/shortest-path-with-minimum-effort
+Path with minimum effort | lc:path-with-minimum-effort https://takeuforward.org/practice/dsa/path-with-minimum-effort
+Cheapest flight within K stops | lc:cheapest-flights-within-k-stops https://takeuforward.org/practice/dsa/cheapest-flight-within-k-stops
+Minimum multiplications to reach end | https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1
+Number of ways to arrive at destination | lc:number-of-ways-to-arrive-at-destination https://takeuforward.org/practice/dsa/number-of-ways-to-arrive-at-destination
+Bellman ford algorithm | ~lc:network-delay-time https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1
+Floyd warshall algorithm | https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1
+Find the city with the smallest number of neighbors | lc:find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance https://takeuforward.org/practice/dsa/find-the-city-with-the-smallest-number-of-neighbors
+Disjoint Set | https://www.geeksforgeeks.org/problems/disjoint-set-union-find/1
+Find the MST weight | ~lc:min-cost-to-connect-all-points https://takeuforward.org/practice/dsa/find-the-mst-weight
+Number of operations to make network connected | lc:number-of-operations-to-make-network-connected https://takeuforward.org/practice/dsa/number-of-operations-to-make-network-connected
+Accounts merge | lc:accounts-merge https://takeuforward.org/practice/dsa/accounts-merge
+Number of islands II | lc:number-of-islands-ii https://takeuforward.org/practice/dsa/number-of-islands-ii
+Making a large island | lc:making-a-large-island https://takeuforward.org/practice/dsa/making-a-large-island
+Most stones removed with same row or column | lc:most-stones-removed-with-same-row-or-column https://takeuforward.org/practice/dsa/most-stones-removed-with-same-row-or-column
+Kosaraju's algorithm | https://www.geeksforgeeks.org/problems/strongly-connected-components-kosarajus-algo/1
+Bridges in graph | lc:critical-connections-in-a-network https://takeuforward.org/practice/dsa/bridges-in-graph
+Articulation point in graph | https://www.geeksforgeeks.org/problems/articulation-point2616/1
+## Dynamic Programming
+Climbing stairs | lc:climbing-stairs https://takeuforward.org/practice/dsa/climbing-stairs
+Frog Jump | ~lc:min-cost-climbing-stairs https://www.geeksforgeeks.org/problems/geek-jump/1
+Frog jump with K distances | https://takeuforward.org/practice/dsa/frog-jump-with-k-distances
+Maximum sum of non adjacent elements | lc:house-robber https://takeuforward.org/practice/dsa/maximum-sum-of-non-adjacent-elements
+House robber | lc:house-robber-ii https://takeuforward.org/practice/dsa/house-robber
+Ninja's training | https://www.geeksforgeeks.org/problems/geeks-training/1
+Grid unique paths | lc:unique-paths https://takeuforward.org/practice/dsa/grid-unique-paths
+Unique paths II | lc:unique-paths-ii https://takeuforward.org/practice/dsa/unique-paths-ii
+Minimum Falling Path Sum | lc:minimum-falling-path-sum https://takeuforward.org/practice/dsa/minimum-falling-path-sum
+Triangle | lc:triangle https://takeuforward.org/practice/dsa/triangle
+Cherry pickup II | lc:cherry-pickup-ii https://www.geeksforgeeks.org/problems/chocolate-pickup-ii/1
+Best time to buy and sell stock | lc:best-time-to-buy-and-sell-stock https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock
+Best time to buy and sell stock II | lc:best-time-to-buy-and-sell-stock-ii https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock-ii
+Best time to buy and sell stock III | lc:best-time-to-buy-and-sell-stock-iii https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock-iii
+Best time to buy and sell stock IV | lc:best-time-to-buy-and-sell-stock-iv https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock-iv
+Best time to buy and sell stock with transaction fees | lc:best-time-to-buy-and-sell-stock-with-transaction-fee https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock-with-cooldown-and-transaction-fees
+Subset sum equals to target | ~lc:partition-equal-subset-sum https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1
+Partition equal subset sum | lc:partition-equal-subset-sum https://takeuforward.org/practice/dsa/partition-equal-subset-sum
+Partition a set into two subsets with minimum absolute sum difference | ~lc:partition-array-into-two-arrays-to-minimize-sum-difference https://takeuforward.org/practice/dsa/partition-a-set-into-two-subsets-with-minimum-absolute-sum-difference
+Count subsets with sum K | https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1
+Count partitions with given difference | https://www.geeksforgeeks.org/problems/partitions-with-given-difference/1
+0 and 1 Knapsack | https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1
+Minimum coins | lc:coin-change https://takeuforward.org/practice/dsa/minimum-coins
+Target sum | lc:target-sum https://takeuforward.org/practice/dsa/target-sum
+Coin change II | lc:coin-change-ii https://takeuforward.org/practice/dsa/coin-change-ii
+Unbounded knapsack | https://takeuforward.org/practice/dsa/unbounded-knapsack
+Rod cutting problem | https://www.geeksforgeeks.org/problems/rod-cutting0840/1
+Longest Increasing Subsequence | lc:longest-increasing-subsequence https://takeuforward.org/practice/dsa/longest-increasing-subsequence
+Print Longest Increasing Subsequence | ~lc:longest-increasing-subsequence https://takeuforward.org/practice/dsa/print-longest-increasing-subsequence
+Largest Divisible Subset | lc:largest-divisible-subset https://takeuforward.org/practice/dsa/largest-divisible-subset
+Longest String Chain | lc:longest-string-chain https://takeuforward.org/practice/dsa/longest-string-chain
+Longest Bitonic Subsequence | https://www.geeksforgeeks.org/problems/longest-bitonic-subsequence0824/1
+Number of Longest Increasing Subsequences | lc:number-of-longest-increasing-subsequence https://takeuforward.org/practice/dsa/number-of-longest-increasing-subsequences
+Longest common subsequence | lc:longest-common-subsequence https://takeuforward.org/practice/dsa/longest-common-subsequence
+Longest common substring | ~lc:maximum-length-of-repeated-subarray https://www.geeksforgeeks.org/problems/longest-common-substring1452/1
+Longest palindromic subsequence | lc:longest-palindromic-subsequence https://takeuforward.org/practice/dsa/longest-palindromic-subsequence
+Minimum insertions to make string palindrome | lc:minimum-insertion-steps-to-make-a-string-palindrome https://takeuforward.org/practice/dsa/minimum-insertions-to-make-string-palindrome
+Minimum insertions or deletions to convert string A to B | lc:delete-operation-for-two-strings https://takeuforward.org/practice/dsa/minimum-insertions-or-deletions-to-convert-string-a-to-b
+Shortest common supersequence | lc:shortest-common-supersequence https://takeuforward.org/practice/dsa/shortest-common-supersequence
+Distinct subsequences | lc:distinct-subsequences https://takeuforward.org/practice/dsa/distinct-subsequences
+Edit distance | lc:edit-distance https://takeuforward.org/practice/dsa/edit-distance
+Wildcard matching | lc:wildcard-matching https://takeuforward.org/practice/dsa/wildcard-matching
+Matrix chain multiplication | https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1
+Burst balloons | lc:burst-balloons https://takeuforward.org/practice/dsa/burst-balloons
+Palindrome partitioning II | lc:palindrome-partitioning-ii https://takeuforward.org/practice/dsa/palindrome-partitioning-ii-
+Partition Array for Maximum Sum | lc:partition-array-for-maximum-sum https://takeuforward.org/practice/dsa/partition-array-for-maximum-sum
+Different Ways to Evaluate a Boolean Expression | ~lc:parsing-a-boolean-expression https://takeuforward.org/practice/dsa/different-ways-to-evaluate-a-boolean-expression
+## Tries
+Trie Implementation and Operations | lc:implement-trie-prefix-tree https://takeuforward.org/practice/dsa/trie-implementation-and-operations
+Trie Implementation and Advanced Operations | https://takeuforward.org/practice/dsa/trie-implementation-and-advanced-operations
+Longest Word with All Prefixes | lc:longest-word-with-all-prefixes https://www.geeksforgeeks.org/problems/longest-valid-word-with-all-prefixes/1
+Number of distinct substrings in a string | lc:number-of-distinct-substrings-in-a-string https://www.geeksforgeeks.org/problems/count-of-distinct-substrings/1
+Maximum XOR of two numbers in an array | lc:maximum-xor-of-two-numbers-in-an-array https://takeuforward.org/practice/dsa/maximum-xor-of-two-numbers-in-an-array
+Maximum Xor with an element from an array | lc:maximum-xor-with-an-element-from-array https://takeuforward.org/practice/dsa/maximum-xor-with-an-element-from-an-array
+## Strings (Advanced Algo)
+Reverse every word in a string | lc:reverse-words-in-a-string https://takeuforward.org/practice/dsa/reverse-every-word-in-a-string
+Minimum number of bracket reversals to make an expression balanced | https://practice.geeksforgeeks.org/problems/count-the-reversals/0
+Count and say | lc:count-and-say https://takeuforward.org/practice/dsa/count-and-say
+Rabin Karp Algorithm | ~lc:repeated-string-match https://takeuforward.org/practice/dsa/rabin-karp-algorithm
+Z function | https://takeuforward.org/practice/dsa/z-function
+KMP Algorithm or LPS array | lc:find-the-index-of-the-first-occurrence-in-a-string https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array
+Shortest Palindrome | lc:shortest-palindrome https://takeuforward.org/practice/dsa/shortest-palindrome
+Longest happy prefix | lc:longest-happy-prefix https://takeuforward.org/practice/dsa/longest-happy-prefix
+## Maths
+Print all primes till N | ~lc:count-primes https://takeuforward.org/practice/dsa/print-all-primes-till-n
+Prime factorisation of a Number | https://takeuforward.org/practice/dsa/prime-factorisation-of-a-number
+Count primes in range L to R | ~lc:count-primes https://takeuforward.org/practice/dsa/count-primes-in-range-l-to-r

@@ -25,12 +25,14 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Content bundle and backend seed are up to date (and every link resolves)
         run: node apps/offer-ready/tools/build.mjs --check
+      - name: DSA sheets are up to date and every problem has a link
+        run: node apps/offer-ready/tools/build-sheets.mjs --check
       - name: Java solutions compile and run
         run: node apps/offer-ready/tools/check-java.mjs
       - name: Web unit tests
         run: node --test apps/offer-ready/tests/*.test.mjs
       - name: Scripts parse
-        run: for f in apps/offer-ready/js/app.js apps/offer-ready/js/store.js apps/offer-ready/js/content.js apps/offer-ready/sw.js; do node --check "$f"; done
+        run: for f in apps/offer-ready/js/app.js apps/offer-ready/js/store.js apps/offer-ready/js/content.js apps/offer-ready/js/sheets.js apps/offer-ready/sw.js; do node --check "$f"; done
 
   server:
     runs-on: ubuntu-latest

@@ -2116,7 +2116,7 @@
    "module": "dsa",
    "chapter": "dp-2d",
    "type": "problem",
-   "level": "Hard",
+   "level": "Medium",
    "time": 25,
    "tags": [
     "dp",

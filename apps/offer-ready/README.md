@@ -11,6 +11,7 @@ Interview preparation for senior Java backend engineers targeting top product an
 | Module | Content |
 |---|---|
 | DSA | 14 fundamentals cards, 30 pattern chapters with templates, 81 LeetCode problems (statement, intuition, complexity, Java solution, edge cases, mistakes, follow-ups); Top 50 and Top 75 lists |
+| DSA Sheets | Offer Ready Special (130 hand-picked problems, 65 core, each with its key idea), Love Babbar 450, Striver A2Z and NeetCode 150, with LeetCode links wherever a match exists |
 | Java | Fundamentals, collections internals, Java 8+, concurrency (incl. virtual threads), JVM internals and troubleshooting |
 | Spring Boot | Core container, Boot, Data/JPA (N+1, locking, transactions), Security |
 | Backend | API design, idempotency, microservices, Kafka/RabbitMQ, outbox, sagas, CQRS, resilience, caching, Redis, locks |
@@ -24,6 +25,8 @@ Interview preparation for senior Java backend engineers targeting top product an
 | Companies | 18 company paths: rounds, focus areas, checklists and a practice set |
 
 Every Java snippet that's marked as compilable (all DSA solutions, LLD code, patterns and runnable examples) is compiled in CI, and runnable ones are executed.
+
+**About the sheets:** the Love Babbar, Striver and NeetCode sheets belong to their creators; the app stores only problem titles and links, credits them and links to the originals. `≈` marks a LeetCode problem that is a close variant rather than the same task. Problem data was gathered from public community copies: [450-DSA-Tracker](https://github.com/sounishnath003/450-DSA-Tracker), [striver-a2z-sheet](https://github.com/geckguy/striver-a2z-sheet) (MIT) and [neetcode-gh/leetcode](https://github.com/neetcode-gh/leetcode) (MIT).
 
 **About company data:** company pages summarise publicly described interview formats; practice sets are general questions that fit each company's style. Nothing is presented as a verified list of questions asked, and no frequency data is invented. The content model supports verified tags (`companies:` + `source:`) if you add sourced data later.
 
@@ -49,9 +52,12 @@ apps/offer-ready/
   js/app.js                       router + views (home, modules, chapters, questions, browse, search, companies, settings)
   js/store.js                     theme preference only
   js/content.js                   GENERATED content bundle (do not edit)
+  js/sheets.js                    GENERATED DSA sheets (do not edit)
   tools/content/<module>/*.md     the content, one Markdown file per chapter
   tools/content/companies.md      company paths
   tools/build.mjs                 Markdown → js/content.js and java/offer-ready/.../seed/questions.json
+  tools/sheets/*.txt              the DSA sheets, one problem per line; leetcode.json holds number, title, difficulty
+  tools/build-sheets.mjs          tools/sheets → js/sheets.js (format described at the top of the file)
   tools/check-java.mjs            compiles every Java snippet
   tests/                          node:test unit tests
 java/offer-ready/                 Spring Boot 3 / Java 21 backend (PostgreSQL, Flyway, JWT)
@@ -90,6 +96,7 @@ Links between questions or chapters: `[[question-id]]` or `[[id|label]]`. Callou
 ```bash
 cd apps/offer-ready/tools && npm install && cd -
 node apps/offer-ready/tools/build.mjs           # rebuild js/content.js + backend seed after editing content
+node apps/offer-ready/tools/build-sheets.mjs    # rebuild js/sheets.js after editing a DSA sheet
 node apps/offer-ready/tools/check-java.mjs      # compile all Java snippets (JDK 21)
 node --test apps/offer-ready/tests/*.test.mjs   # unit tests
 cd apps/offer-ready && python3 -m http.server 8765   # open http://localhost:8765
