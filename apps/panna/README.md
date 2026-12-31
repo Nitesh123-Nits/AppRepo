@@ -4,6 +4,8 @@ Document toolkit ("panna" is Hindi for page, and for emerald). Android + web, no
 
 | Group | Jobs |
 |---|---|
+| Photos and forms | Photo to an exact KB limit, signature resizer, passport photo sheet, name and date on a photo, resize, crop, convert, PDF under a KB limit |
+| Text and code | Base64 encode/decode (text and files), compare two texts |
 | README and Markdown | View, write with live preview, open from a GitHub link, README ↔ Word, README → PDF / web page |
 | Turn into PDF | Word, Excel/CSV, HTML, pictures, camera scans (shadows evened out) |
 | Turn a PDF into | Word, Excel, JPEG/PNG, README, plain text |
@@ -47,10 +49,17 @@ npm ci --ignore-scripts --prefix apps/panna/tools && node apps/panna/tools/vendo
 npx serve apps/panna
 ```
 `js/core.js` pure logic · `js/dompdf.js` page → PDF · `js/render.js` files → page · `js/convert.js` blocks → Word/Excel · `js/pdfops.js` PDF → PDF · `js/tools.js` list of jobs · `js/editor.js` page editor · `js/app.js` screens · `js/files.js` saving, sharing, recent files · `native/android/panna` Android half.
-**To add a job**, add an entry to `TOOLS` in `js/tools.js` (what it accepts, its options, `run`) and an icon in `js/icons.js`. Bump `CACHE` in `sw.js` when fonts or library versions change.
+**To add a job**, add an entry to `TOOLS` in `js/tools.js` (what it accepts, its options, `run`), an icon in `js/icons.js`, an address in `js/slugs.js` and its page text in `tools/content.mjs`. A unit test fails if one is missing. Bump `CACHE` in `sw.js` when fonts or library versions change.
+
+## Website and ads
+`tools/pages.mjs` writes one static page per job (`/merge-pdf/`, `/compress-photo-to-20kb/` ...), plus About, Contact, Privacy and a site map, when the site is deployed. The Android app doesn't include them. Try it: `cp -r apps/panna /tmp/panna && node apps/panna/tools/pages.mjs /tmp/panna && npx serve /tmp`.
+
+Settings are in `tools/site.json`:
+- `url`: change it when the site moves to its own domain. Canonical links and the site map follow.
+- `adsense`: empty means no ad code at all. After approval, put the publisher ID (`ca-pub-...`) here and the ad unit numbers in `slots`. This adds the ads, `ads.txt` and the advertising part of the privacy page. `ads.txt` has to be at the root of the domain.
 
 ## Tests
-`node --test apps/panna/tests/*.test.js` for the logic. `tests/e2e.mjs` runs every job in a browser and reads the results back; `tests/android.mjs` does save, open-with and convert on an emulator (CI: `panna-tests.yml`).
+`node --test apps/panna/tests/*.test.js` for the logic. `tests/e2e.mjs` runs every job in a browser and reads the results back; `tests/site.mjs` tests the generated website; `tests/android.mjs` does save, open-with and convert on an emulator (CI: `panna-tests.yml`).
 
 ## Credits
 pdf.js, tesseract.js, docx-preview, qpdf (Apache-2.0) · pdf-lib (`@cantoo/pdf-lib`), docx, markdown-it, Mermaid, JSZip, fontkit, core-js (MIT) · DOMPurify (Apache-2.0/MPL-2.0) · highlight.js (BSD-3-Clause) · mammoth (BSD-2-Clause). Fonts: OFL, see `fonts/OFL.txt`.

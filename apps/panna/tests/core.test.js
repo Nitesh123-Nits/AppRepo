@@ -38,3 +38,15 @@ test('GitHub links', () => {
   assert.equal(githubRaw('github.com/a/b').tries[0], 'https://raw.githubusercontent.com/a/b/HEAD/README.md'); assert.equal(githubRaw('https://github.com/a/b/blob/main/docs/x.md').url, 'https://raw.githubusercontent.com/a/b/main/docs/x.md'); assert.equal(githubRaw('https://github.com/a/b/tree/dev/docs').url, 'https://raw.githubusercontent.com/a/b/dev/docs/README.md');
   assert.throws(() => githubRaw('http://example.com/x.md')); assert.throws(() => githubRaw('github.com/only'));
 });
+
+test('Base64 round trips, and explains bad input', async () => {
+  const { toBase64, fromBase64 } = await import('../js/core.js'), all = Uint8Array.from({ length: 60000 }, (_, i) => i * 7 & 255); for (const o of [{}, { url: true }, { wrap: true }]) assert.deepEqual(fromBase64(toBase64(all, o)).bytes, all); assert.equal(toBase64(b('₹')), '4oK5');
+  assert.equal(fromBase64('data:image/png;base64,iVBORw0KGgo=').mime, 'image/png'); for (const [t, m] of [['ab*c', /"\*"/], ['a', /cut short/], ['a=bc', /middle/], ['data:text/plain,hi', /isn't Base64/]]) assert.throws(() => fromBase64(t), m);
+});
+test('text differences by line and inside lines', async () => {
+  const { diffLines, diffInside, unified } = await import('../js/core.js'), ops = (...a) => diffLines(...a).map(r => r.op + r.t);
+  assert.deepEqual(ops('a\nb\nc', 'a\nx\nc'), [' a', '-b', '+x', ' c']); assert.deepEqual(ops('A  b\n', 'a b', { ignoreCase: true, ignoreSpace: true }), [' a b']); assert.deepEqual(ops('', 'a'), ['+a']); assert.deepEqual(ops('a\r\nb', 'a\nb'), [' a', ' b']);
+  assert.deepEqual(diffInside('total = 10;', 'total = 12;')[1], [['total = ', false], ['12', true], [';', false]]); assert.equal(unified(diffLines('a\nb\n', 'a\nc\n'), 'x', 'y'), '--- x\n+++ y\n@@ -1,2 +1,2 @@\n a\n-b\n+c\n'); assert.equal(unified(diffLines('a', 'a')), '');
+});
+test('JPEG resolution and padding', async () => { const { jpegDpi, jpegPad, cropBox } = await import('../js/core.js'), j = new Uint8Array([255, 216, 255, 219, 0, 3, 1, 255, 217]), d = jpegDpi(j, 300); assert.deepEqual([...d.slice(13, 18)], [1, 1, 44, 1, 44]); assert.deepEqual([...jpegDpi(d, 200).slice(13, 18)], [1, 0, 200, 0, 200]); for (const n of [40, 65570, 200000]) { const p = jpegPad(d, n); assert.equal(p.length, n); assert.deepEqual([...p.slice(-7)], [...j.slice(-7)]); } const c = cropBox(1000, 500, 1); assert.ok(Math.abs(c.w * 1000 - c.h * 500) < 1e-9); });
+test('every job has an address, a page and an icon', async () => { const { SLUGS } = await import('../js/slugs.js'), { CONTENT } = await import('../tools/content.mjs'), { art } = await import('../js/icons.js'); assert.deepEqual(Object.keys(SLUGS).sort(), Object.keys(CONTENT).sort()); assert.equal(new Set(Object.values(SLUGS)).size, Object.keys(SLUGS).length); for (const id of Object.keys(SLUGS)) assert.ok(id === 'read' || art(id) !== art('read'), id); });

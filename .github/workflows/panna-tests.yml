@@ -1,6 +1,6 @@
 name: Panna tests
 
-# Unit tests, a browser test of every job, and the Android app saving, opening and converting a file on an emulator.
+# Unit tests, browser tests of every job and of the generated website, and the Android app saving, opening and converting a file on an emulator.
 on:
   push:
     paths: ['apps/panna/**', 'native/android/panna/**', '.github/workflows/panna-tests.yml']
@@ -25,6 +25,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund --prefix apps/panna/tools && node apps/panna/tools/vendor.mjs
           npm install --no-save --no-package-lock --ignore-scripts playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
           node apps/panna/tests/e2e.mjs shots
+          node apps/panna/tests/site.mjs shots
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: panna-web, path: shots, retention-days: 7, if-no-files-found: ignore }

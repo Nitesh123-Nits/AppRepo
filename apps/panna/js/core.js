@@ -1,6 +1,6 @@
 // Pure logic: no DOM, no libraries. Tested with node --test tests/core.test.js
 
-export const MIME = { pdf: 'application/pdf', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', md: 'text/markdown', txt: 'text/plain', html: 'text/html', zip: 'application/zip', png: 'image/png', jpg: 'image/jpeg' };
+export const MIME = { pdf: 'application/pdf', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', md: 'text/markdown', txt: 'text/plain', html: 'text/html', zip: 'application/zip', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' };
 export const PAPER = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008], a5: [419.53, 595.28], a3: [841.89, 1190.55] };
 
 export const extOf = name => (/\.([a-z0-9]+)$/i.exec(name || '') || [, ''])[1].toLowerCase();
@@ -307,3 +307,43 @@ export function githubRaw(url) {
 export function serialDate(n, time) { const d = new Date(Math.round((n - 25569) * 86400000)), p = x => String(x).padStart(2, '0'), day = `${p(d.getUTCDate())}/${p(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`; return n < 1 ? `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}` : time ? `${day} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}` : day; }
 export const colName = n => { let s = ''; for (n++; n; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
 export const colIndex = ref => [...ref.replace(/\d+/g, '')].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
+
+// ---------- JPEG files ----------
+/** Writes the print resolution into a JPEG, adding the JFIF header if the file has none. */
+export function jpegDpi(b, dpi) { const d = [1, dpi >> 8, dpi & 255, dpi >> 8, dpi & 255]; if (b[2] === 0xff && b[3] === 0xe0 && b[6] === 0x4a) { const o = b.slice(); o.set(d, 13); return o; } const o = new Uint8Array(b.length + 18); o.set([0xff, 0xd8, 0xff, 0xe0, 0, 16, 0x4a, 0x46, 0x49, 0x46, 0, 1, 1, ...d, 0, 0]); o.set(b.subarray(2), 20); return o; }
+/** Grows a JPEG to exactly size bytes with empty comments, for forms that refuse files that are too small. The picture is unchanged. */
+export function jpegPad(b, size) { let need = size - b.length; if (need <= 0) return b; need = Math.max(4, need); const parts = []; while (need > 0) { let n = Math.min(need, 65537); if (need - n > 0 && need - n < 4) n -= 4; const s = new Uint8Array(n).fill(32); s[0] = 0xff; s[1] = 0xfe; s[2] = (n - 2) >> 8; s[3] = (n - 2) & 255; parts.push(s); need -= n; } const o = new Uint8Array(b.length + parts.reduce((a, p) => a + p.length, 0)); o.set(b.subarray(0, 2)); let at = 2; if (b[2] === 0xff && b[3] === 0xe0) { const n = 2 + (b[4] << 8 | b[5]); o.set(b.subarray(2, 2 + n), 2); at += n; } const head = at; for (const p of parts) { o.set(p, at); at += p.length; } o.set(b.subarray(head), at); return o; }
+/** The largest box of a given shape (width / height) inside a W × H picture, as fractions. */
+export function cropBox(W, H, ratio) { if (!ratio) return { x: .04, y: .04, w: .92, h: .92 }; const w = Math.min(1, H * ratio / W), h = Math.min(1, W / ratio / H); return { x: (1 - w) / 2, y: (1 - h) / 3, w, h }; }
+
+// ---------- Base64 ----------
+export function toBase64(bytes, { url = false, wrap = false } = {}) { let s = ''; for (let i = 0; i < bytes.length; i += 24573) s += btoa(String.fromCharCode(...bytes.subarray(i, i + 24573))); if (url) s = s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return wrap ? s.replace(/.{76}(?=.)/g, '$&\n') : s; }
+/** Accepts standard and URL-safe Base64, line breaks, missing padding and data: addresses. Returns { bytes, mime }. */
+export function fromBase64(text) {
+  let s = text.trim(), mime = ''; const d = /^data:([^,]*),/i.exec(s); if (d) { if (!/;base64$/i.test(d[1])) throw new Error('This data address isn\'t Base64'); mime = d[1].split(';')[0]; s = s.slice(d[0].length); } s = s.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  const bad = /[^A-Za-z0-9+/=]/.exec(s); if (bad) throw new Error(`"${bad[0]}" can't appear in Base64 (character ${bad.index + 1})`); s = s.replace(/=+$/, ''); if (s.includes('=')) throw new Error('There is a "=" in the middle. It can only be at the end'); if (s.length % 4 === 1) throw new Error('This Base64 is cut short: a character is missing');
+  const bin = atob(s), out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return { bytes: out, mime };
+}
+
+// ---------- comparing text line by line ----------
+/** [{op:' '|'-'|'+', t, a, b}] where a and b are line numbers in the two texts. */
+export function diffLines(a, b, { ignoreCase = false, ignoreSpace = false } = {}) {
+  const lines = s => { const l = s.replace(/\r\n?/g, '\n').split('\n'); if (l.at(-1) === '') l.pop(); return l; }, key = s => { if (ignoreSpace) s = s.replace(/\s+/g, ' ').trim(); return ignoreCase ? s.toLowerCase() : s; }, A = lines(a), B = lines(b), ka = A.map(key), kb = B.map(key), out = [];
+  let s = 0, ea = A.length, eb = B.length; while (s < ea && s < eb && ka[s] === kb[s]) s++; while (ea > s && eb > s && ka[ea - 1] === kb[eb - 1]) { ea--; eb--; }
+  const same = (i, j) => out.push({ op: ' ', t: B[j], a: i + 1, b: j + 1 }), del = i => out.push({ op: '-', t: A[i], a: i + 1 }), add = j => out.push({ op: '+', t: B[j], b: j + 1 }), n = ea - s, m = eb - s; for (let i = 0; i < s; i++) same(i, i);
+  if (n * m > 25e6) { for (let i = s; i < ea; i++) del(i); for (let j = s; j < eb; j++) add(j); }
+  else { const W = m + 1, L = new Uint16Array((n + 1) * W); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * W + j] = ka[s + i] === kb[s + j] ? L[(i + 1) * W + j + 1] + 1 : Math.max(L[(i + 1) * W + j], L[i * W + j + 1]); let i = 0, j = 0; while (i < n && j < m) if (ka[s + i] === kb[s + j]) same(s + i++, s + j++); else if (L[(i + 1) * W + j] >= L[i * W + j + 1]) del(s + i++); else add(s + j++); while (i < n) del(s + i++); while (j < m) add(s + j++); }
+  for (let i = ea, j = eb; i < A.length; i++, j++) same(i, j); return out;
+}
+/** Changed parts inside a pair of lines: [[text, changed]] for each side. Words and spaces are kept as typed. */
+export function diffInside(a, b) {
+  const X = a.match(/\s+|[\p{L}\p{N}\p{M}_]+|[^\s\p{L}\p{N}\p{M}_]/gu) || [], Y = b.match(/\s+|[\p{L}\p{N}\p{M}_]+|[^\s\p{L}\p{N}\p{M}_]/gu) || [], n = X.length, m = Y.length; if (n * m > 4e5) return [[[a, true]], [[b, true]]];
+  const W = m + 1, L = new Uint16Array((n + 1) * W), l = [], r = [], put = (o, t, c) => { const z = o.at(-1); if (z && z[1] === c) z[0] += t; else o.push([t, c]); }; for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * W + j] = X[i] === Y[j] ? L[(i + 1) * W + j + 1] + 1 : Math.max(L[(i + 1) * W + j], L[i * W + j + 1]);
+  let i = 0, j = 0; while (i < n && j < m) if (X[i] === Y[j]) { put(l, X[i++], false); put(r, Y[j++], false); } else if (L[(i + 1) * W + j] >= L[i * W + j + 1]) put(l, X[i++], true); else put(r, Y[j++], true); while (i < n) put(l, X[i++], true); while (j < m) put(r, Y[j++], true);
+  return L[0] / Math.max(1, Math.min(n, m)) < .3 ? [[[a, true]], [[b, true]]] : [l, r];
+}
+/** The differences as a patch that git apply and patch understand. */
+export function unified(rows, nameA = 'before.txt', nameB = 'after.txt', around = 3) {
+  const hot = rows.map((r, i) => r.op === ' ' ? -1 : i).filter(i => i >= 0); if (!hot.length) return ''; const groups = []; for (const i of hot) { const g = groups.at(-1), from = Math.max(0, i - around), to = Math.min(rows.length - 1, i + around); if (g && from <= g[1] + 1) g[1] = to; else groups.push([from, to]); }
+  return `--- ${nameA}\n+++ ${nameB}\n` + groups.map(([f, t]) => { const part = rows.slice(f, t + 1), before = rows.slice(0, f), ca = part.filter(r => r.op !== '+').length, cb = part.filter(r => r.op !== '-').length, sa = before.filter(r => r.op !== '+').length, sb = before.filter(r => r.op !== '-').length; return `@@ -${ca ? sa + 1 : sa},${ca} +${cb ? sb + 1 : sb},${cb} @@\n` + part.map(r => r.op + r.t).join('\n'); }).join('\n') + '\n';
+}
