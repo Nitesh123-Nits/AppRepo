@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { _android } from 'playwright';
 const shots = process.argv[2] || 'shots', pkg = 'io.github.nitesh123nits.panna'; mkdirSync(shots, { recursive: true });
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 256 << 20, timeout: 120000 }), wait = ms => new Promise(r => setTimeout(r, ms));
-let step = 'installing'; const at = s => { step = s; console.log(`${s}...`); }; setTimeout(() => { console.error(`Timed out while ${step}`); process.exit(2); }, 8 * 60000).unref();
+let step = 'installing', passed = false; const at = s => { step = s; console.log(`${s}...`); }; setTimeout(() => { console.error(`Timed out while ${step}`); process.exit(2); }, 8 * 60000).unref();
 adb('install', '-r', `out/${readdirSync('out').find(f => /^Panna.*\.apk$/.test(f))}`); adb('shell', 'rm -rf /sdcard/Download/Panna'); adb('logcat', '-c');
 at('connecting'); const [device] = await _android.devices();
 try {
@@ -18,5 +18,5 @@ try {
   at('opening that PDF from outside'); const row = /_id=(\d+)/.exec(adb('shell', `content query --uri content://media/external/downloads --projection _id:_display_name | grep Sample.pdf`))[1];
   adb('shell', `am start -a android.intent.action.VIEW -t application/pdf -d content://media/external/downloads/${row} --grant-read-uri-permission -n ${pkg}/.MainActivity`); await until(() => document.querySelector('.leaf canvas') && /Sample/.test(document.querySelector('#title').textContent)); await shot('a-editor');
   at('turning it into Word'); await click('#acts .icon[aria-label=More]'); await until(() => document.querySelector('dialog [data-id=pdf2word]')); await click('dialog [data-id=pdf2word]'); await until(() => document.querySelector('.side .go')); await click('.side .go'); await until(() => document.querySelector('#save') && /docx/.test(document.querySelector('.outcome').textContent)); await shot('a-word');
-  assert.deepEqual(errors, []); console.log('Android checks passed');
-} finally { const log = adb('logcat', '-d'); writeFileSync(`${shots}/logcat.txt`, log); const bad = log.split('\n').filter(l => /FATAL|Fatal signal|has died|lowmemorykiller|am_crash|am_kill|Renderer process|ANR in|E Panna/.test(l) && /panna|webview|chrom|sandboxed|FATAL|signal/i.test(l)); if (bad.length) console.log('from the device log:\n' + bad.slice(-25).join('\n')); await device.close(); }
+  assert.deepEqual(errors, []); passed = true; console.log('Android checks passed');
+} finally { const log = adb('logcat', '-d'); writeFileSync(`${shots}/logcat.txt`, log); if (!passed) console.log('from the device log:\n' + log.split('\n').filter(l => /panna|webview|chromium|Fatal|FATAL|am_|lowmemory|has died|Killing|relaunch|Force stopping/i.test(l) && !/Finsky|dex2oat/.test(l)).slice(-90).map(l => l.slice(0, 230)).join('\n')); await device.close(); }
