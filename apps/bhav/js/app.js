@@ -11,7 +11,7 @@
     const s = el._spec, r = D[s.kind](s, el._w); el._r = r; el.innerHTML = (r.key || "") + r.svg;
     if (!r.data || s.bare) return;
     const svg = el.firstChild, cross = svg.querySelector(".cross"), read = el.previousElementSibling;
-    const at = e => { const i = Math.max(0, Math.min(r.data.length - 1, Math.floor((e.clientX - svg.getBoundingClientRect().left - r.x0) / r.step))), d = r.data[i], x = r.x0 + r.step * (i + .5), f = v => v.toFixed(d.c > 2000 ? 0 : 1); cross.setAttribute("d", `M${x} 0V${cross.dataset.h}`); read.innerHTML = `O <b>${f(d.o)}</b> H <b>${f(d.h)}</b> L <b>${f(d.l)}</b> C <b>${f(d.c)}</b> <b class="${d.c >= d.o ? "gu" : "gd"}">${pct(d.c, d.o)}</b>`; };
+    const at = e => { if (e.target.closest("a")) return; const i = Math.max(0, Math.min(r.data.length - 1, Math.floor((e.clientX - svg.getBoundingClientRect().left - r.x0) / r.step))), d = r.data[i], x = r.x0 + r.step * (i + .5), f = v => v.toFixed(d.c > 2000 ? 0 : 1); cross.setAttribute("d", `M${x} 0V${cross.dataset.h}`); read.innerHTML = `O <b>${f(d.o)}</b> H <b>${f(d.h)}</b> L <b>${f(d.l)}</b> C <b>${f(d.c)}</b> <b class="${d.c >= d.o ? "gu" : "gd"}">${pct(d.c, d.o)}</b>`; };
     svg.onpointermove = svg.onpointerdown = at; svg.onpointerleave = e => { if (e.pointerType === "touch") return; // keep the reading after the finger lifts
       cross.setAttribute("d", ""); read.textContent = read.dataset.t; };
   }
