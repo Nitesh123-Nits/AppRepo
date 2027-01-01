@@ -4,17 +4,10 @@ group: Foundations
 
 <!-- roadmap:start -->
 ### LLD roadmap
-Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+Work down the line in order and finish the **must know** topics at each stop before moving on. The **go deeper** topics separate a good answer from a senior one. Tap any topic to open it.
 
-![LLD roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-lld)
+<div class="rmap" data-rm="lld"></div>
 
-1. **The LLD framework** · [[lld-concepts|LLD Framework and Core Concepts]]: Clarify requirements, Find entities, Relationships, Code the core flow. *Go deeper:* Extensibility talk.
-2. **OOP & SOLID** · [[lld-concepts|LLD Framework and Core Concepts]]: Encapsulation, Polymorphism, SOLID principles, Composition first. *Go deeper:* Coupling & cohesion, UML class diagrams.
-3. **Creational patterns** · [[creational-patterns|Creational Patterns]]: Singleton, Factory, Builder. *Go deeper:* Abstract factory, Prototype.
-4. **Structural patterns** · [[structural-patterns|Structural Patterns]]: Adapter, Decorator, Facade, Proxy. *Go deeper:* Composite, Flyweight.
-5. **Behavioral patterns** · [[behavioral-patterns|Behavioral Patterns]]: Strategy, Observer, State, Command. *Go deeper:* Chain of responsibility, Template method.
-6. **Booking & mobility** · [[lld-problems-booking-and-mobility|LLD Problems: Booking, Commerce and Mobility]]: Parking lot, Elevator, BookMyShow, Splitwise. *Go deeper:* Cab booking, Payment gateway.
-7. **Platforms & games** · [[lld-problems-platform|LLD Problems: Platforms, Games and Infrastructure]]: Vending machine, Rate limiter, Logging framework, Chess. *Go deeper:* Task scheduler, In-memory pub/sub.
 <!-- roadmap:end -->
 
 Low-level design (LLD) rounds test whether you can turn a vague problem ("design a parking lot") into **classes with clear responsibilities, correct relationships and working code** in about 45–60 minutes. Read the framework first: every LLD problem in this app is answered in exactly that order, so the structure becomes automatic.

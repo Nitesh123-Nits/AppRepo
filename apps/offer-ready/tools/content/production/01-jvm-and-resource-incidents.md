@@ -4,16 +4,10 @@ group: Scenarios
 
 <!-- roadmap:start -->
 ### Production roadmap
-Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+Work down the line in order and finish the **must know** topics at each stop before moving on. The **go deeper** topics separate a good answer from a senior one. Tap any topic to open it.
 
-![Production roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-production)
+<div class="rmap" data-rm="production"></div>
 
-1. **Toolkit first** · [[observability-and-debugging|Observability and Debugging Toolkit]]: Metrics, logs, traces, Thread & heap dumps, Linux commands. *Go deeper:* JFR & GC logs, Docker & K8s debug.
-2. **The 10-step template** · [[jvm-and-resource-incidents|JVM and Resource Incidents]]: Symptoms → dashboards, Narrow down, Evidence → fix. *Go deeper:* Prevention, Telling the story.
-3. **JVM & resources** · [[jvm-and-resource-incidents|JVM and Resource Incidents]]: High CPU, Memory leaks, GC pauses, Pool exhaustion. *Go deeper:* Deadlocks, Crashes.
-4. **Data & latency** · [[distributed-system-incidents|Distributed System and Platform Incidents]]: Slow queries, Latency spikes, Timeouts. *Go deeper:* Network latency, Cache inconsistency.
-5. **Messaging** · [[distributed-system-incidents|Distributed System and Platform Incidents]]: Kafka consumer lag, Duplicates, Processing failures. *Go deeper:* Redis outage.
-6. **Platform** · [[distributed-system-incidents|Distributed System and Platform Incidents]]: Pod restarts, OOMKilled, Bad deploys. *Go deeper:* Disk exhaustion, Traffic spikes.
 <!-- roadmap:end -->
 
 Every scenario follows the same template: problem → symptoms → dashboards → logs → commands → narrowing down → evidence → fix → prevention → what to say in the interview. For a deeper, symptom-first guided version of these investigations, see the Production Mastery app.

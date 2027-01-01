@@ -4,16 +4,10 @@ group: Fundamentals
 
 <!-- roadmap:start -->
 ### AI Engineering roadmap
-Work down the core path in order. Finish the **must know** topics on the left of each step before moving on; the **go deeper** topics on the right are what separates a good answer from a senior one. Tap the roadmap to enlarge it.
+Work down the line in order and finish the **must know** topics at each stop before moving on. The **go deeper** topics separate a good answer from a senior one. Tap any topic to open it.
 
-![AI Engineering roadmap: core path down the middle, must-know topics on the left, go-deeper topics on the right](illus:roadmap-ai)
+<div class="rmap" data-rm="ai"></div>
 
-1. **LLM foundations** · [[ai-fundamentals|AI and LLM Fundamentals]]: AI vs ML vs DL, How LLMs work, Tokens & context, Embeddings. *Go deeper:* Sampling settings, Fine-tuning vs RAG.
-2. **Prompting & quality** · [[ai-fundamentals|AI and LLM Fundamentals]]: Prompt engineering, Hallucinations, Evaluation. *Go deeper:* Eval datasets.
-3. **RAG** · [[ai-application-architecture|AI Application Architecture]]: RAG end to end, Chunking, Hybrid search. *Go deeper:* Reranking.
-4. **Agents & tools** · [[ai-application-architecture|AI Application Architecture]]: Tool calling, Agent loops, MCP basics. *Go deeper:* Agentic workflows.
-5. **Safe & observable** · [[ai-application-architecture|AI Application Architecture]]: Guardrails, Prompt injection, LLM observability. *Go deeper:* Red teaming.
-6. **Java + AI** · [[java-backend-and-ai|Java Backend and AI]]: Spring AI, RAG service in Java, Streaming responses. *Go deeper:* Cost optimisation, Caching & async AI.
 <!-- roadmap:end -->
 
 ## AI vs machine learning vs deep learning vs generative AI

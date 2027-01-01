@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ROADMAPS, roadmapMarkdown } from "./illus/scenes-roadmap.mjs";
+import { ROADMAPS, roadmapMarkdown } from "./roadmaps.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "content");
 const START = "<!-- roadmap:start -->", END = "<!-- roadmap:end -->";
 for (const key of Object.keys(ROADMAPS)) {
