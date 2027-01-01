@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Nazar · Nikhar · Panna · Vidyabal · Engineer's bookshelf
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Nazar · Nikhar · Panna · Vidyabal · Bhav · Engineer's bookshelf
 
-Twenty-seven apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Twenty-eight apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -34,6 +34,7 @@ A new release is published automatically on every push that changes an app.
 | ✨ **Nikhar** | Photo enhancer: makes small, blurry, noisy or over-compressed photos cleaner and up to 4× larger with a Real-ESRGAN model that runs on the device, so photos are never uploaded. Before/after slider with zoom, Natural or Strong clean-up, auto light, sharpness, colour, JPEG/PNG. Works offline after the first use. [Details](apps/nikhar/README.md). Android + web |
 | 📄 **Panna** | Document toolkit: photos to an exact KB limit, signature resizer, passport photo sheets, name and date on photos; Base64 and text compare; README/Markdown viewer and editor (code colours, tables, Mermaid) with export to PDF and Word; PDF to Word, Excel, pictures, README and text; Word, Excel, HTML, pictures and camera scans to PDF; merge, split, organise, crop, page numbers; edit text, highlight, draw, sign, fill forms, watermark, redact; compress, password, unlock, repair, OCR (English and Hindi), compare. Runs on the device, nothing is uploaded. [Details](apps/panna/README.md). Android + web |
 | 👑 **Vidyabal** | Famous books on power, explained chapter by chapter. *The 48 Laws of Power*, *The Art of War*, *The Art of Seduction*, *How to Win Friends and Influence People*, *How to Stop Worrying and Start Living*, *Chanakya Niti* and *The Prince*, in 186 short original chapters, each with a drawing, an example, how to use it and a caution. "What are you facing?" suggests chapters for 16 everyday situations. English and Hindi, switched with a button. Offline, no account. Android + web |
+| 🕯️ **Bhav** | The Indian stock market explained: 83 illustrated lessons in 8 tracks (basics, fundamental analysis, technical analysis, 15 indicators, intraday, futures, options with Greeks and strategies, risk and investing), calculated charts you can touch, annotated example screens, a library of 24 candle and 14 chart patterns, an option payoff builder, indicator lab and 6 more calculators, a glossary, and dated rules and rates with sources. Light and dark. Offline, no account. Education only, not investment advice. [Details](apps/bhav/README.md). Android + web |
 | 📚 **Engineer's bookshelf** | Chapter-by-chapter study notes for 20 software engineering books: summary, concepts, examples, tested code, flow diagrams, takeaways, interview Q&A and revision points for 350 chapters, with search, bookmarks and progress. React + TypeScript web app, native Kotlin/Compose Android app, optional Spring Boot + PostgreSQL sync. [Details](apps/engineer-bookshelf/README.md). Android + web |
 
 ## 🔧 Open source contributions
@@ -65,6 +66,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/nikhar/
 - https://nitesh123-nits.github.io/AppRepo/panna/
 - https://nitesh123-nits.github.io/AppRepo/vidyabal/
+- https://nitesh123-nits.github.io/AppRepo/bhav/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).

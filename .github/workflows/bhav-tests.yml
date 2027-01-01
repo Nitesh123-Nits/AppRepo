@@ -1,0 +1,19 @@
+name: Bhav tests
+
+# Content, chart, pricing and calculator tests for Bhav.
+on:
+  push:
+    paths: ['apps/bhav/**', '.github/workflows/bhav-tests.yml']
+  pull_request:
+    paths: ['apps/bhav/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: node --test apps/bhav/tests/*.test.js
+      - name: Scripts parse
+        run: for f in apps/bhav/js/*.js apps/bhav/js/content/*.js apps/bhav/sw.js; do node --check "$f"; done
