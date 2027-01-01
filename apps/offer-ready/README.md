@@ -26,7 +26,7 @@ Interview preparation for senior Java backend engineers targeting top product an
 
 Every Java snippet that's marked as compilable (all DSA solutions, LLD code, patterns and runnable examples) is compiled in CI, and runnable ones are executed.
 
-**Look:** a shelf of cloth-bound books. Cover colour shows the kind of module (`PIGMENT` in `js/app.js`): claret for coding, navy for design and data, green for services and operations, umber for the rest. Titles are in Literata, text in Hanken Grotesk, code in JetBrains Mono (all SIL OFL). Colours are the variables at the top of `css/app.css`.
+**Look:** a shelf of two-tone books on a neutral page. Cover colour shows the kind of module (`COVER` in `js/app.js`): blue for coding, red for design and data, green for services and operations, gold for the rest. Cover artwork is `ART` in the same file. Titles are in Literata, text in Hanken Grotesk, code in JetBrains Mono (all SIL OFL). Colours are the variables at the top of `css/app.css`.
 
 **About the sheets:** the Love Babbar, Striver and NeetCode sheets belong to their creators; the app stores only problem titles and links, credits them and links to the originals. `≈` marks a LeetCode problem that is a close variant rather than the same task. Problem data was gathered from public community copies: [450-DSA-Tracker](https://github.com/sounishnath003/450-DSA-Tracker), [striver-a2z-sheet](https://github.com/geckguy/striver-a2z-sheet) (MIT) and [neetcode-gh/leetcode](https://github.com/neetcode-gh/leetcode) (MIT).
 

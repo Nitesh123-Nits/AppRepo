@@ -51,6 +51,23 @@
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
   };
+  // Cover artwork, 64 x 64. Plain shapes take the ink; .k cuts back to the cover colour, .w/.wl is the text colour.
+  const ART = {
+    dsa: '<rect x="4" y="40" width="11" height="18" rx="2.5"/><rect x="19" y="30" width="11" height="28" rx="2.5"/><rect x="34" y="19" width="11" height="39" rx="2.5"/><rect class="w" x="49" y="6" width="11" height="52" rx="2.5"/>',
+    java: '<path d="M8 27h38v17a13 13 0 0 1-13 13H21A13 13 0 0 1 8 44z"/><path class="l" d="M46 32h4a7 7 0 0 1 0 14h-5"/><path class="wl" d="M20 20c-4-5 4-7 0-13M33 20c-4-5 4-7 0-13"/>',
+    spring: '<path d="M58 6C27 6 9 19 9 39c0 6 2 11 5 15 27 5 46-12 44-48z"/><path class="kl" d="M8 59c6-15 17-27 34-36"/>',
+    backend: '<rect x="6" y="6" width="52" height="15" rx="4"/><rect x="6" y="25" width="52" height="15" rx="4"/><rect class="w" x="6" y="44" width="52" height="15" rx="4"/><g class="k"><circle class="k" cx="15" cy="13.5" r="2.8"/><circle class="k" cx="15" cy="32.5" r="2.8"/><circle class="k" cx="15" cy="51.5" r="2.8"/><rect class="k" x="34" y="11.5" width="17" height="4" rx="2"/><rect class="k" x="34" y="30.5" width="17" height="4" rx="2"/><rect class="k" x="34" y="49.5" width="17" height="4" rx="2"/></g>',
+    lld: '<path class="l" d="M16 26v8h32v-8M32 34v8"/><rect x="4" y="6" width="24" height="21" rx="4"/><rect x="36" y="6" width="24" height="21" rx="4"/><rect class="w" x="20" y="38" width="24" height="21" rx="4"/><rect class="k" x="4" y="13" width="24" height="3"/><rect class="k" x="36" y="13" width="24" height="3"/><rect class="k" x="20" y="45" width="24" height="3"/>',
+    hld: '<path class="l" d="M32 32 12 13M32 32l20-19M32 32 12 51M32 32l20 19"/><circle cx="11" cy="12" r="8"/><circle cx="53" cy="12" r="8"/><circle cx="11" cy="52" r="8"/><circle cx="53" cy="52" r="8"/><circle class="w" cx="32" cy="32" r="12"/>',
+    db: '<path d="M8 14v36c0 5 11 9 24 9s24-4 24-9V14z"/><ellipse class="w" cx="32" cy="14" rx="24" ry="9"/><path class="kl" d="M8 27c0 5 11 9 24 9s24-4 24-9M8 40c0 5 11 9 24 9s24-4 24-9"/>',
+    cloud: '<path d="M18 52a14 14 0 0 1-2-27.800A18 18 0 0 1 50 24a14 14 0 0 1-3 28z"/><path class="kl" d="M32 45V30M25 36l7-7 7 7"/>',
+    ai: '<path class="l" d="M23 5v8M32 5v8M41 5v8M23 51v8M32 51v8M41 51v8M5 23h8M5 32h8M5 41h8M51 23h8M51 32h8M51 41h8"/><rect x="12" y="12" width="40" height="40" rx="7"/><path class="k" d="M32 19c1.500 8 5 11.500 13 13-8 1.500-11.500 5-13 13-1.500-8-5-11.500-13-13 8-1.500 11.500-5 13-13z"/>',
+    prod: '<rect x="4" y="8" width="56" height="40" rx="6"/><rect class="w" x="21" y="53" width="22" height="5" rx="2.5"/><path class="kl" d="M11 29h9l6-11 9 21 6-10h12"/>',
+    talk: '<path class="w" d="M28 22h26a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6v9l-10-9H28a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z"/><path stroke="var(--field)" stroke-width="3" d="M10 5h28a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H21L10 44V34a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6z"/><circle class="k" cx="15" cy="19.5" r="2.8"/><circle class="k" cx="24" cy="19.5" r="2.8"/><circle class="k" cx="33" cy="19.5" r="2.8"/>',
+    list: '<rect x="9" y="7" width="46" height="53" rx="6"/><rect class="w" x="21" y="3" width="22" height="10" rx="3"/><path class="kl" d="m17 25 4 4 6-7M35 26h12M17 42l4 4 6-7M35 43h12"/>',
+    offer: '<path d="M14 4h26l14 14v36a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z"/><path class="w" d="M40 4l14 14H43a3 3 0 0 1-3-3z"/><path class="kl" d="m20 37 8 8 16-19"/>',
+  };
+  const art = n => `<svg class="art" viewBox="0 0 64 64" aria-hidden="true">${ART[n] || ART.list}</svg>`;
   const ico = (n, cls = "ico") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 
   // ---------- search ----------
@@ -148,7 +165,7 @@
     closeDrawer();
   }
   const closeDrawer = () => { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); };
-  function applyTheme() { document.documentElement.dataset.theme = S.theme; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = S.theme === "light" ? "#fbfafb" : "#161216"; }
+  function applyTheme() { document.documentElement.dataset.theme = S.theme; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = S.theme === "light" ? "#fcfcfa" : "#0f1013"; }
   applyTheme();
 
   let toastT;
@@ -164,9 +181,9 @@
   }
   const qList = (ids, opts) => ids.length ? `<div class="qlist">${ids.map(id => qRow(id, opts)).join("")}</div>` : `<div class="card empty">${opts && opts.empty || "Nothing here yet."}</div>`;
 
-  // Cover pigment by kind: claret = coding, navy = design and data, green = services and operations, umber = the rest.
-  const PIGMENT = { dsa: "claret", java: "claret", sheets: "claret", lld: "navy", hld: "navy", database: "navy", spring: "green", backend: "green", cloud: "green", production: "green", ai: "umber", behavioral: "umber" };
-  const volume = (href, key, title, count, icon) => `<a class="vol cover ${PIGMENT[key] || "umber"}" href="${href}"><b>${esc(title)}</b><span class="foot"><span>${count}<span class="sr"> questions</span></span>${ico(icon)}</span></a>`;
+  // Cover colour by kind: blue = coding, red = design and data, green = services and operations, gold = the rest.
+  const COVER = { dsa: "blue", java: "blue", sheets: "blue", lld: "red", hld: "red", database: "red", spring: "green", backend: "green", cloud: "green", production: "green", ai: "gold", behavioral: "gold" };
+  const volume = (href, key, title, count, icon) => `<a class="vol cover ${COVER[key] || "gold"}" href="${href}"><b>${esc(title)}</b>${art(icon)}<span class="foot">${count} ${key === "sheets" ? "problems" : "questions"}</span></a>`;
   const sheetTotal = SH.sheets.reduce((n, s) => n + sheetItems(s).length, 0);
 
   const sheetCards = () => `<div class="grid2">${SH.sheets.map(s => { const all = sheetItems(s); return `<a class="card mod-tile" href="#/s/${s.id}"><span class="row">${ico("dsa")}<b>${esc(s.title)}</b><span class="grow"></span><span class="num">${all.length}</span></span><span class="small muted">${esc(s.blurb)}</span></a>`; }).join("")}</div>`;
@@ -178,7 +195,7 @@
     const starts = ["dsa-fundamentals", "lld-concepts", "hld-fundamentals", "system-design-building-blocks", "java-fundamentals", "spring-core"].filter(id => CH.has(id));
     const frameworks = ["lld-framework", "hld-framework", "production-framework"].filter(id => Q.has(id));
     page.innerHTML = `
-      <section class="hero cover"><h1>Offer Ready</h1>
+      <section class="hero cover">${art("offer")}<h1>Offer Ready</h1>
         <p>${C.questions.length} questions and designs for senior Java backend interviews. Each answer starts from scratch and ends with something you can say out loud.</p>
         <button class="find" data-act="search">${ico("search")}Search questions and topics<kbd>/</kbd></button></section>
       <div class="sec-h" style="margin-top:28px"><h2>Modules</h2></div>
@@ -221,7 +238,7 @@
         <a class="card mod-tile" href="#/browse?module=dsa&type=problem"><span class="row">${ico("dsa")}Every problem, pattern by pattern</span><span class="small muted">${problems.length} problems</span></a></div>
         <p class="tiny faint" style="margin-top:8px">Every problem links to its LeetCode page so you can submit your solution there.</p>`;
     }
-    page.innerHTML = `<div class="q-head cover ${PIGMENT[mid] || "umber"}"><span class="faint small">${ids.length} questions in ${m.chapters.length} chapters</span><h1>${esc(m.long)}</h1><p class="muted" style="margin:0 0 12px">${esc(m.blurb)}</p>
+    page.innerHTML = `<div class="q-head cover ${COVER[mid] || "gold"}">${art(m.icon)}<span class="faint small">${ids.length} questions in ${m.chapters.length} chapters</span><h1>${esc(m.long)}</h1><p class="muted" style="margin:0 0 12px">${esc(m.blurb)}</p>
       <div class="q-actions"><a class="btn sm" href="#/browse?module=${mid}">${ico("list")}All ${esc(m.title)} questions</a></div></div>
       ${extra}
       ${groups.map(G => `${G.g ? `<div class="group-h">${esc(G.g)}</div>` : `<div style="height:14px"></div>`}${chapterRows(G.c)}`).join("")}`;
@@ -325,7 +342,7 @@
     page.className = "page";
     const all = sheetItems(s), onLc = all.filter(it => it.lc && !it.v).length, near = all.filter(it => it.v).length;
     const f = { q: query.get("q") || "", level: query.get("level") || "", star: query.get("star") || "" };
-    page.innerHTML = `<div class="q-head cover claret"><span class="faint small">${all.length} problems · ${onLc} on LeetCode${near ? ` · ${near} with a similar LeetCode problem` : ""}</span>
+    page.innerHTML = `<div class="q-head cover blue">${art("list")}<span class="faint small">${all.length} problems · ${onLc} on LeetCode${near ? ` · ${near} with a similar LeetCode problem` : ""}</span>
         <h1>${esc(s.title)}</h1><p class="muted" style="margin:0 0 10px">${esc(s.blurb)}</p>
         ${s.url ? `<div class="q-actions"><a class="btn sm" href="${s.url}" target="_blank" rel="noopener">${ico("ext")}Original sheet by ${esc(s.by)}</a></div>` : ""}
         ${near ? `<p class="tiny faint" style="margin:0">≈ marks a close LeetCode variant, not the identical task.</p>` : ""}</div>
@@ -447,7 +464,7 @@
     mermaidP = mermaidP || new Promise((res, rej) => { const s = document.createElement("script"); s.src = "js/vendor/mermaid.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     mermaidP.then(async () => {
       const dark = S.theme !== "light";
-      window.mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral", securityLevel: "strict", fontFamily: "Hanken Grotesk, sans-serif", themeVariables: dark ? { background: "#1b161a", primaryColor: "#282127", mainBkg: "#282127", nodeBorder: "#8a7a83", primaryBorderColor: "#8a7a83", lineColor: "#978a92", primaryTextColor: "#f1ecef" } : { primaryColor: "#ffffff", primaryBorderColor: "#b9abb3", lineColor: "#776a71", primaryTextColor: "#221a1f" } });
+      window.mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral", securityLevel: "strict", fontFamily: "Hanken Grotesk, sans-serif", themeVariables: dark ? { background: "#15171b", primaryColor: "#212429", mainBkg: "#212429", nodeBorder: "#7d8290", primaryBorderColor: "#7d8290", lineColor: "#90939d", primaryTextColor: "#f3f3f1" } : { primaryColor: "#ffffff", primaryBorderColor: "#a9abb5", lineColor: "#6b6d77", primaryTextColor: "#15161c" } });
       for (const el of mm) {
         if (!document.body.contains(el)) continue;
         el.dataset.done = "1";
