@@ -1,0 +1,215 @@
+# Critical thinking laboratory. Steps: pick (choice), sort (classify), write (open answer)
+== lab-1 | 1 | The energy drink | everyday life
+text: "I started drinking ZapUp in January and I've never felt better. My energy is amazing. Three of my friends noticed the change. ZapUp contains guarana, which is a natural plant. Coffee is full of chemicals. If you care about your health, you'll switch today."
+pick: What is the author's central claim?
++ You should switch to ZapUp for your health. :: Everything else is there to support this.
+- Guarana is a natural plant. :: This is offered as a reason.
+- The author's friends noticed a change. :: This is offered as evidence.
+sort: Label each statement. | Fact (checkable) | Opinion | Assumption
+= ZapUp contains guarana. :: Fact (checkable)
+= My energy is amazing. :: Opinion
+= Whatever is natural is healthy. :: Assumption
+= Three friends noticed the change. :: Fact (checkable)
+= The drink caused the change. :: Assumption
+pick: Which hidden assumption carries the most weight?
++ The improvement came from the drink. :: January also brings new routines. Without this assumption, nothing supports switching.
+- The author's friends are honest. :: Even honest friends cannot tell what caused a change.
+- Coffee costs more than ZapUp. :: Price is never mentioned.
+write: What else could explain feeling better since January? Give at least two explanations, and say how you would tell them apart.
+point: New year habits such as more sleep or exercise
+point: Expecting to feel better (placebo effect)
+point: Extra caffeine, since guarana contains it
+point: A test, such as stopping for two weeks or comparing with coffee
+write: Reach your own conclusion. What would you tell a friend who asks whether to switch?
+point: States a clear position
+point: Says how confident you are
+point: Names the evidence that would change your mind
+== lab-2 | 2 | Ban homework | education
+text: "Homework should be banned in primary schools. Finland gives very little homework and has excellent results. Children today are more stressed than ever. A survey of 400 parents on our website found that 88% support a ban. Nobody has ever proven that homework helps young children. Those who defend it simply want an easy life for teachers."
+pick: How strong is the Finland example as evidence?
+- Strong, because Finland gets excellent results :: Results have many causes, such as teacher training and low poverty.
++ Weak, because Finland differs in many other ways :: One country shows that little homework can go with good results. It does not show that it causes them.
+- Worthless, because no country can be compared :: It does show that heavy homework is not necessary for good results.
+pick: What is wrong with the survey?
++ Visitors to a campaign website chose to answer :: People who support the cause are more likely to be there and to take part.
+- 400 people are too few for any survey :: 400 well-chosen people can be quite informative.
+- Parents should not be asked about homework :: Their view is relevant. How they were selected is the issue.
+pick: "Nobody has ever proven that homework helps" is which error?
+- False dilemma :: No limited choice is offered.
++ Appeal to ignorance :: A lack of proof that it helps is treated as proof that it does not. The claim itself also needs checking.
+- Slippery slope :: No chain of events is predicted.
+pick: What does the last sentence do?
+- It gives a further reason for a ban :: It says nothing about the effects of homework.
++ It attacks motives instead of reasons :: Even if it were true, homework could still be useful.
+- It answers the strongest counterargument :: It avoids every counterargument.
+write: Write the strongest counterargument to the ban that you can, even if you support the ban.
+point: Addresses a real benefit, such as practice, habits or contact with parents
+point: Uses a reason or evidence, not an attack
+point: Accepts what is true in the original
+point: Would be recognised as fair by someone who holds that view
+write: What information would you need before you decide?
+point: Studies of children at this age with a comparison group
+point: How much homework and what kind
+point: What children would do with the time instead
+point: Whether effects differ between families
+== lab-3 | 2 | The four-day week | workplace
+text: "Our pilot proves that a four-day week works. Twelve volunteers from the design team tried it for six weeks in summer. They said that they were happier, and the team met all its deadlines. We should introduce it for all 900 employees in October, including the call centre."
+sort: Is each item fact, opinion or assumption in this text? | Fact (checkable) | Opinion | Assumption
+= Twelve people took part. :: Fact (checkable)
+= The pilot proves that it works. :: Opinion
+= The call centre will respond like the design team. :: Assumption
+= All deadlines were met. :: Fact (checkable)
+= Summer is a typical time of year. :: Assumption
+pick: Which feature most weakens the jump to all 900 employees?
+- Six weeks is not a full year :: A real limit, but not the biggest jump.
++ The volunteers and their work differ from the rest :: Volunteers wanted it to succeed, and design work can shift in time. Calls cannot.
+- The employees said that they were happier :: This supports the idea, within limits.
+pick: Which missing fact would be the most useful?
++ What the team's output was before and after :: "Met all deadlines" may mean that the work was light, or that it was always met.
+- What the volunteers did on their free day :: Interesting, but it does not test the claim.
+- Whether rival companies have tried the idea :: It would help, but this pilot's own data should come first.
+write: Redesign the pilot so that its result could honestly persuade a sceptic.
+point: A comparison group that keeps five days
+point: Different kinds of teams, including the call centre
+point: A longer period or a busy season
+point: Measures chosen in advance, such as output, errors and waiting time
+point: States what result would count as failure
+write: What would you recommend for October, and why?
+point: A decision that is smaller than a full roll-out or has conditions
+point: Recognises the benefit as well as the uncertainty
+point: Says how and when it would be reviewed
+== lab-4 | 3 | The crime app | technology and society
+text: "Since SafeStreet launched, reports of crime in the district have risen by 60%. Clearly the district has become dangerous, and the council has failed. The app's own data show that the worst area is the city centre, with three times as many reports as the suburbs. Residents should avoid the centre after dark. The company that runs the app also sells home alarms, and is to be thanked for its public service."
+pick: What is the most likely reason for a 60% rise in reports?
+- Crime rose by 60% in the same period :: Possible, but a new way to report changes the number of reports on its own.
++ The app made it easier to report crime :: The measure changed at the same time as the thing being measured.
+- People are inventing crimes for fun :: Some may, but this is not needed to explain it.
+pick: What is missing from the city centre comparison?
+- The names of the streets in the centre :: Detail, not a correction.
++ How many people pass through each area :: If ten times as many people visit the centre, three times as many reports means a lower risk per person.
+- How long the suburbs have had the app :: Worth asking, but it is not the main flaw.
+pick: How should the company's interest affect your reading?
+- Reject its data, since it sells alarms :: An interest is a reason to check, not proof of falsehood.
++ Check its data against an independent source :: It gains from fear. Police records or surveys can confirm or correct its picture.
+- Ignore the interest, as data are neutral :: What is counted, and how it is presented, are choices.
+pick: Which sentence contradicts the spirit of the rest?
+- "Reports have risen by 60%." :: This is the starting fact.
+- "Residents should avoid the centre." :: This follows from the author's view, even though it is badly supported.
++ "The company is to be thanked." :: The author treats the data as both neutral service and proof of failure, without noticing who benefits.
+write: Write a fair three-sentence version of this report.
+point: Reports the rise as a rise in reports, not in crime
+point: Mentions the new app as a possible cause
+point: Compares areas by number of visitors or says that this is unknown
+point: Discloses the company's interest
+write: Suppose that crime really did rise. What evidence would convince you?
+point: A source that did not change its method, such as hospital data or a victim survey
+point: A comparison with similar districts
+point: A rise that began before the app or continued after reporting settled
+== lab-5 | 3 | The miracle manager | business
+text: "When Ms Rao took over the Pune branch it was the worst in the country. Within a year it was above average. Her secret is the daily stand-up meeting. Branches with daily stand-ups have 15% higher sales. We are therefore making daily stand-ups compulsory in every branch. The three managers who objected are clearly afraid of hard work."
+pick: What should you expect from the worst branch next year, even without Ms Rao?
+- It should stay the worst, as nothing changes by itself :: Extreme results include some bad luck.
++ It should improve somewhat, as bad luck rarely lasts :: This is regression to the mean. Some of the rise would have come anyway.
+- It should close, as the worst branches never recover :: Nothing supports this.
+pick: "Branches with daily stand-ups have 15% higher sales." Which question matters most?
+- "How long is each of the meetings?" :: A detail of the remedy before the cause is established.
++ "Did stand-ups come before the higher sales?" :: Strong branches may have the time and energy for meetings. Direction and prior differences matter.
+- "Is 15% a large enough difference?" :: Size matters only if the link is causal.
+pick: Which explanation of the objectors is the most useful?
+- They fear hard work, as the author says :: This is a guess about motive.
++ They may know something about their branches :: Their reasons are information, and have not been reported.
+- They are loyal to the former manager :: This is another guess about motive.
+write: Give three other explanations for the Pune branch's improvement.
+point: Regression to the mean after an extreme year
+point: A change in the local market or a competitor leaving
+point: Something else Ms Rao did, such as hiring or pricing
+point: A change in how the results are measured
+write: Propose a fairer way to find out whether stand-ups help.
+point: Try them in some branches and not in others
+point: Choose those branches at random or match similar ones
+point: Fix the measure and the period in advance
+point: Ask the objectors what they expect to go wrong
+== lab-6 | 4 | The screening campaign | health
+text: "Thanks to our screening campaign, five-year survival for this cancer has risen from 40% to 80%. Early detection saves lives. Death rates from the disease in the population have not changed, but this is surely because more people now have it. Every adult should be screened yearly. Anyone who questions this is playing with lives."
+pick: How could survival rise from 40% to 80% while nobody lives longer?
+- The hospitals could be reporting false numbers :: This is not necessary for the effect.
++ Finding it earlier starts the clock earlier :: If the disease is found four years sooner and death comes at the same age, five-year survival rises and life is no longer. This is called lead-time bias.
+- People could be dying of other diseases first :: This does not explain such a large rise.
+pick: Which figure tests the campaign best?
+- The number of people who have been screened :: This measures activity.
+- The number of cancers that have been found :: Screening always finds more, including harmless ones.
++ Deaths from the disease in the whole population :: It does not depend on when the disease was found, and the text says it has not changed.
+pick: What is wrong with "surely because more people now have it"?
+- It contradicts the claim about survival :: It is compatible with it.
++ It rescues the claim with an untested guess :: The figure that could disprove the claim is explained away without evidence.
+- It is an appeal to an unnamed authority :: No authority is cited.
+pick: What does the text leave out about yearly screening?
++ False alarms and treatment of harmless cases :: Screening healthy people has costs too. They must be weighed against its benefit.
+- The history of the clinic that is running it :: This does not affect the medical question.
+- The precise age of each patient in the study :: Age groups matter, but individual ages do not.
+write: Present the best case for the campaign, using only what is known.
+point: Does not claim that lives have been saved
+point: Mentions a benefit that is plausible and can be tested
+point: Names the evidence that is still needed
+write: A relative asks you what to make of this leaflet. What do you say?
+point: Explains the survival figure in plain words
+point: Does not tell them to avoid screening altogether
+point: Suggests discussing personal risk with a doctor
+point: Separates "not shown" from "shown to be useless"
+== lab-7 | 4 | The prediction engine | technology
+text: "Our hiring AI is 95% accurate. We trained it on the files of ten years of employees and it correctly identified those who became top performers. It is objective, because it does not see names or gender. It rated candidates from two districts much lower, which shows where the weaker talent lives. Since we started using it, no bad hires have been reported."
+pick: What does "95% accurate" most likely hide?
+- The AI is wrong in 5% of cases :: This is stated, not hidden.
++ It was tested on the people it was trained on :: Recognising past employees is like being examined on questions that you have already seen.
+- The number has been rounded upwards :: Too trivial to matter.
+pick: Why might a model that never sees gender still discriminate?
++ Other details can stand in for it :: Schools, hobbies, career gaps and addresses can carry the same information.
+- Computers always develop human prejudices :: They reproduce patterns in the data. It is neither automatic nor magic.
+- It cannot, since the information is missing :: This is exactly the mistaken assumption in the text.
+pick: What is the trouble with the conclusion about the two districts?
+- District data should never be collected at all :: This is a policy view. The reasoning is the question here.
++ The past choices that trained it may be the cause :: If few people from there were hired or promoted, the model learned this history and not their talent.
+- Two districts are too few to compare with others :: The number of districts is not the main flaw.
+pick: "No bad hires have been reported." What is missing?
+- How much money the system has saved so far :: This does not bear on quality.
++ How many good candidates were turned away :: Rejected people never appear in the record, and bad hires may not have shown up yet.
+- Who is responsible for reporting a bad hire :: Helpful, but it covers only half of the gap.
+write: Design a check that would reveal whether this system is fair and useful.
+point: Tests on people who were not in the training data
+point: Includes some candidates whom the system rejected
+point: Compares results between groups
+point: Defines "top performer" and who decided it
+point: Sets a threshold for stopping
+write: Argue for using the system in a limited way, and then name your condition for stopping.
+point: Keeps a person responsible for the decision
+point: Limits what the score is used for
+point: Gives a specific, measurable stopping condition
+point: Recognises that the old process may be biased as well
+== lab-8 | 3 | The river town | economics
+text: "Before the factory opened, our town was poor. Now average income has doubled. Those who complain about the river must remember that you can't have jobs without pollution. A recent study, paid for by the factory, found no harm to health. In any case our grandparents drank from worse rivers and lived long lives."
+pick: "You can't have jobs without pollution" is which error?
++ False dilemma :: Cleaner production, filters or other employers are not considered.
+- Ad hominem :: The complainers are not attacked personally here.
+- Circular reasoning :: The claim is not its own reason.
+pick: "Average income has doubled." What should you ask first?
+- "Are incomes expected to double again?" :: This concerns the future.
++ "Whose income has risen, and by how much?" :: A few well-paid managers, or new residents, could raise the average while most people gain little.
+- "Is money really the same as happiness?" :: A good question, but it changes the subject.
+pick: "Our grandparents lived long lives" is weak because…
+- …people exaggerate how old their grandparents were :: This is not needed to show the weakness.
++ …those who died young are not the ones we remember :: This is survivorship bias. The pollution was also of a different kind.
+- …rivers were always clean in the past :: This contradicts the text with no evidence.
+sort: What kind of support does each statement offer? | Evidence, needs checking | Assertion without support
+= The study found no harm. :: Evidence, needs checking
+= Average income has doubled. :: Evidence, needs checking
+= Jobs require pollution. :: Assertion without support
+= Complainers must remember the jobs. :: Assertion without support
+write: Write a question for the factory and one for its critics, each of which would really advance the debate.
+point: The questions are open, not accusations
+point: Each asks for something that could be checked
+point: They address the costs as well as the benefits
+write: What is your conclusion, given what is known? Say how sure you are.
+point: Keeps the gains and the possible harm both in view
+point: Rejects the forced choice
+point: States a level of confidence
+point: Names the next piece of evidence to get

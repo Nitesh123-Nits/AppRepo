@@ -1,0 +1,331 @@
+# Analysis: reading information, statistics, graphs and systems
+== ana-cre-1 | credibility | 1 | Who is behind it?
+A website says that a certain water filter prevents 20 diseases. What should you check first?
+O: Look at a source's interest before its style.
+- Whether the site has a modern design :: Good design is cheap and proves nothing.
++ Whether the site sells that water filter :: A seller's claim is not false for that reason, but it needs independent support.
+- Whether the page has many comments :: Comments can be filtered or bought.
+- Whether the text has spelling mistakes :: Neat writing is a weak sign of accuracy.
+A: Ask who benefits if I believe this, and who else says so who does not benefit.
+U: Health sites, reviews and vendor white papers.
+== ana-cre-2 | credibility | 2 | Leave the page
+You land on an unfamiliar site with a striking claim. What do professional fact-checkers do first?
+O: Use lateral reading.
+- Read the site's own "About" page carefully :: The site controls what that page says.
++ Open new tabs to see what others say about the site :: This is lateral reading. Research from Stanford found that fact-checkers leave a page quickly and judge it from outside.
+- Read the whole article twice to judge its tone :: Close reading of a misleading page mostly exposes you to its framing.
+- Check whether the address ends in .org :: Almost anyone can register a .org address.
+A: Judge an unknown source from the outside before you spend time inside it.
+U: Checking a forwarded link in one minute.
+== ana-cre-3 | credibility | 3 | The expert out of field
+A famous physicist says that a new diet reverses ageing. How much weight should this carry?
+O: Match expertise to the claim.
+- A lot, since physicists are trained to think clearly :: Clear thinking does not replace knowledge of the field.
+- None, since experts are wrong as often as anyone :: Within their field, they usually are not.
++ Little, unless the evidence they cite is strong :: Outside their field, their say-so is not expert evidence. The data they point to might be.
+- It depends on how famous the physicist is :: Fame measures attention, not accuracy.
+A: Ask three things: is it their field, do other experts in it agree, and what evidence do they cite?
+U: Celebrity endorsements and confident generalists.
+== ana-sta-1 | statistics | 1 | The average salary
+Nine people earn ₹30,000 a month and one earns ₹10,00,000. An ad says "average salary ₹1,27,000". What gives a better picture of a typical employee?
+O: Choose the right kind of average.
+- The mean :: This is the figure in the advertisement. One large salary pulls it up.
++ The median :: The middle salary is ₹30,000, which is what nine out of ten people earn.
+- The maximum :: This describes one person.
+- The total :: This tells you about the wage bill, not about an employee.
+A: If a few values are extreme, ask for the median or the full spread.
+U: Salaries, house prices and response times.
+== ana-sta-2 | statistics | 2 | A rise of how much?
+Support for a policy went from 40% to 50%. Which statement is correct?
+O: Tell percentage points from percent.
+- It rose by 10 percent. :: Ten percent of 40 is only 4 points.
++ It rose by 10 points, or 25 percent. :: 50 − 40 is 10 points, and 10 ÷ 40 is 25%.
+- It rose by 50 percent. :: This confuses the final level with the change.
+- It rose by 10 points, or 20 percent. :: This divides by the new value, 50, and not the starting one, 40.
+A: Say "points" when you subtract percentages and "percent" when you divide by the starting value.
+U: Interest rates, conversion rates and poll results.
+== ana-sta-3 | statistics | 3 | The accurate test
+A condition affects 1 person in 1,000. A test catches every case but also wrongly flags 5% of healthy people. You test positive. Roughly how likely is it that you have the condition?
+O: Use base rates.
+- About 95% :: This confuses "5% of healthy people are flagged" with "5% of flagged people are healthy".
+- About 50% :: This ignores how rare the condition is.
++ About 2% :: Of 1,000 people, 1 has it and is flagged. About 50 of the 999 healthy people are also flagged. That is 1 in 51.
+- About 0.1% :: This is the rate before testing. A positive result raises it about twentyfold.
+A: Picture 1,000 real people and count heads. Ask how common the thing was before the test.
+U: Fraud alerts, spam filters, screening and security alarms.
+== ana-sta-4 | statistics | 4 | The small schools
+The schools with the best average scores are mostly small ones. A donor wants to fund smaller schools. What should you check?
+O: Recognise that small groups swing to both extremes.
+- Whether small schools cost more for each pupil :: Useful later, but it does not test the claim.
++ Whether small schools also fill the bottom of the list :: With few pupils, averages swing widely by chance. Small schools would then appear at both ends.
+- Whether the donor went to a small school :: The donor's history is not evidence about schools.
+- Whether large schools have better buildings :: This does not address why small ones are at the top.
+A: Before explaining the top of a ranking, look at the bottom. If the same kind appears in both places, suspect sample size.
+U: League tables, small sales teams and rare-disease maps.
+== ana-gra-1 | graphs | 1 | The soaring profits
+This chart appears under the headline "Profits soar". What is the main problem?
+chart: bar | min=96 | max=101 | unit=₹ crore | 2023=97, 2024=98, 2025=100
+O: Read the axis before the shape.
+- There are too few years shown :: Three years is thin, but it is not why the rise looks huge.
++ The axis starts at 96 :: The last bar is four times as tall as the first, but profit rose about 3%.
+- The unit should be in lakhs :: The unit does not change the proportions.
+- Bars cannot be used for years :: They can. The problem is where they begin.
+A: With bars, length carries the meaning, so the axis should start at zero. Check the bottom-left corner first.
+U: Presentations, news graphics and dashboards.
+== ana-gra-2 | graphs | 2 | The chosen window
+"Our share price has climbed all month." You are shown only the last four points of this series. What does the full chart show?
+chart: line | min=0 | max=100 | unit=₹ | Jan=92, Feb=88, Mar=80, Apr=71, May=60, Jun=48, Jul=36, Aug=30, Sep=32, Oct=35, Nov=38, Dec=41
+O: Ask what lies outside the frame.
+- A steady climb through the year :: The line falls for eight months.
++ A small recovery after a long fall :: The selected window is true, but it hides a drop from 92 to 30.
+- A price that hardly changes :: It more than halves.
+- A strong return to its old level :: 41 is well under half of 92.
+A: Ask why the chart starts where it does. Request a longer period.
+U: Investments, performance reviews and "since we launched" charts.
+== ana-gra-3 | graphs | 3 | Always going up
+A company shows this chart of total registered users. What can you conclude about growth?
+chart: line | min=0 | max=100 | unit=thousand users (cumulative) | Q1=40, Q2=64, Q3=78, Q4=86, Q5=90, Q6=92
+O: Read a cumulative chart correctly.
+- Growth is strong and steady :: Cumulative totals can never fall, so an upward line is guaranteed.
++ New sign-ups are shrinking each quarter :: The gains are 24, 14, 8, 4 and 2 thousand. Look at the slope, not the height.
+- Users are leaving each quarter :: A total of registrations cannot show people leaving.
+- The company has 92 thousand active users :: Registered is not the same as active.
+A: For a cumulative chart, subtract neighbouring points to see what actually happened in each period.
+U: Start-up pitches, downloads and "total raised" charts.
+== ana-gra-4 | graphs | 4 | Two scales
+A chart draws ice cream sales and a city's electricity use on two different vertical axes. The lines overlap almost perfectly. What should you conclude?
+O: See that dual axes can create a match.
+- Ice cream sales drive electricity use :: Overlap shows neither cause nor even similar size.
+- Electricity use drives ice cream sales :: The same problem in the other direction.
++ Little, because scaling can make any two rising lines overlap :: Whoever draws the chart picks each axis. Hot weather could also move both.
+- The two are measured in the same unit :: Two axes are used precisely because they are not.
+A: With two axes, ask what the picture would look like if one scale were changed.
+U: Charts built to suggest a relationship.
+== ana-cor-1 | correlation | 1 | Umbrellas and accidents
+On days when more umbrellas are sold, there are more road accidents. What is the most sensible explanation?
+O: Find the common cause.
+- Umbrellas distract drivers :: Possible in a few cases, but it is a stretch as the main cause.
+- Accidents make people buy umbrellas :: There is no plausible route.
++ Rain increases both of them :: One cause explains both, and neither needs to affect the other.
+- It must be a coincidence :: A pattern repeated over many days usually has a reason.
+A: For any link between A and B, check four options: A causes B, B causes A, something causes both, or chance.
+U: Everyday claims about food, habits and success.
+== ana-cor-2 | correlation | 2 | Which way round?
+People who own more walking aids have more mobility problems. Someone concludes that walking aids weaken the legs. What is the error?
+O: Consider reverse causation.
+- The sample was probably too small :: The pattern itself is likely to be real.
++ Mobility problems lead people to get the aids :: The arrow probably runs the other way.
+- Walking aids and mobility are not related :: They clearly are related. The question is how.
+- Correlation is never useful evidence :: It is useful. It just does not settle direction.
+A: Reverse the sentence and see whether it makes more sense.
+U: "Struggling teams hold more meetings" and similar claims.
+== ana-cor-3 | correlation | 4 | When does it earn "cause"?
+Which set of findings best supports the claim that X causes Y?
+O: Know what strengthens a causal claim without a perfect experiment.
+- A very strong correlation in one large survey :: Strength alone does not rule out a third factor.
+- Many experts who believe that X causes Y :: Belief is worth something, but the evidence behind it matters more.
++ X comes first, more X gives more Y, and removing X lowers Y :: Order, dose and the effect of removal together rule out many rival explanations.
+- A convincing story of how X might cause Y :: A mechanism helps, but plausible stories are easy to invent.
+A: Ask for timing, dose, removal and a comparison group. The more of these, the stronger the case.
+U: Judging research when a randomised trial was not possible.
+== ana-fac-1 | fact-check | 1 | The old photo
+A dramatic flood photo is shared as "today, in our city". What is the quickest useful check?
+O: Trace an image to where it first appeared.
+- Ask the person who shared it if it is real :: They most likely received it from someone else.
++ Search for the image to find its earliest use :: A reverse image search often shows that a picture is years old or from another place.
+- Look closely for signs of digital editing :: A genuine photo can still carry a false caption.
+- See how many people have shared it so far :: Sharing measures reach, not truth.
+A: Check the claim attached to the picture, not only the picture.
+U: Family groups and breaking news.
+== ana-fac-2 | fact-check | 3 | The perfect quotation
+A quotation that you love is credited to Einstein on hundreds of pages, none of which gives a source. What is the best judgement?
+O: Value a traceable origin over repetition.
+- It is genuine, since hundreds of pages agree :: Pages copy one another.
++ It is doubtful until someone names where he said it :: Real quotations usually have a letter, speech or book behind them.
+- It is false, since misquotations are very common :: Common is not the same as always. Leave it open.
+- It does not matter, since the idea is still good :: The idea may be good, but the claim was about who said it.
+A: Follow the trail back. If it goes round in circles with no original, lower your confidence.
+U: Statistics, quotations and "studies show".
+== ana-res-1 | research | 2 | In mice
+"Scientists find compound that reverses memory loss." The study used 24 mice. What is a fair summary?
+O: Match a claim to who or what was studied.
+- A cure for memory loss in people is near :: Most results in animals do not carry over to people.
++ An early result that may not hold in people :: It is a reason for more research, not for changing what you do.
+- The study is useless, as mice are not people :: Early work has value for deciding what to test next.
+- It is proven, as the study was published :: Publication starts the scrutiny. It does not end it.
+A: Ask: in whom, how many, and has anyone repeated it?
+U: Health headlines.
+== ana-res-2 | research | 3 | Twenty tests
+A team tests 20 food colours for a link to headaches, using the usual 5% threshold. Only green shows a "significant" link. What is the best reading?
+O: Understand multiple comparisons.
+- Green colouring causes headaches :: One hit among twenty tries is weak evidence.
++ One false alarm in twenty is what chance predicts :: A 5% threshold lets through about 1 in 20 by luck. Green should be tested again on its own.
+- The other nineteen colours are proven safe :: Not finding a link is not proof that there is none.
+- The threshold of 5% makes the study invalid :: The threshold is ordinary. The number of tries is the problem.
+A: Ask how many things were tried before this one was reported.
+U: A/B tests sliced by country, device and age until something "works".
+== ana-res-3 | research | 4 | The unpublished studies
+Twelve published studies show that a technique works. You learn that many unpublished ones found nothing. How should this change your view?
+O: Account for publication bias.
+- Not at all, since unpublished work is unreliable :: Studies with no effect are often unpublished because journals prefer positive results.
++ Lower your estimate of how well it works :: The published set is filtered. The true average is probably smaller than it looks.
+- Conclude that the technique does not work :: That goes too far. There may still be a smaller effect.
+- Conclude that the twelve studies were faked :: Selection is enough to explain the gap.
+A: Ask what would have happened to this result if it had come out the other way.
+U: Case studies, success stories and conference talks.
+== ana-qua-1 | evidence-quality | 2 | Order the evidence
+Which is normally the strongest evidence that a treatment works?
+O: Know why some study designs are stronger.
+- A detailed story of one patient's recovery :: One case cannot show what would have happened otherwise.
+- A survey of people who chose the treatment :: They chose it, so they may differ in other ways.
++ A review combining several randomised trials :: Randomising makes the groups comparable, and combining trials reduces the role of chance.
+- The opinion of one very experienced doctor :: Valuable for interpretation, but limited by what one person sees.
+A: Prefer designs that make a fair comparison, and then results that were repeated.
+U: Medicine, education and any "what works" question.
+== ana-man-1 | manipulation | 1 | Act now
+"Only 2 left! 37 people are looking at this. Offer ends in 04:59." What are these messages mainly designed to do?
+O: Notice when your time to think is being removed.
+- Inform you about how much stock remains :: They might, but the combination is built for pressure.
++ Make you decide before you compare :: Scarcity, crowd and countdown all shorten your thinking time.
+- Protect you from missing a fair price :: A fair price would survive ten minutes of comparison.
+- Help the seller plan the next delivery :: You are the audience, not the warehouse.
+A: Treat urgency that somebody else creates as a signal to slow down.
+U: Online shopping, scams and some salary offers.
+== ana-man-2 | manipulation | 3 | The reasonable middle
+A seller offers three plans: Basic ₹400, Plus ₹900 and Premium ₹950. Hardly anyone buys Plus. Why might it be there?
+O: Recognise a decoy.
+- To serve customers with medium needs :: If hardly anyone buys it, that is not its main job.
++ To make Premium look like a bargain :: Next to ₹900, ₹950 feels like almost nothing for much more.
+- To make Basic look very limited :: It may do so a little, but the price gap points at Premium.
+- Because pricing teams dislike gaps :: The pattern is deliberate.
+A: Cover the middle option and compare the other two again. Did your preference rely on it?
+U: Subscriptions, cinema popcorn and proposals with three quotes.
+== sys-fee-1 | feedback | 1 | More and more
+A new messaging app is more useful when more of your friends are on it, and so more friends join. What kind of loop is this?
+O: Identify a reinforcing loop.
++ Reinforcing: growth feeds more growth :: Each new user makes the app more attractive to the next one.
+- Balancing: growth limits itself :: Nothing in this story pushes back yet.
+- No loop: it is a one-way effect :: The effect returns to its own cause.
+A: Follow the change all the way round. If it returns in the same direction, the loop is reinforcing.
+U: Network effects, reputation, debt and burnout.
+== sys-fee-2 | feedback | 2 | The thermostat
+A room heats up, the thermostat switches the heater off, the room cools, and the heater comes back on. What does this loop do?
+O: Identify a balancing loop and its goal.
+- It makes the temperature rise without limit :: It switches the heater off as the room warms.
++ It pulls the temperature back to a target :: Any movement away from the target triggers a push back towards it.
+- It makes the temperature swing ever wider :: It can swing a little, but the correction opposes the change.
+A: For a balancing loop, ask what target it is defending. Change the target and behaviour follows.
+U: Budgets, staffing levels and habits that return after a resolution.
+== sys-bot-1 | bottleneck | 1 | The three desks
+Applications pass through three desks that can handle 50, 20 and 40 a day. You may add staff at one desk. Where should they go?
+O: Find the constraint.
+- The first desk, so that more can enter :: This only builds a longer queue at desk two.
++ The second desk, as it sets the pace :: The whole line can complete only 20 a day until this desk improves.
+- The third desk, so that work finishes sooner :: It already waits for work from desk two.
+- All the desks, in equal shares :: Two-thirds of the effort would change nothing.
+A: Throughput equals the slowest step. Improving anything else feels productive and changes nothing.
+U: Code review queues, hospital admissions and kitchens.
+== sys-bot-2 | bottleneck | 3 | After the fix
+In the same office (50, 20 and 40 a day) you raise desk two from 20 to 60. What is the daily output now, and what comes next?
+O: See that a constraint moves.
+- 60 a day, and nothing else needs attention :: The other desks cannot pass 60.
+- 50 a day, and desk one is the new limit :: Desk three still handles only 40.
++ 40 a day, and desk three is the new limit :: Once one constraint is lifted, the next slowest step takes over.
+- 20 a day, until all the desks are improved :: Desk two no longer limits the line to 20.
+A: After every improvement, ask "what limits us now?" Money spent beyond the next constraint is wasted.
+U: Performance tuning, where each fix reveals the next limit.
+== sys-uni-1 | unintended | 2 | The bounty
+A town pays people for every rat tail they bring in, to reduce the number of rats. Later there are more rats than before. What most likely happened?
+O: Predict how people respond to a measure.
+- The rats became resistant to the traps :: This does not explain an increase caused by the payment.
++ People bred rats, or freed them without tails :: The reward was for tails, not for fewer rats. A version of this happened in colonial Hanoi.
+- The payment was too small to matter :: Then little would have changed.
+- People stopped caring about rats :: The incentive made them care about tails.
+A: Ask: what is the easiest way to earn this reward without delivering the goal?
+U: Sales targets, lines of code and exam-driven teaching.
+== sys-uni-2 | unintended | 4 | The wider road, again
+A city adds lanes to a crowded motorway. Two years later it is as crowded as before, with more cars. Which systems idea explains this best?
+O: Recognise a balancing loop that cancels a fix.
+- The lanes were badly designed :: Possible, but the same result appears in many cities.
++ Less congestion drew new trips until it filled again :: Driving became easier, so more people drove. Congestion itself had been limiting demand. This is called induced demand.
+- The population must have doubled :: This is not needed to explain it.
+- The drivers ignored the new lanes :: There are more cars in total, so the lanes are being used.
+A: Ask what the problem was holding back. Remove the problem and that thing grows.
+U: Bigger inboxes, more storage and extra meeting rooms.
+== sys-del-1 | delay | 2 | The shower
+You turn the shower towards hot. Nothing happens, so you turn it further. Then it is scalding. What caused this?
+O: See how a delay leads to overreaction.
+- The water heater is set too high :: The heater is not what made you turn the tap twice.
++ You reacted again before the first change arrived :: The delay hid the effect of your first action, so you overcorrected.
+- The shower was designed without a thermostat :: A thermostat would help, but it does not explain the behaviour.
+A: When a system is slow to respond, make smaller changes and wait one full delay before the next.
+U: Hiring, pricing, interest rates and new medication.
+== sys-del-2 | delay | 3 | The hiring swing
+A firm hires heavily when it is overloaded. New staff take six months to become useful, by which time demand has fallen and the firm makes people redundant. What is the best remedy?
+O: Act on leading signals when there is a delay.
+- Hire even faster when the overload begins :: A stronger reaction with the same delay makes the swing larger.
+- Stop hiring altogether to avoid the swing :: This leaves the overload unsolved.
++ Hire on forecast demand, in smaller steps :: Acting on an early signal and in small amounts dampens the swing.
+- Make each new person work longer hours :: This hides the delay and adds other costs.
+A: With long delays, look further ahead and react less strongly.
+U: Inventory, capacity planning and server autoscaling.
+== sys-eme-1 | emergence | 3 | The jam with no cause
+Cars on a ring road drive at the same speed with no obstacle. After a while a jam forms and moves backwards. How?
+O: Understand behaviour that belongs to the whole.
+- One bad driver must have stopped the traffic :: No stop is needed. Experiments have shown jams appearing from tiny variations.
++ Small brakings grow as each driver reacts a little late :: No single car causes it. It emerges from how the cars respond to one another.
+- The road must be narrower at one point :: The ring is uniform in this example.
+- Too few cars were on the road :: Jams need enough cars for reactions to spread.
+A: If no part is at fault, study the interactions between the parts.
+U: Team culture, market crashes and retry storms in software.
+== sys-dep-1 | dependency | 2 | The shared service
+Ten independent services all call one login service. Each of the ten is 99.9% reliable. What should worry you most?
+O: Find a hidden single point of failure.
+- That ten services are too many to maintain :: This is a cost, but not the main risk here.
+- That each of the services can fail on its own :: Those failures are small and separate.
++ That one failure in login stops all ten :: They look independent but share a dependency, so they fail together.
+- That 99.9% is too low for any service :: It may be fine. The coupling is the issue.
+A: Draw the dependencies and look for the node that everything points to.
+U: Supply chains, key people on a team and payment gateways.
+== sys-hor-1 | horizon | 2 | Worse before better
+A team starts writing automated tests. Delivery slows for two months. A manager wants to stop. What is the best systems reading?
+O: Weigh short-term cost against long-term benefit.
+- The tests have failed, as delivery is slower :: Two months measures the cost, before the benefit can appear.
+- Tests always pay off, so ignore the manager :: "Always" is not evidence. Set a date to check.
++ Expect a dip first, and agree what should improve and by when :: Many good changes cost first and pay later. A check date protects you from both giving up early and drifting.
+A: Sketch the effect over time, not only today. Then decide when the evidence would be fair.
+U: Exercise, learning, refactoring and saving.
+== sys-hor-2 | horizon | 3 | The borrowed time
+A company cuts its maintenance budget. Costs fall at once and nothing breaks for a year. What is the soundest conclusion?
+O: Detect a cost that has been moved into the future.
+- The maintenance was unnecessary all along :: Wear builds up quietly. A year may be too short to see it.
+- The company is certain to fail :: The harm is likely but not certain, and its size is unknown.
++ The saving is visible now and the cost may be building :: Check leading signs such as near misses, age of parts and growing backlogs.
+- The manager should extend the cuts to other areas :: This repeats the bet before its result is known.
+A: When a change shows only benefits, ask where the cost went and when it will arrive.
+U: Technical debt, sleep and deferred repairs.
+== sys-fee-3 | feedback | 3 | The bank rumour
+A false rumour says that a healthy bank is in trouble. People withdraw money. Others see the queues and withdraw too. The bank gets into trouble. What happened?
+O: See a belief make itself true through a loop.
+- The rumour was true after all :: The bank was healthy when the rumour began.
++ A reinforcing loop made a false belief come true :: Fear led to withdrawals, and withdrawals gave more reason to fear.
+- A balancing loop restored the bank to normal :: Nothing pushed back. This is why deposit insurance exists: it weakens the loop.
+A: Ask whether the reaction to a belief makes the belief more true.
+U: Markets, shortages and a team that expects to fail.
+== sys-dep-2 | dependency | 3 | The critical path
+A project has two parallel chains of work: A (6 days) then B (4 days), and C (3 days) then D (5 days). Both must be complete before launch. You can shorten one task by 2 days. Which one helps?
+O: Find the chain that determines the finish.
+- C, since it comes before D :: That chain takes 8 days and already has 2 days to spare.
+- D, since it is the longest task of its chain :: The same chain. It is not what you are waiting for.
++ A, since A and B together decide the date :: A + B takes 10 days and C + D takes 8. Shortening A (or B) brings the launch to day 8.
+- Any of them, since each of them is required :: All are required, but only one chain sets the date.
+A: Add up each chain. Only the longest one matters until it is no longer the longest.
+U: Project planning, cooking a large meal and page loading.
+== sys-eme-2 | emergence | 2 | The applause
+An audience claps at random, and after a few seconds everyone claps in rhythm. Nobody gave a signal. What does this show?
+O: Recognise order without a leader.
+- Someone in the front row must have led it :: No leader is required.
++ Simple local reactions can create order in the whole :: Each person adjusts to what they hear nearby. The rhythm belongs to the group.
+- People always prefer to clap together :: Then they would do so from the first second.
+A: Before you look for whoever is in charge, ask what rule each part is following.
+U: Team habits, traffic, fashions and markets.

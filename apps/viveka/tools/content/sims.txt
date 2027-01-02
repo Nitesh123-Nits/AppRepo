@@ -1,0 +1,175 @@
+# Branching decisions. Scores: a=analysis e=evidence r=risk o=options l=long-term u=uncertainty (0-3)
+== sim-offers | 1 | Two job offers | career
+intro: You have two offers. Northstar pays ₹18 lakh, is a well-known company and wants an answer by Friday. Lumen pays ₹14 lakh, is a 40-person firm, and you would own a whole product area. It is Tuesday.
+node: start | How do you begin?
+> Accept Northstar. The money is better and it's a safe name. | quick | a0 e0 r1 o0 l0 u0 | You compared one number and a reputation. Nothing about the work, the manager or your goals was considered.
+> Write down what matters to you in three years, and weigh it. | criteria | a3 e1 r1 o1 l3 u1 | You know what you are deciding about before you compare. This guards against choosing whatever is easiest to measure.
+> Ask friends and family which one they would take. | friends | a1 e1 r0 o1 l0 u0 | Useful views, but each person answers with their own priorities.
+node: quick | You are about to sign. A former colleague mentions that half the Northstar team left last year. What do you do?
+> Ignore it. Every company has people leaving. | endquick | a0 e0 r0 o0 l0 u0 | It may be nothing, but you had a cheap chance to check and did not take it.
+> Ask Northstar about it, and speak to someone who left. | investigate | a2 e3 r3 o1 l1 u2 | You treated it as a signal to check, not as proof.
+node: friends | Opinions are divided. Your father says Northstar, and your best friend says Lumen. What next?
+> Go with the person who knows you best. | endquick | a0 e0 r0 o0 l0 u0 | This moves the decision to someone else without making it better.
+> Ask each of them what they would be worried about. | investigate | a2 e2 r3 o1 l1 u2 | Worries are more informative than votes. You now have a list of things to find out.
+node: criteria | You rank learning first, then the manager, then pay. You know little about how the teams work. It is Wednesday. What next?
+> Score both offers now, using your best guesses. | score | a2 e0 r0 o1 l2 u1 | A structured guess is better than none, but the two criteria that matter most are the two you know least about.
+> Ask both firms for a short talk with a future teammate. | investigate | a2 e3 r2 o1 l2 u3 | You spent your time on what you did not know and what mattered most.
+> Ask Lumen for more money before anything else. | negotiate | a1 e1 r1 o3 l1 u0 | Improving an option is good, though you do not know yet whether you want it.
+node: score | Lumen wins narrowly: 7.1 to 6.8. What does this tell you?
+> Lumen is the right choice. | endlumen | a1 e0 r0 o0 l1 u0 | A gap of 0.3 built on guesses is not a real difference.
+> The gap is smaller than my uncertainty, so I need better inputs. | investigate | a3 e2 r1 o1 l1 u3 | You read the score as a rough instrument.
+node: negotiate | Lumen offers ₹15.5 lakh and some shares. Northstar reminds you about Friday.
+> Take Lumen. The offer is now better. | endlumen | a1 e0 r1 o1 l1 u0 | The offer improved, but the work itself is still unexamined.
+> Ask Northstar for three more days, and talk to both teams. | investigate | a2 e3 r2 o3 l2 u2 | Many deadlines can be moved if you ask politely. You gained time and information.
+node: investigate | You learn that Northstar's manager is good but the role is narrow. Lumen's product is exciting, but it has cash for only 14 months. How do you decide?
+> Lumen, and I ask about notice, severance and the funding plan. | endlumengood | a3 e3 r3 o2 l3 u3 | You accepted a known risk on purpose and made its worst case smaller.
+> Northstar, and I agree in writing on a wider role within a year. | endnorthgood | a3 e3 r2 o3 l3 u2 | You dealt with the weakness of the option that you chose.
+> Lumen. Exciting work is always worth it. | endlumen | a1 e1 r0 o0 l1 u0 | You found the main risk and then ignored it.
+end: endquick | You joined Northstar. The role is narrower than you had thought, and two people on your team are leaving. It may still turn out well, but you are finding out now what you could have asked on Wednesday.
+end: endlumen | You joined Lumen. The work is good. In month ten, salaries are delayed and you have no plan. The choice may have been right, but the preparation was not.
+end: endlumengood | You joined Lumen with three months' expenses saved and a clear notice period. If funding fails, you will have learned a lot and you will cope.
+end: endnorthgood | You joined Northstar. The agreement on a wider role gives you something to refer to at your review, and you know what would make you leave.
+== sim-deadlines | 2 | The late team | leadership
+intro: You lead a team of eight. It has missed three of its last four deadlines. Your director wants a plan by Monday.
+node: start | What do you do first?
+> Tell the team that deadlines are not optional. | pressure | a0 e0 r0 o0 l0 u0 | This assumes that effort is the cause. Nobody has checked.
+> Compare the four projects to see where the time went. | data | a3 e3 r1 o1 l1 u2 | The one project that was on time is as informative as the three that were not.
+> Ask for two more people. | hire | a0 e0 r1 o1 l1 u0 | New people need months and the time of those who train them. You do not know yet whether capacity is the limit.
+node: pressure | The next deadline is met. Two weeks later, serious faults appear in the release. What now?
+> Push harder on quality as well. | endburn | a0 e0 r0 o0 l0 u0 | The same lever again, on a second target.
+> Stop and look at what the team gave up to meet the date. | data | a3 e2 r2 o1 l2 u1 | Pressure moved the problem from lateness to quality. You noticed.
+node: hire | The director asks why more people would help.
+> "Because everyone is busy." | endburn | a0 e0 r0 o0 l0 u0 | Busy is not the same as blocked. The request is refused.
+> "I need two days to show where the time goes." | data | a2 e3 r1 o1 l1 u2 | You admitted what you did not know and said how you would find out.
+node: data | The work itself took about as long as planned. But tasks waited nine days on average for approval from another department. The project that was on time had needed no approval. What do you conclude?
+> The other department is the problem. | blame | a1 e1 r0 o0 l0 u0 | You found where the delay is. You do not know why it is there.
+> Waiting is the limit. I need to know why approvals take nine days. | why | a3 e3 r1 o1 l2 u2 | You located the constraint and stayed curious about its cause.
+> Plan nine more days into every project. | pad | a1 e2 r2 o0 l0 u1 | Honest dates are better than broken promises, but the delay is now permanent.
+node: blame | You complain to their manager. Approvals become slower.
+> Escalate to the director. | endpolitics | a0 e0 r0 o0 l0 u0 | You may win this one. You will need them again next month.
+> Go and sit with them for an hour. | why | a2 e3 r1 o1 l2 u1 | You repaired the relationship and got the facts.
+node: pad | Deadlines are met, but all are nine days later. Sales begins to complain.
+> Explain that this is realistic. | endpad | a0 e1 r1 o0 l0 u0 | True, but the cause is untouched.
+> Use the time gained to look into the approvals. | why | a2 e2 r1 o1 l3 u1 | You bought time and used it well.
+node: why | They receive 60 requests a week, and half come back because details are missing. What do you propose?
+> A one-page checklist, tried with them for a month, measured by waiting time. | endgood | a3 e3 r2 o2 l3 u3 | A small, reversible change aimed at the cause, with a way to know whether it worked.
+> Remove the approval step for your team. | endskip | a1 e1 r0 o2 l0 u0 | Fast, but why did the step exist? Nobody asked.
+> A new tracking tool for all departments. | endtool | a1 e0 r0 o1 l1 u0 | The tool would show the queue more clearly. It would not complete the missing details.
+end: endburn | Two people resign in the spring. Deadlines are still missed. You treated a waiting problem as an effort problem.
+end: endpolitics | The approval arrives this time. Next month your requests are at the bottom of the pile.
+end: endpad | The team is calmer, and everything takes longer. Nobody remembers why.
+end: endgood | Returned requests drop from half to a tenth, and waiting falls to three days. Other teams ask for the checklist.
+end: endskip | For two months you are fast. Then a release breaks a legal rule that the approval existed to catch.
+end: endtool | Six months later there is a beautiful dashboard of nine-day queues.
+== sim-customers | 2 | The vanishing customers | business
+intro: You run an online grocery service. Monthly orders have fallen by 18% in three months. Your marketing head proposes a 20% discount for everyone.
+node: start | What is your first move?
+> Approve the discount. Every week costs us money. | discount | a0 e0 r0 o0 l0 u0 | It treats price as the cause before anyone has looked.
+> Split the fall: which customers, which city, which month? | split | a3 e3 r1 o1 l1 u2 | A total hides its parts. This one question removes most explanations.
+> Email all customers and ask why they ordered less. | survey | a1 e2 r0 o1 l0 u1 | Good instinct, but those who left rarely answer, and you do not know whom to ask what.
+node: discount | Orders rise by 10% at once. Profit per order is now negative. What next?
+> Extend it. It is clearly working. | enddiscount | a0 e0 r0 o0 l0 u0 | You measured orders, not what the orders earn.
+> Check who is using it. | split | a3 e3 r2 o1 l2 u2 | Most users of the discount were regular customers who would have paid full price.
+node: survey | 4% reply. Most are loyal customers who ask for more choice.
+> Add more products. | endproducts | a0 e1 r0 o0 l0 u0 | You have solved a problem for the people who stayed.
+> Notice who did not reply, and look at the order data. | split | a3 e3 r1 o1 l1 u3 | The silence was the finding.
+node: split | New customers are steady. Regulars in one city have dropped by half since October. In that city, late deliveries rose from 5% to 22% after you changed the delivery partner in September. How sure are you of the cause?
+> Certain. It is the delivery partner. | switch | a2 e2 r0 o0 l0 u0 | The evidence is strong, but a competitor may have opened there too. Certainty skips a cheap check.
+> Fairly sure. Call 20 customers who left, and check for local competitors. | confirm | a3 e3 r2 o2 l1 u3 | Two days to rule out the main rival explanation.
+> Not sure. Wait for another month of data. | wait | a1 e1 r0 o0 l0 u1 | More data would help, but each month costs you customers.
+node: wait | Another 6% of customers in that city are gone. The pattern is unchanged.
+> Act now. | confirm | a1 e2 r1 o1 l1 u1 | A late decision, but now a well-informed one.
+> Wait for the quarter to close. | endwait | a0 e0 r0 o0 l0 u0 | The cost of being sure was higher than the cost of being wrong.
+node: confirm | 16 of 20 mention late deliveries. No new competitor. The old partner charges ₹12 more per delivery. What do you do?
+> Go back in that city, and offer those who left a reason to try again. | endgood | a3 e3 r2 o2 l3 u2 | The remedy fits the cause, in the place where the problem is.
+> Give the new partner 30 days with a clear target, and prepare the old one. | endgood2 | a3 e2 r3 o3 l2 u3 | You kept your options open, with a limit on how much you can lose.
+> Change back in all the cities. | endover | a1 e1 r1 o0 l0 u0 | The data showed trouble in one city only.
+node: switch | You end the contract. The partner points to a clause: three months' notice. Did you consider it?
+> Pay the penalty and move on. | endcostly | a0 e0 r0 o0 l1 u0 | You may still come out ahead, but at a price that you could have planned for.
+> Use the notice period to run both in parallel. | endgood2 | a2 e1 r2 o3 l2 u1 | A good recovery from a hasty start.
+end: enddiscount | After six months, customers wait for discounts, and the city with late deliveries is still losing people.
+end: endproducts | You now have 400 more products, delivered late.
+end: endwait | The quarter closes. So does a third of your business in that city.
+end: endgood | On-time deliveries recover in three weeks. About a third of the lost customers return. You now watch late deliveries by city each week.
+end: endgood2 | With a target and a real alternative, the partner improves to 8% late. You set a trigger to switch if it slips again.
+end: endover | Costs rise everywhere in order to solve a problem in one city.
+end: endcostly | The problem is solved, and the penalty takes a quarter's profit.
+== sim-sources | 3 | Two trusted sources | judgement
+intro: You are to buy land for your family. Your uncle, a retired surveyor, says that the plot floods. The local officer, whom you also trust, says that it never has. The seller has another buyer, and wants your answer tomorrow.
+node: start | How do you think about the conflict?
+> Believe my uncle. Family has no reason to mislead me. | uncle | a0 e1 r2 o0 l1 u0 | Honest is not the same as correct. You did choose the safer error.
+> Believe the officer. It is his job to know. | officer | a0 e1 r0 o0 l0 u0 | His position helps, but you do not know what his statement rests on.
+> Ask each one how they know. | how | a3 e3 r1 o1 l1 u3 | When good sources conflict, compare their basis and not their status.
+node: uncle | You step back. Your family is disappointed: the price was excellent.
+> Leave it. Better safe than sorry. | endmissed | a0 e0 r1 o0 l0 u0 | Perhaps wise, perhaps an excellent plot lost. You will not know.
+> Ask my uncle when he saw it flooded. | how | a2 e3 r1 o1 l1 u2 | One question, and the conflict starts to make sense.
+node: officer | You prepare the payment. A neighbour's wall shows a faint brown line at knee height.
+> It is probably just dirt. | endflood | a0 e0 r0 o0 l0 u0 | You saw evidence against your decision and explained it away.
+> Ask about the line before paying. | how | a3 e3 r3 o1 l1 u2 | You let a small detail interrupt a large decision.
+node: how | Your uncle saw it under water in 2005. The officer's records start in 2012, after a drain was built upstream. What is the best reading?
+> They disagree, so one of them must be wrong. | force | a0 e0 r0 o0 l0 u0 | Both statements can be true at the same time.
+> Both are right about different periods. The question is the drain. | drain | a3 e3 r2 o1 l2 u3 | You turned a conflict between people into a question about the world.
+node: force | The seller calls again. He sounds impatient.
+> Decide now. | endflood | a0 e0 r0 o0 l0 u0 | Somebody else's hurry became your risk.
+> Look again at the dates. | drain | a2 e2 r1 o1 l1 u1 | The dates were the key all along.
+node: drain | An engineer needs ten days to assess the drain. The seller says: tomorrow or never.
+> Offer a small deposit that is refunded if the assessment is bad. | endgood | a3 e2 r3 o3 l3 u3 | You created an option between yes and no.
+> Buy now at a 15% lower price. | endgamble | a1 e0 r1 o2 l0 u1 | You are paid for the risk, but you do not know how large it is.
+> Walk away, politely, and leave your number. | endwalk | a2 e1 r3 o1 l2 u2 | For a purchase this large and hard to reverse, losing one plot is the smaller mistake.
+end: endmissed | You never learn whether the plot was safe. Next time, you will ask one more question.
+end: endflood | In the third monsoon, water stands in the house for two days.
+end: endgood | The seller agrees. The engineer finds that the drain holds except in extreme rain. You raise the foundation by a metre and buy with open eyes.
+end: endgamble | You got a discount. Every monsoon you watch the sky.
+end: endwalk | The other buyer did not exist. The seller calls after a week, and now there is time for the assessment.
+== sim-resources | 3 | One budget, four needs | priorities
+intro: You run a small school. You have ₹10 lakh. Four requests: roof repair (₹6 lakh), computers (₹5 lakh), a counsellor (₹4 lakh a year), a science trip (₹1 lakh).
+node: start | How do you begin?
+> Divide the money equally, to be fair. | equal | a0 e0 r0 o1 l0 u0 | ₹2.5 lakh does not repair a roof or buy a set of computers. Fair shares, and nothing completed.
+> Ask what happens to each request if we wait a year. | delay | a3 e2 r3 o1 l3 u1 | The cost of delay separates urgent from merely wanted.
+> Choose what parents ask for most. | parents | a1 e1 r0 o0 l0 u0 | Their view matters, but they cannot see the roof.
+node: equal | All four are unhappy. The builder says that ₹2.5 lakh pays for a patch.
+> Patch it and hope. | endpatch | a0 e0 r0 o0 l0 u0 | You have paid and the risk remains.
+> Start again with the consequences of waiting. | delay | a2 e1 r3 o1 l2 u1 | It takes some courage to withdraw a plan.
+node: parents | They want computers. The roof is leaking over two classrooms.
+> Buy the computers. | endpatch | a0 e0 r0 o0 l0 u0 | New computers under a leaking roof.
+> Explain the trade-off to them, with facts. | delay | a2 e2 r2 o1 l2 u1 | People accept a hard choice more easily when they can see it.
+node: delay | The builder: "It may hold for a year, or not. If it goes, repairs cost ₹20 lakh." The other three get no worse by waiting. What now?
+> Repair the roof. ₹4 lakh remains. | rest | a3 e2 r3 o1 l3 u2 | A large loss that cannot be reversed comes first.
+> Ask for a second opinion on the roof first. | second | a3 e3 r2 o2 l1 u3 | ₹5,000 to test the assumption that decides the whole budget.
+node: second | The second builder agrees that it needs repair, but sees a ₹4.5 lakh solution that lasts ten years.
+> Take the ₹4.5 lakh solution. ₹5.5 lakh remains. | rest | a3 e3 r3 o3 l2 u2 | The second opinion paid for itself thirty times over.
+node: rest | How do you use the remainder?
+> A counsellor for one year. | endcouns | a2 e1 r1 o1 l1 u0 | Valuable, but what happens in the second year?
+> A half-time counsellor for two years, and ask a firm for used computers. | endgood | a3 e2 r2 o3 l3 u2 | You looked for other resources instead of only dividing your own.
+> Keep it all in reserve. | endreserve | a1 e1 r3 o0 l1 u2 | Safe. But money that is never used helps no child.
+end: endpatch | In July the roof gives way at night. Nobody is hurt. The bill is ₹20 lakh.
+end: endcouns | The counsellor does excellent work. In the second year there is no money, and she leaves.
+end: endgood | The roof is dry, the counsellor stays for two years, and a local firm donates fifteen computers. The trip happens after parents help to organise it.
+end: endreserve | The roof holds and so does the bank balance. Three good ideas wait for another year.
+== sim-incomplete | 4 | Decide without knowing | uncertainty
+intro: You lead operations at an online shop. It is 6 p.m. on the eve of your biggest sale. A monitoring graph shows that 2% of payments fail. Normal is 0.5%. Nobody knows why. The sale begins at midnight.
+node: start | What do you do in the first half hour?
+> Cancel the sale. We cannot risk it. | cancel | a0 e0 r1 o0 l0 u1 | You removed one risk and accepted a certain large loss without comparing them.
+> Carry on. 98% is fine. | carry | a0 e0 r0 o0 l0 u0 | 2% at normal load may be 20% at ten times the load. You do not know which.
+> Find out what the failures share, and set a decision time of 9 p.m. | split | a3 e3 r2 o2 l1 u3 | You gave the investigation a direction and a limit.
+node: cancel | The commercial head says that cancelling costs ₹2 crore. Is there something between yes and no?
+> No. Safety first. | endcancel | a0 e0 r1 o0 l0 u0 | Caution without numbers can cost more than the risk.
+> Perhaps. Let me first see what the failures share. | split | a2 e2 r1 o2 l1 u2 | You reopened a decision that you had closed too early.
+node: carry | At 8 p.m. it is 3%.
+> Still small. | endcrash | a0 e0 r0 o0 l0 u0 | The trend was the information.
+> It is rising. Look into it now. | split | a2 e2 r2 o1 l0 u2 | Two hours lost, but you changed your mind when the facts changed.
+node: split | At 8:30 p.m.: all the failures are with one bank, and its share of payments is 15%. The bank does not answer. You cannot tell whether it will get worse. What are your options?
+> Wait for the bank to answer. | waitbank | a0 e1 r0 o0 l0 u0 | Your whole plan now depends on someone who is not picking up the phone.
+> Run the sale with that bank switched off, if failures go above a limit. | trigger | a3 e3 r3 o3 l2 u3 | You do not need to know the cause in order to limit the damage.
+> Delay the sale by 24 hours. | enddelay | a1 e1 r2 o2 l0 u1 | A genuine middle way. It costs a lot of the advertising, and the cause may still be unknown tomorrow.
+node: waitbank | 11 p.m. The bank still does not answer.
+> Go ahead anyway. | endcrash | a0 e0 r0 o0 l0 u0 | You did not decide. The clock did.
+> Prepare to switch that bank off. | trigger | a2 e2 r3 o3 l1 u2 | Late, but it is a plan that works without them.
+node: trigger | What limit do you set, and who acts?
+> "We will keep an eye on it." | endvague | a0 e0 r1 o0 l0 u0 | At midnight, nobody knows whose eye.
+> "Above 5% for three minutes, Asha switches it off. We tell those customers at once." | endgood | a3 e3 r3 o2 l2 u3 | A number, a period, a person and a message. Nobody has to argue at midnight.
+end: endcancel | The bank fixes its fault at 9:40 p.m. Your sale would have run normally.
+end: endcrash | At 12:04, failures reach 30%. Support receives 9,000 messages. You switch the bank off at 1:15.
+end: enddelay | The sale goes well a day later, with 30% fewer visitors. A defensible price for certainty.
+end: endvague | At 12:10 it reaches 12%. Three people think that someone else is responsible. It takes 25 minutes.
+end: endgood | At 12:06 it passes 5%. At 12:09 the bank is off, and customers see a clear message with other ways to pay. 97% of the expected sales are made.

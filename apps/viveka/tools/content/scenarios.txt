@@ -1,0 +1,187 @@
+# Real-world scenarios (open): id | domain | level | title | sub
+== sce-biz-1 | business | 2 | The copycat | tradeoff
+text: You sell handmade bags online. A large shop now sells a near copy at half your price. Your sales fell by 15% this month. What do you do?
+point: Checks whether the copy really caused the fall
+point: Considers who your customers are and why they buy from you
+point: Offers several options besides cutting the price
+point: Thinks about cost, legal position and time
+point: Names a sign that would change the plan
+== sce-biz-2 | business | 3 | The one big customer | risk
+text: One customer brings 60% of your revenue and now asks for a 20% discount. If you refuse, they may leave. How do you think it through?
+point: Works out the profit on this customer at the lower price
+point: Sees the dependence itself as the larger risk
+point: Looks for something to trade, such as volume, time or earlier payment
+point: Estimates how likely they really are to leave
+point: Makes a plan to reduce the dependence
+== sce-biz-3 | business | 4 | The free plan | tradeoff
+text: Your software has 50,000 free users and 800 who pay. Free users cause most of the cost. An adviser says: "Close the free plan." What do you need to know, and what would you do?
+point: Asks how many paying customers began as free users
+point: Considers what free users contribute, such as recommendations
+point: Suggests limits or a test rather than a sudden end
+point: Thinks about how existing users would react
+point: Defines what result would decide the matter
+== sce-eng-1 | engineering | 2 | The slow page | investigation
+text: After a release, a page that took 1 second takes 4. The release had 14 changes. Your manager suggests rolling back. Your colleague wants to find the bug first. What do you do, and in what order?
+point: Separates stopping the harm from finding the cause
+point: Considers whether rolling back is safe, for example with data changes
+point: Narrows 14 changes down systematically
+point: Keeps evidence before changing anything
+point: Plans how to notice sooner next time
+== sce-eng-2 | engineering | 3 | Rewrite or repair? | tradeoff
+text: An eight-year-old service is hard to change, and only two people understand it. The team wants to rewrite it in six months. How do you evaluate the proposal?
+point: Asks what exactly is hard, with examples and measures
+point: Doubts the six-month estimate by looking at similar projects
+point: Considers replacing it step by step
+point: Includes the cost of stopping other work
+point: Deals with the risk that only two people understand it
+== sce-eng-3 | engineering | 4 | The retry storm | investigation
+text: A payment provider was slow for two minutes. Your system was down for forty. The logs show ten times the normal number of requests during that time. What probably happened, and how would you prevent it?
+point: Sees that retries multiplied the load (a reinforcing loop)
+point: Explains why the system stayed down after the provider recovered
+point: Suggests several measures, such as limits, growing delays and a circuit breaker
+point: Protects against charging customers twice
+point: Plans a test that causes this on purpose
+== sce-sci-1 | science | 2 | The plant experiment | information
+text: A student plays music to one plant and none to another. The plant with music grows taller. She concludes that music helps plants. Improve her experiment.
+point: Uses many plants in each group
+point: Keeps light, water, soil and position the same
+point: Assigns plants to groups at random
+point: Decides in advance what to measure
+point: Considers what else music could bring, such as warmth or more attention
+== sce-sci-2 | science | 3 | The failed replication | conflict
+text: A famous experiment is repeated by another lab and shows no effect. What might explain this, and what would you believe meanwhile?
+point: Considers chance in either study
+point: Considers differences in method or participants
+point: Does not assume fraud
+point: Moves partway and does not swing fully to one side
+point: Says what further evidence would settle it
+== sce-sci-3 | science | 4 | Funding one of three | priority
+text: You can fund one project: a likely small improvement to a common medicine, an unlikely cure for a rare disease, or basic research with no known use. How do you decide?
+point: Makes the criteria explicit
+point: Estimates both probability and size of benefit
+point: Considers who else would fund each of them
+point: Recognises the value of unexpected results
+point: Admits what cannot be estimated
+== sce-fin-1 | finance | 1 | The emergency fund | risk
+text: You have ₹1.5 lakh in savings and a loan of ₹1 lakh at 14% interest. A friend says: "Pay it all off today." What should you weigh? Reason about the structure, not about products.
+point: Compares the interest paid with what savings earn
+point: Keeps something for emergencies
+point: Considers a partial repayment
+point: Checks for charges on early repayment
+point: Thinks about how secure the income is
+== sce-fin-2 | finance | 3 | The guaranteed 24% | risk
+text: A respected relative invites you to join a scheme that "guarantees" 24% a year. He has been paid on time for eight months. How do you reason about it?
+point: Questions how any return that high could be guaranteed
+point: Sees that payments so far are not proof, since they may come from new members
+point: Asks where the money comes from and who regulates it
+point: Considers what could be lost and not only gained
+point: Finds a respectful way to talk to the relative
+== sce-fin-3 | finance | 3 | Prices and wages | conflict
+text: Your salary rose by 6%. Prices rose by 7%. Your employer calls it "the best rise in five years". Is that statement true, misleading or both? How would you respond?
+point: Compares the change in salary with the change in prices
+point: Recognises that the statement may be true in cash terms
+point: Uses real terms: a loss of about 1%
+point: Prepares evidence for a conversation
+point: Considers the employer's own situation
+== sce-wor-1 | workplace | 1 | Credit for your idea | conflict
+text: In a meeting, a colleague presents your idea as his own. What could explain it, and how do you respond?
+point: Considers more than one explanation
+point: Separates what happened from what it means
+point: Chooses between acting now and talking privately, with reasons
+point: Aims at a lasting solution and not only satisfaction
+== sce-wor-2 | workplace | 2 | The impossible deadline | priority
+text: Your manager promised a customer something in two weeks that will take five. She did not ask you. What do you do today?
+point: Checks your own estimate before you challenge hers
+point: Brings options and not only a refusal
+point: Finds out what the customer truly needs by that date
+point: Tells her early
+point: Suggests how to avoid it next time
+== sce-wor-3 | workplace | 3 | The friendly underperformer | investigation
+text: A popular colleague's mistakes now cost the team half a day a week. Nobody mentions it. You are not his manager. What do you do?
+point: Gathers specific examples rather than impressions
+point: Considers causes outside his control
+point: Speaks to him before you speak about him
+point: Considers the cost of silence, for him as well
+point: Knows when to involve the manager
+== sce-lea-1 | leadership | 2 | Two good candidates | tradeoff
+text: You must promote one of two people. One delivers brilliant work alone. The other makes everyone around her better. How do you decide, and what do you tell the one who is not chosen?
+point: Starts from what the role needs
+point: Looks for evidence and avoids the halo effect
+point: Considers a different path for the other person
+point: Gives the reasons honestly
+point: Thinks about the signal it sends to the team
+== sce-lea-2 | leadership | 3 | The unpopular truth | information
+text: You know that a reorganisation is likely but not decided. Your team asks: "Are our jobs safe?" What do you say?
+point: Does not promise what you do not know
+point: Separates what is known, unknown and confidential
+point: Says when more will be known
+point: Considers the effect of silence and of rumours
+point: Considers each person's situation
+== sce-lea-3 | leadership | 4 | Merging two teams | conflict
+text: Two teams with opposite habits must merge: one documents everything, the other talks. Each thinks that the other is the problem. Plan the first month.
+point: Asks what each habit achieves
+point: Avoids declaring a winner
+point: Starts with one shared piece of work
+point: Agrees on a few rules and a date to review them
+point: Foresees how people may resist
+== sce-lif-1 | everyday | 1 | The cheaper flat | tradeoff
+text: Flat A costs ₹18,000 and is 20 minutes from work. Flat B costs ₹13,000 and is 75 minutes away. Which one, and why?
+point: Calculates the hours of travel in a month
+point: Puts a value on that time
+point: Adds the cost of travel
+point: Considers sleep, safety and social life
+point: Notes how long you expect to keep this job
+== sce-lif-2 | everyday | 2 | The family decision | conflict
+text: Your parents want to move in with you. Your partner is unsure. Your flat has two rooms. How do you structure this conversation?
+point: Finds out what each person needs, beyond what they say they want
+point: Creates options beyond yes and no
+point: Considers how it will look in five years
+point: Suggests a trial or a review
+point: Takes feelings seriously as information
+== sce-lif-3 | everyday | 3 | The habit that won't stick | investigation
+text: You have tried to wake at 5:30 six times and failed each time. Analyse it as a system, not as a lack of willpower.
+point: Looks at the evening as well as the morning
+point: Identifies a loop, such as tired, then late, then tired
+point: Changes the environment and not only the intention
+point: Questions whether 5:30 is the right goal
+point: Starts with a small test
+== sce-soc-1 | social | 1 | The unanswered message | information
+text: A close friend has not answered your message for five days, though she was online. List explanations, and choose what to do.
+point: Gives at least three explanations
+point: Includes some that have nothing to do with you
+point: Chooses a small step that would bring information
+point: Avoids an accusation
+== sce-soc-2 | social | 2 | The family group | information
+text: An uncle shares a false health claim in the family group. Forty relatives see it. How do you respond so that people learn and nobody is humiliated?
+point: Checks the claim before answering
+point: Chooses between a private and a public reply, with reasons
+point: Offers a source that he would trust
+point: Addresses the worry behind the message
+point: Does not attack him
+== sce-soc-3 | social | 3 | The generous friend | conflict
+text: A friend who often helps you asks you to give him a false reference for a job. What is at stake, and what do you say?
+point: Identifies everyone who is affected, including the employer
+point: Separates gratitude from an obligation to lie
+point: Offers a truthful alternative
+point: Considers long-term effects on trust
+== sce-str-1 | strategy | 2 | The five-year plan | tradeoff
+text: You want to change careers within five years while supporting a family. Build a plan that works even if some of your assumptions are wrong.
+point: States the assumptions openly
+point: Has steps that are useful whatever happens
+point: Sets points at which to review or stop
+point: Plans for money and time
+point: Tests the new career cheaply first
+== sce-str-2 | strategy | 3 | The late entrant | information
+text: Your company wants to enter a market in which two strong rivals already operate. What would have to be true for this to be a good idea?
+point: Lists conditions instead of arguing for or against
+point: Asks which customers the rivals neglect
+point: Considers how the rivals would respond
+point: Identifies the condition that is most doubtful
+point: Proposes a cheap test of that one first
+== sce-str-3 | strategy | 4 | The shrinking town | priority
+text: A town loses 3% of its people each year. The council wants to build a stadium to attract visitors. As an adviser, how do you analyse the plan?
+point: Asks why people leave
+point: Compares the stadium with other uses of the money
+point: Considers loops, such as fewer people, fewer services, fewer people
+point: Includes running costs and not only construction
+point: Offers a plan for managing well with fewer people

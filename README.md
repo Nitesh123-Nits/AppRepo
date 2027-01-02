@@ -1,6 +1,6 @@
-# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Nazar · Nikhar · Panna · Vidyabal · Bhav · Engineer's bookshelf
+# SaveDesk · Market Pulse · Kirana Khata · Chuckle & Chisel · Gyan Kosh · AI Engineering · Glow & Grow · Backend Forge · Paisa · Design Codex · AlgoDesk · Aahar · Corner Office · Production Mastery · Life Vault · Stoa · Chromora · Offer Ready · Mobile Mastery · Kamai · Muftpedia · Penumbra · Nazar · Nikhar · Panna · Vidyabal · Bhav · Viveka · Engineer's bookshelf
 
-Twenty-eight apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
+Twenty-nine apps, each a separate **Android app** plus a web/PWA version (Market Pulse and Paisa are Android only).
 
 ## ⬇️ Download
 **[Releases → Latest](https://github.com/Nitesh123-Nits/AppRepo/releases/latest)**: each app's APK.
@@ -35,6 +35,7 @@ A new release is published automatically on every push that changes an app.
 | 📄 **Panna** | Document toolkit: photos to an exact KB limit, signature resizer, passport photo sheets, name and date on photos; Base64 and text compare; README/Markdown viewer and editor (code colours, tables, Mermaid) with export to PDF and Word; PDF to Word, Excel, pictures, README and text; Word, Excel, HTML, pictures and camera scans to PDF; merge, split, organise, crop, page numbers; edit text, highlight, draw, sign, fill forms, watermark, redact; compress, password, unlock, repair, OCR (English and Hindi), compare. Runs on the device, nothing is uploaded. [Details](apps/panna/README.md). Android + web |
 | 👑 **Vidyabal** | Famous books on power, explained chapter by chapter. *The 48 Laws of Power*, *The Art of War*, *The Art of Seduction*, *How to Win Friends and Influence People*, *How to Stop Worrying and Start Living*, *Chanakya Niti* and *The Prince*, in 186 short original chapters, each with a drawing, an example, how to use it and a caution. "What are you facing?" suggests chapters for 16 everyday situations. English and Hindi, switched with a button. Offline, no account. Android + web |
 | 🕯️ **Bhav** | The Indian stock market explained: 83 illustrated lessons in 8 tracks (basics, fundamental analysis, technical analysis, 15 indicators, intraday, futures, options with Greeks and strategies, risk and investing), calculated charts you can touch, annotated example screens, a library of 24 candle and 14 chart patterns, an option payoff builder, indicator lab and 6 more calculators, a glossary, and dated rules and rates with sources. Light and dark. Offline, no account. Education only, not investment advice. [Details](apps/bhav/README.md). Android + web |
+| 🦢 **Viveka** | Trains critical thinking: seven exercises a day that adapt to you, 183 written questions plus endless generated logic puzzles, 8 argument cases, 6 branching decisions, 12 biases, 12 problem-solving methods, 10 debates, creative prompts, 27 real-world scenarios and systems simulations; an eight-level path you pass by ability; a Socratic coach that asks instead of answering; scores, confidence calibration, reports and a journal. Offline, no account. Optional Spring Boot + PostgreSQL server for sync, extra content and an AI coach. [Details](apps/viveka/README.md). Android + web |
 | 📚 **Engineer's bookshelf** | Chapter-by-chapter study notes for 20 software engineering books: summary, concepts, examples, tested code, flow diagrams, takeaways, interview Q&A and revision points for 350 chapters, with search, bookmarks and progress. React + TypeScript web app, native Kotlin/Compose Android app, optional Spring Boot + PostgreSQL sync. [Details](apps/engineer-bookshelf/README.md). Android + web |
 
 ## 🔧 Open source contributions
@@ -67,6 +68,7 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**. Then:
 - https://nitesh123-nits.github.io/AppRepo/panna/
 - https://nitesh123-nits.github.io/AppRepo/vidyabal/
 - https://nitesh123-nits.github.io/AppRepo/bhav/
+- https://nitesh123-nits.github.io/AppRepo/viveka/
 
 ## Installing
 **Android:** open the APK → allow "Install unknown apps" → Install. Updates install over the old version and keep your data (needs the signing secrets below).
@@ -82,6 +84,7 @@ apps/<app>/            web app (HTML/CSS/JS, PWA). Source of truth for every pla
 native/apps.json       which apps get native builds (name, file name, app id, icon colours)
 native/icons/<app>/    icon + splash sources per app
 java/penumbra/        optional Spring Boot backend for Penumbra (accounts, library sync, trending, content studio)
+java/viveka/           optional Spring Boot backend for Viveka (accounts, sync, content packs, AI coach)
 java/offer-ready/      Spring Boot backend for Offer Ready (sync, content API, AI interviewer)
 open-source/           log of open source contributions, by project and issue
 scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ is the Market Pulse data job, scripts/algo/ the AlgoDesk candle snapshot
@@ -93,6 +96,7 @@ scripts/               prepare-web, build-mobile (Capacitor 9); scripts/market/ 
 `apps/nazar` index (catalogue + CLIP vectors) is generated by `nazar-index.yml`; its model runtime is installed from npm at build time (`apps/nazar/tools/vendor.mjs`).
 `apps/nikhar` ships its two models in `models/` (rebuilt by `tools/convert.py`); the web runtime is installed from npm at build time (`apps/nikhar/tools/vendor.mjs`), and the Android app uses native ONNX Runtime (`native/android/nikhar`). Tested in a browser and on an Android emulator by `nikhar-tests.yml`.
 `apps/panna` bundles its document libraries from npm at build time (`apps/panna/tools/vendor.mjs`); its Android file handling is in `native/android/panna`. Tested in a browser and on an Android emulator by `panna-tests.yml`.
+`apps/viveka` content is text in `apps/viveka/tools/content/`; `node apps/viveka/tools/build.mjs` validates it and writes `content/` and `sw.js`. Unit, browser and server tests run in CI by `viveka-tests.yml`, which also builds a test APK.
 `apps/kirana-khata` has its own unit and IndexedDB tests (`cd apps/kirana-khata && npm ci && npm test`), run in CI by `kirana-tests.yml`.
 `apps/gyan-kosh` content is JSON in `apps/gyan-kosh/data/`; `python3 apps/gyan-kosh/tools/build_content.py` adds Devanagari and validates every reference (run in CI by `gyan-content.yml`).
 `apps/glow-grow` content (routines, products, guide, sources) lives in `apps/glow-grow/js/data.js`; `node apps/glow-grow/tools/build_pdf.mjs` regenerates `playbook.pdf` from it so the app and PDF never drift.

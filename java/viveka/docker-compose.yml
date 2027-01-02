@@ -1,0 +1,26 @@
+# PostgreSQL + server:
+#   cp .env.example .env     # set JWT_SECRET, DATABASE_PASSWORD and, for the AI coach, AI_API_KEY
+#   docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: viveka
+      POSTGRES_USER: viveka
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?set DATABASE_PASSWORD in .env}
+    volumes: [ "db-data:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U viveka -d viveka"]
+      interval: 5s
+      retries: 10
+  server:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/viveka
+      DATABASE_USERNAME: viveka
+    ports: [ "8080:8080" ]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  db-data: {}

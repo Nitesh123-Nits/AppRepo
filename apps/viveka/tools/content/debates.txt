@@ -1,0 +1,71 @@
+# Debate topics. for/against: point :: strongest reply ; keywords in [] tell the sparring partner that the point was made
+== deb-homework | 1 | Primary schools should stop giving homework.
+for: [play, rest, sleep, free time] Young children need play, rest and family time. :: Twenty minutes of reading leaves plenty of time for play. Is the problem homework, or too much of it?
+for: [parents, home, inequal, unequal, unfair, help] Homework widens gaps, since some children get help at home and others don't. :: Without homework, families who can pay will arrange their own extra lessons. Might the gap grow?
+for: [evidence, study, studies, research, benefit] Research finds little benefit from homework at this age. :: A small average effect can hide real gains in reading. Which kind of homework was studied?
+against: [habit, disciplin, routine, independ] Small tasks build habits of independent work. :: Can you show that the habit comes from homework, and not from growing older?
+against: [parent, see, involve] Homework shows parents what their child is learning. :: A weekly note would do the same. Why must the child pay for the parents' information?
+against: [practice, practise, reading, tables] Reading and arithmetic need regular practice. :: Then why not practise during the school day, where a teacher can correct mistakes?
+== deb-remote | 1 | Employees should be free to work from home whenever they like.
+for: [commut, travel, time] It saves hours of commuting and improves lives. :: The saved time is the employee's gain. What does the organisation lose in return?
+for: [focus, quiet, concentrat, interrupt] People concentrate better without interruptions. :: That depends on the home. What about someone who shares a room with three others?
+for: [hire, talent, anywhere, city] Firms can hire the best people from anywhere. :: They can also replace local staff from anywhere. Is this still a benefit to employees?
+against: [junior, learn, new, mentor] Newcomers learn by sitting near experienced colleagues. :: Is that learning, or just chance? Couldn't planned mentoring do better?
+against: [team, trust, relation, collab, idea] Trust and ideas grow through unplanned contact. :: How would you measure that? Many strong open-source teams have never met.
+against: [fair, jobs, factory, cannot] It divides those whose jobs allow it from those whose jobs don't. :: Should everyone lose a benefit because some can't have it?
+== deb-ai-art | 2 | Pictures made by AI should be allowed in art competitions.
+for: [tool, camera, photograph] AI is a tool, just as the camera once was. :: The photographer still chooses the light and the moment. What exactly does the prompter choose?
+for: [idea, creativ, concept, select] The creativity lies in the idea and the selection. :: If I commission a painter and choose the best of ten sketches, am I the artist?
+for: [access, disab, everyone] It lets people create who could not otherwise. :: Access to making is good. Does it follow that the results should compete with one another?
+against: [skill, craft, effort, practice] Competitions reward human skill that took years. :: Then should we ban digital brushes that imitate skills too? Where is the line?
+against: [artist, trained, permission, consent, copy] The models were trained on artists' work without permission. :: Every artist learns from others without asking. What makes this different?
+against: [tell, verify, honest, disclose] Judges can't tell how much a person contributed. :: They can't see studio assistants either. Wouldn't disclosure solve it better than a ban?
+== deb-exams | 2 | Final exams should be replaced by continuous assessment.
+for: [one day, single, stress, pressure] One bad day should not decide a year. :: Continuous assessment means that every day is an exam. Is that really less stressful?
+for: [cram, forget, deep, understand] Exams reward cramming, which is soon forgotten. :: A badly made exam does. Why not improve the exam?
+for: [real, project, work, skill] Real work is judged over time, through projects. :: Real work also has deadlines and moments when you must perform alone. Isn't that worth testing?
+against: [fair, same, equal, bias] Everyone faces the same paper, marked in the same way. :: Same paper, but very unequal preparation. Is identical treatment the same as fairness?
+against: [cheat, parent, ai, copy] Coursework can be done by others, or by AI. :: Couldn't a short conversation about the work reveal who did it?
+against: [teacher, workload, mark] Teachers would drown in marking. :: Is the teachers' workload a reason about what is best for learning?
+== deb-socialage | 2 | Social media should be closed to under-16s.
+for: [mental, anxiety, sleep, health] Heavy use goes together with poorer sleep and mood. :: Goes together with, or causes? Might unhappy teenagers simply use it more?
+for: [brain, impuls, addict, design] The apps are designed to hold attention, and teenagers are more vulnerable. :: Then why not regulate the design for everyone rather than exclude one group?
+for: [bully, predator, harm, safe] It protects them from bullying and strangers. :: Bullying happens in school as well. Would they hide their use, and so be less likely to ask for help?
+against: [connect, lonely, friend, support] For isolated teenagers, it is where they find support. :: Could a smaller, safer service provide that without an endless feed?
+against: [enforce, lie, age, privacy] Checking ages means collecting identity data from everyone. :: We check ages for other products. Is the difficulty a reason against the goal?
+against: [learn, responsib, parent, teach] Young people learn responsible use by using it with guidance. :: Would you say the same of alcohol? What makes this case different?
+== deb-microservices | 3 | A new product should start as a single application, not as microservices.
+for: [boundar, domain, unknown, change] You don't know the right boundaries yet, and a single codebase is easier to reshape. :: Without any boundaries it becomes a tangle. How will you split it later if nobody kept it tidy?
+for: [network, latency, distribut, failure] Every service boundary adds network failures and data consistency problems. :: Those skills must be learned sooner or later. Isn't it cheaper to learn them while traffic is small?
+for: [team, small, operat, deploy] A small team can't afford to operate ten deployments. :: Platforms now do much of that work. Is this an old argument?
+against: [scale, scaling, load] Parts can be scaled separately from the first day. :: Does a product with no users have a scaling problem?
+against: [independ, team, parallel, release] Teams can release independently. :: With five people, how many independent teams are there?
+against: [rewrite, later, split, migrat] Splitting later is painful and is often postponed for ever. :: Isn't a wrong split made early even more painful to undo?
+== deb-ubi | 3 | Every adult should receive a basic income from the state.
+for: [poverty, secur, floor, dignity] It gives everybody a secure floor without humiliating checks. :: The same money aimed at the poor would lift them higher. Why give it to the rich as well?
+for: [automat, job, robot, ai] It prepares us for jobs lost to automation. :: Earlier waves of automation created new work. What makes you sure that this time differs?
+for: [risk, business, study, care, start] It lets people study, care for relatives or start a business. :: Some will. What evidence do you have about how many?
+against: [cost, tax, afford, budget] It would cost a large share of public spending. :: Part would return through tax and simpler administration. Have you counted the net cost?
+against: [work, lazy, incentive, motiv] People may work less. :: Trials have often found only small changes. Would a little less work always be a bad thing?
+against: [price, inflation, rent] Landlords and shops may simply raise prices. :: If it is funded by tax, total demand need not rise. What is the mechanism?
+== deb-zoo | 1 | Zoos do more good than harm.
+for: [species, conserv, breed, extinct] They have kept some species from dying out. :: Only a small part of the animals in zoos are endangered. Does the exception justify the rule?
+for: [educat, children, learn, care] Seeing animals makes people care about them. :: Does it, or does it teach that cages are normal? What evidence would show that?
+for: [research, veterin, science] Research there helps animals in the wild. :: How much of that could be done in reserves instead?
+against: [cage, space, suffer, stress, free] Many animals suffer in small spaces. :: Is that an argument against zoos, or against bad zoos?
+against: [money, fund, habitat, instead] The money would do more by protecting habitats. :: Would visitors still give that money if there were no zoo?
+against: [right, consent, entertain] Animals are not there for our entertainment. :: Does that hold for pets and farms too? Where do you draw the line?
+== deb-meritocracy | 4 | Success is mostly the result of merit, not luck.
+for: [effort, work, disciplin, hours] Nearly all successful people worked extremely hard. :: So did many who failed. Have you looked at hard workers who didn't succeed?
+for: [choice, decision, control, respons] Our choices decide how we use our chances. :: Weren't the ability and the will to choose well also shaped by where we were born?
+for: [repeat, consisten, again] Some succeed again and again, which luck doesn't explain. :: First success brings money and contacts. Isn't the second try a different game?
+against: [birth, born, country, parents, family] Country and family of birth explain a great deal of income differences. :: Between countries, yes. Does that settle the question among people who started alike?
+against: [timing, chance, moment] Timing and accidental meetings decide careers. :: Don't prepared people turn more accidents into opportunities?
+against: [see, surviv, stories, credit] Winners tell the story and overlook their luck. :: This shows that they misjudge it. Does it show that merit plays only a small part?
+== deb-news | 3 | We would be better off reading the news once a week than every day.
+for: [slow, context, deep, understand] A weekly view brings context instead of fragments. :: Doesn't that context rest on daily reporters whom you no longer read?
+for: [anxiety, mood, calm, stress] Constant news makes people anxious about things they can't change. :: Might that anxiety be what makes citizens act?
+for: [correct, wrong, verif, early] Early reports are often corrected later. :: Who notices the errors, if nobody reads the early reports?
+against: [democra, citizen, vote, hold] Those in power need daily scrutiny. :: Does that require everyone to read daily, or only that some people do?
+against: [urgent, warning, local, safety] Some information is useful only today. :: Couldn't alerts cover that without an hour of headlines?
+against: [bubble, habit, less] People who read weekly may soon stop altogether. :: Is that a prediction, or do you have evidence?

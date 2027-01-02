@@ -1,0 +1,246 @@
+# Problem-solving frameworks and one-step decisions
+== pro-fir-1 | first-principles | 2 | The costly box
+A firm pays ₹600 for each shipping box because "that is what boxes cost". Which question uses first principles?
+O: Rebuild a problem from what must be true.
+- "Which supplier will sell us the box for ₹550?" :: This keeps the box as it is and bargains over the price.
++ "What must a box do, and what do those materials cost?" :: It breaks the box into needs and raw costs, so a different design can appear.
+- "What do our competitors pay for their boxes?" :: This is reasoning by analogy.
+A: Separate what is physically or logically required from what is merely customary.
+U: Costs, processes and "we've always done it this way".
+== pro-fir-2 | first-principles | 3 | When not to
+When is reasoning from first principles a poor choice?
+O: Know the limits of a method.
+- When the problem is expensive and worth rethinking :: That is when it pays off most.
+- When everyone copies the same accepted solution :: That may be a good reason to look again.
++ When the problem is small and a tested solution exists :: Rebuilding from basics is slow. Borrow a good answer for everyday problems.
+A: Save deep rethinking for problems that are costly, repeated or stuck.
+U: Choosing where to spend your thinking time.
+== pro-roo-1 | root-cause | 1 | Symptom or cause?
+A tap drips, and the floor is wet every morning. Which action addresses the root cause?
+O: Tell a symptom from a cause.
+- Mop the floor each morning :: This removes the symptom for a day.
+- Put a bucket under the tap :: This contains the symptom.
++ Replace the worn washer :: The water stops, so the floor stays dry.
+A: Ask: "if I do this once, will the problem come back?"
+U: Recurring bugs, repeated complaints and chronic lateness.
+== pro-roo-2 | root-cause | 3 | One root?
+A review concludes: "Root cause: the engineer typed the wrong command." What is the main weakness of this conclusion?
+O: Look past the last human action.
+- It names an action when it should name a person :: Naming the person would make it worse.
++ It stops at the last action, not at what allowed it :: Why could a single typing error reach production? Permissions, prompts and checks are where prevention lies.
+- It is wrong, because commands are never causes :: The command was a cause. It was only the last in a chain.
+A: Serious failures usually have several contributing causes. Ask what would have stopped this even with the same mistake.
+U: Incident reviews and accident prevention.
+== pro-fiv-1 | five-whys | 1 | Which why goes deeper?
+The report was late. Why? The data arrived late. Which next "why" is most useful?
+O: Ask why about the process, not the person.
+- Why are you always late with reports? :: This turns to blame and a new claim.
++ Why did the data arrive late? :: It follows the chain from the last answer.
+- Why do we need reports at all? :: This may be a good question, but it leaves the chain.
+A: Each "why" should question the previous answer and stay on things that you could check.
+U: Quick investigations in a small team.
+== pro-fiv-2 | five-whys | 3 | The single thread
+What is the main risk of using Five Whys on a complex failure?
+O: Know when a tool is too simple.
+- It takes far too long to ask five questions :: It is one of the quickest methods.
++ It follows one path and can miss other causes :: Two teams can ask five whys and reach two different "root causes". Branch the chain, and check each answer with evidence.
+- It only works if there are exactly five :: Five is a rule of thumb.
+A: Write down every plausible answer to each "why", not only the first.
+U: Complex incidents with several contributing factors.
+== pro-mec-1 | mece | 1 | Dividing customers
+Which grouping of customers is MECE (no overlaps and no gaps)?
+O: Recognise groups that do not overlap and leave nothing out.
+- Students, women and city dwellers :: One person can be in all three, and many are in none.
++ Under 18, 18 to 40, and over 40 :: Everyone falls into exactly one group.
+- New customers, loyal customers and big spenders :: A loyal customer can also be a big spender.
+A: Test with one real example: does it fit in exactly one box?
+U: Breaking down reports, budgets and search areas.
+== pro-mec-2 | mece | 3 | Why is profit falling?
+Which breakdown gives the most complete first step for investigating a fall in profit?
+O: Structure a problem so that nothing can hide.
+- Poor marketing, old products and high salaries :: These are guesses. Many other causes would be missed.
++ Less revenue or more cost, then split each further :: Profit is revenue minus cost, so the cause must lie in one of them or both.
+- Internal problems, external problems and staff problems :: Staff problems are also internal.
+A: Start from an identity (profit = revenue − cost). Its parts are complete by definition.
+U: Case interviews and diagnosing any metric.
+== pro-par-1 | pareto | 1 | The vital few
+Of 200 support tickets, 150 come from 3 of 25 known issues. Where should you start?
+O: Put effort where it has the most effect.
+- With the oldest of the 25 issues :: Age is not impact.
+- With a little work on each issue :: Most of that effort would touch only 50 tickets.
++ With the 3 issues behind 150 tickets :: 12% of the issues cause 75% of the tickets.
+A: Count first, sort, and look for the steep part of the curve.
+U: Bugs, expenses and errors.
+== pro-par-2 | pareto | 3 | The rare one
+Sorted by count, a security flaw is at the bottom of the list: one report. What does Pareto analysis miss here?
+O: See that frequency is not the same as importance.
+- Nothing, since rare issues can safely wait :: This treats all issues as if they were equally serious.
++ That one case can matter more than a hundred :: Weigh frequency by severity. Count multiplied by cost is usually the better sort.
+- That the list of issues was incomplete :: It may be, but that is not the lesson here.
+A: Before you sort, ask what you are counting, and whether each item has the same cost.
+U: Risk management and triage.
+== pro-sys-1 | systems-thinking | 2 | The firefighter
+One manager solves every crisis personally and is praised for it. Her team solves fewer problems each month. What is a systems view?
+O: See a fix that weakens the real solution.
+- The team is lazy and needs firmer targets :: This blames people for a pattern that the system creates.
++ Each rescue removes the team's chance to learn :: The quick fix works now and makes the next crisis more likely to need her.
+- The manager should be given more people :: They would join the same pattern.
+A: Ask whether the solution is making people depend on the solution.
+U: Management, parenting and constant patching.
+== pro-des-1 | design-thinking | 2 | Before the solution
+Elderly users rarely use a hospital's booking app. What would design thinking do first?
+O: Understand people before you design for them.
+- Make the buttons larger and release it again :: This may be right, but it is a guess.
++ Watch several of them try to book a visit :: You may find that the barrier is a login, trust or a habit of phoning, and not button size.
+- Run an advertising campaign for the app :: This assumes that people do not know about it.
+A: Observe, define the problem in the user's words, then generate and test ideas.
+U: Products, forms and services.
+== pro-swo-1 | swot | 2 | Sorting a SWOT
+A small bakery makes a SWOT analysis. Where does "a new office block is opening next door" belong?
+O: Separate internal factors from external ones.
+- Strength :: Strengths are things the bakery itself has or does.
++ Opportunity :: It is an outside change that the bakery could use.
+- Weakness :: It is neither internal nor negative.
+- Threat :: It could bring a competitor, but on its face it brings customers.
+A: Internal or external first, then helpful or harmful. The value lies in linking them: which strength uses this opportunity?
+U: Career planning and small-business strategy.
+== pro-dec-1 | decision-tree | 3 | Expected value
+Option A pays ₹50,000 for certain. Option B has a 40% chance of ₹1,50,000 and a 60% chance of nothing. You will face choices like this many times and can absorb a loss. Which is better on average?
+O: Calculate and interpret expected value.
+- A, because it is certain :: Certainty has value, but the question is about the average over many choices.
++ B, with an average of ₹60,000 :: 0.4 × 1,50,000 = 60,000. Across many such choices it comes out ahead.
+- They are equal, since each has some risk :: A has no risk and a lower average.
+- B, with an average of ₹90,000 :: This multiplies by 60%, which is the chance of getting nothing.
+A: Multiply each outcome by its chance and add them up. For a single bet that you cannot afford to lose, the average is not the right guide.
+U: Insurance, projects and repeated business bets.
+== pro-hyp-1 | hypothesis | 2 | A testable idea
+Which one is a useful hypothesis?
+O: Write a claim that could fail.
+- "Customers want a better experience." :: Nothing could ever contradict this.
+- "We should look into why customers are leaving." :: This is a task.
++ "Most who leave do so because setup takes over an hour." :: It names a cause and a number, so data can prove it wrong.
+A: Ask what result would make you drop it. If there is none, sharpen it.
+U: Investigations, product work and research.
+== pro-hyp-2 | hypothesis | 4 | Which test first?
+You have three hypotheses for falling sales. H1: 50% likely, costs 10 days to test. H2: 30% likely, costs 1 day. H3: 20% likely, costs 10 days. Where do you start?
+O: Balance likelihood against the cost of finding out.
+- H1, because it is the most likely cause :: You would spend ten days before learning anything.
++ H2, because a day buys a lot of information :: 30% for a single day is the best return. If it fails, H1 rises to about 71%.
+- H3, because unlikely causes are often overlooked :: It is the least likely and also expensive.
+- All three at once, in order to save time :: This would use 21 days of work, most of it unnecessary.
+A: Sort by chance of success per unit of effort, and update the others after every result.
+U: Debugging, research and job hunting.
+== pro-inv-1 | inversion | 1 | Turn it round
+Your goal is a calm, useful weekly meeting. What is the inversion question?
+O: Look for what would guarantee failure.
+- "How can we make the meeting better?" :: This is the original question.
++ "What would make this meeting a waste of time?" :: No agenda, no decisions, too many people. Now avoid each one.
+- "Why do we have a weekly meeting at all?" :: A good first-principles question, but not inversion.
+A: List what would surely cause failure, then remove those causes.
+U: Plans, habits and presentations.
+== pro-sec-1 | second-order | 2 | And then what?
+A shop offers 50% off every weekend to increase sales. What is the most likely second-order effect?
+O: Follow consequences one step further.
+- Sales increase during the weekend :: This is the first-order effect that was intended.
++ Regular customers stop buying on weekdays :: They learn to wait. The discount moves sales and lowers the price people expect.
+- The shop has to order more bags :: True, but trivial.
+A: After each effect, ask "and then what?" and "how will people adapt?"
+U: Pricing, rules and rewards.
+== dec-inf-1 | information | 1 | Enough to decide?
+You are choosing a phone. After three evenings of reading, two models suit you equally well. What now?
+O: Know when more information will not help.
+- Read for another week to find the perfect one :: If they are this close, the gain is smaller than the time it costs.
++ Pick either one, since the difference is small :: When options are nearly equal, a wrong choice costs little.
+- Buy neither and keep the phone that you have :: You were choosing because you need one.
+A: Ask whether anything you could still learn would change your choice, and by how much.
+U: Shopping, restaurants and minor technical choices.
+== dec-inf-2 | information | 3 | One-way doors
+Which decision deserves the slowest and most careful process?
+O: Match care to how reversible a decision is.
+- The colour of a button in an app :: You can change it in minutes.
+- A one-month trial of a new tool :: It ends by itself.
++ Publishing an interface that other firms will build on :: Once others depend on it, changing it is costly and slow.
+- The order of topics for next week's meeting :: This is easy to change.
+A: Ask how hard it is to undo. Decide the reversible things quickly and keep your time for the rest.
+U: Delegation, and avoiding both haste and paralysis.
+== dec-inv-1 | investigation | 2 | Missed deadlines
+Your team has missed four deadlines. What should you find out first?
+O: Look for the pattern before the remedy.
+- Who was responsible for each of the tasks :: This starts with people and may end there.
++ Where the time went in each of the four cases :: Waiting, rework, underestimates and interruptions each need a different remedy.
+- Whether the team would like longer deadlines :: This assumes the cause.
+- How other teams manage to meet their deadlines :: Useful once you know what is different here.
+A: Compare the cases. What did the four have in common, and what did the successful ones not have?
+U: Any recurring performance problem.
+== dec-inv-2 | investigation | 2 | Losing customers
+A business is losing customers. Which first question narrows the search most?
+O: Cut a problem into informative parts.
+- "How can we win these customers back?" :: This looks for a solution before there is a diagnosis.
+- "Is our product good enough for them?" :: Too broad to point anywhere.
++ "Which customers are leaving, and since when?" :: If it is one segment or one month, most explanations drop out at once.
+- "What are our competitors doing now?" :: It may matter, but it covers only one of the possible causes.
+A: Who, where, when, and compared with what? Only then why.
+U: Sales, traffic and staff turnover.
+== dec-pri-1 | priority | 2 | Three tasks, one day
+Today you can finish one: a report your manager wants (due tomorrow), a fix for a fault that is losing ₹20,000 a day, or a presentation for next month. What should you do?
+O: Compare the cost of delay.
+- The report, since your manager asked for it :: It matters, but you can ask whether it can wait or be shortened.
++ The fix, and tell your manager about the report :: Each day of delay has a known cost. Telling her early keeps the deadline negotiable.
+- The presentation, since it is the largest task :: It loses nothing by waiting a few days.
+- A third of each, to be fair to all of them :: At the end of the day, nothing is finished.
+A: For each task ask: "what does one day's delay cost?" Then tell the people who will wait.
+U: Every busy week.
+== dec-pri-2 | priority | 4 | Effort and value
+You have 10 days. A is worth 8 and takes 8 days. B is worth 5 and takes 4. C is worth 4 and takes 3. D is worth 3 and takes 3. Which set gives the most value?
+O: Optimise a whole set, not one item at a time.
+- A alone, since it has the greatest value :: This gives 8 and leaves 2 days that no task fits into.
++ B, C and D together :: They take 4 + 3 + 3 = 10 days and are worth 12.
+- B and C, and then rest :: This is worth 9 and leaves 3 days in which D would fit.
+- A and then part of B :: Unless half-finished work has value, B adds nothing.
+A: Look at value per day first, then check how the pieces fit into the time available.
+U: Planning a sprint, a weekend or a budget.
+== dec-ris-1 | risk | 2 | The cheap insurance
+A ₹400 check prevents a fault that occurs in 1 of 50 deliveries and costs ₹50,000. Is the check worth doing on each delivery?
+O: Compare the cost of prevention with the expected loss.
+- No, since 49 of 50 deliveries have no fault :: This looks only at how often it happens.
++ Yes, as it saves about ₹1,000 each time :: 50,000 ÷ 50 = ₹1,000 of expected loss avoided for ₹400.
+- No, since ₹400 is paid every single time :: So is the risk.
+- Yes, since every fault must be prevented :: Not at any price. Here the numbers favour it.
+A: Probability × cost, then compare with the price of prevention.
+U: Warranties, backups and quality checks.
+== dec-ris-2 | risk | 4 | The average river
+"The river is one metre deep on average, so it is safe to wade across." Which business decision makes the same mistake?
+O: Notice when an average hides a fatal extreme.
+- Choosing a supplier who is cheaper on average :: An average price is often a fair guide to cost.
++ Keeping cash for an average month when one month can sink you :: Survival depends on the worst point, not the average.
+- Hiring for the average workload across the year :: This may cause delays, but it is usually survivable.
+- Pricing a product using the average cost of each unit :: This is normal practice.
+A: Ask: "can I survive the worst case?" If not, the average does not matter.
+U: Cash flow, capacity at peak, and personal savings.
+== dec-cfl-1 | conflict | 3 | Two trusted sources
+Sales says that customers want a lower price. Support says that customers want reliability. Both are honest and experienced. What is the best next step?
+O: Explain a disagreement before you choose a side.
+- Take the average and do a little of both :: This spends money without knowing what is true.
+- Trust the one with more years of experience :: Experience does not remove the difference in what they see.
++ Ask which customers each of them is hearing from :: Sales meets people who have not bought. Support meets those who have. Both can be right about different people.
+- Ask for a third opinion and go with the majority :: A vote does not explain the conflict.
+A: When good sources conflict, ask what each of them can see that the other cannot.
+U: Conflicting reports, references and expert opinions.
+== dec-tra-1 | tradeoff | 2 | Two job offers
+Offer A pays 20% more. Offer B has a better manager and more learning. You are stuck. Which step helps most?
+O: Make your own criteria explicit.
+- Ask five friends which offer they would take :: They would answer with their priorities, not yours.
+- Take the higher salary, since it can be measured :: Being easy to measure does not make it more important.
++ Write down what matters in three years' time, and weigh it :: You decide the weights before you score the offers, which shows what you are trading.
+- Toss a coin, since both of the offers are good :: This is fine once they are nearly equal. You do not know that yet.
+A: Choose criteria and weights first, and score second. If the result disappoints you, your weights were wrong, and that is useful to know.
+U: Jobs, homes, courses and vendors.
+== dec-tra-2 | tradeoff | 3 | The cost of the other road
+You can spend a free evening each week on paid tutoring (₹1,000) or on a course that may lead to a better job. You say that the course "costs nothing, because it's free". What is missing?
+O: Count opportunity cost.
+- The price of books for the course :: This is small and not the main point.
++ The ₹1,000 of tutoring you give up each week :: The real cost of a choice includes the best alternative you did not take. It may still be worth it.
+- The time you spend travelling to tutoring :: This would change the figure, but it is not the missing idea.
+- Nothing, since a free course has no cost :: It uses an evening that has another use.
+A: Ask: "what is the best thing I am not doing because of this?"
+U: Free events, side projects and low-value clients.
