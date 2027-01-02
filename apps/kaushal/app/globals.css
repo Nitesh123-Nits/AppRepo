@@ -53,6 +53,7 @@
 
   .doc { max-width: 46rem; }
   .doc h1 { display: none; }
+  .doc-file { max-width: none; } .doc-file h1 { display: block; font-size: 1.625rem; margin-bottom: 1rem; }
   .doc h2 { font-size: 1.375rem; margin: 2rem 0 .5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .doc > h2:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
   .doc h3 { font-size: 1.125rem; margin: 1.75rem 0 .5rem; }
@@ -61,7 +62,7 @@
   .doc li { margin-block: .4rem; } .doc li::marker { color: var(--strong); }
   .doc ol > li { counter-increment: rule; position: relative; padding-left: 2.5rem; }
   .doc ol > li::before { content: counter(rule); position: absolute; left: 0; top: .1em; width: 1.75rem; height: 1.4rem; display: grid; place-items: center; background: var(--mark); color: var(--on-mark); font: 700 .75rem var(--font-mono); border-radius: .2rem; }
-  .doc ul:has(input[type="checkbox"]) { list-style: none; padding-left: 0; } .doc input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin-right: .6rem; vertical-align: -.15em; accent-color: var(--mark); }
+  .doc ul:has(input[type="checkbox"]) { list-style: none; padding-left: 1.65rem; } .doc input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin-left: -1.65rem; margin-right: .6rem; vertical-align: -.15em; accent-color: var(--mark); }
   .doc a { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .doc :not(pre) > code { font-family: var(--font-mono); font-size: .86em; background: var(--panel); padding: .1em .35em; border-radius: .25rem; }
   .doc blockquote { border-left: 3px solid var(--line); padding-left: 1rem; color: var(--mute); }

@@ -50,6 +50,9 @@ const step = (name) => console.log("✓", name);
   const zip = await names(await saved(page, () => button(page, "Download skill").click()));
   for (const f of ["SKILL.md", "examples/Money.java", "examples/ledger.sql", "templates/review-checklist.md", "CHANGELOG.md", "LICENSE"]) assert.ok(zip.includes(`financial-transactions/${f}`), f);
   await page.getByRole("link", { name: "examples/Money.java" }).first().click(); await page.getByRole("tab", { name: /Files/, selected: true }).waitFor(); await page.locator("pre[aria-label='examples/Money.java'] .hljs-keyword").first().waitFor(); await page.waitForTimeout(700); assert.ok((await page.locator("pre[aria-label='examples/Money.java']").boundingBox()).y < 500, "the file is in view"); await shot(page, "files");
+  await button(page, "templates/review-checklist.md").click(); const reader = page.getByRole("article", { name: "templates/review-checklist.md" }); await reader.getByRole("heading", { name: /Review checklist/ }).waitFor(); await shot(page, "viewer");
+  await button(page, "Source").click(); await page.locator("pre[aria-label='templates/review-checklist.md']").getByText("# Review checklist").waitFor(); await button(page, "Formatted").click();
+  await button(page, "SKILL.md").click(); await page.getByRole("article", { name: "SKILL.md" }).getByRole("link", { name: "examples/Money.java" }).click(); await page.locator("pre[aria-label='examples/Money.java']").waitFor(); step("Markdown files open formatted or as source, and their links work");
   await button(page, "Kiro").click(); await page.getByText(/-d \.kiro\/skills/).waitFor(); await shot(page, "kiro");
   await page.getByRole("tab", { name: /Versions/ }).click(); await page.getByRole("heading", { name: "1.0.0" }).waitFor(); step("a skill can be read, browsed and downloaded");
 
@@ -80,6 +83,7 @@ const step = (name) => console.log("✓", name);
   for (const path of ["/", "/explore/", "/skills/spring-boot-rest-api/", "/skills/banking-backend/", "/match/", "/collections/", "/collections/production-frontend/", "/submit/", "/docs/agents/", "/categories/", "/bundle/?skills=modern-java,rate-limiting", "/profile/"]) {
     await open(page, path); const over = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, innerWidth) - 360); assert.ok(over <= 0, `${path} is ${over}px too wide`); await shot(page, `m-${path.replace(/\W+/g, "-")}`);
   }
+  await open(page, "/skills/banking-backend/"); await page.getByRole("tab", { name: /Files/ }).click(); await page.getByRole("button", { name: /^references\/.*\.md$/ }).first().click(); await page.getByRole("article", { name: /^references/ }).getByRole("heading").first().waitFor(); assert.ok(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, innerWidth)) <= 360, "a formatted file fits a phone"); await page.waitForTimeout(700); assert.ok((await page.getByRole("article", { name: /^references/ }).boundingBox()).y < 400, "the tapped file is in view"); await shot(page, "m-viewer");
   await button(page, "Menu").click(); await page.getByRole("dialog").getByRole("link", { name: "Industries" }).click(); await page.waitForURL(/domains/); step("nothing is wider than a phone, and the menu works");
 }
 { // Offline
