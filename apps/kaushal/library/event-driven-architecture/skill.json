@@ -1,0 +1,50 @@
+{
+  "slug": "event-driven-architecture",
+  "title": "Event-Driven Architecture: Outbox, Sagas, CQRS",
+  "summary": "Publish events without losing them, run sagas you can repair, and use CQRS or event sourcing only where they pay.",
+  "level": "advanced",
+  "categories": [
+    "architecture/distributed",
+    "backend/messaging"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "kafka",
+    "postgresql"
+  ],
+  "domains": [],
+  "tags": [
+    "outbox",
+    "saga",
+    "cqrs",
+    "event-sourcing",
+    "eventual-consistency",
+    "distributed-transactions",
+    "idempotency"
+  ],
+  "related": [
+    "kafka-messaging",
+    "idempotent-apis",
+    "microservices-architecture",
+    "domain-driven-design"
+  ],
+  "requires": [
+    "idempotent-apis"
+  ],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

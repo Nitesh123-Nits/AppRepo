@@ -1,0 +1,18 @@
+{
+  "resourceType": "Observation",
+  "status": "final",
+  "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory" }] }],
+  "code": {
+    "coding": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hemoglobin [Mass/volume] in Blood" }],
+    "text": "Haemoglobin"
+  },
+  "subject": { "reference": "Patient/example-synthetic" },
+  "effectiveDateTime": "2027-01-02T08:30:00+05:30",
+  "performer": [{ "reference": "Organization/example-lab" }],
+  "valueQuantity": { "value": 13.2, "unit": "g/dL", "system": "http://unitsofmeasure.org", "code": "g/dL" },
+  "referenceRange": [{
+    "low": { "value": 12.0, "unit": "g/dL", "system": "http://unitsofmeasure.org", "code": "g/dL" },
+    "high": { "value": 15.5, "unit": "g/dL", "system": "http://unitsofmeasure.org", "code": "g/dL" },
+    "text": "Range supplied by the laboratory"
+  }]
+}

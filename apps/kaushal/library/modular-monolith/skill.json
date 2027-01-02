@@ -1,0 +1,45 @@
+{
+  "slug": "modular-monolith",
+  "title": "Modular Monolith",
+  "summary": "One deployable with enforced module boundaries: most benefits of services without the network.",
+  "level": "intermediate",
+  "categories": [
+    "architecture/styles"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "postgresql"
+  ],
+  "domains": [],
+  "tags": [
+    "modules",
+    "spring-modulith",
+    "boundaries",
+    "monolith"
+  ],
+  "related": [
+    "microservices-architecture",
+    "domain-driven-design",
+    "spring-boot-architecture",
+    "event-driven-architecture"
+  ],
+  "requires": [],
+  "conflicts": [
+    "microservices-architecture"
+  ],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

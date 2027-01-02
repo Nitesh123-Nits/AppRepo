@@ -1,0 +1,50 @@
+{
+  "slug": "microservices-architecture",
+  "title": "Microservices Architecture",
+  "summary": "When to split, where to cut, and the minimum platform you need before the second service.",
+  "level": "advanced",
+  "categories": [
+    "architecture/distributed"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "kafka",
+    "kubernetes"
+  ],
+  "domains": [],
+  "tags": [
+    "microservices",
+    "service-boundaries",
+    "api-gateway",
+    "database-per-service",
+    "distributed-systems"
+  ],
+  "related": [
+    "modular-monolith",
+    "event-driven-architecture",
+    "resilience-patterns",
+    "spring-observability"
+  ],
+  "requires": [
+    "resilience-patterns",
+    "spring-observability"
+  ],
+  "conflicts": [
+    "modular-monolith"
+  ],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

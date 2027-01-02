@@ -1,0 +1,50 @@
+{
+  "slug": "llm-application-architecture",
+  "title": "LLM Application Architecture",
+  "summary": "Put a model inside a normal, testable system: one gateway, checked outputs, budgets, fallbacks and traces.",
+  "level": "intermediate",
+  "categories": [
+    "ai/architecture"
+  ],
+  "technologies": [
+    "llm",
+    "java",
+    "spring-ai"
+  ],
+  "domains": [],
+  "tags": [
+    "llm",
+    "model-selection",
+    "structured-output",
+    "streaming",
+    "cost",
+    "fallback",
+    "langchain",
+    "model-gateway"
+  ],
+  "related": [
+    "context-engineering",
+    "rag-pipeline",
+    "llm-evaluation",
+    "llm-security",
+    "resilience-patterns"
+  ],
+  "requires": [
+    "llm-evaluation"
+  ],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

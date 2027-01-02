@@ -1,0 +1,51 @@
+{
+  "slug": "financial-transactions",
+  "title": "Financial Transaction Design",
+  "summary": "Double-entry records, exact money, atomic balance checks and daily reconciliation for anything that holds value.",
+  "level": "advanced",
+  "categories": [
+    "architecture/modelling",
+    "backend/data"
+  ],
+  "technologies": [
+    "java",
+    "postgresql"
+  ],
+  "domains": [
+    "fintech"
+  ],
+  "tags": [
+    "ledger",
+    "double-entry",
+    "money",
+    "decimal-precision",
+    "reconciliation",
+    "consistency",
+    "rounding"
+  ],
+  "related": [
+    "idempotent-apis",
+    "payment-gateway-integration",
+    "audit-logging",
+    "banking-backend"
+  ],
+  "requires": [
+    "idempotent-apis",
+    "audit-logging"
+  ],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "ecommerce-backend",
+  "title": "E-commerce Backend",
+  "summary": "Stock reservation, pricing, coupons, checkout, flash sales, returns and refunds, with a tested shop template.",
+  "level": "advanced",
+  "categories": [
+    "architecture/modelling",
+    "backend/data"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "postgresql"
+  ],
+  "domains": [
+    "ecommerce"
+  ],
+  "tags": [
+    "inventory",
+    "checkout",
+    "pricing",
+    "coupons",
+    "flash-sale",
+    "returns",
+    "cart"
+  ],
+  "related": [
+    "payment-gateway-integration",
+    "redis-caching",
+    "delivery-backend"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "domain-pack",
+  "source": "https://github.com/Nitesh123-Nits/Claude-Skills",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-27",
+      "changes": [
+        "First release, with a template for stock, checkout, coupons, returns and price history."
+      ]
+    }
+  ]
+}

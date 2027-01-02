@@ -1,0 +1,52 @@
+{
+  "slug": "payment-gateway-integration",
+  "title": "Payment Gateway Integration",
+  "summary": "Create, confirm, refund and reconcile payments when callbacks arrive late, twice, out of order or never.",
+  "level": "advanced",
+  "categories": [
+    "backend/integration",
+    "backend/security"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot"
+  ],
+  "domains": [
+    "fintech",
+    "ecommerce"
+  ],
+  "tags": [
+    "payments",
+    "webhooks",
+    "signature-verification",
+    "refunds",
+    "reconciliation",
+    "razorpay",
+    "stripe",
+    "pci-dss"
+  ],
+  "related": [
+    "idempotent-apis",
+    "financial-transactions",
+    "resilience-patterns",
+    "ecommerce-backend"
+  ],
+  "requires": [
+    "idempotent-apis"
+  ],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

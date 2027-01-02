@@ -1,0 +1,44 @@
+{
+  "slug": "typescript-standards",
+  "title": "TypeScript Standards",
+  "summary": "Compiler settings, modelling with unions, checking data at the edges, and no silent any.",
+  "level": "intermediate",
+  "categories": [
+    "frontend/language",
+    "code-quality/craft"
+  ],
+  "technologies": [
+    "typescript",
+    "javascript"
+  ],
+  "domains": [],
+  "tags": [
+    "typescript",
+    "strict-mode",
+    "type-safety",
+    "discriminated-unions",
+    "runtime-validation",
+    "zod"
+  ],
+  "related": [
+    "react-architecture",
+    "nextjs-app-router",
+    "frontend-testing"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

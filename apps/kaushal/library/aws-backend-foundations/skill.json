@@ -1,0 +1,46 @@
+{
+  "slug": "aws-backend-foundations",
+  "title": "AWS Foundations for Backend Services",
+  "summary": "Sensible defaults for accounts, IAM, networking, data, queues and cost before the first production service.",
+  "level": "intermediate",
+  "categories": [
+    "cloud-devops/infrastructure",
+    "cloud-devops/operations"
+  ],
+  "technologies": [
+    "aws"
+  ],
+  "domains": [],
+  "tags": [
+    "aws",
+    "iam",
+    "vpc",
+    "rds",
+    "sqs",
+    "s3",
+    "cost",
+    "well-architected",
+    "high-availability"
+  ],
+  "related": [
+    "terraform-aws",
+    "kubernetes-workloads",
+    "data-encryption"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

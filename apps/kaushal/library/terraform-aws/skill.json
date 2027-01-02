@@ -1,0 +1,43 @@
+{
+  "slug": "terraform-aws",
+  "title": "Infrastructure as Code with Terraform",
+  "summary": "State, modules, plans and guard rails so that infrastructure changes are reviewed, repeatable and hard to get wrong.",
+  "level": "advanced",
+  "categories": [
+    "cloud-devops/infrastructure"
+  ],
+  "technologies": [
+    "terraform",
+    "aws"
+  ],
+  "domains": [],
+  "tags": [
+    "terraform",
+    "infrastructure-as-code",
+    "state",
+    "modules",
+    "drift",
+    "opentofu"
+  ],
+  "related": [
+    "aws-backend-foundations",
+    "github-actions-cicd",
+    "kubernetes-workloads"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

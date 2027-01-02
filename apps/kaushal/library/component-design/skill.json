@@ -1,0 +1,46 @@
+{
+  "slug": "component-design",
+  "title": "Component and Design System Engineering",
+  "summary": "Tokens, component APIs, variants and responsive rules that keep a product consistent without boxing designers in.",
+  "level": "intermediate",
+  "categories": [
+    "frontend/architecture",
+    "frontend/design"
+  ],
+  "technologies": [
+    "react",
+    "typescript",
+    "css",
+    "tailwind"
+  ],
+  "domains": [],
+  "tags": [
+    "design-system",
+    "design-tokens",
+    "components",
+    "css",
+    "responsive-design",
+    "theming"
+  ],
+  "related": [
+    "react-architecture",
+    "web-accessibility",
+    "frontend-testing"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

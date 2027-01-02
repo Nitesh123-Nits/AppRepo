@@ -1,0 +1,41 @@
+{
+  "slug": "java-clean-code",
+  "title": "Java Clean Code",
+  "summary": "Concrete rules for naming, method size, nesting, comments and nulls, so Java code reads the same whoever wrote it.",
+  "level": "beginner",
+  "categories": [
+    "code-quality/craft",
+    "java-spring/language"
+  ],
+  "technologies": [
+    "java"
+  ],
+  "domains": [],
+  "tags": [
+    "clean-code",
+    "naming",
+    "readability",
+    "maintainability"
+  ],
+  "related": [
+    "solid-in-practice",
+    "modern-java",
+    "code-review-standards"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

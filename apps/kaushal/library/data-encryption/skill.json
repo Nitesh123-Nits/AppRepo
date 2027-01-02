@@ -1,0 +1,49 @@
+{
+  "slug": "data-encryption",
+  "title": "Encryption and Secrets Management",
+  "summary": "Field encryption with envelope keys, rotation that works, TLS settings, and secrets that never touch the repository.",
+  "level": "advanced",
+  "categories": [
+    "security/data"
+  ],
+  "technologies": [
+    "java",
+    "aws"
+  ],
+  "domains": [
+    "fintech",
+    "healthcare"
+  ],
+  "tags": [
+    "encryption",
+    "aes-gcm",
+    "envelope-encryption",
+    "key-rotation",
+    "tls",
+    "secrets",
+    "kms",
+    "pii",
+    "tokenization"
+  ],
+  "related": [
+    "secure-api",
+    "audit-logging",
+    "multi-tenant-saas"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "mcp-server-development",
+  "title": "MCP Server Development",
+  "summary": "Expose a system to AI clients through well-shaped tools, with real authorisation and answers that fit in a context window.",
+  "level": "advanced",
+  "categories": [
+    "ai/agents",
+    "backend/integration"
+  ],
+  "technologies": [
+    "mcp",
+    "typescript",
+    "llm"
+  ],
+  "domains": [],
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "tools",
+    "resources",
+    "oauth",
+    "ai-integration"
+  ],
+  "related": [
+    "agent-workflows",
+    "llm-security",
+    "secure-api"
+  ],
+  "requires": [
+    "llm-security"
+  ],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

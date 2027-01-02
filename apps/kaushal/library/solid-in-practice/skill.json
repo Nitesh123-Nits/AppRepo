@@ -1,0 +1,42 @@
+{
+  "slug": "solid-in-practice",
+  "title": "SOLID in Practice",
+  "summary": "Tests for deciding when a SOLID principle applies, and when applying it only adds a layer.",
+  "level": "intermediate",
+  "categories": [
+    "code-quality/design",
+    "java-spring/language"
+  ],
+  "technologies": [
+    "java"
+  ],
+  "domains": [],
+  "tags": [
+    "solid",
+    "object-design",
+    "oop",
+    "design-patterns",
+    "abstraction"
+  ],
+  "related": [
+    "java-clean-code",
+    "hexagonal-architecture",
+    "refactoring-legacy-code"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

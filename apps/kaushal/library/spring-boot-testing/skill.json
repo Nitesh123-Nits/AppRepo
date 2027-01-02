@@ -1,0 +1,44 @@
+{
+  "slug": "spring-boot-testing",
+  "title": "Spring Boot Testing with JUnit, Mockito and Testcontainers",
+  "summary": "Which test to write for which risk, with a real database, no flaky waits and a suite that stays fast.",
+  "level": "intermediate",
+  "categories": [
+    "java-spring/testing"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "junit",
+    "testcontainers"
+  ],
+  "domains": [],
+  "tags": [
+    "unit-testing",
+    "integration-testing",
+    "mockito",
+    "test-slices",
+    "wiremock"
+  ],
+  "related": [
+    "spring-data-jpa",
+    "spring-boot-rest-api",
+    "java-clean-code"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

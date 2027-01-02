@@ -1,0 +1,46 @@
+{
+  "slug": "kafka-messaging",
+  "title": "Kafka Producers and Consumers",
+  "summary": "Keys, acknowledgements, offsets, retries and dead letters set so that messages are neither lost nor silently skipped.",
+  "level": "advanced",
+  "categories": [
+    "backend/messaging",
+    "architecture/distributed"
+  ],
+  "technologies": [
+    "kafka",
+    "java",
+    "spring-boot"
+  ],
+  "domains": [],
+  "tags": [
+    "kafka",
+    "consumer-groups",
+    "partitions",
+    "dead-letter-queue",
+    "ordering",
+    "rebalancing",
+    "event-streaming"
+  ],
+  "related": [
+    "event-driven-architecture",
+    "resilience-patterns",
+    "spring-observability"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

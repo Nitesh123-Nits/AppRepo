@@ -1,0 +1,49 @@
+{
+  "slug": "finance-backend",
+  "title": "Investment and Insurance Apps",
+  "summary": "Mutual funds, SIPs, digital gold, deposits and insurance, where another company holds the asset.",
+  "level": "advanced",
+  "categories": [
+    "architecture/modelling",
+    "backend/integration"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "postgresql"
+  ],
+  "domains": [
+    "fintech"
+  ],
+  "tags": [
+    "mutual-funds",
+    "sip",
+    "digital-gold",
+    "nav",
+    "kyc",
+    "mandates",
+    "insurance"
+  ],
+  "related": [
+    "banking-backend",
+    "payment-gateway-integration",
+    "financial-transactions"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "domain-pack",
+  "source": "https://github.com/Nitesh123-Nits/Claude-Skills",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-27",
+      "changes": [
+        "First release, with a template for orders, redemptions and SIP scheduling."
+      ]
+    }
+  ]
+}

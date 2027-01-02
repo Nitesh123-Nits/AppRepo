@@ -1,0 +1,43 @@
+{
+  "slug": "llm-evaluation",
+  "title": "LLM Evaluation and Observability",
+  "summary": "Know whether a prompt, model or retrieval change made things better: datasets, graders, statistics and live signals.",
+  "level": "advanced",
+  "categories": [
+    "ai/quality"
+  ],
+  "technologies": [
+    "llm",
+    "python"
+  ],
+  "domains": [],
+  "tags": [
+    "evals",
+    "llm-as-judge",
+    "hallucination",
+    "regression-testing",
+    "observability",
+    "model-evaluation"
+  ],
+  "related": [
+    "llm-application-architecture",
+    "rag-pipeline",
+    "agent-workflows"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

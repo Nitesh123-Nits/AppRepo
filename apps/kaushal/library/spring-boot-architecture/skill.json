@@ -1,0 +1,44 @@
+{
+  "slug": "spring-boot-architecture",
+  "title": "Spring Boot Application Architecture",
+  "summary": "Layers with real rules: what a controller, service and repository may do, and how configuration and wiring stay predictable.",
+  "level": "intermediate",
+  "categories": [
+    "java-spring/spring",
+    "architecture/styles"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot"
+  ],
+  "domains": [],
+  "tags": [
+    "layered-architecture",
+    "package-structure",
+    "dependency-injection",
+    "configuration",
+    "spring-core"
+  ],
+  "related": [
+    "spring-boot-rest-api",
+    "hexagonal-architecture",
+    "modular-monolith",
+    "spring-data-jpa"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

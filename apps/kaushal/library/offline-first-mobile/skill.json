@@ -1,0 +1,50 @@
+{
+  "slug": "offline-first-mobile",
+  "title": "Offline-First Mobile Apps",
+  "summary": "A local database as the source for the screen, an outbox for changes, and conflicts resolved by rule.",
+  "level": "advanced",
+  "categories": [
+    "mobile/architecture",
+    "mobile/quality"
+  ],
+  "technologies": [
+    "kotlin",
+    "android",
+    "flutter",
+    "swift",
+    "sqlite"
+  ],
+  "domains": [],
+  "tags": [
+    "offline-first",
+    "sync",
+    "conflict-resolution",
+    "outbox",
+    "workmanager",
+    "room",
+    "push-notifications"
+  ],
+  "related": [
+    "flutter-architecture",
+    "idempotent-apis",
+    "data-encryption"
+  ],
+  "requires": [
+    "idempotent-apis"
+  ],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

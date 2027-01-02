@@ -1,0 +1,48 @@
+{
+  "slug": "resilience-patterns",
+  "title": "Resilience: Timeouts, Retries, Circuit Breakers, Bulkheads",
+  "summary": "Keep one slow dependency from taking the whole system down, without retry storms or hidden failures.",
+  "level": "advanced",
+  "categories": [
+    "architecture/resilience",
+    "backend/operations",
+    "java-spring/spring"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "resilience4j"
+  ],
+  "domains": [],
+  "tags": [
+    "timeout",
+    "retry",
+    "circuit-breaker",
+    "bulkhead",
+    "backoff",
+    "fallback",
+    "fault-tolerance"
+  ],
+  "related": [
+    "idempotent-apis",
+    "java-concurrency",
+    "microservices-architecture",
+    "spring-observability"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

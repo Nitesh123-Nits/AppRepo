@@ -1,0 +1,50 @@
+{
+  "slug": "agent-workflows",
+  "title": "Agentic Workflows and Tool Calling",
+  "summary": "Agents with clear tools, hard limits, approval for risky steps and a trail you can replay.",
+  "level": "advanced",
+  "categories": [
+    "ai/agents"
+  ],
+  "technologies": [
+    "llm",
+    "java",
+    "langgraph",
+    "spring-ai"
+  ],
+  "domains": [],
+  "tags": [
+    "agents",
+    "tool-calling",
+    "multi-agent",
+    "orchestration",
+    "langgraph",
+    "human-in-the-loop",
+    "guardrails"
+  ],
+  "related": [
+    "mcp-server-development",
+    "llm-security",
+    "llm-evaluation",
+    "context-engineering"
+  ],
+  "requires": [
+    "llm-security",
+    "llm-evaluation"
+  ],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

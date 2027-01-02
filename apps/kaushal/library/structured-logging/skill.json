@@ -1,0 +1,43 @@
+{
+  "slug": "structured-logging",
+  "title": "Structured Logging",
+  "summary": "Logs you can query: events with fields, one correlation id, sane levels and no personal data.",
+  "level": "beginner",
+  "categories": [
+    "code-quality/reliability",
+    "cloud-devops/observability"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot"
+  ],
+  "domains": [],
+  "tags": [
+    "logging",
+    "observability",
+    "json-logs",
+    "correlation-id",
+    "pii"
+  ],
+  "related": [
+    "spring-observability",
+    "error-handling-strategy",
+    "audit-logging"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

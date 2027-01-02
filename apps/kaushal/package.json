@@ -1,0 +1,39 @@
+{
+  "name": "kaushal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "library": "tsx scripts/build-library.ts",
+    "library:check": "tsx scripts/build-library.ts --check",
+    "dev": "npm run library && next dev",
+    "build": "npm run library && next build && tsx scripts/build-sw.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "examples:ts": "tsx scripts/check-ts-examples.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.3",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.2",
+    "fflate": "^0.8.4",
+    "highlight.js": "^11.13.0",
+    "lucide-react": "^1.98.0",
+    "marked": "^18.4.5",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "5.9",
+    "web-vitals": "^5.3.0",
+    "zod": "^3.25.76"
+  }
+}

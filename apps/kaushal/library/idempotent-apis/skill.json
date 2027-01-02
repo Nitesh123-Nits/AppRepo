@@ -1,0 +1,48 @@
+{
+  "slug": "idempotent-apis",
+  "title": "Idempotent APIs",
+  "summary": "Make repeated requests safe with a stored key, a request fingerprint and one database constraint.",
+  "level": "advanced",
+  "categories": [
+    "backend/api",
+    "architecture/resilience"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "postgresql"
+  ],
+  "domains": [
+    "fintech",
+    "ecommerce"
+  ],
+  "tags": [
+    "idempotency",
+    "idempotency-key",
+    "retries",
+    "exactly-once",
+    "duplicate-requests"
+  ],
+  "related": [
+    "resilience-patterns",
+    "financial-transactions",
+    "payment-gateway-integration",
+    "event-driven-architecture"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "multi-tenant-saas",
+  "title": "Multi-Tenant SaaS Architecture",
+  "summary": "Choose an isolation model, carry the tenant safely through every layer, and let the database refuse a forgotten filter.",
+  "level": "advanced",
+  "categories": [
+    "architecture/modelling",
+    "security/design"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "postgresql"
+  ],
+  "domains": [
+    "saas",
+    "fintech"
+  ],
+  "tags": [
+    "multi-tenancy",
+    "tenant-isolation",
+    "row-level-security",
+    "saas",
+    "noisy-neighbour",
+    "subscription"
+  ],
+  "related": [
+    "postgresql-engineering",
+    "rate-limiting",
+    "spring-security-jwt",
+    "audit-logging"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

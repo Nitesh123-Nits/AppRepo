@@ -1,0 +1,43 @@
+{
+  "slug": "java-concurrency",
+  "title": "Java Concurrency and Virtual Threads",
+  "summary": "Choose the right concurrency tool, bound everything, and avoid the races and leaks that only appear in production.",
+  "level": "advanced",
+  "categories": [
+    "java-spring/concurrency",
+    "code-quality/reliability"
+  ],
+  "technologies": [
+    "java"
+  ],
+  "domains": [],
+  "tags": [
+    "multithreading",
+    "virtual-threads",
+    "executorservice",
+    "completablefuture",
+    "locks",
+    "thread-safety"
+  ],
+  "related": [
+    "modern-java",
+    "jvm-troubleshooting",
+    "resilience-patterns"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

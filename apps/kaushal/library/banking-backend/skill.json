@@ -1,0 +1,50 @@
+{
+  "slug": "banking-backend",
+  "title": "Banking Backend",
+  "summary": "Ledgers, payment rails, cards, interest, loans and end of day, with a tested double-entry ledger template.",
+  "level": "advanced",
+  "categories": [
+    "architecture/modelling",
+    "backend/data"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "postgresql"
+  ],
+  "domains": [
+    "fintech"
+  ],
+  "tags": [
+    "core-banking",
+    "ledger",
+    "payments",
+    "cards",
+    "interest",
+    "lending",
+    "reconciliation",
+    "upi"
+  ],
+  "related": [
+    "financial-transactions",
+    "finance-backend",
+    "audit-logging"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "domain-pack",
+  "source": "https://github.com/Nitesh123-Nits/Claude-Skills",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-27",
+      "changes": [
+        "First release, with a PostgreSQL and Spring ledger template and a risk scanner."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "modern-java",
+  "title": "Modern Java (17, 21, 25)",
+  "summary": "Which current Java features to use by default, which to avoid, and the LTS release each one needs.",
+  "level": "intermediate",
+  "categories": [
+    "java-spring/language"
+  ],
+  "technologies": [
+    "java"
+  ],
+  "domains": [],
+  "tags": [
+    "java-17",
+    "java-21",
+    "java-25",
+    "records",
+    "sealed",
+    "pattern-matching",
+    "streams",
+    "optional",
+    "collections"
+  ],
+  "related": [
+    "java-clean-code",
+    "java-concurrency",
+    "jvm-troubleshooting"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}
