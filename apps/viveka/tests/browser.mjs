@@ -70,7 +70,7 @@ await step('a backup can be exported and imported on another device', async () =
   await go('#/settings'); const [file] = await Promise.all([page.waitForEvent('download'), page.click('[data-act=export]')]); const path = await file.path(), mine = await data(page);
   const b = await device(); await b.go('#/settings'); await b.page.setInputFiles('#file', path); await b.page.waitForTimeout(600); const theirs = await data(b.page); assert.equal(theirs.attempts, mine.attempts); assert.equal(theirs.entries, mine.entries); await b.context.close();
 });
-await step('dark theme is kept', async () => { await go('#/settings'); await page.click('[data-act=theme][data-v=dark]'); await page.reload(); await page.waitForSelector('h1'); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark'); });
+await step('dark theme is kept', async () => { await go('#/settings'); await page.click('[data-act=theme][data-v=dark]'); await page.waitForSelector('[data-v=dark][aria-pressed=true]'); await page.reload(); await page.waitForSelector('h1'); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark'); });
 await step('it works offline', async () => { await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(800); await a.context.setOffline(true); await page.reload(); await page.waitForSelector('h1'); await go('#/library'); assert.match(await page.locator('#view').innerText(), /Library/); await a.context.setOffline(false); });
 
 if (process.env.SERVER) {
