@@ -18,5 +18,6 @@ export const AGENTS: Agent[] = [
   { id: "cursor", name: "Cursor", folder: ".cursor/skills", personal: "~/.cursor/skills", note: "Cursor also reads .agents/skills and .claude/skills.", docs: "https://cursor.com/docs/skills" },
   { id: "copilot", name: "GitHub Copilot", folder: ".github/skills", personal: "~/.copilot/skills", note: "For the cloud agent, code review, Copilot CLI and agent mode in the editor. Copilot also reads .claude/skills and .agents/skills.", docs: "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills" },
   { id: "codex", name: "OpenAI Codex", folder: ".agents/skills", personal: "~/.agents/skills", note: "Cursor and GitHub Copilot read this folder too.", docs: "https://developers.openai.com/codex/skills" },
+  { id: "kiro", name: "Kiro", folder: ".kiro/skills", personal: "~/.kiro/skills", note: "Works in the Kiro IDE and CLI. In the IDE you can also unpack the ZIP and use Agent Steering & Skills, +, Import a skill.", docs: "https://kiro.dev/docs/skills/" },
 ];
 export const installCommand = (address: string, folder: string) => `mkdir -p ${folder} && curl -fsSL "${address}" -o /tmp/skills.zip && unzip -oq /tmp/skills.zip -d ${folder} && rm /tmp/skills.zip`;

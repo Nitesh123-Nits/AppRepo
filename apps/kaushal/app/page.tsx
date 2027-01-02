@@ -30,7 +30,7 @@ export default function Home() {
           <h1 className="text-[2.5rem] sm:text-5xl xl:text-[3.5rem]"><span className="block">Build Better Software.</span> <span className="block">One Skill at a Time.</span></h1>
           <p className="mt-5 max-w-xl text-lg text-mute">Discover reusable engineering skills, coding standards, architecture guidelines, and AI-ready development instructions. Download what you need and bring consistency, quality, and engineering excellence to every project.</p>
           <div className="mt-7 max-w-xl"><HomeSearch count={all.length} /></div>
-          <p className="mt-4 text-mute">Free, no account. Works with Claude Code, Cursor, GitHub Copilot and Codex. <More href="/match/">Match my project</More></p>
+          <p className="mt-4 text-mute">Free, no account. Works with Claude Code, Cursor, GitHub Copilot, Codex and Kiro. <More href="/match/">Match my project</More></p>
         </div>
         <RuleToCode items={[
           specimen("Money", "financial-transactions", "Write down the rounding mode", "examples/Money.java", "The first parts get one extra", 11),

@@ -50,6 +50,7 @@ const step = (name) => console.log("✓", name);
   const zip = await names(await saved(page, () => button(page, "Download skill").click()));
   for (const f of ["SKILL.md", "examples/Money.java", "examples/ledger.sql", "templates/review-checklist.md", "CHANGELOG.md", "LICENSE"]) assert.ok(zip.includes(`financial-transactions/${f}`), f);
   await page.getByRole("link", { name: "examples/Money.java" }).first().click(); await page.getByRole("tab", { name: /Files/, selected: true }).waitFor(); await page.locator("pre[aria-label='examples/Money.java'] .hljs-keyword").first().waitFor(); await page.waitForTimeout(700); assert.ok((await page.locator("pre[aria-label='examples/Money.java']").boundingBox()).y < 500, "the file is in view"); await shot(page, "files");
+  await button(page, "Kiro").click(); await page.getByText(/-d \.kiro\/skills/).waitFor(); await shot(page, "kiro");
   await page.getByRole("tab", { name: /Versions/ }).click(); await page.getByRole("heading", { name: "1.0.0" }).waitFor(); step("a skill can be read, browsed and downloaded");
 
   await open(page, "/match/"); await button(page, "FinTech backend").click(); await page.getByText(/\d+ skills fit this project/).waitFor(); await shot(page, "match");
