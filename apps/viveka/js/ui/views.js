@@ -1,4 +1,4 @@
-import { html, paragraphs, percent, plural, dateText, toast, paint } from './html.js';
+import { html, paragraphs, percent, plural, dateText, toast, paint, ask } from './html.js';
 import { icon, swan, pad, water, lineChart } from './art.js';
 import { content } from '../data/content.js';
 import { store } from '../data/store.js';
@@ -275,7 +275,7 @@ export function entryView(id) {
     title: e.title, tab: 'progress',
     body: html`${back('#/journal', 'Journal')}<p class="small">${TYPES[e.type] ?? 'Entry'}, ${dateText(e.at)}${d.score != null ? `, ${percent(d.score)}` : ''}</p><h1>${e.title}</h1>${d.task ? html`<p class="intro">${d.task}</p>` : ''}${d.notes ? html`<dl class="mapnotes">${d.notes.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>` : html`<div class="passage">${paragraphs(e.text)}</div>`}${d.best ? html`<p><strong>Your choice:</strong> ${d.best}</p>` : ''}${d.end ? html`<p class="outcome">${d.end}</p>` : ''}${d.missed?.length ? html`<h3 class="field">Worth adding</h3><ul style="padding-left:1.1em">${d.missed.map(m => html`<li>${m}</li>`)}</ul>` : ''}${d.ai ? html`<div class="do"><h3>From the AI coach</h3><p>${d.ai.summary}</p><p class="field">${d.ai.question}</p></div>` : ''}${d.log ? html`<section><h2>Conversation</h2><div class="chat">${d.log.map(m => html`<p class="msg ${m.who === 'you' ? 'you' : ''}">${m.text}</p>`)}</div></section>` : ''}
       <div class="row">${['note', 'reflection'].includes(e.type) ? html`<a class="btn quiet" href="#/note/${e.id}">Edit</a>` : ''}<button class="btn bad" data-act="del">Delete</button></div>`,
-    act: { async del() { if (!confirm('Delete this entry? It will also disappear from your other devices.')) return; await store.deleteEntry(id); location.hash = '#/journal'; } },
+    act: { async del() { if (!await ask('Delete this entry? It will also disappear from your other devices.', 'Delete')) return; await store.deleteEntry(id); location.hash = '#/journal'; } },
   };
 }
 
@@ -303,7 +303,7 @@ export function settingsView() {
       sync: el => busy(el, async () => { await api.sync(); toast('Synced.'); refresh(); }), async out() { await api.signOut(); refresh(); },
       delacc(el, root) { paint(root.querySelector('#confirm-del'), html`<form data-form="delete"><p class="note">This deletes your account and everything stored on the server. The data on this device stays.</p><div class="field"><label for="dpw">Password</label><input id="dpw" name="password" type="password" autocomplete="current-password" required></div><div class="row"><button class="btn bad">Delete my account</button></div></form>`); root.querySelector('#dpw').focus(); },
       export: el => busy(el, () => download(`viveka-backup-${dayKey()}.json`, JSON.stringify(store.export()))),
-      async erase() { if (!confirm('Erase all results and texts from this device? Export a backup first if you want to keep them.')) return; await store.erase(); toast('Erased.'); location.hash = '#/'; },
+      async erase() { if (!await ask('Erase all results and texts from this device? Export a backup first if you want to keep them.', 'Erase')) return; await store.erase(); toast('Erased.'); location.hash = '#/'; },
     },
     async file(el) { try { const r = await store.import(JSON.parse(await el.files[0].text())); if (store.account) await store.setAccount({ ...store.account, sent: null }); toast(`Imported ${plural(r.attempts, 'result')} and ${plural(r.entries, 'text')}.`); refresh(); } catch (e) { toast(e instanceof SyntaxError ? 'This is not a Viveka backup file.' : e.message); } },
     submit(form, event) {

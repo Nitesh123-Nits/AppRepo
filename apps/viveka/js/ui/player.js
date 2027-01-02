@@ -1,4 +1,4 @@
-import { html, paint, paragraphs, toast, percent, plural } from './html.js';
+import { html, paint, paragraphs, toast, ask, percent, plural } from './html.js';
 import { icon, questionChart, loopMap } from './art.js';
 import { store } from '../data/store.js';
 import { api } from '../data/api.js';
@@ -191,7 +191,7 @@ export function playerView() {
   }
 
   const act = {
-    close() { if (!s.finished && s.i > 0 && !confirm('Leave this set? The exercises you have finished are saved.')) return; const back = s.back ?? '#/'; session = null; location.hash = back; },
+    async close() { if (!s.finished && s.i > 0 && !await ask('Leave this set? The exercises you have finished are saved.', 'Leave')) return; const back = s.back ?? '#/'; session = null; location.hash = back; },
     next, restart: () => s.again(),
     pick(el) { state.sel = +el.dataset.i; redraw(); root.querySelector('[aria-checked="true"]')?.focus({ preventScroll: true }); },
     submit(el) {

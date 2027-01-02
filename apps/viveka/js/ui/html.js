@@ -13,3 +13,13 @@ export function toast(message) { const t = document.getElementById('toast'); t.t
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 export const percent = x => x == null ? '–' : `${Math.round(x * 100)}%`;
 export const dateText = (iso, options = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(iso.length === 10 ? `${iso}T12:00` : iso).toLocaleDateString('en-IN', options);
+
+/** Asks before something that cannot be undone. Resolves to true only when the person presses the action button. */
+export function ask(message, action) {
+  return new Promise(resolve => {
+    const d = document.createElement('dialog');
+    paint(d, html`<form method="dialog"><p>${message}</p><div class="row"><button class="btn bad" value="yes">${action}</button><button class="btn" value="no" autofocus>Cancel</button></div></form>`);
+    d.addEventListener('close', () => { d.remove(); resolve(d.returnValue === 'yes'); });
+    document.body.append(d); d.showModal();
+  });
+}
