@@ -1,0 +1,50 @@
+{
+  "slug": "fhir-healthcare-api",
+  "title": "Healthcare APIs with FHIR",
+  "summary": "Exchange patient data with FHIR R4: profiles, identifiers, consent, audit, and errors that clinicians can trust.",
+  "level": "advanced",
+  "categories": [
+    "backend/integration",
+    "backend/api"
+  ],
+  "technologies": [
+    "java",
+    "fhir"
+  ],
+  "domains": [
+    "healthcare"
+  ],
+  "tags": [
+    "fhir",
+    "hl7",
+    "interoperability",
+    "patient-data",
+    "consent",
+    "smart-on-fhir",
+    "medical-records"
+  ],
+  "related": [
+    "audit-logging",
+    "data-encryption",
+    "spring-security-jwt"
+  ],
+  "requires": [
+    "audit-logging",
+    "data-encryption"
+  ],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

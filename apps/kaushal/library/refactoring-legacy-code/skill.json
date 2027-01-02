@@ -1,0 +1,42 @@
+{
+  "slug": "refactoring-legacy-code",
+  "title": "Refactoring Legacy Code Safely",
+  "summary": "Change old code without breaking it, by pinning behaviour first and moving in small reversible steps.",
+  "level": "intermediate",
+  "categories": [
+    "code-quality/process"
+  ],
+  "technologies": [
+    "java",
+    "git"
+  ],
+  "domains": [],
+  "tags": [
+    "refactoring",
+    "legacy",
+    "technical-debt",
+    "characterization-tests",
+    "strangler"
+  ],
+  "related": [
+    "solid-in-practice",
+    "java-clean-code",
+    "code-review-standards"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

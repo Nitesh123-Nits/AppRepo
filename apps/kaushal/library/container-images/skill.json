@@ -1,0 +1,43 @@
+{
+  "slug": "container-images",
+  "title": "Container Images for Java Services",
+  "summary": "Small, repeatable, non-root images with fast rebuilds, correct signals and no secrets in layers.",
+  "level": "intermediate",
+  "categories": [
+    "cloud-devops/containers"
+  ],
+  "technologies": [
+    "docker",
+    "java"
+  ],
+  "domains": [],
+  "tags": [
+    "docker",
+    "dockerfile",
+    "multi-stage-build",
+    "container-security",
+    "layered-jar",
+    "distroless"
+  ],
+  "related": [
+    "kubernetes-workloads",
+    "github-actions-cicd",
+    "jvm-troubleshooting"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

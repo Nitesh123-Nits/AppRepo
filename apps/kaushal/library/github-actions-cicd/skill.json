@@ -1,0 +1,47 @@
+{
+  "slug": "github-actions-cicd",
+  "title": "CI/CD with GitHub Actions",
+  "summary": "Fast, trustworthy pipelines: build once, pin actions, short-lived credentials and a rollback you have tried.",
+  "level": "intermediate",
+  "categories": [
+    "cloud-devops/delivery"
+  ],
+  "technologies": [
+    "github-actions",
+    "docker",
+    "git"
+  ],
+  "domains": [],
+  "tags": [
+    "ci-cd",
+    "pipeline",
+    "deployment",
+    "oidc",
+    "supply-chain",
+    "canary",
+    "blue-green",
+    "rollback"
+  ],
+  "related": [
+    "container-images",
+    "kubernetes-workloads",
+    "database-migrations",
+    "terraform-aws"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

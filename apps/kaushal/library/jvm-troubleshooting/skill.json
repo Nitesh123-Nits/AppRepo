@@ -1,0 +1,44 @@
+{
+  "slug": "jvm-troubleshooting",
+  "title": "JVM Troubleshooting",
+  "summary": "From symptom to evidence to cause for OOM kills, GC pauses, high CPU, deadlocks and leaks.",
+  "level": "advanced",
+  "categories": [
+    "java-spring/runtime"
+  ],
+  "technologies": [
+    "java",
+    "kubernetes"
+  ],
+  "domains": [],
+  "tags": [
+    "jvm",
+    "garbage-collection",
+    "heap-dump",
+    "thread-dump",
+    "memory-leak",
+    "jfr",
+    "production-debugging"
+  ],
+  "related": [
+    "java-concurrency",
+    "spring-observability",
+    "container-images"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

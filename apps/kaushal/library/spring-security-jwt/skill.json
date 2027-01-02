@@ -1,0 +1,48 @@
+{
+  "slug": "spring-security-jwt",
+  "title": "Spring Security with JWT and OAuth 2",
+  "summary": "A resource server set up correctly: token validation, deny by default, object-level checks, CORS, CSRF and revocation.",
+  "level": "advanced",
+  "categories": [
+    "java-spring/spring",
+    "security/identity",
+    "backend/security"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "spring-security"
+  ],
+  "domains": [],
+  "tags": [
+    "authentication",
+    "authorization",
+    "jwt",
+    "oauth2",
+    "openid-connect",
+    "csrf",
+    "cors",
+    "rbac"
+  ],
+  "related": [
+    "secure-api",
+    "spring-boot-rest-api",
+    "multi-tenant-saas"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

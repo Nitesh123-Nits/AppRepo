@@ -1,0 +1,48 @@
+{
+  "slug": "audit-logging",
+  "title": "Audit Logging",
+  "summary": "An append-only record of who did what, to which object, when and why, that holds up in an investigation.",
+  "level": "intermediate",
+  "categories": [
+    "security/data",
+    "backend/operations"
+  ],
+  "technologies": [
+    "java",
+    "postgresql"
+  ],
+  "domains": [
+    "fintech",
+    "healthcare",
+    "saas"
+  ],
+  "tags": [
+    "audit-trail",
+    "compliance",
+    "append-only",
+    "tamper-evidence",
+    "who-did-what"
+  ],
+  "related": [
+    "financial-transactions",
+    "structured-logging",
+    "data-encryption",
+    "multi-tenant-saas"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

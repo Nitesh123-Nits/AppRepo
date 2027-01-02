@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "production-java-backend",
+    "title": "Production-Ready Java Backend",
+    "summary": "Everything a Spring Boot service needs before its first real user: structure, API, data, security, tests and monitoring.",
+    "skills": [
+      "java-clean-code",
+      "modern-java",
+      "spring-boot-architecture",
+      "spring-boot-rest-api",
+      "error-handling-strategy",
+      "spring-data-jpa",
+      "postgresql-engineering",
+      "spring-security-jwt",
+      "spring-boot-testing",
+      "spring-observability",
+      "resilience-patterns",
+      "redis-caching"
+    ],
+    "domains": [],
+    "editorsPick": true
+  },
+  {
+    "slug": "secure-fintech",
+    "title": "Secure FinTech Development",
+    "summary": "Move money once, prove it later, and keep the data safe.",
+    "skills": [
+      "financial-transactions",
+      "idempotent-apis",
+      "payment-gateway-integration",
+      "audit-logging",
+      "data-encryption",
+      "secure-api",
+      "threat-modeling",
+      "banking-backend",
+      "finance-backend"
+    ],
+    "domains": [
+      "fintech"
+    ],
+    "editorsPick": true
+  },
+  {
+    "slug": "modern-ai-application",
+    "title": "Modern AI Application",
+    "summary": "From a first LLM call to agents and MCP servers, with evaluation and security built in.",
+    "skills": [
+      "llm-application-architecture",
+      "context-engineering",
+      "rag-pipeline",
+      "agent-workflows",
+      "mcp-server-development",
+      "llm-security",
+      "llm-evaluation"
+    ],
+    "domains": [],
+    "editorsPick": true
+  },
+  {
+    "slug": "production-frontend",
+    "title": "Production-Ready Frontend",
+    "summary": "React and TypeScript that are accessible, fast, tested and safe.",
+    "skills": [
+      "react-architecture",
+      "typescript-standards",
+      "component-design",
+      "frontend-state-management",
+      "web-accessibility",
+      "frontend-security",
+      "frontend-testing",
+      "frontend-performance",
+      "nextjs-app-router"
+    ],
+    "domains": [],
+    "editorsPick": true
+  },
+  {
+    "slug": "distributed-systems",
+    "title": "Distributed Systems Essentials",
+    "summary": "Services, events and failure, for teams that have outgrown one database.",
+    "skills": [
+      "modular-monolith",
+      "microservices-architecture",
+      "event-driven-architecture",
+      "kafka-messaging",
+      "idempotent-apis",
+      "resilience-patterns",
+      "rate-limiting",
+      "spring-observability"
+    ],
+    "domains": [],
+    "editorsPick": false
+  },
+  {
+    "slug": "cloud-delivery",
+    "title": "Cloud Delivery Pipeline",
+    "summary": "From commit to a healthy pod, with a way back.",
+    "skills": [
+      "container-images",
+      "github-actions-cicd",
+      "kubernetes-workloads",
+      "terraform-aws",
+      "aws-backend-foundations",
+      "database-migrations"
+    ],
+    "domains": [],
+    "editorsPick": false
+  },
+  {
+    "slug": "multi-tenant-saas-starter",
+    "title": "Multi-Tenant SaaS Starter",
+    "summary": "Tenant isolation, access control, limits and audit from the first sprint.",
+    "skills": [
+      "multi-tenant-saas",
+      "spring-security-jwt",
+      "postgresql-engineering",
+      "rate-limiting",
+      "audit-logging",
+      "database-migrations"
+    ],
+    "domains": [
+      "saas"
+    ],
+    "editorsPick": false
+  },
+  {
+    "slug": "online-commerce",
+    "title": "Online Commerce",
+    "summary": "Checkout that never oversells, payments that reconcile, parcels that are found.",
+    "skills": [
+      "ecommerce-backend",
+      "payment-gateway-integration",
+      "idempotent-apis",
+      "redis-caching",
+      "delivery-backend"
+    ],
+    "domains": [
+      "ecommerce",
+      "logistics"
+    ],
+    "editorsPick": false
+  },
+  {
+    "slug": "code-quality-foundations",
+    "title": "Code Quality Foundations",
+    "summary": "Shared standards for a team, whatever it builds.",
+    "skills": [
+      "java-clean-code",
+      "solid-in-practice",
+      "code-review-standards",
+      "refactoring-legacy-code",
+      "error-handling-strategy",
+      "structured-logging"
+    ],
+    "domains": [],
+    "editorsPick": false
+  }
+]

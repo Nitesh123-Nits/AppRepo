@@ -1,0 +1,45 @@
+{
+  "slug": "redis-caching",
+  "title": "Caching with Redis",
+  "summary": "What to cache, how long, how to invalidate it, and how to survive a stampede or a missing Redis.",
+  "level": "intermediate",
+  "categories": [
+    "backend/performance",
+    "data/nosql"
+  ],
+  "technologies": [
+    "redis",
+    "java",
+    "spring-boot"
+  ],
+  "domains": [],
+  "tags": [
+    "caching",
+    "cache-aside",
+    "ttl",
+    "cache-stampede",
+    "invalidation",
+    "eviction"
+  ],
+  "related": [
+    "postgresql-engineering",
+    "rate-limiting",
+    "resilience-patterns"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

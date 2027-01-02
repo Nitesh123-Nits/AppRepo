@@ -1,0 +1,46 @@
+{
+  "slug": "frontend-state-management",
+  "title": "Frontend State Management",
+  "summary": "Sort state by owner (server, URL, form, interface) and most global stores become unnecessary.",
+  "level": "intermediate",
+  "categories": [
+    "frontend/architecture"
+  ],
+  "technologies": [
+    "react",
+    "typescript",
+    "javascript"
+  ],
+  "domains": [],
+  "tags": [
+    "state-management",
+    "server-state",
+    "react-query",
+    "redux",
+    "zustand",
+    "optimistic-updates",
+    "url-state",
+    "forms"
+  ],
+  "related": [
+    "react-architecture",
+    "typescript-standards",
+    "frontend-performance"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

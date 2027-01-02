@@ -1,0 +1,43 @@
+{
+  "slug": "context-engineering",
+  "title": "Prompt and Context Engineering",
+  "summary": "Write prompts as specifications, give the model only what the task needs, and manage long contexts on purpose.",
+  "level": "intermediate",
+  "categories": [
+    "ai/prompting"
+  ],
+  "technologies": [
+    "llm"
+  ],
+  "domains": [],
+  "tags": [
+    "prompt-engineering",
+    "context-window",
+    "few-shot",
+    "system-prompt",
+    "prompt-caching",
+    "context-management"
+  ],
+  "related": [
+    "llm-application-architecture",
+    "rag-pipeline",
+    "agent-workflows",
+    "llm-evaluation"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

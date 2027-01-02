@@ -1,0 +1,46 @@
+{
+  "slug": "react-architecture",
+  "title": "React Application Architecture",
+  "summary": "Feature folders, components that do one job, effects only for outside systems, and errors contained where they happen.",
+  "level": "intermediate",
+  "categories": [
+    "frontend/frameworks",
+    "frontend/architecture"
+  ],
+  "technologies": [
+    "react",
+    "typescript"
+  ],
+  "domains": [],
+  "tags": [
+    "react",
+    "hooks",
+    "composition",
+    "folder-structure",
+    "error-boundaries",
+    "suspense"
+  ],
+  "related": [
+    "typescript-standards",
+    "frontend-state-management",
+    "component-design",
+    "nextjs-app-router",
+    "frontend-testing"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

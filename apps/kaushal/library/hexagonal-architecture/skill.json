@@ -1,0 +1,43 @@
+{
+  "slug": "hexagonal-architecture",
+  "title": "Hexagonal and Clean Architecture",
+  "summary": "Keep business rules free of frameworks with ports and adapters, and know when plain layers are the better choice.",
+  "level": "advanced",
+  "categories": [
+    "architecture/styles"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot"
+  ],
+  "domains": [],
+  "tags": [
+    "ports-and-adapters",
+    "clean-architecture",
+    "onion",
+    "dependency-rule",
+    "use-case"
+  ],
+  "related": [
+    "spring-boot-architecture",
+    "domain-driven-design",
+    "solid-in-practice",
+    "modular-monolith"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

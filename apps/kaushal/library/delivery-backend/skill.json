@@ -1,0 +1,49 @@
+{
+  "slug": "delivery-backend",
+  "title": "Delivery and Logistics Backend",
+  "summary": "Scans, dispatch, routing, proof of delivery, returns to origin and cash, with a tested parcel template.",
+  "level": "advanced",
+  "categories": [
+    "architecture/modelling",
+    "backend/data"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "postgresql"
+  ],
+  "domains": [
+    "logistics",
+    "ecommerce"
+  ],
+  "tags": [
+    "parcels",
+    "tracking",
+    "dispatch",
+    "proof-of-delivery",
+    "cod",
+    "routing",
+    "last-mile"
+  ],
+  "related": [
+    "ecommerce-backend",
+    "event-driven-architecture"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "domain-pack",
+  "source": "https://github.com/Nitesh123-Nits/Claude-Skills",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-27",
+      "changes": [
+        "First release, with a template for out-of-order scans, dispatch, cash and positions."
+      ]
+    }
+  ]
+}

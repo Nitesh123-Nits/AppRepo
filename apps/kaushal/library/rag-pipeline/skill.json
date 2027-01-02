@@ -1,0 +1,51 @@
+{
+  "slug": "rag-pipeline",
+  "title": "RAG and Vector Search",
+  "summary": "Retrieval that finds the right passage and answers that cite it: chunking, hybrid search, reranking, permissions and measurement.",
+  "level": "advanced",
+  "categories": [
+    "ai/retrieval",
+    "data/search"
+  ],
+  "technologies": [
+    "llm",
+    "postgresql",
+    "pgvector",
+    "spring-ai"
+  ],
+  "domains": [],
+  "tags": [
+    "rag",
+    "embeddings",
+    "vector-database",
+    "hybrid-search",
+    "reranking",
+    "chunking",
+    "citations",
+    "semantic-search"
+  ],
+  "related": [
+    "llm-application-architecture",
+    "llm-evaluation",
+    "llm-security",
+    "postgresql-engineering"
+  ],
+  "requires": [
+    "llm-evaluation"
+  ],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

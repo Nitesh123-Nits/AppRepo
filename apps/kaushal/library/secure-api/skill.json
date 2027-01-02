@@ -1,0 +1,48 @@
+{
+  "slug": "secure-api",
+  "title": "Secure API Development (OWASP)",
+  "summary": "The checks that stop the most common API breaches: object access, injection, SSRF, uploads, mass assignment and dependencies.",
+  "level": "intermediate",
+  "categories": [
+    "security/application",
+    "backend/security"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot"
+  ],
+  "domains": [],
+  "tags": [
+    "owasp",
+    "api-security",
+    "injection",
+    "ssrf",
+    "xss",
+    "access-control",
+    "input-validation",
+    "secure-coding",
+    "file-upload"
+  ],
+  "related": [
+    "spring-security-jwt",
+    "rate-limiting",
+    "threat-modeling",
+    "data-encryption"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

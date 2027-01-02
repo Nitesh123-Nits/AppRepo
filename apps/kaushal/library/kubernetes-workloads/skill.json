@@ -1,0 +1,46 @@
+{
+  "slug": "kubernetes-workloads",
+  "title": "Kubernetes Workloads",
+  "summary": "Deployments that roll without errors: probes, resources, shutdown, autoscaling, disruption budgets and a locked-down pod.",
+  "level": "advanced",
+  "categories": [
+    "cloud-devops/containers",
+    "cloud-devops/operations"
+  ],
+  "technologies": [
+    "kubernetes",
+    "docker"
+  ],
+  "domains": [],
+  "tags": [
+    "kubernetes",
+    "deployment",
+    "probes",
+    "resources",
+    "autoscaling",
+    "rolling-update",
+    "pod-security"
+  ],
+  "related": [
+    "container-images",
+    "spring-observability",
+    "github-actions-cicd",
+    "jvm-troubleshooting"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

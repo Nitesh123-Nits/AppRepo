@@ -1,0 +1,46 @@
+{
+  "slug": "web-accessibility",
+  "title": "Web Accessibility (WCAG 2.2 AA)",
+  "summary": "Native elements, keyboard paths, names, focus, contrast and forms, checked by people as well as tools.",
+  "level": "intermediate",
+  "categories": [
+    "frontend/quality"
+  ],
+  "technologies": [
+    "html",
+    "css",
+    "react"
+  ],
+  "domains": [],
+  "tags": [
+    "accessibility",
+    "wcag",
+    "a11y",
+    "keyboard",
+    "screen-reader",
+    "aria",
+    "contrast",
+    "forms"
+  ],
+  "related": [
+    "component-design",
+    "frontend-testing",
+    "react-architecture"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

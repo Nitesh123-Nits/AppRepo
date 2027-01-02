@@ -1,0 +1,44 @@
+{
+  "slug": "flutter-architecture",
+  "title": "Flutter App Architecture",
+  "summary": "Layers, state, async safety, performance and release readiness for Flutter apps that are still pleasant after a year.",
+  "level": "intermediate",
+  "categories": [
+    "mobile/cross-platform",
+    "mobile/architecture"
+  ],
+  "technologies": [
+    "flutter",
+    "dart"
+  ],
+  "domains": [],
+  "tags": [
+    "flutter",
+    "dart",
+    "riverpod",
+    "bloc",
+    "mobile-architecture",
+    "widgets",
+    "state-management"
+  ],
+  "related": [
+    "offline-first-mobile",
+    "secure-api"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

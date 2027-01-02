@@ -1,0 +1,39 @@
+{
+  "slug": "threat-modeling",
+  "title": "Threat Modeling",
+  "summary": "A one-hour method: draw the data flow, walk STRIDE over each boundary, decide, and turn answers into tests.",
+  "level": "intermediate",
+  "categories": [
+    "security/design"
+  ],
+  "technologies": [],
+  "domains": [],
+  "tags": [
+    "threat-modeling",
+    "stride",
+    "security-design",
+    "data-flow-diagram",
+    "risk"
+  ],
+  "related": [
+    "secure-api",
+    "llm-security",
+    "data-encryption"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

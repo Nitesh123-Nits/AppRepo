@@ -1,0 +1,44 @@
+{
+  "slug": "llm-security",
+  "title": "LLM Security and Prompt Injection Defence",
+  "summary": "Assume the prompt will be hijacked, and design so that a hijacked model still cannot do harm.",
+  "level": "advanced",
+  "categories": [
+    "ai/safety",
+    "security/application"
+  ],
+  "technologies": [
+    "llm"
+  ],
+  "domains": [],
+  "tags": [
+    "prompt-injection",
+    "guardrails",
+    "ai-security",
+    "data-exfiltration",
+    "jailbreak",
+    "owasp-llm"
+  ],
+  "related": [
+    "agent-workflows",
+    "mcp-server-development",
+    "secure-api",
+    "threat-modeling"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

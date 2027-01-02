@@ -1,0 +1,48 @@
+{
+  "slug": "frontend-security",
+  "title": "Frontend Security",
+  "summary": "XSS, content security policy, token storage, CSRF, third-party scripts and what must never reach the browser.",
+  "level": "intermediate",
+  "categories": [
+    "frontend/quality",
+    "security/application"
+  ],
+  "technologies": [
+    "javascript",
+    "typescript",
+    "react",
+    "html"
+  ],
+  "domains": [],
+  "tags": [
+    "xss",
+    "csp",
+    "csrf",
+    "cors",
+    "token-storage",
+    "browser-security",
+    "supply-chain"
+  ],
+  "related": [
+    "secure-api",
+    "spring-security-jwt",
+    "nextjs-app-router",
+    "llm-security"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

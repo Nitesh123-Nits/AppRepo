@@ -1,0 +1,48 @@
+{
+  "slug": "news-feed-design",
+  "title": "News Feed Architecture",
+  "summary": "Fan-out on write, on read or both, with stable paging, deletion and privacy that hold at scale.",
+  "level": "advanced",
+  "categories": [
+    "architecture/distributed",
+    "backend/performance"
+  ],
+  "technologies": [
+    "redis",
+    "kafka",
+    "postgresql",
+    "java"
+  ],
+  "domains": [
+    "social"
+  ],
+  "tags": [
+    "news-feed",
+    "fan-out",
+    "timeline",
+    "social-graph",
+    "ranking",
+    "pagination"
+  ],
+  "related": [
+    "redis-caching",
+    "kafka-messaging",
+    "postgresql-engineering"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "code-review-standards",
+  "title": "Code Review Standards",
+  "summary": "A review order, a severity scale and comment rules that find real defects instead of style opinions.",
+  "level": "beginner",
+  "categories": [
+    "code-quality/process"
+  ],
+  "technologies": [
+    "git"
+  ],
+  "domains": [],
+  "tags": [
+    "code-review",
+    "pull-request",
+    "quality",
+    "collaboration"
+  ],
+  "related": [
+    "java-clean-code",
+    "secure-api",
+    "refactoring-legacy-code"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

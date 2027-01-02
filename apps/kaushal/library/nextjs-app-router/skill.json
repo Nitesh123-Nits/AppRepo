@@ -1,0 +1,46 @@
+{
+  "slug": "nextjs-app-router",
+  "title": "Next.js App Router",
+  "summary": "Server and client components, caching you can explain, safe server actions, and metadata for search engines.",
+  "level": "advanced",
+  "categories": [
+    "frontend/frameworks"
+  ],
+  "technologies": [
+    "nextjs",
+    "react",
+    "typescript"
+  ],
+  "domains": [],
+  "tags": [
+    "nextjs",
+    "server-components",
+    "server-actions",
+    "app-router",
+    "ssr",
+    "caching",
+    "seo"
+  ],
+  "related": [
+    "react-architecture",
+    "frontend-performance",
+    "frontend-security",
+    "typescript-standards"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

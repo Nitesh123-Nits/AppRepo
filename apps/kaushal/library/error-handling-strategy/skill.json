@@ -1,0 +1,42 @@
+{
+  "slug": "error-handling-strategy",
+  "title": "Error Handling Strategy",
+  "summary": "Decide what each layer does with a failure, map it once, and give callers an error they can act on.",
+  "level": "intermediate",
+  "categories": [
+    "code-quality/reliability",
+    "backend/api"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot"
+  ],
+  "domains": [],
+  "tags": [
+    "exceptions",
+    "error-handling",
+    "problem-details",
+    "reliability"
+  ],
+  "related": [
+    "spring-boot-rest-api",
+    "structured-logging",
+    "resilience-patterns"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

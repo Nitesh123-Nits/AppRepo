@@ -1,0 +1,50 @@
+{
+  "slug": "spring-boot-rest-api",
+  "title": "Production-Ready Spring Boot REST API",
+  "summary": "Resource design, status codes, validation, paging, versioning and compatibility for APIs that live for years.",
+  "level": "intermediate",
+  "categories": [
+    "backend/api",
+    "java-spring/spring"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot"
+  ],
+  "domains": [],
+  "tags": [
+    "rest",
+    "api-design",
+    "validation",
+    "pagination",
+    "versioning",
+    "dto",
+    "openapi",
+    "http"
+  ],
+  "related": [
+    "spring-boot-architecture",
+    "error-handling-strategy",
+    "spring-security-jwt",
+    "idempotent-apis",
+    "secure-api"
+  ],
+  "requires": [
+    "error-handling-strategy"
+  ],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

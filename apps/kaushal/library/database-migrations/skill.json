@@ -1,0 +1,45 @@
+{
+  "slug": "database-migrations",
+  "title": "Zero-Downtime Database Migrations",
+  "summary": "Expand, migrate, contract: change a live schema with old and new code running side by side.",
+  "level": "advanced",
+  "categories": [
+    "data/operations",
+    "cloud-devops/delivery"
+  ],
+  "technologies": [
+    "postgresql",
+    "sql",
+    "java"
+  ],
+  "domains": [],
+  "tags": [
+    "migrations",
+    "flyway",
+    "liquibase",
+    "expand-contract",
+    "backfill",
+    "zero-downtime"
+  ],
+  "related": [
+    "postgresql-engineering",
+    "github-actions-cicd",
+    "spring-data-jpa"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

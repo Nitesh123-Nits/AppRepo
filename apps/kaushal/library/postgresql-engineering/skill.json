@@ -1,0 +1,46 @@
+{
+  "slug": "postgresql-engineering",
+  "title": "PostgreSQL Schema, Indexes and Queries",
+  "summary": "Schema rules, index selection, reading EXPLAIN, locking and pooling for a database that stays fast as it grows.",
+  "level": "advanced",
+  "categories": [
+    "data/relational",
+    "data/performance"
+  ],
+  "technologies": [
+    "postgresql",
+    "sql"
+  ],
+  "domains": [],
+  "tags": [
+    "schema-design",
+    "indexing",
+    "query-optimization",
+    "explain",
+    "normalization",
+    "connection-pooling",
+    "partitioning",
+    "transactions"
+  ],
+  "related": [
+    "database-migrations",
+    "spring-data-jpa",
+    "multi-tenant-saas"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": true,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

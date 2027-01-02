@@ -1,0 +1,42 @@
+{
+  "slug": "domain-driven-design",
+  "title": "Domain-Driven Design",
+  "summary": "Find boundaries from language and rules, size aggregates by consistency, and use the tactical patterns only where they pay.",
+  "level": "advanced",
+  "categories": [
+    "architecture/modelling"
+  ],
+  "technologies": [
+    "java"
+  ],
+  "domains": [],
+  "tags": [
+    "ddd",
+    "aggregates",
+    "bounded-context",
+    "value-objects",
+    "domain-events",
+    "ubiquitous-language"
+  ],
+  "related": [
+    "hexagonal-architecture",
+    "modular-monolith",
+    "event-driven-architecture"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

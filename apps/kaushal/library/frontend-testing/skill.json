@@ -1,0 +1,45 @@
+{
+  "slug": "frontend-testing",
+  "title": "Frontend Testing",
+  "summary": "Test what users see and do, fake the network and not your modules, and keep end-to-end tests few and stable.",
+  "level": "intermediate",
+  "categories": [
+    "frontend/quality"
+  ],
+  "technologies": [
+    "typescript",
+    "react",
+    "playwright",
+    "vitest"
+  ],
+  "domains": [],
+  "tags": [
+    "testing-library",
+    "vitest",
+    "playwright",
+    "e2e",
+    "msw",
+    "visual-regression"
+  ],
+  "related": [
+    "react-architecture",
+    "web-accessibility",
+    "spring-boot-testing"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,726 @@
+{
+  "categories": [
+    {
+      "slug": "code-quality",
+      "name": "Code quality",
+      "description": "Naming, error handling, reviews and refactoring, as rules a reviewer can check.",
+      "children": [
+        {
+          "slug": "craft",
+          "name": "Clean code"
+        },
+        {
+          "slug": "design",
+          "name": "Object design"
+        },
+        {
+          "slug": "process",
+          "name": "Reviews and refactoring"
+        },
+        {
+          "slug": "reliability",
+          "name": "Errors, logging and concurrency"
+        }
+      ]
+    },
+    {
+      "slug": "architecture",
+      "name": "Architecture",
+      "description": "Boundaries, distributed patterns and resilience, including when not to use them.",
+      "children": [
+        {
+          "slug": "styles",
+          "name": "Architecture styles"
+        },
+        {
+          "slug": "modelling",
+          "name": "Domain modelling"
+        },
+        {
+          "slug": "distributed",
+          "name": "Distributed systems"
+        },
+        {
+          "slug": "resilience",
+          "name": "Resilience"
+        }
+      ]
+    },
+    {
+      "slug": "backend",
+      "name": "Backend",
+      "description": "APIs, messaging, caching, integration and the parts that fail in production.",
+      "children": [
+        {
+          "slug": "api",
+          "name": "API design"
+        },
+        {
+          "slug": "security",
+          "name": "API protection"
+        },
+        {
+          "slug": "messaging",
+          "name": "Messaging"
+        },
+        {
+          "slug": "performance",
+          "name": "Performance"
+        },
+        {
+          "slug": "integration",
+          "name": "Integrations"
+        },
+        {
+          "slug": "data",
+          "name": "Data integrity"
+        },
+        {
+          "slug": "operations",
+          "name": "Operations"
+        }
+      ]
+    },
+    {
+      "slug": "java-spring",
+      "name": "Java and Spring Boot",
+      "description": "Modern Java, concurrency, the JVM, and Spring from structure to tests.",
+      "children": [
+        {
+          "slug": "language",
+          "name": "Java language"
+        },
+        {
+          "slug": "concurrency",
+          "name": "Concurrency"
+        },
+        {
+          "slug": "runtime",
+          "name": "JVM and production"
+        },
+        {
+          "slug": "spring",
+          "name": "Spring"
+        },
+        {
+          "slug": "testing",
+          "name": "Testing"
+        }
+      ]
+    },
+    {
+      "slug": "frontend",
+      "name": "Frontend",
+      "description": "React, TypeScript, state, accessibility, security and speed.",
+      "children": [
+        {
+          "slug": "frameworks",
+          "name": "Frameworks"
+        },
+        {
+          "slug": "architecture",
+          "name": "Components and state"
+        },
+        {
+          "slug": "language",
+          "name": "Language"
+        },
+        {
+          "slug": "design",
+          "name": "Design systems"
+        },
+        {
+          "slug": "quality",
+          "name": "Quality"
+        }
+      ]
+    },
+    {
+      "slug": "mobile",
+      "name": "Mobile",
+      "description": "Apps that stay smooth, work offline and pass store review.",
+      "children": [
+        {
+          "slug": "cross-platform",
+          "name": "Cross-platform"
+        },
+        {
+          "slug": "architecture",
+          "name": "App architecture"
+        },
+        {
+          "slug": "quality",
+          "name": "Quality"
+        }
+      ]
+    },
+    {
+      "slug": "ai",
+      "name": "AI and agents",
+      "description": "LLM features, retrieval, agents and MCP servers that can be tested and trusted.",
+      "children": [
+        {
+          "slug": "architecture",
+          "name": "Application design"
+        },
+        {
+          "slug": "prompting",
+          "name": "Prompts and context"
+        },
+        {
+          "slug": "retrieval",
+          "name": "RAG and search"
+        },
+        {
+          "slug": "agents",
+          "name": "Agents, tools and MCP"
+        },
+        {
+          "slug": "safety",
+          "name": "Safety"
+        },
+        {
+          "slug": "quality",
+          "name": "Evaluation"
+        }
+      ]
+    },
+    {
+      "slug": "data",
+      "name": "Databases",
+      "description": "Schemas, indexes, migrations and search that hold up at scale.",
+      "children": [
+        {
+          "slug": "relational",
+          "name": "Relational"
+        },
+        {
+          "slug": "nosql",
+          "name": "NoSQL"
+        },
+        {
+          "slug": "performance",
+          "name": "Query performance"
+        },
+        {
+          "slug": "operations",
+          "name": "Migrations and operations"
+        },
+        {
+          "slug": "search",
+          "name": "Search"
+        }
+      ]
+    },
+    {
+      "slug": "cloud-devops",
+      "name": "Cloud and DevOps",
+      "description": "Images, Kubernetes, pipelines, infrastructure as code and monitoring.",
+      "children": [
+        {
+          "slug": "containers",
+          "name": "Containers"
+        },
+        {
+          "slug": "delivery",
+          "name": "CI/CD"
+        },
+        {
+          "slug": "infrastructure",
+          "name": "Infrastructure"
+        },
+        {
+          "slug": "observability",
+          "name": "Observability"
+        },
+        {
+          "slug": "operations",
+          "name": "Running services"
+        }
+      ]
+    },
+    {
+      "slug": "security",
+      "name": "Security",
+      "description": "Secure coding, identity, encryption and threat modelling.",
+      "children": [
+        {
+          "slug": "application",
+          "name": "Application security"
+        },
+        {
+          "slug": "identity",
+          "name": "Identity and access"
+        },
+        {
+          "slug": "data",
+          "name": "Data protection"
+        },
+        {
+          "slug": "design",
+          "name": "Secure design"
+        }
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "slug": "java",
+      "name": "Java",
+      "kind": "language",
+      "aliases": [
+        "jdk",
+        "jvm",
+        "java 17",
+        "java 21",
+        "java 25"
+      ]
+    },
+    {
+      "slug": "typescript",
+      "name": "TypeScript",
+      "kind": "language",
+      "aliases": [
+        "ts",
+        "tsx"
+      ]
+    },
+    {
+      "slug": "javascript",
+      "name": "JavaScript",
+      "kind": "language",
+      "aliases": [
+        "js",
+        "ecmascript"
+      ]
+    },
+    {
+      "slug": "kotlin",
+      "name": "Kotlin",
+      "kind": "language",
+      "aliases": []
+    },
+    {
+      "slug": "swift",
+      "name": "Swift",
+      "kind": "language",
+      "aliases": [
+        "ios",
+        "swiftui"
+      ]
+    },
+    {
+      "slug": "dart",
+      "name": "Dart",
+      "kind": "language",
+      "aliases": []
+    },
+    {
+      "slug": "python",
+      "name": "Python",
+      "kind": "language",
+      "aliases": [
+        "py"
+      ]
+    },
+    {
+      "slug": "sql",
+      "name": "SQL",
+      "kind": "language",
+      "aliases": []
+    },
+    {
+      "slug": "html",
+      "name": "HTML",
+      "kind": "language",
+      "aliases": [
+        "html5"
+      ]
+    },
+    {
+      "slug": "css",
+      "name": "CSS",
+      "kind": "language",
+      "aliases": []
+    },
+    {
+      "slug": "spring-boot",
+      "name": "Spring Boot",
+      "kind": "framework",
+      "aliases": [
+        "spring",
+        "spring mvc",
+        "springboot",
+        "spring boot 3",
+        "spring boot 4"
+      ]
+    },
+    {
+      "slug": "spring-security",
+      "name": "Spring Security",
+      "kind": "framework",
+      "aliases": []
+    },
+    {
+      "slug": "spring-ai",
+      "name": "Spring AI",
+      "kind": "framework",
+      "aliases": []
+    },
+    {
+      "slug": "hibernate",
+      "name": "Hibernate",
+      "kind": "framework",
+      "aliases": [
+        "jpa",
+        "orm"
+      ]
+    },
+    {
+      "slug": "react",
+      "name": "React",
+      "kind": "framework",
+      "aliases": [
+        "reactjs",
+        "hooks"
+      ]
+    },
+    {
+      "slug": "nextjs",
+      "name": "Next.js",
+      "kind": "framework",
+      "aliases": [
+        "next.js",
+        "next js"
+      ]
+    },
+    {
+      "slug": "flutter",
+      "name": "Flutter",
+      "kind": "framework",
+      "aliases": []
+    },
+    {
+      "slug": "android",
+      "name": "Android",
+      "kind": "framework",
+      "aliases": [
+        "jetpack compose"
+      ]
+    },
+    {
+      "slug": "tailwind",
+      "name": "Tailwind CSS",
+      "kind": "framework",
+      "aliases": [
+        "tailwindcss"
+      ]
+    },
+    {
+      "slug": "langgraph",
+      "name": "LangGraph",
+      "kind": "framework",
+      "aliases": [
+        "langchain"
+      ]
+    },
+    {
+      "slug": "postgresql",
+      "name": "PostgreSQL",
+      "kind": "data",
+      "aliases": [
+        "postgres",
+        "pg",
+        "rds",
+        "aurora"
+      ]
+    },
+    {
+      "slug": "pgvector",
+      "name": "pgvector",
+      "kind": "data",
+      "aliases": [
+        "vector database",
+        "vector db",
+        "embeddings"
+      ]
+    },
+    {
+      "slug": "redis",
+      "name": "Redis",
+      "kind": "data",
+      "aliases": [
+        "valkey",
+        "elasticache",
+        "cache"
+      ]
+    },
+    {
+      "slug": "sqlite",
+      "name": "SQLite",
+      "kind": "data",
+      "aliases": [
+        "room"
+      ]
+    },
+    {
+      "slug": "kafka",
+      "name": "Apache Kafka",
+      "kind": "data",
+      "aliases": [
+        "msk",
+        "event streaming",
+        "kafka"
+      ]
+    },
+    {
+      "slug": "docker",
+      "name": "Docker",
+      "kind": "platform",
+      "aliases": [
+        "containers",
+        "dockerfile",
+        "docker compose"
+      ]
+    },
+    {
+      "slug": "kubernetes",
+      "name": "Kubernetes",
+      "kind": "platform",
+      "aliases": [
+        "k8s",
+        "eks",
+        "gke",
+        "aks",
+        "helm"
+      ]
+    },
+    {
+      "slug": "terraform",
+      "name": "Terraform",
+      "kind": "platform",
+      "aliases": [
+        "opentofu",
+        "iac"
+      ]
+    },
+    {
+      "slug": "aws",
+      "name": "AWS",
+      "kind": "platform",
+      "aliases": [
+        "amazon web services",
+        "ec2",
+        "lambda",
+        "s3",
+        "ecs",
+        "amazon"
+      ]
+    },
+    {
+      "slug": "github-actions",
+      "name": "GitHub Actions",
+      "kind": "platform",
+      "aliases": [
+        "ci",
+        "cd",
+        "ci/cd",
+        "pipeline"
+      ]
+    },
+    {
+      "slug": "git",
+      "name": "Git",
+      "kind": "platform",
+      "aliases": [
+        "github"
+      ]
+    },
+    {
+      "slug": "opentelemetry",
+      "name": "OpenTelemetry",
+      "kind": "tool",
+      "aliases": [
+        "otel",
+        "tracing"
+      ]
+    },
+    {
+      "slug": "prometheus",
+      "name": "Prometheus",
+      "kind": "tool",
+      "aliases": [
+        "metrics"
+      ]
+    },
+    {
+      "slug": "grafana",
+      "name": "Grafana",
+      "kind": "tool",
+      "aliases": [
+        "dashboards"
+      ]
+    },
+    {
+      "slug": "junit",
+      "name": "JUnit",
+      "kind": "tool",
+      "aliases": [
+        "mockito"
+      ]
+    },
+    {
+      "slug": "testcontainers",
+      "name": "Testcontainers",
+      "kind": "tool",
+      "aliases": []
+    },
+    {
+      "slug": "resilience4j",
+      "name": "Resilience4j",
+      "kind": "tool",
+      "aliases": []
+    },
+    {
+      "slug": "playwright",
+      "name": "Playwright",
+      "kind": "tool",
+      "aliases": [
+        "e2e"
+      ]
+    },
+    {
+      "slug": "vitest",
+      "name": "Vitest",
+      "kind": "tool",
+      "aliases": [
+        "jest"
+      ]
+    },
+    {
+      "slug": "llm",
+      "name": "LLMs",
+      "kind": "ai",
+      "aliases": [
+        "openai",
+        "claude",
+        "gpt",
+        "gemini",
+        "ai",
+        "genai",
+        "generative ai",
+        "language model",
+        "llm",
+        "chatbot"
+      ]
+    },
+    {
+      "slug": "mcp",
+      "name": "MCP",
+      "kind": "ai",
+      "aliases": [
+        "model context protocol"
+      ]
+    },
+    {
+      "slug": "fhir",
+      "name": "HL7 FHIR",
+      "kind": "standard",
+      "aliases": [
+        "hl7",
+        "ehr",
+        "emr",
+        "fhir"
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "slug": "fintech",
+      "name": "FinTech",
+      "description": "Ledgers, payments, investments and audit, where an error costs money.",
+      "aliases": [
+        "financial",
+        "finance",
+        "bank",
+        "banking",
+        "payments",
+        "wallet",
+        "upi",
+        "lending",
+        "insurance",
+        "trading",
+        "mutual fund",
+        "investment"
+      ]
+    },
+    {
+      "slug": "ecommerce",
+      "name": "E-commerce",
+      "description": "Stock, pricing, checkout, orders and returns under load.",
+      "aliases": [
+        "e-commerce",
+        "shop",
+        "store",
+        "retail",
+        "cart",
+        "checkout",
+        "marketplace",
+        "inventory"
+      ]
+    },
+    {
+      "slug": "logistics",
+      "name": "Delivery and logistics",
+      "description": "Parcels, scans, dispatch, proof of delivery and cash.",
+      "aliases": [
+        "delivery",
+        "courier",
+        "shipping",
+        "parcel",
+        "fleet",
+        "rider"
+      ]
+    },
+    {
+      "slug": "healthcare",
+      "name": "Healthcare",
+      "description": "Patient data, interoperability, consent and audit.",
+      "aliases": [
+        "health",
+        "medical",
+        "hospital",
+        "patient",
+        "clinic",
+        "pharmacy"
+      ]
+    },
+    {
+      "slug": "social",
+      "name": "Social and content",
+      "description": "Feeds, fan-out, graphs and moderation.",
+      "aliases": [
+        "social media",
+        "feed",
+        "chat",
+        "messaging app",
+        "community",
+        "content platform",
+        "posts"
+      ]
+    },
+    {
+      "slug": "saas",
+      "name": "SaaS",
+      "description": "Tenants, isolation, plans, limits and offboarding.",
+      "aliases": [
+        "multi-tenant",
+        "multitenant",
+        "tenant",
+        "b2b",
+        "subscription",
+        "multi tenancy"
+      ]
+    }
+  ]
+}

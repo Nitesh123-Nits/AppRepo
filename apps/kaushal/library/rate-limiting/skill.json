@@ -1,0 +1,45 @@
+{
+  "slug": "rate-limiting",
+  "title": "Rate Limiting",
+  "summary": "Pick an algorithm, a key and a failure mode, and tell clients clearly when to come back.",
+  "level": "intermediate",
+  "categories": [
+    "backend/security",
+    "backend/performance"
+  ],
+  "technologies": [
+    "redis",
+    "java"
+  ],
+  "domains": [],
+  "tags": [
+    "rate-limiting",
+    "token-bucket",
+    "throttling",
+    "quota",
+    "abuse-prevention",
+    "http-429"
+  ],
+  "related": [
+    "secure-api",
+    "redis-caching",
+    "resilience-patterns",
+    "multi-tenant-saas"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": true,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

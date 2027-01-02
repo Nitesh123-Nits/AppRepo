@@ -1,0 +1,48 @@
+{
+  "slug": "spring-data-jpa",
+  "title": "Spring Data JPA and Hibernate",
+  "summary": "Entity mapping, fetching, transactions and locking without N+1 queries, lost updates or surprise SQL.",
+  "level": "advanced",
+  "categories": [
+    "java-spring/spring",
+    "data/relational"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "hibernate",
+    "postgresql"
+  ],
+  "domains": [],
+  "tags": [
+    "jpa",
+    "hibernate",
+    "n-plus-one",
+    "transactions",
+    "locking",
+    "entities",
+    "fetch-join"
+  ],
+  "related": [
+    "postgresql-engineering",
+    "spring-boot-architecture",
+    "database-migrations",
+    "spring-boot-testing"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

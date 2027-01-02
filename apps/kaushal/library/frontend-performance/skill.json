@@ -1,0 +1,47 @@
+{
+  "slug": "frontend-performance",
+  "title": "Frontend Performance and Core Web Vitals",
+  "summary": "Find the real bottleneck for LCP, INP and CLS on a mid-range phone, fix it, and keep it fixed with budgets.",
+  "level": "advanced",
+  "categories": [
+    "frontend/quality"
+  ],
+  "technologies": [
+    "javascript",
+    "react",
+    "html",
+    "css"
+  ],
+  "domains": [],
+  "tags": [
+    "core-web-vitals",
+    "lcp",
+    "inp",
+    "cls",
+    "bundle-size",
+    "images",
+    "lazy-loading",
+    "seo"
+  ],
+  "related": [
+    "nextjs-app-router",
+    "react-architecture",
+    "frontend-state-management"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}

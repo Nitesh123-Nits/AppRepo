@@ -1,0 +1,49 @@
+{
+  "slug": "spring-observability",
+  "title": "Spring Boot Observability",
+  "summary": "Metrics, traces and alerts that answer \"is it broken, where and since when?\", without exploding label counts.",
+  "level": "intermediate",
+  "categories": [
+    "java-spring/spring",
+    "cloud-devops/observability",
+    "backend/operations"
+  ],
+  "technologies": [
+    "java",
+    "spring-boot",
+    "opentelemetry",
+    "prometheus",
+    "grafana"
+  ],
+  "domains": [],
+  "tags": [
+    "metrics",
+    "tracing",
+    "micrometer",
+    "actuator",
+    "slo",
+    "alerting",
+    "monitoring"
+  ],
+  "related": [
+    "structured-logging",
+    "resilience-patterns",
+    "kubernetes-workloads"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "securityFocused": false,
+  "editorsPick": false,
+  "maintainer": "nitesh-kumar-sah",
+  "license": "MIT",
+  "format": "standard",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-02",
+      "changes": [
+        "First release."
+      ]
+    }
+  ]
+}
