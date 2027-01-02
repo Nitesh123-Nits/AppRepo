@@ -1,0 +1,304 @@
+# Bias scenarios: three per bias, rising in difficulty
+== bia-conf-1 | confirmation | 1 | The new hire
+You had doubts about a new colleague. This week you noted two mistakes she made. What would correct for confirmation bias?
+O: Look for evidence against your first impression.
+- Watch her more closely next week for further mistakes :: This gathers more of the same kind of evidence.
++ List what she did well this week with equal care :: You noticed mistakes because you expected them. Now look for what would prove you wrong.
+- Ask a friend who shares your doubts about her :: This adds agreement, not information.
+A: Write down what you would expect to see if you were wrong. Then go and look for that.
+U: First impressions of people, tools and ideas.
+== bia-conf-2 | confirmation | 2 | The search box
+You suspect that coffee is bad for you. Which search is least likely to mislead you?
+O: Phrase questions neutrally.
+- "why coffee is bad for health" :: This asks for one side only.
+- "proof that coffee harms the heart" :: "Proof" and "harms" build in the answer.
++ "coffee health effects evidence review" :: Neutral words, and it asks for a summary of evidence.
+- "coffee is fine, myths exposed" :: This is the same bias in the other direction.
+A: Search for the question, not for the answer you expect.
+U: Every search engine and every AI prompt.
+== bia-conf-3 | confirmation | 4 | The team's theory
+Your team believes that a memory leak causes the crashes. You have one day. Which plan resists confirmation bias best?
+O: Design work that could overturn your favourite theory.
+- Collect more crash reports that mention memory :: You would find them whether or not the theory is right.
+- Ask each person to describe how the leak could happen :: This makes the story richer, not better tested.
++ Look for a crash where memory was normal :: A single clear case would break or limit the theory. Failing to find one after an honest search means something.
+- Fix the leak first and see whether anyone complains :: It may help, but silence afterwards is weak evidence.
+A: Ask "what would I see if this were false?" and spend your limited time there first.
+U: Incident response and strategy reviews.
+== bia-anch-1 | anchoring | 1 | The first price
+A seller asks ₹8,000 for a used bicycle. You planned to pay about ₹4,000, but you now offer ₹6,500. What happened?
+O: Notice a first number pulling your estimate.
++ The first price became your reference point :: Your offer moved towards ₹8,000 although you learned nothing about the bicycle.
+- You discovered that the bicycle is worth more :: No new information about its value was given.
+- You were being generous towards the seller :: Perhaps, but the jump follows the number you heard.
+A: Write down your own figure before you hear theirs, and return to it.
+U: Negotiation, estimates and salary talks.
+== bia-anch-2 | anchoring | 2 | Planning estimate
+In a meeting, the most senior engineer says "about two weeks". The other estimates are then ten to fifteen days. How could you get better information?
+O: Collect estimates before anyone is anchored.
+- Ask the senior engineer to explain the estimate first :: This strengthens the anchor.
++ Have everyone write an estimate before anyone speaks :: Independent estimates show the real spread, and the disagreement is where you learn.
+- Take the average of the figures that were given :: These are already pulled towards two weeks.
+- Ask whether anybody disagrees with two weeks :: People adjust from the anchor, and few object openly.
+A: Independence first, discussion second.
+U: Planning poker, hiring panels and forecasts.
+== bia-anch-3 | anchoring | 3 | Last year's budget
+Each year the budget starts from last year's figure, plus or minus 5%. What is the risk, and what helps?
+O: See an anchor that is built into a process.
+- The figure may be out of date; adjust by 10% instead :: A larger step still starts from the same anchor.
++ Old choices are never questioned; rebuild some areas from zero :: Starting from need shows what last year's number was hiding. Doing it for a few areas each year keeps the cost reasonable.
+- Teams may ask for too much; reject every increase :: This keeps the anchor and freezes it.
+A: Ask: "if we had no figure from last year, what would we choose?"
+U: Budgets, timetables and roles that exist because they always have.
+== bia-avail-1 | availability | 1 | After the news
+After seeing reports of a plane crash, Anil decides to drive 800 km instead of flying. What influenced him?
+O: Separate how vivid something is from how likely it is.
+- Careful comparison of accident rates :: Per kilometre, driving is considerably riskier than a scheduled flight.
++ How easily a crash comes to mind :: A vivid recent event feels frequent.
+- His knowledge of the route by car :: Nothing in the story mentions this.
+A: Ask "how often does it happen?" and not "how easily can I picture it?"
+U: News, security fears and after any dramatic event.
+== bia-avail-2 | availability | 2 | The last incident
+After an outage caused by an expired certificate, a team spends a month on certificates. Their records show that 60% of outages come from bad deployments. What should guide the work?
+O: Use the record instead of the latest memory.
+- The certificate problem, since it is the most recent :: Recent is not the same as frequent.
++ The record of causes, with certificates fixed cheaply :: Close the known hole quickly, then work where most of the harm comes from.
+- Whatever the team feels is the most urgent now :: That feeling is shaped by the last incident.
+- Neither, since every outage is different :: The record shows a pattern.
+A: Before you react to the latest case, look at the whole list.
+U: Planning reliability work, safety and customer complaints.
+== bia-avail-3 | availability | 3 | Who does more?
+Two flatmates each say they do about 70% of the housework. Neither is lying. What is the best explanation?
+O: Recognise that your own effort is easier to remember.
+- One of them must be lazy and will not admit it :: This assumes blame where memory is enough to explain it.
++ Each remembers their own work more easily :: You see all of your own effort and only some of theirs. Studies of couples and teams find the same overclaiming.
+- They define housework in completely different ways :: Possible in part, but the pattern appears even with a shared list.
+A: When shares add up to more than 100%, list the work that others did before you argue.
+U: Team credit, co-authorship and home life.
+== bia-surv-1 | survivorship | 1 | The dropouts
+"Several famous billionaires left college, so leaving college helps you succeed." What is missing?
+O: Ask about the cases you cannot see.
+- The names of the billionaires' colleges :: This adds detail without testing the claim.
++ The dropouts who did not become rich :: Those who failed are not interviewed. Without them, you cannot work out the odds.
+- The subjects that they were studying :: This is a minor detail.
+A: For every visible winner, ask how many did the same thing and lost.
+U: Business books and success stories.
+== bia-surv-2 | survivorship | 2 | The returning planes
+In wartime, returning bombers showed bullet holes mostly in the wings and body, and few in the engines. Where should armour be added?
+O: Let missing data change the conclusion.
+- On the wings and the body, where the holes are :: Planes hit there came back. Those hits were survivable.
++ On the engines, where there are few holes :: Planes hit in the engines did not return to be counted. This was the reasoning of the statistician Abraham Wald.
+- Evenly over the entire plane, to be safe :: Armour is heavy. The evidence points to a better use of it.
+A: Ask what had to happen for this data to reach you.
+U: Analysing active users, surviving firms and completed surveys.
+== bia-surv-3 | survivorship | 4 | The fund's record
+An investment company shows that its ten current funds have all beaten the market over ten years. What is the sharpest question?
+O: Detect a track record made by deletion.
+- "What fees do these ten funds charge?" :: This matters to you, but it does not test the record.
+- "Will the next ten years be the same?" :: No one can answer that.
++ "How many funds did you close or merge in that time?" :: If thirty were started and the twenty weakest were closed, the record of the remaining ten shows selection, not skill.
+- "Who manages each of these ten funds?" :: This does not reveal what was removed.
+A: Ask for the list as it was at the start, not the list as it is now.
+U: Track records, case studies and "our customers grow 3×".
+== bia-dunn-1 | dunning | 1 | Two weeks of chess
+After two weeks of chess, Leela is sure she understands it well. A year later she says she knows very little. What changed most?
+O: See that judging skill takes skill.
+- She became worse at the game with time :: Nothing suggests that.
++ She learned enough to see what she did not know :: Beginners often lack the knowledge needed to notice their own gaps.
+- She lost her confidence because of her defeats :: Possible, but her view also became more accurate.
+A: When something looks simple, ask an expert what beginners usually miss.
+U: New jobs, new programming languages and public debates.
+== bia-dunn-2 | dunning | 3 | What the research shows
+Which statement about the Dunning-Kruger effect is the most careful?
+O: Apply critical thinking to a popular idea about thinking.
+- Stupid people believe that they are geniuses :: This is an insult, not the finding. Low scorers rated themselves about average or a little above, not at the top.
+- Confidence always means that a person is ignorant :: Skilled people are often rightly confident.
++ People who score low often overrate themselves, and how much is debated :: The pattern has been observed many times, but researchers argue about how much is a statistical effect.
+- It has been proven false and should be ignored :: The debate concerns its size and cause.
+A: Hold ideas about bias to the same standard as all others.
+U: Using psychology without turning it into name-calling.
+== bia-dunn-3 | dunning | 2 | The confident estimate
+A developer who has never worked with payments says that adding them will be "simple, two days". What is the most useful response?
+O: Test confidence with specifics.
+- "You have no idea what you are talking about." :: This attacks the person and ends the conversation.
+- "Great, two days it is. Please start tomorrow." :: This accepts confidence as if it were evidence.
++ "Walk me through refunds and failed payments." :: Concrete questions let him find the gaps himself, and you learn whether the estimate holds.
+A: Ask for the steps, the edge cases and what could go wrong. Real knowledge has details.
+U: Estimates, interviews and your own plans.
+== bia-sunk-1 | sunk-cost | 1 | The dull film
+You are 40 minutes into a film that you dislike. You stay because you paid for the ticket. What should decide it?
+O: Ignore costs you cannot recover.
+- The price, since you should get your money's worth :: The money is gone whether you stay or leave.
++ Whether the next hour is better spent here or elsewhere :: Only what is still ahead can be changed.
+- How much you have already sat through :: Those 40 minutes are gone too.
+A: Ask: "if I had been given this ticket for free just now, would I stay?"
+U: Books, courses, queues and subscriptions.
+== bia-sunk-2 | sunk-cost | 2 | The failing project
+A project has used ₹80 lakh. Finishing needs ₹40 lakh more and is now expected to bring in ₹25 lakh. A manager says: "We can't waste the 80 lakh." What is the right comparison?
+O: Compare only future costs with future benefits.
+- ₹120 lakh spent against ₹25 lakh earned :: This includes the ₹80 lakh, which is spent in both cases.
+- ₹80 lakh lost against ₹40 lakh more to spend :: This compares a past cost with a future one.
++ ₹40 lakh to spend against ₹25 lakh to gain :: From today, continuing loses ₹15 lakh. Stopping loses nothing further.
+A: Draw a line at today. Count only what happens after it.
+U: Projects, investments and relationships with suppliers.
+== bia-sunk-3 | sunk-cost | 4 | When persisting is right
+You have spent two years on a degree with one year left. You no longer love the subject. Which argument for finishing is not sunk-cost reasoning?
+O: Separate sunk cost from low remaining cost.
+- "I have already given it two whole years." :: This counts only the past.
+- "Leaving now would make those years a waste." :: The years are spent in both cases.
++ "One more year gets me a qualification I will use." :: This compares a future cost with a future benefit. Past work matters only because it made the remaining cost small.
+- "My parents have paid such a lot for it already." :: The money is spent. Their feelings may matter, but that is a different reason.
+A: Past effort counts only through what it changes about the future: less left to do, skills gained, options opened.
+U: Knowing when to quit and when not to.
+== bia-halo-1 | halo | 1 | The well-dressed candidate
+A candidate is charming and well dressed. The interviewer rates his technical skill highly before asking a technical question. What is happening?
+O: Notice one trait colouring another.
++ A good impression has spread to an unrelated trait :: Charm tells you about charm. Technical skill has not yet been tested.
+- The interviewer is correctly reading confidence :: Confidence is not technical skill either.
+- The interviewer is comparing him with weaker people :: No other candidate is mentioned.
+A: Score each quality separately, with evidence for each.
+U: Interviews, teaching and brand loyalty.
+== bia-halo-2 | halo | 2 | The admired company
+A company with soaring profits is praised for its bold leader and open culture. Two years later profits fall, and the same leader is called reckless and the culture chaotic. What does this suggest?
+O: See results colouring descriptions.
+- The leader changed completely in two years :: Possible, but the descriptions changed along with the profits.
++ Judgements of culture were borrowed from the results :: When results are good, everything looks like a cause of success.
+- Good culture is what caused the later decline :: There is no evidence of that.
+- Journalists were paid to change their opinion :: No such assumption is needed.
+A: Ask for descriptions that were written before the results were known.
+U: Business case studies and team reviews.
+== bia-halo-3 | halo | 3 | Designing a fair review
+Which process best reduces the halo effect when marking 30 essays with 4 questions each?
+O: Change a process instead of relying on willpower.
+- Read each student's whole paper and then give a total mark :: A strong first answer will lift the rest.
+- Remind yourself to be fair before every paper :: Knowing about a bias does little to stop it.
++ Mark question 1 for all students, then question 2, without names :: Each answer is judged apart from that student's other answers and from who they are.
+- Mark the best students first to set the standard :: This brings in reputation from the start.
+A: Hide what should not count, and judge one thing at a time.
+U: Recruitment, performance reviews and grading.
+== bia-hind-1 | hindsight | 1 | Knew it all along
+After a team loses, Vikram says: "It was obvious that they would lose." Before the match he had said that it could go either way. What is this?
+O: Catch memory being rewritten by an outcome.
+- Good analysis that he forgot to mention :: He did mention his view, and it was different.
++ Hindsight bias: the result now feels predictable :: Once we know the outcome, we recall our earlier view as closer to it.
+- Loss aversion, since he dislikes losing :: This is about what he remembers, not about what he risked.
+A: Write predictions down with a date. Paper does not rewrite itself.
+U: Sport, markets and "I told you so".
+== bia-hind-2 | hindsight | 3 | The blame meeting
+After an outage, someone says: "The warning was right there in the logs. How could they miss it?" What is the fairest next question?
+O: Judge a decision by what could be known at the time.
+- "Who was on duty when it appeared?" :: This moves to blame before understanding.
++ "How many similar warnings appeared that day?" :: If there were 4,000, this one stood out only after the event.
+- "Why don't we punish missed warnings?" :: This assumes that it was reasonable to spot it.
+- "Was the warning written in clear language?" :: Helpful, but it still looks only at the one warning we now know mattered.
+A: Rebuild the view from before the event: what else were they seeing?
+U: Blameless reviews, medicine and judging leaders.
+== bia-hind-3 | hindsight | 2 | A good decision that failed
+You choose a surgery with a 95% success rate over one with 70%. It fails. Was the decision bad?
+O: Separate the quality of a decision from its result.
+- Yes, because the result was bad :: This judges a decision by luck.
++ No, as it was the better choice on what was known :: One in twenty fails. A good process sometimes ends badly.
+- It can't be judged, as nobody can know the future :: We can judge whether the better odds were chosen.
+A: Ask "given what was known, would I want others to choose the same way?"
+U: Reviewing your own decisions honestly.
+== bia-fram-1 | framing | 1 | Two labels
+Yoghurt A is "95% fat-free". Yoghurt B "contains 5% fat". Most people prefer A. Why?
+O: See the same fact in two frames.
+- A has less fat than B does :: They have exactly the same amount.
++ The same fact sounds better as a gain :: One label points to what is absent, the other to what is present.
+- A is probably made by a better company :: Nothing says so.
+A: Turn every percentage around: 95% without is 5% with.
+U: Food labels, medical choices and performance figures.
+== bia-fram-2 | framing | 2 | Saving lives
+600 people are at risk. Plan A: "200 will be saved." Plan B: "400 will die." How do the two plans compare?
+O: Translate options into the same frame.
+- Plan A is better, since it saves people :: Both plans save exactly 200.
+- Plan B is worse, since more people will die :: Under plan A, 400 also die.
++ They are the same outcome described differently :: 600 − 200 = 400. In Tversky and Kahneman's research, this change of wording shifted people's choices.
+A: Write every option in one format: how many live and how many die.
+U: Policy, medicine and presenting options to a manager.
+== bia-fram-3 | framing | 4 | Framing a decision for others
+You must present a risky migration to directors. Which wording is the most honest?
+O: Frame a choice without steering it.
+- "There is a 90% chance that this goes smoothly." :: True, but it hides the other side.
+- "There is a 10% chance of a serious outage." :: Also true, and it hides the other side too.
++ "In 10 such migrations, about 9 go smoothly and 1 causes an outage." :: Both frames appear together, as counts that are easy to picture.
+- "Most experts would be comfortable with this risk." :: This replaces the numbers with social pressure.
+A: Give both sides of the number, and say what each outcome would mean.
+U: Reports, proposals and advice you give to friends.
+== bia-over-1 | overconfidence | 1 | Nine out of ten
+People are asked for ranges that they are 90% sure contain the right answer to ten questions. Typically, about how many ranges contain it?
+O: Know how wide your uncertainty should be.
+- About nine, as they were 90% sure :: That would be perfect calibration, and it is rare.
++ About half or fewer :: Most people give ranges that are far too narrow.
+- All ten, as people prefer to be safe :: People tend to do the opposite.
+A: When you give a range, make it wider and ask what would surprise you.
+U: Estimates, forecasts and exam preparation.
+== bia-over-2 | overconfidence | 2 | The two-week project
+Your last five "two-week" projects took 3, 4, 3, 5 and 4 weeks. The next one looks simple. What is the best forecast?
+O: Use the outside view.
+- Two weeks, since this one really is simple :: The others also looked simple at the start.
++ About four weeks, based on similar projects :: Your own record is better evidence than today's feeling.
+- Two weeks with a promise to work harder :: Effort was not what the earlier forecasts lacked.
+- It cannot be forecast until the work begins :: You have five useful data points.
+A: Start from how long similar things took. Then adjust a little for what is truly different.
+U: Planning, moving house and learning goals.
+== bia-over-3 | overconfidence | 3 | The premortem
+Everyone in the room feels confident about a launch. Which single exercise is most likely to reveal hidden risks?
+O: Use a technique that makes doubt acceptable.
+- Ask whether anyone has any concerns :: In a confident room, few people want to be the one.
++ Imagine that it has failed, and have each person write why :: This is a premortem. It makes finding problems the task, and not an act of disloyalty.
+- Ask the most experienced person for a final opinion :: This adds one more confident voice and an anchor.
+- Take a vote on whether to go ahead :: A vote records confidence. It does not test it.
+A: Assume that it failed. Explain why. Then fix the most likely cause.
+U: Launches, weddings, exams and travel.
+== bia-loss-1 | loss-aversion | 1 | The coin toss
+You are offered a fair coin toss: heads you win ₹1,500, tails you lose ₹1,000. You can afford either, but it feels bad. What explains the feeling?
+O: Recognise that losses weigh more than gains.
+- The bet is unfair to you :: On average you gain ₹250 a toss.
++ Losing ₹1,000 feels bigger than winning ₹1,500 :: Losses are often felt more strongly than equal gains.
+- You cannot calculate the odds :: The odds are simple and were given.
+A: Ask how you would feel about making this choice fifty times. Refusing once can still be wise if you could not afford to lose.
+U: Small, repeated decisions where caution quietly costs you.
+== bia-loss-2 | loss-aversion | 2 | The losing share
+An investor sells shares that have risen and keeps those that have fallen, "until they get back to what I paid". What is the better question?
+O: Remove the purchase price from the decision.
+- "When will the price return to what I paid?" :: The share does not know what you paid.
++ "Would I buy this share today at this price?" :: If not, holding it is a choice made only to avoid admitting a loss.
+- "Which of my shares has fallen by the most?" :: The size of a past fall does not predict the future.
+A: Your purchase price is a fact about you, not about the investment.
+U: Investments, unused equipment and unsold houses.
+== bia-loss-3 | loss-aversion | 3 | The comfortable job
+Meera would not apply for her current job if she did not have it. Yet she will not leave, "because I might lose what I have". Which method helps most?
+O: Use a reversal test.
+- List everything that she could lose by leaving :: This feeds the bias. She is doing it already.
+- Leave at once, to overcome the fear :: This swaps one untested choice for another.
++ Ask whether she would swap the other job for this one :: If she held the other job and would not move to this one, it is the fear of losing and not the merits that keeps her here.
+- Wait until the decision starts to feel easier :: The feeling may never change, and waiting has a price.
+A: Imagine that you already have the alternative. Would you pay to switch back?
+U: Jobs, suppliers, homes and old tools.
+== bia-attr-1 | attribution | 1 | The late colleague
+When Kiran is late, you think he is careless. When you are late, it is the traffic. What is the pattern?
+O: Notice a double standard in explanations.
++ You blame his character but your own circumstances :: You can see your own traffic. You cannot see his.
+- You are more honest about yourself than he is :: This is the same bias speaking.
+- He really is careless, and you really are unlucky :: Possible, but you have not checked either.
+A: Before you judge someone's character, name two situations that could explain the act.
+U: Driving, teamwork and family life.
+== bia-attr-2 | attribution | 2 | The rude email
+A usually friendly client sends a curt two-word reply. What is the best first step?
+O: Prefer a situational explanation until you know more.
+- Reply just as curtly to protect your position :: This acts on a guess about intent.
+- Tell your team that the client is difficult :: This turns one message into a character trait.
++ Assume that there is a reason, and check on the next call :: Two words written on a phone between meetings look the same as anger.
+A: One act is weak evidence of character, especially when it is out of pattern.
+U: Email, chat and anything with no tone of voice.
+== bia-attr-3 | attribution | 4 | The careless operators
+A control panel has had nine errors from six different operators in a year. Management wants to retrain "careless staff". What does the evidence suggest?
+O: Tell a person problem from a system problem.
+- Six careless people were hired by chance :: Possible, but it is the less likely explanation.
++ The panel probably invites the error :: When different people make the same mistake, look for what they share.
+- Training should be made longer for everyone :: It may help a little, but it leaves the cause in place.
+- Errors are normal, and nothing needs to change :: Nine errors with a common pattern can be reduced.
+A: Ask: "would a careful person, in this situation, make the same error?"
+U: Safety, user interfaces and repeated bugs.

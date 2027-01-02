@@ -1,0 +1,160 @@
+# Creative prompts: id | sub | level | title ; text ; lens = directions to push ; target = number of ideas
+== cre-use-1 | uses | 1 | The umbrella
+text: List as many uses as you can for an old umbrella. Keeping off rain does not count.
+lens: Use only the metal ribs
+lens: Use it upside down
+lens: Use it at a tenth or ten times its size
+lens: Use it for an animal
+target: 8
+== cre-use-2 | uses | 2 | A thousand paper cups
+text: You have 1,000 clean paper cups left over from an event. What could you do with them, apart from drinking?
+lens: Use all of them in one thing
+lens: Cut, fold or unroll them
+lens: Use them to teach something
+lens: Use them for sound or light
+target: 8
+== cre-use-3 | uses | 3 | The empty hour
+text: A school hall stands empty from 6 to 8 each evening. List uses that would serve people who never enter a school now.
+lens: People who work at night
+lens: People who are alone
+lens: Uses that earn money
+lens: Uses that need no staff
+target: 7
+== cre-wha-1 | what-if | 1 | No more mirrors
+text: What if all mirrors and cameras stopped working tomorrow? List the consequences.
+lens: Jobs that change
+lens: Safety
+lens: How people treat each other
+lens: Something that improves
+target: 8
+== cre-wha-2 | what-if | 2 | Sleep becomes optional
+text: What if people needed only one hour of sleep? Think of effects on cities, families, work and nature.
+lens: Who gains and who loses
+lens: What would become scarce
+lens: The second-order effect of your best idea
+lens: What nobody would expect
+target: 8
+== cre-wha-3 | what-if | 4 | Every lie turns blue
+text: What if spoken lies became visible as a blue glow? Follow the effects for a day, a year and a century.
+lens: Courts and contracts
+lens: Kindness and white lies
+lens: How people would get round it
+lens: What counts as a lie
+target: 8
+== cre-rev-1 | reverse | 1 | The worst restaurant
+text: Design the worst possible restaurant. Then turn each bad idea into a good one.
+lens: Arrival
+lens: The menu
+lens: Waiting
+lens: Paying
+target: 6
+== cre-rev-2 | reverse | 2 | How to lose every customer
+text: How could an online shop make sure that no one ever comes back? List the ways, then reverse each one into an improvement.
+lens: Searching
+lens: Delivery
+lens: Returns
+lens: The week after the purchase
+target: 7
+== cre-rev-3 | reverse | 3 | Make the meeting last for ever
+text: You want your weekly meeting never to reach a decision. What rules would you introduce? Which of them already exist?
+lens: Who is invited
+lens: What is prepared
+lens: How people disagree
+lens: What happens afterwards
+target: 7
+== cre-ass-1 | association | 1 | Cloud, ladder, bread
+text: Invent a product, story or service that connects a cloud, a ladder and bread. Find at least three quite different links.
+lens: Connect them by shape
+lens: Connect them by what they do
+lens: Connect them by a person who needs all three
+target: 4
+== cre-ass-2 | association | 2 | The borrowed solution
+text: How would each of these solve a long queue at a clinic: an airport, a beehive, a video game and a restaurant?
+lens: What does it do with waiting time
+lens: How does it decide who goes next
+lens: How does it share information
+target: 6
+== cre-ass-3 | association | 3 | Nature as engineer
+text: Choose a problem you have at home or at work. Find three plants or animals that solve something similar, and borrow from them.
+lens: Something that stores
+lens: Something that protects
+lens: Something that cooperates
+target: 4
+== cre-pat-1 | pattern-break | 1 | A different morning
+text: List ten small ways to break your usual morning. For each one, say what you might notice.
+lens: Change the order
+lens: Remove something
+lens: Do it as a guest would
+target: 8
+== cre-pat-2 | pattern-break | 2 | The nine dots rule
+text: Name rules that you follow at work or in study that nobody ever set. What would happen if you broke each one?
+lens: Rules about time
+lens: Rules about who may speak
+lens: Rules about how finished something must be
+target: 6
+== cre-pat-3 | pattern-break | 4 | Delete the main feature
+text: Take an app you use daily and remove its most important feature. What could it become?
+lens: Who would still want it
+lens: What was hidden behind that feature
+lens: What it could charge for
+target: 5
+== cre-con-1 | constraint | 1 | Dinner from five
+text: Plan a memorable dinner for six with only five ingredients, one pot and no electricity.
+lens: Make the limit part of the event
+lens: Involve the guests
+lens: Borrow from the past
+target: 4
+== cre-con-2 | constraint | 2 | Teach without words
+text: How would you teach a stranger to tie a shoelace without speaking, writing or showing your own shoe?
+lens: Use objects
+lens: Use sound
+lens: Use their own hands
+target: 5
+== cre-con-3 | constraint | 3 | One hundred rupees
+text: You have ₹100 and one week to improve a stranger's day, every day. What do you do?
+lens: Spend nothing at all
+lens: Spend it all on the first day
+lens: Get others to join in
+target: 6
+== cre-mul-1 | multi | 1 | Lost keys
+text: You lose your keys often. Find at least seven solutions. Two must not involve any object, and one must be absurd.
+lens: Prevent it
+lens: Make it harmless
+lens: Make it impossible
+lens: Ask why keys exist
+target: 7
+== cre-mul-2 | multi | 2 | The noisy neighbour
+text: Your neighbour plays music at night. Find eight solutions, from the friendliest to the most technical.
+lens: Change the sound
+lens: Change yourself
+lens: Change the agreement
+lens: Make it useful
+target: 8
+== cre-mul-3 | multi | 3 | Food that is thrown away
+text: A canteen throws away 30 kg of food a day. Find solutions at every stage: buying, cooking, serving, eating and afterwards.
+lens: Before cooking
+lens: Portions and choice
+lens: What a game designer would do
+lens: After the plates come back
+target: 8
+== cre-sol-1 | creative-solve | 2 | The silent lift
+text: People complain that the lift is slow. A faster one costs ₹40 lakh. Find ways to solve the complaint without touching its speed.
+lens: Redefine the problem
+lens: Fill the wait
+lens: Reduce the number of trips
+lens: Change expectations
+target: 7
+== cre-sol-2 | creative-solve | 3 | The shy class
+text: In a class of forty, the same five pupils always answer. Find ways to hear all forty without forcing anyone.
+lens: Change how an answer is given
+lens: Change the question
+lens: Change the time available
+lens: Change who is asking
+target: 7
+== cre-sol-3 | creative-solve | 4 | The village without signal
+text: A mountain village has no phone signal and needs to warn people of floods within three minutes. Design several systems.
+lens: Nothing electronic
+lens: Something already used every day
+lens: A system that still works if half of it fails
+lens: A system that people will not ignore after false alarms
+target: 6

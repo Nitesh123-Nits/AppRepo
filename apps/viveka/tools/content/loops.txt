@@ -1,0 +1,46 @@
+# Cause-and-effect maps: link: from > to | + (same direction) or - (opposite) | why ; loop: R or B
+== loop-1 | 1 | Practice and progress | everyday
+text: The more you practise an instrument, the better you play. The better you play, the more you enjoy it, and the more you practise.
+link: Practice > Skill | + | More practice leads to more skill.
+link: Skill > Enjoyment | + | Playing better is more fun.
+link: Enjoyment > Practice | + | Fun makes you pick it up again.
+loop: R
+insight: A reinforcing loop also runs backwards: a break lowers skill, then enjoyment, then practice. Small daily sessions keep it turning the right way.
+== loop-2 | 1 | The full restaurant | business
+text: A popular restaurant gets crowded. Long waits put people off, and the crowd shrinks.
+link: Guests > Waiting time | + | More guests mean a longer wait.
+link: Waiting time > Appeal tonight | - | A longer wait makes it less attractive.
+link: Appeal tonight > Guests | + | Less appeal brings fewer guests.
+loop: B
+insight: The queue sets a limit on its own. Advertising more would only lengthen the wait. Adding tables, or shortening a visit, would move the limit.
+== loop-3 | 2 | Tired coding | technology
+text: A team under pressure takes shortcuts. Shortcuts cause bugs. Bugs take time to fix, and pressure rises.
+link: Pressure > Shortcuts | + | Less time leads to more shortcuts.
+link: Shortcuts > Bugs | + | Shortcuts cause more faults later.
+link: Bugs > Time for new work | - | Fixing takes time away.
+link: Time for new work > Pressure | - | With less time left, pressure rises.
+loop: R
+insight: Two minus signs cancel, so the loop reinforces itself. Count the minus signs: an even number reinforces, an odd number balances.
+== loop-4 | 2 | Price and supply | economics
+text: Onion prices rise. Next season, farmers plant more. The supply grows and the price falls.
+link: Price > Area planted | + | High prices encourage planting.
+link: Area planted > Supply | + | More land gives more onions, one season later.
+link: Supply > Price | - | More onions bring the price down.
+loop: B
+insight: The delay of one season makes this balancing loop swing. Farmers respond to a price that will be gone by the harvest.
+== loop-5 | 3 | Trust in a team | organisation
+text: When a manager trusts the team less, she checks more. More checking leaves people less ownership. With less ownership they take less care, and she trusts them less.
+link: Trust > Checking | - | Less trust leads to more checking.
+link: Checking > Ownership | - | More checking leaves less ownership.
+link: Ownership > Care in work | + | Less ownership, less care.
+link: Care in work > Trust | + | Less care, less trust.
+loop: R
+insight: Everyone behaves sensibly, and together they make things worse. The loop can be turned by checking a little less on a low-risk task.
+== loop-6 | 4 | The city and the car | society
+text: More cars bring more congestion. The city builds roads. Driving becomes faster and more attractive, and people buy more cars.
+link: Cars > Congestion | + | More cars, more jams.
+link: Congestion > New roads | + | Jams create political pressure to build.
+link: New roads > Ease of driving | + | At first, driving gets easier.
+link: Ease of driving > Cars | + | Easy driving attracts more cars.
+loop: R
+insight: The remedy feeds the problem. To change it, weaken the last link: make another way of travelling equally easy.

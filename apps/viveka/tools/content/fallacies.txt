@@ -1,0 +1,16 @@
+Ad hominem | Attacks the person instead of the point. | "You can't talk about budgets, you're always in debt." | Would the point stand if someone else had made it?
+Straw man | Distorts a view to make it easy to attack. | "You want fewer meetings? So you want us never to talk." | Is this what they actually said?
+False dilemma | Presents two options where more exist. | "Either you support this plan or you don't care." | What is the third option?
+Slippery slope | Claims a chain of disasters without evidence for each link. | "Allow one exception and there will be no rules left." | What makes each step follow?
+Circular reasoning | Uses the conclusion as its own reason. | "He is honest because he says so, and he never lies." | How do we know that, apart from this?
+Post hoc | Takes "after" for "because of". | "I wore these socks and we won." | What else changed, and how often does it happen anyway?
+Hasty generalisation | Draws a general rule from too few cases. | "Two rude drivers. This city is so aggressive." | How many cases, and how were they chosen?
+Appeal to popularity | Takes agreement for truth. | "Ten million people can't be wrong." | Did they check, or follow each other?
+Irrelevant authority | Relies on fame or the wrong expertise. | "An Olympic champion recommends this bank." | Is this their field, and do others in it agree?
+Appeal to ignorance | Takes a lack of proof for proof of the opposite. | "Nobody has disproved it, so it must be true." | Has anyone looked properly?
+Appeal to tradition | Takes age for quality. | "We have always done it this way." | Why was it introduced, and does that reason still hold?
+Equivocation | Changes the meaning of a word midway. | "It's only a theory, like my theory about who ate the cake." | Does the word mean the same each time?
+Red herring | Changes the subject. | "Why discuss my delay? Think of all the good work I did last year." | Does this answer the question?
+Whataboutism | Answers criticism with another accusation. | "And what about your mistakes?" | Could both be true?
+Moving the goalposts | Changes the standard once it has been met. | "All right, it works, but does it work on a Sunday?" | What did we agree would count?
+Cherry-picking | Shows only the cases that fit. | "Look at these three great months." | What do all the months show?

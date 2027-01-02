@@ -1,0 +1,179 @@
+== first-principles | First principles thinking | Break a problem down to what must be true, then build up again.
+when: The usual solution is expensive, stuck, or copied without anyone knowing why.
+step: Write down the problem and the usual solution.
+step: List everything you assume about it. Mark each one: a law of nature, a real requirement, or a habit.
+step: Keep only the first two kinds.
+step: Build a solution from those and ignore the usual one.
+step: Compare the two and ask why they differ.
+example: A team runs a weekly two-hour status meeting. What is truly needed? Each person must know what affects them, and blockers must reach someone who can remove them. Neither needs everyone in one room. A short written update and a ten-minute call for blockers meet both needs.
+limits: It is slow. Customs sometimes hold wisdom that nobody wrote down, so find out why a habit exists before you remove it.
+problem: Your city's schools start at 7:30 a.m. and students are exhausted. Everyone says it cannot be changed. Rebuild the timetable from first principles.
+point: Separates real requirements (learning hours, safe travel, parents' work) from habits
+point: Asks why 7:30 was chosen in the first place
+point: Builds at least one option that does not start from today's timetable
+point: Says what the new option would cost, and for whom
+== root-cause | Root cause analysis | Find what allowed a problem to happen, so that it does not come back.
+when: A problem repeats, or a single failure was serious.
+step: Describe what happened with facts, times and places.
+step: Draw a timeline.
+step: For each event, ask what made it possible.
+step: Separate the trigger from the conditions that let it cause harm.
+step: Choose fixes that would have prevented or limited it even if the same mistake were made again.
+example: Orders were charged twice. The trigger was a slow network. The conditions were a retry without any check for duplicates, and no alert on double charges. Fixing the network would help for a while. Rejecting duplicate requests solves it for good.
+limits: Complex failures seldom have one root. Look for several contributing causes, and avoid stopping at "human error".
+problem: A clinic gave three patients the wrong appointment date in one month. Find the likely causes and propose fixes that do not depend on people being more careful.
+point: Asks what the three cases have in common
+point: Separates the trigger from the conditions that allowed it
+point: Considers more than one contributing cause
+point: Proposes a fix that works even when somebody makes the same mistake
+point: Says how you would check that the fix worked
+== five-whys | Five Whys | Ask why repeatedly until you reach something you can change.
+when: A problem is fairly simple and you need a quick route past the obvious answer.
+step: State the problem in one factual sentence.
+step: Ask why it happened. Answer with something you can check.
+step: Ask why of that answer.
+step: Repeat until you reach a process that you can change, usually three to six times.
+step: Read the chain backwards with "therefore" to test it.
+example: The newsletter went out with an error. Why? Nobody checked it. Why? The reviewer was away. Why did that matter? Only one person may approve. Therefore, name a second reviewer. Read backwards: one approver, therefore no check when she is away, therefore the error went out.
+limits: It follows one line. If a "why" has two good answers, follow both.
+problem: You have joined a gym three times and stopped after a few weeks each time. Ask five whys and find something you could change.
+point: Each why follows from the previous answer
+point: Answers describe situations or systems, not "I am lazy"
+point: At least one why has a second possible answer
+point: Ends with something specific that can be changed
+point: Tests the chain backwards
+== mece | MECE framework | Split a problem into parts that do not overlap and leave nothing out.
+when: A problem feels too large, or a list of causes keeps growing at random.
+step: State what you are dividing.
+step: Look for a natural split: a formula, a sequence of steps, or a pair of opposites.
+step: Check for overlaps: could one thing belong in two places?
+step: Check for gaps: can you find an example that fits nowhere?
+step: Divide the most important part again.
+example: Why is the website slow? Total time = time in the browser + time on the network + time on the server. Every possible cause belongs to one of them. Measure the three, then divide only the largest.
+limits: A tidy structure can still be useless. Choose a split that helps you act.
+problem: Your monthly spending has gone up and you do not know why. Build a MECE breakdown that would find the cause.
+point: Starts from a complete split, such as fixed and variable, or price and quantity
+point: No item could sit in two groups
+point: Nothing important is left out
+point: Goes at least two levels deep in the most important part
+point: Says what to measure first
+== pareto | Pareto principle | A few causes often produce most of the effect. Find them first.
+when: There are many small problems and little time.
+step: Choose what to count, such as hours, money or complaints.
+step: Collect real counts for each cause.
+step: Sort from largest to smallest and add up the running share.
+step: Work on the few that make up most of the total.
+step: Count again afterwards, since the order will have changed.
+example: A kitchen throws away 40 kg of food a week. Weighing it for a week shows that 29 kg is rice and bread. Smaller batches of two items solve most of the problem.
+limits: 80/20 is a rough pattern, not a law. And frequency is not severity: a rare fault can matter most.
+problem: You feel that your week disappears. Plan how you would find and deal with the few things that take most of your time.
+point: Measures before deciding
+point: Chooses the right unit to count (hours, energy or value)
+point: Ranks the causes and picks only a few
+point: Considers a rare but important item
+point: Plans to measure again
+== systems-thinking | Systems thinking | Look at connections, loops and delays and not only at single events.
+when: A problem returns after each fix, or a fix has side effects.
+step: Name the behaviour over time that worries you.
+step: List the things that change, as quantities that can go up or down.
+step: Draw arrows for what affects what.
+step: Look for loops, and for delays.
+step: Find a place where a small change would alter the loop.
+example: A support team is overloaded, so it answers faster and less fully. More customers write again. The load grows. Working faster feeds the loop. Solving problems fully the first time weakens it.
+limits: You can draw a loop for anything. Check the important arrows with data.
+problem: In a company, people copy everyone into emails because they fear being blamed. Everyone now has too much email, misses things, and gets blamed. Map it and find where to act.
+point: Identifies at least one reinforcing loop
+point: Names the quantities that rise and fall
+point: Notices a delay or a side effect
+point: Acts on the cause (fear of blame), not only on the volume of email
+point: Considers how people might adapt to the change
+== design-thinking | Design thinking | Understand people first, then create, test and improve.
+when: The problem involves human behaviour and you are not sure what people need.
+step: Observe and listen without proposing a solution.
+step: Define the problem from the person's point of view.
+step: Generate many ideas before you judge any.
+step: Build the cheapest version that could teach you something.
+step: Test it with real people, and change it.
+example: A library wants teenagers to come. It asks for what they need and learns that they have nowhere to talk in groups. The first test is one room, two evenings a week, for a month. No renovation is needed in order to learn.
+limits: What people say and what they do can differ, so watch as well as ask. Small tests cannot settle every question.
+problem: Older relatives in your family avoid video calls. Use design thinking to help them.
+point: Plans to watch or listen before proposing anything
+point: States the problem from their point of view
+point: Offers several different ideas
+point: Tests something small and cheap first
+point: Says what would change the plan
+== swot | SWOT analysis | Map strengths, weaknesses, opportunities and threats, then connect them.
+when: You are choosing a direction and want inside and outside factors in view.
+step: List strengths and weaknesses: internal and true today.
+step: List opportunities and threats: external, whether or not you act.
+step: Back up each one with a fact.
+step: Keep only the three most important in each group.
+step: Link them: which strength uses an opportunity, and which weakness does a threat expose?
+example: A tutor is patient and well known locally (strengths) but has no online presence (weakness). Parents now look for online classes (opportunity) and large apps are advertising (threat). The link: use the local reputation to start small online groups before the apps win those parents.
+limits: A SWOT without links is just four lists. It is also easy to fill with wishes.
+problem: Make a SWOT for your own career over the next two years and turn it into two decisions.
+point: Strengths and weaknesses are internal and specific
+point: Opportunities and threats are external
+point: At least one item is supported by a fact
+point: Links a strength to an opportunity
+point: Ends in decisions, not lists
+== decision-tree | Decision trees | Draw choices, chances and results, and work backwards.
+when: A choice leads to uncertain outcomes, and perhaps to more choices.
+step: Draw a square for each choice and a circle for each uncertain event.
+step: Add the possible results and a rough chance for each.
+step: Give each end point a value.
+step: Work backwards: multiply at circles, choose the best at squares.
+step: Change your doubtful numbers and see whether the answer changes.
+example: Repair a laptop for ₹8,000 with a 60% chance of success, or buy another for ₹40,000. If the repair fails, you must buy as well. Repair first: 8,000 + 0.4 × 40,000 = ₹24,000 on average. Repairing first is better unless the chance of success falls below 20%.
+limits: The result is only as good as the chances you put in. For bets that you cannot repeat, look at the worst branch too.
+problem: You may accept a job offer now or wait two weeks for an interview with a company you prefer. Draw the tree in words and decide.
+point: Lists the choices separately from the uncertain events
+point: Gives a rough chance for getting the preferred job
+point: Includes the branch in which you lose both
+point: Puts a value on each outcome, not only money
+point: Tests how the answer changes if a guess is wrong
+== hypothesis | Hypothesis-driven thinking | Propose an answer early, then try to prove it wrong.
+when: There is more data than you could ever examine.
+step: Write your best guess at the answer.
+step: List what would have to be true if it were right.
+step: Find the cheapest test that could prove it wrong.
+step: Run it, and update: keep, change or drop the guess.
+step: Repeat with the next most useful hypothesis.
+example: "Users leave because sign-up asks for a phone number." If so, most should leave on that screen. One look at the figures shows that they leave on the payment page. An hour saved a month.
+limits: You can fall in love with your first guess. Keep at least two rivals on the page.
+problem: Your neighbourhood shop has half as many customers as last year. Give three hypotheses and the quickest test for each.
+point: Each hypothesis could turn out to be false
+point: The hypotheses really differ from one another
+point: Each test would give a different result if the idea were wrong
+point: Orders the tests by likelihood and cost
+point: Says what to do after each result
+== inversion | Inversion thinking | Ask how to fail, then avoid it.
+when: You know what you want, but the way there is vague.
+step: State the goal.
+step: Ask: what would guarantee failure?
+step: List as many ways as you can, including the embarrassing ones.
+step: Check which of them you are doing already.
+step: Remove or prevent the most likely ones.
+example: Goal: a good first month for a new colleague. To ruin it: no laptop, no one to ask, no clear first task. Each has a simple remedy, and together they make a plan.
+limits: Avoiding failure is not the same as achieving something excellent. Use it with a positive goal.
+problem: You want to learn a language this year. Use inversion to plan it.
+point: Lists several specific ways to fail
+point: Admits at least one that is already happening
+point: Turns each major failure into prevention
+point: Keeps the positive goal in view
+point: Chooses the most likely failures rather than all of them
+== second-order | Second-order thinking | Ask "and then what?" before you act.
+when: A decision changes incentives, habits or other people's choices.
+step: State the decision and its immediate effect.
+step: Ask "and then what?" for each person affected.
+step: Ask how they will adapt.
+step: Look at it after a week, a year and five years.
+step: Change the decision to keep the good first effect and soften the bad second one.
+example: A firm pays a bonus for each bug found. First effect: more bugs are found. Then testers report trivial ones, and developers argue about definitions. Changing the reward to "serious bugs found before release" keeps the aim and reduces the side effects.
+limits: You can imagine endless consequences. Stop where they become both unlikely and minor.
+problem: Your town plans to make all buses free. Trace first, second and third-order effects.
+point: States the immediate effect
+point: Considers several groups, such as drivers, taxpayers and taxi owners
+point: Describes how people would adapt
+point: Includes at least one positive and one negative later effect
+point: Suggests a change that would reduce a side effect

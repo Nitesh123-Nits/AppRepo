@@ -1,0 +1,415 @@
+# Logic. Format: == id | sub | level | title ; text ; O: objective ; +/- option :: why ; A: approach ; U: where it helps
+== log-ded-1 | deductive | 1 | The locked cabinet
+Every file in the red cabinet is confidential. The Mehta file is in the red cabinet. Which statement must be true?
+O: Separate what follows from what is merely likely.
++ The Mehta file is confidential. :: The rule covers every file in the cabinet, and this file is in it. Nothing else is needed.
+- Confidential files are kept in the red cabinet. :: This flips the rule. Confidential files could also be kept elsewhere.
+- Files outside the red cabinet are not confidential. :: The rule says nothing about files outside the cabinet.
+- The Mehta file was confidential before it was filed. :: This may be true, but nothing here tells you about timing.
+A: Ask of each option: can I imagine the facts being true while this is false? If yes, it does not follow.
+U: Reading policies and contracts, where people often act on the flipped version of a rule.
+== log-ded-2 | deductive | 2 | Three release trains
+Payments ships before Search. Search ships before Alerts. Login ships after Payments. Which one must be true?
+O: Hold a partial order without adding links that were not given.
+- Login ships before Search. :: Login comes after Payments, but it could be before or after Search.
++ Alerts ships after Payments. :: Payments comes before Search and Search before Alerts, so the order chains through.
+- Alerts ships last of the four. :: Login could ship after Alerts. Only its position after Payments is fixed.
+- Login ships directly after Payments. :: "After" does not mean "immediately after".
+A: Draw the order as arrows and read off only what the arrows force. Anything with two possible positions is undecided.
+U: Dependency planning, where an assumed order quietly becomes a schedule.
+== log-ded-3 | deductive | 3 | Who owns the outage?
+Exactly one of Asha, Ben and Chitra deployed on Friday. If Asha deployed, the change went to the cache. If Ben deployed, the change went to the database. The cache was not changed. Chitra was on leave and deployed nothing. What can you conclude?
+O: Combine elimination with a conditional used backwards.
+- Nobody deployed, because no one is left. :: Ben is still possible; only Asha and Chitra are ruled out.
++ Ben deployed, and the database was changed. :: No cache change rules out Asha, leave rules out Chitra, so it was Ben, and his rule gives the database.
+- Ben deployed, but we cannot say what he changed. :: The second rule says exactly what changed if Ben deployed.
+- Either Ben or Asha deployed, but not both. :: This was true at the start. The cache fact then removes Asha.
+A: Use the negative fact first. "If A then B" plus "not B" gives "not A", which often does most of the elimination.
+U: Incident investigation, where what did not happen narrows the field fastest.
+== log-ded-4 | deductive | 4 | Labels on the boxes
+Three boxes are labelled Apples, Oranges, and Mixed. Every label is wrong. You may take one fruit from one box. Which box lets you work out all three?
+O: Find the observation with the most discriminating power.
+- The box labelled Apples :: If you draw an orange you cannot tell whether it is the Oranges box or the Mixed one.
+- The box labelled Oranges :: An apple drawn here could come from the Apples box or the Mixed one.
++ The box labelled Mixed :: It is not mixed, so one fruit tells you exactly what it holds. The other two then have only one arrangement in which both labels are wrong.
+- Any box works equally well :: Two of the three boxes can leave you undecided, so they are not equal.
+A: Before gathering information, list what each possible observation would rule out. Pick the one where every outcome settles the question.
+U: Designing tests and debugging, where one good check beats five vague ones.
+== log-ind-1 | inductive | 1 | Six good mangoes
+You try one mango from each of six different crates at a stall. All six are sweet. What is the most reasonable conclusion?
+O: Match the strength of a conclusion to the sample.
+- Every mango at this stall is sweet. :: Six samples cannot support "every".
++ A mango from this stall is probably sweet. :: The sample is small but spread across crates, which supports a "probably".
+- You cannot learn anything from six mangoes. :: Limited evidence is still evidence; it just supports a weaker claim.
+- Mangoes are sweet at all stalls this season. :: You sampled one stall, so other stalls are outside the evidence.
+A: Ask two things: how many cases, and how varied? Then choose the strongest wording they can carry.
+U: Judging suppliers, candidates and products from a few experiences.
+== log-ind-2 | inductive | 2 | The survey at noon
+A team wants to know whether office staff like the new canteen menu. They question 200 people in the canteen at lunch, and 85% like it. What is the main weakness?
+O: See how the way a sample is gathered shapes its answer.
+- The sample of 200 people is too small. :: 200 is workable for one office. Size is not the real trouble.
++ People who dislike the menu may not be there. :: Those who stopped eating there are missing, so the 85% describes those who stayed.
+- The result of 85% is too high to be believed. :: A high figure is not evidence of error in itself.
+- People's opinions about food cannot be measured. :: Preferences can be measured; the question is whose were.
+A: Ask who had no chance of being in the sample, and whether their answer would differ.
+U: User feedback, app reviews and exit interviews all have this hole.
+== log-ind-3 | inductive | 3 | Which evidence helps most?
+You suspect that a service slows down when its cache restarts. You have seen it three times. Which new observation would raise your confidence most?
+O: Recognise that attempts to break a hypothesis teach more than repeats.
+- A fourth slowdown that follows a cache restart :: This adds a little, but it is the same kind of evidence you already have.
+- A colleague says they have also noticed it :: This may be the same incidents seen twice, so it may add nothing new.
++ Ten restarts at random times, each followed by a slowdown :: Choosing the times yourself breaks the link with other causes such as peak load. The idea had ten real chances to fail.
+- A blog post describing the same problem elsewhere :: This shows it is possible, not that it is happening in your system.
+A: Ask which observation would come out differently if you were wrong. That is the informative one.
+U: Testing a theory before you build a fix on it.
+== log-ind-4 | inductive | 4 | The reliable supplier
+A supplier has delivered on time for 60 months in a row. This month they changed ownership and moved warehouse. How should the record affect your forecast?
+O: Notice when the conditions behind a pattern have changed.
+- Fully, because 60 months is a strong sample :: The sample is strong for the old conditions. It was not drawn from the new ones.
+- Not at all, because past results never predict the future :: Some things carry over, such as staff and contracts. Zero weight throws that away.
++ Partly, with a check on what actually carried over :: The record is evidence only to the extent that the process which produced it still exists.
+- Negatively, because such a long run is due to end :: Runs are not "due" to end. That is the gambler's fallacy.
+A: Patterns come from mechanisms. When you extend a pattern, ask whether the mechanism is still there.
+U: Forecasting after a reorganisation, a migration or a market shift.
+== log-abd-1 | abductive | 1 | Wet pavement
+You wake to find the pavement wet outside your gate, but the road ten metres away is dry. What is the best explanation to check first?
+O: Prefer the explanation that fits all the details.
+- It rained lightly during the night. :: Rain would also have wet the road.
++ Someone washed or watered the area. :: This explains both the wet patch and the dry road.
+- The road dries much faster than pavement. :: Possible, but it needs an extra assumption about drying.
+- A water main has burst under the street. :: This would usually show flow or pooling, and it is rarer.
+A: List every detail, including the awkward one. The best explanation covers them all with the fewest extra assumptions.
+U: Everyday diagnosis, from a strange noise to a strange bill.
+== log-abd-2 | abductive | 2 | The sudden drop
+Sign-ups on a website fall 40% on Tuesday. Traffic is unchanged, and the drop is only on iPhones. A new app banner went live on Monday night. Best first hypothesis?
+O: Use the boundaries of a problem to locate its cause.
+- Customers are losing interest in the product. :: Lost interest would show on every device, not only iPhones.
+- A competitor launched a cheaper plan. :: This would also affect all devices.
++ The banner is blocking sign-up on iPhones. :: It explains the timing, the device, and the steady traffic together.
+- Tuesday is usually a slower day for sign-ups. :: This does not explain why only one device is affected.
+A: Ask where the problem is and where it is not. The true cause must respect both sides of that line.
+U: Troubleshooting, where "what is different about the affected group?" saves hours.
+== log-abd-3 | abductive | 3 | The quiet employee
+A strong team member has spoken less in meetings for a month. Their work quality is unchanged. Which response treats this as good abductive reasoning would?
+O: Keep several explanations alive until evidence separates them.
+- Conclude that they are about to resign and plan cover. :: This jumps to one story. Steady work quality does not particularly support it.
+- Conclude that they are fine, since the work is good. :: This ignores the one thing that did change.
++ List several explanations and ask an open question. :: Several stories fit, and the cheapest evidence is a respectful conversation.
+- Wait for more evidence before doing anything at all. :: Waiting is a choice with a cost when one question could help now.
+A: The best explanation is only "best so far". Name rivals, then look for the cheapest observation that separates them.
+U: Managing people, where the first story is often about the observer.
+== log-abd-4 | abductive | 4 | Two symptoms
+A patient in a case study has two symptoms. One common condition explains the first, another common condition explains the second. A very rare disease explains both. Which reasoning is soundest?
+O: Weigh simplicity against how common each explanation is.
+- The rare disease, since one cause is simpler than two :: One cause is simpler, but simplicity does not cancel extreme rarity.
+- Two common conditions, since common things always win :: "Always" goes too far. It depends on how rare the disease is.
++ It depends on whether the disease is rarer than the coincidence :: Compare the chance of the rare disease with the chance of having both common conditions together.
+- Neither, since symptoms cannot identify a cause :: They can shift the odds, which is how diagnosis works.
+A: Simplicity is a tie-breaker, not a trump card. Estimate how probable each full story is before you choose.
+U: Debugging and diagnosis, when "one root cause" feels too tidy.
+== log-con-1 | conditional | 1 | The alarm rule
+"If the door is forced, the alarm sounds." The alarm is sounding. What follows?
+O: Avoid reading an if-then rule backwards.
+- The door has been forced. :: This is affirming the consequent. Something else could set off the alarm.
+- The door has not been forced. :: Nothing here rules it out.
++ Nothing certain about the door. :: The rule tells you what a forced door causes, not what causes alarms.
+- The alarm is faulty. :: A ringing alarm is consistent with the rule.
+A: "If P then Q" gives you two safe moves only: P, so Q; and not Q, so not P.
+U: Alerts, symptoms and test results, which usually have more than one cause.
+== log-con-2 | conditional | 2 | The refund policy
+"You get a refund only if you return the item within 30 days." Sara returned hers on day 12. What follows?
+O: Tell "only if" apart from "if".
+- Sara gets a refund. :: The 30 days are required, but there may be other conditions, such as a receipt.
++ Sara meets one condition for a refund. :: "Only if" states something necessary. It does not promise that it is enough.
+- Sara does not get a refund. :: Nothing in the rule excludes her.
+- Anyone who returns an item gets a refund. :: This ignores the time limit and any other conditions.
+A: "P only if Q" means no P without Q. It never means that Q delivers P.
+U: Eligibility rules, loan terms and job requirements.
+== log-con-3 | conditional | 3 | Four cards
+Each card has a letter on one side and a number on the other. You see: E, K, 4, 7. Which cards must you turn to test "If a card has a vowel on one side, it has an even number on the other"?
+O: Look for the case that could break a rule.
+- E and 4 :: The most common answer. Turning 4 cannot break the rule: a consonant behind it is allowed.
+- E only :: E is needed, but 7 could hide a vowel, which would break the rule too.
++ E and 7 :: Only a vowel with an odd number breaks the rule. E could hide an odd number, and 7 could hide a vowel.
+- All four cards :: K and 4 cannot break the rule whatever is behind them.
+A: Work out the one combination that would make the rule false, then check only the cards that could show it.
+U: Testing and auditing: check where a rule could fail, not where it will obviously hold.
+== log-con-4 | conditional | 4 | Unless
+"The build will not ship unless the security review passes. If the review passes, the release note is published." The release note has been published. What can you say about the build?
+O: Chain conditionals without reversing any of them.
+- It will ship, since the review must have passed. :: The note could be published for another reason, and a pass is not enough to guarantee shipping.
+- The review passed, but the build may not ship. :: This still reads the second rule backwards.
+- It will not ship, since nothing says that it will. :: Lack of a guarantee is not a guarantee of the opposite.
++ Nothing certain about the review or the build. :: The published note is the "then" part of its rule, so it proves nothing about the review.
+A: Rewrite "not P unless Q" as "if P then Q". Then mark which side of each arrow your fact sits on.
+U: Process documents full of "unless", "only when" and "provided that".
+== log-ana-1 | analogy | 1 | Key and password
+Key is to lock as password is to which of these?
+O: Name the relationship before looking for the match.
+- Keyboard :: You type a password on it, but it does not open it.
+- Secret :: This describes a password. It is not what a password opens.
++ Account :: A key opens a lock; a password opens an account.
+- Security :: Too general. The pair is about a specific thing and what it opens.
+A: Put the first pair in a sentence ("a key opens a lock") and test each option in the same sentence.
+U: Clear explanations, which rest on comparisons where the relationship truly matches.
+== log-ana-2 | analogy | 2 | The household budget
+"A country should never run a deficit, just as a family must not spend more than it earns." What is the strongest objection to the analogy?
+O: Find the difference that matters to the conclusion.
+- Countries are much larger than families. :: A difference, but size alone does not show why the conclusion fails.
++ A country can tax, issue currency and outlive its debts. :: These differences bear directly on whether deficits are harmful, which is what is being argued.
+- Many families do spend more than they earn. :: This questions the premise about families, not the comparison itself.
+- Analogies never prove anything in economics. :: Analogies can support a point when the relevant features match.
+A: Every analogy breaks somewhere. Ask whether it breaks at the point the conclusion depends on.
+U: Policy arguments and sales pitches, which lean on familiar pictures.
+== log-ana-3 | analogy | 3 | The best comparison
+A start-up wants to predict how its paid note-taking app for doctors will be adopted. Which past case is the most useful comparison?
+O: Choose a comparison by causal similarity, not surface similarity.
+- A free note-taking app that went viral with students :: Same product type, but the buyers, price and risks are quite different.
++ A paid scheduling tool sold to doctors' clinics :: Different product, but the same buyers, budgets, privacy rules and habits, which drive adoption.
+- A famous medical drama that made doctors popular :: It shares a topic and nothing that affects adoption.
+- The founder's earlier success with a game studio :: This shares a person, not the forces at work.
+A: List what causes the outcome, then pick the case that matches on those causes.
+U: Forecasting, estimation and choosing which precedent to trust.
+== log-cau-1 | causal | 1 | The lucky pen
+Ravi used a blue pen in two exams and did well both times. He concludes that the pen helps. What is the most useful question?
+O: Ask what would have happened without the supposed cause.
+- Which brand of blue pen was it? :: This accepts the conclusion and refines it.
++ How does he do with other pens? :: Without a comparison, two good results tell us nothing about the pen.
+- Do other students also believe this? :: Shared belief is not evidence that the pen works.
+- Were the exams difficult? :: Relevant to his performance, but it does not isolate the pen.
+A: A cause makes a difference. Look for the cases where the supposed cause was absent.
+U: Judging routines, remedies and "best practices".
+== log-cau-2 | causal | 2 | The training course
+Staff who chose to attend a negotiation course later closed 20% more deals than those who did not. What should you check before paying to send everyone?
+O: Spot self-selection.
+- Whether the course material was of high quality :: Useful, but even a poor course could show this gap.
++ Whether those who attended were already stronger :: People who volunteer may be more motivated. The gap could have existed before the course.
+- Whether 20% is a large enough improvement :: Size matters only once you know the course caused it.
+- Whether the staff enjoyed attending the course :: Enjoyment does not show an effect on deals.
+A: When people choose their own group, compare the groups before the event as well as after.
+U: Evaluating training, apps and habits promoted by success stories.
+== log-cau-3 | causal | 3 | The worst months
+A factory brings in a safety consultant after its three worst months ever. Accidents fall. The consultant claims the credit. Which alternative is most important to rule out?
+O: Recognise regression to the mean.
+- The factory changed its shift pattern :: Possible, but nothing in the story points to it.
+- Workers stopped reporting minor accidents :: Possible and worth checking, but less predictable from the facts given.
++ Accidents would have fallen anyway after an extreme spell :: Help is called at the worst point. Extreme spells tend to be followed by more ordinary ones, with or without help.
+- The consultant exaggerated the original numbers :: The factory's own records showed the bad months.
+A: If action is triggered by an extreme, expect some drift back to normal. Compare with similar sites that took no action.
+U: Coaching after a bad run, "turnaround" leaders, and home remedies taken at peak misery.
+== log-cau-4 | causal | 4 | The mediator
+Exercise improves sleep, and better sleep improves mood. A study "controls for sleep" and finds that exercise has almost no effect on mood. What is the right reading?
+O: Tell a confounder from a step in the causal chain.
+- Exercise does not help mood :: It may help through sleep. The study has removed that route.
++ Exercise may work mainly through sleep :: Holding sleep fixed blocks the path that carries the effect, so a small remainder is what you would expect.
+- Sleep is a confounder that misled earlier studies :: A confounder causes both things. Here sleep comes after exercise and carries its effect.
+- The study proves that sleep causes the desire to exercise :: Nothing in the result shows that direction.
+A: Draw the arrows before you control for anything. Controlling for a step on the path hides the effect you are measuring.
+U: Reading research, and product analysis where a metric sits between the change and the goal.
+== log-pat-1 | pattern | 1 | The turning arrow
+An arrow points up, then right, then down, then left, then up. Where does the tenth arrow point?
+O: Use the length of a cycle instead of counting every step.
+- Up :: Up is at positions 1, 5 and 9.
++ Right :: The pattern repeats every 4. Ten divided by 4 leaves 2, and the second arrow points right.
+- Down :: Down is at positions 3, 7 and 11.
+- Left :: Left is at positions 4, 8 and 12.
+A: Find the cycle length, divide, and use the remainder.
+U: Schedules, rotations and anything periodic.
+== log-pat-2 | pattern | 2 | Odd one out
+Which one does not belong: 16, 25, 36, 48, 64?
+O: Look for a rule that covers all but one, and be able to state it.
+- 16 :: It is 4 × 4, so it fits the rule.
+- 25 :: It is the only odd number, which is tempting, but "perfect square" covers four items and excludes exactly one.
++ 48 :: Every other number is a perfect square. 48 is not.
+- 64 :: It is 8 × 8, so it fits.
+A: Test a rule by how cleanly it separates one item from all the others. Prefer the rule that explains most.
+U: Spotting the record, invoice or log line that breaks the pattern.
+== log-pat-3 | pattern | 3 | 2, 4, 6
+You are told that 2, 4, 6 fits a secret rule. You may test other triples. You believe the rule is "even numbers going up by 2". Which test teaches you most?
+O: Test a hypothesis with a case that your rule says should fail.
+- 8, 10, 12 :: Your rule predicts yes. So do many other rules, so a yes tells you little.
+- 20, 22, 24 :: The same kind of test again.
++ 1, 2, 3 :: Your rule predicts no. A yes would show that your rule is too narrow.
+- 100, 102, 104 :: Larger numbers, but still only confirming.
+A: Seek a test your idea says should fail. In Wason's original task the rule was simply "any increasing numbers", and most people never found out.
+U: Product assumptions, debugging and any belief you have only ever confirmed.
+== log-pat-4 | pattern | 4 | The doubling lily
+Lily pads double in area every day and cover a lake on day 30. On which day was the lake one-eighth covered?
+O: Reason backwards through exponential growth.
+- Day 4 :: This treats one-eighth of the cover as one-eighth of the time, which is linear thinking.
+- Day 15 :: Half the time is far less than half the cover: on day 15 it is 1/32,768.
++ Day 27 :: Half on day 29, a quarter on day 28, an eighth on day 27.
+- Day 28 :: That is when the lake is one-quarter covered.
+A: With doubling, step back from the end: each step halves. Exponential growth looks harmless until just before it is not.
+U: Viral growth, compound interest, storage usage and technical debt.
+== log-seq-1 | sequence | 1 | What comes next?
+3, 6, 11, 18, 27, ?
+O: Look at the gaps between terms.
+- 36 :: This repeats the last gap of 9. The gaps are growing.
++ 38 :: The gaps are 3, 5, 7, 9, so the next gap is 11. Each term is also n² + 2.
+- 39 :: This needs a gap of 12, which breaks the odd-number pattern.
+- 40 :: This needs a gap of 13 and skips 11.
+A: Write the differences underneath. If they are not constant, take the differences of those.
+U: Spotting whether a trend is steady or accelerating.
+== log-seq-2 | sequence | 2 | Two threads
+5, 20, 8, 17, 11, 14, 14, ?
+O: Consider that a list may hold two sequences at once.
++ 11 :: Odd positions rise by 3 (5, 8, 11, 14). Even positions fall by 3 (20, 17, 14, 11).
+- 12 :: Neither thread gives 12.
+- 17 :: This continues the rising thread, but it is the falling thread's turn.
+- 8 :: This takes two falling steps in one go.
+A: If neighbouring gaps look chaotic, read every second term.
+U: Mixed data, such as weekday and weekend figures in a single chart.
+== log-seq-3 | sequence | 3 | Say what you see
+1, 11, 21, 1211, 111221, ?
+O: Drop arithmetic when the pattern may be descriptive.
+- 122112 :: This reads the digits but changes the order.
++ 312211 :: Read the last term aloud: three 1s, two 2s, one 1.
+- 112211 :: The first group has three 1s, not one.
+- 222331 :: Sorting the digits loses their order.
+A: When sums fail, ask whether each term describes the one before it. Trying a different kind of rule matters more than trying harder.
+U: Recognising when you have the wrong type of model, not only the wrong numbers.
+== log-ver-1 | verbal | 1 | Few or a few?
+"Few customers complained." Which restatement keeps the meaning?
+O: Notice what a small word implies.
+- Several customers complained. :: "Several" stresses that complaints existed.
++ Hardly any customers complained. :: "Few", without "a", stresses how small the number was.
+- No customers complained. :: "Few" is not zero.
+- Most customers were delighted. :: Not complaining is not the same as being delighted.
+A: Replace the key word with a near-synonym and check that the emphasis stays the same.
+U: Reading reports, where wording carries the spin.
+== log-ver-2 | verbal | 2 | Up to 70%
+An advertisement says: "Save up to 70% on everything in store." Which outcome would be consistent with it?
+O: Read a quantifier for its minimum commitment.
+- Only an average saving of about 70% :: "Up to" sets a ceiling, not an average.
+- Only savings of at least 35% :: No lower limit is given.
++ One item at 70% off and the rest at 2% off :: "Up to 70%" is satisfied if a single item reaches it.
+- Nothing except 70% off every item :: "Everything" tells you what is included, not by how much.
+A: Ask what is the least the speaker could do and still be telling the truth.
+U: Advertising, service promises and salary ranges.
+== log-ver-3 | verbal | 3 | The scope of "not"
+"All the servers are not patched." Before acting, which question matters most?
+O: Detect a sentence with two readings.
+- Which version is the patch? :: Helpful later, but it does not settle what was said.
++ Do you mean none are patched, or only some? :: The sentence can mean "no server is patched" or "not every server is patched". The response differs.
+- Who was meant to patch the servers? :: Responsibility can wait until the state is clear.
+- When did you last check the servers? :: Useful, but the claim itself is still ambiguous.
+A: When "all" and "not" meet, restate the sentence both ways and ask which is meant.
+U: Incident calls and requirements, where an ambiguity costs hours.
+== log-ver-4 | verbal | 4 | No evidence
+"There is no evidence that the product is unsafe." Which fact would most change how much comfort you take from this?
+O: Distinguish absence of evidence from evidence of absence.
+- The statement was made by the manufacturer. :: This is worth knowing, but the statement could still be well founded.
++ Nobody has yet studied the product's safety. :: No evidence after a careful search is reassuring. No evidence because nobody looked tells you almost nothing.
+- The product has been sold for six months. :: This gives a little information, but not whether harm was looked for.
+- Similar products are also described as safe. :: This concerns other products.
+A: Ask how likely you would be to see evidence if the problem were real. If unlikely, silence means little.
+U: Security audits with "no findings", side effects, and quiet stakeholders.
+== log-ass-1 | assumption | 1 | The new road
+"We should widen the road, because that will end the traffic jams." What does this argument assume?
+O: Find the unstated link between a reason and a conclusion.
+- Widening the road will be expensive. :: This would be an argument against it, not something it relies on.
++ More road space will not attract more cars. :: If wider roads draw new traffic, the jams return. The argument needs this to be false.
+- Everyone in the town drives a car. :: The argument works even if only some people drive.
+- The road has never been widened before. :: History is not needed for the conclusion.
+A: Negate each option. If the negation wrecks the argument, the option was an assumption.
+U: Testing plans by finding what has to be true for them to work.
+== log-ass-2 | assumption | 2 | Hiring from top colleges
+"Our best engineers came from top colleges, so we should recruit only there." Which assumption does this rest on?
+O: Check whether the other group was ever given a chance.
+- Top colleges teach better engineering than others. :: They could simply select strong students. The argument does not need this.
++ Engineers from elsewhere did not perform as well. :: Unless the company hired others and compared, "our best" may only reflect whom it hired.
+- There are enough graduates from top colleges. :: Relevant to feasibility, not to the reasoning.
+- Good engineers prefer to work with each other. :: Not used anywhere in the argument.
+A: When a conclusion excludes a group, ask whether that group was ever in the data.
+U: Hiring, supplier choice and "what has always worked".
+== log-ass-3 | assumption | 3 | Faster answers
+"Customers now wait two minutes instead of ten, so customer support has improved." Which finding would most weaken this?
+O: Separate a measure from the thing it stands for.
+- Some customers still wait for five minutes. :: An average hides variation, but the improvement would still be real.
++ Twice as many customers now have to call back. :: Waiting less is not improvement if problems go unsolved. This breaks the link between speed and quality.
+- The support team has grown by three people. :: This explains how waiting fell. It does not dispute the improvement.
+- Competitors answer within one minute. :: Others may be faster; support here may still have improved.
+A: Find the word that shifts: the evidence is about waiting, the conclusion is about support. Attack the gap between them.
+U: Dashboards and targets, where the number improves and the goal does not.
+== log-ass-4 | assumption | 4 | Sufficient or necessary?
+"We can cut testing time in half with AI tools, so we will release twice as often." Which assumption is both needed and most doubtful?
+O: Identify the assumption on which the conclusion really turns.
+- The AI tools will be affordable for the team. :: Needed in practice, but not the weakest link in the logic.
+- Customers want releases twice as often. :: This matters for whether it is worthwhile, not whether it will happen.
++ Testing time is what limits how often we release. :: If approvals or batching set the pace, halving testing changes little. The conclusion collapses without this.
+- Developers will enjoy using the AI tools. :: Enjoyment is not needed for the time saving claimed.
+A: Look for the assumption that turns an improvement in one part into an improvement in the whole.
+U: Any plan that speeds up one step and promises a faster result.
+== log-syl-1 | syllogism | 1 | Poets and dreamers
+All poets are dreamers. Some dreamers are engineers. Does it follow that some poets are engineers?
+O: Check whether two groups are forced to overlap.
+- Yes, because both groups are dreamers :: Sharing a larger group does not force two groups to meet.
++ No, the engineers may be other dreamers :: Picture dreamers as a large circle. Poets can sit on one side and engineers on the other.
+- No, because poets are never engineers :: That does not follow either. They might overlap.
+- Yes, unless there are very few engineers :: Numbers are not the issue; the overlap is never stated.
+A: Draw circles and try to make the conclusion false. If you can, it does not follow.
+U: Customer segments, where "both are in the same group" is treated as "both are the same".
+== log-syl-2 | syllogism | 2 | No late reports
+No late report is accepted. Some accepted reports contain errors. Which one follows?
+O: Combine a "no" statement with a "some" statement.
+- Some late reports contain errors. :: They might, but nothing is said about errors in late reports.
+- No report with errors is late. :: Only the accepted ones are known not to be late.
++ Some reports with errors are not late. :: The accepted reports with errors exist, and no accepted report is late.
+- All accepted reports are free of errors. :: The second statement says the opposite.
+A: Follow the individuals. "Some" gives you real members; apply the "no" rule to those members.
+U: Reading compliance rules against real cases.
+== log-syl-3 | syllogism | 3 | Plausible but invalid
+Everything healthy needs effort. Exercise needs effort. Therefore exercise is healthy. What is wrong, if anything?
+O: Judge the form separately from whether you like the conclusion.
+- Nothing, since the conclusion is true :: A true conclusion can rest on broken reasoning. The form is what is being tested.
++ The form is invalid, even if exercise is healthy :: Many things need effort. Put "worrying" in place of "exercise" and the same form gives nonsense.
+- The first statement is false, so nothing follows :: Validity does not depend on whether the premises are true.
+- It is valid, because both share the word effort :: The shared term has to link the two groups, and here it does not.
+A: Swap the content for something silly and keep the form. If the result is absurd, the form is broken.
+U: Spotting weak arguments for conclusions you already agree with. That is where people stop checking.
+== log-syl-4 | syllogism | 4 | The empty set
+All unicorn owners are wealthy. All unicorn owners are kind. Does it follow that some wealthy people are kind?
+O: See the hidden claim that something exists.
+- Yes, the unicorn owners are both :: This works only if at least one unicorn owner exists.
++ Not unless a unicorn owner exists :: In modern logic "all" can be true of an empty group. "Some" cannot.
+- No, because wealthy people are not kind :: Nothing here says so.
+- Yes, because both statements say "all" :: Two "all" statements about an empty group never produce a real person.
+A: Before moving from "all" to "some", ask whether there is at least one.
+U: Rules about users, cases or errors that have never actually occurred.
+== log-cot-1 | contradiction | 1 | Cannot both be true
+Which pair of statements cannot both be true?
+O: Tell a contradiction from a tension.
+- "The shop is cheap." "The shop makes a large profit." :: Surprising together, but quite possible.
+- "Some staff are late." "Some staff are on time." :: Both can easily be true.
++ "Every invoice is paid." "One invoice is still open." :: A single open invoice makes "every" false.
+- "The test failed." "The code is correct." :: The test itself could be wrong.
+A: Try to describe a world in which both hold. If you can, they are compatible, however odd.
+U: Comparing two reports that seem to clash.
+== log-cot-2 | contradiction | 2 | One truth
+Exactly one of these three statements is true. A: "B is false." B: "C is false." C: "A and B are both false." Which one is true?
+O: Test each case and look for a contradiction.
+- A :: If only A is true, B is false, so C is true. Then two statements are true.
++ B :: If B is true, C is false and A ("B is false") is false. C says A and B are both false, which is indeed false. It is consistent.
+- C :: If C is true, B is false as claimed. But then A is true, which contradicts C.
+- None of them fits :: The case where B alone is true is consistent.
+A: Assume one case, follow every consequence, and discard it at the first clash.
+U: Working out which of several conflicting accounts can be right.
+== log-cot-3 | contradiction | 3 | The policy
+A policy says: (1) Urgent requests are answered within an hour. (2) Requests from partners are never answered the same day. (3) Partners may mark requests as urgent. What is the problem?
+O: Find the case that makes a set of rules impossible.
+- Rules 1 and 2 contradict each other directly. :: They are compatible as long as no partner request is urgent.
++ An urgent partner request cannot satisfy all the rules. :: Rule 3 allows the case, rule 1 demands an hour, and rule 2 forbids it.
+- Rule 3 is unfair to requests from other people. :: That may be so, but it is not a logical problem.
+- There is no problem, since urgent requests are rare. :: Rare cases still need an answer that the rules cannot give.
+A: Rules rarely clash in the ordinary case. Look for one case that triggers all of them.
+U: Reviewing specifications, access rules and contracts.
+== log-cot-4 | contradiction | 4 | Inconsistent goals
+A director asks for: a fixed scope, a fixed date, a fixed team, and no drop in quality. Early estimates show the work does not fit. Which reply reasons best?
+O: Turn an impossible set of demands into a choice.
+- "We will work harder and find a way to fit it all in." :: This adds a hidden fifth variable, overtime, without saying so.
+- "This is impossible, so we cannot start the project." :: The set is inconsistent, but any three may be achievable.
++ "These four cannot all hold. Which one should we relax?" :: It names the contradiction and hands the trade-off to the person who owns it.
+- "We will start and see which one turns out to slip." :: Something will slip, but by accident and not by choice.
+A: When constraints contradict, do not argue about each one. Show that the set is impossible and ask which has to give.
+U: Project negotiation, and being honest early.

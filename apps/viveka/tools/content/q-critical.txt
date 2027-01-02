@@ -1,0 +1,308 @@
+# Critical thinking: arguments, assumptions, evidence and fallacies
+== cri-arg-1 | argument | 1 | Find the point
+"Screens before bed delay sleep. My son has been tired at school all term. His marks are slipping too. We should keep phones out of the bedroom." What is the main claim?
+O: Separate a conclusion from its support.
+- Screens before bed delay sleep. :: This is a reason offered in support.
+- The son is tired and his marks are slipping. :: This is the evidence that prompts the argument.
++ Phones should be kept out of the bedroom. :: Everything else is there to persuade you of this.
+- Phones are harmful to children. :: This is broader than anything that was said.
+A: Ask "so what?" after each sentence. The one that the others answer to is the conclusion.
+U: Long emails and meetings, where the actual request is buried.
+== cri-arg-2 | argument | 2 | Claim or cause?
+Which of these is an argument and not just an explanation?
+O: Distinguish proving that something is so from explaining why it is so.
+- The server crashed because its memory ran out. :: Everyone accepts the crash. This explains how it came about.
++ The server will crash tonight, since memory grows 5% an hour. :: The crash is in doubt, and a reason is given to believe in it.
+- The server crashed at 2 a.m. and was restarted by 3 a.m. :: This is a report with no reasoning.
+- Servers crash more often when they are badly monitored. :: This is a general claim with no support offered.
+A: Is the "because" there to convince you that it is true, or to tell you why an accepted fact happened?
+U: Post-mortems, where an explanation is often accepted as if it had been proven.
+== cri-arg-3 | argument | 3 | The weakest link
+(1) Remote staff report higher satisfaction. (2) Satisfied staff stay longer. (3) Staff who stay longer are more productive. (4) So remote work will raise our productivity. Where is the argument most fragile?
+O: Evaluate a chain by its joints, not its tone.
+- Step 1, because satisfaction cannot be measured :: It can be measured imperfectly, and this is the best supported step.
+- Step 2, because some satisfied staff still leave :: Exceptions do not break a general tendency.
++ Step 3 to 4, where each weak link multiplies the doubt :: Each step is only "on average". Chained together, the effect shrinks, and a direct effect of remote work on output is never considered.
+- Nowhere, since each of the steps is reasonable :: Reasonable steps can still add up to a weak chain.
+A: If three steps each hold 70% of the time, the whole chain holds about a third of the time.
+U: Business cases built on long chains of "which leads to".
+== cri-hid-1 | hidden-assumption | 1 | The popular phone
+"This phone must be good. It is the best-selling model this year." What is being assumed?
+O: Spot the idea that joins popularity to quality.
+- The phone is cheaper than others. :: That could explain the sales, but the speaker does not rely on it.
++ People mostly buy phones because they are good. :: If people buy on price, ads or habit, sales say little about quality.
+- The phone will keep on selling well. :: The claim is about quality now.
+A: Say the argument aloud with "and that matters because…" in the middle. What you add is the assumption.
+U: Best-seller lists, star counts and "everyone is using it".
+== cri-hid-2 | hidden-assumption | 2 | The quiet channel
+"We asked for concerns in the chat and nobody replied, so the team supports the plan." Which assumption is doing the work?
+O: Notice when silence is treated as agreement.
+- The plan was described clearly enough. :: Also needed, but even a clear plan may draw silence for other reasons.
++ People who have concerns would say so there. :: If people were busy, unsure or wary of objecting in public, silence means something else.
+- The team has the skills to carry out the plan. :: The claim is about support, not ability.
+A: Ask how likely silence would be if people did object. If it is quite likely, silence is not consent.
+U: Meetings, consultations and design reviews.
+== cri-hid-3 | hidden-assumption | 3 | The natural choice
+"This supplement is made only from plants that have been used for centuries, so it is safe to take daily." Name the two strongest hidden assumptions.
+O: Unpack several assumptions packed into one sentence.
+- Plants are cheap to grow, and people trust tradition :: Neither is needed for the claim about safety.
++ Natural means safe, and past harm would have been noticed :: Some plants are toxic, and slow or rare harm is easily missed without records.
+- The maker is honest, and the label lists every plant :: These matter, but the argument fails even if both hold.
+A: Take each descriptive word ("natural", "centuries") and ask what it is silently being used to prove.
+U: Health claims, and any appeal to tradition.
+== cri-fac-1 | fact-opinion | 1 | Which is a factual claim?
+Which statement could be checked as true or false?
+O: Recognise that a factual claim can be false and still be factual.
+- The new office is depressing. :: This is a judgement about how it feels.
+- The company should move to a better building. :: "Should" makes this a recommendation.
++ The new office has forty windows. :: You could count them. It may be wrong, but it can be checked.
+- Nobody could enjoy working in that place. :: This is an opinion dressed up as a universal fact.
+A: Ask: what would I do to check this? If the answer is "count, measure or look it up", it is a factual claim.
+U: Reading reviews, news and performance feedback.
+== cri-fac-2 | fact-opinion | 2 | Smuggled opinion
+"The minister finally admitted that the disappointing scheme reached only 40% of villages." Which part is a checkable fact?
+O: Strip loaded words from a report.
+- The minister finally admitted it. :: "Finally admitted" implies reluctance and guilt. That is the writer's framing.
+- The scheme was disappointing. :: This is a judgement. Compared with an earlier scheme, 40% might be good.
++ The scheme reached 40% of villages. :: This can be checked. Even "only" adds an opinion.
+- The minister was hiding the figure. :: This was never stated. The word "admitted" planted it.
+A: Rewrite the sentence with neutral verbs and no adjectives. What is left is the information.
+U: News reading, and writing incident reports that people trust.
+== cri-evi-1 | evidence | 1 | Which evidence is stronger?
+You want to know whether a study app improves marks. Which evidence is strongest?
+O: Rank evidence by how well it rules out other explanations.
+- Fifty five-star reviews praising the app :: Satisfied users choose to write reviews, and praise is not a measure of marks.
+- A teacher says her best students all use it :: The best students may simply be the ones who try apps.
++ Marks of two similar classes, where only one used it :: There is a comparison group, and the outcome itself was measured.
+- The app's own chart of rising user scores :: Scores inside the app rise as people get used to the app.
+A: Ask of each: if the app did nothing, could I still see this? The best evidence is hard to get by accident.
+U: Choosing tools, courses and treatments.
+== cri-evi-2 | evidence | 3 | Independent support
+Five news sites report the same surprising statistic. How much stronger is this than one site?
+O: Check whether sources are really independent.
+- About five times as strong :: Only if each site found the figure separately.
++ It depends on whether they share one source :: Five copies of one press release are one piece of evidence repeated.
+- No stronger, since news sites cannot be trusted :: That dismisses them all, even those that did check.
+- Much stronger, since five editors approved it :: Editors may all have relied on the same agency report.
+A: Trace each report back to its origin and count the origins, not the reports.
+U: Rumours at work, references for a candidate, and viral claims.
+== cri-mis-1 | missing-info | 1 | Ninety percent satisfied
+"90% of our customers are satisfied." Which missing detail matters most?
+O: Ask what a percentage is a percentage of.
+- Which year the company was founded :: This has no bearing on the figure.
++ How many were asked, and how they were chosen :: Nine out of ten hand-picked customers is also 90%.
+- Whether a competitor scored higher than this :: A useful comparison, but first you need to know whether the number means anything.
+- What exactly the customers had bought :: This adds context but does not tell you whether to trust the figure.
+A: For every percentage ask: of whom, how many, and who picked them?
+U: Marketing claims and internal surveys alike.
+== cri-mis-2 | missing-info | 2 | The doubled risk
+A headline says: "Daily habit doubles the risk of a rare illness." What do you need to know before changing your behaviour?
+O: Convert relative risk into absolute risk.
+- Whether the habit is popular in other countries :: Popularity does not change your own risk.
++ What the risk was before it was doubled :: From 1 in 100,000 to 2 in 100,000 is a doubling, and still tiny.
+- How many scientists worked on the study :: The size of the team says little about the size of the risk.
+- Whether the newspaper is widely read :: Readership is not evidence.
+A: Turn "doubles" or "halves" into "from X to Y per 10,000 people".
+U: Health news, security risk scores and insurance.
+== cri-inc-1 | inconsistency | 2 | Find the clash
+"Our process is fully automated, so human error is impossible. Last week's fault came from an operator entering the wrong value." What is the best description?
+O: Catch a statement that undercuts itself.
+- The speaker is being dishonest about the fault. :: You cannot tell motive from a contradiction.
++ The second sentence disproves the first. :: If an operator can enter a wrong value, the process is not fully automated and human error is possible.
+- The first sentence explains the second one. :: It does the opposite: it rules out what then happened.
+- The two sentences are about different things. :: Both are about human error in the same process.
+A: Take the strongest word ("fully", "impossible") and test it against every other sentence.
+U: Reviewing reports and your own drafts.
+== cri-mld-1 | misleading | 2 | The true but misleading label
+A snack is labelled "Now with 25% less sugar!" It is accurate. How could it still mislead?
+O: See how accurate facts can create a false impression.
+- The number may have been wrongly measured. :: We are told that it is accurate.
++ The pack may also be 25% smaller. :: Less sugar per pack could mean the same sugar per bite. The comparison was never stated.
+- Some people prefer snacks with sugar. :: Preferences do not make the label misleading.
+- Sugar is not the only thing in a snack. :: True, but the label claims nothing about the rest.
+A: Ask "less than what, and measured per what?"
+U: Labels, benchmarks and performance claims.
+== cri-mld-2 | misleading | 4 | The best region
+In both the North and the South, product A has a higher success rate than product B. Yet across all customers combined, B has the higher rate. What is going on?
+O: Recognise Simpson's paradox.
+- One of the numbers must be wrong :: All of them can be correct at once.
++ A was used more in the harder region :: If most of A's customers were in the region where success is rare, its overall rate is dragged down even though it wins in each region.
+- B improved after the regions were measured :: Nothing here suggests a change over time.
+- The two regions are too small to matter :: The reversal can occur with any sample size.
+A: When a total disagrees with its parts, look at how the groups were mixed. Then ask which comparison answers your question.
+U: Comparing hospitals, teams, ad campaigns and conversion rates.
+== cri-cou-1 | counterargument | 2 | The best objection
+"Our app should add more features, because users keep requesting them." Which is the strongest counterargument?
+O: Answer the reason given, not just the conclusion.
+- Adding features is hard work for the team. :: True of most worthwhile things. It does not touch the reasoning.
+- Users do not know what they really want. :: A slogan that would dismiss all feedback.
++ Requests come from a vocal few; most leave because of complexity. :: This challenges the link between requests and what helps most users, and names a cost.
+- Our competitor's app has fewer features. :: This alone does not show that fewer is better.
+A: A good counterargument accepts the true part and shows why the conclusion still does not follow.
+U: Design discussions and reviews.
+== cri-cou-2 | counterargument | 3 | The strongest version
+Your colleague says: "Let's rewrite the old system. It's a mess." You want to respond to the best version of this. Which restatement is fairest?
+O: Steelman before you criticise.
+- "You want a rewrite because you dislike old code." :: This swaps the argument for a motive.
+- "You think new systems never have any problems." :: They did not say that. It is a straw man.
++ "You think the cost of each change now exceeds a rewrite." :: This gives the claim its most defensible form, which can then be tested with data.
+- "You think everyone agrees that the system is a mess." :: This adds a claim that is easy to knock down.
+A: Restate the view so well that its owner says "yes, exactly". Only then disagree.
+U: Any disagreement you hope to settle and not merely win.
+== cri-alt-1 | alternative | 1 | Another story
+A restaurant is empty on Friday evening. Your friend says the food must be bad. Which other explanation should you consider?
+O: Produce a rival explanation before you accept the first.
+- The food is worse than your friend thinks. :: This is the same explanation, only stronger.
++ It opened an hour ago and is not yet busy. :: This accounts for the empty room without saying anything about the food.
+- Restaurants are often empty. :: Too vague to explain this one.
+- Your friend has never liked eating out. :: This is about your friend, not the restaurant.
+A: Make yourself name two more explanations before judging the first.
+U: Interpreting behaviour, data and silence.
+== cri-alt-2 | alternative | 3 | The library effect
+Towns with more libraries have less crime. A councillor says that libraries reduce crime. Which alternative should be tested first?
+O: Look for a third factor that drives both.
+- Criminals dislike living near libraries. :: This is another way of saying that libraries cause the gap.
++ Wealthier towns have more libraries and less crime. :: A single factor could produce both, with no link between the two.
+- Crime figures are never accurate anywhere. :: If errors were equal everywhere, the pattern would still need explaining.
+- Libraries are expensive for a town to run. :: Irrelevant to the cause.
+A: Compare like with like: do towns of equal wealth but different library numbers still differ in crime?
+U: Policy claims, and product metrics that move together.
+== fal-1 | fallacy | 1 | Look who's talking
+"Don't listen to her view on the budget. She's only been here three months." Which fallacy is this?
+O: Recognise an attack on the person.
++ Ad hominem :: It rejects the view because of who holds it and never looks at what she said.
+- Straw man :: Her view was not distorted. It was not even described.
+- False dilemma :: No two-way choice is offered.
+- Slippery slope :: No chain of consequences is claimed.
+A: Ask whether the point would be right or wrong if someone else had made it.
+U: Meetings where seniority stands in for reasons.
+== fal-2 | fallacy | 1 | Only two doors
+"Either we launch this week or we might as well cancel the project." Which fallacy is this?
+O: Spot missing options.
+- Circular reasoning :: The conclusion is not assumed in the reason.
++ False dilemma :: Launching next month, or launching a smaller version, are also possible.
+- Appeal to authority :: No authority is mentioned.
+- Hasty generalisation :: No general rule is drawn from a few cases.
+A: When you hear "either… or", ask for a third option.
+U: Pressure tactics and deadline talk.
+== fal-3 | fallacy | 2 | That's not what I said
+Priya: "We should review code more carefully." Tom: "So you want every release to take a month?" Which fallacy does Tom commit?
+O: Recognise a distorted version of a position.
+- Red herring :: He stays on the topic but changes her claim.
++ Straw man :: He replaces a modest claim with an extreme one that is easier to attack.
+- Ad hominem :: He attacks a position, not Priya.
+- Appeal to popularity :: Nobody says that most people think so.
+A: Compare the reply with the original words. Has the claim grown?
+U: Online debates, and arguments at home.
+== fal-4 | fallacy | 2 | Trust me
+"This investment is safe because the brochure says it is, and the brochure is reliable because it comes from a safe company." Which fallacy is this?
+O: Notice a reason that depends on its own conclusion.
++ Circular reasoning :: The safety of the company is both what is being proved and what is used to prove it.
+- False cause :: No cause and effect is claimed.
+- Slippery slope :: No chain of events is described.
+- Equivocation :: No word changes its meaning midway.
+A: Ask "how do we know that?" twice. If you return to where you began, it is a circle.
+U: Sales documents and self-certifying reports.
+== fal-5 | fallacy | 2 | One thing leads to another
+"If we let one person work from home, soon everyone will, then nobody will talk, and the company will collapse." Which fallacy is this?
+O: Judge a predicted chain link by link.
+- Straw man :: No one's view is being misrepresented here.
+- Appeal to tradition :: It does not rely on how things have always been.
++ Slippery slope :: Each step is asserted with no evidence that it follows from the one before.
+- Hasty generalisation :: It predicts a chain; it does not generalise from a sample.
+A: Slopes can be real. Ask for evidence at each link and for what could stop the slide.
+U: Policy debates and resistance to small experiments.
+== fal-6 | fallacy | 3 | After, therefore because
+"We changed the logo in March and sales rose in April. The logo worked." Which fallacy is this?
+O: Separate sequence from cause.
+- Appeal to ignorance :: It does not argue from a lack of proof.
++ Post hoc (false cause) :: April came after March, but so did everything else that happened in April.
+- Circular reasoning :: The reason is different from the conclusion.
+- False dilemma :: No limited choice is presented.
+A: Ask what else changed in the same period, and whether sales usually rise in April.
+U: Celebrating or blaming the latest change.
+== fal-7 | fallacy | 3 | A word that moves
+"You say laws should be obeyed. Gravity is a law. So you should obey gravity." Which fallacy is this?
+O: Catch a word that changes meaning mid-argument.
+- False analogy :: It is not comparing two things. It uses one word in two senses.
++ Equivocation :: "Law" first means a rule made by people, then a regularity in nature.
+- Appeal to authority :: No expert is called upon.
+- Straw man :: The original claim is not exaggerated.
+A: Underline the key word each time it appears and define it each time.
+U: Discussions about "quality", "fair", "done" and "secure".
+== fal-8 | fallacy | 3 | Prove me wrong
+"Nobody has shown that this update caused no data loss, so we should assume that it did." Which fallacy is this?
+O: Recognise a shifted burden of proof.
++ Appeal to ignorance :: A lack of disproof is offered as if it were proof.
+- Post hoc :: Timing is not the reason given.
+- Ad hominem :: No person is attacked.
+- Hasty generalisation :: No sample is used.
+A: Ask who made the claim. They owe the evidence. You may still investigate because the stakes are high, but that is caution, not proof.
+U: Rumours, accusations and security scares.
+== fal-9 | fallacy | 4 | Is this one a fallacy?
+"Nine out of ten cardiologists in a published review recommend this treatment, so it is reasonable to follow it." How should you judge this?
+O: Know when a pattern that looks like a fallacy is good reasoning.
+- It is an appeal to authority, so it should be rejected. :: It is a fallacy only when the authority lacks relevant expertise or the experts really disagree.
+- It is an appeal to popularity, since it counts opinions. :: The count is of relevant experts, not of the crowd.
++ It is reasonable, though it could still turn out wrong. :: Relevant expertise plus broad agreement is good evidence. It is not proof.
+- It is valid, so the treatment is certain to be effective. :: Expert agreement raises confidence. It does not give certainty.
+A: Naming a fallacy is not a counterargument. Ask whether the authority is relevant, informed and broadly in agreement.
+U: Using expert advice without either blind trust or blanket suspicion.
+== fal-10 | fallacy | 4 | The fallacy fallacy
+Ana's argument for recycling contains an obvious fallacy. Raj concludes that recycling is pointless. What went wrong?
+O: Separate a bad argument from a false conclusion.
+- Nothing, since a fallacy disproves the conclusion :: A bad argument can have a true conclusion.
++ Raj treats a bad argument as proof of the opposite :: Ana's failure leaves the question open. It does not settle it the other way.
+- Raj should have attacked Ana's motives as well :: That would add another fallacy.
+- Ana's argument was sound because recycling is good :: A true conclusion does not repair weak reasoning.
+A: When an argument fails, go back to "not shown", not to "shown to be false".
+U: Winning a debate and still being wrong.
+== cri-fac-3 | fact-opinion | 1 | Wrong, but still factual
+"Mount Everest is in Africa." What kind of statement is this?
+O: See that a false statement can still be a factual claim.
+- An opinion, since it is wrong :: Being wrong does not turn a claim into an opinion.
++ A factual claim that is false :: You can check it on a map. It fails the check.
+- An assumption, since no source is given :: A missing source does not change the kind of claim.
+A: First ask whether it can be checked. Only then ask whether it is true.
+U: Online arguments in which "that's just my opinion" is used to protect an error.
+== cri-fac-4 | fact-opinion | 2 | Four in one breath
+"Rent here has gone up 12% since March, so landlords are getting greedy." Which part is a conclusion drawn by the speaker?
+O: Separate the observation from the inference.
+- Rent has gone up by 12%. :: This can be checked against records.
+- The increase began after March. :: This too is checkable.
++ Landlords are getting greedy. :: Costs, taxes or demand could also raise rents. Motive was added by the speaker.
+A: Look for the word "so". What stands before it is offered as a reason, and what follows is the conclusion.
+U: Any sentence that slides from a number to a motive.
+== cri-arg-4 | argument | 1 | Argument or not?
+Which of these is an argument?
+O: Recognise that an argument needs at least one reason.
+- "The library closes at six on Fridays." :: This is information.
+- "I really can't stand that new library." :: This expresses a feeling with no reason.
++ "Close the library later, since students work until six." :: There is a claim and a reason for it.
+- "Could the library stay open a bit later?" :: This is a request in the form of a question.
+A: Look for a claim and at least one "because". Without the second there is nothing to evaluate.
+U: Meetings, where strong statements are often mistaken for reasons.
+== cri-hid-4 | hidden-assumption | 1 | Early to work
+"Nadia is always first in the office. She must be the hardest worker." What is assumed?
+O: Notice when a visible sign stands in for what really counts.
+- Nadia lives close to the office. :: This could explain why she is early, but the speaker does not say or need it.
++ Time in the office shows how hard someone works. :: Without this link, arriving first says nothing about effort.
+- Nadia enjoys her job a great deal. :: The claim concerns effort, not enjoyment.
+A: Ask what the sign is being used to measure, and whether it really measures that.
+U: Judging people by hours, slides or how quickly they reply.
+== cri-mis-3 | missing-info | 1 | The best doctor
+"Dr Shah has lost more patients than any other doctor in this hospital." What do you need to know before you judge him?
+O: Look for the comparison that makes a number fair.
+- How long he has been a doctor :: Useful, but it is not the main gap.
++ How ill his patients were, and how many he treats :: The best surgeons often get the hardest cases. Totals without this context mislead.
+- Whether his patients like him :: Popularity does not explain the number.
+A: Before you compare two totals, ask whether both started with the same kind of cases.
+U: Comparing teachers, sales areas, hospitals and teams.
+== cri-mis-4 | missing-info | 2 | The cheaper airline
+A site says: "Flights from ₹999!" Which question is the most useful?
+O: Look for what a headline number leaves out.
+- "How large is the aircraft?" :: This does not affect the offer.
++ "How many seats cost that, and what is added?" :: "From" may cover two seats on one day, before baggage and fees.
+- "Is the airline well known?" :: Worth knowing, but it does not test the price.
+A: Find the small words: "from", "up to", "as low as", "selected".
+U: Travel, telecom plans and property.

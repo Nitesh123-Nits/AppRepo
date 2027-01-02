@@ -1,0 +1,116 @@
+# Eight levels. subs: what the level practises ; range: difficulty used in the assessment
+== level-1 | Foundation Thinker | Slow down, and see what is really being said.
+objective: Tell facts, opinions and assumptions apart
+objective: Find the main claim of any short argument
+objective: Notice your first reaction and delay it
+subs: fact-opinion, argument, verbal, hidden-assumption, missing-info
+range: 1-2
+lesson: The pause | Your mind offers an answer before you ask for one. It is often right, which is why it is easy to trust when it is wrong.\nThe skill is not to stop having first reactions. It is to notice them and, when something matters, to treat them as suggestions.\nTry this: when you feel certain within a second, ask "what would I need to check?" If there is an answer, check it. If the matter is small, move on. Careful thinking is a limited resource, so spend it where a mistake would cost you something.
+lesson: Four kinds of statement | A fact can be checked, and it may turn out false. An opinion expresses a judgement. An assumption is taken for granted, often without being said. A conclusion is what someone wants you to accept because of the rest.\nTake: "Sales fell 10% (fact), which is a disaster (opinion), so the new design has failed (conclusion)." The assumption in between is silent: that the design caused the fall.\nMost disagreements that seem to be about facts are really about that silent part.
+lesson: What is the point? | To find the main claim, ask "so what?" after each sentence. Reasons lead somewhere. The claim is where they lead.\nWords such as "therefore", "so" and "should" often announce it, but speakers also open with it, or leave it unsaid.\nPractise by summarising in one sentence: "They want me to believe X, because Y." If you cannot fill in Y, there was no argument, only an assertion.
+assignment: Choose one news article or work email. Write its main claim in one sentence, two facts that you could check, one opinion, and one unstated assumption.
+point: The claim is stated in one sentence in your own words
+point: Both facts could really be checked
+point: The opinion is not presented as a fact
+point: The assumption is something the text needs but does not say
+== level-2 | Logical Thinker | Know what follows, and what only seems to.
+objective: Use if-then statements without reversing them
+objective: Tell necessary from sufficient conditions
+objective: Spot contradictions and invalid forms
+subs: deductive, conditional, syllogism, contradiction, sequence, pattern
+range: 1-3
+lesson: If, then | "If it rains, the street gets wet." Two conclusions are safe. It rains, so the street is wet. The street is dry, so it has not rained.\nTwo are not. The street is wet, so it has rained: someone may have washed a car. It has not rained, so the street is dry: same reason.\nThe unsafe ones feel natural because we hear "if" as "if and only if". When it matters, ask whether anything else could lead to the same result.
+lesson: Needed and enough | A necessary condition is one you cannot do without. A sufficient condition is enough on its own. A ticket is necessary for boarding but not sufficient: you also have to arrive on time.\n"Only if" introduces what is necessary. "If" introduces what is sufficient.\nMany arguments swap the two: "Successful people get up early, so get up early and you will succeed." Even if early rising were necessary, nothing says it is enough.
+lesson: Valid is not the same as true | An argument is valid when the conclusion must follow if the premises are true. It is sound when it is valid and the premises really are true.\n"All birds can fly. Penguins are birds. So penguins can fly." Valid, with a false premise. "Some engineers are tall. Ravi is tall. So Ravi is an engineer." Ravi may well be one, but the argument is invalid.\nCheck the two separately: first the form, and then the facts.
+assignment: Find a rule at work, school or in a contract that uses "if", "only if" or "unless". Rewrite it as "if P, then Q". Name two conclusions that follow from it and two that people might wrongly draw.
+point: The rewritten rule keeps the original meaning
+point: The two valid conclusions are correct
+point: The two wrong ones are realistic mistakes
+point: Notes what the rule leaves open
+== level-3 | Analytical Thinker | Read numbers, charts and sources without being led by them.
+objective: Ask what a number is measured against
+objective: Use base rates
+objective: Judge a source from outside
+subs: statistics, graphs, credibility, correlation, fact-check, research, evidence-quality, inductive
+range: 1-3
+lesson: Compared with what? | A number means nothing alone. "500 complaints" is terrible for a shop with 600 customers and excellent for one with six million.\nAsk three questions of any figure: compared with what, out of how many, and counted by whom?\nThe same goes for changes. "Up 50%" from two cases is one more case.
+lesson: Start with the base rate | Before you judge one case, ask how common such cases are. Steve is shy and tidy: librarian or farmer? The description sounds like a librarian, but there may be many more farmers.\nThe same mistake drives fear of rare diseases after a positive test. If a thing is rare, even a good test produces mostly false alarms.\nPicture a thousand people and count. It is easier than formulas and it works.
+lesson: Leave the page | Well-designed pages can be wrong, and dull ones right. Looking harder at the page itself seldom helps.\nProfessional fact-checkers do something different: they open new tabs and find out what others say about the source. It is called lateral reading.\nAsk: who is behind it, what do independent sources say, and where did the claim first appear? Three minutes is often enough.
+assignment: Find a statistic that surprised you. Trace it to its original source, and write what was measured, who was counted, what it is compared with, and whether the headline was fair.
+point: The original source is named, or you say that it could not be found
+point: Explains what was measured and among whom
+point: Gives a comparison or a base rate
+point: Judges the headline fairly and with a reason
+== level-4 | Critical Thinker | Test arguments, including your own.
+objective: Evaluate how strongly evidence supports a claim
+objective: State an opposing view fairly
+objective: Recognise the biases that protect your opinions
+subs: fallacy, counterargument, alternative, misleading, inconsistency, evidence, confirmation, framing, hindsight, anchoring
+range: 2-3
+lesson: The strongest version | It is easy to defeat a weak version of someone's view, and you learn nothing by doing it. A steelman is the opposite: you state the other view at its best and then respond.\nA good test is whether the other person would say "yes, that's what I mean".\nIt has two uses. Your criticism will hit something real. And now and then you will find that the strong version is right.
+lesson: What would change your mind? | A belief that no evidence could change is not supported by evidence. So before you argue, name what would make you give it up.\nBe specific: "if three of the next five customers say price is not the reason" and not "if I were shown proof".\nWriting this down in advance matters. Afterwards, the mind finds excuses.
+lesson: Naming is not refuting | Learning fallacies is useful, and dangerous. It tempts you to shout "straw man!" instead of answering.\nAn argument with a fallacy can have a true conclusion. And some things that look like fallacies are reasonable, such as trusting real experts who agree.\nUse the names quietly, to see where the gap is. Then say what is missing in plain words.
+assignment: Choose a view you hold strongly. Write the best case against it in at least 120 words, and then say honestly which part you find hardest to answer.
+point: An opponent would recognise the case as fair
+point: Uses reasons or evidence and not caricature
+point: Names a real difficulty for your own view
+point: Says what evidence would change your mind
+== level-5 | Strategic Thinker | Decide well when you do not know enough.
+objective: Separate the quality of a decision from its outcome
+objective: Match care to how reversible a decision is
+objective: Look beyond the first effect
+subs: information, risk, priority, tradeoff, conflict, second-order, decision-tree, sunk-cost, loss-aversion, overconfidence, horizon
+range: 2-4
+lesson: Good decision, bad result | A good decision can end badly, and a poor one can be lucky. If you judge only by results, you will learn the wrong lessons from both.\nJudge the process: did you consider alternatives, use the information that was available, and think about what could go wrong?\nKeep a short record of what you expected and why. It is the only protection against a memory that changes to fit the result.
+lesson: One-way and two-way doors | Some decisions can be undone cheaply. Treat them as experiments: decide, look, adjust. Others are hard to undo, and they deserve time, outside views and a worst case.\nPeople often do the opposite, debating a logo for weeks and signing a five-year contract in one afternoon.\nAsk first: how would we reverse this, and what would it cost? Sometimes you can turn a one-way door into a two-way door with a trial, a deposit or a clause.
+lesson: Ranges, not points | "It will take six weeks" hides what you know. "Between five and eleven weeks, most likely seven" tells people what to prepare for.\nStart from the outside view: how long did similar things take? Then adjust a little for what is different.\nBefore you begin, run a premortem: imagine that it has failed, and write why. The reasons come surprisingly easily.
+assignment: Take a real decision that you face. Write down your options (at least three), your criteria, the main uncertainty, the worst case, and the point at which you would change course.
+point: At least three real options
+point: Criteria stated before the choice
+point: Names the biggest uncertainty and a way to reduce it
+point: Describes the worst case and whether you could bear it
+point: Sets a date or a sign for reviewing the decision
+== level-6 | Systems Thinker | See loops, limits and delays.
+objective: Tell reinforcing from balancing loops
+objective: Find the constraint
+objective: Anticipate side effects
+subs: feedback, bottleneck, unintended, delay, emergence, dependency, horizon, systems-thinking, causal
+range: 2-4
+lesson: Loops, not lines | We tell stories in lines: A caused B. Many systems run in circles: A affects B, which affects A.\nA reinforcing loop amplifies: savings earn interest, rumours spread, burnout deepens. A balancing loop resists: a thermostat, hunger, a market price.\nWhen something grows or collapses ever faster, look for a reinforcing loop. When it refuses to change whatever you do, look for a balancing loop and for the target that it defends.
+lesson: The one place that matters | In a chain of steps, the slowest sets the pace. An hour saved there is an hour saved for the whole. An hour saved anywhere else changes nothing, except that work piles up.\nHow do you find it? Look for the queue. Work waits in front of the constraint.\nAfter you improve it, look again. The constraint has moved.
+lesson: Mind the delay | Between an action and its effect, there is often a delay. We do not see it, and we act again. Then both effects arrive together.\nThis is why shops have too much stock after having too little, and why diets, hiring and interest rates swing.\nTwo rules help: make smaller changes, and wait for one full delay before you judge.
+assignment: Pick a problem that keeps coming back. Draw its loop in words (A raises B, B lowers C…), mark any delay, and name one place where a small change could turn it.
+point: The loop closes and returns to where it started
+point: Each link says whether it raises or lowers the next
+point: Names a delay or explains why there is none
+point: The chosen place is part of the loop and not a symptom
+point: Considers how the system might push back
+== level-7 | Advanced Problem Solver | Choose the right method for a messy problem.
+objective: Define a problem before you solve it
+objective: Combine several frameworks
+objective: Create options that did not exist before
+subs: first-principles, root-cause, five-whys, mece, pareto, hypothesis, inversion, design-thinking, abductive, investigation, decision-tree
+range: 2-4
+lesson: The problem is not the problem | The first description of a problem usually contains a solution: "we need a bigger office". Ask what it would give you. Room for meetings? Quiet? Status? Each has other solutions.\nState a problem as a gap: what is happening, what should be happening, and how you know.\nIf you cannot describe the gap without naming a solution, you have not found the problem yet.
+lesson: Which tool when | Unknown cause: hypotheses and root cause analysis. Too large: a MECE split, then Pareto. Everyone copies the same expensive answer: first principles. Uncertain consequences: a decision tree and second-order thinking. People behave differently from what you expected: design thinking. Vague goal: inversion.\nTools are ways of asking questions. If one produces only boxes to fill in, try another.
+lesson: More options before better ones | Most poor decisions had only two options: do it, or don't. Research on decisions in organisations points the same way: adding even one more real alternative improves the outcome.\nSeparate inventing from judging. Ten minutes of ideas without criticism, then ten minutes of criticism.\nThen look for combinations. The best option is often made of parts of two that you rejected.
+assignment: Take a complex problem from your work or studies. Define it as a gap, split it, give two hypotheses with tests, and propose three options, one of which is unusual.
+point: The problem is defined without a solution in it
+point: The split has no obvious overlaps or gaps
+point: Both hypotheses could be proved wrong
+point: Three options really differ from each other
+point: Explains why one of them is preferred
+== level-8 | Master Thinker | Think well in public, under pressure and about yourself.
+objective: Keep confidence in line with accuracy
+objective: Change your mind openly
+objective: Help other people to think better
+subs: fallacy, misleading, statistics, risk, second-order, conditional, abductive, survivorship, dunning, attribution, halo, emergence, research, hypothesis
+range: 3-4
+lesson: Calibration | If you say "90% sure" about a hundred things, about ninety should be right. Most people are wrong far more often than that.\nCalibration can be trained, but only with feedback: predictions in writing, with a number, checked later. This app asks how sure you are so that you can see your own pattern.\nThe aim is not to be less confident. It is to have confidence that means something.
+lesson: Changing your mind well | In many groups, changing your mind counts as losing. Good thinkers treat it as an update: "I thought X, then I learned Y, so now I think Z."\nSay it openly. It gives others permission to do the same.\nIt also helps to separate your ideas from yourself. An idea is something you carry for as long as it is useful.
+lesson: Making others think | The best question is often better than the best answer. "What would have to be true?" "What are we not seeing?" "How would we know?"\nAsk because you want to know, not in order to win. People notice the difference at once.\nSpeak last if you have the most power in the room. Otherwise you will hear your own opinion several times.
+assignment: Hold a 15-minute conversation with someone who disagrees with you on something that matters. Your only aim is to understand. Write what they believe, why it is reasonable from where they stand, what you learned, and what stayed unresolved.
+point: Their view is described in a way they would accept
+point: Shows why it is reasonable from their position
+point: Names something that you learned or changed
+point: Leaves the unresolved part open and does not claim a victory

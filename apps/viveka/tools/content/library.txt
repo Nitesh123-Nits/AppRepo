@@ -1,0 +1,116 @@
+== lib-brain | How your mind handles information | 6
+h: A narrow doorway
+p: You can hold only a few things in mind at once, roughly four separate items for most adults. Everything else has to wait, be written down or be grouped. This is why a complicated problem feels impossible in your head and manageable on paper.
+h: Fast and slow
+p: Much of your thinking is quick and effortless: recognising a face, reading a sign, sensing that something is wrong. Some of it is slow and tiring: dividing 391 by 17. Psychologists often describe these as two systems. It is a helpful simplification and not two places in the brain.
+p: Fast thinking is good where you have had long practice with clear feedback. It is unreliable with statistics, unfamiliar situations and questions that someone has framed for you.
+h: Memory rebuilds
+p: Remembering is less like playing a recording and more like rebuilding a scene. What you have learned since leaks in. Notes written at the time are worth more than vivid recollections.
+h: What practice can and cannot do
+p: Large reviews of brain-training games have found that people get better at the games, with little evidence that it improves everyday thinking. So this app does not claim to raise your intelligence. It trains specific habits, such as checking a base rate, and keeps asking you to apply them to your own life, since that is where they have to work.
+try: Divide 391 by 17 in your head, and then on paper. Notice what the paper does for you.
+ref: Cowan, N. (2001). The magical number 4 in short-term memory. Behavioral and Brain Sciences, 24.
+ref: Kahneman, D. (2011). Thinking, Fast and Slow.
+ref: Simons, D. et al. (2016). Do "brain-training" programs work? Psychological Science in the Public Interest, 17(3).
+== lib-logic | Thinking logically in everyday life | 5
+h: Two questions
+p: Every argument invites two questions. Are the reasons true? And do they support the conclusion? People usually argue about the first and forget the second.
+h: Three ways to reason
+p: Deduction gives certainty if the premises hold: all files here are confidential, this is one of them, so it is confidential. Induction gives probability: the last thirty trains were late, so this one may be too. Abduction gives the best available explanation: the lights are off and the post is piling up, so they are probably away.
+p: Trouble starts when one is presented as another, as when a best guess is announced as a proof.
+h: Catch the silent step
+p: "He didn't reply, so he's angry." The silent step is that people who do not reply are angry. Say it aloud and it loses its force at once.
+h: Look for the breaking case
+p: To test a rule, do not collect examples that fit. Look for the one that would break it. In a classic experiment, people had to find the rule behind 2, 4, 6. Most tested only triples that confirmed their idea and never found that the rule was simply "increasing numbers".
+try: Take the last thing someone persuaded you of. Write its silent step.
+ref: Wason, P. C. (1960). On the failure to eliminate hypotheses in a conceptual task. Quarterly Journal of Experimental Psychology, 12.
+== lib-assume | Questioning assumptions | 5
+h: You cannot question what you cannot see
+p: Assumptions are not hidden because we are careless. They are hidden because they feel like the way things are. The first task is to make them visible.
+h: Four ways to find them
+p: Negate it. Turn a statement into its opposite: "customers want more choice" becomes "customers want less choice". If the opposite is not absurd, you were assuming.
+p: Ask an outsider. Someone new to the job sees what everyone else has stopped seeing. Write down what puzzles them in the first week, before they get used to it.
+p: Follow the plan. For each step ask "what has to be true for this to work?"
+p: Look for "obviously", "of course" and "just". They often stand where a reason should be.
+h: Sort before you test
+p: You will find too many. For each one ask two things: how much would it hurt if it were false, and how sure am I? Test those that would hurt and that you are unsure about. Leave the rest.
+p: Questioning everything all the time is not thinking. It is a way to avoid deciding.
+try: Write five assumptions behind your plan for this week. Circle the one that would do most damage if it were false.
+== lib-decide | Making better decisions | 6
+h: Widen first
+p: If your question begins with "should I", you probably have only one option in view. Ask: "what else could I do with the same time and money?"
+h: Decide how to decide
+p: How much is at stake, and how easily can it be undone? Small and reversible: decide now. Large and permanent: take time, get outside views and look at the worst case.
+h: Put criteria before options
+p: Write what matters before you look closely at the choices. Otherwise the criteria will bend towards the option you already like.
+h: Prepare to be wrong
+p: In a premortem, you imagine that a year has passed and the plan has failed, and you write down why. Then you choose a trip-wire: a date or sign at which you will look again. It is easier to agree on it today than when you are in the middle of it.
+h: Keep a journal
+p: Note the decision, your reasons, what you expect and how sure you are. In large forecasting tournaments, short training in probability and regular scoring improved accuracy. Your own journal is a small version of that.
+try: Write a trip-wire for something you are currently committed to.
+ref: Klein, G. (2007). Performing a project premortem. Harvard Business Review, September.
+ref: Mellers, B. et al. (2014). Psychological strategies for winning a geopolitical forecasting tournament. Psychological Science, 25(5).
+== lib-bias | Avoiding cognitive biases | 5
+h: Knowing is not enough
+p: Reading about biases makes it easier to see them in others. It does surprisingly little for your own. What helps is changing the procedure.
+h: Procedures that work better than willpower
+p: Write your estimate before you hear others. Judge work without names. Use checklists for what is easily forgotten. Ask someone who did not start the project to decide whether it should continue.
+h: Consider the opposite
+p: One instruction has held up well in experiments: ask yourself how the opposite could be true. It works better than telling people to be fair, since it gives the mind a task and not just an intention.
+h: Shortcuts are not stupid
+p: Most biases are side effects of useful shortcuts. Ease of recall usually does tell you what is common. The aim is not to switch shortcuts off. It is to recognise the situations in which they fail: unusual stakes, skilled persuaders, statistics, and matters that touch your self-image.
+try: Choose the decision you are surest about this month. Write three reasons why the opposite could be right.
+ref: Tversky, A. & Kahneman, D. (1974). Judgment under uncertainty: heuristics and biases. Science, 185.
+ref: Lord, C., Lepper, M. & Preston, E. (1984). Considering the opposite. Journal of Personality and Social Psychology, 47.
+== lib-complex | Analysing complex problems | 6
+h: Write the gap
+p: "What is happening? What should be happening? How do we know?" Three sentences. Many groups work for weeks on a problem that its members would describe in different ways.
+h: Cut it at the joints
+p: Split the problem into parts that do not overlap and leave nothing out. A formula is ideal: revenue is customers times orders times value. If one part has not changed, you can forget it.
+h: Look at where it is not
+p: Which customers are not affected? Which day was normal? The boundary of a problem tells you more than its centre.
+h: Guess early, test cheaply
+p: Write down two or three explanations and the quickest way to disprove each. A single test that removes half of the possibilities is worth more than a large report.
+h: Zoom out again
+p: After you have taken the problem apart, ask how the parts affect one another. Some problems live in no single part: every department works well, and the customer waits for three weeks.
+p: Finally, say what you do not know. An honest analysis ends with a list of open questions.
+try: Describe a current problem as a gap in three sentences, without naming a solution.
+ref: Meadows, D. (2008). Thinking in Systems: A Primer.
+== lib-curious | Growing intellectual curiosity | 4
+h: Curiosity needs a little knowledge
+p: We are rarely curious about things we know nothing about, or about things we know fully. Interest lives in the gap. Learn a little about a subject and questions appear.
+h: Explain it and find the hole
+p: Most people feel that they understand how a zip or a toilet works, until they are asked to explain it step by step. The attempt shows you exactly where your knowledge ends, which is a good place to begin.
+h: It helps you remember
+p: In experiments, people remembered things better when they were curious about them, and this even extended to unrelated information shown at the same time. So begin with a question and not with a chapter.
+h: Habits that feed it
+p: Keep a list of questions. Read one thing a week outside your field. Ask an expert "what do people usually get wrong about this?" When you are bored, ask who finds this fascinating, and why.
+try: Explain in writing how a zip works. Find the hole, and then look it up.
+ref: Rozenblit, L. & Keil, F. (2002). The misunderstood limits of folk science. Cognitive Science, 26.
+ref: Gruber, M., Gelman, B. & Ranganath, C. (2014). States of curiosity modulate hippocampus-dependent learning. Neuron, 84(2).
+== lib-strategy | Thinking strategically | 5
+h: Strategy is choosing what not to do
+p: A list of everything good is not a strategy. If nobody could reasonably choose the opposite, you have not chosen anything. "We want to be excellent" has no opposite. "We serve only small clinics" does.
+h: Start from the obstacle
+p: Ask what stands in the way. A strategy is a credible answer to that obstacle. Without it, a plan is a wish with dates.
+h: Others move too
+p: Ask what competitors, colleagues or customers will do in response. Then ask what you would do next. Two steps ahead is usually enough, and more than most people do.
+h: Buy information and options
+p: When you cannot foresee the future, prefer steps that teach you something and leave several ways open. A small trial, a short contract or a skill useful in many jobs will pay off in more than one future.
+h: What would have to be true?
+p: Do not argue about whether an idea is good. List what would have to be true for it to work, and test the most doubtful condition first. It turns opponents into people who are looking for the same thing.
+try: Write down your main goal. What are you giving up for it? If nothing, choose again.
+== lib-clarity | Keeping a clear mind | 5
+h: Empty your head on paper
+p: Open tasks keep demanding attention. Writing them down with a next step gives relief. In one sleep study, people who wrote a to-do list for the next days fell asleep faster than those who wrote about what they had already done.
+h: One thing at a time
+p: What we call multitasking is mostly switching, and every switch costs something. Protect one period a day for a single demanding task. Put the phone in another room and not just face down.
+h: Sleep is part of thinking
+p: During sleep the brain strengthens what you learned. Tired people also misjudge how tired they are. If you can, postpone important decisions until the morning.
+h: Recall instead of rereading
+p: After reading, close the book and write what you remember. It feels harder than reading again and works better after a few days.
+h: Know your conditions
+p: Hunger, anger, hurry and exhaustion narrow your view. You cannot always avoid them, but you can choose not to send the email until tomorrow. If poor sleep or a heavy mood lasts for weeks, talk to a doctor. That is not a matter of technique.
+try: Write down everything that is on your mind for five minutes. Add a next step to three of the items.
+ref: Scullin, M. et al. (2018). The effects of bedtime writing on difficulty falling asleep. Journal of Experimental Psychology: General, 147(1).
+ref: Roediger, H. & Karpicke, J. (2006). Test-enhanced learning. Psychological Science, 17(3).

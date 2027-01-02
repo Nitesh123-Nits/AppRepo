@@ -1,0 +1,108 @@
+== confirmation | Confirmation bias | We notice, seek and remember what supports what we already believe.
+what: Once we hold a view, evidence that fits it feels relevant and evidence that does not feels like an exception. We also ask questions that can only bring a yes. It is not dishonesty: the filtering happens before we are aware of it.
+everyday: You decide that a neighbour is unfriendly. You notice each time he does not greet you and forget the times he did.
+work: An engineer is sure that the database is slow. She reads only the database graphs, and finds something odd there, as one usually does.
+decision: A buyer who already loves a house reads the survey for reassurance and describes the damp wall as "character".
+overcome: Before you look for evidence, write down what you would expect to see if you were wrong.
+overcome: Ask someone who disagrees with you to give you their best single piece of evidence.
+overcome: Change your question from "can I believe this?" to "must I believe this?"
+exercise: Take one opinion you hold strongly. Spend ten minutes finding the best case against it, and write it so well that its supporters would agree with your summary.
+== anchoring | Anchoring bias | The first number we hear pulls our later judgement towards it.
+what: We estimate by starting from a value and adjusting, and we usually adjust too little. It happens even when the first number is clearly irrelevant, and experts are not immune.
+everyday: A shirt "reduced from ₹3,000 to ₹1,200" feels cheap, though you would not have paid ₹1,200 without the crossed-out price.
+work: Someone says "two weeks?" in a planning call, and every estimate after that lands near two weeks.
+decision: In a salary talk, the first figure named shapes the whole range that feels reasonable.
+overcome: Write your own estimate before you hear anyone else's.
+overcome: Build the number from its parts, such as tasks or costs, and not from another number.
+overcome: Think of reasons why the anchor could be far too high, and then far too low.
+exercise: Before you next buy something, write down what it is worth to you. Then look at the price. Compare the two.
+== availability | Availability heuristic | If examples come to mind easily, we assume that the thing is common.
+what: The mind uses ease of recall as a measure of frequency. Vivid, recent and emotional events are easy to recall, so we overrate them. Quiet, slow and ordinary things are underrated.
+everyday: After a burglary in your street you check the locks for a month, though the burglary rate has not changed.
+work: The last outage decides what the team works on, whatever the incident log says.
+decision: A family avoids flying after a crash in the news and drives instead, which is riskier per kilometre.
+overcome: Look for a count or a rate before you trust a feeling about how common something is.
+overcome: Ask what you are not hearing about because it is dull or slow.
+overcome: Keep a simple log. It remembers ordinary days as well as dramatic ones.
+exercise: Write your guess for the three most frequent causes of a recurring problem. Then count the last twenty cases and compare.
+== survivorship | Survivorship bias | We study the winners and forget that the losers are missing.
+what: Some cases disappear before we see them: closed firms, failed applicants, people who gave up. What is left looks like a recipe for success, even if the failures followed the same recipe.
+everyday: "Old furniture was built to last." The badly built old furniture was thrown away long ago.
+work: A survey of current customers shows that they love the product. Those who did not love it have left.
+decision: A founder copies the habits of five successful founders without asking how many failed with the same habits.
+overcome: Ask what had to happen for this case to reach you.
+overcome: Look for the full starting list, not the finishing list.
+overcome: Seek out at least one failure that did the same things.
+exercise: Pick a success story that you admire. List three groups of people who did the same and are not in the story.
+== dunning | Dunning-Kruger effect | People with little skill in something often misjudge how little they have.
+what: Judging quality needs some of the same skills as producing it, so beginners may not see their own gaps. In the original 1999 studies, low scorers rated themselves far above their actual results. Researchers still debate how much of the pattern comes from skill and how much from statistics, so treat it as a tendency and not a law.
+everyday: After two videos on wiring, a repair looks simple, until the cover comes off.
+work: A newcomer to a system proposes a weekend rewrite. Those who maintain it know the forty special cases.
+decision: A new investor doubles his money in a rising market and concludes that he has a talent for it.
+overcome: Ask an expert what beginners usually do not notice.
+overcome: Test yourself against an outside standard, not your own impression.
+overcome: Treat "this looks simple" as a prompt to look for what you have missed.
+exercise: Choose something that you think you understand, and explain it step by step in writing. Mark each point where you had to skip something.
+== sunk-cost | Sunk cost fallacy | We continue because of what we have spent, not because of what is ahead.
+what: Time, money and effort already spent are the same whichever way we choose, so they should not count. They do count emotionally, since stopping turns them into a loss that we have to admit.
+everyday: You finish a meal that you are not enjoying because you paid for it.
+work: A tool that nobody likes is kept because the migration took six months.
+decision: A couple pours more money into repairing an old car because of last month's repair.
+overcome: Ask: "if I came to this fresh today, would I start it?"
+overcome: Agree in advance on what would make you stop, and write it down.
+overcome: Let someone who did not start the project review it.
+exercise: List your current commitments. Mark each one that you would not start today. Choose one and decide its next step without mentioning the past.
+== halo | Halo effect | One strong impression colours everything else we judge.
+what: If someone is attractive, confident or successful, we assume that other good qualities come with it. It works in reverse too: one bad trait darkens the rest.
+everyday: We expect a well-designed gadget to be reliable as well.
+work: An excellent presenter is assumed to be an excellent planner and gets the project.
+decision: A firm hires a supplier because of its famous client list, without testing the service it needs.
+overcome: Judge each quality separately and write down the evidence for each.
+overcome: Hide what should not matter: names, photos and earlier scores.
+overcome: When you admire someone, ask which of their views you have actually checked.
+exercise: Think of someone you admire. Name one area in which you would not rely on their judgement, and say why.
+== hindsight | Hindsight bias | Once we know what happened, it seems to have been predictable.
+what: Knowing the outcome changes our memory of what we thought before. We then blame people for not seeing what nobody saw clearly, and we learn less, since "I knew it" leaves nothing to learn.
+everyday: After a break-up, friends say that they saw it coming. Nobody had mentioned it.
+work: In a review, the one warning that mattered looks obvious among four thousand that did not.
+decision: After a market fall, investors recall having been worried and become more confident about predicting the next one.
+overcome: Keep a decision journal: what you expect, how sure you are, and why.
+overcome: In reviews, rebuild what was known at the time before you judge.
+overcome: Explain how the opposite outcome could have happened just as naturally.
+exercise: Write three predictions for the next month with a percentage for each. Check them on the date and do not edit them.
+== framing | Framing effect | The same facts lead to different choices when worded differently.
+what: We react to descriptions and not only to facts. Gains and losses, averages and individuals, "discount" and "surcharge" can describe the same thing and lead to different decisions.
+everyday: "90% fat-free" sells better than "10% fat".
+work: "We will keep 80% of the features" and "we will drop 20% of the features" start two different meetings.
+decision: Patients choose surgery more often when told its survival rate than when told its death rate, though the numbers match.
+overcome: Restate the choice in the opposite frame before you decide.
+overcome: Turn percentages into counts of people or cases.
+overcome: Ask what the person who framed it would like you to do.
+exercise: Take a headline from today. Rewrite it twice from the same facts: once as good news and once as bad.
+== overconfidence | Overconfidence bias | We are surer than our accuracy justifies.
+what: We give ranges that are too narrow, plans that are too short and predictions that are too certain. The feeling of confidence follows how coherent our story is, not how much evidence it has.
+everyday: "I'll be there in ten minutes."
+work: Most projects run late, and most project plans assume that this one will not.
+decision: A manager stakes the annual budget on one forecast with no alternative prepared.
+overcome: Start from how long or how often similar things really took.
+overcome: Run a premortem: imagine that it failed and explain why.
+overcome: Put a percentage on your predictions and keep score. This app does that for you.
+exercise: Estimate how long your next five tasks will take, with a low and a high figure. Count how many fall inside your range.
+== loss-aversion | Loss aversion | Losing something hurts more than gaining the same thing pleases.
+what: We often refuse good bets and cling to what we have, because a possible loss weighs more than an equal gain. Caution is wise when a loss would really harm you. It is costly when the stakes are small and repeated.
+everyday: You keep clothes that you never wear "in case", though you would not buy them now.
+work: A team will not remove an unused feature because someone might complain.
+decision: An investor holds a falling share in order not to make the loss "real".
+overcome: Imagine that you already have the alternative. Would you swap back?
+overcome: Look at small decisions as a series, not one at a time.
+overcome: Ask what you lose by not changing.
+exercise: Choose one thing that you keep out of fear of losing it. Write what it costs you each year to keep it.
+== attribution | Fundamental attribution error | We explain others by their character and ourselves by our circumstances.
+what: We see what others do but not the situation they are in, so we take behaviour as evidence of personality. For ourselves we know the situation in detail, so we use it as the explanation.
+everyday: The driver who cuts in is rude. When you cut in, you are late for the hospital.
+work: "They don't care about quality" is often "they were given two days".
+decision: A company replaces a "weak" manager. The next one struggles in the same role for the same reasons.
+overcome: Name two situations that could explain the behaviour before you judge the person.
+overcome: Ask whether a careful person would have done the same there.
+overcome: When several people fail in the same role, look at the role.
+exercise: Recall someone who annoyed you this week. Write the kindest explanation that fits all the facts.
