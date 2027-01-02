@@ -15,16 +15,23 @@ const TABS = ["Guide", "Files", "Versions", "Reviews"] as const;
 type Tab = (typeof TABS)[number];
 
 function Files({ slug, version, paths, selected, onSelect }: { slug: string; version: string; paths: string[]; selected: string; onSelect: (p: string) => void }) {
-  const [files, setFiles] = useState<PackageFile[] | null>(null), [html, setHtml] = useState(""), [error, setError] = useState("");
+  const [files, setFiles] = useState<PackageFile[] | null>(null), [html, setHtml] = useState(""), [formatted, setFormatted] = useState(true), [error, setError] = useState("");
   useEffect(() => { let live = true; loadPackage(slug, version).then((p) => live && setFiles(p.files), (e: unknown) => live && setError(message(e))); return () => { live = false; }; }, [slug, version]);
-  const file = files?.find((f) => f.path === selected);
-  useEffect(() => { if (!file) return; let live = true; void Promise.all([import("@/lib/markdown"), import("@/lib/zip")]).then(([m, z]) => { if (live) setHtml(m.highlight(file.content, z.languageOf(file.path))); }); return () => { live = false; }; }, [file]);
+  const file = files?.find((f) => f.path === selected), markdown = selected.endsWith(".md"), view = markdown && formatted;
+  useEffect(() => { if (!file) return; let live = true; setHtml(""); void Promise.all([import("@/lib/markdown"), import("@/lib/zip"), import("@/lib/standard")]).then(([m, z, s]) => {
+    if (!live) return;
+    if (!view) { setHtml(m.highlight(file.content, z.languageOf(file.path))); return; }
+    // Links between the files of a package open here. Ids are dropped, because the Guide tab has the same ones.
+    const link = (to: string) => { const target = new URL(to, `http://x/${file.path}`).pathname.slice(1); return paths.includes(target) ? `#file:${target}` : null; };
+    setHtml(m.renderMarkdown(s.frontmatter(file.content).body, link).html.replace(/(<h[1-6]) id="[^"]*"/g, "$1"));
+  }); return () => { live = false; }; }, [file, view, paths]);
   return (
     <div className="grid gap-5 grid-cols-[minmax(0,1fr)] md:grid-cols-[15rem_minmax(0,1fr)]">
-      <ul className="font-mono text-[.8125rem]">{paths.map((p) => <li key={p}><button type="button" aria-current={p === selected ? "true" : undefined} onClick={() => onSelect(p)} className={`block min-h-9 w-full break-all rounded px-2 py-1.5 text-left ${p === selected ? "bg-ink text-bg" : "hover:bg-panel"}`}>{p}</button></li>)}</ul>
-      <div className="min-w-0">{error ? <p role="alert" className="notice notice-bad">{error}</p> : !file ? <p role="status" className="text-mute">Loading the file…</p> : <>
-        <div className="mb-2 flex flex-wrap gap-2"><CopyButton text={file.content} label="Copy file" /><button type="button" className="btn btn-small" onClick={() => void save(file.path.split("/").pop()!, file.content)}><Download size={16} aria-hidden />Download file</button></div>
-        <pre className="code max-h-[75vh]" tabIndex={0} aria-label={file.path}><code dangerouslySetInnerHTML={{ __html: html }} /></pre></>}</div>
+      <ul className="font-mono text-[.8125rem]">{paths.map((p) => <li key={p}><button type="button" aria-current={p === selected ? "true" : undefined} onClick={() => { onSelect(p); if (innerWidth < 768) document.getElementById("file")?.scrollIntoView(); }} className={`block min-h-9 w-full break-all rounded px-2 py-1.5 text-left ${p === selected ? "bg-ink text-bg" : "hover:bg-panel"}`}>{p}</button></li>)}</ul>
+      <div id="file" className="min-w-0 scroll-mt-32">{error ? <p role="alert" className="notice notice-bad">{error}</p> : !file ? <p role="status" className="text-mute">Loading the file…</p> : <>
+        <div className="mb-3 flex flex-wrap items-center gap-2">{markdown && <div role="group" aria-label="View" className="mr-2 flex gap-1"><button type="button" className="pill" aria-pressed={formatted} onClick={() => setFormatted(true)}>Formatted</button><button type="button" className="pill" aria-pressed={!formatted} onClick={() => setFormatted(false)}>Source</button></div>}<CopyButton text={file.content} label="Copy file" /><button type="button" className="btn btn-small" onClick={() => void save(file.path.split("/").pop()!, file.content)}><Download size={16} aria-hidden />Download file</button></div>
+        {view ? <article className="doc doc-file rounded-lg border border-line p-4 sm:p-6" aria-label={file.path} dangerouslySetInnerHTML={{ __html: html }} onClick={(e) => { const to = (e.target as HTMLElement).closest("a")?.getAttribute("href"); if (to?.startsWith("#file:")) { e.preventDefault(); onSelect(to.slice(6)); } }} />
+          : <pre className="code max-h-[75vh]" tabIndex={0} aria-label={file.path}><code dangerouslySetInnerHTML={{ __html: html }} /></pre>}</>}</div>
     </div>
   );
 }
