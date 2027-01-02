@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useState, type FormEvent } from "react";
 import { api, ApiError, message, refreshCatalog, setState, useCatalog, useServer, useStore, type Session } from "@/lib/client";
 import { DEFAULT_API, formatDate } from "@/lib/site";
 import type { CatalogEntry } from "@/lib/types";
@@ -12,7 +12,10 @@ export interface SubmissionSummary { id: number; slug: string; version: string; 
 export interface Decision { reviewer: string; revision: number; decision: string; note: string; decidedAt: string }
 interface Me { username: string; email: string; displayName: string; bio: string; website: string; role: string; since: string }
 const values = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); return Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>; };
-export const Field = ({ label, hint, ...p }: { label: string; hint?: string } & React.ComponentProps<"input">) => <label className="block text-sm font-semibold">{label}<input className="field mt-1 font-normal" {...p} />{hint && <span className="mt-1 block font-normal text-mute">{hint}</span>}</label>;
+export function Field({ label, hint, ...p }: { label: string; hint?: string } & React.ComponentProps<"input">) {
+  const id = useId();
+  return <div><label htmlFor={id} className="block text-sm font-semibold">{label}</label><input id={id} aria-describedby={hint ? `${id}-hint` : undefined} className="field mt-1" {...p} />{hint && <p id={`${id}-hint`} className="mt-1 text-sm text-mute">{hint}</p>}</div>;
+}
 
 function ServerForm() {
   const { api: saved } = useStore(), [note, setNote] = useState(""), [busy, setBusy] = useState(false);
