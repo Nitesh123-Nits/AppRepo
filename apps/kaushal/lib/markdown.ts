@@ -34,7 +34,7 @@ export function renderMarkdown(source: string, link: (path: string) => string | 
       code: ({ text, lang }: Tokens.Code) => `<pre tabindex="0"><code>${highlight(text, (lang ?? "").split(/\s/)[0] ?? "")}</code></pre>\n`,
       table(token: Tokens.Table) {
         const cell = (c: Tokens.TableCell, tag: string) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`;
-        return `<div class="table" tabindex="0"><table><thead><tr>${token.header.map((c) => cell(c, "th")).join("")}</tr></thead><tbody>${token.rows.map((r) => `<tr>${r.map((c) => cell(c, "td")).join("")}</tr>`).join("")}</tbody></table></div>\n`;
+        return `<div class="scroll-x" tabindex="0"><table><thead><tr>${token.header.map((c) => cell(c, "th")).join("")}</tr></thead><tbody>${token.rows.map((r) => `<tr>${r.map((c) => cell(c, "td")).join("")}</tr>`).join("")}</tbody></table></div>\n`;
       },
     },
   });

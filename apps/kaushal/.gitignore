@@ -7,3 +7,5 @@ public/data/
 public/sw.js
 next-env.d.ts
 *.tsbuildinfo
+# The repository ignores folders called assets. Inside a skill they are content.
+!library/**/assets/
